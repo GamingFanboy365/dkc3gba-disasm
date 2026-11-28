@@ -1,0 +1,8 @@
+# Never commit ROMs or ROM-derived binaries
+*.gba
+*.sav
+*.bin
+baserom*
+build/
+__pycache__/
+*.pyc
