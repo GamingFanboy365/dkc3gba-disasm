@@ -9,14 +9,12 @@ Resource archive (US: dir 0x080E3A10, base 0x080E3A38; found automatically):
       bits 0-7   method << 4   (0x00, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60)
       bits 8-31  decompressed size in bytes
   LoadResource @ US 0x08002908 / 0x080029F8 dispatches on the method:
-      0x00, 0x50  raw copy (BIOS CpuSet)
+      0x00, 0x40  stored (BIOS CpuSet). 0x40 entries are type-1 animation banks that
+                  the sprite code also reads in place from ROM.
       0x10        LZ77            (BIOS SWI 0x11/0x12)
       0x20        Huffman         (BIOS SWI 0x13; unused)
       0x30        run-length      (BIOS SWI 0x14/0x15)
-      0x40        LoadResource would run a static Huffman decoder (Nelson HUFF.C style,
-                  ARM @ US 0x08015970), but no resource uses it: the only 0x40 entries are
-                  type-1 animation banks, which the sprite code checks for and reads
-                  in place from ROM, i.e. they are stored uncompressed.
+      0x50        static Huffman, Mark Nelson HUFF.C style (ARM @ US 0x08015970)
       0x60        adaptive Huffman, no LZ                         (ARM @ US 0x080155E0)
 
 Usage:
@@ -58,6 +56,16 @@ class Archive:
             n = u32(d, sub)
             self.types.append([self.base + u32(d, sub + 4 + 4 * i) for i in range(n)])
 
+    def next_offset(self, off):
+        if not hasattr(self, "_sorted"):
+            offs = set(o for t in range(1, self.NTYPES) for o in self.types[t])
+            offs |= set(o for o in self.types[0] if o < len(self.d))   # type 0 direct entries
+            offs |= {self.base + u32(self.d, self.dir + 4 * t) for t in range(self.NTYPES)}  # directories
+            self._sorted = sorted(offs)
+        import bisect
+        k = bisect.bisect_right(self._sorted, off)
+        return self._sorted[k] if k < len(self._sorted) else None
+
     def offset(self, t, i):
         return self.types[t][i]
 
@@ -76,8 +84,10 @@ class Archive:
 def decompress(d, off):
     h = u32(d, off)
     method, size = h & 0xF0, h >> 8
-    if method in (0x00, 0x40, 0x50):
+    if method in (0x00, 0x40):
         return bytes(d[off + 4:off + 4 + size])
+    if method == 0x50:
+        return static_huffman(d, off + 4, size)
     if method == 0x10:
         return lz77(d, off, size)
     if method == 0x30:
@@ -143,7 +153,7 @@ class _Bits:
 
 
 def static_huffman(d, p, size):
-    """Method 0x40: Nelson HUFF.C layout. Count table, tree build, LSB-first bits."""
+    """Method 0x50: Nelson HUFF.C layout. Count table, tree build, LSB-first bits."""
     counts = [0] * 0x202
     first, last = d[p], d[p + 1]
     p += 2
@@ -321,7 +331,11 @@ def main():
                 ok = bad = 0
                 for i in range(len(ents)):
                     try:
-                        good = len(ar.load(t, i)) == ar.header(t, i)[1]
+                        m, size = ar.header(t, i)
+                        good = len(ar.load(t, i)) == size
+                        if good and m & 0xF0 in (0x00, 0x40) and size:
+                            nxt = ar.next_offset(ents[i])
+                            good = nxt is None or 0 <= nxt - ents[i] - 4 - size < 4
                     except Exception:
                         good = False
                     ok += good

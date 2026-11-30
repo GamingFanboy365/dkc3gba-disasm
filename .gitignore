@@ -6,3 +6,5 @@ baserom*
 build/
 __pycache__/
 *.pyc
+bg_out/
+*.png

@@ -21,7 +21,7 @@
 0801510C AdaptiveHuffman_Teardown
 08015138 AdaptiveHuffman_InitTree
 080151D4 AdaptiveHuffman_Rescale         ; halve weights + rebuild when root weight >= 0x8000
-08015330 StaticHuffman_Setup             ; method 0x40 (unused by data)
+08015330 StaticHuffman_Setup             ; method 0x50
 080153C0 StaticHuffman_DecodeToWram
 08015418 StaticHuffman_DecodeToVram
 08015470 StaticHuffman_Teardown

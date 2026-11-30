@@ -163,12 +163,17 @@ Every entry of types 1-9 starts with a BIOS-style header: `u32 = size << 8 | met
 
 | method | meaning | implementation |
 |--------|---------|----------------|
-| `0x00`, `0x50` | stored | BIOS CpuSet |
+| `0x00` | stored | BIOS CpuSet |
 | `0x10` | LZ77 (BIOS format) | SWI 0x11 / 0x12 |
 | `0x20` | Huffman (BIOS format) | SWI 0x13, **never used by data** |
 | `0x30` | RLE (BIOS format) | SWI 0x14 / 0x15 |
-| `0x40` | static Huffman, Mark Nelson *HUFF.C* layout (count runs `first,last,counts...`, 0-terminated; EOS = `0x100`; tree built with strict `<` and sentinel `0x201`) | Thumb setup `0x08015330`, ARM decoder `0x08015970`/`0x080159D0`. **No resource is compressed this way**: the 19 type-1 entries with `0x40` are animation banks that the sprite code (e.g. `0x08009A90`) detects and reads *in place*, i.e. stored. |
+| `0x40` | stored. The 19 type-1 entries using it are animation banks that the sprite code (e.g. `0x08009A90`) detects and reads **in place** | same path as `0x00` |
+| `0x50` | **static Huffman, Mark Nelson *HUFF.C* layout**: count runs `first,last,counts...` (0-terminated), EOS = `0x100`, tree built with strict `<` and sentinel node `0x201`, bits LSB-first from 32-bit words, then 4-byte aligned | Thumb setup `0x08015330`, ARM decoder `0x08015970` / `0x080159D0` |
 | `0x60` | **adaptive Huffman (no LZ)**, see below | Thumb setup `0x08015000`, ARM decoder `0x080155E0` (bytes) / `0x08015660` (halfwords, VRAM) |
+
+Jump table in `LoadResource` (`0x0800293C`): `[0]=stored [1]=LZ77 [2]=Huff [3]=RLE [4]=stored [5]=static Huffman [6]=adaptive Huffman`.
+(Earlier versions of these notes had 0x40 and 0x50 swapped. The size-only test could not catch it, because a stored
+entry always "matches" its header size. The test now also checks that stored entries exactly fill their slot.)
 
 `IsVramAddress` (`0x080144E4`) picks the byte or halfword-writing decoder. The ARM decoders are copied
 into RAM before running.
@@ -188,19 +193,45 @@ into RAM before running.
 
 ### Verification
 
-`tools/decompress.py <ver> --test` decompresses every entry of types 1-9. **All of them come out exactly at their
-header size in all four versions** (US 1542, EU 1559, JP 1546, prototype 1546 entries). See `docs/resources_*.txt`.
+`tools/decompress.py <ver> --test` decompresses every entry of types 1-9 and checks the output size against
+the header; stored entries must also exactly fill the space up to the next entry or directory. **Every entry passes
+in all four versions** (US 1542, EU 1559, JP 1546, prototype 1546 entries). See `docs/resources_*.txt`.
 
 ### Resource types (partly identified)
 
 | type | count US/EU/JP/proto | contents |
 |------|----------------------|----------|
-| 0 | 482/482/482/468 | no compression header; first word is often a GBA colour. Unknown |
+| 0 | 482/482/482/468 | **palettes**, no common header (see Backgrounds) |
 | 1 | 444/444/444/456 | sprite/animation banks (code checks the method nibble) |
 | 2 | 122/126/122/120 | **"fours"**: BG metatile definitions (layer block `+0x00`) |
 | 3 | 425/429/426/421 | **BG maps** (layer block `+0x04`) |
 | 4 | 127/131/129/125 | **BG "chars"**: 4bpp tile graphics (layer block `+0x02`) |
 | 5-9 | | unknown |
+
+## Backgrounds
+
+`tools/render_bg.py <ver> <record|name|--all>` renders every layer of a level record, plus a composite, to PNG.
+
+* **Palette**: level record `+0x08` is an index into type 0. Type-0 directory values:
+  * plain offset: either 32 bytes of raw colours (one 16-colour bank), or a packed **palette set**:
+    a normal compression header (LZ77 / static Huffman...) whose size is a multiple of 512, i.e. N x 256-colour palettes;
+  * `0x80000000 | entry << 8 | n`: **sub-palette n** (512 bytes = 256 colours) of packed set `entry`.
+  * Example: entry `0x16F` = LZ77 set of 16 palettes; records use `0x16F` (SPRITE GRID, sub 0), `0x170`
+    (Lakeside Limbo -> `0x80016F01`, sub 1), `0x171` (Doorstop Dash, sub 2)...
+* **Fours** (type 2): `u16 header = 0x8000 (wide) | 0x4000 (byte map) | count`; metatiles are **3x3 tiles (24x24 px)**.
+  The two flag bits are independent.
+  * not wide: `count x 9` GBA tile entries (u16: tile 0-9, hflip 10, vflip 11, palette 12-15).
+  * wide (`0x8000`): `u16 tile[count*9]` followed by `u8 attr[count*9]` (attr = high byte of a GBA entry:
+    hflip `0x04`, vflip `0x08`, palette `0xF0`). Used when a layer has more than 1024 tiles: the streamed main layers
+    (e.g. Main World Map 6233 tiles) and full-screen artwork such as `HEROPAGE 1-3` (1793 tiles).
+  * byte map (`0x4000`): the map uses 1-byte metatile indices.
+* **Map** (type 3): `u16 width, u16 height` in metatiles, then `width*height` indices (u8 when the fours
+  have flag 1, else u16), row-major. Sizes are rounded up to 4 bytes.
+* **Chars** (type 4): plain 4bpp tiles, indices relative to the layer's own chars.
+* Layer blocks 0/1 of levels usually share fours+chars with two different maps (the main play layer and
+  a second layer); blocks 2/3 are parallax/backdrop layers. The renderer draws block 3 at the back.
+* Known gaps: animated/cycled palette slots show as their placeholder colour (bright magenta on the world map),
+  sprites (title logo etc.) are not part of BG data, and the layer `+0x06`.. fields (priority/scroll?) are unused.
 
 Proof for types 2/3/4: the developer log's sizes match exactly. For example, Warning Page layer 0
 (`fours layer 0:1172`, `chars, size:368, 0x2e00`, `map layer 0 size :76`) = type 2 #93 (1172 bytes),
@@ -268,6 +299,9 @@ Possibly the E3 2005 demo (E3 2005 was 18-20 May). Not confirmed. sha1 `6e485519
   * Stampede Sprint uses prototype song 27; retail uses song 10.
   * Cobra Track 0-4 and End Sequence have **no music** (`-1`) in the prototype.
 * Resource archive: same format, same compression methods. Every entry decompresses correctly.
+* **Reported:** loading Poisonous Pipeline crashes this build. Its level record and BG resources are valid
+  (all ids in range, all decompress and render), so the cause is elsewhere: object/sprite data,
+  resource types 5-9, or code. Open.
 
 ## Misc
 
@@ -276,7 +310,6 @@ Possibly the E3 2005 demo (E3 2005 was 18-20 May). Not confirmed. sha1 `6e485519
 
 ## TODO / open questions
 
-* Decode the "fours" (metatile) and map formats and render backgrounds to PNG; find the palettes.
 * Identify resource types 0 and 5-9.
 * Confirm bonus types 1/2/4 in code.
 * Decode the remaining record fields (`+0x08`-`+0x14`, `+0x20`, `+0x2C`-`+0x34`, `+0x3C`).
@@ -284,3 +317,6 @@ Possibly the E3 2005 demo (E3 2005 was 18-20 May). Not confirmed. sha1 `6e485519
 * Decode the music track stream format and the 0x44-byte instrument records.
 * Rip and compare the prototype's changed/cut songs.
 * After the disassembly is done: MediaWiki articles on the game's subjects and technical topics.
+* After the disassembly is done: scripts that extract every asset, including metasprites assembled from their tiles.
+* Find out why Poisonous Pipeline crashes in the prototype.
+* Palette animation (magenta placeholder slots), BG layer `+0x06`.. fields, 8bpp layers (if any).

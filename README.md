@@ -22,7 +22,7 @@ baserom_jp.gba
 baserom_e3.gba
 ```
 
-Tools need Python 3; `tools/disasm.py` also needs `capstone`.
+Tools need Python 3; `tools/disasm.py` also needs `capstone`, `tools/render_bg.py` needs `Pillow`.
 
 ```bash
 python3 tools/rominfo.py
@@ -51,7 +51,8 @@ This counts code only; data formats are tracked in [`docs/notes.md`](docs/notes.
 | `tools/levels.py <ver>` | Dump the level/screen descriptor table with internal developer names |
 | `tools/funcmatch.py <a> <b> [--csv f]` | Find Thumb functions and match them between two versions |
 | `tools/songs.py <ver>` | List the music song headers |
-| `tools/decompress.py <ver> --test` / `<ver> <type> <index> -o f` | Resource archive reader; LZ77, RLE, stored and adaptive-Huffman decompression |
+| `tools/decompress.py <ver> --test` / `<ver> <type> <index> -o f` | Resource archive reader; every compression method (LZ77, RLE, static + adaptive Huffman) |
+| `tools/render_bg.py <ver> <record\|name\|--all> [-o dir]` | Render level/screen backgrounds (each layer + composite) to PNG (needs Pillow) |
 | `tools/symbols.py port us <ver>` / `progress` | Port symbols between versions; print the progress table |
 | `tools/disasm.py <ver> <addr> [len] [--arm]` | Quick Thumb/ARM disassembly with literal-pool annotation (`pip install capstone`) |
 
@@ -64,4 +65,5 @@ This counts code only; data formats are tracked in [`docs/notes.md`](docs/notes.
 * `symbols/{us,eu,jp,e3}.sym`: named functions
 * `docs/funcmap_us_{eu,jp,e3}.csv`: matched function addresses between versions
 
-Wiki articles (MediaWiki) about the game's subjects and technical details will follow once the disassembly is done.
+Once the disassembly is done: MediaWiki articles about the game's subjects and technical details, and
+scripts that extract every asset (including metasprites assembled from their tiles).
