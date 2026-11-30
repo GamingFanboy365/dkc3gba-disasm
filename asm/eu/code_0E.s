@@ -112,5 +112,5 @@ sub_080E06BC:
 
 	arm_func_start arm_080E06C0
 arm_080E06C0:
-	b _08015D04
+	b Lfsr33Step
 	.incbin "baserom_eu.gba", 0xE06C4, 0x1257E

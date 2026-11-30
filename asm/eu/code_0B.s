@@ -5,7 +5,7 @@ _080B0000:
 	orrs r3, r0
 	ldr r0, _080B015C @ =0x040000BC
 	stm r0!, {r1, r2, r3}
-	bl sub_080B0600
+	bl WaitForVBlankStart
 	ldr r0, _080B01BC @ =0x03003D34
 	ldr r1, _080B01C0 @ =0x0871F970
 	str r1, [r0]
@@ -13,7 +13,7 @@ _080B0000:
 	ldr r1, _080B01C8 @ =0x0871F644
 	str r1, [r0]
 	ldr r0, _080B01CC @ =0x00003443
-	bl sub_080B057A
+	bl Snd_SetMixRate
 	movs r0, #8
 	bl sub_080B05FA
 	add sp, #4
@@ -27,8 +27,8 @@ _080B0000:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B003A
-sub_080B003A:
+	thumb_func_start Snd_ProcessSongRequest
+Snd_ProcessSongRequest:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -97,7 +97,7 @@ _080B0060:
 	str r1, [r0]
 _080B00BE:
 	bl sub_080B06B0
-	bl sub_080B06FE
+	bl Snd_ResetTrackPans
 	bl sub_080B0610
 	bl sub_080B0620
 	bl sub_080B06A0
@@ -118,7 +118,7 @@ _080B00D2:
 	bx r0
 	.incbin "baserom_eu.gba", 0xB00F0, 0xE
 _080B00FE:
-	bl sub_080B025E
+	bl Snd_UpdateTimedSfx
 	mov r0, pc
 	adds r0, #7
 	mov lr, r0
@@ -234,8 +234,8 @@ _080B0218:
 	.word 0x03002CF4
 	.incbin "baserom_eu.gba", 0xB021C, 0x42
 
-	thumb_func_start sub_080B025E
-sub_080B025E:
+	thumb_func_start Snd_UpdateTimedSfx
+Snd_UpdateTimedSfx:
 	ldr r5, _080B04C0 @ =0x03003C60
 	movs r3, #0
 	ldr r6, _080B04C4 @ =0x080E4A88
@@ -262,8 +262,8 @@ _080B0278:
 _080B0286:
 	b _080B026E
 
-	thumb_func_start sub_080B0288
-sub_080B0288:
+	thumb_func_start Snd_AllocSfxChannel
+Snd_AllocSfxChannel:
 	push {lr}
 	ldr r5, _080B04CC @ =0x03003C60
 	movs r3, #0
@@ -333,8 +333,8 @@ _080B0302:
 	pop {r2}
 	bx r2
 
-	thumb_func_start sub_080B0306
-sub_080B0306:
+	thumb_func_start Sfx_IsPlaying
+Sfx_IsPlaying:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -342,7 +342,7 @@ sub_080B0306:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	bl sub_080B032A
+	bl Snd_FindSfxChannel
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
 	mov sb, r4
@@ -353,8 +353,8 @@ sub_080B0306:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B032A
-sub_080B032A:
+	thumb_func_start Snd_FindSfxChannel
+Snd_FindSfxChannel:
 	movs r6, #0
 	ldr r2, _080B04E4 @ =0x03003C60
 	movs r3, #0
@@ -379,8 +379,8 @@ _080B0346:
 	movs r0, #1
 	mov pc, lr
 
-	thumb_func_start sub_080B0352
-sub_080B0352:
+	thumb_func_start Sfx_SetPitch
+Sfx_SetPitch:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -388,7 +388,7 @@ sub_080B0352:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	bl sub_080B032A
+	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _080B036C
 	ldr r2, _080B04F0 @ =0x03003C84
@@ -404,8 +404,8 @@ _080B036C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B037E
-sub_080B037E:
+	thumb_func_start Sfx_SetVolume
+Sfx_SetVolume:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -413,7 +413,7 @@ sub_080B037E:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	bl sub_080B032A
+	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _080B0398
 	ldr r2, _080B04F4 @ =0x03003C63
@@ -429,8 +429,8 @@ _080B0398:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B03AA
-sub_080B03AA:
+	thumb_func_start Sfx_Stop
+Sfx_Stop:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -438,7 +438,7 @@ sub_080B03AA:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	bl sub_080B032A
+	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _080B03C6
 	ldr r2, _080B04F8 @ =0x03003C60
@@ -455,8 +455,8 @@ _080B03C6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B03D8
-sub_080B03D8:
+	thumb_func_start Sfx_StopAll
+Sfx_StopAll:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -464,7 +464,7 @@ sub_080B03D8:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	bl sub_080B06D8
+	bl Snd_ResetSfxChannels
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
 	mov sb, r4
@@ -475,8 +475,8 @@ sub_080B03D8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B03FC
-sub_080B03FC:
+	thumb_func_start Snd_StopSong
+Snd_StopSong:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -521,7 +521,7 @@ sub_080B0476:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	bl sub_080B032A
+	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _080B0498
 	ldr r2, _080B0518 @ =0x03003C60
@@ -541,13 +541,13 @@ _080B0498:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B04AA
-sub_080B04AA:
+	thumb_func_start PlaySfx
+PlaySfx:
 	movs r3, #0
 	b _080B051C
 
-	thumb_func_start sub_080B04AE
-sub_080B04AE:
+	thumb_func_start PlaySfxTimed
+PlaySfxTimed:
 	b _080B051C
 	.incbin "baserom_eu.gba", 0xB04B0, 0x10
 _080B04C0:
@@ -606,7 +606,7 @@ _080B0528:
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
 	push {lr}
-	bl sub_080B0288
+	bl Snd_AllocSfxChannel
 	pop {r3}
 	cmp r1, #0
 	bmi _080B054A
@@ -642,8 +642,8 @@ sub_080B055C:
 	strh r1, [r0]
 	bx lr
 
-	thumb_func_start sub_080B057A
-sub_080B057A:
+	thumb_func_start Snd_SetMixRate
+Snd_SetMixRate:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -709,8 +709,8 @@ _080B05E2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B05F4
-sub_080B05F4:
+	thumb_func_start Snd_GetCurrentSong
+Snd_GetCurrentSong:
 	ldr r0, _080B078C @ =0x030012A0
 	ldr r0, [r0]
 	bx lr
@@ -721,8 +721,8 @@ sub_080B05FA:
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start sub_080B0600
-sub_080B0600:
+	thumb_func_start WaitForVBlankStart
+WaitForVBlankStart:
 	ldr r0, _080B0794 @ =0x04000006
 _080B0602:
 	ldrb r1, [r0]
@@ -859,8 +859,8 @@ _080B06CC:
 	bne _080B06C2
 	bx lr
 
-	thumb_func_start sub_080B06D8
-sub_080B06D8:
+	thumb_func_start Snd_ResetSfxChannels
+Snd_ResetSfxChannels:
 	ldr r0, _080B07C0 @ =0x03003C60
 	movs r5, #0
 	mvns r5, r5
@@ -875,8 +875,8 @@ _080B06E4:
 	bne _080B06E4
 	bx lr
 
-	thumb_func_start sub_080B06F0
-sub_080B06F0:
+	thumb_func_start Snd_ResetTrackVolumes
+Snd_ResetTrackVolumes:
 	ldr r0, _080B07C8 @ =0x03001380
 	movs r1, #0x10
 	movs r2, #0x7f
@@ -886,8 +886,8 @@ _080B06F6:
 	bne _080B06F6
 	bx lr
 
-	thumb_func_start sub_080B06FE
-sub_080B06FE:
+	thumb_func_start Snd_ResetTrackPans
+Snd_ResetTrackPans:
 	ldr r0, _080B07CC @ =0x03001400
 	movs r1, #0x10
 	movs r2, #0x80

@@ -349,4 +349,4 @@ sub_080E0B5C:
 
 	arm_func_start arm_080E0B60
 arm_080E0B60:
-	b _08016454
+	b Lfsr33Step

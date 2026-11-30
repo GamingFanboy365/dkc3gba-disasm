@@ -135,11 +135,11 @@ GameMain:
 	strh r1, [r0]
 	bl sub_08001F34
 	bl sub_0800229C
-	bl sub_08004CDC
-	bl sub_080AF0E4
-	bl sub_080002B0
+	bl InitHeap
+	bl SoundInit
+	bl InitInterrupts
 	ldr r0, _080002AC @ =0x3407C7A5
-	bl sub_0800205C
+	bl SeedRandom
 	bl sub_080021B0
 	bl sub_08007EA8
 	bl sub_08009208
@@ -153,8 +153,8 @@ _080002A8:
 _080002AC:
 	.word 0x3407C7A5
 
-	thumb_func_start sub_080002B0
-sub_080002B0:
+	thumb_func_start InitInterrupts
+InitInterrupts:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _08000328 @ =0x03000350
 	ldr r5, _0800032C @ =0x08000359
@@ -218,13 +218,13 @@ _080002C2:
 _08000328:
 	.word 0x03000350
 _0800032C:
-	.word sub_08000358+1
+	.word IrqVBlank+1
 _08000330:
-	.word sub_080003B4+1
+	.word IrqVCount+1
 _08000334:
-	.word 0x0800046D
+	.word IrqDma1+1
 _08000338:
-	.word 0x08000471
+	.word IrqDummy+1
 _0800033C:
 	.word 0x08000260
 _08000340:
@@ -240,8 +240,8 @@ _08000350:
 _08000354:
 	.word 0x03000824
 
-	thumb_func_start sub_08000358
-sub_08000358:
+	thumb_func_start IrqVBlank
+IrqVBlank:
 	push {lr}
 	ldr r1, _0800037C @ =0x030002B0
 	ldr r0, [r1]
@@ -294,19 +294,19 @@ _080003A4:
 _080003B0:
 	.word 0x03000248
 
-	thumb_func_start sub_080003B4
-sub_080003B4:
+	thumb_func_start IrqVCount
+IrqVCount:
 	push {r4, lr}
 	ldr r0, _080003F8 @ =0x03000244
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, #1
 	bgt _080003E2
-	bl sub_080B0A74
+	bl Snd_GetCurrentSong
 	ldr r4, _080003FC @ =0x03000000
 	str r0, [r4]
 	bl sub_080AF0FC
-	bl sub_080B0A74
+	bl Snd_GetCurrentSong
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -363,7 +363,7 @@ _08000414:
 	strh r1, [r2]
 	movs r0, #1
 	str r0, [r4]
-	bl sub_080003B4
+	bl IrqVCount
 	b _08000462
 _0800043C:
 	.word 0x030006A0
@@ -390,7 +390,16 @@ _08000462:
 	bx r0
 _08000468:
 	.word 0x04000004
-	.incbin "baserom_jp.gba", 0x46C, 0x8
+
+	thumb_func_start IrqDma1
+IrqDma1:
+	bx lr
+	.incbin "baserom_jp.gba", 0x46E, 0x2
+
+	thumb_func_start IrqDummy
+IrqDummy:
+	bx lr
+	.incbin "baserom_jp.gba", 0x472, 0x2
 
 	thumb_func_start sub_08000474
 sub_08000474:
@@ -791,13 +800,13 @@ _08000734:
 	subs r2, r2, r0
 	asrs r6, r2, #8
 	adds r0, r5, #0
-	bl sub_080022E0
+	bl Abs
 	cmp r0, #2
 	bgt _08000756
 	movs r5, #0
 _08000756:
 	adds r0, r6, #0
-	bl sub_080022E0
+	bl Abs
 	cmp r0, #2
 	bgt _08000762
 	movs r6, #0
@@ -3585,7 +3594,7 @@ _08001BB2:
 _08001BC4:
 	adds r1, r7, #0
 	str r3, [sp, #0x20]
-	bl sub_0800208C
+	bl Divide
 	ldr r1, [r5]
 	muls r1, r0, r1
 	subs r7, r7, r1
@@ -3982,23 +3991,23 @@ _08001FCA:
 	bx r0
 	.incbin "baserom_jp.gba", 0x2016, 0x2
 
-	thumb_func_start sub_08002018
-sub_08002018:
+	thumb_func_start RandomBelow
+RandomBelow:
 	push {lr}
-	bl sub_08016400
+	bl RandomBelow_impl
 	pop {r1}
 	bx r1
 	.incbin "baserom_jp.gba", 0x2022, 0x2
 
-	thumb_func_start sub_08002024
-sub_08002024:
+	thumb_func_start RandomRange
+RandomRange:
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r4, r1
 	beq _08002038
 	subs r0, r1, r4
 	adds r0, #1
-	bl sub_08016400
+	bl RandomBelow_impl
 	adds r0, r4, r0
 	b _0800203A
 _08002038:
@@ -4008,8 +4017,8 @@ _0800203A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08002040
-sub_08002040:
+	thumb_func_start Random
+Random:
 	push {r4, lr}
 	ldr r4, _08002054 @ =0x03000010
 	ldr r0, [r4]
@@ -4024,8 +4033,8 @@ _08002054:
 _08002058:
 	.word 0x03000014
 
-	thumb_func_start sub_0800205C
-sub_0800205C:
+	thumb_func_start SeedRandom
+SeedRandom:
 	ldr r1, _08002068 @ =0x03000010
 	str r0, [r1]
 	ldr r1, _0800206C @ =0x03000014
@@ -4036,10 +4045,28 @@ _08002068:
 	.word 0x03000010
 _0800206C:
 	.word 0x03000014
-	.incbin "baserom_jp.gba", 0x2070, 0x1C
 
-	thumb_func_start sub_0800208C
-sub_0800208C:
+	thumb_func_start Random_r
+Random_r:
+	push {r4, lr}
+	adds r4, r0, #0
+	adds r1, r4, #0
+	ldm r1!, {r0}
+	bl sub_080E0B5C
+	str r0, [r4]
+	pop {r4}
+	pop {r1}
+	bx r1
+
+	thumb_func_start SeedRandom_r
+SeedRandom_r:
+	str r1, [r0]
+	movs r1, #0
+	str r1, [r0, #4]
+	bx lr
+
+	thumb_func_start Divide
+Divide:
 	push {lr}
 	bl Bios_DivArm
 	pop {r1}
@@ -4061,7 +4088,7 @@ sub_080020A4:
 	lsls r1, r1, #9
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
-	bl sub_0800208C
+	bl Divide
 	adds r1, r0, #0
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
@@ -4316,8 +4343,8 @@ _080022D8:
 _080022DC:
 	.word 0x03000240
 
-	thumb_func_start sub_080022E0
-sub_080022E0:
+	thumb_func_start Abs
+Abs:
 	push {lr}
 	cmp r0, #0
 	bge _080022E8
@@ -5245,7 +5272,7 @@ _08003242:
 	ldr r2, [r2, #4]
 	subs r1, r1, r2
 	lsls r1, r1, #0x10
-	bl sub_0800208C
+	bl Divide
 	mov r3, r8
 	str r0, [r3, #0x10]
 	b _080032CC
@@ -5415,7 +5442,7 @@ sub_08003458:
 	ldr r1, [r4, #4]
 	subs r1, r2, r1
 	lsls r1, r1, #0xe
-	bl sub_0800208C
+	bl Divide
 	asrs r0, r0, #0xe
 	ldr r1, [r4]
 	adds r0, r0, r1
@@ -6960,11 +6987,11 @@ _08003F68:
 _08003F80:
 	ldr r0, [r6]
 	ldr r1, [r4]
-	bl sub_0800208C
+	bl Divide
 	str r0, [r4]
 	ldr r0, [r6]
 	ldr r1, [r5]
-	bl sub_0800208C
+	bl Divide
 	str r0, [r5]
 	pop {r4, r5, r6}
 	pop {r0}
@@ -8279,7 +8306,7 @@ _08004992:
 	ldr r2, [r4, #0x20]
 	subs r1, r1, r2
 	lsls r1, r1, #0x10
-	bl sub_0800208C
+	bl Divide
 	adds r2, r0, #0
 _080049A2:
 	ldr r0, _080049BC @ =0x00008FFF
@@ -8426,7 +8453,7 @@ _08004A88:
 	subs r1, r3, r1
 	muls r1, r0, r1
 	adds r0, r2, #0
-	bl sub_0800208C
+	bl Divide
 	adds r4, r4, r0
 	adds r0, r4, #0
 	pop {r3, r4, r5}
@@ -8624,8 +8651,8 @@ _08004C86:
 	bx r1
 	.incbin "baserom_jp.gba", 0x4C92, 0x4A
 
-	thumb_func_start sub_08004CDC
-sub_08004CDC:
+	thumb_func_start InitHeap
+InitHeap:
 	push {r4, r5, lr}
 	movs r5, #0x80
 	lsls r5, r5, #0x12
@@ -9446,7 +9473,7 @@ sub_08005414:
 	bge _08005426
 	subs r4, #1
 _08005426:
-	bl sub_080022E0
+	bl Abs
 	cmp r0, #0x80
 	ble _08005430
 	rsbs r4, r4, #0
@@ -9461,7 +9488,7 @@ _08005430:
 sub_08005478:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080022E0
+	bl Abs
 	ldr r1, _08005494 @ =0x0000FFFF
 	cmp r0, r1
 	bgt _08005498
@@ -16593,7 +16620,7 @@ sub_08009008:
 	lsls r1, r1, #4
 	bl sub_0800C51C
 	adds r0, r4, #0
-	bl sub_080022E0
+	bl Abs
 	adds r4, r0, #0
 	b _0800904E
 _08009042:
@@ -16763,14 +16790,14 @@ sub_08009160:
 	adds r6, r0, #0
 	movs r0, #0x3c
 	adds r1, r4, #0
-	bl sub_0800208C
+	bl Divide
 	adds r1, r0, #0
 	movs r0, #0x3c
-	bl sub_0800208C
+	bl Divide
 	adds r4, r0, #0
 	movs r0, #0x3c
 	adds r1, r4, #0
-	bl sub_0800208C
+	bl Divide
 	adds r1, r0, #0
 	lsls r0, r1, #4
 	subs r0, r0, r1
@@ -17422,7 +17449,7 @@ sub_08009610:
 	ldr r1, _08009640 @ =0x030003AC
 	movs r0, #1
 	strh r0, [r1]
-	bl sub_080B0A80
+	bl WaitForVBlankStart
 	bl sub_080B09DC
 	pop {r0}
 	bx r0
@@ -17508,7 +17535,7 @@ sub_080096CC:
 	push {r4, lr}
 	movs r4, #0x1d
 _080096D0:
-	bl sub_080B0A80
+	bl WaitForVBlankStart
 	subs r4, #1
 	cmp r4, #0
 	bge _080096D0
@@ -17832,19 +17859,19 @@ _0800990C:
 	ldr r1, [r4, #0x18]
 	cmp r1, #2
 	bgt _0800992C
-	bl sub_080B082A
+	bl Sfx_Stop
 	str r5, [r4, #4]
 	b _08009950
 	.incbin "baserom_jp.gba", 0x9926, 0x2
 _08009928:
 	.word 0x03000FE8
 _0800992C:
-	bl sub_080B07FE
+	bl Sfx_SetVolume
 	ldr r0, [r4, #4]
 	ldr r1, [r4, #0x1c]
 	ldr r2, [r4, #0x14]
 	adds r1, r1, r2
-	bl sub_080B07D2
+	bl Sfx_SetPitch
 	b _08009950
 _0800993E:
 	ldr r1, [r4, #0x18]
@@ -17853,7 +17880,7 @@ _0800993E:
 	movs r2, #2
 	ldrsh r0, [r4, r2]
 	ldr r2, [r4, #0x1c]
-	bl sub_080B092A
+	bl PlaySfx
 	str r0, [r4, #4]
 _08009950:
 	adds r4, #0x20
@@ -17885,7 +17912,7 @@ _0800997C:
 	movs r2, #4
 	ldrsh r1, [r4, r2]
 	ldr r2, [r4, #8]
-	bl sub_080B092A
+	bl PlaySfx
 	ldr r0, _0800999C @ =0x0000FFFF
 	strh r0, [r4, #2]
 _0800998E:
@@ -18107,7 +18134,7 @@ _08009BCA:
 	ldr r0, [r4, #4]
 	cmp r0, r6
 	beq _08009BD6
-	bl sub_080B082A
+	bl Sfx_Stop
 	str r6, [r4, #4]
 _08009BD6:
 	strb r7, [r4, #1]
@@ -18204,7 +18231,7 @@ sub_08009C4C:
 	subs r1, r6, r0
 	muls r1, r7, r1
 	adds r0, r6, #0
-	bl sub_0800208C
+	bl Divide
 	adds r1, r0, #0
 	b _08009C92
 	.incbin "baserom_jp.gba", 0x9C82, 0x2
@@ -18242,7 +18269,7 @@ sub_08009C98:
 	subs r1, r6, r0
 	muls r1, r7, r1
 	adds r0, r6, #0
-	bl sub_0800208C
+	bl Divide
 	adds r1, r0, #0
 	b _08009CCE
 _08009CC8:
@@ -27514,7 +27541,7 @@ sub_0800E528:
 	lsls r2, r2, #9
 	movs r0, #0x87
 	movs r1, #0x7f
-	bl sub_080B092A
+	bl PlaySfx
 	movs r0, #1
 	strb r0, [r5, #1]
 	ldr r0, [r5, #0x20]
@@ -27841,7 +27868,7 @@ _0800E7F2:
 	lsls r2, r2, #9
 	movs r0, #0x4a
 	movs r1, #0x64
-	bl sub_080B092A
+	bl PlaySfx
 _0800E810:
 	ldr r0, _0800E850 @ =0x03001018
 	ldr r1, [r0]

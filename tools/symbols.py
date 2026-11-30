@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Symbol files and disassembly progress.
 
-  symbols.py port <from> <to>     carry symbols over by matching code bytes
+  symbols.py port <from> <to>     carry symbols over by matching code bytes, then via the call graph
   symbols.py progress             per-version progress table (Markdown)
 
 Symbol files live in symbols/<ver>.sym: "<hexaddr> <name> [; comment]".
@@ -103,8 +103,18 @@ def port(src, dst):
     out, miss = [], []
     syms = read_syms(src)
     found = {}
+    try:
+        import bisect
+        fs = load_funcs(src)
+    except OSError:
+        fs = []
     for a, n, c in syms:
-        p, m = pattern(ds, a - ROM_BASE)
+        size = 32
+        if fs:
+            k = bisect.bisect_right(fs, a)
+            if k < len(fs):
+                size = max(12, min(32, fs[k] - a))     # do not run into the next function
+        p, m = pattern(ds, a - ROM_BASE, size)
         hit = find_unique(dd, p, m)
         if hit is not None:
             found[a] = hit
@@ -121,15 +131,105 @@ def port(src, dst):
             if 0 <= cand < len(dd) - 32 and matches_at(dd, cand, p, m):
                 found[a] = cand
                 break
+    fuzzy = set()
+    # fuzzy fallback: predict from the nearest ported neighbour, search +-0x80 for the best partial
+    # match (>= 80% of unmasked bytes, clearly better than the runner-up)
+    for a, n, c in syms:
+        if a in found:
+            continue
+        p, m = pattern(ds, a - ROM_BASE, 24)
+        refs = sorted(found, key=lambda r: abs(r - a))[:3]
+        best = []
+        for ref in refs:
+            if abs(ref - a) > 0x2000:
+                continue
+            guess = found[ref] + (a - ref)
+            for cand in range(guess - 0x80, guess + 0x82, 2):
+                if cand < 0 or cand + 24 > len(dd):
+                    continue
+                tot = sum(1 for k in range(24) if m[k])
+                ok = sum(1 for k in range(24) if m[k] and dd[cand + k] == p[k])
+                best.append((ok / max(tot, 1), cand))
+        best = sorted(set(best), reverse=True)
+        if best and best[0][0] >= 0.8 and (len(best) < 2 or best[0][0] - best[1][0] >= 0.15):
+            found[a] = best[0][1]
+            fuzzy.add(a)
+    # a fuzzy match that lands on an address another symbol also got is ambiguous: drop it
+    taken = {}
+    for a, v in found.items():
+        taken.setdefault(v, []).append(a)
+    for v, srcs in taken.items():
+        if len(srcs) > 1:
+            for a in srcs:
+                if a in fuzzy:
+                    del found[a]
     for a, n, c in syms:
         if a in found:
             out.append((ROM_BASE + found[a], n, c))
         else:
             miss.append(n)
+    # merge: keep names already in the target file (hand-added or version-specific)
+    existing = read_syms(dst)
+    have_names = {n for _, n, _ in existing}
+    have_addrs = {a for a, _, _ in existing}
+    out = existing + [x for x in out if x[1] not in have_names and x[0] not in have_addrs]
     write_syms(dst, out, "# %s symbols, ported from %s by tools/symbols.py (edit freely).\n"
                "# Format: <address> <name> [; comment]\n" % (LABELS[dst], src))
     print("%s -> %s: %d ported, %d not found%s" % (src, dst, len(out), len(miss),
           (": " + ", ".join(miss)) if miss else ""))
+
+
+def bl_list(d, start, funcs_sorted):
+    """BL targets of the Thumb function at start, in order (up to the next known function)."""
+    import bisect
+    from capstone import CS_ARCH_ARM, CS_MODE_THUMB, Cs
+    k = bisect.bisect_right(funcs_sorted, start)
+    end = funcs_sorted[k] if k < len(funcs_sorted) else start + 0x400
+    end = min(end, start + 0x2000)
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+    md.skipdata = True
+    out = []
+    for i in md.disasm(d[start - ROM_BASE:end - ROM_BASE], start):
+        if i.mnemonic == "bl":
+            out.append(int(i.op_str.lstrip("#"), 0))
+    return out
+
+
+def load_funcs(ver):
+    path = os.path.join(REPO_ROOT, "asm", ver, "functions.txt")
+    return sorted(int(l.split()[0], 16) for l in open(path) if not l.startswith("#"))
+
+
+def propagate(src, dst):
+    """Name dst functions through the call graph: if a function is named in both versions and its
+    BL target lists have the same length, pair the callees position by position."""
+    ds, dd = load(src), load(dst)
+    fs, fd = load_funcs(src), load_funcs(dst)
+    s_syms = {a: (n, c) for a, n, c in read_syms(src)}
+    d_syms = read_syms(dst)
+    d_by_name = {n: a for a, n, _ in d_syms}
+    d_addrs = {a for a, _, _ in d_syms}
+    added = []
+    changed = True
+    while changed:
+        changed = False
+        for a_src, (name, _) in list(s_syms.items()):
+            a_dst = d_by_name.get(name)
+            if a_dst is None:
+                continue
+            ls, ld = bl_list(ds, a_src, fs), bl_list(dd, a_dst, fd)
+            if len(ls) != len(ld) or not ls:
+                continue
+            for ts, td in zip(ls, ld):
+                if ts in s_syms and s_syms[ts][0] not in d_by_name and td not in d_addrs:
+                    n2, c2 = s_syms[ts]
+                    d_by_name[n2] = td
+                    d_addrs.add(td)
+                    added.append((td, n2, c2))
+                    changed = True
+    write_syms(dst, d_syms + added, "# %s symbols, ported from %s by tools/symbols.py (edit freely).\n"
+               "# Format: <address> <name> [; comment]\n" % (LABELS[dst], src))
+    print("%s -> %s: %d names added via the call graph" % (src, dst, len(added)))
 
 
 def progress():
@@ -164,6 +264,7 @@ def progress():
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "port":
         port(sys.argv[2], sys.argv[3])
+        propagate(sys.argv[2], sys.argv[3])
     elif len(sys.argv) >= 2 and sys.argv[1] == "progress":
         progress()
     else:

@@ -4,12 +4,25 @@
 080000FC EnableIrqs                      ; arm. clear CPSR I
 08000114 DisableIrqs                     ; arm. set CPSR I
 0800012C IrqDispatcher                   ; arm. IE&IF priority dispatch through table at 0x03000350
-08000260 main
+08000260 main                            
 0800026C GameMain                        ; WAITCNT=0x4014, init, RNG seed 0x3407C7A5
+080003E0 InitInterrupts                  ; fills IRQ table 0x03000350, copies IrqDispatcher to IWRAM 0x030006F0, IE=VBlank|VCount
+08000500 IrqVCount                       ; IRQ table slot 2
+080005B8 IrqDma1                         ; IRQ table slot 9 (sound DMA)
+080005BC IrqDummy                        ; default handler for unused slots
+08001E24 RandomBelow                     ; r0 = n -> [0, n)  (wrapper)
+08001E30 RandomRange                     ; (lo, hi) -> lo + RandomBelow(hi - lo + 1)
+08001E4C Random                          ; global 33-bit LFSR state at 0x03000010/14
+08001E68 SeedRandom                      ; GameMain seeds with 0x3407C7A5
+08001E7C Random_r                        ; per-instance state
+08001E90 SeedRandom_r                    
+08001E98 Divide                          ; wrapper around BIOS DivArm
+080020EC Abs                             
 080028B8 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
 080028D8 LoadResource                    ; (dest, type, index, *size) decompress by header method
 080029C8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
 08002EC4 Room_LoadObjectList             ; record +0x0A -> type 5 list
+08004A7C InitHeap                        ; EWRAM heap at 0x02000000
 08004B34 AllocA                          ; malloc wrapper -> 0x08004B84
 08004B44 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
 08004B54 HeapAlloc                       
@@ -19,7 +32,7 @@
 0800631C CellList_Query0                 ; 0x104-byte stack list = 64 cells: overflows in Poisonous Pipeline
 08006330 CellList_Query1                 ; same
 08006364 CellList_Query2                 ; same
-08006398 Room_BuildCellLists
+08006398 Room_BuildCellLists             
 08006624 Room_LoadType6                  ; record +0x0C -> type 6 region list
 0800FCFC LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 08014428 IsVramAddress                   
@@ -44,7 +57,24 @@
 08015840 AdaptiveHuffman_ReadByte        ; arm. 8 raw bits, bit-reversed via nibble table
 080158B0 StaticHuffman_DecodeBytes       ; arm
 08015910 StaticHuffman_DecodeHalfwords   ; arm
+080159E0 RandomBelow_impl                ; umull scaling: (Random() * n) >> 32 (ARM tail)
+08015A34 Lfsr33Step                      ; arm. ARM's classic 33-bit LFSR generator
+08015A64 FixedMul16                      ; arm. (a * b) >> 16 via smull
 0808A118 EnterWorldMapRoom               ; sets 0x0300031C, LoadBackground, loaders above
+080A771C SndArm_StartChannel             ; arm. copied to IWRAM 0x03002A20; sets volume(+3), pitch(+0x24), state 0x11
+080A909E Snd_UpdateTimedSfx              ; counts down per-channel timers (state 0x11)
+080A90C8 Snd_AllocSfxChannel             ; channel table 0x03003C60, 0x28 bytes/channel; state 0x10 free, 0x12 reusable
+080A9146 Sfx_IsPlaying                   ; (handle)
+080A916A Snd_FindSfxChannel              ; handle -> channel (handles in 0x030023D0)
+080A9192 Sfx_SetPitch                    ; (handle, pitch 16.16) -> channel +0x24
+080A91BE Sfx_SetVolume                   ; (handle, volume) -> channel +0x03
+080A91EA Sfx_Stop                        ; (handle) -> state 0x10
+080A9218 Sfx_StopAll                     
+080A923C Snd_StopSong                    ; current song = -1
+080A92EA PlaySfx                         ; (id, volume 0-127, pitch 16.16) -> handle (-1 if volume 0)
+080A9458 Snd_GetCurrentSong              
+080A9554 Snd_ResetSfxChannels            ; prototype: 0x30 bytes/channel (retail 0x28)
+080A956C Snd_ResetTrackVolumes           ; 16 x 0x7F
 080D7494 Bios_ArcTan2                    ; swi 0x0A
 080D7498 Bios_CpuFastSet                 ; swi 0x0C
 080D749C Bios_CpuSet                     ; swi 0x0B

@@ -6,10 +6,24 @@
 0800012C IrqDispatcher                   ; arm. IE&IF priority dispatch through table at 0x03000350
 08000260 main                            
 0800026C GameMain                        ; WAITCNT=0x4014, init, RNG seed 0x3407C7A5
+080002B0 InitInterrupts                  ; fills IRQ table 0x03000350, copies IrqDispatcher to IWRAM 0x030006F0, IE=VBlank|VCount
+08000358 IrqVBlank                       ; IRQ table slot 0 (installed by InitInterrupts)
+080003B4 IrqVCount                       ; IRQ table slot 2
+0800046C IrqDma1                         ; IRQ table slot 9 (sound DMA)
+08000470 IrqDummy                        ; default handler for unused slots
+08002018 RandomBelow                     ; r0 = n -> [0, n)  (wrapper)
+08002024 RandomRange                     ; (lo, hi) -> lo + RandomBelow(hi - lo + 1)
+08002040 Random                          ; global 33-bit LFSR state at 0x03000010/14
+0800205C SeedRandom                      ; GameMain seeds with 0x3407C7A5
+08002070 Random_r                        ; per-instance state
+08002084 SeedRandom_r                    
+0800208C Divide                          ; wrapper around BIOS DivArm
+080022E0 Abs                             
 08002AB8 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
 08002AD8 LoadResource                    ; (dest, type, index, *size) decompress by header method
 08002BC8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
 080030FC Room_LoadObjectList             ; record +0x0A -> type 5 list
+08004CDC InitHeap                        ; EWRAM heap at 0x02000000
 08004D94 AllocA                          ; malloc wrapper -> 0x08004B84
 08004DA4 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
 08004DB4 HeapAlloc                       
@@ -44,6 +58,33 @@
 08016260 AdaptiveHuffman_ReadByte        ; arm. 8 raw bits, bit-reversed via nibble table
 080162D0 StaticHuffman_DecodeBytes       ; arm
 08016330 StaticHuffman_DecodeHalfwords   ; arm
+08016400 RandomBelow_impl                ; umull scaling: (Random() * n) >> 32 (ARM tail)
+08016454 Lfsr33Step                      ; arm. ARM's classic 33-bit LFSR generator
+08016484 FixedMul16                      ; arm. (a * b) >> 16 via smull
+080AF0E4 SoundInit                       ; -> Snd_Init
+080AF138 SndArm_StartChannel             ; arm. copied to IWRAM 0x03002A20; sets volume(+3), pitch(+0x24), state 0x11
+080AF17C SndArm_Mix                      ; arm. software mixer (runs from IWRAM)
+080B036C Snd_RequestSong                 ; stores song id in 0x03001464 (picked up by Snd_ProcessSongRequest)
+080B0390 Snd_VBlankSwapBuffers           ; flips mix buffer, restarts DMA1 -> FIFO A
+080B03C8 Snd_Init                        ; SOUNDCNT_X, DMA, timer setup
+080B04BA Snd_ProcessSongRequest          ; pending request -> current song 0x030012A0
+080B06DE Snd_UpdateTimedSfx              ; counts down per-channel timers (state 0x11)
+080B0708 Snd_AllocSfxChannel             ; channel table 0x03003C60, 0x28 bytes/channel; state 0x10 free, 0x12 reusable
+080B0786 Sfx_IsPlaying                   ; (handle)
+080B07AA Snd_FindSfxChannel              ; handle -> channel (handles in 0x030023D0)
+080B07D2 Sfx_SetPitch                    ; (handle, pitch 16.16) -> channel +0x24
+080B07FE Sfx_SetVolume                   ; (handle, volume) -> channel +0x03
+080B082A Sfx_Stop                        ; (handle) -> state 0x10
+080B0858 Sfx_StopAll                     
+080B087C Snd_StopSong                    ; current song = -1
+080B092A PlaySfx                         ; (id, volume 0-127, pitch 16.16) -> handle (-1 if volume 0)
+080B092E PlaySfxTimed                    ; same + r3 = timer (frames)
+080B09FA Snd_SetMixRate                  ; Hz: 10512 / 13379 (max accepted) / 18157 / 21024
+080B0A74 Snd_GetCurrentSong              
+080B0A80 WaitForVBlankStart              ; busy-waits on VCOUNT == 160
+080B0B58 Snd_ResetSfxChannels            
+080B0B70 Snd_ResetTrackVolumes           ; 16 x 0x7F
+080B0B7E Snd_ResetTrackPans              ; 16 x 0x80 (centre)
 080DEF50 Bios_ArcTan2                    ; swi 0x0A
 080DEF54 Bios_CpuFastSet                 ; swi 0x0C
 080DEF58 Bios_CpuSet                     ; swi 0x0B

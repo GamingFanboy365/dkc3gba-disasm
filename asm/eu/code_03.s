@@ -112,7 +112,7 @@ _080300CE:
 	movs r0, #0x20
 	rsbs r0, r0, #0
 	movs r1, #0x20
-	bl sub_08001FA8
+	bl RandomRange
 	adds r2, r0, #0
 	movs r3, #0x8a
 	lsls r3, r3, #1
@@ -219,7 +219,7 @@ _0803018C:
 	b _080301DA
 _080301A2:
 	movs r0, #2
-	bl sub_08001F9C
+	bl RandomBelow
 	cmp r0, #0
 	bne _080301BC
 	ldr r4, [r4]
@@ -513,13 +513,13 @@ _080303B0:
 	lsls r2, r2, #9
 	movs r0, #0x81
 	movs r1, #0x8c
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r7, #0x13
 _080303E4:
 	ldr r0, _08030468 @ =0xFFFFFF00
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_08001FA8
+	bl RandomRange
 	adds r5, r0, #0
 	movs r0, #0x48
 	bl sub_08001590
@@ -535,7 +535,7 @@ _080303E4:
 	ldr r0, _0803046C @ =0xFFFFFA00
 	movs r1, #0x40
 	rsbs r1, r1, #0
-	bl sub_08001FA8
+	bl RandomRange
 	strh r0, [r4, #0x2a]
 	movs r0, #0x28
 	str r0, [r4, #0x34]
@@ -546,7 +546,7 @@ _080303E4:
 	strb r0, [r4, #1]
 	movs r0, #0x20
 	movs r1, #0x40
-	bl sub_08001FA8
+	bl RandomRange
 	strh r0, [r4, #0x26]
 	ldr r0, [r4, #0x14]
 	movs r1, #0x90
@@ -648,7 +648,7 @@ _080304E4:
 	ldr r0, [r6, #4]
 	ldr r1, [r1]
 	subs r0, r0, r1
-	bl sub_08002264
+	bl Abs
 	ldr r1, _0803051C @ =0x000001FF
 	cmp r0, r1
 	bgt _08030508
@@ -1629,7 +1629,7 @@ _08030C5E:
 _08030C6E:
 	subs r4, r2, r3
 	adds r0, r4, #0
-	bl sub_08002264
+	bl Abs
 	cmp r0, #3
 	ble _08030C8E
 	cmp r4, #0
@@ -1687,7 +1687,7 @@ sub_08030CA4:
 	asrs r0, r0, #8
 	movs r1, #0xc0
 	lsls r1, r1, #5
-	bl sub_08002010
+	bl Divide
 	movs r1, #0x86
 	lsls r1, r1, #3
 	adds r4, r4, r1
@@ -1713,7 +1713,7 @@ sub_08030CF8:
 	lsls r2, r2, #9
 	movs r0, #0x8d
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, [r4, #0x1c]
 	movs r2, #0
 	strh r2, [r0, #6]
@@ -1771,7 +1771,7 @@ sub_08030D68:
 	lsls r2, r2, #9
 	movs r0, #0x7f
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r0, #0x8b
 	lsls r0, r0, #3
 	adds r1, r4, r0
@@ -1815,7 +1815,7 @@ _08030DB8:
 	lsls r2, r2, #9
 	movs r0, #5
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 _08030DDE:
 	pop {r4}
 	pop {r0}
@@ -1837,7 +1837,7 @@ sub_08030DE8:
 	lsls r2, r2, #9
 	movs r0, #0x8c
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r1, [r4, #0x1c]
 	movs r0, #0
 	strh r0, [r1, #6]
@@ -2109,7 +2109,7 @@ _08030FDA:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x5c
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, [r6]
 	str r0, [r5, #4]
 	adds r2, r5, #0
@@ -2200,7 +2200,7 @@ sub_080310A8:
 	lsls r2, r2, #8
 	movs r0, #0xa
 	movs r1, #0x8c
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r1, [r6, #0x1c]
 	movs r4, #0
 	movs r5, #0
@@ -2632,17 +2632,17 @@ _08031436:
 	bne _08031466
 	movs r0, #0x64
 	movs r1, #0xa0
-	bl sub_08001FA8
+	bl RandomRange
 	adds r4, r0, #0
 	movs r0, #0xe0
 	lsls r0, r0, #8
 	movs r1, #0x90
 	lsls r1, r1, #9
-	bl sub_08001FA8
+	bl RandomRange
 	adds r2, r0, #0
 	movs r0, #0x95
 	adds r1, r4, #0
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r0, #0x1e
 	b _08031468
 _08031466:
@@ -3428,14 +3428,14 @@ sub_08031A24:
 	subs r0, r0, r1
 	str r0, [r6, #4]
 	ldr r0, [r7]
-	bl sub_08001F9C
+	bl RandomBelow
 	ldr r1, [r7]
 	asrs r1, r1, #3
 	asrs r0, r0, #2
 	subs r0, r0, r1
 	str r0, [r5]
 	ldr r0, [r7]
-	bl sub_08001F9C
+	bl RandomBelow
 	ldr r1, [r7]
 	asrs r1, r1, #3
 	asrs r0, r0, #2
@@ -3911,7 +3911,7 @@ sub_08031DC0:
 	str r0, [r1]
 	movs r0, #0x2d
 	movs r1, #0xf0
-	bl sub_08001FA8
+	bl RandomRange
 	str r0, [r4]
 _08031DEC:
 	adds r4, r7, #0
@@ -4235,7 +4235,7 @@ sub_0803203C:
 	lsls r2, r2, #9
 	movs r0, #0x77
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	adds r0, r4, #0
 	bl sub_08032138
 _0803205C:
@@ -4907,7 +4907,7 @@ sub_080324C8:
 	ldr r0, _0803254C @ =0xFFFFFC00
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_08001FA8
+	bl RandomRange
 	adds r4, r4, r0
 	asrs r4, r4, #8
 	ldr r2, _08032550 @ =0x087099C8
@@ -4976,7 +4976,7 @@ sub_08032554:
 	ldr r0, _080325D4 @ =0xFFFFFC00
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_08001FA8
+	bl RandomRange
 	adds r4, r4, r0
 	asrs r4, r4, #8
 	ldr r2, _080325D8 @ =0x087099C8
@@ -5109,7 +5109,7 @@ _08032636:
 	ldr r0, _080326EC @ =0xFFFFFC00
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_08001FA8
+	bl RandomRange
 	adds r4, r4, r0
 	asrs r4, r4, #8
 	ldr r0, [r5, #0x6c]
@@ -5342,14 +5342,14 @@ _08032836:
 	movs r1, #0x80
 	lsls r1, r1, #0xc
 	adds r0, r7, #0
-	bl sub_08002010
+	bl Divide
 	adds r1, r5, #0
 	adds r1, #0x80
 	str r0, [r1]
 	mov r0, r8
 	lsls r1, r0, #8
 	adds r0, r7, #0
-	bl sub_08002010
+	bl Divide
 	adds r0, #1
 	str r0, [r5, #0x70]
 	ldr r1, [sp, #0x24]
@@ -5391,7 +5391,7 @@ sub_0803286C:
 	str r4, [r5, #0x70]
 	movs r1, #0x80
 	lsls r1, r1, #0xc
-	bl sub_08002010
+	bl Divide
 	str r0, [r5, #0x74]
 	ldr r0, [sp, #0x24]
 	cmp r0, #0
@@ -5434,7 +5434,7 @@ sub_080328C4:
 	movs r1, #0x80
 	lsls r1, r1, #0xc
 	adds r0, r6, #0
-	bl sub_08002010
+	bl Divide
 	str r0, [r4, #0x70]
 	ldr r1, [sp, #0x1c]
 	cmp r1, #0
@@ -5951,7 +5951,7 @@ sub_08032CE4:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x20
-	bl sub_080B04AA
+	bl PlaySfx
 	adds r0, r5, #0
 	adds r0, #0x80
 	bl sub_08007600
@@ -6040,7 +6040,7 @@ sub_08032DA0:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x1f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, [r4, #0x10]
 	movs r1, #1
 	ands r0, r1
@@ -6357,7 +6357,7 @@ _08033062:
 	ldr r2, _08033108 @ =0x00024DC0
 	movs r0, #0x35
 	movs r1, #0x5a
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r0, #1
 	str r0, [r4]
 _0803308C:
@@ -6458,7 +6458,7 @@ _0803312A:
 	ldr r2, _08033194 @ =0x00024DC0
 	movs r0, #0x35
 	movs r1, #0x5a
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r0, #1
 	str r0, [r4]
 _08033154:
@@ -6612,7 +6612,7 @@ sub_08033228:
 	lsls r4, r4, #9
 	movs r0, #0x26
 	adds r2, r4, #0
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
 	movs r2, #0x7f
@@ -6994,7 +6994,7 @@ sub_08033544:
 	lsls r2, r2, #9
 	movs r0, #0x23
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, [r4]
 	subs r0, r0, r6
 	asrs r0, r0, #8
@@ -7142,7 +7142,7 @@ sub_0803368C:
 	lsls r2, r2, #9
 	movs r0, #0x22
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, [r6]
 	subs r0, r0, r4
 	asrs r0, r0, #8
@@ -7440,7 +7440,7 @@ _0803394E:
 	subs r1, r1, r0
 	lsls r1, r1, #8
 	movs r0, #4
-	bl sub_08002010
+	bl Divide
 	strh r0, [r5, #6]
 	b _0803396A
 _08033968:
@@ -7497,7 +7497,7 @@ _080339B6:
 	lsls r2, r2, #9
 	movs r0, #0xd
 	movs r1, #0x32
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r0, #0x20
 	bl sub_08001590
 	adds r4, r0, #0
@@ -7512,7 +7512,7 @@ _080339B6:
 	movs r5, #0
 	strh r7, [r4, #0x28]
 	movs r0, #0x40
-	bl sub_08001F9C
+	bl RandomBelow
 	strh r0, [r4, #0x2a]
 	strb r5, [r4, #2]
 	movs r0, #0x30
@@ -7529,7 +7529,7 @@ _080339B6:
 	strb r0, [r4]
 	movs r0, #0x1e
 	movs r1, #0x5a
-	bl sub_08001FA8
+	bl RandomRange
 	b _08033A22
 	.incbin "baserom_eu.gba", 0x33A1A, 0x2
 _08033A1C:
@@ -8643,7 +8643,7 @@ _080342FA:
 	lsls r2, r2, #8
 	movs r0, #0x13
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, _08034354 @ =0x08034429
 	str r0, [r4, #0x5c]
 _08034342:
@@ -8733,7 +8733,7 @@ _080343AC:
 	lsls r2, r2, #8
 	movs r0, #0x13
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r3, #0x84
 	lsls r3, r3, #1
 	adds r1, r4, r3
@@ -8805,7 +8805,7 @@ _08034452:
 	cmp r1, r0
 	bne _08034490
 	movs r0, #0x3c
-	bl sub_08001F9C
+	bl RandomBelow
 	cmp r0, #0
 	bne _080344A0
 	adds r0, r4, #0
@@ -8816,7 +8816,7 @@ _0803448C:
 	.word sub_080345F0+1
 _08034490:
 	movs r0, #0x14
-	bl sub_08001F9C
+	bl RandomBelow
 	cmp r0, #0
 	bne _080344A0
 	adds r0, r4, #0
@@ -9016,7 +9016,7 @@ sub_080345F0:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x3d
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r0, #0xa6
 	lsls r0, r0, #1
 	adds r1, r5, r0
@@ -9051,7 +9051,7 @@ _08034640:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x3e
-	bl sub_080B04AA
+	bl PlaySfx
 	adds r0, r5, #0
 	bl sub_080342D8
 	adds r0, r5, #0
@@ -9218,7 +9218,7 @@ _0803478C:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x3e
-	bl sub_080B04AA
+	bl PlaySfx
 	adds r0, r5, #0
 	bl sub_080342D8
 	adds r0, r5, #0
@@ -9280,7 +9280,7 @@ sub_08034810:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x3d
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r0, #0xa6
 	lsls r0, r0, #1
 	adds r1, r5, r0
@@ -9370,7 +9370,7 @@ _080348C6:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x3e
-	bl sub_080B04AA
+	bl PlaySfx
 	adds r0, r5, #0
 	bl sub_080342D8
 	adds r0, r5, #0
@@ -9778,7 +9778,7 @@ _08034BE2:
 	lsls r2, r2, #9
 	movs r0, #0x5a
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, _08034C40 @ =0x030002DC
 	ldr r0, [r0]
 	movs r1, #6
@@ -9842,7 +9842,7 @@ _08034C84:
 	ldr r2, _08034CD4 @ =0x00011D40
 	movs r0, #0x59
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, _08034CD8 @ =0x030002DC
 	ldr r0, [r0]
 	movs r1, #6
@@ -9908,7 +9908,7 @@ _08034D18:
 	ldr r2, _08034D4C @ =0x00011D40
 	movs r0, #0x59
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	bl sub_08034D74
 	adds r0, r4, #0
 	adds r0, #0x80
@@ -9931,7 +9931,7 @@ sub_08034D54:
 	ldr r1, _08034D70 @ =0x03000898
 	movs r0, #0
 	strb r0, [r1]
-	bl sub_080B05F4
+	bl Snd_GetCurrentSong
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -9955,7 +9955,7 @@ sub_08034D74:
 	beq _08034D98
 	bl sub_080AD5F8
 	movs r0, #0x10
-	bl sub_080AFEEC
+	bl Snd_RequestSong
 	bl sub_080867A8
 	bl sub_080B0428
 _08034D98:
@@ -11757,7 +11757,7 @@ _08035BB0:
 _08035BB4:
 	.word 0x030008A4
 _08035BB8:
-	bl sub_080B05F4
+	bl Snd_GetCurrentSong
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -12170,7 +12170,7 @@ sub_08035ED0:
 	cmp r1, r0
 	beq _08035EEE
 	adds r0, r1, #0
-	bl sub_080B03AA
+	bl Sfx_Stop
 _08035EEE:
 	ldr r1, _08035F0C @ =0x03000834
 	movs r0, #0
@@ -12403,7 +12403,7 @@ _08036068:
 	ldr r1, [r1]
 	subs r0, r0, r1
 	asrs r0, r0, #8
-	bl sub_08002264
+	bl Abs
 	cmp r0, #0x31
 	bgt _08036112
 	ldr r0, _080360D8 @ =0x03000440
@@ -12659,8 +12659,8 @@ _080362A6:
 _080362AC:
 	ldr r1, [r6, #0x2c]
 	movs r0, #0xd
-	bl sub_08002010
-	bl sub_08002264
+	bl Divide
+	bl Abs
 	movs r3, #0xed
 	lsls r3, r3, #2
 	adds r1, r6, r3
@@ -12962,7 +12962,7 @@ _080364F0:
 	lsls r2, r2, #9
 	movs r0, #0xbd
 	movs r1, #0x50
-	bl sub_080B04AA
+	bl PlaySfx
 	str r0, [r4]
 	b _0803652E
 _08036518:
@@ -13009,7 +13009,7 @@ _08036554:
 	lsls r2, r2, #9
 	movs r0, #0xbd
 	movs r1, #0x50
-	bl sub_080B04AA
+	bl PlaySfx
 	str r0, [r4]
 	b _08036592
 _0803657C:
@@ -13035,7 +13035,7 @@ _08036592:
 	cmp r0, #0
 	bne _080365B0
 	ldr r0, [r4]
-	bl sub_080B03AA
+	bl Sfx_Stop
 	str r5, [r4]
 _080365B0:
 	bl sub_08063900
@@ -13046,7 +13046,7 @@ _080365B0:
 	rsbs r4, r4, #0
 	cmp r0, r4
 	beq _080365C8
-	bl sub_080B03AA
+	bl Sfx_Stop
 	str r4, [r6, #0x78]
 _080365C8:
 	adds r0, r7, #0
@@ -13159,7 +13159,7 @@ sub_08036680:
 	cmp r1, r0
 	beq _080366A2
 	adds r0, r1, #0
-	bl sub_080B03AA
+	bl Sfx_Stop
 _080366A2:
 	bl sub_080637B4
 	cmp r0, #0
@@ -14326,7 +14326,7 @@ _08036FCA:
 	asrs r4, r0, #8
 _08036FD2:
 	adds r0, r4, #0
-	bl sub_08002264
+	bl Abs
 	cmp r0, #0x17
 	bgt _08036FDE
 	movs r4, #0
@@ -14581,7 +14581,7 @@ _080371AC:
 	lsls r2, r2, #9
 	movs r0, #0xe
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, _080371E4 @ =0x03000440
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
@@ -14651,7 +14651,7 @@ _0803721C:
 	lsls r2, r2, #9
 	movs r0, #0xe
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, [r6, #0x14]
 	cmp r0, #1
 	bne _08037274
@@ -16109,7 +16109,7 @@ _08037D44:
 	lsls r2, r2, #9
 	movs r0, #0x88
 	movs r1, #0xa0
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, [sp, #0x54]
 	ldrh r0, [r0, #0x18]
 	subs r0, #0x16
@@ -16708,7 +16708,7 @@ _0803818C:
 	lsls r2, r2, #9
 	movs r0, #0x88
 	movs r1, #0xd2
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, _080381BC @ =0x03000440
 	ldr r0, [r0, #0x14]
 	cmp r0, #2
@@ -16979,7 +16979,7 @@ _08038360:
 	eors r1, r0
 	cmp r1, #0
 	blt _080383B2
-	bl sub_08002264
+	bl Abs
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	cmp r0, r1
@@ -17850,16 +17850,16 @@ _08038C7C:
 	lsls r5, r5, #1
 	adds r0, r0, r5
 	ldr r0, [r0]
-	bl sub_080B03AA
+	bl Sfx_Stop
 	movs r0, #0x90
 	lsls r0, r0, #2
 	ldr r1, [r4]
 	ldr r1, [r1, #0x2c]
 	lsls r1, r1, #8
-	bl sub_08002010
+	bl Divide
 	adds r1, r0, #0
 	lsls r0, r1, #7
-	bl sub_08002264
+	bl Abs
 	asrs r1, r0, #8
 	cmp r1, #0x63
 	bgt _08038CAA
@@ -17868,7 +17868,7 @@ _08038CAA:
 	movs r2, #0xdc
 	lsls r2, r2, #8
 	movs r0, #0x3e
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r1, [r4]
 	adds r1, r1, r5
 	str r0, [r1]
@@ -18636,7 +18636,7 @@ _08039414:
 	lsls r2, r2, #9
 	movs r0, #0x26
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r0, #1
 	mov r3, r8
 	strb r0, [r3, #6]
@@ -21695,7 +21695,7 @@ _0803ADEC:
 	.word 0x030002DC
 _0803ADF0:
 	movs r0, #7
-	bl sub_080AFEEC
+	bl Snd_RequestSong
 	bl sub_080867A8
 	bl sub_080B0428
 _0803ADFE:
@@ -21732,7 +21732,7 @@ _0803AE38:
 	lsls r2, r2, #9
 	movs r0, #0x53
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 _0803AE44:
 	ldr r0, [r6, #0x70]
 	cmp r0, #0
@@ -21761,7 +21761,7 @@ _0803AE68:
 	adds r7, r0, #0
 	cmp r7, #0
 	beq _0803AE98
-	bl sub_080B05F4
+	bl Snd_GetCurrentSong
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -22040,7 +22040,7 @@ _0803B0A0:
 	.word 0x030002DC
 _0803B0A4:
 	movs r0, #7
-	bl sub_080AFEEC
+	bl Snd_RequestSong
 	bl sub_080867A8
 	bl sub_080B0428
 _0803B0B2:
@@ -22069,7 +22069,7 @@ _0803B0D6:
 	lsls r2, r2, #9
 	movs r0, #0x53
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 _0803B0E8:
 	ldr r0, _0803B160 @ =0x030002DC
 	ldr r0, [r0]
@@ -22140,7 +22140,7 @@ _0803B170:
 _0803B174:
 	.word sub_080599BC+1
 _0803B178:
-	bl sub_080B05F4
+	bl Snd_GetCurrentSong
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -22325,7 +22325,7 @@ _0803B2E4:
 	.word 0x030002DC
 _0803B2E8:
 	movs r0, #7
-	bl sub_080AFEEC
+	bl Snd_RequestSong
 	bl sub_080867A8
 	bl sub_080B0428
 _0803B2F6:
@@ -22342,7 +22342,7 @@ _0803B2F6:
 	lsls r2, r2, #9
 	movs r0, #0x53
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 _0803B314:
 	ldr r0, _0803B34C @ =0x0000036D
 	add r0, sb
@@ -22457,7 +22457,7 @@ _0803B3EC:
 _0803B3F0:
 	.word sub_080599BC+1
 _0803B3F4:
-	bl sub_080B05F4
+	bl Snd_GetCurrentSong
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -22556,7 +22556,7 @@ _0803B492:
 	ldr r4, [r0, #4]
 	subs r4, r4, r2
 	movs r0, #0x28
-	bl sub_08002010
+	bl Divide
 	movs r1, #0xcb
 	lsls r1, r1, #2
 	adds r1, r1, r6
@@ -22564,7 +22564,7 @@ _0803B492:
 	str r0, [r1]
 	movs r0, #0x28
 	adds r1, r4, #0
-	bl sub_08002010
+	bl Divide
 	movs r3, #0xcc
 	lsls r3, r3, #2
 	adds r4, r6, r3
@@ -22863,14 +22863,14 @@ sub_0803B6F0:
 	subs r1, r1, r2
 	subs r4, r4, r0
 	movs r0, #0x18
-	bl sub_08002010
+	bl Divide
 	movs r2, #0xcb
 	lsls r2, r2, #2
 	adds r1, r6, r2
 	str r0, [r1]
 	movs r0, #0x18
 	adds r1, r4, #0
-	bl sub_08002010
+	bl Divide
 	movs r2, #0xcc
 	lsls r2, r2, #2
 	adds r1, r6, r2
@@ -23054,14 +23054,14 @@ _0803B886:
 	ldr r0, [r5, #4]
 	subs r4, r4, r0
 	movs r0, #0x18
-	bl sub_08002010
+	bl Divide
 	movs r2, #0xcb
 	lsls r2, r2, #2
 	adds r1, r6, r2
 	str r0, [r1]
 	movs r0, #0x18
 	adds r1, r4, #0
-	bl sub_08002010
+	bl Divide
 	movs r2, #0xcc
 	lsls r2, r2, #2
 	adds r1, r6, r2
@@ -23309,7 +23309,7 @@ sub_0803BAF0:
 	ldr r4, [r3, #4]
 	subs r4, r4, r2
 	movs r0, #0x28
-	bl sub_08002010
+	bl Divide
 	movs r2, #0xcb
 	lsls r2, r2, #2
 	adds r2, r2, r6
@@ -23317,7 +23317,7 @@ sub_0803BAF0:
 	str r0, [r2]
 	movs r0, #0x28
 	adds r1, r4, #0
-	bl sub_08002010
+	bl Divide
 	movs r3, #0xcc
 	lsls r3, r3, #2
 	adds r4, r6, r3
@@ -23887,21 +23887,21 @@ _0803BFC6:
 	ldr r0, _0803C028 @ =0x0000041C
 	adds r5, r6, r0
 	ldr r0, [r5]
-	bl sub_080B03AA
+	bl Sfx_Stop
 	movs r0, #0x1e
-	bl sub_08001F9C
+	bl RandomBelow
 	adds r4, r0, #0
 	adds r4, #0x28
 	movs r0, #0xc0
 	lsls r0, r0, #6
-	bl sub_08001F9C
+	bl RandomBelow
 	adds r2, r0, #0
 	movs r3, #0xe0
 	lsls r3, r3, #8
 	adds r2, r2, r3
 	movs r0, #0x1a
 	adds r1, r4, #0
-	bl sub_080B04AA
+	bl PlaySfx
 	str r0, [r5]
 _0803C002:
 	ldr r0, [r6, #0x5c]
@@ -24069,14 +24069,14 @@ sub_0803C12C:
 	adds r5, r0, #0
 	adds r4, r1, #0
 	ldr r0, [r4, #0x2c]
-	bl sub_08002264
+	bl Abs
 	adds r1, r0, #0
 	ldr r2, [r4, #0x30]
 	rsbs r0, r2, #0
 	cmp r0, r1
 	ble _0803C14A
 	adds r0, r2, #0
-	bl sub_08002264
+	bl Abs
 	adds r1, r0, #0
 _0803C14A:
 	movs r0, #0x5a
@@ -24348,7 +24348,7 @@ _0803C320:
 	bl sub_0803C71C
 _0803C328:
 	ldr r0, [r5, #0x2c]
-	bl sub_08002264
+	bl Abs
 	cmp r0, #0x1f
 	ble _0803C348
 	ldr r1, [r5, #0x5c]
@@ -24612,7 +24612,7 @@ _0803C50A:
 	lsls r2, r2, #9
 	movs r0, #0xa8
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 _0803C528:
 	ldr r1, [r4, #0x1c]
 	ldr r0, [r1, #0x20]
@@ -24627,7 +24627,7 @@ _0803C528:
 	lsls r2, r2, #9
 	movs r0, #0x55
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 _0803C546:
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r5, #0x5c]
@@ -24703,7 +24703,7 @@ _0803C5A0:
 	lsls r2, r2, #8
 	movs r0, #0x4c
 	movs r1, #0x14
-	bl sub_080B04AA
+	bl PlaySfx
 	adds r1, r5, #0
 	adds r1, #0x80
 	str r0, [r1]
@@ -24723,7 +24723,7 @@ _0803C5DE:
 	lsls r2, r2, #9
 	movs r0, #0x4d
 	movs r1, #0x3c
-	bl sub_080B04AA
+	bl PlaySfx
 	adds r1, r5, #0
 	adds r1, #0x80
 	str r0, [r1]
@@ -24744,7 +24744,7 @@ _0803C606:
 	lsls r2, r2, #9
 	movs r0, #0x4e
 	movs r1, #0x50
-	bl sub_080B04AA
+	bl PlaySfx
 	adds r1, r5, #0
 	adds r1, #0x80
 	str r0, [r1]
@@ -24926,7 +24926,7 @@ _0803C758:
 	adds r0, #0xff
 _0803C762:
 	asrs r0, r0, #8
-	bl sub_08002264
+	bl Abs
 	adds r2, r0, #0
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r4, #0x5c]
@@ -25525,7 +25525,7 @@ _0803CB94:
 	adds r0, #0xff
 _0803CB9E:
 	asrs r0, r0, #8
-	bl sub_08002264
+	bl Abs
 	adds r2, r0, #0
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r4, #0x5c]
@@ -26199,14 +26199,14 @@ _0803D06C:
 	bne _0803D0A4
 	movs r0, #0x80
 	lsls r0, r0, #6
-	bl sub_08001F9C
+	bl RandomBelow
 	adds r2, r0, #0
 	movs r0, #0xf0
 	lsls r0, r0, #8
 	adds r2, r2, r0
 	movs r0, #0xb
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 _0803D0A4:
 	movs r1, #0xe2
 	lsls r1, r1, #1
@@ -26590,14 +26590,14 @@ _0803D368:
 	lsls r0, r0, #3
 	str r0, [r6, #0x3c]
 	subs r1, r1, r2
-	bl sub_08002010
+	bl Divide
 	ldr r2, _0803D3DC @ =0x00000414
 	adds r1, r6, r2
 	adds r0, #0x20
 	str r0, [r1]
 	subs r4, r4, r5
 	adds r1, r4, #0
-	bl sub_08002010
+	bl Divide
 	str r0, [r6, #0x2c]
 	adds r0, r6, #0
 	adds r0, #0xb4
@@ -28050,12 +28050,12 @@ _0803DDEA:
 	adds r4, r5, #0
 	adds r4, #0xa8
 	ldr r0, [r4]
-	bl sub_080B03AA
+	bl Sfx_Stop
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x43
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	str r0, [r4]
 _0803DE3E:
 	adds r0, r5, #0
@@ -28559,7 +28559,7 @@ _0803E1D0:
 	asrs r0, r0, #3
 	subs r1, r1, r0
 	str r1, [r4, #0x2c]
-	bl sub_08002264
+	bl Abs
 	cmp r0, #1
 	bgt _0803E1E0
 	str r6, [r4, #0x2c]
@@ -28876,7 +28876,7 @@ _0803E440:
 	.word 0x030002DC
 _0803E444:
 	movs r0, #7
-	bl sub_080AFEEC
+	bl Snd_RequestSong
 	bl sub_080867A8
 	bl sub_080B0428
 _0803E452:
@@ -28884,7 +28884,7 @@ _0803E452:
 	lsls r2, r2, #9
 	movs r0, #0x53
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	ldr r0, [r4, #0x70]
 	cmp r0, #0
 	beq _0803E46C
@@ -28950,7 +28950,7 @@ _0803E4BE:
 	str r0, [r4, #0x2c]
 	str r0, [r4, #0x30]
 	str r0, [r4, #0x34]
-	bl sub_080B05F4
+	bl Snd_GetCurrentSong
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -29121,7 +29121,7 @@ _0803E600:
 _0803E61A:
 	movs r0, #0x55
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	b _0803E644
 _0803E624:
 	.word 0x0870B778
@@ -29183,7 +29183,7 @@ _0803E66C:
 	lsls r2, r2, #9
 	movs r0, #0x49
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	b _0803E6BA
 	.incbin "baserom_eu.gba", 0x3E6A2, 0x2
 _0803E6A4:
@@ -30722,7 +30722,7 @@ _0803F280:
 	lsls r2, r2, #9
 	movs r0, #0x74
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r3, #0x16
 	b _0803F2AA
 _0803F290:
@@ -30736,7 +30736,7 @@ _0803F298:
 	lsls r2, r2, #9
 	movs r0, #0x60
 	movs r1, #0x7f
-	bl sub_080B04AA
+	bl PlaySfx
 	movs r3, #0x18
 	b _0803F2AA
 _0803F2A8:
@@ -31684,7 +31684,7 @@ _0803F9B4:
 	cmp r0, #0
 	beq _0803FA7C
 	ldr r0, [r6, #0x2c]
-	bl sub_08002264
+	bl Abs
 	movs r1, #0xd8
 	lsls r1, r1, #1
 	cmp r0, r1

@@ -1625,4 +1625,4 @@ sub_080DF50C:
 
 	arm_func_start arm_080DF510
 arm_080DF510:
-	b _08015AF4
+	b Lfsr33Step
