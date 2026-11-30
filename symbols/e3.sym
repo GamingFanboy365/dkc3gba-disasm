@@ -5,6 +5,7 @@
 03000300 gFrameCount                     ; data
 03000304 gSoundVBlankDisabled            ; data
 03000308 gVBlankFlag                     ; data
+0300031C gCurrentRoom                    ; data. level-table index of the room being entered (US)
 03000320 gSoftResetDisabled              ; data
 030003AC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
 03000430 gKeysNew                        ; data. newly pressed this frame
@@ -59,6 +60,26 @@
 08006364 CellList_Query2                 ; same
 08006398 Room_BuildCellLists             
 08006624 Room_LoadType6                  ; record +0x0C -> type 6 region list
+08006708 Actor_SpawnFromPlacement        ; (placement entry: +2 class, +4 x, +6 y) -> actor (+0x14 = entry) or NULL
+08006AFC ActorPool_Alloc                 ; size from gActorClasses[class] +0x1A
+08006B38 ActorList_RemoveAndFree         
+08006B4C ActorList_Append                
+08006B6C ActorList_Remove                ; doubly linked: +0x60 next, +0x64 prev
+08006BA0 ActorSystem_Reset               ; gActorList = NULL
+08006BC4 UpdateAllActors                 ; walks gActorList; paused (0x030008A0): classes 10-13 only; freeze (0x030008B0): classes 1-2, 0x2F, 0x33-0x35, 0xAC only
+08006C8C DrawAllActors                   
+08006CAC DestroyAllActors                
+08006CCC Actor_Update                    ; flag 0x800 while class +0x10 (update) runs; deferred destroy (0x1000); returns actor->next
+08006D4C Actor_Draw                      ; 24.8 fixed-point world position -> screen
+08006DA8 Actor_Spawn                     ; (class, x, y): Actor_Alloc + class +0x0C (init) + Actor_IsValid
+08006DE4 Actor_Alloc                     
+08006E7C Actor_Destroy                   ; deferred (0x1000) while updating, else class +0x14 (destroy)
+08006F04 Actor_IsPlacementDone           ; placement entry flag 0x0008
+08006F1C Actor_MarkPlacementDone         ; sets placement flag 0x0008 (no respawn), clears 0x0010
+08006F38 Actor_IsValid                   ; still in gActorList and class <= 372
+08006F68 Actor_IsValidWithId             ; (actor, id at +0x0C)
+08006F88 FindActorByClass                
+08006FB0 FindNextActorByClass            
 0800FCFC LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 08014428 IsVramAddress                   
 08014D2C ResetBlendRegs                  ; BLDCNT/BLDALPHA/BLDY = 0
@@ -88,6 +109,16 @@
 08015A64 FixedMul16                      ; arm. (a * b) >> 16 via smull
 08017728 ResetVBlankCallback             ; gVBlankCallback = default (0x080161F1)
 080177A8 RunVBlankCallback               
+080247DC Arich_Init                      ; class 202 (only in Arich's Ambush)
+08024AF0 Arich_Update                    
+0802B824 Kaos_Update                     
+0802B8F0 Kaos_Destroy                    
+0802FFA4 Kroctopus_Update                
+0802FFE0 Kroctopus_Destroy               
+08069214 Kopter_Init                     ; class 91 (only Buzzer Barrage + Pot Hole Panic); update/destroy shared with 3 other classes
+08071564 KillerBees_Init                 ; class 169 (only in Riverside Race)
+080715EC KillerBees_Update               
+08071644 KillerBees_Destroy              
 0808A118 EnterWorldMapRoom               ; sets 0x0300031C, LoadBackground, loaders above
 08091524 EnterSwankysDash                ; game mode 7 [emulator]
 08092BC0 EnterCrankysDojo                ; game mode 8 [emulator]

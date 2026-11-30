@@ -941,7 +941,7 @@ sub_080207CC:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _08020806:
 	adds r0, r4, #0
 	adds r0, #0xf0
@@ -973,7 +973,7 @@ _0802082C:
 	cmp r0, #0
 	bne _08020850
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _0802088C
 	.incbin "baserom_jp.gba", 0x2084A, 0x2
 _0802084C:
@@ -1053,7 +1053,7 @@ _080208C8:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _080208DE:
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
@@ -1067,7 +1067,7 @@ _080208E4:
 	cmp r0, #0
 	bne _08020900
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _0802096A
 _080208FC:
 	.word 0xFFFFFDFF
@@ -1164,7 +1164,7 @@ sub_08020970:
 	ands r0, r1
 	str r0, [r5, #0x10]
 	adds r0, r5, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _080209B2:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
@@ -1263,7 +1263,7 @@ _08020A86:
 	cmp r0, #0
 	beq _08020A98
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08020A98:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -1403,7 +1403,7 @@ _08020BA8:
 	ldr r2, [r7, #4]
 	asrs r2, r2, #8
 	movs r0, #0x14
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r1, r0, #0
 	cmp r4, #0
 	beq _08020BE0
@@ -1424,9 +1424,9 @@ _08020BE0:
 	bl sub_080AA0F8
 _08020BE8:
 	adds r0, r7, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 	adds r0, r7, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08020BF4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -2074,10 +2074,10 @@ _0802118E:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _080211B0:
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _080211B6:
 	ldr r5, [r5, #0x18]
 	cmp r5, #0
@@ -2116,10 +2116,10 @@ _080211E2:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _080211FC:
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -2368,10 +2368,10 @@ _080213C0:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _080213DA:
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _08021432
 	.incbin "baserom_jp.gba", 0x213E2, 0x2
 _080213E4:
@@ -2456,7 +2456,7 @@ _0802146C:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _08021482:
 	ldr r0, [r4]
 	asrs r0, r0, #8
@@ -2492,10 +2492,10 @@ _080214B0:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _080214CA:
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _08021524
 	.incbin "baserom_jp.gba", 0x214D2, 0x2
 _080214D4:
@@ -2696,9 +2696,9 @@ _08021658:
 	cmp r0, #0
 	beq _08021678
 	adds r0, r7, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 	adds r0, r7, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _08021690
 	.incbin "baserom_jp.gba", 0x2166E, 0x2
 _08021670:
@@ -2713,9 +2713,9 @@ _08021678:
 	cmp r0, #0
 	beq _08021690
 	adds r0, r7, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 	adds r0, r7, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08021690:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -2799,10 +2799,10 @@ _0802170E:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _08021730:
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08021736:
 	ldr r5, [r5, #0x18]
 	cmp r5, #0
@@ -2820,10 +2820,10 @@ _0802173C:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _0802175A:
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _0802176E
 	.incbin "baserom_jp.gba", 0x21762, 0x2
 _08021764:
@@ -3079,7 +3079,7 @@ sub_08021950:
 	ldr r1, [r4, #4]
 	bl sub_0801D0A8
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _08021982
 _08021970:
 	ldr r0, _08021988 @ =0x08020971
@@ -3284,7 +3284,7 @@ sub_08021AC0:
 	movs r0, #0x12
 	adds r1, r2, #0
 	adds r2, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	ldr r1, _08021AE0 @ =0x08021AE5
 	str r1, [r0, #0x5c]
 	lsls r4, r4, #8
@@ -3352,7 +3352,7 @@ sub_08021B40:
 	adds r2, r1, #0
 	movs r0, #0x14
 	adds r1, r3, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	ldr r1, _08021B58 @ =0x0801CC35
 	str r1, [r0, #0x5c]
 	pop {r1}
@@ -3368,7 +3368,7 @@ sub_08021B5C:
 	adds r2, r1, #0
 	movs r0, #0x11
 	adds r1, r3, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	ldr r1, _08021B74 @ =0x0801FA55
 	str r1, [r0, #0x5c]
 	pop {r1}
@@ -3430,7 +3430,7 @@ sub_08021BCC:
 	adds r2, r1, #0
 	movs r0, #0xf
 	adds r1, r3, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	ldr r1, _08021BE4 @ =0x08020705
 	str r1, [r0, #0x5c]
 	pop {r1}
@@ -3488,7 +3488,7 @@ _08021C3C:
 	cmp r0, #0x40
 	bne _08021C4A
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08021C4A:
 	pop {r4, r5}
 	pop {r0}
@@ -4496,7 +4496,7 @@ sub_0802238C:
 	movs r1, #0x28
 	bl sub_080A67FC
 	adds r0, r6, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 	ldr r0, [r6, #0x1c]
 	str r5, [r0, #0x20]
 _080223EA:
@@ -4526,7 +4526,7 @@ _080223EA:
 	cmp r0, #0
 	bne _08022428
 	adds r0, r6, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08022428:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -4548,7 +4548,7 @@ sub_08022438:
 	movs r0, #0x64
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r4, r0, #0
 	cmp r6, #1
 	beq _08022480
@@ -4605,7 +4605,7 @@ _080224A4:
 	ldr r1, [r5, #4]
 	bl sub_0801D0A8
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _080224B8:
 	ldr r4, [r4, #0x18]
 	cmp r4, #0
@@ -4652,7 +4652,7 @@ _08022534:
 	ldr r1, [r5, #4]
 	bl sub_0801D0A8
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08022542:
 	movs r0, #0
 	str r0, [r4]
@@ -4730,7 +4730,7 @@ sub_080225C8:
 	ldr r1, [r5, #4]
 	bl sub_0801D0A8
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _080225E8:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x30
@@ -4763,7 +4763,7 @@ sub_08022618:
 	movs r0, #0x65
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r4, r0, #0
 	cmp r6, #1
 	beq _08022660
@@ -4825,7 +4825,7 @@ _08022692:
 	ldr r1, [r5, #4]
 	bl sub_0801D2EC
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	ldr r1, [r4, #0x10]
 	movs r0, #0xf
 	str r0, [r1, #0x14]
@@ -4876,7 +4876,7 @@ _08022724:
 	ldr r1, [r5, #4]
 	bl sub_0801D2EC
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08022732:
 	movs r0, #0
 	str r0, [r4]
@@ -4969,7 +4969,7 @@ sub_080227D8:
 	ldr r1, [r5, #4]
 	bl sub_0801D2EC
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _080227F8:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x30
@@ -4995,7 +4995,7 @@ _080227F8:
 	cmp r1, r0
 	bge _08022832
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08022832:
 	pop {r4, r5}
 	pop {r0}
@@ -5015,7 +5015,7 @@ sub_08022840:
 	movs r0, #0x66
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r4, r0, #0
 	cmp r6, #1
 	beq _08022888
@@ -5287,7 +5287,7 @@ sub_08022A58:
 	cmp r1, r0
 	bge _08022AA0
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08022AA0:
 	pop {r4, r5}
 	pop {r0}
@@ -5329,7 +5329,7 @@ sub_08022AB0:
 	adds r0, r4, #0
 	bl sub_08021B78
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _08022B00
 _08022AF8:
 	.word 0x030002DC
@@ -5366,7 +5366,7 @@ _08022B00:
 	adds r0, r4, #0
 	bl sub_08021BA0
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _08022B54
 	.incbin "baserom_jp.gba", 0x22B46, 0x2
 _08022B48:
@@ -5657,7 +5657,7 @@ sub_08022D58:
 	movs r0, #6
 	ldrsh r2, [r4, r0]
 	movs r0, #0x6a
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r5, r0, #0
 	ldrh r1, [r4]
 	movs r2, #1
@@ -5763,7 +5763,7 @@ sub_08022E28:
 	adds r5, r4, #0
 	adds r5, #0xd4
 	ldr r0, [r5]
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _08022E52
 	ldr r0, [r5]
@@ -5775,7 +5775,7 @@ sub_08022E28:
 	beq _08022E58
 _08022E52:
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08022E58:
 	pop {r4, r5}
 	pop {r0}
@@ -6039,7 +6039,7 @@ _08023032:
 	cmp r1, r0
 	blt _0802307E
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _0802307E
 	.incbin "baserom_jp.gba", 0x23066, 0x2
 _08023068:
@@ -6052,7 +6052,7 @@ _0802306C:
 	cmp r1, r0
 	bgt _0802307E
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802307E:
 	pop {r4}
 	pop {r0}
@@ -6106,7 +6106,7 @@ _080230C2:
 	cmp r0, #0
 	bne _080230F0
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _080230F0:
 	pop {r4, r5}
 	pop {r0}
@@ -7379,19 +7379,19 @@ _08023CA0:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #0x1f
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023CAC:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #0x1d
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023CB8:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #0x44
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023CC4:
 	movs r0, #0
@@ -7406,43 +7406,43 @@ _08023CD6:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #7
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023CE2:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #8
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023CEE:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #9
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023CFA:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #0xa
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023D06:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #0xb
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023D12:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #0xc
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023D1E:
 	asrs r1, r3, #8
 	asrs r2, r2, #8
 	movs r0, #0xd
-	bl sub_08007008
+	bl Actor_Spawn
 	b _08023D50
 _08023D2A:
 	asrs r0, r3, #8
@@ -7716,7 +7716,7 @@ _08023F24:
 	movs r1, #0
 	bl sub_080A67F4
 	adds r0, r5, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _08023F3E:
 	adds r1, r5, #4
 	adds r2, r5, #0
@@ -7805,7 +7805,7 @@ _08023FC8:
 	cmp r0, #0x1f
 	bhi _08023FF2
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08023FF2:
 	pop {r4}
 	pop {r0}
@@ -7813,8 +7813,8 @@ _08023FF2:
 _08023FF8:
 	.word 0xFFFFFF00
 
-	thumb_func_start sub_08023FFC
-sub_08023FFC:
+	thumb_func_start Arich_Init
+Arich_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8180,8 +8180,8 @@ _08024308:
 _0802430C:
 	.word 0x08024C15
 
-	thumb_func_start sub_08024310
-sub_08024310:
+	thumb_func_start Arich_Update
+Arich_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -8230,7 +8230,7 @@ _08024352:
 	ldr r0, _0802439C @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0x14
-	bl sub_080071E8
+	bl FindActorByClass
 	cmp r0, #0
 	bne _08024380
 	bl sub_08024570
@@ -8251,8 +8251,8 @@ _08024398:
 _0802439C:
 	.word 0x03000344
 
-	thumb_func_start sub_080243A0
-sub_080243A0:
+	thumb_func_start Arich_Destroy
+Arich_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -8448,7 +8448,7 @@ sub_0802450C:
 	ldr r0, _08024520 @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xca
-	bl sub_080071E8
+	bl FindActorByClass
 	bl sub_08024650
 	pop {r0}
 	bx r0
@@ -8461,7 +8461,7 @@ sub_08024524:
 	ldr r0, _08024534 @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xca
-	bl sub_080071E8
+	bl FindActorByClass
 	pop {r1}
 	bx r1
 _08024534:
@@ -8482,7 +8482,7 @@ sub_08024538:
 	asrs r1, r6, #8
 	asrs r2, r4, #8
 	movs r0, #0x14
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r5, r0, #0
 	adds r0, r6, #0
 	adds r1, r4, #0
@@ -8510,7 +8510,7 @@ sub_08024570:
 	asrs r2, r5, #8
 	movs r0, #0x14
 	movs r1, #0xd4
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r4, r0, #0
 	adds r0, r6, #0
 	adds r1, r5, #0
@@ -10838,7 +10838,7 @@ sub_08025768:
 	movs r0, #0xcb
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r5, r0, #0
 	adds r4, r5, #0
 	adds r4, #0xe0
@@ -10944,7 +10944,7 @@ sub_0802584C:
 	cmp r0, #0xd
 	bne _08025864
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08025864:
 	movs r0, #0
 	str r0, [r4, #0x7c]
@@ -11188,7 +11188,7 @@ sub_08025A20:
 	lsls r0, r0, #2
 	adds r4, r5, r0
 	ldr r0, [r4]
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _08025A44
 	ldr r0, [r4]
@@ -11334,7 +11334,7 @@ _08025AFE:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r1, r7, #0
 	adds r1, #0xa8
 	str r0, [r1]
@@ -11345,7 +11345,7 @@ _08025AFE:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r1, r7, #0
 	adds r1, #0xac
 	str r0, [r1]
@@ -11363,7 +11363,7 @@ _08025AFE:
 	asrs r1, r1, #8
 	ldr r2, [r7, #4]
 	asrs r2, r2, #8
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r1, r7, #0
 	adds r1, #0xc8
 	str r0, [r1]
@@ -11373,7 +11373,7 @@ _08025AFE:
 	asrs r1, r1, #8
 	ldr r2, [r7, #4]
 	asrs r2, r2, #8
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r1, r7, #0
 	adds r1, #0xcc
 	str r0, [r1]
@@ -11634,7 +11634,7 @@ sub_08025DA0:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _08025E46
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _08025DC4
 	adds r0, r5, #0
@@ -11655,7 +11655,7 @@ _08025DC8:
 	cmp r1, #0
 	beq _08025DF0
 	adds r0, r1, #0
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _08025DEC
 	adds r0, r5, #0
@@ -11780,7 +11780,7 @@ sub_08025EBC:
 	ldr r0, _08025ED4 @ =0x0000010B
 	ldr r1, _08025ED8 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	movs r1, #0
 	bl sub_08025F14
 	pop {r0}
@@ -12029,7 +12029,7 @@ sub_08026080:
 	ldr r0, _080260B8 @ =0x0000010B
 	ldr r1, _080260BC @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	adds r2, r0, #0
 	adds r1, r2, #0
 	adds r1, #0xb0
@@ -12089,7 +12089,7 @@ sub_080260EC:
 	movs r0, #0x5a
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r0, _0802612C @ =0x0300025C
+	ldr r0, _0802612C @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A8C94
@@ -12110,7 +12110,7 @@ sub_080260EC:
 	b _08026146
 	.incbin "baserom_jp.gba", 0x2612A, 0x2
 _0802612C:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08026130:
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
@@ -12318,7 +12318,7 @@ sub_0802629C:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r2, r5, #0
 	adds r2, #0xb0
 	str r0, [r2]
@@ -12343,7 +12343,7 @@ sub_0802629C:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r2, r5, #0
 	adds r2, #0xb8
 	str r0, [r2]
@@ -12417,7 +12417,7 @@ _0802634A:
 	asrs r2, r2, #8
 	subs r2, #0x1c
 	movs r0, #0x92
-	bl sub_08007008
+	bl Actor_Spawn
 	ldr r0, [r0, #0x1c]
 	strb r6, [r0, #1]
 	b _08026380
@@ -12784,7 +12784,7 @@ sub_08026640:
 	adds r5, r4, #0
 	adds r5, #0xc0
 	ldr r0, [r5]
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _08026660
 	ldr r0, [r5]
@@ -12807,7 +12807,7 @@ _08026660:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	subs r2, #0x50
-	bl sub_08007008
+	bl Actor_Spawn
 	str r0, [r5]
 	adds r1, r4, #0
 	adds r1, #0xc4
@@ -12847,7 +12847,7 @@ _080266B2:
 	adds r2, r2, r6
 	adds r2, #0x2b
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0x80
 	bl sub_0802716C
 	ldr r1, [r5]
@@ -12858,7 +12858,7 @@ _080266B2:
 	adds r2, r2, r6
 	adds r2, #0x43
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0x6b
 	bl sub_0802716C
 	ldr r1, [r5]
@@ -12869,7 +12869,7 @@ _080266B2:
 	adds r2, r2, r6
 	adds r2, #0x57
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0x55
 	bl sub_0802716C
 	ldr r1, [r5]
@@ -12879,7 +12879,7 @@ _080266B2:
 	adds r2, r2, r6
 	adds r2, #0x5c
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0x40
 	bl sub_0802716C
 	ldr r1, [r5]
@@ -12890,7 +12890,7 @@ _080266B2:
 	adds r2, r2, r6
 	adds r2, #0x57
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0x2b
 	bl sub_0802716C
 	ldr r1, [r5]
@@ -12901,7 +12901,7 @@ _080266B2:
 	adds r2, r2, r6
 	adds r2, #0x43
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0x15
 	bl sub_0802716C
 	ldr r1, [r5]
@@ -12912,7 +12912,7 @@ _080266B2:
 	adds r2, r2, r6
 	adds r2, #0x2b
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0
 	bl sub_0802716C
 	adds r0, r5, #0
@@ -13042,9 +13042,9 @@ _08026856:
 	bne _08026840
 _0802685C:
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	adds r0, r5, #0
 	adds r0, #0xd4
 	ldr r1, [r0]
@@ -13625,7 +13625,7 @@ sub_08026C7C:
 	movs r1, #0x7f
 	bl PlaySfx
 	adds r0, r4, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
 	adds r0, #0x80
 	bl sub_08007680
@@ -14161,7 +14161,7 @@ sub_08027078:
 	movs r1, #0x28
 	bl sub_080A67FC
 	adds r0, r5, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 _080270B4:
 	adds r4, r5, #0
 	adds r4, #0xc0
@@ -14187,7 +14187,7 @@ _080270B4:
 	cmp r0, #0
 	bne _080270EC
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _080270EC:
 	pop {r4, r5}
 	pop {r0}
@@ -14712,7 +14712,7 @@ sub_08027528:
 	ldr r0, _0802754C @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf4
-	bl sub_080071E8
+	bl FindActorByClass
 	adds r4, r0, #0
 	movs r1, #0
 	bl sub_080276E0
@@ -14805,7 +14805,7 @@ sub_080275D8:
 	ldr r0, _08027600 @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf4
-	bl sub_080071E8
+	bl FindActorByClass
 	adds r1, r0, #0
 	movs r2, #0xd0
 	lsls r2, r2, #1
@@ -14829,7 +14829,7 @@ sub_08027604:
 	ldr r0, _08027624 @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf4
-	bl sub_080071E8
+	bl FindActorByClass
 	movs r1, #0
 	adds r0, #0xf8
 	cmp r4, r0
@@ -14849,7 +14849,7 @@ sub_08027628:
 	ldr r0, _08027650 @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf4
-	bl sub_080071E8
+	bl FindActorByClass
 	movs r1, #0xfc
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -14875,7 +14875,7 @@ sub_08027658:
 	ldr r0, _08027684 @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf4
-	bl sub_080071E8
+	bl FindActorByClass
 	movs r1, #0xfc
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -15449,7 +15449,7 @@ _08027A98:
 	adds r2, #4
 	adds r1, r4, r2
 	ldr r1, [r1]
-	bl sub_080071C8
+	bl Actor_IsValidWithId
 	cmp r0, #0
 	beq _08027AB0
 	b _08027BCC
@@ -15462,7 +15462,7 @@ _08027AB0:
 	lsls r2, r2, #1
 	adds r1, r4, r2
 	ldr r1, [r1]
-	bl sub_080071C8
+	bl Actor_IsValidWithId
 	cmp r0, #0
 	beq _08027ACA
 	b _08027BCC
@@ -15545,7 +15545,7 @@ _08027B4C:
 	asrs r2, r2, #8
 	subs r2, #0x28
 	movs r0, #0xf5
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r2, #0xcc
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -15887,7 +15887,7 @@ sub_08027DEC:
 	ldr r0, _08027E6C @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf8
-	bl sub_080071E8
+	bl FindActorByClass
 	adds r0, #0x68
 	movs r5, #0xc0
 	lsls r5, r5, #3
@@ -16070,7 +16070,7 @@ sub_08027F80:
 	movs r0, #0x5a
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r0, _08027FB8 @ =0x0300025C
+	ldr r0, _08027FB8 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A8C94
@@ -16087,7 +16087,7 @@ sub_08027F80:
 	bl sub_080350F0
 	b _08027FD2
 _08027FB8:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08027FBC:
 	.word 0xFFFFFE00
 _08027FC0:
@@ -16326,10 +16326,10 @@ _08028188:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #0xf6
-	bl sub_08007008
+	bl Actor_Spawn
 	bl sub_080275D8
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _080281FE
 _080281C2:
 	adds r0, r5, #0
@@ -16355,7 +16355,7 @@ _080281CC:
 	ldr r1, [r5, #4]
 	bl sub_0801D130
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _080281F8:
 	ldr r4, [r4, #0x18]
 	cmp r4, #0
@@ -16598,7 +16598,7 @@ _080283FA:
 	ldr r0, _0802843C @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf4
-	bl sub_080071E8
+	bl FindActorByClass
 	ldr r0, [r0]
 	ldr r1, _08028440 @ =0xFFFFE800
 	adds r0, r0, r1
@@ -16985,7 +16985,7 @@ sub_08028680:
 	movs r1, #0x28
 	bl sub_080A67FC
 	adds r0, r6, #0
-	bl sub_0800717C
+	bl Actor_MarkPlacementDone
 	ldr r0, [r6, #0x1c]
 	str r5, [r0, #0x20]
 _08028702:
@@ -17015,7 +17015,7 @@ _08028702:
 	cmp r0, #0
 	bne _08028740
 	adds r0, r6, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _08028740:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -17029,7 +17029,7 @@ _0802874C:
 	thumb_func_start sub_08028750
 sub_08028750:
 	push {lr}
-	bl sub_080070DC
+	bl Actor_Destroy
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x2875A, 0x2
@@ -17721,7 +17721,7 @@ sub_08028CBC:
 	ldr r0, _08028CDC @ =0x0000013D
 	ldr r1, _08028CE0 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	movs r1, #0xa6
 	lsls r1, r1, #1
 	adds r2, r0, r1
@@ -20019,7 +20019,7 @@ sub_08029DAC:
 	ldr r0, _08029DBC @ =0x0000013D
 	ldr r1, _08029DC0 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	pop {r1}
 	bx r1
 _08029DBC:
@@ -20197,7 +20197,7 @@ sub_08029F10:
 	lsls r0, r0, #1
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _08029F4A
@@ -20230,7 +20230,7 @@ sub_08029F54:
 	ldr r0, _08029F94 @ =0x0000013F
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _08029F8C
@@ -20784,7 +20784,7 @@ sub_0802A380:
 	adds r0, #0xb8
 	ldr r1, [r0]
 	adds r0, r2, #0
-	bl sub_080071C8
+	bl Actor_IsValidWithId
 	movs r1, #0
 	cmp r0, #0
 	bne _0802A39A
@@ -21156,7 +21156,7 @@ _0802A674:
 	lsls r4, r4, #1
 	movs r0, #0xff
 	adds r2, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	ldr r0, [r7, #4]
 	asrs r0, r0, #8
 	subs r4, r4, r0
@@ -21371,9 +21371,9 @@ sub_0802A824:
 	movs r0, #0
 	bl sub_080A95D8
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802A844:
 	pop {r4, r5}
 	pop {r0}
@@ -21472,7 +21472,7 @@ sub_0802A8E8:
 	cmp r0, #0
 	beq _0802A90C
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _0802A914
 _0802A90C:
 	ldr r0, [r4, #0x1c]
@@ -21506,7 +21506,7 @@ sub_0802A930:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802A950
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _0802A94E
 	ldr r1, [r4]
@@ -21547,7 +21547,7 @@ sub_0802A958:
 	ldr r0, _0802A9A8 @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf9
-	bl sub_080071E8
+	bl FindActorByClass
 	movs r1, #0x84
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -21628,7 +21628,7 @@ _0802AA20:
 	cmp r0, #0
 	beq _0802AA32
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802AA32:
 	ldr r0, [r4, #0x1c]
 	ldrh r0, [r0, #6]
@@ -21692,7 +21692,7 @@ sub_0802AA98:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802AAB2
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	bne _0802AAB2
 	str r0, [r4]
@@ -21703,7 +21703,7 @@ _0802AAB2:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802AAC8
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	bne _0802AAC8
 	str r0, [r4]
@@ -21768,7 +21768,7 @@ sub_0802AB2C:
 	cmp r0, #0
 	beq _0802AB44
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802AB44:
 	pop {r4}
 	pop {r0}
@@ -21787,7 +21787,7 @@ sub_0802AB54:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802AB6C
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	bne _0802AB6C
 	str r0, [r4]
@@ -21881,7 +21881,7 @@ _0802AC04:
 	cmp r0, #0
 	beq _0802AC20
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802AC20:
 	pop {r4, r5}
 	pop {r0}
@@ -22041,7 +22041,7 @@ _0802AD16:
 	movs r1, #0x7e
 	strb r1, [r0]
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802AD6E:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -22189,7 +22189,7 @@ _0802AE72:
 	cmp r0, #0
 	bge _0802AE84
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802AE84:
 	pop {r4}
 	pop {r0}
@@ -22198,8 +22198,8 @@ _0802AE84:
 _0802AE8C:
 	.word 0xFFFFFF00
 
-	thumb_func_start sub_0802AE90
-sub_0802AE90:
+	thumb_func_start Kaos_Init
+Kaos_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r0, #0xed
@@ -22520,7 +22520,7 @@ _0802AFB2:
 	asrs r2, r2, #8
 	adds r2, #0x28
 	movs r0, #0xfa
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r1, r7, #0
 	adds r1, #0xf0
 	str r0, [r1]
@@ -22530,7 +22530,7 @@ _0802AFB2:
 	asrs r2, r2, #8
 	subs r2, #0x28
 	movs r0, #0xfb
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r1, r7, #0
 	adds r1, #0xf4
 	str r0, [r1]
@@ -22613,8 +22613,8 @@ _0802B1F8:
 _0802B208:
 	.word 0x0802B729
 
-	thumb_func_start sub_0802B20C
-sub_0802B20C:
+	thumb_func_start Kaos_Update
+Kaos_Update:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -22719,8 +22719,8 @@ _0802B2E2:
 	bx r0
 	.incbin "baserom_jp.gba", 0x2B2EA, 0x2
 
-	thumb_func_start sub_0802B2EC
-sub_0802B2EC:
+	thumb_func_start Kaos_Destroy
+Kaos_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -22767,7 +22767,7 @@ sub_0802B344:
 	ldr r0, _0802B3A8 @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf9
-	bl sub_080071E8
+	bl FindActorByClass
 	adds r4, r0, #0
 	bl sub_0802B430
 	cmp r0, #0
@@ -23041,7 +23041,7 @@ _0802B540:
 	movs r0, #0xfc
 	movs r2, #0x9c
 _0802B548:
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r1, r4, #0
 	adds r1, #0xfc
 	str r0, [r1]
@@ -23292,7 +23292,7 @@ sub_0802B708:
 	adds r4, r1, #0
 	adds r5, r2, #0
 	adds r0, r4, #0
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _0802B720
 	ldr r0, [r6, #4]
@@ -23686,7 +23686,7 @@ _0802B9EC:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0xfd
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r2, #0x80
 	lsls r2, r2, #1
 	b _0802BA14
@@ -23697,7 +23697,7 @@ _0802BA00:
 	asrs r2, r2, #8
 	subs r2, #0x28
 	movs r0, #0xfd
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r2, #0x82
 	lsls r2, r2, #1
 _0802BA14:
@@ -23726,7 +23726,7 @@ _0802BA34:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0xfe
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r2, #0x86
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -23743,7 +23743,7 @@ _0802BA56:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0xfe
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r2, #0x86
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -23805,7 +23805,7 @@ sub_0802BAD0:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802BAE6
-	bl sub_080070DC
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r4]
 _0802BAE6:
@@ -23815,7 +23815,7 @@ _0802BAE6:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802BAFA
-	bl sub_080070DC
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r4]
 _0802BAFA:
@@ -23825,7 +23825,7 @@ _0802BAFA:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802BB0E
-	bl sub_080070DC
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r4]
 _0802BB0E:
@@ -23835,7 +23835,7 @@ _0802BB0E:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802BB22
-	bl sub_080070DC
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r4]
 _0802BB22:
@@ -24236,7 +24236,7 @@ sub_0802BE18:
 	adds r4, r5, #0
 	adds r4, #0xf4
 	ldr r0, [r4]
-	bl sub_080070DC
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r4]
 	ldr r0, [r5, #0x1c]
@@ -24490,7 +24490,7 @@ _0802C004:
 	lsls r0, r0, #1
 	ldr r1, _0802C050 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	movs r1, #0x9a
 	lsls r1, r1, #1
 	adds r2, r0, r1
@@ -24596,7 +24596,7 @@ sub_0802C0C4:
 	adds r2, r2, r3
 	asrs r2, r2, #8
 	subs r2, #0x20
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r3, r0, #0
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -24690,7 +24690,7 @@ sub_0802C16C:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802C198
-	bl sub_080070DC
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r4]
 _0802C198:
@@ -24699,7 +24699,7 @@ _0802C198:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _0802C1AA
-	bl sub_080070DC
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r4]
 _0802C1AA:
@@ -24910,7 +24910,7 @@ _0802C302:
 	asrs r1, r1, #8
 	movs r2, #0x10
 	rsbs r2, r2, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	str r5, [r0, #0x68]
 	movs r2, #0x90
 	lsls r2, r2, #1
@@ -24945,10 +24945,10 @@ _0802C37E:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0802C39A
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802C39A:
 	adds r0, r5, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	bl sub_0802C824
 _0802C3A4:
 	pop {r4, r5}
@@ -25467,7 +25467,7 @@ _0802C796:
 	ldr r0, [r2]
 	bl sub_0801D0A8
 	ldr r0, [r4]
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802C7D0:
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
@@ -25503,7 +25503,7 @@ sub_0802C7F0:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	ldr r0, [r0]
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802C81A:
 	bl sub_0802E85C
 	pop {r4}
@@ -25517,7 +25517,7 @@ sub_0802C824:
 	lsls r0, r0, #1
 	ldr r1, _0802C868 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	adds r4, r0, #0
 	movs r1, #0xd4
 	lsls r1, r1, #1
@@ -25720,7 +25720,7 @@ sub_0802C998:
 	movs r2, #0x14
 	rsbs r2, r2, #0
 	movs r0, #0x14
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r2, #0x96
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -25746,7 +25746,7 @@ sub_0802C9C8:
 	lsls r2, r2, #1
 	adds r1, r4, r2
 	ldr r1, [r1]
-	bl sub_080071C8
+	bl Actor_IsValidWithId
 	cmp r0, #0
 	bne _0802CA2C
 	movs r0, #0xe6
@@ -25802,7 +25802,7 @@ sub_0802CA34:
 	lsls r0, r0, #1
 	adds r4, r5, r0
 	ldr r0, [r4]
-	bl sub_08007198
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _0802CA5C
 	ldr r0, [r4]
@@ -25985,7 +25985,7 @@ sub_0802CB98:
 	lsls r0, r0, #1
 	adds r4, r4, r0
 	ldr r0, [r4]
-	bl sub_080070DC
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r4]
 _0802CBB4:
@@ -26010,7 +26010,7 @@ sub_0802CBBC:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _0802CC08
-	ldr r0, _0802CC00 @ =0x0300025C
+	ldr r0, _0802CC00 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A8C94
@@ -26027,7 +26027,7 @@ sub_0802CBBC:
 	b _0802CC18
 	.incbin "baserom_jp.gba", 0x2CBFE, 0x2
 _0802CC00:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0802CC04:
 	.word 0xFFFFFE00
 _0802CC08:
@@ -26064,7 +26064,7 @@ sub_0802CC38:
 	lsls r0, r0, #1
 	ldr r1, _0802CC60 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	adds r4, r0, #0
 	bl sub_0802CA34
 	cmp r0, #0
@@ -26211,8 +26211,8 @@ sub_0802CD48:
 	ldr r0, _0802CD5C @ =0x00000131
 	ldr r1, _0802CD60 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
-	bl sub_080070DC
+	bl FindActorByClass
+	bl Actor_Destroy
 	pop {r0}
 	bx r0
 _0802CD5C:
@@ -26249,7 +26249,7 @@ sub_0802CD80:
 	ldr r0, _0802CDCC @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0xf9
-	bl sub_080071E8
+	bl FindActorByClass
 	movs r2, #0x94
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -27050,7 +27050,7 @@ _0802D3B8:
 	movs r2, #0x28
 	rsbs r2, r2, #0
 	movs r1, #0xdc
-	bl sub_08007008
+	bl Actor_Spawn
 _0802D3E6:
 	movs r0, #3
 _0802D3E8:
@@ -27124,7 +27124,7 @@ sub_0802D43C:
 	ldr r0, _0802D4A4 @ =0x00000131
 	ldr r1, _0802D4A8 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	bl sub_0802FAA4
 _0802D46E:
 	adds r0, r6, #0
@@ -27245,10 +27245,10 @@ _0802D55E:
 	ldr r0, _0802D5C8 @ =0x0000012F
 	ldr r1, _0802D5CC @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	cmp r0, #0
 	beq _0802D582
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802D582:
 	bl sub_0802B430
 	cmp r0, #0
@@ -28341,7 +28341,7 @@ _0802DDCE:
 	ldr r1, [r1, #0xc]
 	adds r1, #0x28
 	movs r2, #0x74
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #0xf8
@@ -28385,7 +28385,7 @@ _0802DE0C:
 	ldr r1, [r1, #0xc]
 	adds r1, #0x50
 	movs r2, #0x74
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #0xf8
@@ -28640,7 +28640,7 @@ sub_0802E030:
 	ldr r0, _0802E078 @ =0x00000105
 	ldr r1, _0802E07C @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	str r0, [r4]
 _0802E04C:
 	ldr r1, [r4]
@@ -29942,7 +29942,7 @@ _0802EA14:
 	cmp r1, r0
 	bne _0802EA3A
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _0802EA3C
 _0802EA3A:
 	movs r5, #1
@@ -30025,7 +30025,7 @@ sub_0802EAB8:
 	movs r2, #0x14
 	rsbs r2, r2, #0
 	adds r1, r3, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r4, r0, #0
 	movs r2, #0xc0
 	lsls r2, r2, #1
@@ -30431,7 +30431,7 @@ sub_0802EDB0:
 	ldr r0, _0802EDDC @ =0x00000109
 	movs r1, #0xbe
 	movs r2, #0
-	bl sub_08007008
+	bl Actor_Spawn
 _0802EDD2:
 	movs r0, #0
 	str r0, [r4]
@@ -30663,7 +30663,7 @@ sub_0802EF78:
 	cmp r0, #0
 	beq _0802EFB0
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _0802EFBC
 _0802EFB0:
 	adds r0, r4, #0
@@ -30957,7 +30957,7 @@ sub_0802F1B8:
 	cmp r1, r0
 	bgt _0802F1DA
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802F1DA:
 	ldr r1, [r4]
 	ldr r0, _0802F1E8 @ =0x00012DFF
@@ -30974,7 +30974,7 @@ _0802F1EC:
 	cmp r1, r0
 	ble _0802F1FA
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802F1FA:
 	ldr r1, [r4]
 	movs r0, #0xa0
@@ -31041,7 +31041,7 @@ _0802F25C:
 	cmp r0, #0
 	bne _0802F280
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 	b _0802F284
 	.incbin "baserom_jp.gba", 0x2F27A, 0x2
 _0802F27C:
@@ -31229,7 +31229,7 @@ sub_0802F3D0:
 	ldr r2, [r0, #0x68]
 	ldr r1, [r0, #0x6c]
 	adds r0, r2, #0
-	bl sub_080071C8
+	bl Actor_IsValidWithId
 	pop {r1}
 	bx r1
 
@@ -31239,7 +31239,7 @@ sub_0802F3E0:
 	ldr r2, [r0, #0x70]
 	ldr r1, [r0, #0x74]
 	adds r0, r2, #0
-	bl sub_080071C8
+	bl Actor_IsValidWithId
 	pop {r1}
 	bx r1
 
@@ -31358,7 +31358,7 @@ _0802F498:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	subs r2, #0x10
-	bl sub_08007008
+	bl Actor_Spawn
 	adds r1, r4, #0
 	adds r1, #0x8a
 	ldrb r1, [r1]
@@ -31446,7 +31446,7 @@ sub_0802F540:
 	lsls r0, r0, #1
 	movs r1, #0xc0
 	movs r2, #0x2d
-	bl sub_08007008
+	bl Actor_Spawn
 	str r0, [r4, #0x68]
 	ldr r0, [r0, #0xc]
 	str r0, [r4, #0x6c]
@@ -31478,7 +31478,7 @@ _0802F590:
 	cmp r0, #0
 	beq _0802F5A0
 	ldr r0, [r4, #0x68]
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802F5A0:
 	ldr r0, _0802F5A8 @ =0x0802F5B9
 	str r0, [r4, #0x5c]
@@ -31560,7 +31560,7 @@ sub_0802F604:
 	lsls r0, r0, #1
 	movs r1, #0x1e
 	movs r2, #0x7c
-	bl sub_08007008
+	bl Actor_Spawn
 	str r0, [r4, #0x78]
 	movs r1, #0x80
 	lsls r1, r1, #1
@@ -31572,7 +31572,7 @@ _0802F638:
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	movs r2, #0x7c
-	bl sub_08007008
+	bl Actor_Spawn
 	str r0, [r4, #0x78]
 	ldr r1, _0802F678 @ =0xFFFFFF00
 	bl sub_0802F134
@@ -31590,7 +31590,7 @@ _0802F65E:
 _0802F660:
 	ldr r0, [r4, #0x78]
 	ldr r1, [r4, #0x7c]
-	bl sub_080071C8
+	bl Actor_IsValidWithId
 	cmp r0, #0
 	bne _0802F670
 	ldr r0, _0802F67C @ =0x0802F681
@@ -32094,7 +32094,7 @@ sub_0802FA40:
 	lsls r0, r0, #1
 	ldr r1, _0802FA5C @ =0x03000344
 	ldr r1, [r1]
-	bl sub_080071E8
+	bl FindActorByClass
 	ldr r1, [r0, #0x10]
 	movs r2, #0x41
 	rsbs r2, r2, #0
@@ -32173,7 +32173,7 @@ _0802FAD0:
 	cmp r0, #0
 	beq _0802FAE2
 	adds r0, r4, #0
-	bl sub_080070DC
+	bl Actor_Destroy
 _0802FAE2:
 	pop {r4}
 	pop {r0}
@@ -32647,8 +32647,8 @@ _0802FE0C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802FE40
-sub_0802FE40:
+	thumb_func_start Kroctopus_Init
+Kroctopus_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -32716,7 +32716,7 @@ sub_0802FE40:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0x84
 	lsls r1, r1, #1
 	adds r6, r7, r1
@@ -32727,7 +32727,7 @@ sub_0802FE40:
 	asrs r2, r2, #8
 	subs r2, #0x34
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0x86
 	lsls r1, r1, #1
 	adds r5, r7, r1
@@ -32739,7 +32739,7 @@ sub_0802FE40:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	adds r0, r4, #0
-	bl sub_08007008
+	bl Actor_Spawn
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r3, r7, r1
@@ -32828,8 +32828,8 @@ sub_0802FFAC:
 	str r1, [r0]
 	bx lr
 
-	thumb_func_start sub_0802FFB4
-sub_0802FFB4:
+	thumb_func_start Kroctopus_Update
+Kroctopus_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x5c]
@@ -32856,8 +32856,8 @@ _0802FFC8:
 _0802FFEC:
 	.word sub_08030A04+1
 
-	thumb_func_start sub_0802FFF0
-sub_0802FFF0:
+	thumb_func_start Kroctopus_Destroy
+Kroctopus_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0

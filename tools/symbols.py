@@ -19,7 +19,7 @@ import os
 import re
 import sys
 
-from common import REPO_ROOT, ROM_BASE, VERSIONS, load
+from common import REPO_ROOT, ROM_BASE, VERSIONS, load, u32
 from funcmatch import bl_targets
 
 SYMDIR = os.path.join(REPO_ROOT, "symbols")
@@ -283,6 +283,34 @@ def port_data(src, dst):
     print("%s -> %s: %d data symbols added via literal pools" % (src, dst, len(added)))
 
 
+def port_classes(src, dst):
+    """Port actor callbacks through gActorClasses: class N slot (init/update/destroy) in src -> same in dst.
+    Only when both tables have the same number of classes."""
+    from actors import class_table
+    ds, dd = load(src), load(dst)
+    cs, ns = class_table(ds)
+    cd, nd = class_table(dd)
+    if ns != nd:
+        print("%s -> %s: class tables differ (%d vs %d classes), skipped" % (src, dst, ns, nd))
+        return
+    s_syms = {a: (n, c) for a, n, c in read_syms(src)}
+    d_syms = read_syms(dst)
+    have_n = {n for _, n, _ in d_syms}
+    have_a = {a for a, _, _ in d_syms}
+    added = []
+    for i in range(ns):
+        for k in (0x0C, 0x10, 0x14):
+            fs = u32(ds, cs + i * 28 + k) & ~1
+            fd = u32(dd, cd + i * 28 + k) & ~1
+            if fs in s_syms and fd and s_syms[fs][0] not in have_n and fd not in have_a:
+                added.append((fd, s_syms[fs][0], s_syms[fs][1]))
+                have_n.add(s_syms[fs][0])
+                have_a.add(fd)
+    write_syms(dst, d_syms + added, "# %s symbols, ported from %s by tools/symbols.py (edit freely).\n"
+               "# Format: <address> <name> [; comment]\n" % (LABELS[dst], src))
+    print("%s -> %s: %d actor callbacks added via gActorClasses" % (src, dst, len(added)))
+
+
 def progress():
     """Code decoded: share of the code area the generated asm decodes as instructions/literals
     (asm/<ver>/stats.json). Functions named: symbols/<ver>.sym out of all functions gen_asm found."""
@@ -316,6 +344,7 @@ if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "port":
         port(sys.argv[2], sys.argv[3])
         propagate(sys.argv[2], sys.argv[3])
+        port_classes(sys.argv[2], sys.argv[3])
         port_data(sys.argv[2], sys.argv[3])
     elif len(sys.argv) >= 2 and sys.argv[1] == "progress":
         progress()

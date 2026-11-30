@@ -75,7 +75,7 @@ _080DEEF4:
 	movs r0, #1
 	movs r1, #0
 	bl sub_08002E9C
-	ldr r0, _080DEF10 @ =0x0300025C
+	ldr r0, _080DEF10 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A9DDC
@@ -85,7 +85,7 @@ _080DEEF4:
 	b _080DEF36
 	.incbin "baserom_jp.gba", 0xDEF0E, 0x2
 _080DEF10:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080DEF14:
 	movs r0, #1
 	movs r1, #0

@@ -57,7 +57,7 @@ _080D7434:
 	movs r0, #1
 	movs r1, #0
 	bl sub_08002C64
-	ldr r0, _080D7450 @ =0x0300031C
+	ldr r0, _080D7450 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A25B0
@@ -67,7 +67,7 @@ _080D7434:
 	b _080D7472
 	.incbin "baserom_e3.gba", 0xD744E, 0x2
 _080D7450:
-	.word 0x0300031C
+	.word gCurrentRoom
 _080D7454:
 	movs r0, #1
 	movs r1, #0

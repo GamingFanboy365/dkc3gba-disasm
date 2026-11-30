@@ -11620,8 +11620,8 @@ _080068E0:
 _080068E4:
 	.word 0x03000E30
 
-	thumb_func_start sub_080068E8
-sub_080068E8:
+	thumb_func_start Actor_SpawnFromPlacement
+Actor_SpawnFromPlacement:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #2
@@ -11630,7 +11630,7 @@ sub_080068E8:
 	ldrsh r1, [r4, r2]
 	movs r3, #6
 	ldrsh r2, [r4, r3]
-	bl sub_08006FC4
+	bl Actor_Alloc
 	adds r5, r0, #0
 	str r4, [r5, #0x14]
 	ldr r2, _0800692C @ =0x08712214
@@ -11645,7 +11645,7 @@ sub_080068E8:
 	adds r0, r5, #0
 	bl CallViaR1
 	adds r0, r5, #0
-	bl sub_08007118
+	bl Actor_IsValid
 	cmp r0, #0
 	bne _08006924
 	movs r5, #0
@@ -11675,7 +11675,7 @@ sub_08006934:
 sub_08006944:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080068E8
+	bl Actor_SpawnFromPlacement
 	adds r2, r0, #0
 	cmp r2, #0
 	beq _0800696C
@@ -11937,7 +11937,7 @@ sub_08006B1C:
 	ldr r1, _08006B30 @ =0x0000FFEF
 	ands r1, r2
 	strh r1, [r3]
-	bl sub_0800705C
+	bl Actor_Destroy
 	pop {r0}
 	bx r0
 _08006B30:
@@ -12102,7 +12102,7 @@ _08006C54:
 	cmp r0, #0
 	bne _08006C6E
 	adds r0, r6, #0
-	bl sub_0800705C
+	bl Actor_Destroy
 _08006C6E:
 	adds r6, r5, #0
 	cmp r6, #0
@@ -12157,8 +12157,8 @@ _08006CBE:
 	bx r1
 	.incbin "baserom_eu.gba", 0x6CC2, 0x1A
 
-	thumb_func_start sub_08006CDC
-sub_08006CDC:
+	thumb_func_start ActorPool_Alloc
+ActorPool_Alloc:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -12180,7 +12180,7 @@ sub_08006CDC:
 	strh r5, [r4, #0x18]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_08006D2C
+	bl ActorList_Append
 _08006D0C:
 	adds r0, r4, #0
 	pop {r4, r5, r6}
@@ -12189,19 +12189,19 @@ _08006D0C:
 _08006D14:
 	.word 0x08712214
 
-	thumb_func_start sub_08006D18
-sub_08006D18:
+	thumb_func_start ActorList_RemoveAndFree
+ActorList_RemoveAndFree:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08006D4C
+	bl ActorList_Remove
 	adds r0, r4, #0
 	bl Free
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08006D2C
-sub_08006D2C:
+	thumb_func_start ActorList_Append
+ActorList_Append:
 	push {lr}
 	ldr r2, [r0]
 	cmp r2, #0
@@ -12223,8 +12223,8 @@ _08006D46:
 	bx r0
 	.incbin "baserom_eu.gba", 0x6D4A, 0x2
 
-	thumb_func_start sub_08006D4C
-sub_08006D4C:
+	thumb_func_start ActorList_Remove
+ActorList_Remove:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -12255,8 +12255,8 @@ _08006D74:
 	bx r0
 	.incbin "baserom_eu.gba", 0x6D7E, 0x2
 
-	thumb_func_start sub_08006D80
-sub_08006D80:
+	thumb_func_start ActorSystem_Reset
+ActorSystem_Reset:
 	push {lr}
 	ldr r1, _08006D98 @ =0x0300023C
 	strh r0, [r1]
@@ -12275,8 +12275,8 @@ _08006D9C:
 _08006DA0:
 	.word 0x03000390
 
-	thumb_func_start sub_08006DA4
-sub_08006DA4:
+	thumb_func_start UpdateAllActors
+UpdateAllActors:
 	push {r4, lr}
 	ldr r0, _08006DCC @ =0x030008B0
 	ldrb r0, [r0]
@@ -12311,7 +12311,7 @@ _08006DD4:
 	bne _08006DE6
 _08006DE0:
 	adds r0, r4, #0
-	bl sub_08006EAC
+	bl Actor_Update
 _08006DE6:
 	ldr r4, [r4, #0x60]
 	cmp r4, #0
@@ -12328,7 +12328,7 @@ _08006DEE:
 	beq _08006E34
 _08006DFE:
 	adds r0, r4, #0
-	bl sub_08006EAC
+	bl Actor_Update
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08006DFE
@@ -12350,7 +12350,7 @@ _08006E1C:
 	cmp r0, #0xa
 	blt _08006E2E
 	adds r0, r4, #0
-	bl sub_08006EAC
+	bl Actor_Update
 _08006E2E:
 	ldr r4, [r4, #0x60]
 	cmp r4, #0
@@ -12365,8 +12365,8 @@ _08006E40:
 	.word 0x03000344
 	.incbin "baserom_eu.gba", 0x6E44, 0x28
 
-	thumb_func_start sub_08006E6C
-sub_08006E6C:
+	thumb_func_start DrawAllActors
+DrawAllActors:
 	push {r4, lr}
 	ldr r0, _08006E88 @ =0x03000344
 	ldr r4, [r0]
@@ -12374,7 +12374,7 @@ sub_08006E6C:
 	beq _08006E82
 _08006E76:
 	adds r0, r4, #0
-	bl sub_08006F2C
+	bl Actor_Draw
 	ldr r4, [r4, #0x60]
 	cmp r4, #0
 	bne _08006E76
@@ -12385,8 +12385,8 @@ _08006E82:
 _08006E88:
 	.word 0x03000344
 
-	thumb_func_start sub_08006E8C
-sub_08006E8C:
+	thumb_func_start DestroyAllActors
+DestroyAllActors:
 	push {r4, lr}
 	ldr r0, _08006EA8 @ =0x03000344
 	ldr r0, [r0]
@@ -12394,7 +12394,7 @@ sub_08006E8C:
 	beq _08006EA2
 _08006E96:
 	ldr r4, [r0, #0x60]
-	bl sub_0800705C
+	bl Actor_Destroy
 	adds r0, r4, #0
 	cmp r0, #0
 	bne _08006E96
@@ -12405,8 +12405,8 @@ _08006EA2:
 _08006EA8:
 	.word 0x03000344
 
-	thumb_func_start sub_08006EAC
-sub_08006EAC:
+	thumb_func_start Actor_Update
+Actor_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -12436,7 +12436,7 @@ sub_08006EAC:
 	cmp r0, #0
 	beq _08006EEC
 	adds r0, r4, #0
-	bl sub_0800705C
+	bl Actor_Destroy
 _08006EEC:
 	adds r0, r5, #0
 	pop {r4, r5}
@@ -12474,8 +12474,8 @@ _08006F1A:
 _08006F28:
 	.word 0xFFFFFBFF
 
-	thumb_func_start sub_08006F2C
-sub_08006F2C:
+	thumb_func_start Actor_Draw
+Actor_Draw:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12525,10 +12525,10 @@ _08006F78:
 _08006F84:
 	.word 0x030002DC
 
-	thumb_func_start sub_08006F88
-sub_08006F88:
+	thumb_func_start Actor_Spawn
+Actor_Spawn:
 	push {r4, lr}
-	bl sub_08006FC4
+	bl Actor_Alloc
 	adds r4, r0, #0
 	movs r0, #0
 	str r0, [r4, #0x14]
@@ -12544,7 +12544,7 @@ sub_08006F88:
 	adds r0, r4, #0
 	bl CallViaR1
 	adds r0, r4, #0
-	bl sub_08007118
+	bl Actor_IsValid
 	cmp r0, #0
 	bne _08006FB8
 	movs r4, #0
@@ -12556,8 +12556,8 @@ _08006FB8:
 _08006FC0:
 	.word 0x08712214
 
-	thumb_func_start sub_08006FC4
-sub_08006FC4:
+	thumb_func_start Actor_Alloc
+Actor_Alloc:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12568,14 +12568,14 @@ sub_08006FC4:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #4
-	bl sub_08006CDC
+	bl ActorPool_Alloc
 	adds r5, r0, #0
 	cmp r5, #0
 	bne _08006FEE
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_08006CDC
+	bl ActorPool_Alloc
 	adds r5, r0, #0
 _08006FEE:
 	movs r6, #0
@@ -12634,8 +12634,8 @@ _08007054:
 _08007058:
 	.word 0x03000390
 
-	thumb_func_start sub_0800705C
-sub_0800705C:
+	thumb_func_start Actor_Destroy
+Actor_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x10]
@@ -12688,7 +12688,7 @@ _080070A2:
 	str r0, [r4, #0xc]
 	ldr r0, _080070DC @ =0x03000344
 	adds r1, r4, #0
-	bl sub_08006D18
+	bl ActorList_RemoveAndFree
 	ldr r1, _080070E0 @ =0x03000390
 	ldrh r0, [r1]
 	subs r0, #1
@@ -12704,8 +12704,8 @@ _080070DC:
 _080070E0:
 	.word 0x03000390
 
-	thumb_func_start sub_080070E4
-sub_080070E4:
+	thumb_func_start Actor_IsPlacementDone
+Actor_IsPlacementDone:
 	push {lr}
 	ldr r0, [r0, #0x14]
 	ldrh r1, [r0]
@@ -12721,8 +12721,8 @@ _080070F8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080070FC
-sub_080070FC:
+	thumb_func_start Actor_MarkPlacementDone
+Actor_MarkPlacementDone:
 	push {lr}
 	ldr r2, [r0, #0x14]
 	cmp r2, #0
@@ -12739,8 +12739,8 @@ _08007110:
 _08007114:
 	.word 0x0000FFEF
 
-	thumb_func_start sub_08007118
-sub_08007118:
+	thumb_func_start Actor_IsValid
+Actor_IsValid:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _08007138 @ =0x03000344
@@ -12770,13 +12770,13 @@ _08007144:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08007148
-sub_08007148:
+	thumb_func_start Actor_IsValidWithId
+Actor_IsValidWithId:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r6, #0
-	bl sub_08007118
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _08007160
 	ldr r0, [r4, #0xc]
@@ -12789,8 +12789,8 @@ _08007160:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08007168
-sub_08007168:
+	thumb_func_start FindActorByClass
+FindActorByClass:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -12816,8 +12816,8 @@ _0800718A:
 	bx r1
 	.incbin "baserom_eu.gba", 0x718E, 0x2
 
-	thumb_func_start sub_08007190
-sub_08007190:
+	thumb_func_start FindNextActorByClass
+FindNextActorByClass:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10

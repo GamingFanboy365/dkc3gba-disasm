@@ -483,7 +483,7 @@ _080A039A:
 	lsrs r3, r2, #0x1f
 	adds r2, r2, r3
 	asrs r2, r2, #1
-	bl sub_08006F88
+	bl Actor_Spawn
 	adds r4, r5, #0
 	adds r4, #0x94
 	str r0, [r4]
@@ -1339,7 +1339,7 @@ _080A0AAC:
 	lsls r0, r0, #1
 	movs r1, #0x32
 	movs r2, #0x6e
-	bl sub_08006F88
+	bl Actor_Spawn
 	adds r4, r0, #0
 	movs r0, #0x8a
 	str r0, [sp]
@@ -2350,7 +2350,7 @@ _080A12E0:
 	lsls r0, r0, #1
 	ldr r1, _080A1324 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_08007168
+	bl FindActorByClass
 	adds r4, r0, #0
 	movs r0, #6
 	bl sub_080AB91C
@@ -2998,7 +2998,7 @@ _080A17A6:
 	lsrs r3, r2, #0x1f
 	adds r2, r2, r3
 	asrs r2, r2, #1
-	bl sub_08006F88
+	bl Actor_Spawn
 	str r0, [r5, #0x60]
 	movs r1, #0x78
 	str r1, [sp]
@@ -4037,7 +4037,7 @@ _080A2008:
 	ldr r1, [r0]
 	movs r0, #0xe2
 _080A200E:
-	bl sub_08007168
+	bl FindActorByClass
 	adds r1, r0, #0
 _080A2014:
 	adds r0, r1, #0
@@ -4129,9 +4129,9 @@ _080A20A2:
 	b _080A20D8
 _080A20AC:
 	adds r0, r4, #0
-	bl sub_080070FC
+	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_0800705C
+	bl Actor_Destroy
 	b _080A20D8
 _080A20BA:
 	movs r0, #3
@@ -4142,9 +4142,9 @@ _080A20BA:
 	cmp r0, #0x2e
 	beq _080A20D8
 	adds r0, r4, #0
-	bl sub_080070FC
+	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_0800705C
+	bl Actor_Destroy
 _080A20D8:
 	pop {r4}
 	pop {r0}
@@ -4262,7 +4262,7 @@ _080A2186:
 	movs r0, #0x8d
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006F88
+	bl Actor_Spawn
 	adds r4, r0, #0
 	movs r0, #0x8c
 	str r0, [sp]
@@ -4809,7 +4809,7 @@ sub_080A2634:
 	asrs r0, r0, #0x10
 	ldr r1, _080A2660 @ =0x03000344
 	ldr r1, [r1]
-	bl sub_08007168
+	bl FindActorByClass
 	b _080A2666
 	.incbin "baserom_eu.gba", 0xA265A, 0x2
 _080A265C:
@@ -5293,7 +5293,7 @@ _080A2A54:
 	bl CallViaR0
 	str r0, [r7, #0x14]
 	ldr r1, _080A2AA4 @ =0x03000234
-	ldr r0, _080A2AA8 @ =0x0300025C
+	ldr r0, _080A2AA8 @ =gCurrentRoom
 	ldrh r0, [r0]
 	strh r0, [r1]
 	add sp, #8
@@ -5306,7 +5306,7 @@ _080A2AA0:
 _080A2AA4:
 	.word 0x03000234
 _080A2AA8:
-	.word 0x0300025C
+	.word gCurrentRoom
 
 	thumb_func_start sub_080A2AAC
 sub_080A2AAC:
@@ -7961,7 +7961,7 @@ _080A3E1E:
 	movs r0, #0xa
 	bl sub_08014C54
 	movs r0, #0x40
-	bl sub_08006D80
+	bl ActorSystem_Reset
 	ldr r7, _080A3F90 @ =gLevelTable
 	ldr r4, _080A3F94 @ =0x030002DC
 	ldr r0, [r4]
@@ -8205,12 +8205,12 @@ _080A4022:
 	beq _080A4042
 	bl sub_08006934
 _080A4042:
-	bl sub_08006DA4
+	bl UpdateAllActors
 	bl sub_080A4178
 	bl sub_08000510
 	bl sub_08086494
 	bl sub_08016168
-	bl sub_08006E6C
+	bl DrawAllActors
 	bl sub_080010A8
 	bl sub_0800D4AC
 	bl sub_0800B39C
@@ -8433,7 +8433,7 @@ _080A4202:
 	movs r6, #0x20
 	ldrsh r0, [r2, r6]
 	str r0, [r1]
-	ldr r1, _080A4230 @ =0x0300025C
+	ldr r1, _080A4230 @ =gCurrentRoom
 	ldr r0, [r2, #0x2c]
 	strh r0, [r1]
 _080A4224:
@@ -8444,7 +8444,7 @@ _080A4224:
 _080A422C:
 	.word gNextGameMode
 _080A4230:
-	.word 0x0300025C
+	.word gCurrentRoom
 	.incbin "baserom_eu.gba", 0xA4234, 0x20
 
 	thumb_func_start sub_080A4254
@@ -14125,7 +14125,7 @@ _080A6F12:
 	ldr r0, _080A6F34 @ =gNextGameMode
 	str r5, [r0]
 _080A6F26:
-	ldr r0, _080A6F38 @ =0x0300025C
+	ldr r0, _080A6F38 @ =gCurrentRoom
 	strh r4, [r0]
 	pop {r4, r5}
 	pop {r0}
@@ -14135,7 +14135,7 @@ _080A6F30:
 _080A6F34:
 	.word gNextGameMode
 _080A6F38:
-	.word 0x0300025C
+	.word gCurrentRoom
 
 	thumb_func_start sub_080A6F3C
 sub_080A6F3C:
@@ -15475,7 +15475,7 @@ sub_080A79A8:
 	push {r7}
 	ldr r0, _080A79EC @ =0x03000834
 	ldr r0, [r0]
-	bl sub_08007118
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _080A79C2
 	movs r0, #0
@@ -15786,7 +15786,7 @@ sub_080A7C00:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	ldr r1, _080A7C38 @ =0x0300025C
+	ldr r1, _080A7C38 @ =gCurrentRoom
 	ldrh r1, [r1]
 	strh r1, [r0, #0x28]
 	adds r2, r0, #0
@@ -15808,7 +15808,7 @@ sub_080A7C00:
 _080A7C34:
 	.word 0x03000434
 _080A7C38:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080A7C3C:
 	.word 0x3FFFFFFF
 
@@ -15836,7 +15836,7 @@ EnterLevel:
 	orrs r1, r0
 	lsrs r1, r1, #0x1f
 	mov sb, r1
-	ldr r4, _080A7D18 @ =0x0300025C
+	ldr r4, _080A7D18 @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r0, [r4, r3]
 	bl sub_080A9988
@@ -15859,7 +15859,7 @@ EnterLevel:
 	adds r0, #0x22
 	strb r4, [r0]
 _080A7CA2:
-	ldr r4, _080A7D18 @ =0x0300025C
+	ldr r4, _080A7D18 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	bl sub_080A9988
@@ -15902,7 +15902,7 @@ _080A7CEA:
 	ldr r0, _080A7D24 @ =0x03000664
 	mov r3, sb
 	strh r3, [r0]
-	ldr r6, _080A7D18 @ =0x0300025C
+	ldr r6, _080A7D18 @ =gCurrentRoom
 	movs r4, #0
 	ldrsh r0, [r6, r4]
 	bl sub_080A9988
@@ -15915,7 +15915,7 @@ _080A7CEA:
 _080A7D14:
 	.word 0x03000434
 _080A7D18:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080A7D1C:
 	.word 0x03000440
 _080A7D20:
@@ -15975,7 +15975,7 @@ _080A7D90:
 	mov r0, r8
 	cmp r0, #0
 	beq _080A7DB0
-	ldr r0, _080A7E80 @ =0x0300025C
+	ldr r0, _080A7E80 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x96
@@ -15991,7 +15991,7 @@ _080A7DA8:
 	mov r8, r3
 _080A7DB0:
 	bl Sfx_StopAll
-	ldr r4, _080A7E80 @ =0x0300025C
+	ldr r4, _080A7E80 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	bl sub_0808677C
@@ -16022,7 +16022,7 @@ _080A7DB0:
 	ldr r0, [r0]
 	str r0, [r2]
 	movs r0, #0x40
-	bl sub_08006D80
+	bl ActorSystem_Reset
 	ldr r0, _080A7E90 @ =0x03000434
 	ldr r1, [r0]
 	movs r0, #0
@@ -16085,7 +16085,7 @@ _080A7E72:
 	bne _080A7E64
 	b _080A7EBA
 _080A7E80:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080A7E84:
 	.word 0x030002DC
 _080A7E88:
@@ -16335,7 +16335,7 @@ _080A8062:
 	orrs r1, r2
 	strh r1, [r0]
 _080A806E:
-	ldr r0, _080A80B4 @ =0x0300025C
+	ldr r0, _080A80B4 @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r0, [r0, r3]
 	bl sub_080A6804
@@ -16367,7 +16367,7 @@ _080A80AC:
 _080A80B0:
 	.word 0x03000440
 _080A80B4:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080A80B8:
 	.word 0x030002DC
 _080A80BC:
@@ -16410,7 +16410,7 @@ _080A80F8:
 	str r3, [r0]
 _080A8100:
 	ldr r1, _080A8134 @ =0x03000234
-	ldr r0, _080A8138 @ =0x0300025C
+	ldr r0, _080A8138 @ =gCurrentRoom
 	ldrh r0, [r0]
 	strh r0, [r1]
 	bl sub_080AD708
@@ -16433,7 +16433,7 @@ _080A8130:
 _080A8134:
 	.word 0x03000234
 _080A8138:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080A813C:
 	.word 0x030002DC
 _080A8140:
@@ -16445,7 +16445,7 @@ _080A8140:
 	bl sub_080A9088
 	bl sub_080A8B74
 	bl sub_08006934
-	bl sub_08006DA4
+	bl UpdateAllActors
 	ldr r0, _080A8180 @ =0x030008A0
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -16464,7 +16464,7 @@ _080A8184:
 _080A818C:
 	bl sub_080AA624
 	bl sub_080A8320
-	bl sub_08006E6C
+	bl DrawAllActors
 	bl sub_080010A8
 	bl sub_080AD718
 	bl sub_080AE614
@@ -16581,7 +16581,7 @@ _080A8290:
 	movs r0, #0
 	strh r0, [r1, #0x20]
 _080A8296:
-	bl sub_08006E8C
+	bl DestroyAllActors
 	ldr r1, _080A82B8 @ =0x030008A0
 	movs r0, #0
 	strb r0, [r1]
@@ -17089,7 +17089,7 @@ _080A86B8:
 	thumb_func_start sub_080A86BC
 sub_080A86BC:
 	push {r4, lr}
-	ldr r0, _080A86E0 @ =0x0300025C
+	ldr r0, _080A86E0 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A880C
@@ -17105,7 +17105,7 @@ sub_080A86BC:
 	b _080A86EA
 	.incbin "baserom_eu.gba", 0xA86DE, 0x2
 _080A86E0:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080A86E4:
 	.word 0x03000440
 _080A86E8:
@@ -17890,7 +17890,7 @@ _080A8CD8:
 	movs r0, #0
 	str r0, [r1]
 	str r0, [r1, #4]
-	ldr r0, _080A8D48 @ =0x0300025C
+	ldr r0, _080A8D48 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A4F14
@@ -17935,7 +17935,7 @@ _080A8D40:
 _080A8D44:
 	.word 0x03001254
 _080A8D48:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080A8D4C:
 	.word 0x030008AC
 _080A8D50:
@@ -18596,7 +18596,7 @@ sub_080A9230:
 	ldr r1, _080A9264 @ =0x03001258
 	movs r0, #0
 	str r0, [r1]
-	ldr r0, _080A9268 @ =0x0300025C
+	ldr r0, _080A9268 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A9958
@@ -18617,7 +18617,7 @@ sub_080A9230:
 _080A9264:
 	.word 0x03001258
 _080A9268:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080A926C:
 	movs r0, #0xd7
 	bl sub_0800BDB0
@@ -18630,7 +18630,7 @@ _080A926C:
 	movs r0, #0xd7
 	bl sub_0800BE38
 _080A9286:
-	ldr r0, _080A92A4 @ =0x0300025C
+	ldr r0, _080A92A4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A9218
@@ -18645,7 +18645,7 @@ _080A9286:
 	adds r1, r2, #0
 	b _080A92B4
 _080A92A4:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080A92A8:
 	.word 0x03000434
 _080A92AC:
@@ -18749,7 +18749,7 @@ _080A936A:
 	ldr r0, _080A938C @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0x45
-	bl sub_08007168
+	bl FindActorByClass
 	cmp r0, #0
 	bne _080A9420
 	movs r0, #0
@@ -19075,7 +19075,7 @@ _080A95EA:
 	movs r0, #0xd7
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08006F88
+	bl Actor_Spawn
 	b _080A9622
 	.incbin "baserom_eu.gba", 0xA9606, 0x2
 _080A9608:
@@ -19090,7 +19090,7 @@ _080A9618:
 	movs r0, #0xd6
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08006F88
+	bl Actor_Spawn
 _080A9622:
 	movs r1, #1
 	bl sub_08006930
@@ -19556,12 +19556,12 @@ sub_080A99A0:
 	ldr r4, _080A99C4 @ =0x03000344
 	ldr r1, [r4]
 	movs r0, #0x44
-	bl sub_08007168
+	bl FindActorByClass
 	cmp r0, #0
 	bne _080A99C8
 	ldr r1, [r4]
 	movs r0, #0x45
-	bl sub_08007168
+	bl FindActorByClass
 	movs r1, #0
 	cmp r0, #0
 	bne _080A99C0
@@ -25472,7 +25472,7 @@ _080AC6A4:
 _080AC6A6:
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08006F88
+	bl Actor_Spawn
 	ldr r1, _080AC6B4 @ =0x0801AF1D
 	str r1, [r0, #0x5c]
 	b _080AC6C0
@@ -25901,7 +25901,7 @@ EnterGameMode3:
 	bl sub_080A6C04
 	bl sub_0807FF44
 	bl sub_080A7C00
-	ldr r7, _080ACB44 @ =0x030003BC
+	ldr r7, _080ACB44 @ =gGameMode3Room
 	movs r1, #0
 	ldrsh r0, [r7, r1]
 	bl LoadBackground
@@ -25932,7 +25932,7 @@ EnterGameMode3:
 	ldr r0, [r0]
 	str r0, [r2]
 	movs r0, #0x40
-	bl sub_08006D80
+	bl ActorSystem_Reset
 	movs r2, #0x80
 	lsls r2, r2, #0x13
 	ldrh r0, [r2]
@@ -26037,7 +26037,7 @@ _080ACB04:
 	bl sub_080A8B74
 	bl sub_080A9088
 	bl sub_08006934
-	bl sub_08006DA4
+	bl UpdateAllActors
 	ldr r0, _080ACB6C @ =0x030008A0
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -26049,7 +26049,7 @@ _080ACB04:
 	b _080ACB78
 	.incbin "baserom_eu.gba", 0xACB42, 0x2
 _080ACB44:
-	.word 0x030003BC
+	.word gGameMode3Room
 _080ACB48:
 	.word 0x03000320
 _080ACB4C:
@@ -26076,7 +26076,7 @@ _080ACB70:
 _080ACB78:
 	bl sub_080AA624
 	bl sub_080ACD94
-	bl sub_08006E6C
+	bl DrawAllActors
 	bl sub_080010A8
 	ldr r0, _080ACC30 @ =0x03000434
 	ldr r0, [r0]
@@ -26160,7 +26160,7 @@ _080ACC3C:
 _080ACC40:
 	cmp r1, #1
 	bne _080ACC70
-	ldr r0, _080ACC8C @ =0x030003BC
+	ldr r0, _080ACC8C @ =gGameMode3Room
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080AD6D8
@@ -26183,7 +26183,7 @@ _080ACC68:
 	ldrsh r0, [r2, r3]
 	str r0, [r1]
 _080ACC70:
-	bl sub_08006E8C
+	bl DestroyAllActors
 	ldr r1, _080ACC98 @ =0x030008A0
 	movs r0, #0
 	strb r0, [r1]
@@ -26197,7 +26197,7 @@ _080ACC70:
 	bx r0
 	.incbin "baserom_eu.gba", 0xACC8A, 0x2
 _080ACC8C:
-	.word 0x030003BC
+	.word gGameMode3Room
 _080ACC90:
 	.word 0x03000664
 _080ACC94:
@@ -26758,7 +26758,7 @@ _080AD0DA:
 	ldr r0, _080AD114 @ =0x03000344
 	ldr r1, [r0]
 	movs r0, #0x79
-	bl sub_08007168
+	bl FindActorByClass
 	cmp r0, #0
 	bne _080AD1DA
 	bl sub_080ABDF0
@@ -26873,7 +26873,7 @@ _080AD1CC:
 	movs r0, #6
 	ldrsh r2, [r4, r0]
 	movs r0, #0x79
-	bl sub_08006F88
+	bl Actor_Spawn
 _080AD1DA:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -26890,7 +26890,7 @@ sub_080AD1E0:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	ldr r0, _080AD214 @ =0x030003BC
+	ldr r0, _080AD214 @ =gGameMode3Room
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080AD69C
@@ -26907,7 +26907,7 @@ _080AD204:
 _080AD210:
 	.word 0x03001280
 _080AD214:
-	.word 0x030003BC
+	.word gGameMode3Room
 _080AD218:
 	.word 0x080AD21C
 	.word _080AD346
@@ -26926,7 +26926,7 @@ _080AD234:
 	movs r2, #4
 	bl sub_0800EC94
 	ldr r1, _080AD280 @ =gLevelTable
-	ldr r0, _080AD284 @ =0x030003BC
+	ldr r0, _080AD284 @ =gGameMode3Room
 	movs r3, #0
 	ldrsh r2, [r0, r3]
 	movs r0, #0x9c
@@ -26953,7 +26953,7 @@ _080AD234:
 _080AD280:
 	.word gLevelTable
 _080AD284:
-	.word 0x030003BC
+	.word gGameMode3Room
 _080AD288:
 	.word 0x080E4A6C
 _080AD28C:
@@ -26971,7 +26971,7 @@ _080AD294:
 	bl sub_0800EC94
 	add r5, sp, #0x10
 	ldr r1, _080AD2E8 @ =gLevelTable
-	ldr r0, _080AD2EC @ =0x030003BC
+	ldr r0, _080AD2EC @ =gGameMode3Room
 	movs r3, #0
 	ldrsh r2, [r0, r3]
 	movs r0, #0x9c
@@ -27001,7 +27001,7 @@ _080AD2DE:
 _080AD2E8:
 	.word gLevelTable
 _080AD2EC:
-	.word 0x030003BC
+	.word gGameMode3Room
 _080AD2F0:
 	.word 0x080E4A6C
 _080AD2F4:
@@ -27163,7 +27163,7 @@ _080AD420:
 	thumb_func_start sub_080AD424
 sub_080AD424:
 	push {r4, r5, lr}
-	ldr r4, _080AD4A4 @ =0x030003BC
+	ldr r4, _080AD4A4 @ =gGameMode3Room
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	bl sub_080AD69C
@@ -27180,7 +27180,7 @@ sub_080AD424:
 	bl sub_08001028
 	bl sub_080AD1E0
 	movs r0, #0x40
-	bl sub_08006D80
+	bl ActorSystem_Reset
 	ldr r1, _080AD4A8 @ =0x04000050
 	movs r0, #0
 	strh r0, [r1]
@@ -27208,7 +27208,7 @@ _080AD478:
 	b _080AD4B4
 	.incbin "baserom_eu.gba", 0xAD4A2, 0x2
 _080AD4A4:
-	.word 0x030003BC
+	.word gGameMode3Room
 _080AD4A8:
 	.word 0x04000050
 _080AD4AC:
@@ -27222,9 +27222,9 @@ _080AD4B4:
 	beq _080AD4C2
 	movs r5, #0
 _080AD4C2:
-	bl sub_08006DA4
+	bl UpdateAllActors
 	bl sub_08000510
-	bl sub_08006E6C
+	bl DrawAllActors
 	bl sub_080010A8
 	bl sub_0800B39C
 	bl sub_0800B838
@@ -29944,7 +29944,7 @@ sub_080AEC10:
 	movs r0, #0x1e
 	adds r1, r3, #0
 	adds r2, r4, #0
-	bl sub_08006F88
+	bl Actor_Spawn
 	adds r0, #0x6a
 	strh r5, [r0]
 	pop {r4, r5}
@@ -29965,7 +29965,7 @@ _080AEC3A:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	beq _080AEC4C
-	ldr r0, _080AEC60 @ =0x0300025C
+	ldr r0, _080AEC60 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080AEB64
@@ -29982,7 +29982,7 @@ _080AEC54:
 _080AEC5C:
 	.word 0x03000FEC
 _080AEC60:
-	.word 0x0300025C
+	.word gCurrentRoom
 
 	thumb_func_start SoundInit
 SoundInit:

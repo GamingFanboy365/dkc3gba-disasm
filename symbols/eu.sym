@@ -5,6 +5,7 @@
 03000240 gFrameCount                     ; data
 03000244 gSoundVBlankDisabled            ; data
 03000248 gVBlankFlag                     ; data
+0300025C gCurrentRoom                    ; data. level-table index of the room being entered (US)
 03000260 gSoftResetDisabled              ; data
 030002B0 gVBlankCount                    ; data
 030002EC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
@@ -12,6 +13,7 @@
 03000350 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
 030003A8 gGameMode                       ; data. last mode taken by GameLoop
 030003B4 gKeysHeld                       ; data
+030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
 03001184 gVBlankCallback                 ; data
 030012A0 gCurrentSong                    ; data
 03001464 gSongRequest                    ; data
@@ -63,6 +65,26 @@
 08006544 CellList_Query2                 ; same
 08006578 Room_BuildCellLists             
 08006804 Room_LoadType6                  ; record +0x0C -> type 6 region list
+080068E8 Actor_SpawnFromPlacement        ; (placement entry: +2 class, +4 x, +6 y) -> actor (+0x14 = entry) or NULL
+08006CDC ActorPool_Alloc                 ; size from gActorClasses[class] +0x1A
+08006D18 ActorList_RemoveAndFree         
+08006D2C ActorList_Append                
+08006D4C ActorList_Remove                ; doubly linked: +0x60 next, +0x64 prev
+08006D80 ActorSystem_Reset               ; gActorList = NULL
+08006DA4 UpdateAllActors                 ; walks gActorList; paused (0x030008A0): classes 10-13 only; freeze (0x030008B0): classes 1-2, 0x2F, 0x33-0x35, 0xAC only
+08006E6C DrawAllActors                   
+08006E8C DestroyAllActors                
+08006EAC Actor_Update                    ; flag 0x800 while class +0x10 (update) runs; deferred destroy (0x1000); returns actor->next
+08006F2C Actor_Draw                      ; 24.8 fixed-point world position -> screen
+08006F88 Actor_Spawn                     ; (class, x, y): Actor_Alloc + class +0x0C (init) + Actor_IsValid
+08006FC4 Actor_Alloc                     
+0800705C Actor_Destroy                   ; deferred (0x1000) while updating, else class +0x14 (destroy)
+080070E4 Actor_IsPlacementDone           ; placement entry flag 0x0008
+080070FC Actor_MarkPlacementDone         ; sets placement flag 0x0008 (no respawn), clears 0x0010
+08007118 Actor_IsValid                   ; still in gActorList and class <= 372
+08007148 Actor_IsValidWithId             ; (actor, id at +0x0C)
+08007168 FindActorByClass                
+08007190 FindNextActorByClass            
 08009730 SaveWriteBlocks                 ; (buf, size, first 8-byte block) via EEPROMWrite1_check
 080097A8 SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
 0800FFA0 LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
@@ -94,6 +116,23 @@
 08015D34 FixedMul16                      ; arm. (a * b) >> 16 via smull
 08016130 ResetVBlankCallback             ; gVBlankCallback = default (0x080161F1)
 080161B0 RunVBlankCallback               
+080238AC Arich_Init                      ; class 202 (only in Arich's Ambush)
+08023BC0 Arich_Update                    
+08023C50 Arich_Destroy                   
+0802A740 Kaos_Init                       ; class 249 (only in Kaos Karnage + Kastle Kaos)
+0802AABC Kaos_Update                     
+0802AB9C Kaos_Destroy                    
+0802F6F0 Kroctopus_Init                  ; class 294 (only in Kroctopus Krush)
+0802F864 Kroctopus_Update                
+0802F8A0 Kroctopus_Destroy               
+08068B5C Kracka_Init                     ; class 162 (only in Stormy Seas); update/destroy shared with 1 other class
+0806B438 Kopter_Init                     ; class 91 (only Buzzer Barrage + Pot Hole Panic); update/destroy shared with 3 other classes
+0806EB4C FriendlyNibbla_Init             ; class 184 (only in Fish Food Frenzy)
+0806EB84 FriendlyNibbla_Update           
+0806EB88 FriendlyNibbla_Destroy          
+08073BA8 KillerBees_Init                 ; class 169 (only in Riverside Race)
+08073C30 KillerBees_Update               
+08073C88 KillerBees_Destroy              
 0808E6CC EnterWorldMap                   ; game mode 4 (prototype: 0x0808A118)
 0808E8D0 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
 08092970 EnterGameMode6                  

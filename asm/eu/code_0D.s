@@ -57,7 +57,7 @@ _080DEA54:
 	movs r0, #1
 	movs r1, #0
 	bl sub_08002E1C
-	ldr r0, _080DEA70 @ =0x0300025C
+	ldr r0, _080DEA70 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A9988
@@ -67,7 +67,7 @@ _080DEA54:
 	b _080DEA96
 	.incbin "baserom_eu.gba", 0xDEA6E, 0x2
 _080DEA70:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080DEA74:
 	movs r0, #1
 	movs r1, #0

@@ -3754,7 +3754,7 @@ _08041C5A:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0x29
-	bl sub_08006F88
+	bl Actor_Spawn
 	movs r1, #1
 	bl sub_080613E0
 	ldr r0, _08041CE0 @ =0x0000014D
@@ -3823,7 +3823,7 @@ _08041CE8:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0x29
-	bl sub_08006F88
+	bl Actor_Spawn
 	movs r1, #0
 	bl sub_080613E0
 	ldr r0, _08041D6C @ =0x0000014D
@@ -11533,7 +11533,7 @@ _080456C4:
 	adds r2, r2, r4
 	movs r0, #0x2a
 	adds r1, r3, #0
-	bl sub_08006F88
+	bl Actor_Spawn
 	movs r0, #0x80
 	lsls r0, r0, #7
 	bl RandomBelow
@@ -27062,7 +27062,7 @@ sub_0804CB68:
 	adds r1, r7, #0
 	bl sub_08040A34
 	adds r0, r4, #0
-	bl sub_0800705C
+	bl Actor_Destroy
 	ldr r0, _0804CC00 @ =0x0804CB69
 	str r0, [r5, #0x5c]
 _0804CBA6:
@@ -27095,7 +27095,7 @@ _0804CBB4:
 	orrs r0, r1
 	strh r0, [r4]
 	adds r0, r6, #0
-	bl sub_080070FC
+	bl Actor_MarkPlacementDone
 	movs r3, #1
 	rsbs r3, r3, #0
 	movs r1, #8
@@ -27148,7 +27148,7 @@ _0804CC46:
 	ldr r2, [r6, #4]
 	asrs r2, r2, #8
 	adds r0, r3, #0
-	bl sub_08006F88
+	bl Actor_Spawn
 	bl sub_080631C0
 	ldr r0, [r6]
 	str r0, [r5]
@@ -27174,7 +27174,7 @@ _0804CC78:
 	bl sub_08062C8C
 _0804CC86:
 	adds r0, r6, #0
-	bl sub_0800705C
+	bl Actor_Destroy
 	ldr r2, [r5, #0x5c]
 	adds r0, r5, #0
 	adds r1, r7, #0
@@ -32144,7 +32144,7 @@ _0804F1C6:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0x29
-	bl sub_08006F88
+	bl Actor_Spawn
 	movs r1, #1
 	bl sub_080613E0
 	ldr r0, _0804F24C @ =0x0000014D
@@ -32213,7 +32213,7 @@ _0804F254:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0x29
-	bl sub_08006F88
+	bl Actor_Spawn
 	movs r1, #0
 	bl sub_080613E0
 	ldr r0, _0804F2D8 @ =0x0000014D

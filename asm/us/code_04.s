@@ -2978,7 +2978,7 @@ _080416A2:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0x29
-	bl sub_08006DD8
+	bl Actor_Spawn
 	movs r1, #1
 	bl sub_08060C3C
 	ldr r0, _08041728 @ =0x0000014D
@@ -3047,7 +3047,7 @@ _08041730:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0x29
-	bl sub_08006DD8
+	bl Actor_Spawn
 	movs r1, #0
 	bl sub_08060C3C
 	ldr r0, _080417B4 @ =0x0000014D
@@ -10756,7 +10756,7 @@ _0804510C:
 	adds r2, r2, r4
 	movs r0, #0x2a
 	adds r1, r3, #0
-	bl sub_08006DD8
+	bl Actor_Spawn
 	movs r0, #0x80
 	lsls r0, r0, #7
 	bl RandomBelow
@@ -17486,7 +17486,7 @@ _080482FC:
 	lsls r0, r0, #1
 	str r0, [r6, #0x30]
 _0804833A:
-	ldr r0, _080483AC @ =0x030008B0
+	ldr r0, _080483AC @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804834A
@@ -17539,7 +17539,7 @@ _08048384:
 	str r4, [r5, #0x68]
 	b _080483C6
 _080483AC:
-	.word 0x030008B0
+	.word gActorFreeze
 _080483B0:
 	.word 0x00000404
 _080483B4:
@@ -24279,7 +24279,7 @@ _0804B672:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B682
-	ldr r0, _0804B6A8 @ =0x030008B0
+	ldr r0, _0804B6A8 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804B6F6
@@ -24302,7 +24302,7 @@ _0804B6A0:
 _0804B6A4:
 	.word 0x030002DC
 _0804B6A8:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804B6AC:
 	ldr r1, _0804B6C4 @ =0x030008A4
 	movs r0, #1
@@ -24347,7 +24347,7 @@ _0804B6F6:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B706
-	ldr r0, _0804B760 @ =0x030008B0
+	ldr r0, _0804B760 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B730
@@ -24396,7 +24396,7 @@ _0804B730:
 _0804B75C:
 	.word 0x030008A4
 _0804B760:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804B764:
 	.word 0x0300089C
 _0804B768:
@@ -24527,7 +24527,7 @@ _0804B85C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B86C
-	ldr r0, _0804B89C @ =0x030008B0
+	ldr r0, _0804B89C @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804B8CE
@@ -24556,7 +24556,7 @@ _0804B86C:
 _0804B898:
 	.word 0x0300089C
 _0804B89C:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804B8A0:
 	.word 0x086EE37C
 _0804B8A4:
@@ -24587,7 +24587,7 @@ _0804B8CE:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B8E0
-	ldr r0, _0804B94C @ =0x030008B0
+	ldr r0, _0804B94C @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804B8E0
@@ -24650,7 +24650,7 @@ _0804B944:
 _0804B948:
 	.word 0x030008A4
 _0804B94C:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804B950:
 	.word 0x0300089C
 _0804B954:
@@ -24788,7 +24788,7 @@ _0804BA44:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804BA66
-	ldr r0, _0804BA9C @ =0x030008B0
+	ldr r0, _0804BA9C @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804BA6E
@@ -24820,7 +24820,7 @@ _0804BA94:
 _0804BA98:
 	.word 0x0300089C
 _0804BA9C:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804BAA0:
 	.word 0x030008AC
 
@@ -26225,7 +26225,7 @@ sub_0804C540:
 	adds r1, r7, #0
 	bl sub_0804047C
 	adds r0, r4, #0
-	bl sub_08006EAC
+	bl Actor_Destroy
 	ldr r0, _0804C5D8 @ =0x0804C541
 	str r0, [r5, #0x5c]
 _0804C57E:
@@ -26258,7 +26258,7 @@ _0804C58C:
 	orrs r0, r1
 	strh r0, [r4]
 	adds r0, r6, #0
-	bl sub_08006F4C
+	bl Actor_MarkPlacementDone
 	movs r3, #1
 	rsbs r3, r3, #0
 	movs r1, #8
@@ -26311,7 +26311,7 @@ _0804C61E:
 	ldr r2, [r6, #4]
 	asrs r2, r2, #8
 	adds r0, r3, #0
-	bl sub_08006DD8
+	bl Actor_Spawn
 	bl sub_080629DC
 	ldr r0, [r6]
 	str r0, [r5]
@@ -26337,7 +26337,7 @@ _0804C650:
 	bl sub_080624A8
 _0804C65E:
 	adds r0, r6, #0
-	bl sub_08006EAC
+	bl Actor_Destroy
 	ldr r2, [r5, #0x5c]
 	adds r0, r5, #0
 	adds r1, r7, #0
@@ -31295,7 +31295,7 @@ _0804EB86:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0x29
-	bl sub_08006DD8
+	bl Actor_Spawn
 	movs r1, #1
 	bl sub_08060C3C
 	ldr r0, _0804EC0C @ =0x0000014D
@@ -31364,7 +31364,7 @@ _0804EC14:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r0, #0x29
-	bl sub_08006DD8
+	bl Actor_Spawn
 	movs r1, #0
 	bl sub_08060C3C
 	ldr r0, _0804EC98 @ =0x0000014D

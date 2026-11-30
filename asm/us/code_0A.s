@@ -385,9 +385,9 @@ _080A02F4:
 	beq _080A0312
 	movs r0, #0x8d
 	lsls r0, r0, #1
-	ldr r1, _080A0330 @ =0x03000344
+	ldr r1, _080A0330 @ =gActorList
 	ldr r1, [r1]
-	bl sub_08006FB8
+	bl FindActorByClass
 	ldr r1, _080A0334 @ =0x03000834
 	ldr r1, [r1]
 	ldr r2, [r1]
@@ -415,7 +415,7 @@ _080A0326:
 	bx r0
 	.incbin "baserom_us.gba", 0xA032E, 0x2
 _080A0330:
-	.word 0x03000344
+	.word gActorList
 _080A0334:
 	.word 0x03000834
 
@@ -1032,7 +1032,7 @@ _080A07B2:
 	lsrs r3, r2, #0x1f
 	adds r2, r2, r3
 	asrs r2, r2, #1
-	bl sub_08006DD8
+	bl Actor_Spawn
 	str r0, [r6, #0x60]
 	movs r1, #0x78
 	str r1, [sp]
@@ -2030,32 +2030,32 @@ _080A0FCA:
 	beq _080A0FF8
 	b _080A1004
 _080A0FD4:
-	ldr r0, _080A0FDC @ =0x03000344
+	ldr r0, _080A0FDC @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xdf
 	b _080A0FFE
 _080A0FDC:
-	.word 0x03000344
+	.word gActorList
 _080A0FE0:
-	ldr r0, _080A0FE8 @ =0x03000344
+	ldr r0, _080A0FE8 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xe0
 	b _080A0FFE
 _080A0FE8:
-	.word 0x03000344
+	.word gActorList
 _080A0FEC:
-	ldr r0, _080A0FF4 @ =0x03000344
+	ldr r0, _080A0FF4 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xe1
 	b _080A0FFE
 _080A0FF4:
-	.word 0x03000344
+	.word gActorList
 _080A0FF8:
-	ldr r0, _080A100C @ =0x03000344
+	ldr r0, _080A100C @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xe2
 _080A0FFE:
-	bl sub_08006FB8
+	bl FindActorByClass
 	adds r1, r0, #0
 _080A1004:
 	adds r0, r1, #0
@@ -2063,7 +2063,7 @@ _080A1004:
 	bx r1
 	.incbin "baserom_us.gba", 0xA100A, 0x2
 _080A100C:
-	.word 0x03000344
+	.word gActorList
 
 	thumb_func_start sub_080A1010
 sub_080A1010:
@@ -2147,9 +2147,9 @@ _080A1092:
 	b _080A10C8
 _080A109C:
 	adds r0, r4, #0
-	bl sub_08006F4C
+	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_08006EAC
+	bl Actor_Destroy
 	b _080A10C8
 _080A10AA:
 	movs r0, #3
@@ -2160,9 +2160,9 @@ _080A10AA:
 	cmp r0, #0x2e
 	beq _080A10C8
 	adds r0, r4, #0
-	bl sub_08006F4C
+	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_08006EAC
+	bl Actor_Destroy
 _080A10C8:
 	pop {r4}
 	pop {r0}
@@ -2280,7 +2280,7 @@ _080A1176:
 	movs r0, #0x8d
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006DD8
+	bl Actor_Spawn
 	adds r4, r0, #0
 	movs r0, #0x8c
 	str r0, [sp]
@@ -2816,15 +2816,15 @@ sub_080A1610:
 	beq _080A1640
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
-	ldr r1, _080A163C @ =0x03000344
+	ldr r1, _080A163C @ =gActorList
 	ldr r1, [r1]
-	bl sub_08006FB8
+	bl FindActorByClass
 	b _080A1642
 	.incbin "baserom_us.gba", 0xA1636, 0x2
 _080A1638:
 	.word 0x086F3D04
 _080A163C:
-	.word 0x03000344
+	.word gActorList
 _080A1640:
 	movs r0, #0
 _080A1642:
@@ -5859,7 +5859,7 @@ _080A2D3E:
 	movs r0, #0xa
 	bl sub_08014A4C
 	movs r0, #0x40
-	bl sub_08006BD0
+	bl ActorSystem_Reset
 	ldr r7, _080A2EB0 @ =gLevelTable
 	ldr r4, _080A2EB4 @ =0x030002DC
 	ldr r0, [r4]
@@ -6103,12 +6103,12 @@ _080A2F42:
 	beq _080A2F62
 	bl sub_08006784
 _080A2F62:
-	bl sub_08006BF4
+	bl UpdateAllActors
 	bl sub_080A3098
 	bl sub_08000510
 	bl sub_08085884
 	bl sub_08015F60
-	bl sub_08006CBC
+	bl DrawAllActors
 	bl sub_08000F5C
 	bl sub_0800D2A0
 	bl sub_0800B190
@@ -11169,7 +11169,7 @@ sub_080A5714:
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _080A577E
-	ldr r6, _080A5970 @ =0x086F45D4
+	ldr r6, _080A5970 @ =gActorClasses
 	movs r7, #1
 	rsbs r7, r7, #0
 _080A5728:
@@ -11427,7 +11427,7 @@ _080A5968:
 	pop {r1}
 	bx r1
 _080A5970:
-	.word 0x086F45D4
+	.word gActorClasses
 
 	thumb_func_start sub_080A5974
 sub_080A5974:
@@ -11634,13 +11634,13 @@ sub_080A5B1C:
 	ldr r1, _080A5CA4 @ =0x03000898
 	movs r0, #1
 	strb r0, [r1]
-	ldr r0, _080A5CA8 @ =0x030008A0
+	ldr r0, _080A5CA8 @ =gGamePaused
 	strb r4, [r0]
 	ldr r0, _080A5CAC @ =0x0300089C
 	strb r4, [r0]
 	ldr r0, _080A5CB0 @ =0x030008A4
 	strb r4, [r0]
-	ldr r0, _080A5CB4 @ =0x030008B0
+	ldr r0, _080A5CB4 @ =gActorFreeze
 	strb r4, [r0]
 	ldr r0, _080A5CB8 @ =0x030008AC
 	strb r4, [r0]
@@ -11676,7 +11676,7 @@ sub_080A5B1C:
 	str r4, [r0]
 	ldr r0, _080A5CEC @ =0x0300082C
 	str r4, [r0]
-	ldr r0, _080A5CF0 @ =0x03000344
+	ldr r0, _080A5CF0 @ =gActorList
 	str r4, [r0]
 	ldr r0, _080A5CF4 @ =0x0300023C
 	strh r4, [r0]
@@ -11816,13 +11816,13 @@ _080A5CA0:
 _080A5CA4:
 	.word 0x03000898
 _080A5CA8:
-	.word 0x030008A0
+	.word gGamePaused
 _080A5CAC:
 	.word 0x0300089C
 _080A5CB0:
 	.word 0x030008A4
 _080A5CB4:
-	.word 0x030008B0
+	.word gActorFreeze
 _080A5CB8:
 	.word 0x030008AC
 _080A5CBC:
@@ -11852,7 +11852,7 @@ _080A5CE8:
 _080A5CEC:
 	.word 0x0300082C
 _080A5CF0:
-	.word 0x03000344
+	.word gActorList
 _080A5CF4:
 	.word 0x0300023C
 _080A5CF8:
@@ -13338,7 +13338,7 @@ sub_080A6880:
 	push {r7}
 	ldr r0, _080A68C4 @ =0x03000834
 	ldr r0, [r0]
-	bl sub_08006F68
+	bl Actor_IsValid
 	cmp r0, #0
 	beq _080A689A
 	movs r0, #0
@@ -13894,7 +13894,7 @@ _080A6C9C:
 	ldr r0, [r0]
 	str r0, [r2]
 	movs r0, #0x40
-	bl sub_08006BD0
+	bl ActorSystem_Reset
 	ldr r0, _080A6D7C @ =0x03000434
 	ldr r1, [r0]
 	movs r0, #0
@@ -14317,8 +14317,8 @@ _080A702C:
 	bl sub_080A7F50
 	bl sub_080A7A60
 	bl sub_08006784
-	bl sub_08006BF4
-	ldr r0, _080A706C @ =0x030008A0
+	bl UpdateAllActors
+	ldr r0, _080A706C @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A7070
@@ -14329,14 +14329,14 @@ _080A702C:
 	b _080A7078
 	.incbin "baserom_us.gba", 0xA706A, 0x2
 _080A706C:
-	.word 0x030008A0
+	.word gGamePaused
 _080A7070:
 	bl sub_08085B00
 	bl sub_08015F78
 _080A7078:
 	bl sub_080A9470
 	bl sub_080A720C
-	bl sub_08006CBC
+	bl DrawAllActors
 	bl sub_08000F5C
 	bl sub_080AC560
 	bl sub_080AD45C
@@ -14453,8 +14453,8 @@ _080A717C:
 	movs r0, #0
 	strh r0, [r1, #0x20]
 _080A7182:
-	bl sub_08006CDC
-	ldr r1, _080A71A4 @ =0x030008A0
+	bl DestroyAllActors
+	ldr r1, _080A71A4 @ =gGamePaused
 	movs r0, #0
 	strb r0, [r1]
 	add sp, #0xc
@@ -14470,7 +14470,7 @@ _080A719C:
 _080A71A0:
 	.word gNextGameMode
 _080A71A4:
-	.word 0x030008A0
+	.word gGamePaused
 
 	thumb_func_start sub_080A71A8
 sub_080A71A8:
@@ -14490,7 +14490,7 @@ _080A71C8:
 _080A71CC:
 	bl sub_0800B708
 _080A71D0:
-	ldr r0, _080A71E0 @ =0x030008A0
+	ldr r0, _080A71E0 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A71DC
@@ -14499,7 +14499,7 @@ _080A71DC:
 	pop {r0}
 	bx r0
 _080A71E0:
-	.word 0x030008A0
+	.word gGamePaused
 
 	thumb_func_start sub_080A71E4
 sub_080A71E4:
@@ -14697,11 +14697,11 @@ _080A7358:
 	thumb_func_start sub_080A735C
 sub_080A735C:
 	push {r4, r5, r6, r7, lr}
-	ldr r0, _080A7430 @ =0x030008A0
+	ldr r0, _080A7430 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A7444
-	ldr r0, _080A7434 @ =0x030008B0
+	ldr r0, _080A7434 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A7444
@@ -14805,9 +14805,9 @@ _080A7428:
 	ble _080A73EC
 	b _080A7444
 _080A7430:
-	.word 0x030008A0
+	.word gGamePaused
 _080A7434:
-	.word 0x030008B0
+	.word gActorFreeze
 _080A7438:
 	.word 0x03000434
 _080A743C:
@@ -15531,7 +15531,7 @@ sub_080A79E8:
 	ldr r0, _080A7A0C @ =0x0300124C
 	movs r1, #0
 	str r1, [r0]
-	ldr r0, _080A7A10 @ =0x030008A0
+	ldr r0, _080A7A10 @ =gGamePaused
 	strb r1, [r0]
 	ldr r0, _080A7A14 @ =0x03001250
 	strb r1, [r0]
@@ -15549,7 +15549,7 @@ sub_080A79E8:
 _080A7A0C:
 	.word 0x0300124C
 _080A7A10:
-	.word 0x030008A0
+	.word gGamePaused
 _080A7A14:
 	.word 0x03001250
 _080A7A18:
@@ -15732,7 +15732,7 @@ _080A7B60:
 	ldr r1, _080A7B90 @ =0x03000898
 	movs r0, #1
 	strb r0, [r1]
-	ldr r1, _080A7B94 @ =0x030008A0
+	ldr r1, _080A7B94 @ =gGamePaused
 	movs r0, #0
 	strb r0, [r1]
 	ldr r0, _080A7B98 @ =0x03000434
@@ -15758,7 +15758,7 @@ _080A7B8A:
 _080A7B90:
 	.word 0x03000898
 _080A7B94:
-	.word 0x030008A0
+	.word gGamePaused
 _080A7B98:
 	.word 0x03000434
 _080A7B9C:
@@ -16255,7 +16255,7 @@ sub_080A7F50:
 _080A7F64:
 	ldr r1, _080A7F94 @ =0x0300089C
 	ldrb r0, [r1]
-	ldr r2, _080A7F98 @ =0x030008B0
+	ldr r2, _080A7F98 @ =gActorFreeze
 	cmp r0, #0
 	beq _080A7F74
 	movs r0, #1
@@ -16283,7 +16283,7 @@ _080A7F90:
 _080A7F94:
 	.word 0x0300089C
 _080A7F98:
-	.word 0x030008B0
+	.word gActorFreeze
 _080A7F9C:
 	.word 0x030008A4
 _080A7FA0:
@@ -16573,10 +16573,10 @@ _080A81AC:
 	movs r0, #1
 	str r0, [r1, #0x68]
 _080A81B6:
-	ldr r0, _080A81D8 @ =0x03000344
+	ldr r0, _080A81D8 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0x45
-	bl sub_08006FB8
+	bl FindActorByClass
 	cmp r0, #0
 	bne _080A826C
 	movs r0, #0
@@ -16589,7 +16589,7 @@ _080A81B6:
 	b _080A826C
 	.incbin "baserom_us.gba", 0xA81D6, 0x2
 _080A81D8:
-	.word 0x03000344
+	.word gActorList
 _080A81DC:
 	.word 0x03000434
 _080A81E0:
@@ -16902,7 +16902,7 @@ _080A8436:
 	movs r0, #0xd7
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08006DD8
+	bl Actor_Spawn
 	b _080A846E
 	.incbin "baserom_us.gba", 0xA8452, 0x2
 _080A8454:
@@ -16917,7 +16917,7 @@ _080A8464:
 	movs r0, #0xd6
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08006DD8
+	bl Actor_Spawn
 _080A846E:
 	movs r1, #1
 	bl sub_08006780
@@ -17380,15 +17380,15 @@ _080A87E8:
 	thumb_func_start sub_080A87EC
 sub_080A87EC:
 	push {r4, lr}
-	ldr r4, _080A8810 @ =0x03000344
+	ldr r4, _080A8810 @ =gActorList
 	ldr r1, [r4]
 	movs r0, #0x44
-	bl sub_08006FB8
+	bl FindActorByClass
 	cmp r0, #0
 	bne _080A8814
 	ldr r1, [r4]
 	movs r0, #0x45
-	bl sub_08006FB8
+	bl FindActorByClass
 	movs r1, #0
 	cmp r0, #0
 	bne _080A880C
@@ -17397,7 +17397,7 @@ _080A880C:
 	adds r0, r1, #0
 	b _080A8824
 _080A8810:
-	.word 0x03000344
+	.word gActorList
 _080A8814:
 	ldr r0, _080A882C @ =0x030002DC
 	ldr r0, [r0]
@@ -18953,11 +18953,11 @@ _080A946A:
 	thumb_func_start sub_080A9470
 sub_080A9470:
 	push {r4, r5, lr}
-	ldr r0, _080A94BC @ =0x030008A0
+	ldr r0, _080A94BC @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A94CC
-	ldr r0, _080A94C0 @ =0x030008B0
+	ldr r0, _080A94C0 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A94CC
@@ -18990,9 +18990,9 @@ sub_080A9470:
 	b _080A94CA
 	.incbin "baserom_us.gba", 0xA94BA, 0x2
 _080A94BC:
-	.word 0x030008A0
+	.word gGamePaused
 _080A94C0:
-	.word 0x030008B0
+	.word gActorFreeze
 _080A94C4:
 	.word 0x03000440
 _080A94C8:
@@ -19470,7 +19470,7 @@ _080A9838:
 	cmp r5, #0
 	bge _080A9838
 _080A984E:
-	ldr r0, _080A98AC @ =0x030008B0
+	ldr r0, _080A98AC @ =gActorFreeze
 	ldrb r4, [r0]
 	ldr r7, _080A98A8 @ =0x03000440
 	mov r8, r7
@@ -19517,7 +19517,7 @@ _080A98A4:
 _080A98A8:
 	.word 0x03000440
 _080A98AC:
-	.word 0x030008B0
+	.word gActorFreeze
 _080A98B0:
 	.word 0xFFFFFE00
 _080A98B4:
@@ -22386,13 +22386,13 @@ _080AAE20:
 	cmp r5, #0
 	bge _080AAE20
 _080AAE36:
-	ldr r0, _080AAE98 @ =0x030008A0
+	ldr r0, _080AAE98 @ =gGamePaused
 	ldrb r0, [r0]
 	ldr r2, _080AAE94 @ =0x03000440
 	mov sl, r2
 	cmp r0, #0
 	bne _080AAEAC
-	ldr r0, _080AAE9C @ =0x030008B0
+	ldr r0, _080AAE9C @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080AAEAC
@@ -22435,9 +22435,9 @@ _080AAE80:
 _080AAE94:
 	.word 0x03000440
 _080AAE98:
-	.word 0x030008A0
+	.word gGamePaused
 _080AAE9C:
-	.word 0x030008B0
+	.word gActorFreeze
 _080AAEA0:
 	.word 0xFFFFFE00
 _080AAEA4:
@@ -22577,7 +22577,7 @@ sub_080AAF98:
 	bne _080AAFAE
 	b _080AB2F6
 _080AAFAE:
-	ldr r0, _080AAFD0 @ =0x030008B0
+	ldr r0, _080AAFD0 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AAFB8
@@ -22597,7 +22597,7 @@ _080AAFC2:
 _080AAFCC:
 	.word 0x030003C0
 _080AAFD0:
-	.word 0x030008B0
+	.word gActorFreeze
 _080AAFD4:
 	.word 0x080AAFD8
 	.word _080AB2A4
@@ -23297,7 +23297,7 @@ _080AB4EC:
 _080AB4EE:
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08006DD8
+	bl Actor_Spawn
 	ldr r1, _080AB4FC @ =0x0801AD19
 	str r1, [r0, #0x5c]
 	b _080AB508
@@ -23757,7 +23757,7 @@ EnterGameMode3:
 	ldr r0, [r0]
 	str r0, [r2]
 	movs r0, #0x40
-	bl sub_08006BD0
+	bl ActorSystem_Reset
 	movs r2, #0x80
 	lsls r2, r2, #0x13
 	ldrh r0, [r2]
@@ -23862,8 +23862,8 @@ _080AB94C:
 	bl sub_080A7A60
 	bl sub_080A7F50
 	bl sub_08006784
-	bl sub_08006BF4
-	ldr r0, _080AB9B4 @ =0x030008A0
+	bl UpdateAllActors
+	ldr r0, _080AB9B4 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080AB9B8
@@ -23894,14 +23894,14 @@ _080AB9AC:
 _080AB9B0:
 	.word gNextGameMode
 _080AB9B4:
-	.word 0x030008A0
+	.word gGamePaused
 _080AB9B8:
 	bl sub_08085B00
 	bl sub_08015F78
 _080AB9C0:
 	bl sub_080A9470
 	bl sub_080ABBDC
-	bl sub_08006CBC
+	bl DrawAllActors
 	bl sub_08000F5C
 	ldr r0, _080ABA78 @ =0x03000434
 	ldr r0, [r0]
@@ -24008,8 +24008,8 @@ _080ABAB0:
 	ldrsh r0, [r2, r3]
 	str r0, [r1]
 _080ABAB8:
-	bl sub_08006CDC
-	ldr r1, _080ABAE0 @ =0x030008A0
+	bl DestroyAllActors
+	ldr r1, _080ABAE0 @ =gGamePaused
 	movs r0, #0
 	strb r0, [r1]
 	add sp, #8
@@ -24028,7 +24028,7 @@ _080ABAD8:
 _080ABADC:
 	.word 0x030023C0
 _080ABAE0:
-	.word 0x030008A0
+	.word gGamePaused
 
 	thumb_func_start sub_080ABAE4
 sub_080ABAE4:
@@ -24048,7 +24048,7 @@ _080ABB04:
 _080ABB08:
 	bl sub_0800B708
 _080ABB0C:
-	ldr r0, _080ABB1C @ =0x030008A0
+	ldr r0, _080ABB1C @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080ABB18
@@ -24057,7 +24057,7 @@ _080ABB18:
 	pop {r0}
 	bx r0
 _080ABB1C:
-	.word 0x030008A0
+	.word gGamePaused
 
 	thumb_func_start sub_080ABB20
 sub_080ABB20:
@@ -24361,11 +24361,11 @@ _080ABD80:
 	thumb_func_start sub_080ABD84
 sub_080ABD84:
 	push {r4, lr}
-	ldr r0, _080ABDD4 @ =0x030008A0
+	ldr r0, _080ABDD4 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080ABDF2
-	ldr r0, _080ABDD8 @ =0x030008B0
+	ldr r0, _080ABDD8 @ =gActorFreeze
 	ldrb r2, [r0]
 	cmp r2, #0
 	bne _080ABDF2
@@ -24401,9 +24401,9 @@ _080ABDAC:
 	b _080ABDF2
 	.incbin "baserom_us.gba", 0xABDD2, 0x2
 _080ABDD4:
-	.word 0x030008A0
+	.word gGamePaused
 _080ABDD8:
-	.word 0x030008B0
+	.word gActorFreeze
 _080ABDDC:
 	.word 0x03001284
 _080ABDE0:
@@ -24420,13 +24420,13 @@ _080ABDF2:
 	thumb_func_start sub_080ABDF8
 sub_080ABDF8:
 	push {r4, lr}
-	ldr r0, _080ABED0 @ =0x030008A0
+	ldr r0, _080ABED0 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080ABE04
 	b _080ABF04
 _080ABE04:
-	ldr r0, _080ABED4 @ =0x030008B0
+	ldr r0, _080ABED4 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080ABF04
@@ -24528,9 +24528,9 @@ _080ABEBA:
 	b _080ABF04
 	.incbin "baserom_us.gba", 0xABECE, 0x2
 _080ABED0:
-	.word 0x030008A0
+	.word gGamePaused
 _080ABED4:
-	.word 0x030008B0
+	.word gActorFreeze
 _080ABED8:
 	.word 0x03001284
 _080ABEDC:
@@ -24562,13 +24562,13 @@ _080ABF04:
 	thumb_func_start sub_080ABF0C
 sub_080ABF0C:
 	push {r4, r5, r6, lr}
-	ldr r0, _080ABF50 @ =0x030008A0
+	ldr r0, _080ABF50 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080ABF18
 	b _080AC022
 _080ABF18:
-	ldr r0, _080ABF54 @ =0x030008B0
+	ldr r0, _080ABF54 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080ABF22
@@ -24580,10 +24580,10 @@ _080ABF22:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	ble _080AC022
-	ldr r0, _080ABF5C @ =0x03000344
+	ldr r0, _080ABF5C @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0x79
-	bl sub_08006FB8
+	bl FindActorByClass
 	cmp r0, #0
 	bne _080AC022
 	bl sub_080AAC38
@@ -24595,13 +24595,13 @@ _080ABF22:
 	bl sub_08006198
 	b _080ABF6A
 _080ABF50:
-	.word 0x030008A0
+	.word gGamePaused
 _080ABF54:
-	.word 0x030008B0
+	.word gActorFreeze
 _080ABF58:
 	.word 0x03000440
 _080ABF5C:
-	.word 0x03000344
+	.word gActorList
 _080ABF60:
 	adds r6, #1
 	movs r0, #0x79
@@ -24698,7 +24698,7 @@ _080AC014:
 	movs r0, #6
 	ldrsh r2, [r4, r0]
 	movs r0, #0x79
-	bl sub_08006DD8
+	bl Actor_Spawn
 _080AC022:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -25005,7 +25005,7 @@ sub_080AC26C:
 	bl sub_08000EDC
 	bl sub_080AC028
 	movs r0, #0x40
-	bl sub_08006BD0
+	bl ActorSystem_Reset
 	ldr r1, _080AC2F0 @ =0x04000050
 	movs r0, #0
 	strh r0, [r1]
@@ -25047,9 +25047,9 @@ _080AC2FC:
 	beq _080AC30A
 	movs r5, #0
 _080AC30A:
-	bl sub_08006BF4
+	bl UpdateAllActors
 	bl sub_08000510
-	bl sub_08006CBC
+	bl DrawAllActors
 	bl sub_08000F5C
 	bl sub_0800B190
 	bl sub_0800B62C
@@ -26942,7 +26942,7 @@ _080AD42C:
 	adds r1, r2, #0
 	movs r3, #0
 	bl sub_08009F80
-	ldr r0, _080AD458 @ =0x030008A0
+	ldr r0, _080AD458 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080AD44A
@@ -26958,7 +26958,7 @@ _080AD450:
 _080AD454:
 	.word 0x03000320
 _080AD458:
-	.word 0x030008A0
+	.word gGamePaused
 
 	thumb_func_start sub_080AD45C
 sub_080AD45C:
@@ -27769,7 +27769,7 @@ sub_080ADA58:
 	movs r0, #0x1e
 	adds r1, r3, #0
 	adds r2, r4, #0
-	bl sub_08006DD8
+	bl Actor_Spawn
 	adds r0, #0x6a
 	strh r5, [r0]
 	pop {r4, r5}

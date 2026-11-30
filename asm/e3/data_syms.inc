@@ -4,6 +4,7 @@
 	.set gFrameCount, 0x03000300
 	.set gSoundVBlankDisabled, 0x03000304
 	.set gVBlankFlag, 0x03000308
+	.set gCurrentRoom, 0x0300031C
 	.set gSoftResetDisabled, 0x03000320
 	.set gNextGameMode, 0x030003AC
 	.set gKeysNew, 0x03000430

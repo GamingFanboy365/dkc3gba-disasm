@@ -1,0 +1,250 @@
+# gActorClasses @ 0x086F45D4, 373 classes
+  3 (171 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Belchas' Barn - Boss; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Arichs'
+  4 ( 3 rooms): Springin' Spiders; Krevice Kreepers; Tearaway Toboggan
+  7 (14 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Riverside Race; Rocket Barrel Ride; Kreeping Klasps; Low-G Labyrinth; Krack Shot Kroc; Dingy Drainpipe; Stormy Seas; Ropey Rumpu
+  8 (10 rooms): Lakeside Limbo; Doorstop Dash; Murky Mill; Springin' Spiders; Tearaway Toboggan; Sunken Spruce; Konveyor Rope Klash; Criss Kross Cliffs; Rocket Rush; BR1 Ripsaw Rage
+  9 ( 2 rooms): Lakeside Limbo; Blazing Bazukas
+ 10 (41 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Bazza's Blockade; Rocket Barr
+ 11 (44 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Bazza's Blockade; Rocket Barr
+ 12 (43 rooms): Lakeside Limbo; Doorstop Dash; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Bazza's Blockade; Rocket Barrel Ride; Kreepi
+ 13 (41 rooms): Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Springin' Spiders; Bobbing Barrel Brawl; Rocket Barrel Ride; Kreeping Klasps; Tracker Barrel Trek; Fish F
+ 14 (44 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Bazza's Blockade; Rocket Barr
+ 15 ( 4 rooms): Barrel Shield Bust-Up; Springin' Spiders; Ropey Rumpus; Tyrant Twin Tussle
+ 16 (45 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Bazza's Blockade; Rocket Barr
+ 17 ( 4 rooms): Bobbing Barrel Brawl; Ripsaw Rage; Low-G Labyrinth; BR2 Bobbing Barrel Brawl
+ 18 (15 rooms): Skidda's Row; Barrel Shield Bust-Up; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Rocket Barrel Ride; Kreeping Klasps; Tracker Barrel Trek; Ripsaw Rage; Barrel Drop Bounce; Lemguin Lung
+ 19 (55 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Belchas' Barn - Boss; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Arichs'
+ 20 (12 rooms): Lakeside Limbo; Skidda's Row; Springin' Spiders; Bobbing Barrel Brawl; Ripsaw Rage; Blazing Bazukas; Low-G Labyrinth; Krevice Kreepers; Barrel Drop Bounce; Buzzer Barrage; Konveyor Rope Klash; Lightni
+ 21 (45 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Bazza's Blockade; Rocket Barr
+ 28 (10 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl
+ 32 (11 rooms): Doorstop Dash; Rocket Barrel Ride; Blazing Bazukas; Tearaway Toboggan; Barrel Drop Bounce; Cliffside Blast; Surf's Up; Creepy Caverns; Tyrant Twin Tussle; BR1 Blazing Bazukas; BR2 Dingy Drainpipe
+ 33 (29 rooms): Lakeside Limbo; Doorstop Dash; Barrel Shield Bust-Up; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Rocket Barrel Ride; Kreeping Klasps; Tracker Barrel Trek; Demolition Drainpipe; Ripsaw
+ 34 (18 rooms): Tidal Trouble; Murky Mill; Rocket Barrel Ride; Kreeping Klasps; Tracker Barrel Trek; Demolition Drainpipe; Krevice Kreepers; Tearaway Toboggan; Barrel Drop Bounce; Dingy Drainpipe; Cliffside Blast; Su
+ 36 (51 rooms): Lakeside Limbo; Tidal Trouble; Riverside Race; Bobbing Barrel Brawl; Bazza's Blockade; Kreeping Klasps; Fish Food Frenzy; Dingy Drainpipe; Stormy Seas; Sunken Spruce; Ripcurl Reef; Surf's Up; Barbos B
+ 37 ( 7 rooms): Lakeside Limbo; Dingy Drainpipe; Stormy Seas; Pot Hole Panic; Creepy Caverns; BR1 Stampede Sprint; BR3 Stampede Sprint
+ 38 ( 6 rooms): Squeals on Wheels; Rocket Barrel Ride; Barrel Drop Bounce; Ropey Rumpus; Stampede Sprint; BR2 Stampede Sprint
+ 43 (28 rooms): Lakeside Limbo; Tidal Trouble; Murky Mill; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Bazza's Blockade; Rocket Barrel Ride; Tracker Barrel Trek; Fire-Ball Frenzy; Blazing Bazukas; Low
+ 45 (21 rooms): Tidal Trouble; Murky Mill; Springin' Spiders; Bobbing Barrel Brawl; Bazza's Blockade; Tracker Barrel Trek; Squirt's Showdown; Blazing Bazukas; Low-G Labyrinth; Krack Shot Kroc; Barbos Barrier; Buzzer 
+ 46 ( 4 rooms): Riverside Race; Ripsaw Rage; Low-G Labyrinth; BR2 Ripsaw Rage
+ 48 ( 4 rooms): Bazza's Blockade; Fish Food Frenzy; Ripcurl Reef; Floodlit Fish
+ 49 (23 rooms): Lakeside Limbo; Riverside Race; Squeals on Wheels; Springin' Spiders; Rocket Barrel Ride; Fire-Ball Frenzy; Demolition Drainpipe; Krevice Kreepers; Tearaway Toboggan; Krack Shot Kroc; Dingy Drainpipe;
+ 50 (46 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Rocket Barrel Ride; Kreeping 
+ 51 ( 4 rooms): Lakeside Limbo; Tidal Trouble; Kreeping Klasps; Stormy Seas
+ 52 ( 2 rooms): Barrel Shield Bust-Up; Springin' Spiders
+ 53 ( 1 rooms): Ropey Rumpus
+ 54 ( 4 rooms): Konveyor Rope Klash; Koindozer Klamber; BR1 Konveyor Rope Klash; BR2 Konveyor Rope Klash
+ 55 ( 7 rooms): Demolition Drainpipe; Tearaway Toboggan; Surf's Up; BR1 Demolition Drainpipe; BR2 Demolition Drainpipe; BR2 Tearaway Toboggan; BR2 Surf's Up
+ 56 ( 1 rooms): Ripcurl Reef
+ 63 ( 1 rooms): Razor Ridge
+ 64 ( 1 rooms): Razor Ridge
+ 65 ( 1 rooms): Razor Ridge
+ 66 ( 1 rooms): Kremwood Forest
+ 67 ( 2 rooms): Main World Map; Lake Orangatanga
+ 68 (93 rooms): BR1 Lakeside Limbo; BR2 Lakeside Limbo; BR1 Doorstop Dash; BR2 Doorstop Dash; BR1 Tidal Trouble; BR2 Tidal Trouble; BR1 Skidda's Row; BR2 Skidda's Row; BR1 Murky Mill; BR2 Murky Mill; BR1 Barrel Shiel
+ 69 (45 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Bazza's Blockade; Rocket Barr
+ 72 ( 6 rooms): Bobbing Barrel Brawl; Rocket Barrel Ride; Blazing Bazukas; Barrel Drop Bounce; Surf's Up; Stampede Sprint
+ 73 ( 9 rooms): Skidda's Row; Bobbing Barrel Brawl; Rocket Barrel Ride; Low-G Labyrinth; Barrel Drop Bounce; Cliffside Blast; Koindozer Klamber; Poisonous Pipeline; Tyrant Twin Tussle
+ 74 ( 7 rooms): Tracker Barrel Trek; Fire-Ball Frenzy; Barrel Drop Bounce; Krack Shot Kroc; Dingy Drainpipe; Stampede Sprint; Swoopy Salvo
+ 75 ( 5 rooms): Springin' Spiders; Fire-Ball Frenzy; Barrel Drop Bounce; Krack Shot Kroc; Dingy Drainpipe
+ 76 ( 1 rooms): Konveyor Rope Klash
+ 77 (45 rooms): Tidal Trouble; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Rocket Barrel Ride; Kreeping Klasps; Tracker Barrel Trek; Fire-Ball Frenzy
+ 78 (17 rooms): Doorstop Dash; Tidal Trouble; Springin' Spiders; Bobbing Barrel Brawl; Tracker Barrel Trek; Low-G Labyrinth; Cliffside Blast; Buzzer Barrage; Kong-Fused Cliffs; Ropey Rumpus; Konveyor Rope Klash; Ligh
+ 79 (22 rooms): Doorstop Dash; Tidal Trouble; Murky Mill; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Rocket Barrel Ride; Tracker Barrel Trek; Low-G Labyrinth; Barrel Drop Bounce; Krack Shot Kroc; Din
+ 80 ( 5 rooms): Dingy Drainpipe; Stormy Seas; Sunken Spruce; Surf's Up; Kong-Fused Cliffs
+ 81 (28 rooms): Barrel Shield Bust-Up; Squeals on Wheels; Bobbing Barrel Brawl; Rocket Barrel Ride; Kreeping Klasps; Tracker Barrel Trek; Blazing Bazukas; Low-G Labyrinth; Krack Shot Kroc; Dingy Drainpipe; Stormy Sea
+ 82 ( 1 rooms): Surf's Up
+ 83 ( 1 rooms): Lakeside Limbo
+ 84 ( 2 rooms): Lakeside Limbo; Kreeping Klasps
+ 86 ( 5 rooms): Skidda's Row; Tearaway Toboggan; Lemguin Lunge; BR1 Skidda's Row; BR2 Skidda's Row
+ 87 (10 rooms): Lakeside Limbo; Doorstop Dash; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Ripsaw Rage; Krevice Kreepers; Stormy Seas
+ 88 ( 6 rooms): Doorstop Dash; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Ripsaw Rage; Krevice Kreepers
+ 89 ( 1 rooms): Stampede Sprint
+ 90 ( 6 rooms): Cliffside Blast; Buzzer Barrage; Pot Hole Panic; BR1 Cliffside Blast; BR2 Cliffside Blast; BR2 Buzzer Barrage
+ 91 ( 2 rooms): Buzzer Barrage; Pot Hole Panic
+ 92 ( 3 rooms): Cliffside Blast; Kong-Fused Cliffs; BR2 Kongfused Cliffs
+ 93 ( 1 rooms): Kong-Fused Cliffs
+ 94 ( 3 rooms): Tracker Barrel Trek; Surf's Up; Creepy Caverns
+ 95 ( 4 rooms): Rocket Barrel Ride; Tracker Barrel Trek; Surf's Up; Creepy Caverns
+ 96 ( 7 rooms): Kreeping Klasps; Krevice Kreepers; Stormy Seas; Criss Kross Cliffs; BR1  Krevice Kreepers; BR2 Krevice Kreepers; BR1 Stormy Seas
+ 97 ( 3 rooms): Kreeping Klasps; BR2 Kreeping Klasps; BR2 Stormy Seas
+ 98 ( 5 rooms): Blazing Bazukas; Koindozer Klamber; Tyrant Twin Tussle; BR1 Blazing Bazukas; BR1 Criss Kross Cliffs
+ 99 ( 2 rooms): Criss Kross Cliffs; BR2 Criss Kross Cliffs
+103 ( 3 rooms): Blazing Bazukas; Koindozer Klamber; Criss Kross Cliffs
+105 ( 6 rooms): Bazza's Blockade; Stormy Seas; Sunken Spruce; Ripcurl Reef; BR1 Bazza's Blockade; BR2 Sunken Spruce
+107 ( 4 rooms): Barrel Shield Bust-Up; Sunken Spruce; BR1 Barrel Shield Bustup; BR2 Barrel Shield Bust Up
+109 ( 1 rooms): Barrel Shield Bust-Up
+110 ( 1 rooms): Barrel Shield Bust-Up
+111 ( 3 rooms): Riverside Race; Kreeping Klasps; Cliffside Blast
+112 ( 7 rooms): Murky Mill; Riverside Race; Squeals on Wheels; Tracker Barrel Trek; Dingy Drainpipe; Criss Kross Cliffs; BR2 Riverside Race
+113 (12 rooms): Murky Mill; Riverside Race; Squeals on Wheels; Kreeping Klasps; Krack Shot Kroc; Dingy Drainpipe; Stormy Seas; Cliffside Blast; Koindozer Klamber; Criss Kross Cliffs; BR2 Riverside Race; BR2 Krack Sho
+114 ( 1 rooms): Krack Shot Kroc
+115 (46 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Rocket Barrel Ride; Kreeping 
+116 ( 3 rooms): Koindozer Klamber; BR1 Koindozer Klamber; BR2 Koindozer Klamber
+117 ( 3 rooms): Squeals on Wheels; BR1 Squeals On Wheels; BR2 Squeals On Wheels
+118 ( 1 rooms): Squeals on Wheels
+119 ( 1 rooms): Squeals on Wheels
+121 (22 rooms): BR2 Lakeside Limbo; BR2 Barrel Shield Bust Up; BR1 Riverside Race; BR2 Squeals On Wheels; BR1 Springin Spiders; BR1 Kreeping Klasps; BR1 Fish Food Frenzy; BR2 Fireball Frenzy; BR1 Barrel Drop Bounce; 
+122 ( 1 rooms): BR2 Ripsaw Rage
+123 ( 3 rooms): Barrel Shield Bust-Up; Springin' Spiders; BR2 Springin Spiders
+124 ( 1 rooms): Springin' Spiders
+125 (13 rooms): Lakeside Limbo; Tidal Trouble; Squeals on Wheels; Bobbing Barrel Brawl; Tearaway Toboggan; Barrel Drop Bounce; Buzzer Barrage; Pot Hole Panic; Konveyor Rope Klash; Creepy Caverns; Lightning Lookout; T
+126 ( 3 rooms): Buzzer Barrage; Pot Hole Panic; Lightning Lookout
+127 ( 3 rooms): Doorstop Dash; Fire-Ball Frenzy; Rocket Rush
+128 ( 1 rooms): Squeals on Wheels
+129 ( 5 rooms): Doorstop Dash; Murky Mill; Squeals on Wheels; Fire-Ball Frenzy; Dingy Drainpipe
+130 ( 2 rooms): Murky Mill; Fire-Ball Frenzy
+131 ( 1 rooms): Fire-Ball Frenzy
+132 ( 8 rooms): Tidal Trouble; Riverside Race; Fish Food Frenzy; Stormy Seas; Pot Hole Panic; BR1 Riverside Race; BR2 Fish Food Frenzy; BR1 Poisonous Pipeline
+133 (12 rooms): Tidal Trouble; Riverside Race; Bazza's Blockade; Fish Food Frenzy; Dingy Drainpipe; Stormy Seas; Sunken Spruce; Ripcurl Reef; Floodlit Fish; Poisonous Pipeline; BR2 Bazza's Blockade; BR1 Surf's Up
+134 ( 6 rooms): Bazza's Blockade; Dingy Drainpipe; Stormy Seas; Ripcurl Reef; Floodlit Fish; Poisonous Pipeline
+135 ( 3 rooms): Doorstop Dash; BR1 Doorstop Dash; BR2 Doorstop Dash
+136 ( 2 rooms): Doorstop Dash; BR1 Doorstop Dash
+137 (15 rooms): Tidal Trouble; Skidda's Row; Riverside Race; Springin' Spiders; Rocket Barrel Ride; Fire-Ball Frenzy; Demolition Drainpipe; Tearaway Toboggan; BR2 Tidal Trouble; BR2 Skidda's Row; BR2 Tracker Barrel T
+138 ( 3 rooms): Bobbing Barrel Brawl; Surf's Up; BR1 Tearaway Toboggan
+139 ( 1 rooms): Bobbing Barrel Brawl
+140 ( 1 rooms): Lightning Lookout
+141 ( 2 rooms): Surf's Up; Lightning Lookout
+142 ( 3 rooms): Bazza's Blockade; Stormy Seas; Floodlit Fish
+143 ( 4 rooms): Sunken Spruce; Floodlit Fish; Pot Hole Panic; BR2 Ripcurl Reef
+144 ( 1 rooms): Floodlit Fish
+145 ( 1 rooms): Floodlit Fish
+146 (11 rooms): Fish Food Frenzy; Dingy Drainpipe; Sunken Spruce; Ripcurl Reef; Floodlit Fish; Pot Hole Panic; Poisonous Pipeline; BR1 Tidal Trouble; BR1 Bazza's Blockade; BR1 Ripcurl Reef; Exit Ripcurl Reef
+147 ( 8 rooms): Fish Food Frenzy; Dingy Drainpipe; Stormy Seas; Sunken Spruce; Ripcurl Reef; Floodlit Fish; Pot Hole Panic; Poisonous Pipeline
+148 ( 3 rooms): Lemguin Lunge; BR1 Lemguin Lunge; BR2 Lemguin Lunge
+152 ( 4 rooms): Stampede Sprint; Tyrant Twin Tussle; BR1 Tyrant Twin Tussle; BR2 Tyrant Twin Tussle
+154 ( 3 rooms): Criss Kross Cliffs; Tyrant Twin Tussle; BR 3 Tyrant Twin Tussle 
+156 ( 1 rooms): Tyrant Twin Tussle
+158 ( 3 rooms): Springin' Spiders; Swoopy Salvo; BR1 Swoopy Salvo
+159 ( 2 rooms): Swoopy Salvo; BR2 Swoopy Salvo
+161 ( 5 rooms): Tidal Trouble; Krevice Kreepers; Stormy Seas; Konveyor Rope Klash; Creepy Caverns
+162 ( 1 rooms): Stormy Seas
+163 ( 2 rooms): Fire-Ball Frenzy; BR2 Fireball Frenzy
+164 ( 1 rooms): Fire-Ball Frenzy
+167 ( 2 rooms): Pot Hole Panic; BR2 Pot Hole Panic
+169 ( 1 rooms): Riverside Race
+170 ( 3 rooms): Barrel Drop Bounce; BR1 Barrel Drop Bounce; BR2 Barrel Drop Bounce
+172 ( 1 rooms): Murky Mill
+173 ( 3 rooms): Tracker Barrel Trek; BR1 Tracker Barrel Trek; BR2 Tracker Barrel Trek
+174 ( 1 rooms): Krack Shot Kroc
+175 ( 1 rooms): Krack Shot Kroc
+176 ( 1 rooms): Krack Shot Kroc
+179 ( 3 rooms): Kong-Fused Cliffs; BR1 Kongfused Cliffs; BR2 Kongfused Cliffs
+180 ( 3 rooms): Creepy Caverns; BR1 Creepy Caverns; BR2 Creepy Caverns
+181 ( 2 rooms): Fish Food Frenzy; BR2 Fish Food Frenzy
+182 ( 4 rooms): Bobbing Barrel Brawl; BR1 Bobbing Barrel Brawl; BR2 Bobbing Barrel Brawl; BR1 Lightning Lookout
+183 ( 4 rooms): Kreeping Klasps; BR1 Kreeping Klasps; BR2 Kreeping Klasps; BR1 Stormy Seas
+184 ( 1 rooms): Fish Food Frenzy
+185 ( 4 rooms): Rocket Barrel Ride; Dingy Drainpipe; BR1 Rocket Barrel Ride; BR2 Rocket Barrel Ride
+186 ( 8 rooms): Murky Mill; Bobbing Barrel Brawl; Low-G Labyrinth; Buzzer Barrage; Lightning Lookout; BR1 Murky Mill; BR1 Bobbing Barrel Brawl; BR1 Buzzer Barrage
+187 (38 rooms): Lakeside Limbo; Doorstop Dash; Tidal Trouble; Skidda's Row; Murky Mill; Barrel Shield Bust-Up; Riverside Race; Squeals on Wheels; Springin' Spiders; Bobbing Barrel Brawl; Rocket Barrel Ride; Kreeping 
+188 ( 2 rooms): Bobbing Barrel Brawl; Blazing Bazukas
+190 ( 4 rooms): Doorstop Dash; Murky Mill; Belchas' Barn - Boss; Squeals on Wheels
+191 ( 9 rooms): Skidda's Row; Tearaway Toboggan; Lemguin Lunge; Dingy Drainpipe; BR1 Skidda's Row; BR2 Skidda's Row; BR2 Tearaway Toboggan; BR1 Lemguin Lunge; BR2 Lemguin Lunge
+192 ( 4 rooms): Demolition Drainpipe; Dingy Drainpipe; Surf's Up; BR2 Surf's Up
+193 ( 3 rooms): Ripsaw Rage; BR1 Ripsaw Rage; BR2 Ripsaw Rage
+194 ( 3 rooms): Ripsaw Rage; BR1 Ripsaw Rage; BR2 Ripsaw Rage
+195 ( 1 rooms): Boomer Bear
+196 ( 1 rooms): Lightning Lookout
+197 ( 4 rooms): Fire-Ball Frenzy; Blazing Bazukas; Krack Shot Kroc; BR1 Blazing Bazukas
+199 ( 1 rooms): Kong-Fused Cliffs
+200 ( 1 rooms): BR2 Krack Shot Kroc
+201 ( 1 rooms): Poisonous Pipeline
+202 ( 1 rooms): Arichs's Ambush - Boss
+204 ( 1 rooms): Bazaar Bear
+205 ( 1 rooms): Blue Bear
+206 ( 1 rooms): Blunder Bear
+207 ( 1 rooms): Boomer Bear
+208 ( 1 rooms): Benny Bear
+209 ( 1 rooms): Bjorn Bear
+210 ( 1 rooms): Bazooka Bear
+211 ( 1 rooms): Brash Bear
+212 ( 1 rooms): Blizzard Bear
+213 ( 1 rooms): Funky hut
+214 ( 1 rooms): Cranky Interior
+216 ( 1 rooms): Wrinkly Kong
+217 ( 1 rooms): Swanky Kong (
+218 ( 1 rooms): Batchelor Bear
+219 ( 1 rooms): Barnacle Bear
+220 ( 1 rooms): Bramble Bear
+221 ( 1 rooms): Barter Bear
+222 ( 1 rooms): Baffle Bear
+223 ( 1 rooms): Funky hut
+224 ( 1 rooms): Funky hut
+225 ( 1 rooms): Funky hut
+226 ( 1 rooms): Funky hut
+227 ( 1 rooms): Brash Bear
+228 ( 2 rooms): Blue Bear; Blizzard Bear
+229 ( 4 rooms): Cobra Track 0; Cobra Track 1; Cobra Track 2; Cobra Track 3
+233 ( 1 rooms): Cobra Track 2
+234 ( 1 rooms): Cobra Track 0
+235 ( 1 rooms): Cobra Track 2
+237 ( 1 rooms): Cobra Track 1
+238 ( 1 rooms): Cobra Track 1
+239 ( 1 rooms): Cobra Track 3
+241 ( 2 rooms): Bazza's Blockade; Fish Food Frenzy
+242 ( 2 rooms): Fish Food Frenzy; Ripcurl Reef
+243 ( 4 rooms): Bazza's Blockade; Fish Food Frenzy; Ripcurl Reef; Floodlit Fish
+244 ( 1 rooms): Belchas' Barn - Boss
+247 ( 1 rooms): Belchas' Barn - Boss
+248 ( 1 rooms): Belchas' Barn - Boss
+249 ( 2 rooms): Kaos Karnage; Kastle Kaos
+258 ( 2 rooms): Kastle Kaos; Knautilus
+261 ( 1 rooms): Knautilus
+263 ( 2 rooms): Kastle Kaos; Knautilus
+267 ( 1 rooms): Barbos Barrier
+272 ( 1 rooms): Barbos Barrier
+275 (14 rooms): Cave Bounty Beach; Cave Smuggler's Cove; Cave Arich's Hoard; Cave Kong Cave; Cave Undercover Cove; Cave Bounty Bay; Cave Sewer Stockpile; Cave Glacial Grotto; Cave Sky High Secret; Cave Clifftop Cache
+276 (14 rooms): Cave Bounty Beach; Cave Smuggler's Cove; Cave Arich's Hoard; Cave Kong Cave; Cave Undercover Cove; Cave Bounty Bay; Cave Sewer Stockpile; Cave Glacial Grotto; Cave Sky High Secret; Cave Clifftop Cache
+277 (14 rooms): Cave Bounty Beach; Cave Smuggler's Cove; Cave Arich's Hoard; Cave Kong Cave; Cave Undercover Cove; Cave Bounty Bay; Cave Sewer Stockpile; Cave Glacial Grotto; Cave Sky High Secret; Cave Clifftop Cache
+278 (14 rooms): Cave Bounty Beach; Cave Smuggler's Cove; Cave Arich's Hoard; Cave Kong Cave; Cave Undercover Cove; Cave Bounty Bay; Cave Sewer Stockpile; Cave Glacial Grotto; Cave Sky High Secret; Cave Clifftop Cache
+279 (14 rooms): Cave Bounty Beach; Cave Smuggler's Cove; Cave Arich's Hoard; Cave Kong Cave; Cave Undercover Cove; Cave Bounty Bay; Cave Sewer Stockpile; Cave Glacial Grotto; Cave Sky High Secret; Cave Clifftop Cache
+283 ( 1 rooms): Wrinkly Kong
+290 ( 1 rooms): Banana Queen
+293 ( 1 rooms): Banana Queen
+294 ( 1 rooms): Kroctopus Krush
+297 ( 1 rooms): End Sequence
+303 ( 1 rooms): Kastle Kaos
+304 ( 1 rooms): Kastle Kaos
+305 ( 1 rooms): Kastle Kaos
+309 ( 1 rooms): Kastle Kaos
+310 ( 1 rooms): Kastle Kaos
+313 ( 1 rooms): Knautilus
+314 ( 1 rooms): Knautilus
+315 ( 1 rooms): Knautilus
+317 ( 1 rooms): Bleak's House
+323 ( 1 rooms): Squirt's Showdown
+331 ( 9 rooms): Cranky's Dojo 1; Cranky's Dojo 2; Cranky's Dojo 3; Cranky's Dojo 4; Cranky's Dojo 5; Cranky's Dojo 6; Cranky's Dojo 7; Cranky's Dojo 8; Cranky's Dojo 9
+333 ( 2 rooms): FRONTEND; Diddymask Frontend
+334 ( 1 rooms): Diddymask Frontend
+336 ( 1 rooms): Diddymask Frontend
+338 ( 1 rooms): Diddymask Frontend
+339 ( 1 rooms): Diddymask Frontend
+340 ( 1 rooms): Diddymask Frontend
+342 ( 1 rooms): Rocket Rush
+343 ( 1 rooms): Rocket Rush
+344 ( 1 rooms): Rocket Rush
+345 ( 1 rooms): Rocket Rush
+346 ( 3 rooms): Rocket Barrel Ride; Tracker Barrel Trek; Barrel Drop Bounce
+347 ( 2 rooms): Rocket Barrel Ride; Tracker Barrel Trek
+348 ( 1 rooms): Squeals on Wheels
+349 ( 5 rooms): Main World Map; Cotton-Top Cove; K3; Pacifica; Kaos Kore
+350 ( 1 rooms): Krematoa
+352 ( 2 rooms): Main World Map; Kaos Kore
+353 ( 1 rooms): Main World Map
+354 ( 1 rooms): Main World Map
+355 ( 1 rooms): Kaos Kore
+356 ( 1 rooms): Main World Map
+357 ( 3 rooms): Fire-Ball Frenzy; Blazing Bazukas; Krack Shot Kroc
+358 ( 1 rooms): Kaos Kore
+359 ( 1 rooms): Main World Map
+360 ( 1 rooms): Main World Map
+361 ( 1 rooms): Kremwood Forest
+362 ( 1 rooms): Cotton-Top Cove
+363 ( 1 rooms): Lake Orangatanga
+364 ( 2 rooms): Main World Map; Mekanos
+366 ( 1 rooms): Main World Map
+367 ( 1 rooms): Main World Map
+369 ( 1 rooms): Mekanos
+370 ( 1 rooms): Pacifica
+371 ( 1 rooms): Mekanos
+372 ( 9 rooms): Main World Map; Lake Orangatanga; Kremwood Forest; Cotton-Top Cove; Mekanos; K3; Pacifica; Razor Ridge; Kaos Kore

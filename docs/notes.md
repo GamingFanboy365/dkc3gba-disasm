@@ -206,8 +206,8 @@ in all four versions** (US 1542, EU 1559, JP 1546, prototype 1546 entries). See 
 | 2 | 122/126/122/120 | **"fours"**: BG metatile definitions (layer block `+0x00`) |
 | 3 | 425/429/426/421 | **BG maps** (layer block `+0x04`) |
 | 4 | 127/131/129/125 | **BG "chars"**: 4bpp tile graphics (layer block `+0x02`) |
-| 5 | 189/189/189/190 | per-room object list (record `+0x0A`; parsed with a 16-byte-per-type size table) |
-| 6 | 194/194/194/195 | per-room region list (record `+0x0C`; boxes -> grid cells) |
+| 5 | 189/189/189/190 | per-room object list (record `+0x0A`; 28 entry types, e.g. type 1 = item paths such as banana trails?; sizes in `gObjectTypeSizes`) |
+| 6 | 194/194/194/195 | per-room **actor placement list** (record `+0x0C`; see Actor system) |
 | 7 | 30/31/31/29 | world-map data (record `+0x0E`) |
 | 8, 9 | | unknown |
 
@@ -393,6 +393,42 @@ Side findings from running the prototype:
 * **Data symbols:** symbols whose comment starts with `data` (e.g. `gLevelTable`, `gKeysHeld`) are written to
   `asm/<ver>/data_syms.inc` and used by name in literal pools. RAM symbols differ per version.
   `tools/symbols.py port` carries them over by pairing literal pools of functions matched in both versions.
+
+## Actor (object) system
+
+* **`gActorClasses`** (US `0x086F45D4`; EU/JP same layout; prototype has only **365** classes): 373 records of 28 bytes:
+  `{u32 class id, s32 ?, u32 ?, init, update, destroy, u16 placement-entry size, u16 allocation size}`.
+  The classes use about 900 distinct callback functions, roughly a fifth of all code.
+* **Placement lists** = archive **type 6** (level record `+0x0C`), previously called "region lists":
+  * `u16 count`, then entries of `{u16 flags, u16 class, s16 x, s16 y, class-specific...}` sized by the class record.
+  * `flags >> 11` picks a box shape (`gBoxShapeTable`). `Room_BuildCellLists` registers each box in the grid cells
+    it covers (this is where the prototype overflowed in Poisonous Pipeline: seven class-233 entries covering 72 cells).
+  * Flag `0x0008` is set by `Actor_MarkPlacementDone` so that an actor doesn't respawn.
+  * `tools/actors.py <ver> [--by-class]` lists the classes per room, or the rooms per class (`docs/actor_classes_us.txt`).
+* **Runtime:**
+  * Actors are in a doubly linked list `gActorList` (`+0x60` next, `+0x64` prev).
+  * `Actor_Spawn(class, x, y)` = `Actor_Alloc` + class init + `Actor_IsValid`. `Actor_SpawnFromPlacement` does the same
+    for a placement entry and keeps a pointer to it at actor `+0x14`.
+  * `UpdateAllActors` calls `Actor_Update` on each actor (class update, with `0x800` set while it runs). `Actor_Destroy`
+    is deferred (`0x1000`) during an update.
+  * While `gGamePaused` is set only classes 10-13 update. While `gActorFreeze` is set only classes 1-2, 0x2F, 0x33-0x35
+    and 0xAC update (probably the players).
+  * Actor fields so far: `+0x10` flags, `+0x14` placement entry, `+0x18` s16 class, `+0x60`/`+0x64` links.
+    Positions are 24.8 fixed point (`Actor_Draw` shifts by 8).
+* **Identified classes** (only in the rooms where that enemy/object appears; callbacks named when not shared):
+
+  | class | identity | evidence |
+  |-------|----------|----------|
+  | 52 | Nid | only Springin' Spiders + Barrel Shield Bust-Up (its two levels) |
+  | 91 | Kopter | only Buzzer Barrage + Pot Hole Panic (its first/last levels) |
+  | 162 | Kracka | only Stormy Seas |
+  | 169 | killer bees | only Riverside Race |
+  | 184 | friendly Nibbla | only Fish Food Frenzy |
+  | 202 | Arich | only Arich's Ambush |
+  | 249 | KAOS | only Kaos Karnage + Kastle Kaos |
+  | 294 | Kroctopus | only Kroctopus Krush |
+
+  Next step: identify the rest in the emulator (spawn a class next to the player and look at it).
 
 ## Music track names
 

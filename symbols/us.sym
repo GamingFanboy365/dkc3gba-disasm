@@ -10,10 +10,13 @@
 030002B0 gVBlankCount                    ; data
 030002EC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
 03000328 gKeysNew                        ; data. newly pressed this frame
+03000344 gActorList                      ; data. head of the active actor list
 03000350 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
 030003A8 gGameMode                       ; data. last mode taken by GameLoop
 030003B4 gKeysHeld                       ; data
 030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
+030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
+030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03001184 gVBlankCallback                 ; data
 030012A0 gCurrentSong                    ; data
 03001464 gSongRequest                    ; data
@@ -65,6 +68,26 @@
 08006394 CellList_Query2                 ; same
 080063C8 Room_BuildCellLists
 08006654 Room_LoadType6                  ; record +0x0C -> type 6 region list
+08006738 Actor_SpawnFromPlacement        ; (placement entry: +2 class, +4 x, +6 y) -> actor (+0x14 = entry) or NULL
+08006B2C ActorPool_Alloc                 ; size from gActorClasses[class] +0x1A
+08006B68 ActorList_RemoveAndFree
+08006B7C ActorList_Append
+08006B9C ActorList_Remove                ; doubly linked: +0x60 next, +0x64 prev
+08006BD0 ActorSystem_Reset               ; gActorList = NULL
+08006BF4 UpdateAllActors                 ; walks gActorList; paused (0x030008A0): classes 10-13 only; freeze (0x030008B0): classes 1-2, 0x2F, 0x33-0x35, 0xAC only
+08006CBC DrawAllActors
+08006CDC DestroyAllActors
+08006CFC Actor_Update                    ; flag 0x800 while class +0x10 (update) runs; deferred destroy (0x1000); returns actor->next
+08006D7C Actor_Draw                      ; 24.8 fixed-point world position -> screen
+08006DD8 Actor_Spawn                     ; (class, x, y): Actor_Alloc + class +0x0C (init) + Actor_IsValid
+08006E14 Actor_Alloc
+08006EAC Actor_Destroy                   ; deferred (0x1000) while updating, else class +0x14 (destroy)
+08006F34 Actor_IsPlacementDone           ; placement entry flag 0x0008
+08006F4C Actor_MarkPlacementDone         ; sets placement flag 0x0008 (no respawn), clears 0x0010
+08006F68 Actor_IsValid                   ; still in gActorList and class <= 372
+08006F98 Actor_IsValidWithId             ; (actor, id at +0x0C)
+08006FB8 FindActorByClass
+08006FE0 FindNextActorByClass
 08009524 SaveWriteBlocks                 ; (buf, size, first 8-byte block) via EEPROMWrite1_check
 0800959C SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
 0800FD98 LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
@@ -96,6 +119,23 @@
 08015B24 FixedMul16                      ; arm. (a * b) >> 16 via smull
 08015F28 ResetVBlankCallback             ; gVBlankCallback = default (0x080161F1)
 08015FA8 RunVBlankCallback
+0802357C Arich_Init                      ; class 202 (only in Arich's Ambush)
+08023890 Arich_Update
+08023920 Arich_Destroy
+0802A404 Kaos_Init                       ; class 249 (only in Kaos Karnage + Kastle Kaos)
+0802A780 Kaos_Update
+0802A860 Kaos_Destroy
+0802F3A0 Kroctopus_Init                  ; class 294 (only in Kroctopus Krush)
+0802F514 Kroctopus_Update
+0802F550 Kroctopus_Destroy
+080682B4 Kracka_Init                     ; class 162 (only in Stormy Seas); update/destroy shared with 1 other class
+0806ABB8 Kopter_Init                     ; class 91 (only Buzzer Barrage + Pot Hole Panic); update/destroy shared with 3 other classes
+0806E2CC FriendlyNibbla_Init             ; class 184 (only in Fish Food Frenzy)
+0806E304 FriendlyNibbla_Update
+0806E308 FriendlyNibbla_Destroy
+08073304 KillerBees_Init                 ; class 169 (only in Riverside Race)
+0807338C KillerBees_Update
+080733E4 KillerBees_Destroy
 0808DA84 EnterWorldMap                   ; game mode 4 (prototype: 0x0808A118)
 0808DC50 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
 08091B9C EnterGameMode6                  ; Cobra Track rooms are redirected here (Funky minigames?); crashes when forced from the map
@@ -166,6 +206,7 @@
 080E3A38 gResourceArchive                ; data. archive base (see GetResource)
 086EF444 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
 086F3F3C gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
+086F45D4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 086F6EA4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 08700154 gInstrumentTable                ; data. 1658 x 0x44-byte records shared by all songs
 08701AC0 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries

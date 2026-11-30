@@ -9,10 +9,13 @@
 	.set gVBlankCount, 0x030002B0
 	.set gNextGameMode, 0x030002EC
 	.set gKeysNew, 0x03000328
+	.set gActorList, 0x03000344
 	.set gIrqTable, 0x03000350
 	.set gGameMode, 0x030003A8
 	.set gKeysHeld, 0x030003B4
 	.set gGameMode3Room, 0x030003BC
+	.set gGamePaused, 0x030008A0
+	.set gActorFreeze, 0x030008B0
 	.set gVBlankCallback, 0x03001184
 	.set gCurrentSong, 0x030012A0
 	.set gSongRequest, 0x03001464
@@ -26,6 +29,7 @@
 	.set gResourceArchive, 0x080E3A38
 	.set gObjectTypeSizes, 0x086EF444
 	.set gBoxShapeTable, 0x086F3F3C
+	.set gActorClasses, 0x086F45D4
 	.set gLevelTable, 0x086F6EA4
 	.set gInstrumentTable, 0x08700154
 	.set gSongHeaderPtrs, 0x08701AC0
