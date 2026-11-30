@@ -133,17 +133,32 @@ def port(src, dst):
 
 
 def progress():
-    print("| Version | Named functions | Known functions | Progress |")
-    print("|---------|-----------------|-----------------|----------|")
+    """Code decoded: share of the code area the generated asm decodes as instructions/literals
+    (asm/<ver>/stats.json). Functions named: symbols/<ver>.sym out of all functions gen_asm found."""
+    import json
+    print("| Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |")
+    print("|---------|-----------------------|-------------------|-----------------|------------------|")
     for v in VERSIONS:
-        try:
-            d = load(v)
-        except OSError:
-            continue
         named = {a for a, _, _ in read_syms(v)}
-        known = {ROM_BASE + t for t in bl_targets(d)} | named
-        pct = 100.0 * len(named) / len(known)
-        print("| %s | %d | %d | %.2f%% |" % (LABELS[v], len(named), len(known), pct))
+        st_path = os.path.join(REPO_ROOT, "asm", v, "stats.json")
+        if os.path.exists(st_path):
+            st = json.load(open(st_path))
+            funcs = set()
+            for line in open(os.path.join(REPO_ROOT, "asm", v, "functions.txt")):
+                if not line.startswith("#"):
+                    funcs.add(int(line.split()[0], 16))
+            total = len(funcs | named)
+            decoded = "%.1f%%" % (100.0 * st["decoded_bytes"] / st["code_area"])
+            match = "yes" if st["match"] else "NO"
+        else:
+            try:
+                d = load(v)
+            except OSError:
+                continue
+            total = len({ROM_BASE + t for t in bl_targets(d)} | named)
+            decoded, match = "-", "-"
+        print("| %s | %s | %s | %d / %d | %.2f%% |" % (LABELS[v], match, decoded, len(named), total,
+                                                     100.0 * len(named) / total))
 
 
 if __name__ == "__main__":

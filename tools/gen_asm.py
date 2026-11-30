@@ -1,0 +1,479 @@
+#!/usr/bin/env python3
+"""Generate a byte-matching, re-assemblable disassembly of a DKC3 GBA ROM.
+
+    tools/gen_asm.py <ver>          writes asm/<ver>/*.s and builds build/<ver>.gba,
+                                    iterating until the build matches the baserom
+
+Method
+  * Recursive descent over Thumb and ARM code from known entry points: crt0 (ARM, 0x08000000),
+    every symbol in symbols/<ver>.sym, Thumb function pointers found anywhere in the ROM that
+    land on a PUSH, and everything reachable from those (B/BL/Bcc, BX PC veneers,
+    `add rX, pc, #1; bx rX` ARM->Thumb switches, odd ROM pointers loaded from literal pools).
+  * Literal pools referenced by PC-relative LDR become `.word`; jump tables of the form
+    `cmp rN,#K ... ldr rM,=T ... mov pc,rX` become `.word label` tables and are followed.
+  * Everything not proven to be code is `.incbin` from the baserom (no ROM data in the source).
+  * Validation loop: anything the assembler rejects (arm7tdmi) or encodes differently is
+    replaced by raw `.hword`/`.word` and the build repeats until it is byte-identical.
+
+The output is meant to be regenerated as analysis improves (more symbols -> more names and
+more code found). Hand edits belong in symbols/ and docs/, not in asm/.
+"""
+import hashlib
+import os
+import re
+import subprocess
+import sys
+
+from capstone import CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB, Cs
+
+from common import REPO_ROOT, ROM_BASE, load, u16, u32
+from symbols import read_syms
+
+CODE_LIMIT = 0x100000           # all game code lives in the first 1 MiB
+CHUNK = 0x10000                 # one .s file per 64 KiB of the code area
+
+THUMB_BAD = {"blx", "cbz", "cbnz", "cpsid", "cpsie", "rev", "rev16", "revsh", "sxth", "sxtb", "uxth",
+             "uxtb", "setend", "bkpt", "udf", "yield", "wfe", "wfi", "sev", "nop", "hlt"}
+ARM_BAD_PREFIX = ("movw", "movt", "ldrd", "strd", "blx", "clz", "q", "pld", "bkpt", "ldrex", "strex",
+                  "v", "mcr", "mrc", "ldc", "stc", "cdp", "udf", "sxt", "uxt", "rev", "smla", "smul",
+                  "smla", "smlal", "usat", "ssat", "sel", "pkh", "bfi", "bfc", "ubfx", "sbfx", "rbit",
+                  "dmb", "dsb", "isb", "wfi", "wfe", "sev", "yield", "nop", "cps", "srs", "rfe", "setend",
+                  "uadd", "usub", "sadd", "ssub", "uqadd", "smmul", "smmla", "usad", "hvc", "smc", "eret",
+                  "lda", "stl", "crc", "aes", "sha", "it")
+CONDS = ("eq", "ne", "cs", "hs", "cc", "lo", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "al")
+
+
+def is_branch(mn):
+    return mn == "b" or (mn.startswith("b") and mn[1:] in CONDS)
+
+
+class Disasm:
+    def __init__(self, ver):
+        self.ver = ver
+        self.d = load(ver)
+        self.th = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+        self.arm = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+        self.insn = {}          # offset -> (size, mode, mnemonic, op_str)
+        self.words = {}         # offset -> ("lit"|"table", value)
+        self.labels = {}        # offset -> name
+        self.funcs = set()      # offsets of function entries
+        self.lit_labels = set() # literal words referenced by PC-relative loads
+        self.forced_raw = set() # offsets that must be emitted raw
+        self.syms = {a - ROM_BASE: n for a, n, _ in read_syms(ver)}
+        self.arm_syms = {a - ROM_BASE for a, n, c in read_syms(ver) if c.startswith("arm")}
+
+    # ---------------------------------------------------------------- decoding
+    def decode(self, off, mode):
+        md = self.th if mode == "t" else self.arm
+        size = 2 if mode == "t" else 4
+        if off < 0 or off + size > CODE_LIMIT:
+            return None
+        for i in md.disasm(self.d[off:off + (4 if mode == "t" else 4)], ROM_BASE + off, count=1):
+            if mode == "t":
+                if i.size == 4 and i.mnemonic != "bl":
+                    return None
+                if i.mnemonic in THUMB_BAD or i.mnemonic.startswith("it"):
+                    return None
+            else:
+                if i.mnemonic.startswith(ARM_BAD_PREFIX) and not i.mnemonic.startswith(("ldrsb", "ldrsh")):
+                    return None
+            return (i.size, mode, i.mnemonic, i.op_str)
+        return None
+
+    def explore(self, entries):
+        work = list(entries)
+        while work:
+            off, mode = work.pop()
+            while True:
+                if off in self.insn or off in self.words:
+                    break
+                r = self.decode(off, mode)
+                if r is None:
+                    break
+                size, _, mn, ops = r
+                self.insn[off] = r
+                nxt = off + size
+                stop = False
+                if mode == "t":
+                    stop = self.flow_thumb(off, mn, ops, work)
+                else:
+                    stop = self.flow_arm(off, mn, ops, work)
+                if stop:
+                    break
+                off = nxt
+
+    def target(self, ops):
+        m = re.match(r"#(0x[0-9a-f]+|\d+)$", ops.strip())
+        return int(m.group(1), 0) - ROM_BASE if m else None
+
+    def add_literal(self, lit, work, mode_hint):
+        if lit + 4 > len(self.d) or lit < 0:
+            return
+        if lit not in self.words:
+            self.words[lit] = ("lit", u32(self.d, lit))
+        self.lit_labels.add(lit)
+        v = u32(self.d, lit)
+        if ROM_BASE <= v < ROM_BASE + CODE_LIMIT and v & 1:
+            t = (v & ~1) - ROM_BASE
+            if (u16(self.d, t) & 0xFF00) == 0xB500:          # odd pointer to PUSH {..,lr}: Thumb function
+                self.funcs.add(t)
+                work.append((t, "t"))
+
+    def flow_thumb(self, off, mn, ops, work):
+        if mn == "bl":
+            t = self.target(ops)
+            if t is not None:
+                self.funcs.add(t)
+                work.append((t, "t"))
+            return False
+        if is_branch(mn):
+            t = self.target(ops)
+            if t is not None:
+                self.labels.setdefault(t, None)
+                work.append((t, "t"))
+            return mn == "b"
+        if mn == "ldr" and "[pc, #" in ops:
+            imm = int(ops.split("#")[1].rstrip("]"), 0)
+            self.add_literal(((off + 4) & ~3) + imm, work, "t")
+            return False
+        if mn == "bx":
+            if ops.strip() == "pc":                          # Thumb -> ARM veneer
+                a = (off + 4) & ~3
+                self.funcs.add(a)
+                self.arm_syms.add(a)
+                work.append((a, "a"))
+            return True
+        if mn == "pop" and "pc" in ops:
+            return True
+        if mn in ("mov", "add") and ops.startswith("pc"):
+            self.jump_table(off, work)
+            return True
+        return False
+
+    def jump_table(self, off, work):
+        """cmp rN,#K ... ldr rM,[pc,#] (=T) ... mov pc, rX  ->  K+1 words at T."""
+        k = table = None
+        for back in range(2, 24, 2):
+            r = self.insn.get(off - back)
+            if not r:
+                continue
+            _, _, mn, ops = r
+            if table is None and mn == "ldr" and "[pc, #" in ops:
+                imm = int(ops.split("#")[1].rstrip("]"), 0)
+                v = u32(self.d, ((off - back + 4) & ~3) + imm)
+                if ROM_BASE <= v < ROM_BASE + CODE_LIMIT:
+                    table = v - ROM_BASE
+            if k is None and mn == "cmp" and re.match(r"r\d+, #", ops):
+                k = int(ops.split("#")[1], 0)
+        if table is None or k is None or k > 256:
+            return
+        for i in range(k + 1):
+            w = table + 4 * i
+            v = u32(self.d, w)
+            if not ROM_BASE <= v < ROM_BASE + CODE_LIMIT:
+                break
+            self.words[w] = ("table", v)
+            t = (v & ~1) - ROM_BASE
+            self.labels.setdefault(t, None)
+            work.append((t, "t"))
+
+    def flow_arm(self, off, mn, ops, work):
+        base = mn
+        cond_always = not any(mn.endswith(c) for c in CONDS[:-1]) or mn in ("bls",)  # 'bls' etc handled below
+        if base in ("bl",) or (base.startswith("bl") and base[2:] in CONDS):
+            t = self.target(ops)
+            if t is not None:
+                self.funcs.add(t)
+                self.arm_syms.add(t)
+                work.append((t, "a"))
+            return False
+        if is_branch(base):
+            t = self.target(ops)
+            if t is not None:
+                self.labels.setdefault(t, None)
+                work.append((t, "a"))
+            return base == "b"
+        if base.startswith("ldr") and "[pc, #" in ops:
+            m = re.search(r"\[pc, #(-?0x[0-9a-f]+|-?\d+)\]", ops)
+            if m:
+                self.add_literal(off + 8 + int(m.group(1), 0), work, "a")
+            if ops.startswith("pc"):
+                return base == "ldr"
+            return False
+        if base.startswith("bx"):
+            prev = self.insn.get(off - 4)
+            reg = ops.strip()
+            if prev and prev[2] == "add" and prev[3].startswith(reg + ", pc, #"):
+                imm = int(prev[3].split("#")[1], 0)
+                dst = off - 4 + 8 + imm
+                if dst & 1:
+                    self.funcs.add(dst & ~1)
+                    work.append((dst & ~1, "t"))
+            return base == "bx"
+        if (base in ("pop", "ldm", "ldmia", "ldmfd") or base.startswith(("pop", "ldm"))) and "pc" in ops:
+            return base in ("pop", "ldm", "ldmia", "ldmfd")
+        if base in ("mov", "movs", "add", "sub") and ops.startswith("pc,"):
+            return True
+        return False
+
+    def run(self):
+        d = self.d
+        entries = [(0, "a")]
+        for off in self.syms:
+            if off < CODE_LIMIT:
+                entries.append((off, "a" if off in self.arm_syms else "t"))
+                self.funcs.add(off)
+        for w in range(0, len(d) - 3, 4):                    # Thumb function pointers in data
+            v = u32(d, w)
+            if v & 1 and ROM_BASE <= v < ROM_BASE + CODE_LIMIT:
+                t = (v & ~1) - ROM_BASE
+                if (u16(d, t) & 0xFF00) == 0xB500:          # PUSH {.., lr}
+                    entries.append((t, "t"))
+                    self.funcs.add(t)
+        self.explore(entries)
+
+    # ---------------------------------------------------------------- emission
+    def label_name(self, off):
+        if off in self.syms:
+            return self.syms[off]
+        if off in self.funcs:
+            return ("arm_" if off in self.arm_syms else "sub_") + "%08X" % (ROM_BASE + off)
+        return "_%08X" % (ROM_BASE + off)
+
+    def layout(self):
+        """Walk the code area; return list of items (off, kind, size, payload)."""
+        items = []
+        off = 0
+        end = max([o + r[0] for o, r in self.insn.items()] + [w + 4 for w in self.words])
+        end = (end + 3) & ~3
+        self.code_end = end
+        raw_start = None
+        while off < end:
+            if off in self.insn and off not in self.forced_raw:
+                size = self.insn[off][0]
+                if all((off + k) not in self.words for k in range(size)):
+                    if raw_start is not None:
+                        items.append((raw_start, "raw", off - raw_start, None))
+                        raw_start = None
+                    items.append((off, "insn", size, self.insn[off]))
+                    off += size
+                    continue
+            if off in self.words and off % 4 == 0 and off not in self.forced_raw:
+                if raw_start is not None:
+                    items.append((raw_start, "raw", off - raw_start, None))
+                    raw_start = None
+                items.append((off, "word", 4, self.words[off]))
+                off += 4
+                continue
+            if off in self.forced_raw and off in self.insn:
+                if raw_start is not None:
+                    items.append((raw_start, "raw", off - raw_start, None))
+                    raw_start = None
+                items.append((off, "forced", self.insn[off][0], self.insn[off]))
+                off += self.insn[off][0]
+                continue
+            if raw_start is None:
+                raw_start = off
+            off += 1
+        if raw_start is not None:
+            items.append((raw_start, "raw", end - raw_start, None))
+        # split raw runs at label positions
+        wanted = set(self.labels) | self.funcs | self.lit_labels
+        out = []
+        for it in items:
+            if it[1] != "raw":
+                out.append(it)
+                continue
+            s, n = it[0], it[2]
+            cuts = sorted(x for x in wanted if s < x < s + n)
+            prev = s
+            for c in cuts + [s + n]:
+                if c > prev:
+                    out.append((prev, "raw", c - prev, None))
+                prev = c
+        self.items = out
+        self.boundaries = {it[0] for it in out}
+
+    def fmt_insn(self, off, size, mode, mn, ops):
+        if mn in ("bl",) or is_branch(mn) or (mode == "a" and mn.startswith("bl") and mn[2:] in CONDS):
+            t = self.target(ops)
+            if t is None or t not in self.boundaries:
+                return None
+            return "%s %s" % (mn, self.label_name(t))
+        if mn == "ldr" and "[pc, #" in ops:
+            m = re.match(r"(\w+), \[pc, #(-?0x[0-9a-f]+|-?\d+)\]$", ops)
+            if m:
+                imm = int(m.group(2), 0)
+                lit = (((off + 4) & ~3) + imm) if mode == "t" else off + 8 + imm
+                if lit in self.boundaries and lit in self.words and lit % 4 == 0 and (mode == "a" or lit > off):
+                    return "ldr %s, _%08X @ =0x%08X" % (m.group(1), ROM_BASE + lit, u32(self.d, lit))
+        if mode == "t" and mn == "add":
+            m = re.match(r"(r\d+), sp, \1$", ops)
+            if m:
+                return "add %s, sp" % m.group(1)
+        if mn == "adr":
+            m = re.match(r"(\w+), #(-?0x[0-9a-f]+|-?\d+)", ops)
+            if not m:
+                return None
+            imm = int(m.group(2), 0)
+            return ("add %s, pc, #%d" % (m.group(1), imm)) if imm >= 0 else ("sub %s, pc, #%d" % (m.group(1), -imm))
+        ops = ops.replace("apsr", "cpsr")
+        return ("%s %s" % (mn, ops)).strip()
+
+    def emit(self):
+        ver = self.ver
+        outdir = os.path.join(REPO_ROOT, "asm", ver)
+        os.makedirs(outdir, exist_ok=True)
+        for f in os.listdir(outdir):
+            if f.endswith(".s"):
+                os.remove(os.path.join(outdir, f))
+        baserom = "baserom_%s.gba" % ver
+        files = {}
+        self.line_map = {}
+        mode = None
+        for off, kind, size, payload in self.items:
+            ch = off // CHUNK
+            fname = "code_%02X.s" % ch
+            lines = files.setdefault(fname, ["@ %s code area 0x%08X-0x%08X (generated by tools/gen_asm.py)" % (
+                ver, ROM_BASE + ch * CHUNK, ROM_BASE + min((ch + 1) * CHUNK, self.code_end))])
+            if kind == "word" and off in self.lit_labels and not (off in self.labels or off in self.funcs or off in self.syms):
+                lines.append("_%08X:" % (ROM_BASE + off))
+            if off in self.labels or off in self.funcs or off in self.syms:
+                name = self.label_name(off)
+                if off in self.funcs or off in self.syms:
+                    lines.append("")
+                    if kind in ("insn", "forced") and payload[1] == "t":
+                        lines.append("\tthumb_func_start %s" % name)
+                        mode = "t"
+                    elif kind in ("insn", "forced"):
+                        lines.append("\tarm_func_start %s" % name)
+                        mode = "a"
+                lines.append("%s:" % name)
+                if off in self.labels and name != "_%08X" % (ROM_BASE + off):
+                    lines.append("_%08X:" % (ROM_BASE + off))      # plain alias (no Thumb bit) for tables
+            if kind == "insn":
+                m = payload[1]
+                if m != mode:
+                    lines.append("\t.%s" % ("thumb" if m == "t" else "arm"))
+                    mode = m
+                text = self.fmt_insn(off, size, m, payload[2], payload[3])
+                if text is None:
+                    kind = "forced"
+                else:
+                    self.line_map[(fname, len(lines) + 1)] = off
+                    lines.append("\t%s" % text)
+                    continue
+            if kind == "forced":
+                if size == 2:
+                    lines.append("\t.hword 0x%04X" % u16(self.d, off))
+                else:
+                    if payload[1] == "t":
+                        lines.append("\t.hword 0x%04X, 0x%04X" % (u16(self.d, off), u16(self.d, off + 2)))
+                    else:
+                        lines.append("\t.word 0x%08X" % u32(self.d, off))
+                continue
+            if kind == "word":
+                v = payload[1]
+                t = (v & ~1) - ROM_BASE
+                if payload[0] == "table" and 0 <= t < CODE_LIMIT and t in self.boundaries and not v & 1:
+                    lines.append("\t.word _%08X" % (ROM_BASE + t))
+                elif v & 1 and 0 <= t < CODE_LIMIT and t in self.boundaries and t in self.funcs:
+                    lines.append("\t.word %s+1" % self.label_name(t))
+                else:
+                    lines.append("\t.word 0x%08X" % v)
+                continue
+            if kind == "raw":
+                lines.append('\t.incbin "%s", 0x%X, 0x%X' % (baserom, off, size))
+        for fname, lines in files.items():
+            open(os.path.join(outdir, fname), "w").write("\n".join(lines) + "\n")
+        rom = [
+            "@ %s ROM (generated by tools/gen_asm.py)" % ver,
+            '\t.include "asm/macros.inc"',
+            "\t.syntax unified",
+            "\t.section .text",
+            "\t.arm",
+        ]
+        for fname in sorted(files):
+            rom.append('\t.include "asm/%s/%s"' % (ver, fname))
+        rom.append('\t.incbin "%s", 0x%X' % (baserom, self.code_end))
+        open(os.path.join(outdir, "rom.s"), "w").write("\n".join(rom) + "\n")
+
+    # ---------------------------------------------------------------- build / verify
+    def build(self):
+        os.makedirs(os.path.join(REPO_ROOT, "build"), exist_ok=True)
+        obj = os.path.join(REPO_ROOT, "build", self.ver + ".o")
+        elf = os.path.join(REPO_ROOT, "build", self.ver + ".elf")
+        out = os.path.join(REPO_ROOT, "build", self.ver + ".gba")
+        r = subprocess.run(["arm-none-eabi-as", "-mcpu=arm7tdmi", "-I", REPO_ROOT, "-o", obj,
+                            os.path.join("asm", self.ver, "rom.s")], cwd=REPO_ROOT, capture_output=True, text=True)
+        errs = []
+        for line in r.stderr.splitlines():
+            m = re.match(r"asm/\w+/(code_\w+\.s):(\d+): Error: (.*)", line)
+            if m:
+                errs.append((m.group(1), int(m.group(2)), m.group(3)))
+        if r.returncode != 0:
+            return errs, None
+        subprocess.run(["arm-none-eabi-ld", "-Ttext=0x08000000", "-o", elf, obj], check=True, cwd=REPO_ROOT)
+        subprocess.run(["arm-none-eabi-objcopy", "-O", "binary", elf, out], check=True, cwd=REPO_ROOT)
+        return [], open(out, "rb").read()
+
+
+def main():
+    ver = sys.argv[1]
+    g = Disasm(ver)
+    g.run()
+    for it in range(12):
+        g.layout()
+        g.emit()
+        errs, data = g.build()
+        if errs:
+            n = 0
+            # an instruction gas rejects emits nothing, so later label offsets shift and error too:
+            # fix root causes first, offset errors only when nothing else is left
+            root = [e for e in errs if "invalid offset" not in e[2] and "out of range" not in e[2]]
+            for e in (root or errs):
+                key = (e[0], e[1])
+                off = g.line_map.get(key)
+                if off is not None:
+                    g.forced_raw.add(off)
+                    n += 1
+            print("pass %d: %d assembler errors -> %d instructions made raw" % (it, len(errs), n))
+            if n == 0:
+                print("unmapped errors, giving up"); return 1
+            continue
+        if data == g.d:
+            break
+        bad = set()
+        for off, kind, size, payload in g.items:
+            if g.d[off:off + size] != data[off:off + size]:
+                bad.add(off)
+        print("pass %d: %d items mismatch -> raw" % (it, len(bad)))
+        if len(data) != len(g.d) and not bad:
+            print("size mismatch %d vs %d" % (len(data), len(g.d))); return 1
+        g.forced_raw |= bad
+    else:
+        print("did not converge"); return 1
+    ok = hashlib.sha1(data).hexdigest() == hashlib.sha1(g.d).hexdigest()
+    ninsn = sum(1 for it in g.items if it[1] == "insn")
+    nraw_insn = sum(1 for it in g.items if it[1] == "forced")
+    code_bytes = sum(it[2] for it in g.items if it[1] in ("insn", "word", "forced"))
+    print("%s: %s  sha1 %s" % (ver, "MATCH" if ok else "MISMATCH", hashlib.sha1(data).hexdigest()))
+    import json
+    outdir = os.path.join(REPO_ROOT, "asm", ver)
+    with open(os.path.join(outdir, "functions.txt"), "w") as f:
+        f.write("# functions found by tools/gen_asm.py (address, mode, label)\n")
+        for off in sorted(g.funcs):
+            if off in g.boundaries:
+                f.write("%08X %s %s\n" % (ROM_BASE + off, "arm" if off in g.arm_syms else "thumb", g.label_name(off)))
+    json.dump({"match": ok, "code_area": g.code_end, "instructions": ninsn, "raw_instructions": nraw_insn,
+               "functions": len([o for o in g.funcs if o in g.boundaries]),
+               "decoded_bytes": code_bytes}, open(os.path.join(outdir, "stats.json"), "w"), indent=1)
+    print("  code area 0x%X bytes: %d instructions (+%d emitted raw), %d literal/table words, "
+          "%d functions; %.1f%% of the code area decoded" % (
+              g.code_end, ninsn, nraw_insn, sum(1 for it in g.items if it[1] == "word"),
+              len(g.funcs), 100.0 * code_bytes / g.code_end))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
