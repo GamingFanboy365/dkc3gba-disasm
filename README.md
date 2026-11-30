@@ -20,7 +20,7 @@ baserom_eu.gba
 baserom_jp.gba
 ```
 
-Tools need Python 3 only.
+Tools need Python 3; `tools/disasm.py` also needs `capstone`.
 
 ```bash
 python3 tools/rominfo.py
@@ -33,9 +33,12 @@ python3 tools/rominfo.py
 | `tools/rominfo.py` | Identify dumps by hash; print the header, save type, crt0 info and padding layout |
 | `tools/levels.py <ver>` | Dump the level/screen descriptor table with internal developer names |
 | `tools/funcmatch.py <a> <b> [--csv f]` | Find Thumb functions and match them between two versions |
+| `tools/songs.py <ver>` | List the 31 music song headers |
+| `tools/disasm.py <ver> <addr> [len] [--arm]` | Quick Thumb/ARM disassembly with literal-pool annotation (`pip install capstone`) |
 
 ## Docs
 
 * [`docs/notes.md`](docs/notes.md): findings so far
-* `docs/levels_{us,eu,jp}.txt`: level table dumps
+* `docs/levels_{us,eu,jp}.txt`: level table dumps (with decoded fields)
+* `docs/songs_{us,eu,jp}.txt`: music song header lists
 * `docs/funcmap_us_{eu,jp}.csv`: matched function addresses between versions
