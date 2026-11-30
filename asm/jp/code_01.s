@@ -747,7 +747,7 @@ LoadBackground:
 	sub sp, #0xb8
 	movs r1, #0x9c
 	muls r1, r0, r1
-	ldr r0, _080107C8 @ =0x086FD258
+	ldr r0, _080107C8 @ =gLevelTable
 	adds r1, r1, r0
 	mov ip, r1
 	mov r1, sp
@@ -850,7 +850,7 @@ _08010782:
 	b _080107D2
 	.incbin "baserom_jp.gba", 0x107C6, 0x2
 _080107C8:
-	.word 0x086FD258
+	.word gLevelTable
 _080107CC:
 	movs r4, #0
 	ldrsh r0, [r3, r4]
@@ -10834,8 +10834,8 @@ _0801574A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08015750
-sub_08015750:
+	thumb_func_start ResetBlendRegs
+ResetBlendRegs:
 	ldr r0, _08015760 @ =0x04000050
 	movs r1, #0
 	strh r1, [r0]
@@ -12816,7 +12816,7 @@ _08016854:
 	thumb_func_start sub_08016864
 sub_08016864:
 	push {lr}
-	bl sub_08016880
+	bl ResetVBlankCallback
 	ldr r0, _08016878 @ =0x030011B4
 	movs r1, #0
 	str r1, [r0]
@@ -12829,8 +12829,8 @@ _08016878:
 _0801687C:
 	.word 0x03001180
 
-	thumb_func_start sub_08016880
-sub_08016880:
+	thumb_func_start ResetVBlankCallback
+ResetVBlankCallback:
 	ldr r1, _08016888 @ =0x03001184
 	ldr r0, _0801688C @ =0x08016B49
 	str r0, [r1]
@@ -12871,7 +12871,7 @@ sub_080168B8:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080168C6
-	bl sub_080DF31C
+	bl CallViaR0
 _080168C6:
 	pop {r0}
 	bx r0
@@ -12886,7 +12886,7 @@ sub_080168D0:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080168DE
-	bl sub_080DF31C
+	bl CallViaR0
 _080168DE:
 	pop {r0}
 	bx r0
@@ -12901,7 +12901,7 @@ sub_080168E8:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080168F6
-	bl sub_080DF31C
+	bl CallViaR0
 _080168F6:
 	pop {r0}
 	bx r0
@@ -12909,12 +12909,12 @@ _080168F6:
 _080168FC:
 	.word 0x03001180
 
-	thumb_func_start sub_08016900
-sub_08016900:
+	thumb_func_start RunVBlankCallback
+RunVBlankCallback:
 	push {lr}
 	ldr r0, _08016910 @ =0x03001184
 	ldr r0, [r0]
-	bl sub_080DF31C
+	bl CallViaR0
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x1690E, 0x2

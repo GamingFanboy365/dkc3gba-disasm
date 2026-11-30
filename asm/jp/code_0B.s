@@ -157,7 +157,7 @@ Snd_RequestSong:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	ldr r1, _080B05C4 @ =0x03001464
+	ldr r1, _080B05C4 @ =gSongRequest
 	str r0, [r1]
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -241,9 +241,9 @@ Snd_Init:
 	str r1, [r0]
 	movs r1, #0
 	mvns r1, r1
-	ldr r0, _080B060C @ =0x03001464
+	ldr r0, _080B060C @ =gSongRequest
 	str r1, [r0]
-	ldr r0, _080B0610 @ =0x030012A0
+	ldr r0, _080B0610 @ =gCurrentSong
 	str r1, [r0]
 	ldr r0, _080B0614 @ =0x030023C0
 	str r1, [r0]
@@ -296,7 +296,7 @@ _080B0480:
 	stm r0!, {r1, r2, r3}
 	bl WaitForVBlankStart
 	ldr r0, _080B063C @ =0x03003D34
-	ldr r1, _080B0640 @ =0x08707E74
+	ldr r1, _080B0640 @ =gSongHeaderPtrs
 	str r1, [r0]
 	ldr r0, _080B0644 @ =0x03001370
 	ldr r1, _080B0648 @ =0x08707B48
@@ -325,14 +325,14 @@ Snd_ProcessSongRequest:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	ldr r0, _080B0650 @ =0x03001464
+	ldr r0, _080B0650 @ =gSongRequest
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _080B0552
 	movs r2, #0
 	mvns r2, r2
 	str r2, [r0]
-	ldr r0, _080B0654 @ =0x030012A0
+	ldr r0, _080B0654 @ =gCurrentSong
 	str r1, [r0]
 	ldr r0, _080B0658 @ =0x030027D0
 	movs r2, #0x80
@@ -396,7 +396,7 @@ _080B0552:
 	ldr r1, [r0]
 	cmp r1, #1
 	beq _080B057E
-	ldr r0, _080B068C @ =0x030012A0
+	ldr r0, _080B068C @ =gCurrentSong
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _080B057E
@@ -415,7 +415,7 @@ _080B057E:
 	bx r0
 	.incbin "baserom_jp.gba", 0xB058C, 0x38
 _080B05C4:
-	.word 0x03001464
+	.word gSongRequest
 _080B05C8:
 	.word 0x03003D30
 _080B05CC:
@@ -451,9 +451,9 @@ _080B0604:
 _080B0608:
 	.word 0x03003D30
 _080B060C:
-	.word 0x03001464
+	.word gSongRequest
 _080B0610:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B0614:
 	.word 0x030023C0
 _080B0618:
@@ -477,7 +477,7 @@ _080B0638:
 _080B063C:
 	.word 0x03003D34
 _080B0640:
-	.word 0x08707E74
+	.word gSongHeaderPtrs
 _080B0644:
 	.word 0x03001370
 _080B0648:
@@ -485,9 +485,9 @@ _080B0648:
 _080B064C:
 	.word 0x00003443
 _080B0650:
-	.word 0x03001464
+	.word gSongRequest
 _080B0654:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B0658:
 	.word 0x030027D0
 _080B065C:
@@ -515,7 +515,7 @@ _080B0684:
 _080B0688:
 	.word 0x030013E8
 _080B068C:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B0690:
 	.word 0x03003234
 	.incbin "baserom_jp.gba", 0xB0694, 0x4
@@ -525,11 +525,11 @@ _080B0698:
 
 	thumb_func_start Snd_UpdateTimedSfx
 Snd_UpdateTimedSfx:
-	ldr r5, _080B0940 @ =0x03003C60
+	ldr r5, _080B0940 @ =gSfxChannels
 	movs r3, #0
 	ldr r6, _080B0944 @ =0x080E4F00
 	ldr r6, [r6]
-	ldr r0, _080B0948 @ =0x03002430
+	ldr r0, _080B0948 @ =gSfxTimers
 _080B06E8:
 	ldrb r4, [r5, r3]
 	cmp r4, #0x11
@@ -554,7 +554,7 @@ _080B0706:
 	thumb_func_start Snd_AllocSfxChannel
 Snd_AllocSfxChannel:
 	push {lr}
-	ldr r5, _080B094C @ =0x03003C60
+	ldr r5, _080B094C @ =gSfxChannels
 	movs r3, #0
 	ldr r6, _080B0950 @ =0x080E4F00
 	ldr r6, [r6]
@@ -596,7 +596,7 @@ _080B073C:
 	adds r7, #1
 _080B0752:
 	str r7, [r3]
-	ldr r3, _080B0958 @ =0x030023D0
+	ldr r3, _080B0958 @ =gSfxHandles
 	lsls r4, r4, #2
 	str r7, [r3, r4]
 	push {r7}
@@ -645,7 +645,7 @@ Sfx_IsPlaying:
 	thumb_func_start Snd_FindSfxChannel
 Snd_FindSfxChannel:
 	movs r6, #0
-	ldr r2, _080B0964 @ =0x03003C60
+	ldr r2, _080B0964 @ =gSfxChannels
 	movs r3, #0
 	ldr r5, _080B0968 @ =0x080E4F00
 	ldr r5, [r5]
@@ -661,7 +661,7 @@ _080B07BA:
 	movs r0, #0
 	mov pc, lr
 _080B07C6:
-	ldr r4, _080B096C @ =0x030023D0
+	ldr r4, _080B096C @ =gSfxHandles
 	ldr r4, [r4, r6]
 	cmp r0, r4
 	bne _080B07BA
@@ -730,7 +730,7 @@ Sfx_Stop:
 	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _080B0846
-	ldr r2, _080B0978 @ =0x03003C60
+	ldr r2, _080B0978 @ =gSfxChannels
 	movs r1, #0x10
 	strb r1, [r2, r3]
 _080B0846:
@@ -774,7 +774,7 @@ Snd_StopSong:
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
 	bl sub_080B0B30
-	ldr r0, _080B097C @ =0x030012A0
+	ldr r0, _080B097C @ =gCurrentSong
 	movs r1, #0
 	mvns r1, r1
 	str r1, [r0]
@@ -813,7 +813,7 @@ sub_080B08F6:
 	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _080B0918
-	ldr r2, _080B0998 @ =0x03003C60
+	ldr r2, _080B0998 @ =gSfxChannels
 	ldrb r1, [r2, r3]
 	cmp r1, #0x11
 	bne _080B0918
@@ -840,44 +840,44 @@ PlaySfxTimed:
 	b _080B099C
 	.incbin "baserom_jp.gba", 0xB0930, 0x10
 _080B0940:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B0944:
 	.word 0x080E4F00
 _080B0948:
-	.word 0x03002430
+	.word gSfxTimers
 _080B094C:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B0950:
 	.word 0x080E4F00
 _080B0954:
 	.word 0x03003C54
 _080B0958:
-	.word 0x030023D0
+	.word gSfxHandles
 _080B095C:
 	.word 0x03001370
 _080B0960:
 	.word 0x03002A20
 _080B0964:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B0968:
 	.word 0x080E4F00
 _080B096C:
-	.word 0x030023D0
+	.word gSfxHandles
 _080B0970:
 	.word 0x03003C84
 _080B0974:
 	.word 0x03003C63
 _080B0978:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B097C:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B0980:
 	.word 0x030023C4
 _080B0984:
 	.word 0x030013E4
 	.incbin "baserom_jp.gba", 0xB0988, 0x10
 _080B0998:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B099C:
 	cmp r1, #0
 	bne _080B09A8
@@ -899,7 +899,7 @@ _080B09A8:
 	pop {r3}
 	cmp r1, #0
 	bmi _080B09CA
-	ldr r5, _080B0B9C @ =0x03002430
+	ldr r5, _080B0B9C @ =gSfxTimers
 	lsls r6, r1, #2
 	str r3, [r5, r6]
 _080B09CA:
@@ -1000,7 +1000,7 @@ _080B0A62:
 
 	thumb_func_start Snd_GetCurrentSong
 Snd_GetCurrentSong:
-	ldr r0, _080B0C0C @ =0x030012A0
+	ldr r0, _080B0C0C @ =gCurrentSong
 	ldr r0, [r0]
 	bx lr
 
@@ -1150,7 +1150,7 @@ _080B0B4C:
 
 	thumb_func_start Snd_ResetSfxChannels
 Snd_ResetSfxChannels:
-	ldr r0, _080B0C40 @ =0x03003C60
+	ldr r0, _080B0C40 @ =gSfxChannels
 	movs r5, #0
 	mvns r5, r5
 	ldr r1, _080B0C44 @ =0x080E4F04
@@ -1198,7 +1198,7 @@ _080B0B92:
 	bx lr
 	.incbin "baserom_jp.gba", 0xB0B9A, 0x2
 _080B0B9C:
-	.word 0x03002430
+	.word gSfxTimers
 _080B0BA0:
 	.word 0x040000A0
 _080B0BA4:
@@ -1254,7 +1254,7 @@ _080B0C04:
 _080B0C08:
 	.word 0x03001298
 _080B0C0C:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B0C10:
 	.word 0x03001410
 _080B0C14:
@@ -1280,7 +1280,7 @@ _080B0C38:
 _080B0C3C:
 	.word 0x080E4F0C
 _080B0C40:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B0C44:
 	.word 0x080E4F04
 _080B0C48:

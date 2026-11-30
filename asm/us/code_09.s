@@ -3480,8 +3480,8 @@ sub_08091B90:
 _08091B98:
 	.word 0x03001218
 
-	thumb_func_start sub_08091B9C
-sub_08091B9C:
+	thumb_func_start EnterGameMode6
+EnterGameMode6:
 	push {r4, r5, r6, r7, lr}
 	bl Sfx_StopAll
 	ldr r4, _08091CF4 @ =0x0300025C
@@ -3502,7 +3502,7 @@ sub_08091B9C:
 	bl sub_08000EDC
 	movs r0, #0x40
 	bl sub_08006BD0
-	ldr r7, _08091CFC @ =0x086F6EA4
+	ldr r7, _08091CFC @ =gLevelTable
 	ldr r0, [r4]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -3535,7 +3535,7 @@ _08091C08:
 	bl sub_0809115C
 	bl sub_08006784
 	bl sub_08009604
-	bl sub_08014DF4
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08014E08
 	movs r0, #8
@@ -3544,16 +3544,16 @@ _08091C08:
 	movs r0, #0x1e
 	movs r1, #8
 	bl sub_08014EF8
-	ldr r0, _08091D00 @ =0x030002EC
+	ldr r0, _08091D00 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r5
 	bne _08091CD0
 _08091C40:
-	bl sub_08004B1C
-	bl sub_080020F0
-	bl sub_080020F4
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_08091D0C
-	bl sub_08002014
+	bl UpdateKeys
 	bl sub_080A7A60
 	bl sub_08006784
 	bl sub_08006BF4
@@ -3595,7 +3595,7 @@ _08091CA2:
 	ldr r0, [r0]
 	adds r0, #0x10
 	bl sub_08008934
-	ldr r0, _08091D00 @ =0x030002EC
+	ldr r0, _08091D00 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -3608,7 +3608,7 @@ _08091CD0:
 	bl sub_080083E8
 	movs r0, #0
 	bl sub_080084C4
-	bl sub_080020F4
+	bl AdvanceFrame
 	bl sub_08091D0C
 	bl sub_08006CDC
 	pop {r4, r5, r6, r7}
@@ -3619,9 +3619,9 @@ _08091CF4:
 _08091CF8:
 	.word 0x030002DC
 _08091CFC:
-	.word 0x086F6EA4
+	.word gLevelTable
 _08091D00:
-	.word 0x030002EC
+	.word gNextGameMode
 _08091D04:
 	.word 0x030008A0
 _08091D08:
@@ -4466,9 +4466,9 @@ sub_080922F4:
 	bl sub_080950DC
 	adds r0, r5, #0
 	bl sub_08092230
-	ldr r0, _08092364 @ =0x03000328
+	ldr r0, _08092364 @ =gKeysNew
 	ldrh r1, [r0]
-	ldr r0, _08092368 @ =0x030003B4
+	ldr r0, _08092368 @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
 	bl sub_08095AF8
@@ -4497,7 +4497,7 @@ sub_080922F4:
 	movs r0, #1
 	strb r0, [r4]
 _0809234C:
-	ldr r0, _0809236C @ =0x03000240
+	ldr r0, _0809236C @ =gFrameCount
 	ldr r1, [r0]
 	movs r0, #3
 	ands r0, r1
@@ -4509,11 +4509,11 @@ _0809234C:
 	bl sub_08090F28
 	b _08092384
 _08092364:
-	.word 0x03000328
+	.word gKeysNew
 _08092368:
-	.word 0x030003B4
+	.word gKeysHeld
 _0809236C:
-	.word 0x03000240
+	.word gFrameCount
 _08092370:
 	movs r0, #0x8a
 	lsls r0, r0, #2
@@ -4891,9 +4891,9 @@ sub_0809265C:
 	bl sub_080950DC
 	adds r0, r5, #0
 	bl sub_08092700
-	ldr r0, _080926A8 @ =0x03000328
+	ldr r0, _080926A8 @ =gKeysNew
 	ldrh r1, [r0]
-	ldr r0, _080926AC @ =0x030003B4
+	ldr r0, _080926AC @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
 	bl sub_08095AF8
@@ -4916,9 +4916,9 @@ sub_0809265C:
 	pop {r0}
 	bx r0
 _080926A8:
-	.word 0x03000328
+	.word gKeysNew
 _080926AC:
-	.word 0x030003B4
+	.word gKeysHeld
 
 	thumb_func_start sub_080926B0
 sub_080926B0:
@@ -5409,9 +5409,9 @@ sub_08092A58:
 	bl sub_080950DC
 	adds r0, r5, #0
 	bl sub_080929B4
-	ldr r0, _08092AC8 @ =0x03000328
+	ldr r0, _08092AC8 @ =gKeysNew
 	ldrh r1, [r0]
-	ldr r0, _08092ACC @ =0x030003B4
+	ldr r0, _08092ACC @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
 	bl sub_08095AF8
@@ -5440,7 +5440,7 @@ sub_08092A58:
 	movs r0, #1
 	strb r0, [r4]
 _08092AB0:
-	ldr r0, _08092AD0 @ =0x03000240
+	ldr r0, _08092AD0 @ =gFrameCount
 	ldr r1, [r0]
 	movs r0, #3
 	ands r0, r1
@@ -5452,11 +5452,11 @@ _08092AB0:
 	bl sub_08090F28
 	b _08092AE8
 _08092AC8:
-	.word 0x03000328
+	.word gKeysNew
 _08092ACC:
-	.word 0x030003B4
+	.word gKeysHeld
 _08092AD0:
-	.word 0x03000240
+	.word gFrameCount
 _08092AD4:
 	movs r0, #0x94
 	lsls r0, r0, #2
@@ -6179,9 +6179,9 @@ sub_08093054:
 	bl sub_080950DC
 	adds r0, r5, #0
 	bl sub_08092FEC
-	ldr r0, _080930B8 @ =0x03000328
+	ldr r0, _080930B8 @ =gKeysNew
 	ldrh r1, [r0]
-	ldr r0, _080930BC @ =0x030003B4
+	ldr r0, _080930BC @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
 	bl sub_08095AF8
@@ -6216,9 +6216,9 @@ _080930B0:
 	bx r0
 	.incbin "baserom_us.gba", 0x930B6, 0x2
 _080930B8:
-	.word 0x03000328
+	.word gKeysNew
 _080930BC:
-	.word 0x030003B4
+	.word gKeysHeld
 _080930C0:
 	.word sub_080930C4+1
 
@@ -10118,7 +10118,7 @@ _08094EA4:
 	ldr r1, [r5, #0x18]
 	adds r0, r4, #0
 	bl sub_080959C8
-	ldr r0, _08094ECC @ =0x030003B4
+	ldr r0, _08094ECC @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #2
 	ands r0, r1
@@ -10130,7 +10130,7 @@ _08094EA4:
 _08094EC8:
 	.word 0x086F10A4
 _08094ECC:
-	.word 0x030003B4
+	.word gKeysHeld
 _08094ED0:
 	ldr r1, _08094EF8 @ =0x086F10A4
 	movs r2, #0x10
@@ -10140,7 +10140,7 @@ _08094ED0:
 	ldr r1, [r5, #0x18]
 	adds r0, r4, #0
 	bl sub_080959C8
-	ldr r0, _08094EFC @ =0x030003B4
+	ldr r0, _08094EFC @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #2
 	ands r0, r1
@@ -10153,7 +10153,7 @@ _08094ED0:
 _08094EF8:
 	.word 0x086F10A4
 _08094EFC:
-	.word 0x030003B4
+	.word gKeysHeld
 _08094F00:
 	cmp r2, #0
 	beq _08094F1C
@@ -11912,8 +11912,8 @@ _08095BCC:
 _08095BD0:
 	.word 0x03000320
 
-	thumb_func_start sub_08095BD4
-sub_08095BD4:
+	thumb_func_start EnterGameMode7
+EnterGameMode7:
 	push {r4, r5, r6, lr}
 	ldr r5, _08095CF0 @ =0x0300121C
 	movs r0, #0xdc
@@ -11939,12 +11939,12 @@ sub_08095BD4:
 	movs r0, #0x40
 	bl sub_08006BD0
 	bl sub_08095D38
-	ldr r0, _08095CFC @ =0x03000240
+	ldr r0, _08095CFC @ =gFrameCount
 	str r4, [r0]
 	ldr r1, _08095D00 @ =0x08095D29
 	movs r0, #0
 	bl sub_08000474
-	ldr r0, _08095D04 @ =0x030002EC
+	ldr r0, _08095D04 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -11952,9 +11952,9 @@ sub_08095BD4:
 	bne _08095CC8
 	ldr r6, _08095D08 @ =0x030008A0
 _08095C34:
-	bl sub_08004B1C
-	bl sub_080020F0
-	bl sub_080020F4
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	ldrb r0, [r6]
 	cmp r0, #0
 	bne _08095C52
@@ -11988,7 +11988,7 @@ _08095C52:
 	ldr r3, [r3]
 	bl CallViaR4
 _08095C82:
-	bl sub_08002014
+	bl UpdateKeys
 	ldrb r0, [r6]
 	cmp r0, #0
 	bne _08095C92
@@ -12007,7 +12007,7 @@ _08095C92:
 	ldr r1, _08095D0C @ =0x0000FFFF
 	strh r1, [r0, #6]
 	bl sub_08008934
-	ldr r0, _08095D04 @ =0x030002EC
+	ldr r0, _08095D04 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -12020,7 +12020,7 @@ _08095CC8:
 	bl sub_080083E8
 	movs r0, #0
 	bl sub_080084C4
-	bl sub_080020F4
+	bl AdvanceFrame
 	bl sub_08095D14
 	ldr r1, _08095D10 @ =0x08000359
 	movs r0, #0
@@ -12035,11 +12035,11 @@ _08095CF4:
 _08095CF8:
 	.word 0x03000320
 _08095CFC:
-	.word 0x03000240
+	.word gFrameCount
 _08095D00:
 	.word sub_08095D28+1
 _08095D04:
-	.word 0x030002EC
+	.word gNextGameMode
 _08095D08:
 	.word 0x030008A0
 _08095D0C:
@@ -12553,7 +12553,7 @@ _08096110:
 	ldr r1, _08096148 @ =0x030008A0
 	movs r0, #0
 	strb r0, [r1]
-	ldr r0, _0809614C @ =0x03000328
+	ldr r0, _0809614C @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #8
 	ands r0, r1
@@ -12580,7 +12580,7 @@ _0809613E:
 _08096148:
 	.word 0x030008A0
 _0809614C:
-	.word 0x03000328
+	.word gKeysNew
 _08096150:
 	cmp r5, #0
 	beq _0809619C
@@ -12634,7 +12634,7 @@ _0809619C:
 	asrs r0, r0, #1
 	movs r1, #0x5a
 	subs r2, r1, r0
-	ldr r0, _08096224 @ =0x030002B0
+	ldr r0, _08096224 @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -12646,7 +12646,7 @@ _080961D2:
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl sub_08009F80
-	ldr r5, _08096228 @ =0x03000328
+	ldr r5, _08096228 @ =gKeysNew
 	ldrh r1, [r5]
 	movs r0, #8
 	ands r0, r1
@@ -12684,9 +12684,9 @@ _0809621C:
 _08096220:
 	.word 0x03001008
 _08096224:
-	.word 0x030002B0
+	.word gVBlankCount
 _08096228:
-	.word 0x03000328
+	.word gKeysNew
 _0809622C:
 	cmp r5, #0
 	beq _08096252
@@ -12916,7 +12916,7 @@ sub_080963C0:
 	adds r5, r1, #0
 	cmp r2, r0
 	bgt _080963E4
-	ldr r0, _08096438 @ =0x03000240
+	ldr r0, _08096438 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0xf
 	ands r0, r1
@@ -12964,7 +12964,7 @@ _0809640E:
 _08096434:
 	.word 0x0300121C
 _08096438:
-	.word 0x03000240
+	.word gFrameCount
 
 	thumb_func_start sub_0809643C
 sub_0809643C:
@@ -13978,12 +13978,12 @@ sub_08096BA0:
 	strh r1, [r0]
 	b _08096BD4
 _08096BBA:
-	ldr r0, _08096BE8 @ =0x03000328
+	ldr r0, _08096BE8 @ =gKeysNew
 	ldrh r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0x68
 	strh r1, [r0]
-	ldr r0, _08096BEC @ =0x030003B4
+	ldr r0, _08096BEC @ =gKeysHeld
 	ldrh r0, [r0]
 	adds r1, r4, #0
 	adds r1, #0x6a
@@ -14000,9 +14000,9 @@ _08096BD4:
 	bx r0
 	.incbin "baserom_us.gba", 0x96BE6, 0x2
 _08096BE8:
-	.word 0x03000328
+	.word gKeysNew
 _08096BEC:
-	.word 0x030003B4
+	.word gKeysHeld
 	.incbin "baserom_us.gba", 0x96BF0, 0x4
 
 	thumb_func_start sub_08096BF4
@@ -14610,7 +14610,7 @@ _08097066:
 	bl sub_08097170
 	b _08097094
 _0809707E:
-	ldr r0, _080970D0 @ =0x030003B4
+	ldr r0, _080970D0 @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #0x10
 	ands r0, r1
@@ -14652,7 +14652,7 @@ _080970CA:
 	pop {r0}
 	bx r0
 _080970D0:
-	.word 0x030003B4
+	.word gKeysHeld
 _080970D4:
 	.word 0xFFFFFAC0
 _080970D8:
@@ -14902,8 +14902,8 @@ sub_08097278:
 	bx r1
 	.incbin "baserom_us.gba", 0x9728A, 0x2
 
-	thumb_func_start sub_0809728C
-sub_0809728C:
+	thumb_func_start EnterGameMode8
+EnterGameMode8:
 	push {r4, r5, r6, r7, lr}
 	bl Sfx_StopAll
 	ldr r4, _08097380 @ =0x0300025C
@@ -14924,7 +14924,7 @@ sub_0809728C:
 	bl sub_08000EDC
 	movs r0, #0x40
 	bl sub_08006BD0
-	ldr r7, _08097388 @ =0x086F6EA4
+	ldr r7, _08097388 @ =gLevelTable
 	ldr r0, [r5]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -14956,16 +14956,16 @@ _080972F8:
 	bl sub_080A5714
 	bl sub_080973C0
 	bl sub_08006784
-	ldr r0, _0809738C @ =0x030002EC
+	ldr r0, _0809738C @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r4
 	bne _0809735E
 _08097312:
-	bl sub_08004B1C
-	bl sub_080020F0
-	bl sub_080020F4
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_08097394
-	bl sub_08002014
+	bl UpdateKeys
 	bl sub_08000510
 	bl sub_08006784
 	bl sub_08006BF4
@@ -14978,7 +14978,7 @@ _08097312:
 	ldr r0, _08097390 @ =0x03001220
 	ldr r0, [r0]
 	bl sub_08008934
-	ldr r0, _0809738C @ =0x030002EC
+	ldr r0, _0809738C @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -14991,7 +14991,7 @@ _0809735E:
 	bl sub_080083E8
 	movs r0, #0
 	bl sub_080084C4
-	bl sub_080020F4
+	bl AdvanceFrame
 	bl sub_08097394
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -15002,9 +15002,9 @@ _08097380:
 _08097384:
 	.word 0x030002DC
 _08097388:
-	.word 0x086F6EA4
+	.word gLevelTable
 _0809738C:
-	.word 0x030002EC
+	.word gNextGameMode
 _08097390:
 	.word 0x03001220
 
@@ -15321,7 +15321,7 @@ _08097608:
 	ldr r0, [r6]
 	adds r0, #0x4c
 	bl sub_08097DB4
-	ldr r0, _08097630 @ =0x03000328
+	ldr r0, _08097630 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #8
 	ands r0, r1
@@ -15339,7 +15339,7 @@ _08097624:
 _0809762C:
 	.word 0x030008A0
 _08097630:
-	.word 0x03000328
+	.word gKeysNew
 _08097634:
 	bl sub_08097950
 	adds r5, r0, #0
@@ -15420,7 +15420,7 @@ _080976B0:
 	asrs r0, r0, #1
 	movs r1, #0x5a
 	subs r2, r1, r0
-	ldr r0, _08097740 @ =0x030002B0
+	ldr r0, _08097740 @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -15432,7 +15432,7 @@ _080976EA:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl sub_08009F80
-	ldr r4, _08097744 @ =0x03000328
+	ldr r4, _08097744 @ =gKeysNew
 	ldrh r1, [r4]
 	movs r0, #8
 	ands r0, r1
@@ -15473,9 +15473,9 @@ _08097738:
 _0809773C:
 	.word 0x030008A0
 _08097740:
-	.word 0x030002B0
+	.word gVBlankCount
 _08097744:
-	.word 0x03000328
+	.word gKeysNew
 _08097748:
 	ldr r0, [r6]
 	ldr r0, [r0, #0x18]
@@ -16968,7 +16968,7 @@ _080982BE:
 	ldr r1, _080982F0 @ =0x086F3248
 	movs r2, #0x30
 	bl sub_0800D0E0
-	ldr r3, _080982F4 @ =0x030003B4
+	ldr r3, _080982F4 @ =gKeysHeld
 	ldrh r1, [r3]
 	movs r2, #0x30
 	adds r0, r2, #0
@@ -16991,7 +16991,7 @@ _080982BE:
 _080982F0:
 	.word 0x086F3248
 _080982F4:
-	.word 0x030003B4
+	.word gKeysHeld
 _080982F8:
 	ldr r0, [r4, #0x10]
 	movs r1, #2
@@ -17000,7 +17000,7 @@ _080982F8:
 _08098300:
 	str r0, [r4, #0x10]
 _08098302:
-	ldr r0, _08098320 @ =0x030003B4
+	ldr r0, _08098320 @ =gKeysHeld
 	ldrh r0, [r0]
 	movs r1, #0xf0
 	ands r1, r0
@@ -17016,7 +17016,7 @@ _08098302:
 	beq _08098342
 	b _08098386
 _08098320:
-	.word 0x030003B4
+	.word gKeysHeld
 _08098324:
 	cmp r1, #0x40
 	beq _08098358
@@ -17081,7 +17081,7 @@ _08098390:
 sub_08098394:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r2, _080983B8 @ =0x030003B4
+	ldr r2, _080983B8 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x40
 	ands r0, r1
@@ -17098,7 +17098,7 @@ _080983AE:
 	bl sub_08098008
 	b _080983D8
 _080983B8:
-	.word 0x030003B4
+	.word gKeysHeld
 _080983BC:
 	.word sub_08098464+1
 _080983C0:
@@ -17141,7 +17141,7 @@ _080983FE:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	bl sub_0800D0E0
-	ldr r2, _0809843C @ =0x030003B4
+	ldr r2, _0809843C @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x40
 	ands r0, r1
@@ -17167,7 +17167,7 @@ _08098420:
 _08098438:
 	.word 0x086F3258
 _0809843C:
-	.word 0x030003B4
+	.word gKeysHeld
 _08098440:
 	.word sub_080984B8+1
 _08098444:
@@ -17191,7 +17191,7 @@ _08098460:
 sub_08098464:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r2, _08098488 @ =0x030003B4
+	ldr r2, _08098488 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x40
 	ands r0, r1
@@ -17207,7 +17207,7 @@ sub_08098464:
 	bl sub_08098008
 	b _080984A6
 _08098488:
-	.word 0x030003B4
+	.word gKeysHeld
 _0809848C:
 	.word sub_08098394+1
 _08098490:
@@ -17307,7 +17307,7 @@ _08098538:
 sub_0809853C:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _08098558 @ =0x030003B4
+	ldr r0, _08098558 @ =gKeysHeld
 	ldrh r1, [r0]
 	ldr r0, [r4, #0x68]
 	ands r0, r1
@@ -17319,7 +17319,7 @@ sub_0809853C:
 	b _08098578
 	.incbin "baserom_us.gba", 0x98556, 0x2
 _08098558:
-	.word 0x030003B4
+	.word gKeysHeld
 _0809855C:
 	.word sub_0809860C+1
 _08098560:
@@ -17362,7 +17362,7 @@ _0809859E:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	bl sub_0800D0E0
-	ldr r2, _080985C0 @ =0x030003B4
+	ldr r2, _080985C0 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x40
 	ands r0, r1
@@ -17374,7 +17374,7 @@ _0809859E:
 _080985BC:
 	.word 0x086F3268
 _080985C0:
-	.word 0x030003B4
+	.word gKeysHeld
 _080985C4:
 	.word sub_08098500+1
 _080985C8:
@@ -17417,7 +17417,7 @@ _08098608:
 sub_0809860C:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _08098628 @ =0x030003B4
+	ldr r0, _08098628 @ =gKeysHeld
 	ldrh r1, [r0]
 	ldr r0, [r4, #0x68]
 	ands r0, r1
@@ -17429,7 +17429,7 @@ sub_0809860C:
 	b _08098646
 	.incbin "baserom_us.gba", 0x98626, 0x2
 _08098628:
-	.word 0x030003B4
+	.word gKeysHeld
 _0809862C:
 	.word sub_0809853C+1
 _08098630:
@@ -17529,7 +17529,7 @@ _080986D8:
 sub_080986DC:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r2, _08098700 @ =0x030003B4
+	ldr r2, _08098700 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x80
 	ands r0, r1
@@ -17546,7 +17546,7 @@ _080986F6:
 	bl sub_08098008
 	b _08098720
 _08098700:
-	.word 0x030003B4
+	.word gKeysHeld
 _08098704:
 	.word sub_080987AC+1
 _08098708:
@@ -17589,7 +17589,7 @@ _08098746:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	bl sub_0800D0E0
-	ldr r2, _08098784 @ =0x030003B4
+	ldr r2, _08098784 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x80
 	ands r0, r1
@@ -17615,7 +17615,7 @@ _08098768:
 _08098780:
 	.word 0x086F3278
 _08098784:
-	.word 0x030003B4
+	.word gKeysHeld
 _08098788:
 	.word sub_08098694+1
 _0809878C:
@@ -17639,7 +17639,7 @@ _080987A8:
 sub_080987AC:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r2, _080987D0 @ =0x030003B4
+	ldr r2, _080987D0 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x80
 	ands r0, r1
@@ -17655,7 +17655,7 @@ sub_080987AC:
 	bl sub_08098008
 	b _080987EE
 _080987D0:
-	.word 0x030003B4
+	.word gKeysHeld
 _080987D4:
 	.word sub_080986DC+1
 _080987D8:
@@ -17770,7 +17770,7 @@ _08098898:
 
 	thumb_func_start sub_0809889C
 sub_0809889C:
-	ldr r1, _080988B0 @ =0x086F6EA4
+	ldr r1, _080988B0 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17781,10 +17781,10 @@ sub_0809889C:
 	ands r0, r1
 	bx lr
 _080988B0:
-	.word 0x086F6EA4
+	.word gLevelTable
 
-	thumb_func_start sub_080988B4
-sub_080988B4:
+	thumb_func_start EnterGameMode9
+EnterGameMode9:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -17808,7 +17808,7 @@ sub_080988B4:
 	bl sub_080A9288
 	movs r0, #0x40
 	bl sub_08006BD0
-	ldr r2, _080989D4 @ =0x086F6EA4
+	ldr r2, _080989D4 @ =gLevelTable
 	mov r8, r2
 	ldr r0, [r5]
 	movs r1, #6
@@ -17847,16 +17847,16 @@ _08098930:
 	ldr r1, _080989D8 @ =0x03000234
 	ldrh r0, [r7]
 	strh r0, [r1]
-	ldr r0, _080989DC @ =0x030002EC
+	ldr r0, _080989DC @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r4
 	bne _080989A6
 _08098954:
-	bl sub_08004B1C
-	bl sub_080020F0
-	bl sub_080020F4
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_080989E4
-	bl sub_08002014
+	bl UpdateKeys
 	bl sub_08000510
 	bl sub_08006784
 	bl sub_08006BF4
@@ -17871,7 +17871,7 @@ _08098954:
 	ldr r0, [r0]
 	adds r0, #0x34
 	bl sub_08008934
-	ldr r0, _080989DC @ =0x030002EC
+	ldr r0, _080989DC @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -17884,7 +17884,7 @@ _080989A6:
 	bl sub_080083E8
 	movs r0, #0
 	bl sub_080084C4
-	bl sub_080020F4
+	bl AdvanceFrame
 	bl sub_080989E4
 	pop {r3}
 	mov r8, r3
@@ -17897,11 +17897,11 @@ _080989CC:
 _080989D0:
 	.word 0x030002DC
 _080989D4:
-	.word 0x086F6EA4
+	.word gLevelTable
 _080989D8:
 	.word 0x03000234
 _080989DC:
-	.word 0x030002EC
+	.word gNextGameMode
 _080989E0:
 	.word 0x03001224
 
@@ -18790,7 +18790,7 @@ _0809908E:
 _0809909C:
 	.word 0x03001224
 _080990A0:
-	ldr r3, _080990B4 @ =0x03000328
+	ldr r3, _080990B4 @ =gKeysNew
 	ldrh r1, [r3]
 	movs r0, #0x40
 	ands r0, r1
@@ -18801,7 +18801,7 @@ _080990A0:
 	str r5, [r0]
 	b _080990F8
 _080990B4:
-	.word 0x03000328
+	.word gKeysNew
 _080990B8:
 	ldrh r1, [r3]
 	movs r0, #0x80
@@ -19496,7 +19496,7 @@ _08099602:
 
 	thumb_func_start sub_08099608
 sub_08099608:
-	ldr r1, _0809961C @ =0x086F6EA4
+	ldr r1, _0809961C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -19507,7 +19507,7 @@ sub_08099608:
 	ands r0, r1
 	bx lr
 _0809961C:
-	.word 0x086F6EA4
+	.word gLevelTable
 
 	thumb_func_start sub_08099620
 sub_08099620:
@@ -19560,8 +19560,8 @@ _08099688:
 _0809968C:
 	.word 0x00002710
 
-	thumb_func_start sub_08099690
-sub_08099690:
+	thumb_func_start EnterGameMode12
+EnterGameMode12:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -19585,7 +19585,7 @@ sub_08099690:
 	bl sub_080A9288
 	movs r0, #0x40
 	bl sub_08006BD0
-	ldr r2, _080997AC @ =0x086F6EA4
+	ldr r2, _080997AC @ =gLevelTable
 	mov r8, r2
 	ldr r0, [r5]
 	movs r1, #6
@@ -19623,16 +19623,16 @@ _0809970C:
 	ldr r1, _080997B0 @ =0x03000234
 	ldrh r0, [r7]
 	strh r0, [r1]
-	ldr r0, _080997B4 @ =0x030002EC
+	ldr r0, _080997B4 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r4
 	bne _0809977E
 _0809972C:
-	bl sub_08004B1C
-	bl sub_080020F0
-	bl sub_080020F4
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_080997BC
-	bl sub_08002014
+	bl UpdateKeys
 	bl sub_08000510
 	bl sub_08006784
 	bl sub_08006BF4
@@ -19647,7 +19647,7 @@ _0809972C:
 	ldr r0, [r0]
 	adds r0, #0xf4
 	bl sub_08008934
-	ldr r0, _080997B4 @ =0x030002EC
+	ldr r0, _080997B4 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -19660,7 +19660,7 @@ _0809977E:
 	bl sub_080083E8
 	movs r0, #0
 	bl sub_080084C4
-	bl sub_080020F4
+	bl AdvanceFrame
 	bl sub_080997BC
 	pop {r3}
 	mov r8, r3
@@ -19673,11 +19673,11 @@ _080997A4:
 _080997A8:
 	.word 0x030002DC
 _080997AC:
-	.word 0x086F6EA4
+	.word gLevelTable
 _080997B0:
 	.word 0x03000234
 _080997B4:
-	.word 0x030002EC
+	.word gNextGameMode
 _080997B8:
 	.word 0x03001228
 
@@ -19768,13 +19768,13 @@ _08099844:
 	movs r0, #0
 	movs r1, #0xf
 	strh r1, [r2]
-	ldr r1, _08099870 @ =0x030002EC
+	ldr r1, _08099870 @ =gNextGameMode
 	str r0, [r1]
 	b _0809988C
 _0809986C:
 	.word 0x03000440
 _08099870:
-	.word 0x030002EC
+	.word gNextGameMode
 _08099874:
 	movs r0, #0x84
 	lsls r0, r0, #2
@@ -20013,7 +20013,7 @@ _08099A14:
 	thumb_func_start sub_08099A28
 sub_08099A28:
 	push {r4, lr}
-	ldr r0, _08099A44 @ =0x030003B4
+	ldr r0, _08099A44 @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
@@ -20027,7 +20027,7 @@ sub_08099A28:
 	b _08099A5A
 	.incbin "baserom_us.gba", 0x99A42, 0x2
 _08099A44:
-	.word 0x030003B4
+	.word gKeysHeld
 _08099A48:
 	.word 0x03001228
 _08099A4C:
@@ -20086,7 +20086,7 @@ _08099AAC:
 
 	thumb_func_start sub_08099AB0
 sub_08099AB0:
-	ldr r1, _08099AC4 @ =0x086F6EA4
+	ldr r1, _08099AC4 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -20097,7 +20097,7 @@ sub_08099AB0:
 	ands r0, r1
 	bx lr
 _08099AC4:
-	.word 0x086F6EA4
+	.word gLevelTable
 	.incbin "baserom_us.gba", 0x99AC8, 0x4
 
 	thumb_func_start sub_08099ACC
@@ -20221,8 +20221,8 @@ sub_08099B68:
 _08099BBC:
 	.word 0x0300122C
 
-	thumb_func_start sub_08099BC0
-sub_08099BC0:
+	thumb_func_start EnterGameMode13
+EnterGameMode13:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -20246,7 +20246,7 @@ sub_08099BC0:
 	bl sub_080A9288
 	movs r0, #0x40
 	bl sub_08006BD0
-	ldr r2, _08099CDC @ =0x086F6EA4
+	ldr r2, _08099CDC @ =gLevelTable
 	mov r8, r2
 	ldr r0, [r5]
 	movs r1, #6
@@ -20284,16 +20284,16 @@ _08099C3C:
 	ldr r1, _08099CE0 @ =0x03000234
 	ldrh r0, [r7]
 	strh r0, [r1]
-	ldr r0, _08099CE4 @ =0x030002EC
+	ldr r0, _08099CE4 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r4
 	bne _08099CAE
 _08099C5C:
-	bl sub_08004B1C
-	bl sub_080020F0
-	bl sub_080020F4
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_08099CEC
-	bl sub_08002014
+	bl UpdateKeys
 	bl sub_08000510
 	bl sub_08006784
 	bl sub_08006BF4
@@ -20308,7 +20308,7 @@ _08099C5C:
 	ldr r0, [r0]
 	adds r0, #0x54
 	bl sub_08008934
-	ldr r0, _08099CE4 @ =0x030002EC
+	ldr r0, _08099CE4 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -20321,7 +20321,7 @@ _08099CAE:
 	bl sub_080083E8
 	movs r0, #0
 	bl sub_080084C4
-	bl sub_080020F4
+	bl AdvanceFrame
 	bl sub_08099CEC
 	pop {r3}
 	mov r8, r3
@@ -20334,11 +20334,11 @@ _08099CD4:
 _08099CD8:
 	.word 0x030002DC
 _08099CDC:
-	.word 0x086F6EA4
+	.word gLevelTable
 _08099CE0:
 	.word 0x03000234
 _08099CE4:
-	.word 0x030002EC
+	.word gNextGameMode
 _08099CE8:
 	.word 0x0300122C
 
@@ -20402,7 +20402,7 @@ _08099D4C:
 	str r0, [r1]
 	b _08099DAE
 _08099D5C:
-	ldr r1, _08099D80 @ =0x03000328
+	ldr r1, _08099D80 @ =gKeysNew
 	ldrh r0, [r1]
 	ands r2, r0
 	cmp r2, #0
@@ -20421,12 +20421,12 @@ _08099D70:
 	str r0, [r1]
 	b _08099DAE
 _08099D80:
-	.word 0x03000328
+	.word gKeysNew
 _08099D84:
 	bl sub_080A6880
 	cmp r0, #0
 	beq _08099DAE
-	ldr r0, _08099DB8 @ =0x030002EC
+	ldr r0, _08099DB8 @ =gNextGameMode
 	movs r1, #4
 	str r1, [r0]
 	ldr r1, _08099DBC @ =0x03000440
@@ -20449,7 +20449,7 @@ _08099DAE:
 	pop {r0}
 	bx r0
 _08099DB8:
-	.word 0x030002EC
+	.word gNextGameMode
 _08099DBC:
 	.word 0x03000440
 
@@ -20856,7 +20856,7 @@ _0809A0F0:
 
 	thumb_func_start sub_0809A0F4
 sub_0809A0F4:
-	ldr r1, _0809A108 @ =0x086F6EA4
+	ldr r1, _0809A108 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -20867,10 +20867,10 @@ sub_0809A0F4:
 	ands r0, r1
 	bx lr
 _0809A108:
-	.word 0x086F6EA4
+	.word gLevelTable
 
-	thumb_func_start sub_0809A10C
-sub_0809A10C:
+	thumb_func_start EnterGameMode11
+EnterGameMode11:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -20891,7 +20891,7 @@ sub_0809A10C:
 	bl sub_08000EDC
 	movs r0, #0x40
 	bl sub_08006BD0
-	ldr r7, _0809A250 @ =0x086F6EA4
+	ldr r7, _0809A250 @ =gLevelTable
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -20946,16 +20946,16 @@ _0809A17A:
 	movs r0, #1
 	bl sub_080004C4
 	bl sub_08085070
-	ldr r0, _0809A25C @ =0x030002EC
+	ldr r0, _0809A25C @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r5
 	bne _0809A222
 _0809A1CC:
-	bl sub_08004B1C
-	bl sub_080020F0
-	bl sub_080020F4
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_0809A264
-	bl sub_08002014
+	bl UpdateKeys
 	bl sub_08000510
 	bl sub_08006784
 	bl sub_08006BF4
@@ -20971,7 +20971,7 @@ _0809A1CC:
 	ldr r0, [r0]
 	adds r0, #0x10
 	bl sub_08008934
-	ldr r0, _0809A25C @ =0x030002EC
+	ldr r0, _0809A25C @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -20984,7 +20984,7 @@ _0809A222:
 	bl sub_080083E8
 	movs r0, #0
 	bl sub_080084C4
-	bl sub_080020F4
+	bl AdvanceFrame
 	bl sub_0809A264
 	pop {r3}
 	mov r8, r3
@@ -20997,13 +20997,13 @@ _0809A248:
 _0809A24C:
 	.word 0x030002DC
 _0809A250:
-	.word 0x086F6EA4
+	.word gLevelTable
 _0809A254:
 	.word 0x03000234
 _0809A258:
 	.word 0x03000434
 _0809A25C:
-	.word 0x030002EC
+	.word gNextGameMode
 _0809A260:
 	.word 0x03001230
 
@@ -21130,7 +21130,7 @@ _0809A350:
 	str r0, [r1]
 	b _0809A3AE
 _0809A360:
-	ldr r1, _0809A384 @ =0x03000328
+	ldr r1, _0809A384 @ =gKeysNew
 	ldrh r0, [r1]
 	ands r2, r0
 	cmp r2, #0
@@ -21149,7 +21149,7 @@ _0809A374:
 	str r0, [r1]
 	b _0809A3AE
 _0809A384:
-	.word 0x03000328
+	.word gKeysNew
 _0809A388:
 	movs r0, #0x4f
 	bl sub_0800D224
@@ -22774,7 +22774,7 @@ sub_0809AFB4:
 	bl sub_080A6880
 	cmp r0, #0
 	beq _0809AFDC
-	ldr r1, _0809AFE0 @ =0x030002EC
+	ldr r1, _0809AFE0 @ =gNextGameMode
 	movs r0, #0xb
 	str r0, [r1]
 	bl sub_0808F840
@@ -22784,7 +22784,7 @@ _0809AFDC:
 	pop {r0}
 	bx r0
 _0809AFE0:
-	.word 0x030002EC
+	.word gNextGameMode
 
 	thumb_func_start sub_0809AFE4
 sub_0809AFE4:
@@ -32037,7 +32037,7 @@ sub_0809F7E0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0809F80C
-	ldr r0, _0809F854 @ =0x030002B0
+	ldr r0, _0809F854 @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -32079,7 +32079,7 @@ _0809F80C:
 _0809F850:
 	.word 0x086F2E5C
 _0809F854:
-	.word 0x030002B0
+	.word gVBlankCount
 
 	thumb_func_start sub_0809F858
 sub_0809F858:
@@ -32865,7 +32865,7 @@ _0809FED2:
 	movs r0, #0xa
 	b _0809FF36
 _0809FEE0:
-	ldr r4, _0809FEFC @ =0x03000328
+	ldr r4, _0809FEFC @ =gKeysNew
 	ldrh r1, [r4]
 	movs r0, #1
 	ands r0, r1
@@ -32880,7 +32880,7 @@ _0809FEF6:
 	b _0809FF36
 	.incbin "baserom_us.gba", 0x9FEFA, 0x2
 _0809FEFC:
-	.word 0x03000328
+	.word gKeysNew
 _0809FF00:
 	ldrh r1, [r4]
 	movs r0, #0x20

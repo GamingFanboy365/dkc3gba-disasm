@@ -26717,7 +26717,7 @@ _0807E08E:
 	cmp r0, #0
 	beq _0807E0E6
 	movs r0, #0xff
-	bl sub_080DEF7C
+	bl Bios_SoftResetWithRamReset
 	b _0807E0E6
 	.incbin "baserom_jp.gba", 0x7E0A2, 0x2
 _0807E0A4:
@@ -28633,7 +28633,7 @@ sub_0807EF74:
 	bl sub_0808396C
 	adds r0, r4, #0
 	bl sub_0807F17C
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #8

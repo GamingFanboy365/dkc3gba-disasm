@@ -156,8 +156,8 @@ Bios_RLUnCompWram:
 	svc #0x14
 	bx lr
 
-	thumb_func_start sub_080DD92C
-sub_080DD92C:
+	thumb_func_start Bios_SoftResetWithRamReset
+Bios_SoftResetWithRamReset:
 	ldr r3, _080DD93C @ =0x04000208
 	movs r2, #0
 	strb r2, [r3]
@@ -171,41 +171,41 @@ _080DD93C:
 _080DD940:
 	.word 0x03007F00
 
-	thumb_func_start sub_080DD944
-sub_080DD944:
+	thumb_func_start Bios_Sqrt
+Bios_Sqrt:
 	svc #8
 	bx lr
 
-	thumb_func_start sub_080DD948
-sub_080DD948:
+	thumb_func_start EEPROMConfigure
+EEPROMConfigure:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r2, #0
 	cmp r0, #4
 	bne _080DD964
-	ldr r1, _080DD95C @ =0x03003D38
-	ldr r0, _080DD960 @ =0x080E38DC
+	ldr r1, _080DD95C @ =gEepromType
+	ldr r0, _080DD960 @ =gEepromType4K
 	str r0, [r1]
 	b _080DD980
 _080DD95C:
-	.word 0x03003D38
+	.word gEepromType
 _080DD960:
-	.word 0x080E38DC
+	.word gEepromType4K
 _080DD964:
 	cmp r0, #0x40
 	bne _080DD978
-	ldr r1, _080DD970 @ =0x03003D38
-	ldr r0, _080DD974 @ =0x080E38E8
+	ldr r1, _080DD970 @ =gEepromType
+	ldr r0, _080DD974 @ =gEepromType64K
 	str r0, [r1]
 	b _080DD980
 _080DD970:
-	.word 0x03003D38
+	.word gEepromType
 _080DD974:
-	.word 0x080E38E8
+	.word gEepromType64K
 _080DD978:
-	ldr r1, _080DD988 @ =0x03003D38
-	ldr r0, _080DD98C @ =0x080E38DC
+	ldr r1, _080DD988 @ =gEepromType
+	ldr r0, _080DD98C @ =gEepromType4K
 	str r0, [r1]
 	movs r2, #1
 _080DD980:
@@ -214,12 +214,12 @@ _080DD980:
 	bx r1
 	.incbin "baserom_us.gba", 0xDD986, 0x2
 _080DD988:
-	.word 0x03003D38
+	.word gEepromType
 _080DD98C:
-	.word 0x080E38DC
+	.word gEepromType4K
 
-	thumb_func_start sub_080DD990
-sub_080DD990:
+	thumb_func_start EEPROM_DMA3Transfer
+EEPROM_DMA3Transfer:
 	push {r4, r5, r6, lr}
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
@@ -232,7 +232,7 @@ sub_080DD990:
 	ldrh r4, [r5]
 	ldr r3, _080DD9F8 @ =0x0000F8FF
 	ands r4, r3
-	ldr r3, _080DD9FC @ =0x03003D38
+	ldr r3, _080DD9FC @ =gEepromType
 	ldr r3, [r3]
 	ldrh r3, [r3, #6]
 	orrs r4, r3
@@ -277,7 +277,7 @@ _080DD9F4:
 _080DD9F8:
 	.word 0x0000F8FF
 _080DD9FC:
-	.word 0x03003D38
+	.word gEepromType
 _080DDA00:
 	.word 0x040000D4
 _080DDA04:
@@ -287,14 +287,14 @@ _080DDA08:
 _080DDA0C:
 	.word 0x040000DE
 
-	thumb_func_start sub_080DDA10
-sub_080DDA10:
+	thumb_func_start EEPROMRead
+EEPROMRead:
 	push {r4, r5, r6, lr}
 	sub sp, #0x88
 	adds r5, r1, #0
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
-	ldr r0, _080DDA28 @ =0x03003D38
+	ldr r0, _080DDA28 @ =gEepromType
 	ldr r0, [r0]
 	ldrh r0, [r0, #4]
 	cmp r3, r0
@@ -302,11 +302,11 @@ sub_080DDA10:
 	ldr r0, _080DDA2C @ =0x000080FF
 	b _080DDAB2
 _080DDA28:
-	.word 0x03003D38
+	.word gEepromType
 _080DDA2C:
 	.word 0x000080FF
 _080DDA30:
-	ldr r0, _080DDABC @ =0x03003D38
+	ldr r0, _080DDABC @ =gEepromType
 	adds r6, r0, #0
 	ldr r0, [r0]
 	ldrb r1, [r0, #8]
@@ -335,17 +335,17 @@ _080DDA5A:
 	strh r0, [r2]
 	movs r4, #0xd0
 	lsls r4, r4, #0x14
-	ldr r0, _080DDABC @ =0x03003D38
+	ldr r0, _080DDABC @ =gEepromType
 	ldr r0, [r0]
 	ldrb r2, [r0, #8]
 	adds r2, #3
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080DD990
+	bl EEPROM_DMA3Transfer
 	adds r0, r4, #0
 	mov r1, sp
 	movs r2, #0x44
-	bl sub_080DD990
+	bl EEPROM_DMA3Transfer
 	add r2, sp, #8
 	adds r5, #6
 	movs r4, #0
@@ -380,22 +380,22 @@ _080DDAB2:
 	bx r1
 	.incbin "baserom_us.gba", 0xDDABA, 0x2
 _080DDABC:
-	.word 0x03003D38
+	.word gEepromType
 
-	thumb_func_start sub_080DDAC0
-sub_080DDAC0:
+	thumb_func_start EEPROMWrite1
+EEPROMWrite1:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r2, #1
-	bl sub_080DDAD4
+	bl EEPROMWrite
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080DDAD4
-sub_080DDAD4:
+	thumb_func_start EEPROMWrite
+EEPROMWrite:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xb0
 	adds r5, r1, #0
@@ -403,7 +403,7 @@ sub_080DDAD4:
 	lsrs r1, r0, #0x10
 	lsls r2, r2, #0x18
 	lsrs r7, r2, #0x18
-	ldr r0, _080DDAF0 @ =0x03003D38
+	ldr r0, _080DDAF0 @ =gEepromType
 	ldr r0, [r0]
 	ldrh r0, [r0, #4]
 	cmp r1, r0
@@ -411,11 +411,11 @@ sub_080DDAD4:
 	ldr r0, _080DDAF4 @ =0x000080FF
 	b _080DDC2C
 _080DDAF0:
-	.word 0x03003D38
+	.word gEepromType
 _080DDAF4:
 	.word 0x000080FF
 _080DDAF8:
-	ldr r0, _080DDB38 @ =0x03003D38
+	ldr r0, _080DDB38 @ =gEepromType
 	ldr r0, [r0]
 	ldrb r0, [r0, #8]
 	lsls r0, r0, #1
@@ -445,12 +445,12 @@ _080DDB14:
 	cmp r4, #3
 	bls _080DDB0E
 	movs r4, #0
-	ldr r0, _080DDB38 @ =0x03003D38
+	ldr r0, _080DDB38 @ =gEepromType
 	adds r2, r0, #0
 	ldr r0, [r0]
 	b _080DDB4A
 _080DDB38:
-	.word 0x03003D38
+	.word gEepromType
 _080DDB3C:
 	strh r1, [r3]
 	subs r3, #2
@@ -470,13 +470,13 @@ _080DDB4A:
 	strh r6, [r3]
 	movs r4, #0xd0
 	lsls r4, r4, #0x14
-	ldr r0, _080DDBBC @ =0x03003D38
+	ldr r0, _080DDBBC @ =gEepromType
 	ldr r0, [r0]
 	ldrb r2, [r0, #8]
 	adds r2, #0x43
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080DD990
+	bl EEPROM_DMA3Transfer
 	movs r5, #0
 	add r2, sp, #0xa4
 	strh r5, [r2]
@@ -518,7 +518,7 @@ _080DDB90:
 	str r1, [r2]
 	b _080DDBDA
 _080DDBBC:
-	.word 0x03003D38
+	.word gEepromType
 _080DDBC0:
 	.word 0x04000006
 _080DDBC4:
@@ -585,15 +585,15 @@ _080DDC2C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080DDC34
-sub_080DDC34:
+	thumb_func_start EEPROMCompare
+EEPROMCompare:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r1, #0
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
 	movs r5, #0
-	ldr r0, _080DDC50 @ =0x03003D38
+	ldr r0, _080DDC50 @ =gEepromType
 	ldr r0, [r0]
 	ldrh r0, [r0, #4]
 	cmp r1, r0
@@ -602,13 +602,13 @@ sub_080DDC34:
 	b _080DDC82
 	.incbin "baserom_us.gba", 0xDDC4E, 0x2
 _080DDC50:
-	.word 0x03003D38
+	.word gEepromType
 _080DDC54:
 	.word 0x000080FF
 _080DDC58:
 	adds r0, r1, #0
 	mov r1, sp
-	bl sub_080DDA10
+	bl EEPROMRead
 	mov r2, sp
 	movs r3, #0
 	b _080DDC70
@@ -636,8 +636,8 @@ _080DDC82:
 	bx r1
 	.incbin "baserom_us.gba", 0xDDC8A, 0x2
 
-	thumb_func_start sub_080DDC8C
-sub_080DDC8C:
+	thumb_func_start EEPROMWrite1_check
+EEPROMWrite1_check:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x10
@@ -653,14 +653,14 @@ _080DDC9E:
 	bhi _080DDCC2
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080DDAC0
+	bl EEPROMWrite1
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	cmp r2, #0
 	bne _080DDC98
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080DDC34
+	bl EEPROMCompare
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	cmp r2, #0
@@ -672,8 +672,8 @@ _080DDCC2:
 	bx r1
 	.incbin "baserom_us.gba", 0xDDCCA, 0x2
 
-	thumb_func_start sub_080DDCCC
-sub_080DDCCC:
+	thumb_func_start CallViaR0
+CallViaR0:
 	bx r0
 	.incbin "baserom_us.gba", 0xDDCCE, 0x2
 
@@ -697,13 +697,13 @@ CallViaR4:
 	bx r4
 	.incbin "baserom_us.gba", 0xDDCDE, 0x2
 
-	thumb_func_start sub_080DDCE0
-sub_080DDCE0:
+	thumb_func_start CallViaR5
+CallViaR5:
 	bx r5
 	.incbin "baserom_us.gba", 0xDDCE2, 0x2
 
-	thumb_func_start sub_080DDCE4
-sub_080DDCE4:
+	thumb_func_start CallViaR6
+CallViaR6:
 	bx r6
 	.incbin "baserom_us.gba", 0xDDCE6, 0x22
 

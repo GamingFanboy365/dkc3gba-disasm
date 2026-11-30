@@ -953,7 +953,7 @@ _0804071C:
 _08040730:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080D7D04
+	bl CallViaR6
 	b _0804077E
 	.incbin "baserom_e3.gba", 0x4073A, 0x2
 _0804073C:
@@ -13362,7 +13362,7 @@ sub_0804638C:
 	bl sub_0805BF90
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080D7D00
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -21177,7 +21177,7 @@ sub_08049EE8:
 	bl sub_0805BFC4
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080D7D00
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -21214,7 +21214,7 @@ sub_08049F30:
 	bl sub_0805BFC4
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080D7D00
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

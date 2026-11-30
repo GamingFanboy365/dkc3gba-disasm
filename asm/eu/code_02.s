@@ -2544,7 +2544,7 @@ sub_08021428:
 	movs r1, #1
 	strb r1, [r3]
 	adds r1, r4, #0
-	bl sub_080DEE90
+	bl CallViaR5
 	str r6, [r4, #0x14]
 	pop {r4, r5, r6}
 	pop {r0}
@@ -2566,7 +2566,7 @@ sub_08021450:
 	movs r1, #1
 	strb r1, [r3]
 	adds r1, r4, #0
-	bl sub_080DEE94
+	bl CallViaR6
 	rsbs r5, r5, #0
 	str r5, [r4, #0x14]
 	pop {r4, r5, r6}

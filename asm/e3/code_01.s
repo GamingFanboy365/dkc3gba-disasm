@@ -9665,8 +9665,8 @@ _08014D26:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08014D2C
-sub_08014D2C:
+	thumb_func_start ResetBlendRegs
+ResetBlendRegs:
 	ldr r0, _08014D3C @ =0x04000050
 	movs r1, #0
 	strh r1, [r0]
@@ -12090,7 +12090,7 @@ _080176FC:
 	thumb_func_start sub_0801770C
 sub_0801770C:
 	push {lr}
-	bl sub_08017728
+	bl ResetVBlankCallback
 	ldr r0, _08017720 @ =0x030012A4
 	movs r1, #0
 	str r1, [r0]
@@ -12103,8 +12103,8 @@ _08017720:
 _08017724:
 	.word 0x03001270
 
-	thumb_func_start sub_08017728
-sub_08017728:
+	thumb_func_start ResetVBlankCallback
+ResetVBlankCallback:
 	ldr r1, _08017730 @ =0x03001274
 	ldr r0, _08017734 @ =0x080179F1
 	str r0, [r1]
@@ -12145,7 +12145,7 @@ sub_08017760:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0801776E
-	bl sub_080D7CEC
+	bl CallViaR0
 _0801776E:
 	pop {r0}
 	bx r0
@@ -12160,7 +12160,7 @@ sub_08017778:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08017786
-	bl sub_080D7CEC
+	bl CallViaR0
 _08017786:
 	pop {r0}
 	bx r0
@@ -12175,7 +12175,7 @@ sub_08017790:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0801779E
-	bl sub_080D7CEC
+	bl CallViaR0
 _0801779E:
 	pop {r0}
 	bx r0
@@ -12183,12 +12183,12 @@ _0801779E:
 _080177A4:
 	.word 0x03001270
 
-	thumb_func_start sub_080177A8
-sub_080177A8:
+	thumb_func_start RunVBlankCallback
+RunVBlankCallback:
 	push {lr}
 	ldr r0, _080177B8 @ =0x03001274
 	ldr r0, [r0]
-	bl sub_080D7CEC
+	bl CallViaR0
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x177B6, 0x2

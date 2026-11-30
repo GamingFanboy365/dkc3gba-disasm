@@ -345,6 +345,36 @@ Side findings from running the prototype:
   * then calls `0x08083154(room)`, which builds the room state at `*0x0300039C` (`+6` = room id);
   * then calls `Room_LoadType6(+0x0C)`, `Room_LoadObjectList`, and `Room_LoadType7(+0x0E)` (world-map data, type 7).
 
+## System architecture (main loop, frame, input, save)
+
+* **Boot:** `crt0` → `main` → `GameMain`. `GameMain` does the following in order:
+  * sets WAITCNT = `0x4014`;
+  * `InitSystem` (`ClearWorkRam`, ...), `InitHeap`, `SoundInit`, `InitInterrupts`;
+  * `SeedRandom(0x3407C7A5)`, `InitKeys`, two more init routines;
+  * `GameLoop`.
+* **`GameLoop`** (US `0x080A59A0`) runs the per-frame work:
+  * `AdvanceFrame` (frame counter + `WaitForVBlank`);
+  * the BG/object/sound updates and `ResetBlendRegs`.
+  * It then takes `gNextGameMode` (`0x030002EC`, -1 = none). For modes 0-13 it calls an `EnterGameMode<N>`
+    handler through a jump table, and stores the mode in `gGameMode`.
+  * The handlers set up a kind of screen: `LoadBackground` plus the type-5/6/7 room loaders, and sometimes a song.
+  * Mode 4 is **`EnterWorldMap`**. The others are not identified yet.
+  * The game-mode list is still being mapped with the mGBA harness (`watch` command).
+* **VBlank:** `IrqVBlank` does the following:
+  * increments `gVBlankCount`;
+  * runs `SoundVBlank` (mixer buffer flip + FIFO DMA restart) unless `gSoundVBlankDisabled`;
+  * calls `gVBlankCallback`;
+  * acknowledges the IRQ and sets `gVBlankFlag` for `WaitForVBlank`.
+* **Input:** `UpdateKeys` stores `gKeysHeld`/`gKeysNew`. Holding **A+B+START+SELECT** soft-resets
+  (`Bios_SoftResetWithRamReset`) unless `gSoftResetDisabled` is set.
+* **Save:** Nintendo's **EEPROM_V124** library (`EEPROMConfigure`, `EEPROMRead`, `EEPROMWrite1_check`, ...,
+  US `0x080DD948`-`0x080DDCCB`). It is configured for the 4 Kbit chip (`gEepromType4K`).
+  * The game's `SaveWriteBlocks` / `SaveReadBlocks` move data in 8-byte EEPROM blocks.
+  * The layout is 3 slots x 120 bytes + 136 bytes of global data (debug log).
+* **Data symbols:** symbols whose comment starts with `data` (e.g. `gLevelTable`, `gKeysHeld`) are written to
+  `asm/<ver>/data_syms.inc` and used by name in literal pools. RAM symbols differ per version.
+  `tools/symbols.py port` carries them over by pairing literal pools of functions matched in both versions.
+
 ## Music track names
 
 Song indices (level record `+0x38`) matched to track names via the levels that use them.

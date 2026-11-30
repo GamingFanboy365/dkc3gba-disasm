@@ -56,10 +56,10 @@ Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in
 <!-- progress:start -->
 | Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |
 |---------|-----------------------|-------------------|-----------------|------------------|
-| USA (BDQE) | yes | 74.3% | 99 / 4992 | 1.98% |
-| Europe (BDQP) | yes | 68.8% | 99 / 5009 | 1.98% |
-| Japan (BDQJ) | yes | 74.5% | 99 / 5015 | 1.97% |
-| Prototype 2005-05-06 (A5NE) | yes | 73.5% | 89 / 4973 | 1.79% |
+| USA (BDQE) | yes | 74.3% | 139 / 4992 | 2.78% |
+| Europe (BDQP) | yes | 68.8% | 139 / 5009 | 2.78% |
+| Japan (BDQJ) | yes | 74.5% | 139 / 5015 | 2.77% |
+| Prototype 2005-05-06 (A5NE) | yes | 73.5% | 120 / 4974 | 2.41% |
 <!-- progress:end -->
 
 ## Tools
@@ -95,5 +95,6 @@ Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in
 * `symbols/{us,eu,jp,e3}.sym`: named functions
 * `docs/funcmap_us_{eu,jp,e3}.csv`: matched function addresses between versions
 
-Once the disassembly is done: MediaWiki articles about the game's subjects and technical details, and
+Once the disassembly is 100% done: individual MediaWiki articles for every in-game subject (characters, enemies,
+bosses, items, levels, worlds, ...) plus technical articles, and
 scripts that extract every asset (including metasprites assembled from their tiles).

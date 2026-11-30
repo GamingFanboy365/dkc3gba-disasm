@@ -26038,7 +26038,7 @@ _0807DBCE:
 	cmp r0, #0
 	beq _0807DC26
 	movs r0, #0xff
-	bl sub_080DEADC
+	bl Bios_SoftResetWithRamReset
 	b _0807DC26
 	.incbin "baserom_eu.gba", 0x7DBE2, 0x2
 _0807DBE4:
@@ -27970,7 +27970,7 @@ sub_0807EAD0:
 	bl sub_080834C8
 	adds r0, r4, #0
 	bl sub_0807ECD8
-	bl sub_08014FFC
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015010
 	movs r0, #8

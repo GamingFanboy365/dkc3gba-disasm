@@ -2170,7 +2170,7 @@ sub_08021150:
 	movs r1, #1
 	strb r1, [r3]
 	adds r1, r4, #0
-	bl sub_080DDCE0
+	bl CallViaR5
 	str r6, [r4, #0x10]
 	pop {r4, r5, r6}
 	pop {r0}
@@ -2192,7 +2192,7 @@ sub_08021178:
 	movs r1, #1
 	strb r1, [r3]
 	adds r1, r4, #0
-	bl sub_080DDCE4
+	bl CallViaR6
 	rsbs r5, r5, #0
 	str r5, [r4, #0x10]
 	pop {r4, r5, r6}
@@ -6953,7 +6953,7 @@ _080238D2:
 	str r5, [sp]
 	adds r3, r6, #0
 	bl sub_0806F598
-	ldr r0, _08023918 @ =0x03000240
+	ldr r0, _08023918 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -6979,7 +6979,7 @@ _08023900:
 	bx r0
 	.incbin "baserom_us.gba", 0x23916, 0x2
 _08023918:
-	.word 0x03000240
+	.word gFrameCount
 _0802391C:
 	.word 0x03000344
 

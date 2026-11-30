@@ -21811,7 +21811,7 @@ sub_0807BD50:
 	bl sub_08080630
 	adds r0, r4, #0
 	bl sub_0807BF3C
-	bl sub_08014D2C
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08014D40
 	movs r0, #8
@@ -27642,7 +27642,7 @@ sub_0807E930:
 	thumb_func_start sub_0807E9D8
 sub_0807E9D8:
 	push {lr}
-	ldr r2, _0807EA00 @ =0x087333D4
+	ldr r2, _0807EA00 @ =gLevelTable
 	ldr r0, _0807EA04 @ =0x0300039C
 	ldr r0, [r0]
 	movs r3, #6
@@ -27662,7 +27662,7 @@ sub_0807E9D8:
 	beq _0807EA12
 	b _0807EA28
 _0807EA00:
-	.word 0x087333D4
+	.word gLevelTable
 _0807EA04:
 	.word 0x0300039C
 _0807EA08:
@@ -27694,7 +27694,7 @@ _0807EA2C:
 
 	thumb_func_start sub_0807EA30
 sub_0807EA30:
-	ldr r2, _0807EA44 @ =0x087333D4
+	ldr r2, _0807EA44 @ =gLevelTable
 	ldr r0, _0807EA48 @ =0x0300039C
 	ldr r0, [r0]
 	movs r3, #6
@@ -27705,7 +27705,7 @@ sub_0807EA30:
 	ldrh r0, [r0, #8]
 	bx lr
 _0807EA44:
-	.word 0x087333D4
+	.word gLevelTable
 _0807EA48:
 	.word 0x0300039C
 

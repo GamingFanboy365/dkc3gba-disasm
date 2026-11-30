@@ -13544,7 +13544,7 @@ _08036928:
 	bl sub_080640BC
 	b _08036968
 _0803694E:
-	ldr r0, _080369E0 @ =0x030012A0
+	ldr r0, _080369E0 @ =gCurrentSong
 	ldr r0, [r0]
 	cmp r0, #0xa
 	beq _08036960
@@ -13619,7 +13619,7 @@ _080369B6:
 	ldr r0, _080369F0 @ =0x08044419
 	b _080369F6
 _080369E0:
-	.word 0x030012A0
+	.word gCurrentSong
 _080369E4:
 	.word 0x030008B0
 _080369E8:
@@ -26540,7 +26540,7 @@ sub_0803D304:
 	bl sub_0805DD54
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DF330
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -26577,7 +26577,7 @@ sub_0803D34C:
 	bl sub_0805DD54
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DF330
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

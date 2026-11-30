@@ -3916,7 +3916,7 @@ sub_08081C6C:
 	thumb_func_start sub_08081D14
 sub_08081D14:
 	push {lr}
-	ldr r2, _08081D3C @ =0x086FD258
+	ldr r2, _08081D3C @ =gLevelTable
 	ldr r0, _08081D40 @ =0x030002DC
 	ldr r0, [r0]
 	movs r3, #6
@@ -3936,7 +3936,7 @@ sub_08081D14:
 	beq _08081D4E
 	b _08081D64
 _08081D3C:
-	.word 0x086FD258
+	.word gLevelTable
 _08081D40:
 	.word 0x030002DC
 _08081D44:
@@ -3968,7 +3968,7 @@ _08081D68:
 
 	thumb_func_start sub_08081D6C
 sub_08081D6C:
-	ldr r2, _08081D80 @ =0x086FD258
+	ldr r2, _08081D80 @ =gLevelTable
 	ldr r0, _08081D84 @ =0x030002DC
 	ldr r0, [r0]
 	movs r3, #6
@@ -3979,7 +3979,7 @@ sub_08081D6C:
 	ldrh r0, [r0, #8]
 	bx lr
 _08081D80:
-	.word 0x086FD258
+	.word gLevelTable
 _08081D84:
 	.word 0x030002DC
 
@@ -9410,7 +9410,7 @@ _08084724:
 	movs r2, #4
 	ldrsh r0, [r3, r2]
 	str r0, [r4, #0x18]
-	ldr r1, _0808475C @ =0x086F57F8
+	ldr r1, _0808475C @ =gObjectTypeSizes
 	mov r3, r8
 	ldrh r0, [r3]
 	lsls r0, r0, #4
@@ -9434,7 +9434,7 @@ _0808474A:
 	bx r0
 	.incbin "baserom_jp.gba", 0x8475A, 0x2
 _0808475C:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 
 	thumb_func_start sub_08084760
 sub_08084760:
@@ -9598,7 +9598,7 @@ sub_08084874:
 	cmp r6, r0
 	bge _080848CA
 	ldr r7, _080848D8 @ =0x03000DF8
-	ldr r0, _080848DC @ =0x086F57F8
+	ldr r0, _080848DC @ =gObjectTypeSizes
 	mov r8, r0
 _08084896:
 	movs r0, #0
@@ -9637,7 +9637,7 @@ _080848D4:
 _080848D8:
 	.word 0x03000DF8
 _080848DC:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 
 	thumb_func_start sub_080848E0
 sub_080848E0:
@@ -9888,7 +9888,7 @@ _08084AA8:
 	subs r0, #1
 	str r0, [r7]
 _08084ACA:
-	ldr r1, _08084BEC @ =0x086F57F8
+	ldr r1, _08084BEC @ =gObjectTypeSizes
 	ldrh r0, [r6]
 	lsls r0, r0, #4
 	adds r0, r0, r1
@@ -10032,7 +10032,7 @@ _08084BDA:
 	bx r0
 	.incbin "baserom_jp.gba", 0x84BEA, 0x2
 _08084BEC:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 
 	thumb_func_start sub_08084BF0
 sub_08084BF0:
@@ -10696,7 +10696,7 @@ sub_080850B8:
 	cmp r6, r0
 	bge _0808510E
 	ldr r7, _0808511C @ =0x03000DF0
-	ldr r0, _08085120 @ =0x086F57F8
+	ldr r0, _08085120 @ =gObjectTypeSizes
 	mov r8, r0
 _080850DA:
 	movs r0, #0
@@ -10735,7 +10735,7 @@ _08085118:
 _0808511C:
 	.word 0x03000DF0
 _08085120:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 
 	thumb_func_start sub_08085124
 sub_08085124:
@@ -10919,7 +10919,7 @@ _08085270:
 	subs r0, #1
 	str r0, [r1]
 _08085288:
-	ldr r1, _080852B4 @ =0x086F57F8
+	ldr r1, _080852B4 @ =gObjectTypeSizes
 	mov r2, sb
 	ldrh r0, [r2]
 	lsls r0, r0, #4
@@ -10943,7 +10943,7 @@ _080852A4:
 	pop {r0}
 	bx r0
 _080852B4:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 
 	thumb_func_start sub_080852B8
 sub_080852B8:
@@ -11074,7 +11074,7 @@ sub_080853F0:
 	mov r0, r8
 	cmp r0, #0
 	ble _08085442
-	ldr r7, _080854C4 @ =0x086F57F8
+	ldr r7, _080854C4 @ =gObjectTypeSizes
 	mov r5, r8
 _08085412:
 	ldrh r0, [r4]
@@ -11110,7 +11110,7 @@ _0808544A:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _08085454
-	bl sub_080DF31C
+	bl CallViaR0
 _08085454:
 	adds r4, #0x14
 	subs r5, #1
@@ -11121,7 +11121,7 @@ _08085454:
 	mov r0, r8
 	cmp r0, #0
 	ble _0808549C
-	ldr r7, _080854C4 @ =0x086F57F8
+	ldr r7, _080854C4 @ =gObjectTypeSizes
 	mov r5, r8
 _0808546A:
 	ldrh r0, [r4]
@@ -11158,7 +11158,7 @@ _080854A4:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _080854AE
-	bl sub_080DF31C
+	bl CallViaR0
 _080854AE:
 	adds r4, #0x14
 	subs r5, #1
@@ -11172,7 +11172,7 @@ _080854AE:
 	pop {r0}
 	bx r0
 _080854C4:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 _080854C8:
 	.word 0x086F5780
 
@@ -11186,7 +11186,7 @@ _080854D4:
 	ldr r0, [r5]
 	cmp r0, #0
 	beq _080854DE
-	bl sub_080DF31C
+	bl CallViaR0
 _080854DE:
 	adds r5, #0x14
 	subs r4, #1
@@ -11209,7 +11209,7 @@ _080854FA:
 	ldr r0, [r5]
 	cmp r0, #0
 	beq _08085504
-	bl sub_080DF31C
+	bl CallViaR0
 _08085504:
 	adds r5, #0x14
 	subs r4, #1
@@ -11256,7 +11256,7 @@ sub_0808553C:
 	cmp r6, r0
 	bge _0808558A
 	ldr r7, _08085594 @ =0x030011C4
-	ldr r0, _08085598 @ =0x086F57F8
+	ldr r0, _08085598 @ =gObjectTypeSizes
 	mov r8, r0
 _08085556:
 	movs r0, #0
@@ -11293,7 +11293,7 @@ _0808558A:
 _08085594:
 	.word 0x030011C4
 _08085598:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 
 	thumb_func_start sub_0808559C
 sub_0808559C:
@@ -11422,7 +11422,7 @@ _08085680:
 	lsls r0, r0, #9
 	adds r6, r6, r0
 _08085690:
-	ldr r1, _080856BC @ =0x086F57F8
+	ldr r1, _080856BC @ =gObjectTypeSizes
 	mov r2, r8
 	ldrh r0, [r2]
 	lsls r0, r0, #4
@@ -11446,7 +11446,7 @@ _080856AC:
 	pop {r0}
 	bx r0
 _080856BC:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 
 	thumb_func_start sub_080856C0
 sub_080856C0:
@@ -11746,7 +11746,7 @@ _08085900:
 	str r0, [r4, #0x10]
 	ldr r3, [sp]
 _08085916:
-	ldr r1, _0808593C @ =0x086F57F8
+	ldr r1, _0808593C @ =gObjectTypeSizes
 	ldrh r0, [r7]
 	lsls r0, r0, #4
 	adds r0, r0, r1
@@ -11767,7 +11767,7 @@ _0808592C:
 	pop {r0}
 	bx r0
 _0808593C:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 
 	thumb_func_start sub_08085940
 sub_08085940:
@@ -12053,7 +12053,7 @@ _08085BC0:
 	movs r4, #9
 	movs r5, #7
 _08085BC4:
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #8
@@ -12289,7 +12289,7 @@ sub_08085D94:
 	adds r5, r0, #0
 	ldr r0, _08085E1C @ =0x030011EC
 	str r5, [r0]
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #8
@@ -13043,7 +13043,7 @@ _0808653C:
 _08086540:
 	.word sub_08086D24+1
 _08086544:
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #8
@@ -13077,15 +13077,15 @@ _08086544:
 _0808658E:
 	adds r0, r1, #0
 	bl sub_0808221C
-	bl sub_0800039C
+	bl WaitForVBlank
 	ldr r1, _080865C0 @ =0x08086C15
 	movs r0, #0
 	bl sub_08016934
-	bl sub_0800039C
+	bl WaitForVBlank
 	ldr r0, _080865C4 @ =0x080822A1
 	ldr r1, _080865C8 @ =0x08082325
 	bl sub_08016920
-	bl sub_0800039C
+	bl WaitForVBlank
 	b sub_0808692E
 	.incbin "baserom_jp.gba", 0x865B2, 0x2
 _080865B4:
@@ -13101,7 +13101,7 @@ _080865C4:
 _080865C8:
 	.word sub_08082324+1
 _080865CC:
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #8
@@ -13145,7 +13145,7 @@ _0808662C:
 _08086630:
 	.word sub_08082324+1
 _08086634:
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #8
@@ -13239,7 +13239,7 @@ _08086704:
 _08086708:
 	.word sub_0808048C+1
 _0808670C:
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #0x10
@@ -13366,7 +13366,7 @@ _08086818:
 	bge _0808681E
 	b sub_0808692E
 _0808681E:
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #8
@@ -13449,7 +13449,7 @@ _080868D0:
 _080868D4:
 	.word sub_08086C14+1
 _080868D8:
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #0
 	bl sub_08015764
 	movs r0, #1
@@ -13475,7 +13475,7 @@ _0808690C:
 _08086910:
 	.word sub_08080824+1
 _08086914:
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #0
@@ -13741,7 +13741,7 @@ sub_08086C14:
 	thumb_func_start sub_08086C20
 sub_08086C20:
 	push {lr}
-	ldr r1, _08086C48 @ =0x086FD258
+	ldr r1, _08086C48 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x38
@@ -13759,18 +13759,18 @@ _08086C44:
 	pop {r0}
 	bx r0
 _08086C48:
-	.word 0x086FD258
+	.word gLevelTable
 
 	thumb_func_start sub_08086C4C
 sub_08086C4C:
 	push {lr}
-	ldr r0, _08086C70 @ =0x03001464
+	ldr r0, _08086C70 @ =gSongRequest
 	ldr r0, [r0]
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
 	bne _08086C5E
-	ldr r0, _08086C74 @ =0x030012A0
+	ldr r0, _08086C74 @ =gCurrentSong
 	ldr r0, [r0]
 _08086C5E:
 	adds r0, #1
@@ -13783,9 +13783,9 @@ _08086C5E:
 	mov pc, r0
 	.incbin "baserom_jp.gba", 0x86C6E, 0x2
 _08086C70:
-	.word 0x03001464
+	.word gSongRequest
 _08086C74:
-	.word 0x030012A0
+	.word gCurrentSong
 _08086C78:
 	.word 0x08086C7C
 	.word _08086D08
@@ -13900,16 +13900,16 @@ _08086D90:
 	thumb_func_start sub_08086D94
 sub_08086D94:
 	push {r4, r5, r6, lr}
-	ldr r1, _08086DE8 @ =0x03001464
+	ldr r1, _08086DE8 @ =gSongRequest
 	ldr r0, [r1]
 	cmp r0, #0xc
 	bne _08086DB6
-	ldr r6, _08086DEC @ =0x030012A0
+	ldr r6, _08086DEC @ =gCurrentSong
 	adds r5, r1, #0
 	movs r4, #1
 	rsbs r4, r4, #0
 _08086DA6:
-	bl sub_0800039C
+	bl WaitForVBlank
 	ldr r0, [r6]
 	cmp r0, #0xc
 	bne _08086DA6
@@ -13917,7 +13917,7 @@ _08086DA6:
 	cmp r0, r4
 	bne _08086DA6
 _08086DB6:
-	ldr r0, _08086DEC @ =0x030012A0
+	ldr r0, _08086DEC @ =gCurrentSong
 	ldr r0, [r0]
 	cmp r0, #0xc
 	bne _08086E14
@@ -13941,9 +13941,9 @@ _08086DE4:
 	movs r4, #0
 	b _08086E0E
 _08086DE8:
-	.word 0x03001464
+	.word gSongRequest
 _08086DEC:
-	.word 0x030012A0
+	.word gCurrentSong
 _08086DF0:
 	.word 0x0300085C
 _08086DF4:
@@ -14922,7 +14922,7 @@ sub_0808752C:
 	adds r4, r0, #0
 	ldr r0, _0808759C @ =0x03001200
 	str r4, [r0]
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #0x10
@@ -15723,7 +15723,7 @@ sub_08087B48:
 	adds r4, r0, #0
 	ldr r0, _08087BC4 @ =0x03001208
 	str r4, [r0]
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r0, #8
@@ -29668,8 +29668,8 @@ sub_0808EB64:
 _0808EB6C:
 	.word 0x03001214
 
-	thumb_func_start sub_0808EB70
-sub_0808EB70:
+	thumb_func_start EnterWorldMap
+EnterWorldMap:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -29712,7 +29712,7 @@ _0808EB9C:
 	bl sub_08086C20
 	movs r0, #0x40
 	bl sub_08006E00
-	ldr r6, _0808EC9C @ =0x086FD258
+	ldr r6, _0808EC9C @ =gLevelTable
 	ldr r4, _0808ECA0 @ =0x030002DC
 	ldr r0, [r4]
 	movs r1, #6
@@ -29800,7 +29800,7 @@ _0808EC94:
 _0808EC98:
 	.word 0x0300025C
 _0808EC9C:
-	.word 0x086FD258
+	.word gLevelTable
 _0808ECA0:
 	.word 0x030002DC
 _0808ECA4:
@@ -29810,11 +29810,11 @@ _0808ECA8:
 _0808ECAC:
 	.word 0x000017FF
 _0808ECB0:
-	bl sub_08004D4C
-	bl sub_080022B8
-	bl sub_080022BC
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_0808EF28
-	bl sub_080021DC
+	bl UpdateKeys
 	bl sub_080069B4
 	bl sub_08006E24
 	bl sub_0808F358
@@ -29846,7 +29846,7 @@ _0808ED06:
 	bl sub_08008674
 	movs r0, #0
 	bl sub_08008750
-	bl sub_080022BC
+	bl AdvanceFrame
 	bl sub_08016914
 	bl sub_0808EF28
 	bl Sfx_StopAll
@@ -29881,8 +29881,8 @@ _0808ED6C:
 _0808ED70:
 	.word 0x03000440
 
-	thumb_func_start sub_0808ED74
-sub_0808ED74:
+	thumb_func_start EnterGameMode5
+EnterGameMode5:
 	push {r4, r5, r6, lr}
 	bl sub_08009EE0
 	movs r0, #0x38
@@ -29911,7 +29911,7 @@ _0808EDA0:
 	bl LoadBackground
 	movs r0, #0x40
 	bl sub_08006E00
-	ldr r6, _0808EE0C @ =0x086FD258
+	ldr r6, _0808EE0C @ =gLevelTable
 	ldr r4, _0808EE10 @ =0x030002DC
 	ldr r0, [r4]
 	movs r3, #6
@@ -29945,14 +29945,14 @@ _0808EE04:
 _0808EE08:
 	.word 0x0300025C
 _0808EE0C:
-	.word 0x086FD258
+	.word gLevelTable
 _0808EE10:
 	.word 0x030002DC
 _0808EE14:
-	bl sub_080022B8
-	bl sub_080022BC
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_0808EF28
-	bl sub_080021DC
+	bl UpdateKeys
 	bl sub_080069B4
 	bl sub_0808F48C
 	bl sub_08006E24
@@ -29984,7 +29984,7 @@ _0808EE66:
 	bl sub_08008674
 	movs r0, #0
 	bl sub_08008750
-	bl sub_080022BC
+	bl AdvanceFrame
 	bl sub_08016914
 	bl sub_0808EF28
 	bl Sfx_StopAll

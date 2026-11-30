@@ -14,6 +14,7 @@
  *                      stops on a logged error or a PC outside ROM/IWRAM/EWRAM/BIOS
  *   trace N            like step, but print every PC
  *   bp ADDR N          single-step up to N instructions until PC == ADDR
+ *   watch ADDR N [KEYS] run N frames holding KEYS, print the u32 at ADDR whenever it changes
  *   hold [KEYS...]     hold keys for following step/bp/trace commands (run releases them)
  *   setreg R VAL       set register rR
  *   save FILE / load FILE   save state / load state
@@ -238,6 +239,24 @@ int main(int argc, char** argv) {
 		} else if (!strcmp(cmd, "bp")) {
 			sscanf(rest, "%li %li", &a, &b);
 			step(b, 0, a);
+		} else if (!strcmp(cmd, "watch")) {
+			/* watch ADDR N [KEYS]: run N frames, print frame + value whenever the u32 at ADDR changes */
+			char* p = rest;
+			long addr = strtol(p, &p, 0);
+			long n = strtol(p, &p, 0);
+			core->setKeys(core, keymask(p));
+			uint32_t last = core->busRead32(core, addr);
+			printf("watch %08lX = %08X at frame %ld\n", addr, last, frame);
+			for (long i = 0; i < n; ++i) {
+				core->runFrame(core);
+				++frame;
+				uint32_t v = core->busRead32(core, addr);
+				if (v != last) {
+					printf("frame %ld: %08lX = %08X\n", frame, addr, v);
+					last = v;
+				}
+			}
+			core->setKeys(core, 0);
 		} else if (!strcmp(cmd, "hold")) {
 			core->setKeys(core, keymask(rest));
 		} else if (!strcmp(cmd, "setreg")) {

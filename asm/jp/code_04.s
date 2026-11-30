@@ -2637,7 +2637,7 @@ _08041400:
 _08041414:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080DF334
+	bl CallViaR6
 	b _08041462
 	.incbin "baserom_jp.gba", 0x4141E, 0x2
 _08041420:
@@ -15162,7 +15162,7 @@ sub_08047164:
 	bl sub_0805DD20
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DF330
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -23275,7 +23275,7 @@ sub_0804AF1C:
 	bl sub_0805DD54
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DF330
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -23312,7 +23312,7 @@ sub_0804AF64:
 	bl sub_0805DD54
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DF330
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

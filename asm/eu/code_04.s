@@ -1701,7 +1701,7 @@ _08040CB0:
 _08040CC4:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080DEE94
+	bl CallViaR6
 	b _08040D12
 	.incbin "baserom_eu.gba", 0x40CCE, 0x2
 _08040CD0:
@@ -14226,7 +14226,7 @@ sub_08046A14:
 	bl sub_0805D5D0
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DEE90
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -22339,7 +22339,7 @@ sub_0804A7CC:
 	bl sub_0805D604
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DEE90
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -22376,7 +22376,7 @@ sub_0804A814:
 	bl sub_0805D604
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DEE90
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

@@ -8371,7 +8371,7 @@ sub_08053E24:
 	bl sub_0805DD20
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DF330
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

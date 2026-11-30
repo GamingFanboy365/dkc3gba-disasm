@@ -156,8 +156,8 @@ Bios_RLUnCompWram:
 	svc #0x14
 	bx lr
 
-	thumb_func_start sub_080DEADC
-sub_080DEADC:
+	thumb_func_start Bios_SoftResetWithRamReset
+Bios_SoftResetWithRamReset:
 	ldr r3, _080DEAEC @ =0x04000208
 	movs r2, #0
 	strb r2, [r3]
@@ -171,13 +171,13 @@ _080DEAEC:
 _080DEAF0:
 	.word 0x03007F00
 
-	thumb_func_start sub_080DEAF4
-sub_080DEAF4:
+	thumb_func_start Bios_Sqrt
+Bios_Sqrt:
 	svc #8
 	bx lr
 
-	thumb_func_start sub_080DEAF8
-sub_080DEAF8:
+	thumb_func_start EEPROMConfigure
+EEPROMConfigure:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -218,8 +218,8 @@ _080DEB38:
 _080DEB3C:
 	.word 0x080E4AA4
 
-	thumb_func_start sub_080DEB40
-sub_080DEB40:
+	thumb_func_start EEPROM_DMA3Transfer
+EEPROM_DMA3Transfer:
 	push {r4, r5, r6, lr}
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
@@ -287,8 +287,8 @@ _080DEBB8:
 _080DEBBC:
 	.word 0x040000DE
 
-	thumb_func_start sub_080DEBC0
-sub_080DEBC0:
+	thumb_func_start EEPROMRead
+EEPROMRead:
 	push {r4, r5, r6, lr}
 	sub sp, #0x88
 	adds r5, r1, #0
@@ -341,11 +341,11 @@ _080DEC0A:
 	adds r2, #3
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080DEB40
+	bl EEPROM_DMA3Transfer
 	adds r0, r4, #0
 	mov r1, sp
 	movs r2, #0x44
-	bl sub_080DEB40
+	bl EEPROM_DMA3Transfer
 	add r2, sp, #8
 	adds r5, #6
 	movs r4, #0
@@ -382,20 +382,20 @@ _080DEC62:
 _080DEC6C:
 	.word 0x03003D38
 
-	thumb_func_start sub_080DEC70
-sub_080DEC70:
+	thumb_func_start EEPROMWrite1
+EEPROMWrite1:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r2, #1
-	bl sub_080DEC84
+	bl EEPROMWrite
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080DEC84
-sub_080DEC84:
+	thumb_func_start EEPROMWrite
+EEPROMWrite:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xb0
 	adds r5, r1, #0
@@ -476,7 +476,7 @@ _080DECFA:
 	adds r2, #0x43
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080DEB40
+	bl EEPROM_DMA3Transfer
 	movs r5, #0
 	add r2, sp, #0xa4
 	strh r5, [r2]
@@ -585,8 +585,8 @@ _080DEDDC:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080DEDE4
-sub_080DEDE4:
+	thumb_func_start EEPROMCompare
+EEPROMCompare:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -608,7 +608,7 @@ _080DEE04:
 _080DEE08:
 	adds r0, r1, #0
 	mov r1, sp
-	bl sub_080DEBC0
+	bl EEPROMRead
 	mov r2, sp
 	movs r3, #0
 	b _080DEE20
@@ -636,8 +636,8 @@ _080DEE32:
 	bx r1
 	.incbin "baserom_eu.gba", 0xDEE3A, 0x2
 
-	thumb_func_start sub_080DEE3C
-sub_080DEE3C:
+	thumb_func_start EEPROMWrite1_check
+EEPROMWrite1_check:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x10
@@ -653,14 +653,14 @@ _080DEE4E:
 	bhi _080DEE72
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080DEC70
+	bl EEPROMWrite1
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	cmp r2, #0
 	bne _080DEE48
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080DEDE4
+	bl EEPROMCompare
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	cmp r2, #0
@@ -672,8 +672,8 @@ _080DEE72:
 	bx r1
 	.incbin "baserom_eu.gba", 0xDEE7A, 0x2
 
-	thumb_func_start sub_080DEE7C
-sub_080DEE7C:
+	thumb_func_start CallViaR0
+CallViaR0:
 	bx r0
 	.incbin "baserom_eu.gba", 0xDEE7E, 0x2
 
@@ -697,13 +697,13 @@ CallViaR4:
 	bx r4
 	.incbin "baserom_eu.gba", 0xDEE8E, 0x2
 
-	thumb_func_start sub_080DEE90
-sub_080DEE90:
+	thumb_func_start CallViaR5
+CallViaR5:
 	bx r5
 	.incbin "baserom_eu.gba", 0xDEE92, 0x2
 
-	thumb_func_start sub_080DEE94
-sub_080DEE94:
+	thumb_func_start CallViaR6
+CallViaR6:
 	bx r6
 	.incbin "baserom_eu.gba", 0xDEE96, 0x22
 

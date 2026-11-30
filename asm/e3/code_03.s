@@ -25194,7 +25194,7 @@ sub_0803C76C:
 	bl sub_0805BFC4
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080D7D00
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -25231,7 +25231,7 @@ sub_0803C7B4:
 	bl sub_0805BFC4
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080D7D00
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

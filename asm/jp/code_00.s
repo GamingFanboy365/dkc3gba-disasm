@@ -53,7 +53,7 @@ IrqDispatcher:
 	mov r0, #1
 	strh r0, [r3, #8]
 	and r1, r2, r2, lsr #16
-	ldr ip, _08000258 @ =0x03000350
+	ldr ip, _08000258 @ =gIrqTable
 	ands r0, r1, #2
 	ldrne ip, [ip, #4]
 	bne _080001F8
@@ -114,7 +114,7 @@ _08000250:
 _08000254:
 	.word main+1
 _08000258:
-	.word 0x03000350
+	.word gIrqTable
 _0800025C:
 	.word 0x000020C2
 
@@ -133,17 +133,17 @@ GameMain:
 	ldr r2, _080002A8 @ =0x00004014
 	adds r1, r2, #0
 	strh r1, [r0]
-	bl sub_08001F34
+	bl InitSystem
 	bl sub_0800229C
 	bl InitHeap
 	bl SoundInit
 	bl InitInterrupts
 	ldr r0, _080002AC @ =0x3407C7A5
 	bl SeedRandom
-	bl sub_080021B0
+	bl InitKeys
 	bl sub_08007EA8
 	bl sub_08009208
-	bl sub_080A6EAC
+	bl GameLoop
 	pop {r0}
 	bx r0
 _080002A4:
@@ -156,7 +156,7 @@ _080002AC:
 	thumb_func_start InitInterrupts
 InitInterrupts:
 	push {r4, r5, r6, r7, lr}
-	ldr r1, _08000328 @ =0x03000350
+	ldr r1, _08000328 @ =gIrqTable
 	ldr r5, _0800032C @ =0x08000359
 	ldr r6, _08000330 @ =0x080003B5
 	ldr r7, _08000334 @ =0x0800046D
@@ -173,7 +173,7 @@ _080002C2:
 	str r5, [r1]
 	str r6, [r1, #8]
 	str r7, [r1, #0x24]
-	bl sub_08016880
+	bl ResetVBlankCallback
 	ldr r0, _0800033C @ =0x08000260
 	ldr r1, _08000340 @ =0x0800012C
 	subs r0, r0, r1
@@ -216,7 +216,7 @@ _080002C2:
 	pop {r0}
 	bx r0
 _08000328:
-	.word 0x03000350
+	.word gIrqTable
 _0800032C:
 	.word IrqVBlank+1
 _08000330:
@@ -243,28 +243,28 @@ _08000354:
 	thumb_func_start IrqVBlank
 IrqVBlank:
 	push {lr}
-	ldr r1, _0800037C @ =0x030002B0
+	ldr r1, _0800037C @ =gVBlankCount
 	ldr r0, [r1]
 	adds r0, #1
 	str r0, [r1]
-	ldr r0, _08000380 @ =0x03000244
+	ldr r0, _08000380 @ =gSoundVBlankDisabled
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _08000370
-	bl sub_080AF0F0
+	bl SoundVBlank
 _08000370:
-	bl sub_08016900
-	bl sub_08000384
+	bl RunVBlankCallback
+	bl AckVBlank
 	pop {r0}
 	bx r0
 _0800037C:
-	.word 0x030002B0
+	.word gVBlankCount
 _08000380:
-	.word 0x03000244
+	.word gSoundVBlankDisabled
 
-	thumb_func_start sub_08000384
-sub_08000384:
+	thumb_func_start AckVBlank
+AckVBlank:
 	ldr r1, _08000394 @ =0x04000202
 	ldrh r0, [r1]
 	movs r2, #1
@@ -278,8 +278,8 @@ _08000394:
 _08000398:
 	.word 0x03000248
 
-	thumb_func_start sub_0800039C
-sub_0800039C:
+	thumb_func_start WaitForVBlank
+WaitForVBlank:
 	push {lr}
 	ldr r1, _080003B0 @ =0x03000248
 	movs r0, #0
@@ -297,7 +297,7 @@ _080003B0:
 	thumb_func_start IrqVCount
 IrqVCount:
 	push {r4, lr}
-	ldr r0, _080003F8 @ =0x03000244
+	ldr r0, _080003F8 @ =gSoundVBlankDisabled
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, #1
@@ -316,7 +316,7 @@ IrqVCount:
 	blt _080003E2
 	bl sub_080AF0FC
 _080003E2:
-	ldr r1, _080003F8 @ =0x03000244
+	ldr r1, _080003F8 @ =gSoundVBlankDisabled
 	ldrh r2, [r1]
 	movs r3, #0
 	ldrsh r0, [r1, r3]
@@ -329,7 +329,7 @@ _080003F2:
 	pop {r0}
 	bx r0
 _080003F8:
-	.word 0x03000244
+	.word gSoundVBlankDisabled
 _080003FC:
 	.word 0x03000000
 
@@ -406,7 +406,7 @@ sub_08000474:
 	ldr r3, _08000488 @ =0x04000208
 	movs r2, #0
 	strh r2, [r3]
-	ldr r2, _0800048C @ =0x03000350
+	ldr r2, _0800048C @ =gIrqTable
 	lsls r0, r0, #2
 	adds r0, r0, r2
 	str r1, [r0]
@@ -416,7 +416,7 @@ sub_08000474:
 _08000488:
 	.word 0x04000208
 _0800048C:
-	.word 0x03000350
+	.word gIrqTable
 	.incbin "baserom_jp.gba", 0x490, 0x10
 
 	thumb_func_start sub_080004A0
@@ -3867,17 +3867,17 @@ _08001F2C:
 _08001F30:
 	.word 0x01002000
 
-	thumb_func_start sub_08001F34
-sub_08001F34:
+	thumb_func_start InitSystem
+InitSystem:
 	push {lr}
-	bl sub_08001F44
+	bl ClearWorkRam
 	bl sub_08001F80
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x1F42, 0x2
 
-	thumb_func_start sub_08001F44
-sub_08001F44:
+	thumb_func_start ClearWorkRam
+ClearWorkRam:
 	sub sp, #4
 	movs r2, #0
 	str r2, [sp]
@@ -4020,31 +4020,31 @@ _0800203A:
 	thumb_func_start Random
 Random:
 	push {r4, lr}
-	ldr r4, _08002054 @ =0x03000010
+	ldr r4, _08002054 @ =gRandomState
 	ldr r0, [r4]
-	ldr r1, _08002058 @ =0x03000014
+	ldr r1, _08002058 @ =gRandomStateHi
 	bl sub_080E0B5C
 	str r0, [r4]
 	pop {r4}
 	pop {r1}
 	bx r1
 _08002054:
-	.word 0x03000010
+	.word gRandomState
 _08002058:
-	.word 0x03000014
+	.word gRandomStateHi
 
 	thumb_func_start SeedRandom
 SeedRandom:
-	ldr r1, _08002068 @ =0x03000010
+	ldr r1, _08002068 @ =gRandomState
 	str r0, [r1]
-	ldr r1, _0800206C @ =0x03000014
+	ldr r1, _0800206C @ =gRandomStateHi
 	movs r0, #0
 	str r0, [r1]
 	bx lr
 _08002068:
-	.word 0x03000010
+	.word gRandomState
 _0800206C:
-	.word 0x03000014
+	.word gRandomStateHi
 
 	thumb_func_start Random_r
 Random_r:
@@ -4168,8 +4168,8 @@ _0800213C:
 	.word 0x086F201C
 	.incbin "baserom_jp.gba", 0x2140, 0x70
 
-	thumb_func_start sub_080021B0
-sub_080021B0:
+	thumb_func_start InitKeys
+InitKeys:
 	push {r4, r5, lr}
 	ldr r0, _080021D0 @ =0x030003B4
 	movs r4, #0
@@ -4179,7 +4179,7 @@ sub_080021B0:
 	ldr r5, _080021D8 @ =0x03000260
 	movs r0, #1
 	strb r0, [r5]
-	bl sub_080021DC
+	bl UpdateKeys
 	strb r4, [r5]
 	pop {r4, r5}
 	pop {r0}
@@ -4192,8 +4192,8 @@ _080021D4:
 _080021D8:
 	.word 0x03000260
 
-	thumb_func_start sub_080021DC
-sub_080021DC:
+	thumb_func_start UpdateKeys
+UpdateKeys:
 	push {r4, lr}
 	ldr r0, _0800221C @ =0x04000130
 	ldrh r1, [r0]
@@ -4221,7 +4221,7 @@ sub_080021DC:
 	cmp r1, #0
 	beq _08002216
 	movs r0, #0xff
-	bl sub_080DEF7C
+	bl Bios_SoftResetWithRamReset
 _08002216:
 	pop {r4}
 	pop {r0}
@@ -4317,13 +4317,13 @@ sub_0800229C:
 _080022B4:
 	.word 0x03007600
 
-	thumb_func_start sub_080022B8
-sub_080022B8:
+	thumb_func_start nullsub_080020F0
+nullsub_080020F0:
 	bx lr
 	.incbin "baserom_jp.gba", 0x22BA, 0x2
 
-	thumb_func_start sub_080022BC
-sub_080022BC:
+	thumb_func_start AdvanceFrame
+AdvanceFrame:
 	push {lr}
 	ldr r0, _080022D8 @ =0x030008A0
 	ldrb r0, [r0]
@@ -4334,7 +4334,7 @@ sub_080022BC:
 	adds r0, #1
 	str r0, [r1]
 _080022CE:
-	bl sub_0800039C
+	bl WaitForVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x22D6, 0x2
@@ -4380,11 +4380,11 @@ _08002308:
 
 	thumb_func_start GetResource
 GetResource:
-	ldr r3, _08002AD0 @ =0x080E5050
+	ldr r3, _08002AD0 @ =gResourceDirectory
 	lsls r0, r0, #2
 	adds r0, r0, r3
 	ldr r0, [r0]
-	ldr r2, _08002AD4 @ =0x080E5078
+	ldr r2, _08002AD4 @ =gResourceArchive
 	adds r3, r0, r2
 	lsls r1, r1, #2
 	adds r1, r1, r3
@@ -4393,9 +4393,9 @@ GetResource:
 	bx lr
 	.incbin "baserom_jp.gba", 0x2ACE, 0x2
 _08002AD0:
-	.word 0x080E5050
+	.word gResourceDirectory
 _08002AD4:
-	.word 0x080E5078
+	.word gResourceArchive
 
 	thumb_func_start LoadResource
 LoadResource:
@@ -4765,9 +4765,9 @@ sub_08002DE4:
 	adds r3, r0, #0
 	adds r4, r1, #0
 	adds r5, r2, #0
-	ldr r1, _08002E08 @ =0x080E5050
+	ldr r1, _08002E08 @ =gResourceDirectory
 	ldr r1, [r1]
-	ldr r0, _08002E0C @ =0x080E5078
+	ldr r0, _08002E0C @ =gResourceArchive
 	adds r1, r1, r0
 	lsls r0, r3, #2
 	adds r0, r0, r1
@@ -4780,9 +4780,9 @@ sub_08002DE4:
 	ands r0, r1
 	b _08002E14
 _08002E08:
-	.word 0x080E5050
+	.word gResourceDirectory
 _08002E0C:
-	.word 0x080E5078
+	.word gResourceArchive
 _08002E10:
 	adds r2, r3, #0
 	movs r0, #0
@@ -5085,7 +5085,7 @@ _080030D8:
 	thumb_func_start Room_LoadObjectList
 Room_LoadObjectList:
 	push {r4, r5, r6, lr}
-	ldr r2, _08003154 @ =0x086FD258
+	ldr r2, _08003154 @ =gLevelTable
 	movs r1, #0x9c
 	muls r0, r1, r0
 	adds r0, r0, r2
@@ -5104,7 +5104,7 @@ Room_LoadObjectList:
 	adds r1, r5, #0
 	cmp r2, #0
 	ble _0800313A
-	ldr r6, _0800315C @ =0x086F57F8
+	ldr r6, _0800315C @ =gObjectTypeSizes
 	adds r3, r2, #0
 _0800312A:
 	ldrh r0, [r1]
@@ -5129,11 +5129,11 @@ _0800314E:
 	pop {r0}
 	bx r0
 _08003154:
-	.word 0x086FD258
+	.word gLevelTable
 _08003158:
 	.word 0x0000FFFF
 _0800315C:
-	.word 0x086F57F8
+	.word gObjectTypeSizes
 
 	thumb_func_start sub_08003160
 sub_08003160:
@@ -8709,8 +8709,8 @@ _08004D44:
 _08004D48:
 	.word 0xFFFFABAE
 
-	thumb_func_start sub_08004D4C
-sub_08004D4C:
+	thumb_func_start nullsub_08004B1C
+nullsub_08004B1C:
 	bx lr
 	.incbin "baserom_jp.gba", 0x4D4E, 0x2
 
@@ -9494,7 +9494,7 @@ sub_08005478:
 	bgt _08005498
 	lsls r4, r4, #8
 	adds r0, r4, #0
-	bl sub_080DEF94
+	bl Bios_Sqrt
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	b _080054A2
@@ -9502,7 +9502,7 @@ _08005494:
 	.word 0x0000FFFF
 _08005498:
 	adds r0, r4, #0
-	bl sub_080DEF94
+	bl Bios_Sqrt
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0xc
 _080054A2:
@@ -11043,7 +11043,7 @@ CollectGridCellsInBox:
 	adds r0, r2, #0
 	movs r1, #0
 	str r1, [r7]
-	ldr r2, _08006578 @ =0x086FA2F0
+	ldr r2, _08006578 @ =gBoxShapeTable
 	ldrh r1, [r0]
 	lsrs r1, r1, #0xb
 	lsls r1, r1, #2
@@ -11109,7 +11109,7 @@ _0800656C:
 	pop {r0}
 	bx r0
 _08006578:
-	.word 0x086FA2F0
+	.word gBoxShapeTable
 
 	thumb_func_start CellList_Query0
 CellList_Query0:
@@ -16951,7 +16951,7 @@ _080092A8:
 	str r0, [r1]
 	lsrs r2, r7, #0x10
 	movs r1, #0x78
-	bl sub_08009828
+	bl SaveReadBlocks
 	mov r1, sb
 	adds r1, #4
 	mov sb, r1
@@ -17085,7 +17085,7 @@ sub_080093A8:
 	adds r0, r4, #0
 	movs r1, #0x88
 	movs r2, #0x2d
-	bl sub_08009828
+	bl SaveReadBlocks
 	subs r4, #0x1c
 	str r0, [r4, #0xc]
 	bl sub_08009644
@@ -17442,7 +17442,7 @@ sub_08009610:
 	ldr r1, _08009634 @ =0x04000208
 	movs r0, #0
 	strh r0, [r1]
-	ldr r1, _08009638 @ =0x03000244
+	ldr r1, _08009638 @ =gSoundVBlankDisabled
 	ldr r2, _0800963C @ =0x00007FFF
 	adds r0, r2, #0
 	strh r0, [r1]
@@ -17457,7 +17457,7 @@ sub_08009610:
 _08009634:
 	.word 0x04000208
 _08009638:
-	.word 0x03000244
+	.word gSoundVBlankDisabled
 _0800963C:
 	.word 0x00007FFF
 _08009640:
@@ -17465,7 +17465,7 @@ _08009640:
 
 	thumb_func_start sub_08009644
 sub_08009644:
-	ldr r1, _08009658 @ =0x03000244
+	ldr r1, _08009658 @ =gSoundVBlankDisabled
 	movs r0, #3
 	strh r0, [r1]
 	ldr r1, _0800965C @ =0x030003AC
@@ -17476,7 +17476,7 @@ sub_08009644:
 	strh r0, [r1]
 	bx lr
 _08009658:
-	.word 0x03000244
+	.word gSoundVBlankDisabled
 _0800965C:
 	.word 0x030003AC
 _08009660:
@@ -17493,7 +17493,7 @@ sub_08009664:
 	adds r0, r4, #0
 	movs r1, #0x88
 	movs r2, #0x2d
-	bl sub_080097B0
+	bl SaveWriteBlocks
 	adds r4, r0, #0
 	bl sub_080096CC
 	bl sub_08009644
@@ -17519,7 +17519,7 @@ sub_08009694:
 	lsrs r2, r2, #0x10
 	adds r0, r4, #0
 	movs r1, #0x78
-	bl sub_080097B0
+	bl SaveWriteBlocks
 	adds r4, r0, #0
 	bl sub_080096CC
 	bl sub_08009644
@@ -17611,7 +17611,7 @@ _08009736:
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
 	movs r1, #0x78
-	bl sub_080097B0
+	bl SaveWriteBlocks
 	adds r5, r0, #0
 	bl sub_08009644
 	adds r4, r4, r6
@@ -17642,7 +17642,7 @@ _08009780:
 	adds r0, r4, #0
 	movs r1, #0x88
 	movs r2, #0x2d
-	bl sub_080097B0
+	bl SaveWriteBlocks
 	adds r5, r0, #0
 	bl sub_08009644
 	subs r4, #0x1c
@@ -17657,8 +17657,8 @@ _080097A8:
 _080097AC:
 	.word 0xEEEEEEEE
 
-	thumb_func_start sub_080097B0
-sub_080097B0:
+	thumb_func_start SaveWriteBlocks
+SaveWriteBlocks:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -17668,7 +17668,7 @@ sub_080097B0:
 	lsrs r2, r2, #0x10
 	mov r8, r2
 	movs r0, #4
-	bl sub_080DEF98
+	bl EEPROMConfigure
 	adds r4, #7
 	asrs r6, r4, #3
 	movs r5, #0
@@ -17681,7 +17681,7 @@ _080097D2:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	adds r1, r4, #0
-	bl sub_080DF2DC
+	bl EEPROMWrite1_check
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
 	cmp r1, #0
@@ -17724,8 +17724,8 @@ _0800981E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08009828
-sub_08009828:
+	thumb_func_start SaveReadBlocks
+SaveReadBlocks:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -17734,7 +17734,7 @@ sub_08009828:
 	lsls r2, r2, #0x10
 	lsrs r5, r2, #0x10
 	movs r0, #4
-	bl sub_080DEF98
+	bl EEPROMConfigure
 	adds r4, #7
 	asrs r7, r4, #3
 	movs r6, #0
@@ -17745,7 +17745,7 @@ sub_08009828:
 _0800984A:
 	lsrs r0, r5, #0x10
 	adds r1, r4, #0
-	bl sub_080DF060
+	bl EEPROMRead
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
 	cmp r1, #0
@@ -21538,7 +21538,7 @@ _0800B4FC:
 	cmp r0, #0
 	beq _0800B50E
 	ldr r0, [r4]
-	bl sub_080DF31C
+	bl CallViaR0
 	b _0800B780
 _0800B50E:
 	movs r2, #0x40
@@ -26037,7 +26037,7 @@ _0800D90E:
 	adds r0, #2
 	strh r1, [r0]
 _0800D916:
-	bl sub_08015750
+	bl ResetBlendRegs
 	movs r0, #1
 	bl sub_08015764
 	movs r4, #2

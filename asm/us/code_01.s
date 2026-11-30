@@ -8938,7 +8938,7 @@ _0801466A:
 sub_08014670:
 	push {r4, r5, r6, lr}
 	movs r6, #0
-	ldr r0, _080146B0 @ =0x03000240
+	ldr r0, _080146B0 @ =gFrameCount
 	ldr r2, _080146B4 @ =0x030001F8
 	ldr r1, [r0]
 	ldr r0, [r2]
@@ -8971,7 +8971,7 @@ _080146A2:
 	bx r0
 	.incbin "baserom_us.gba", 0x146AE, 0x2
 _080146B0:
-	.word 0x03000240
+	.word gFrameCount
 _080146B4:
 	.word 0x030001F8
 _080146B8:
@@ -9770,8 +9770,8 @@ _08014DEE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08014DF4
-sub_08014DF4:
+	thumb_func_start ResetBlendRegs
+ResetBlendRegs:
 	ldr r0, _08014E04 @ =0x04000050
 	movs r1, #0
 	strh r1, [r0]
@@ -11754,7 +11754,7 @@ _08015EFC:
 	thumb_func_start sub_08015F0C
 sub_08015F0C:
 	push {lr}
-	bl sub_08015F28
+	bl ResetVBlankCallback
 	ldr r0, _08015F20 @ =0x030011B4
 	movs r1, #0
 	str r1, [r0]
@@ -11767,14 +11767,14 @@ _08015F20:
 _08015F24:
 	.word 0x03001180
 
-	thumb_func_start sub_08015F28
-sub_08015F28:
-	ldr r1, _08015F30 @ =0x03001184
+	thumb_func_start ResetVBlankCallback
+ResetVBlankCallback:
+	ldr r1, _08015F30 @ =gVBlankCallback
 	ldr r0, _08015F34 @ =0x080161F1
 	str r0, [r1]
 	bx lr
 _08015F30:
-	.word 0x03001184
+	.word gVBlankCallback
 _08015F34:
 	.word 0x080161F1
 
@@ -11809,7 +11809,7 @@ sub_08015F60:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08015F6E
-	bl sub_080DDCCC
+	bl CallViaR0
 _08015F6E:
 	pop {r0}
 	bx r0
@@ -11824,7 +11824,7 @@ sub_08015F78:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08015F86
-	bl sub_080DDCCC
+	bl CallViaR0
 _08015F86:
 	pop {r0}
 	bx r0
@@ -11839,7 +11839,7 @@ sub_08015F90:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08015F9E
-	bl sub_080DDCCC
+	bl CallViaR0
 _08015F9E:
 	pop {r0}
 	bx r0
@@ -11847,17 +11847,17 @@ _08015F9E:
 _08015FA4:
 	.word 0x03001180
 
-	thumb_func_start sub_08015FA8
-sub_08015FA8:
+	thumb_func_start RunVBlankCallback
+RunVBlankCallback:
 	push {lr}
-	ldr r0, _08015FB8 @ =0x03001184
+	ldr r0, _08015FB8 @ =gVBlankCallback
 	ldr r0, [r0]
-	bl sub_080DDCCC
+	bl CallViaR0
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x15FB6, 0x2
 _08015FB8:
-	.word 0x03001184
+	.word gVBlankCallback
 
 	thumb_func_start sub_08015FBC
 sub_08015FBC:
@@ -11888,7 +11888,7 @@ sub_08015FDC:
 	str r0, [r1]
 	cmp r2, #0
 	beq _08015FEC
-	ldr r0, _08015FF4 @ =0x03001184
+	ldr r0, _08015FF4 @ =gVBlankCallback
 	str r2, [r0]
 _08015FEC:
 	pop {r0}
@@ -11896,7 +11896,7 @@ _08015FEC:
 _08015FF0:
 	.word 0x03001180
 _08015FF4:
-	.word 0x03001184
+	.word gVBlankCallback
 
 	thumb_func_start sub_08015FF8
 sub_08015FF8:
@@ -15602,7 +15602,7 @@ _08017EEC:
 	movs r1, #0x7f
 	bl PlaySfx
 _08017EF8:
-	ldr r0, _08017F14 @ =0x03000240
+	ldr r0, _08017F14 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -15617,7 +15617,7 @@ _08017EF8:
 _08017F10:
 	.word 0x03000834
 _08017F14:
-	.word 0x03000240
+	.word gFrameCount
 _08017F18:
 	subs r0, #1
 _08017F1A:
@@ -27678,7 +27678,7 @@ _0801DF10:
 _0801DF14:
 	str r0, [r4, #0x10]
 _0801DF16:
-	ldr r0, _0801DF2C @ =0x03000240
+	ldr r0, _0801DF2C @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -27690,7 +27690,7 @@ _0801DF16:
 	adds r0, #1
 	b _0801DF32
 _0801DF2C:
-	.word 0x03000240
+	.word gFrameCount
 _0801DF30:
 	subs r0, #1
 _0801DF32:
@@ -30454,7 +30454,7 @@ sub_0801F4DC:
 	ldrb r0, [r2, #6]
 	cmp r0, #0
 	bne _0801F52E
-	ldr r0, _0801F510 @ =0x03000240
+	ldr r0, _0801F510 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #3
 	ands r0, r1
@@ -30465,12 +30465,12 @@ sub_0801F4DC:
 	b _0801F528
 	.incbin "baserom_us.gba", 0x1F50E, 0x2
 _0801F510:
-	.word 0x03000240
+	.word gFrameCount
 _0801F514:
 	ldrb r0, [r2, #6]
 	cmp r0, #0
 	beq _0801F53A
-	ldr r0, _0801F540 @ =0x03000240
+	ldr r0, _0801F540 @ =gFrameCount
 	ldr r1, [r0]
 	movs r0, #3
 	ands r1, r0
@@ -30492,7 +30492,7 @@ _0801F53A:
 	bx r0
 	.incbin "baserom_us.gba", 0x1F53E, 0x2
 _0801F540:
-	.word 0x03000240
+	.word gFrameCount
 	.incbin "baserom_us.gba", 0x1F544, 0xD0
 
 	thumb_func_start sub_0801F614

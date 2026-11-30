@@ -101,7 +101,7 @@ def matches_at(d, base, pat, mask):
 def port(src, dst):
     ds, dd = load(src), load(dst)
     out, miss = [], []
-    syms = read_syms(src)
+    syms = [x for x in read_syms(src) if not x[2].startswith("data")]
     found = {}
     try:
         import bisect
@@ -232,6 +232,57 @@ def propagate(src, dst):
     print("%s -> %s: %d names added via the call graph" % (src, dst, len(added)))
 
 
+def literal_lists(ver):
+    """function label -> ordered list of literal values used by its PC-relative loads (from asm/<ver>)."""
+    import glob
+    out, cur = {}, None
+    for f in sorted(glob.glob(os.path.join(REPO_ROOT, "asm", ver, "code_*.s"))):
+        for line in open(f):
+            m = re.match(r"\t(?:thumb|arm)_func_start (\w+)", line)
+            if m:
+                cur = m.group(1)
+                out[cur] = []
+                continue
+            m = re.search(r"@ =(\S+)", line)
+            if m and cur:
+                out[cur].append(m.group(1))
+    return out
+
+
+def port_data(src, dst):
+    """Port data symbols: for every function named in both versions with literal lists of equal length,
+    pair the literals; a src data symbol used there gets the dst literal at the same position."""
+    s_data = {n: (a, c) for a, n, c in read_syms(src) if c.startswith("data")}
+    if not s_data:
+        return
+    ls, ld = literal_lists(src), literal_lists(dst)
+    d_syms = read_syms(dst)
+    have = {n for _, n, _ in d_syms}
+    votes = {}
+    for fn, lits in ls.items():
+        if fn.startswith(("sub_", "arm_")) or fn not in ld or len(ld[fn]) != len(lits):
+            continue
+        for a, b in zip(lits, ld[fn]):
+            if a in s_data and b.startswith("0x"):
+                votes.setdefault(a, {}).setdefault(int(b, 16), 0)
+                votes[a][int(b, 16)] += 1
+            elif a in s_data and b == a:        # dst already uses the name
+                pass
+    added = []
+    for n, (a, c) in s_data.items():
+        if n in have:
+            continue
+        if src != dst and (a >> 24) == 0x08 and n not in votes:
+            continue
+        if n in votes:
+            best = sorted(votes[n].items(), key=lambda kv: -kv[1])
+            if len(best) == 1 or best[0][1] > best[1][1]:
+                added.append((best[0][0], n, c))
+    write_syms(dst, d_syms + added, "# %s symbols, ported from %s by tools/symbols.py (edit freely).\n"
+               "# Format: <address> <name> [; comment]\n" % (LABELS[dst], src))
+    print("%s -> %s: %d data symbols added via literal pools" % (src, dst, len(added)))
+
+
 def progress():
     """Code decoded: share of the code area the generated asm decodes as instructions/literals
     (asm/<ver>/stats.json). Functions named: symbols/<ver>.sym out of all functions gen_asm found."""
@@ -239,7 +290,7 @@ def progress():
     print("| Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |")
     print("|---------|-----------------------|-------------------|-----------------|------------------|")
     for v in VERSIONS:
-        named = {a for a, _, _ in read_syms(v)}
+        named = {a for a, _, c in read_syms(v) if not c.startswith("data")}
         st_path = os.path.join(REPO_ROOT, "asm", v, "stats.json")
         if os.path.exists(st_path):
             st = json.load(open(st_path))
@@ -265,6 +316,7 @@ if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "port":
         port(sys.argv[2], sys.argv[3])
         propagate(sys.argv[2], sys.argv[3])
+        port_data(sys.argv[2], sys.argv[3])
     elif len(sys.argv) >= 2 and sys.argv[1] == "progress":
         progress()
     else:

@@ -993,7 +993,7 @@ sub_080A07C8:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A07F4
-	ldr r0, _080A083C @ =0x030002B0
+	ldr r0, _080A083C @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -1035,7 +1035,7 @@ _080A07F4:
 _080A0838:
 	.word 0x08710A9C
 _080A083C:
-	.word 0x030002B0
+	.word gVBlankCount
 
 	thumb_func_start sub_080A0840
 sub_080A0840:
@@ -3503,7 +3503,7 @@ sub_080A1BD8:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A1C02
-	ldr r0, _080A1C38 @ =0x030002B0
+	ldr r0, _080A1C38 @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -3536,7 +3536,7 @@ _080A1C02:
 	pop {r0}
 	bx r0
 _080A1C38:
-	.word 0x030002B0
+	.word gVBlankCount
 
 	thumb_func_start sub_080A1C3C
 sub_080A1C3C:
@@ -4433,7 +4433,7 @@ _080A22F0:
 
 	thumb_func_start sub_080A22F8
 sub_080A22F8:
-	ldr r1, _080A230C @ =0x08714AE4
+	ldr r1, _080A230C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -4444,7 +4444,7 @@ sub_080A22F8:
 	ands r0, r1
 	bx lr
 _080A230C:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A2310
 sub_080A2310:
@@ -5137,7 +5137,7 @@ _080A2948:
 	movs r0, #4
 	str r0, [r7, #8]
 	ldr r3, _080A2994 @ =0x03000320
-	ldr r1, _080A2998 @ =0x08714AE4
+	ldr r1, _080A2998 @ =gLevelTable
 	ldr r4, _080A299C @ =0x030002DC
 	ldr r0, [r4]
 	movs r5, #6
@@ -5167,7 +5167,7 @@ _080A2948:
 _080A2994:
 	.word 0x03000320
 _080A2998:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A299C:
 	.word 0x030002DC
 _080A29A0:
@@ -5290,7 +5290,7 @@ _080A2A54:
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080DEE7C
+	bl CallViaR0
 	str r0, [r7, #0x14]
 	ldr r1, _080A2AA4 @ =0x03000234
 	ldr r0, _080A2AA8 @ =0x0300025C
@@ -7814,8 +7814,8 @@ sub_080A3CF8:
 _080A3D00:
 	.word 0x03001234
 
-	thumb_func_start sub_080A3D04
-sub_080A3D04:
+	thumb_func_start EnterGameMode0
+EnterGameMode0:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7927,7 +7927,7 @@ _080A3DDA:
 	ldrsh r0, [r3, r1]
 	bl LoadBackground
 _080A3DE4:
-	ldr r1, _080A3E10 @ =0x08714AE4
+	ldr r1, _080A3E10 @ =gLevelTable
 	ldr r4, _080A3E14 @ =0x030002DC
 	ldr r0, [r4]
 	movs r3, #6
@@ -7948,7 +7948,7 @@ _080A3DE4:
 	bl sub_0808677C
 	b _080A3E1E
 _080A3E10:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A3E14:
 	.word 0x030002DC
 _080A3E18:
@@ -7962,7 +7962,7 @@ _080A3E1E:
 	bl sub_08014C54
 	movs r0, #0x40
 	bl sub_08006D80
-	ldr r7, _080A3F90 @ =0x08714AE4
+	ldr r7, _080A3F90 @ =gLevelTable
 	ldr r4, _080A3F94 @ =0x030002DC
 	ldr r0, [r4]
 	movs r2, #6
@@ -8100,7 +8100,7 @@ _080A3F52:
 	movs r0, #1
 	bl sub_080148C4
 _080A3F62:
-	bl sub_08002240
+	bl AdvanceFrame
 	bl sub_080A3FC0
 	bl sub_08014F10
 	ldr r0, _080A3FA4 @ =0x030002EC
@@ -8120,7 +8120,7 @@ _080A3F80:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA3F8E, 0x2
 _080A3F90:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A3F94:
 	.word 0x030002DC
 _080A3F98:
@@ -8170,9 +8170,9 @@ _080A3FD8:
 	thumb_func_start sub_080A3FF4
 sub_080A3FF4:
 	push {r4, lr}
-	bl sub_08002240
+	bl AdvanceFrame
 	bl sub_080A3FC0
-	bl sub_08002160
+	bl UpdateKeys
 	ldr r4, _080A4080 @ =0x03001234
 	ldr r0, [r4]
 	movs r1, #0xa0
@@ -8189,7 +8189,7 @@ sub_080A3FF4:
 	movs r1, #0
 	strb r1, [r0]
 _080A4022:
-	ldr r2, _080A4084 @ =0x08714AE4
+	ldr r2, _080A4084 @ =gLevelTable
 	ldr r0, _080A4088 @ =0x030002DC
 	ldr r0, [r0]
 	movs r3, #6
@@ -8226,7 +8226,7 @@ _080A4042:
 _080A4080:
 	.word 0x03001234
 _080A4084:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A4088:
 	.word 0x030002DC
 
@@ -8276,7 +8276,7 @@ sub_080A40B4:
 	strb r1, [r0]
 	ldr r0, [r2, #0x18]
 	ldr r0, [r0, #8]
-	bl sub_080DEE7C
+	bl CallViaR0
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	ldr r1, [r0, #0x14]
@@ -8332,7 +8332,7 @@ sub_080A414C:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	ldr r0, [r0, #0x18]
-	bl sub_080DEE7C
+	bl CallViaR0
 	ldr r0, [r4]
 	ldr r0, [r0, #0x24]
 	cmp r0, #0
@@ -8390,7 +8390,7 @@ _080A41BA:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	ldr r0, [r0, #0xc]
-	bl sub_080DEE7C
+	bl CallViaR0
 	bl sub_080A45D8
 	cmp r0, #0
 	beq _080A4224
@@ -8401,11 +8401,11 @@ _080A41BA:
 _080A41D4:
 	ldr r0, [r1, #0x18]
 	ldr r0, [r0, #0x10]
-	bl sub_080DEE7C
+	bl CallViaR0
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	ldr r0, [r0, #0xc]
-	bl sub_080DEE7C
+	bl CallViaR0
 	ldr r2, [r4]
 	movs r3, #0x20
 	ldrsh r1, [r2, r3]
@@ -8424,7 +8424,7 @@ _080A4202:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	ldr r0, [r0, #0xc]
-	bl sub_080DEE7C
+	bl CallViaR0
 	bl sub_080A44F8
 	cmp r0, #0
 	beq _080A4224
@@ -9136,7 +9136,7 @@ sub_080A4748:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	bl Bios_CpuFastSet
-	ldr r0, _080A4808 @ =0x030002B0
+	ldr r0, _080A4808 @ =gVBlankCount
 	ldr r1, [r0]
 	ldr r0, [r4]
 	ldr r7, _080A480C @ =0x00002A8C
@@ -9224,7 +9224,7 @@ _080A4800:
 _080A4804:
 	.word 0x00002A88
 _080A4808:
-	.word 0x030002B0
+	.word gVBlankCount
 _080A480C:
 	.word 0x00002A8C
 _080A4810:
@@ -10137,7 +10137,7 @@ _080A4EC4:
 sub_080A4EC8:
 	push {r4, r5, lr}
 	adds r3, r1, #0
-	ldr r1, _080A4F0C @ =0x08714AE4
+	ldr r1, _080A4F0C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x1c
@@ -10171,14 +10171,14 @@ _080A4EF2:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA4F0A, 0x2
 _080A4F0C:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A4F10:
 	.word 0x03000440
 
 	thumb_func_start sub_080A4F14
 sub_080A4F14:
 	push {lr}
-	ldr r1, _080A4F54 @ =0x08714AE4
+	ldr r1, _080A4F54 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x1c
@@ -10211,7 +10211,7 @@ _080A4F3C:
 	bx r1
 	.incbin "baserom_eu.gba", 0xA4F52, 0x2
 _080A4F54:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A4F58:
 	.word 0x03000440
 
@@ -10219,12 +10219,12 @@ _080A4F58:
 sub_080A4F5C:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
-	ldr r5, _080A4F68 @ =0x08714AE4
+	ldr r5, _080A4F68 @ =gLevelTable
 	movs r4, #0
 	b _080A4F82
 	.incbin "baserom_eu.gba", 0xA4F66, 0x2
 _080A4F68:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A4F6C:
 	ldr r1, [r5, #0x1c]
 	movs r0, #1
@@ -13244,7 +13244,7 @@ sub_080A67D0:
 	adds r3, r1, #0
 	cmp r3, #0
 	beq _080A67E8
-	ldr r1, _080A6800 @ =0x08714AE4
+	ldr r1, _080A6800 @ =gLevelTable
 	movs r0, #0x9c
 	muls r0, r4, r0
 	adds r1, #0x30
@@ -13254,7 +13254,7 @@ sub_080A67D0:
 _080A67E8:
 	cmp r2, #0
 	beq _080A67FA
-	ldr r1, _080A6800 @ =0x08714AE4
+	ldr r1, _080A6800 @ =gLevelTable
 	movs r0, #0x9c
 	muls r0, r4, r0
 	adds r1, #0x34
@@ -13266,7 +13266,7 @@ _080A67FA:
 	pop {r0}
 	bx r0
 _080A6800:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A6804
 sub_080A6804:
@@ -13563,8 +13563,8 @@ _080A6A88:
 	bx r1
 	.incbin "baserom_eu.gba", 0xA6A8E, 0x2
 
-	thumb_func_start sub_080A6A90
-sub_080A6A90:
+	thumb_func_start GameLoop
+GameLoop:
 	push {r4, r5, lr}
 	ldr r0, _080A6B30 @ =0x030002EC
 	movs r2, #0
@@ -13587,8 +13587,8 @@ sub_080A6A90:
 	bl sub_080067F0
 	bl sub_080A7048
 _080A6AC0:
-	bl sub_08002240
-	bl sub_08016130
+	bl AdvanceFrame
+	bl ResetVBlankCallback
 	movs r0, #0
 	bl sub_080148E8
 	cmp r0, #0
@@ -13603,8 +13603,8 @@ _080A6AD8:
 	movs r0, #1
 	bl sub_080148C4
 _080A6AE8:
-	bl sub_08004CCC
-	bl sub_0800223C
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
 	bl sub_08010210
 	bl sub_0808504C
 	bl sub_0800517C
@@ -13613,7 +13613,7 @@ _080A6AE8:
 	ldr r4, _080A6B30 @ =0x030002EC
 	ldr r0, [r4]
 	bl sub_080DE9EC
-	bl sub_08014FFC
+	bl ResetBlendRegs
 	bl sub_0807FF44
 	ldr r0, _080A6B44 @ =0x030003A8
 	ldr r1, [r4]
@@ -13658,40 +13658,40 @@ _080A6B48:
 	.word _080A6BBA
 	.word _080A6BC0
 _080A6B84:
-	bl sub_080A3D04
+	bl EnterGameMode0
 	b _080A6BCA
 _080A6B8A:
-	bl sub_080A7C40
+	bl EnterGameMode1
 	b _080A6BCA
 _080A6B90:
-	bl sub_080AC9BC
+	bl EnterGameMode3
 	b _080A6BCA
 _080A6B96:
-	bl sub_0808E6CC
+	bl EnterWorldMap
 	b _080A6BCA
 _080A6B9C:
-	bl sub_0808E8D0
+	bl EnterGameMode5
 	b _080A6BCA
 _080A6BA2:
-	bl sub_08092970
+	bl EnterGameMode6
 	b _080A6BCA
 _080A6BA8:
-	bl sub_08096AFC
+	bl EnterGameMode7
 	b _080A6BCA
 _080A6BAE:
-	bl sub_080981A8
+	bl EnterGameMode8
 	b _080A6BCA
 _080A6BB4:
-	bl sub_080997C8
+	bl EnterGameMode9
 	b _080A6BCA
 _080A6BBA:
-	bl sub_0809A5A4
+	bl EnterGameMode12
 	b _080A6BCA
 _080A6BC0:
-	bl sub_0809AAD4
+	bl EnterGameMode13
 	b _080A6BCA
 _080A6BC6:
-	bl sub_0809B070
+	bl EnterGameMode11
 _080A6BCA:
 	ldr r0, _080A6BF4 @ =0x030003A8
 	ldr r1, [r0]
@@ -13749,7 +13749,7 @@ sub_080A6C04:
 	strb r4, [r0]
 	ldr r0, _080A6DA4 @ =0x03000240
 	str r4, [r0]
-	ldr r0, _080A6DA8 @ =0x030002B0
+	ldr r0, _080A6DA8 @ =gVBlankCount
 	str r4, [r0]
 	ldr r0, _080A6DAC @ =0x03000834
 	str r4, [r0]
@@ -13931,7 +13931,7 @@ _080A6DA0:
 _080A6DA4:
 	.word 0x03000240
 _080A6DA8:
-	.word 0x030002B0
+	.word gVBlankCount
 _080A6DAC:
 	.word 0x03000834
 _080A6DB0:
@@ -14224,7 +14224,7 @@ sub_080A6FD4:
 	bl sub_08014908
 	movs r0, #1
 	bl sub_08014908
-	bl sub_08002240
+	bl AdvanceFrame
 	bl sub_080092B0
 	bl sub_080A7544
 	bl sub_08009614
@@ -14234,7 +14234,7 @@ sub_080A6FD4:
 	bl sub_08014918
 	movs r0, #1
 	bl sub_08014918
-	bl sub_08002240
+	bl AdvanceFrame
 	adds r0, r4, #0
 	pop {r4}
 	pop {r1}
@@ -14247,7 +14247,7 @@ sub_080A7010:
 	bl sub_08014908
 	movs r0, #1
 	bl sub_08014908
-	bl sub_08002240
+	bl AdvanceFrame
 	bl sub_080092EC
 	bl sub_080A705C
 	bl sub_080095E4
@@ -14256,7 +14256,7 @@ sub_080A7010:
 	bl sub_08014918
 	movs r0, #1
 	bl sub_08014918
-	bl sub_08002240
+	bl AdvanceFrame
 	adds r0, r4, #0
 	pop {r4}
 	pop {r1}
@@ -15812,8 +15812,8 @@ _080A7C38:
 _080A7C3C:
 	.word 0x3FFFFFFF
 
-	thumb_func_start sub_080A7C40
-sub_080A7C40:
+	thumb_func_start EnterGameMode1
+EnterGameMode1:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -16010,7 +16010,7 @@ _080A7DB0:
 	bl sub_08009CBC
 	bl sub_08001028
 	ldr r2, _080A7E88 @ =0x03000320
-	ldr r6, _080A7E8C @ =0x08714AE4
+	ldr r6, _080A7E8C @ =gLevelTable
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -16091,7 +16091,7 @@ _080A7E84:
 _080A7E88:
 	.word 0x03000320
 _080A7E8C:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A7E90:
 	.word 0x03000434
 _080A7E94:
@@ -16114,7 +16114,7 @@ _080A7EA8:
 	ldrsh r0, [r0, r4]
 	bl Room_LoadType6
 _080A7EBA:
-	ldr r2, _080A7F20 @ =0x08714AE4
+	ldr r2, _080A7F20 @ =gLevelTable
 	ldr r7, _080A7F24 @ =0x030002DC
 	ldr r0, [r7]
 	movs r3, #6
@@ -16164,7 +16164,7 @@ _080A7EDC:
 	b _080A7F42
 	.incbin "baserom_eu.gba", 0xA7F1E, 0x2
 _080A7F20:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A7F24:
 	.word 0x030002DC
 _080A7F28:
@@ -16437,11 +16437,11 @@ _080A8138:
 _080A813C:
 	.word 0x030002DC
 _080A8140:
-	bl sub_08004CCC
-	bl sub_0800223C
-	bl sub_08002240
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_080A82BC
-	bl sub_08002160
+	bl UpdateKeys
 	bl sub_080A9088
 	bl sub_080A8B74
 	bl sub_08006934
@@ -16505,7 +16505,7 @@ _080A81F4:
 	bl sub_080085F4
 	movs r0, #0
 	bl sub_080086D0
-	bl sub_08002240
+	bl AdvanceFrame
 	bl sub_080A82BC
 	ldr r2, _080A8258 @ =0x03000440
 	movs r0, #0x18
@@ -17218,7 +17218,7 @@ _080A8862:
 
 	thumb_func_start sub_080A8868
 sub_080A8868:
-	ldr r1, _080A8878 @ =0x08714AE4
+	ldr r1, _080A8878 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x2c
@@ -17227,11 +17227,11 @@ sub_080A8868:
 	bx lr
 	.incbin "baserom_eu.gba", 0xA8876, 0x2
 _080A8878:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A887C
 sub_080A887C:
-	ldr r1, _080A888C @ =0x08714AE4
+	ldr r1, _080A888C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x28
@@ -17240,7 +17240,7 @@ sub_080A887C:
 	bx lr
 	.incbin "baserom_eu.gba", 0xA888A, 0x2
 _080A888C:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A8890
 sub_080A8890:
@@ -17264,7 +17264,7 @@ _080A88A8:
 sub_080A88B0:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r2, _080A88DC @ =0x08714AE4
+	ldr r2, _080A88DC @ =gLevelTable
 	movs r3, #0
 	ldr r0, _080A88E0 @ =0x0871DF94
 	ldr r0, [r0]
@@ -17288,7 +17288,7 @@ _080A88D2:
 	bx r1
 	.incbin "baserom_eu.gba", 0xA88DA, 0x2
 _080A88DC:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A88E0:
 	.word 0x0871DF94
 
@@ -17296,7 +17296,7 @@ _080A88E0:
 sub_080A88E4:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
-	ldr r4, _080A891C @ =0x08714AE4
+	ldr r4, _080A891C @ =gLevelTable
 	movs r6, #0
 	movs r5, #0
 	ldr r0, _080A8920 @ =0x0871DF94
@@ -17325,13 +17325,13 @@ _080A8914:
 	pop {r1}
 	bx r1
 _080A891C:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A8920:
 	.word 0x0871DF94
 
 	thumb_func_start sub_080A8924
 sub_080A8924:
-	ldr r1, _080A8938 @ =0x08714AE4
+	ldr r1, _080A8938 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17342,11 +17342,11 @@ sub_080A8924:
 	bx lr
 	.incbin "baserom_eu.gba", 0xA8936, 0x2
 _080A8938:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A893C
 sub_080A893C:
-	ldr r1, _080A8950 @ =0x08714AE4
+	ldr r1, _080A8950 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17357,11 +17357,11 @@ sub_080A893C:
 	ands r0, r1
 	bx lr
 _080A8950:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A8954
 sub_080A8954:
-	ldr r1, _080A8968 @ =0x08714AE4
+	ldr r1, _080A8968 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17372,11 +17372,11 @@ sub_080A8954:
 	ands r0, r1
 	bx lr
 _080A8968:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A896C
 sub_080A896C:
-	ldr r1, _080A8980 @ =0x08714AE4
+	ldr r1, _080A8980 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17387,11 +17387,11 @@ sub_080A896C:
 	bx lr
 	.incbin "baserom_eu.gba", 0xA897E, 0x2
 _080A8980:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A8984
 sub_080A8984:
-	ldr r1, _080A8998 @ =0x08714AE4
+	ldr r1, _080A8998 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17402,11 +17402,11 @@ sub_080A8984:
 	bx lr
 	.incbin "baserom_eu.gba", 0xA8996, 0x2
 _080A8998:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A899C
 sub_080A899C:
-	ldr r1, _080A89B0 @ =0x08714AE4
+	ldr r1, _080A89B0 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17417,11 +17417,11 @@ sub_080A899C:
 	ands r0, r1
 	bx lr
 _080A89B0:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A89B4
 sub_080A89B4:
-	ldr r1, _080A89C8 @ =0x08714AE4
+	ldr r1, _080A89C8 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17432,11 +17432,11 @@ sub_080A89B4:
 	ands r0, r1
 	bx lr
 _080A89C8:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A89CC
 sub_080A89CC:
-	ldr r1, _080A89E0 @ =0x08714AE4
+	ldr r1, _080A89E0 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17447,11 +17447,11 @@ sub_080A89CC:
 	ands r0, r1
 	bx lr
 _080A89E0:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A89E4
 sub_080A89E4:
-	ldr r1, _080A89F8 @ =0x08714AE4
+	ldr r1, _080A89F8 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17462,7 +17462,7 @@ sub_080A89E4:
 	ands r0, r1
 	bx lr
 _080A89F8:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A89FC
 sub_080A89FC:
@@ -17492,7 +17492,7 @@ _080A8A1E:
 
 	thumb_func_start sub_080A8A24
 sub_080A8A24:
-	ldr r1, _080A8A38 @ =0x08714AE4
+	ldr r1, _080A8A38 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -17503,7 +17503,7 @@ sub_080A8A24:
 	ands r0, r1
 	bx lr
 _080A8A38:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A8A3C
 sub_080A8A3C:
@@ -17555,7 +17555,7 @@ _080A8A80:
 sub_080A8A84:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r2, _080A8AA4 @ =0x08714AE4
+	ldr r2, _080A8AA4 @ =gLevelTable
 	movs r1, #0
 	ldr r0, _080A8AA8 @ =0x0871DF94
 	ldr r0, [r0]
@@ -17571,7 +17571,7 @@ _080A8A96:
 	b _080A8AB6
 	.incbin "baserom_eu.gba", 0xA8AA2, 0x2
 _080A8AA4:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A8AA8:
 	.word 0x0871DF94
 _080A8AAC:
@@ -17970,7 +17970,7 @@ _080A8D82:
 	ldr r2, [r3, #4]
 	cmp r2, #0
 	beq _080A8E1A
-	ldr r0, _080A8DA8 @ =0x030002B0
+	ldr r0, _080A8DA8 @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -17985,7 +17985,7 @@ _080A8D82:
 _080A8DA4:
 	.word 0x0300124C
 _080A8DA8:
-	.word 0x030002B0
+	.word gVBlankCount
 _080A8DAC:
 	movs r1, #0xc
 	ldrsh r0, [r3, r1]
@@ -18272,7 +18272,7 @@ _080A8FD6:
 	ldr r2, [r3, #4]
 	cmp r2, #0
 	beq _080A9030
-	ldr r0, _080A8FFC @ =0x030002B0
+	ldr r0, _080A8FFC @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -18287,7 +18287,7 @@ _080A8FD6:
 _080A8FF8:
 	.word 0x0300124C
 _080A8FFC:
-	.word 0x030002B0
+	.word gVBlankCount
 _080A9000:
 	movs r1, #0xc
 	ldrsh r0, [r3, r1]
@@ -19537,7 +19537,7 @@ _080A9984:
 
 	thumb_func_start sub_080A9988
 sub_080A9988:
-	ldr r1, _080A999C @ =0x08714AE4
+	ldr r1, _080A999C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -19548,7 +19548,7 @@ sub_080A9988:
 	bx lr
 	.incbin "baserom_eu.gba", 0xA999A, 0x2
 _080A999C:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080A99A0
 sub_080A99A0:
@@ -19688,7 +19688,7 @@ _080A9A8E:
 
 	thumb_func_start sub_080A9ABC
 sub_080A9ABC:
-	ldr r1, _080A9AD8 @ =0x08714AE4
+	ldr r1, _080A9AD8 @ =gLevelTable
 	ldr r0, _080A9ADC @ =0x030002DC
 	ldr r0, [r0]
 	movs r3, #6
@@ -19703,7 +19703,7 @@ sub_080A9ABC:
 	bx lr
 	.incbin "baserom_eu.gba", 0xA9AD6, 0x2
 _080A9AD8:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A9ADC:
 	.word 0x030002DC
 	.incbin "baserom_eu.gba", 0xA9AE0, 0x7C
@@ -19805,7 +19805,7 @@ _080A9C04:
 
 	thumb_func_start sub_080A9C28
 sub_080A9C28:
-	ldr r1, _080A9C44 @ =0x08714AE4
+	ldr r1, _080A9C44 @ =gLevelTable
 	ldr r0, _080A9C48 @ =0x030002DC
 	ldr r0, [r0]
 	movs r3, #6
@@ -19820,7 +19820,7 @@ sub_080A9C28:
 	ands r0, r1
 	bx lr
 _080A9C44:
-	.word 0x08714AE4
+	.word gLevelTable
 _080A9C48:
 	.word 0x030002DC
 
@@ -25888,8 +25888,8 @@ sub_080AC9B0:
 _080AC9B8:
 	.word 0x03001264
 
-	thumb_func_start sub_080AC9BC
-sub_080AC9BC:
+	thumb_func_start EnterGameMode3
+EnterGameMode3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -25914,7 +25914,7 @@ sub_080AC9BC:
 	bl sub_08009CBC
 	bl sub_08001028
 	ldr r2, _080ACB48 @ =0x03000320
-	ldr r3, _080ACB4C @ =0x08714AE4
+	ldr r3, _080ACB4C @ =gLevelTable
 	mov sl, r3
 	ldr r4, _080ACB50 @ =0x030002DC
 	mov r8, r4
@@ -26029,11 +26029,11 @@ _080ACAE6:
 	cmp r0, r4
 	bne _080ACBC2
 _080ACB04:
-	bl sub_08004CCC
-	bl sub_0800223C
-	bl sub_08002240
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_080ACC9C
-	bl sub_08002160
+	bl UpdateKeys
 	bl sub_080A8B74
 	bl sub_080A9088
 	bl sub_08006934
@@ -26053,7 +26053,7 @@ _080ACB44:
 _080ACB48:
 	.word 0x03000320
 _080ACB4C:
-	.word 0x08714AE4
+	.word gLevelTable
 _080ACB50:
 	.word 0x030002DC
 _080ACB54:
@@ -26123,7 +26123,7 @@ _080ACBE6:
 	bl sub_080085F4
 	movs r0, #0
 	bl sub_080086D0
-	bl sub_08002240
+	bl AdvanceFrame
 	bl sub_080ACC9C
 	ldr r0, _080ACC38 @ =0x030002EC
 	ldr r1, [r0]
@@ -26925,7 +26925,7 @@ _080AD234:
 	movs r1, #7
 	movs r2, #4
 	bl sub_0800EC94
-	ldr r1, _080AD280 @ =0x08714AE4
+	ldr r1, _080AD280 @ =gLevelTable
 	ldr r0, _080AD284 @ =0x030003BC
 	movs r3, #0
 	ldrsh r2, [r0, r3]
@@ -26951,7 +26951,7 @@ _080AD234:
 	b _080AD2DE
 	.incbin "baserom_eu.gba", 0xAD27E, 0x2
 _080AD280:
-	.word 0x08714AE4
+	.word gLevelTable
 _080AD284:
 	.word 0x030003BC
 _080AD288:
@@ -26970,7 +26970,7 @@ _080AD294:
 	movs r2, #2
 	bl sub_0800EC94
 	add r5, sp, #0x10
-	ldr r1, _080AD2E8 @ =0x08714AE4
+	ldr r1, _080AD2E8 @ =gLevelTable
 	ldr r0, _080AD2EC @ =0x030003BC
 	movs r3, #0
 	ldrsh r2, [r0, r3]
@@ -26999,7 +26999,7 @@ _080AD2DE:
 	b _080AD346
 	.incbin "baserom_eu.gba", 0xAD2E6, 0x2
 _080AD2E8:
-	.word 0x08714AE4
+	.word gLevelTable
 _080AD2EC:
 	.word 0x030003BC
 _080AD2F0:
@@ -27193,9 +27193,9 @@ sub_080AD424:
 	bl sub_080004C4
 	movs r5, #1
 _080AD478:
-	bl sub_08004CCC
-	bl sub_0800223C
-	bl sub_08002240
+	bl nullsub_08004B1C
+	bl nullsub_080020F0
+	bl AdvanceFrame
 	bl sub_080A7B50
 	bl sub_080089B0
 	bl sub_08008A10
@@ -27216,7 +27216,7 @@ _080AD4AC:
 _080AD4B0:
 	bl sub_0800B914
 _080AD4B4:
-	bl sub_08002160
+	bl UpdateKeys
 	bl sub_080AD36C
 	cmp r0, #0
 	beq _080AD4C2
@@ -27234,7 +27234,7 @@ _080AD4C2:
 	bl sub_08008B40
 	cmp r5, #0
 	bne _080AD478
-	bl sub_08002240
+	bl AdvanceFrame
 	bl sub_080089B0
 	bl sub_08008A10
 	ldr r0, [r4]
@@ -27275,7 +27275,7 @@ sub_080AD540:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r2, [r0, r1]
-	ldr r1, _080AD574 @ =0x08714AE4
+	ldr r1, _080AD574 @ =gLevelTable
 	movs r0, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -27297,7 +27297,7 @@ sub_080AD540:
 _080AD570:
 	.word 0x030002DC
 _080AD574:
-	.word 0x08714AE4
+	.word gLevelTable
 _080AD578:
 	.word 0x03001284
 _080AD57C:
@@ -27372,7 +27372,7 @@ _080AD624:
 	ldr r0, [r4]
 	movs r2, #6
 	ldrsh r1, [r0, r2]
-	ldr r3, _080AD658 @ =0x08714AE4
+	ldr r3, _080AD658 @ =gLevelTable
 	movs r0, #0x9c
 	adds r2, r1, #0
 	muls r2, r0, r2
@@ -27396,7 +27396,7 @@ _080AD624:
 	ldr r0, [r0]
 	mov pc, r0
 _080AD658:
-	.word 0x08714AE4
+	.word gLevelTable
 _080AD65C:
 	.word 0x080AD660
 	.word _080AD694
@@ -27431,7 +27431,7 @@ _080AD696:
 
 	thumb_func_start sub_080AD69C
 sub_080AD69C:
-	ldr r1, _080AD6AC @ =0x08714AE4
+	ldr r1, _080AD6AC @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x40
@@ -27440,11 +27440,11 @@ sub_080AD69C:
 	bx lr
 	.incbin "baserom_eu.gba", 0xAD6AA, 0x2
 _080AD6AC:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080AD6B0
 sub_080AD6B0:
-	ldr r1, _080AD6C0 @ =0x08714AE4
+	ldr r1, _080AD6C0 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x44
@@ -27453,11 +27453,11 @@ sub_080AD6B0:
 	bx lr
 	.incbin "baserom_eu.gba", 0xAD6BE, 0x2
 _080AD6C0:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080AD6C4
 sub_080AD6C4:
-	ldr r1, _080AD6D4 @ =0x08714AE4
+	ldr r1, _080AD6D4 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x48
@@ -27466,11 +27466,11 @@ sub_080AD6C4:
 	bx lr
 	.incbin "baserom_eu.gba", 0xAD6D2, 0x2
 _080AD6D4:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080AD6D8
 sub_080AD6D8:
-	ldr r1, _080AD6EC @ =0x08714AE4
+	ldr r1, _080AD6EC @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -27481,11 +27481,11 @@ sub_080AD6D8:
 	bx lr
 	.incbin "baserom_eu.gba", 0xAD6EA, 0x2
 _080AD6EC:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080AD6F0
 sub_080AD6F0:
-	ldr r1, _080AD704 @ =0x08714AE4
+	ldr r1, _080AD704 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
 	adds r1, #0x14
@@ -27496,7 +27496,7 @@ sub_080AD6F0:
 	bx lr
 	.incbin "baserom_eu.gba", 0xAD702, 0x2
 _080AD704:
-	.word 0x08714AE4
+	.word gLevelTable
 
 	thumb_func_start sub_080AD708
 sub_080AD708:
@@ -29992,8 +29992,8 @@ SoundInit:
 	bx r0
 	.incbin "baserom_eu.gba", 0xAEC6E, 0x2
 
-	thumb_func_start sub_080AEC70
-sub_080AEC70:
+	thumb_func_start SoundVBlank
+SoundVBlank:
 	push {lr}
 	bl Snd_VBlankSwapBuffers
 	pop {r0}
@@ -30066,7 +30066,7 @@ SndArm_Mix:
 	str r1, [sp, #0x10]
 	ldr r2, _080AF5D8 @ =0x080E4A88
 	ldr r2, [r2]
-	ldr r0, _080AF5DC @ =0x03003C60
+	ldr r0, _080AF5DC @ =gSfxChannels
 	add r0, r0, r2
 _080AED28:
 	ldrb r5, [r0, -r2]
@@ -30163,7 +30163,7 @@ arm_080AEE3C:
 	stmdb sp!, {lr}
 	ldr fp, _080AF610 @ =0x080E4A88
 	ldr fp, [fp]
-	ldr sl, _080AF614 @ =0x03003C60
+	ldr sl, _080AF614 @ =gSfxChannels
 	add sl, sl, fp
 	b _080AEE98
 	.incbin "baserom_eu.gba", 0xAEE84, 0x14
@@ -30246,7 +30246,7 @@ _080AF5D4:
 _080AF5D8:
 	.word 0x080E4A88
 _080AF5DC:
-	.word 0x03003C60
+	.word gSfxChannels
 _080AF5E0:
 	.word 0x080E4A88
 _080AF5E4:
@@ -30274,7 +30274,7 @@ _080AF60C:
 _080AF610:
 	.word 0x080E4A88
 _080AF614:
-	.word 0x03003C60
+	.word gSfxChannels
 	.incbin "baserom_eu.gba", 0xAF618, 0x8
 _080AF620:
 	.word 0x03001294
@@ -30451,7 +30451,7 @@ Snd_RequestSong:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	ldr r1, _080B0144 @ =0x03001464
+	ldr r1, _080B0144 @ =gSongRequest
 	str r0, [r1]
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -30535,9 +30535,9 @@ Snd_Init:
 	str r1, [r0]
 	movs r1, #0
 	mvns r1, r1
-	ldr r0, _080B018C @ =0x03001464
+	ldr r0, _080B018C @ =gSongRequest
 	str r1, [r0]
-	ldr r0, _080B0190 @ =0x030012A0
+	ldr r0, _080B0190 @ =gCurrentSong
 	str r1, [r0]
 	ldr r0, _080B0194 @ =0x030023C0
 	str r1, [r0]

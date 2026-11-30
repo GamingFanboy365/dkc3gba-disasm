@@ -6555,7 +6555,7 @@ sub_08053080:
 	bl sub_0805CEA4
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DDCE0
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -10636,7 +10636,7 @@ _08054F78:
 _08054F90:
 	subs r0, #1
 	str r0, [r2]
-	ldr r0, _08054FA8 @ =0x03000328
+	ldr r0, _08054FA8 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #0xb
 	ands r0, r1
@@ -10647,7 +10647,7 @@ _08054F90:
 	b _08054FBA
 	.incbin "baserom_us.gba", 0x54FA6, 0x2
 _08054FA8:
-	.word 0x03000328
+	.word gKeysNew
 _08054FAC:
 	bl sub_080A6880
 	cmp r0, #0
@@ -13904,7 +13904,7 @@ _080569DC:
 _080569E2:
 	ldr r4, _08056A30 @ =0x03000874
 	ldr r1, [r4]
-	ldr r0, _08056A34 @ =0x03000240
+	ldr r0, _08056A34 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -13938,7 +13938,7 @@ _080569E2:
 _08056A30:
 	.word 0x03000874
 _08056A34:
-	.word 0x03000240
+	.word gFrameCount
 _08056A38:
 	.word 0x000003F7
 _08056A3C:
@@ -14607,7 +14607,7 @@ _08056EF0:
 _08056F06:
 	subs r4, #1
 	ldr r1, [r6]
-	ldr r0, _08056F54 @ =0x03000240
+	ldr r0, _08056F54 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -14644,7 +14644,7 @@ _08056F4C:
 _08056F50:
 	.word 0x0300083C
 _08056F54:
-	.word 0x03000240
+	.word gFrameCount
 _08056F58:
 	cmp r0, #0xf
 	bne _08056FB0
@@ -14656,7 +14656,7 @@ _08056F58:
 _08056F66:
 	subs r4, #1
 	ldr r1, [r6]
-	ldr r0, _08056FA8 @ =0x03000240
+	ldr r0, _08056FA8 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -14688,7 +14688,7 @@ _08056F9C:
 _08056FA4:
 	.word 0x0300083C
 _08056FA8:
-	.word 0x03000240
+	.word gFrameCount
 _08056FAC:
 	.word 0x03000874
 _08056FB0:
@@ -14702,7 +14702,7 @@ _08056FB0:
 _08056FBE:
 	subs r4, #1
 	ldr r1, [r6]
-	ldr r0, _08057018 @ =0x03000240
+	ldr r0, _08057018 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -14747,7 +14747,7 @@ _08057008:
 _08057014:
 	.word 0x0300083C
 _08057018:
-	.word 0x03000240
+	.word gFrameCount
 _0805701C:
 	.word 0x03000874
 _08057020:
@@ -14938,7 +14938,7 @@ _08057234:
 	ldr r1, [r4]
 	ldr r0, [r1]
 	mov sb, r0
-	ldr r0, _080572AC @ =0x03000240
+	ldr r0, _080572AC @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -14995,7 +14995,7 @@ _0805729A:
 _080572A8:
 	.word 0x0300083C
 _080572AC:
-	.word 0x03000240
+	.word gFrameCount
 _080572B0:
 	.word 0x03000874
 _080572B4:
@@ -15097,7 +15097,7 @@ _08057348:
 _08057362:
 	ldr r1, [r4]
 	ldr r6, [r1]
-	ldr r0, _080573AC @ =0x03000240
+	ldr r0, _080573AC @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -15132,7 +15132,7 @@ _0805739A:
 _080573A8:
 	.word 0x0300083C
 _080573AC:
-	.word 0x03000240
+	.word gFrameCount
 _080573B0:
 	.word 0x03000874
 _080573B4:
@@ -15202,7 +15202,7 @@ _0805742A:
 	ble _08057434
 	b _0805784A
 _08057434:
-	ldr r0, _0805745C @ =0x03000240
+	ldr r0, _0805745C @ =gFrameCount
 	ldr r1, [r0]
 	movs r0, #1
 	ands r1, r0
@@ -15224,7 +15224,7 @@ _08057442:
 _08057458:
 	.word sub_0805D798+1
 _0805745C:
-	.word 0x03000240
+	.word gFrameCount
 _08057460:
 	adds r0, r5, #0
 	bl sub_08056640
@@ -15365,7 +15365,7 @@ _0805756C:
 	ldr r7, [r1, #0xc]
 	ldr r0, [r1]
 	mov sb, r0
-	ldr r0, _080575D4 @ =0x03000240
+	ldr r0, _080575D4 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -15413,7 +15413,7 @@ _080575CA:
 _080575D0:
 	.word 0x0300083C
 _080575D4:
-	.word 0x03000240
+	.word gFrameCount
 _080575D8:
 	.word 0x03000874
 _080575DC:
@@ -15454,7 +15454,7 @@ _0805760A:
 	beq _08057626
 	b _0805784A
 _08057626:
-	ldr r0, _0805763C @ =0x03000240
+	ldr r0, _0805763C @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r2, #0x12]
 	movs r0, #1
@@ -15465,7 +15465,7 @@ _08057626:
 _08057638:
 	.word 0x03000874
 _0805763C:
-	.word 0x03000240
+	.word gFrameCount
 _08057640:
 	bl sub_0805C6DC
 	cmp r0, #0
@@ -16045,7 +16045,7 @@ _08057B48:
 	ble _08057B52
 	b _08057D3C
 _08057B52:
-	ldr r0, _08057B64 @ =0x03000240
+	ldr r0, _08057B64 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -16056,7 +16056,7 @@ _08057B60:
 	b _08057D3C
 	.incbin "baserom_us.gba", 0x57B62, 0x2
 _08057B64:
-	.word 0x03000240
+	.word gFrameCount
 _08057B68:
 	bl sub_0805D034
 	cmp r0, #7
@@ -16272,7 +16272,7 @@ _08057CDA:
 	thumb_func_start sub_08057CE6
 sub_08057CE6:
 _08057CE6:
-	ldr r0, _08057D04 @ =0x03000240
+	ldr r0, _08057D04 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #1
@@ -16286,7 +16286,7 @@ _08057CFC:
 _08057D00:
 	.word 0x03000874
 _08057D04:
-	.word 0x03000240
+	.word gFrameCount
 _08057D08:
 	bl sub_0805CD8C
 	cmp r0, #0
@@ -16314,7 +16314,7 @@ _08057D3C:
 	ldr r0, _08057D54 @ =0x03000874
 	ldr r1, [r0]
 _08057D40:
-	ldr r0, _08057D58 @ =0x03000240
+	ldr r0, _08057D58 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #1
@@ -16326,7 +16326,7 @@ _08057D50:
 _08057D54:
 	.word 0x03000874
 _08057D58:
-	.word 0x03000240
+	.word gFrameCount
 _08057D5C:
 	ldr r1, [r5, #0x5c]
 	ldr r0, _08057D80 @ =0x0805961D
@@ -25377,7 +25377,7 @@ _0805C49A:
 	thumb_func_start sub_0805C4A0
 sub_0805C4A0:
 	push {r4, r5, r6, lr}
-	ldr r3, _0805C520 @ =0x030003B4
+	ldr r3, _0805C520 @ =gKeysHeld
 	ldrh r1, [r3]
 	movs r6, #0x20
 	movs r5, #0x20
@@ -25410,7 +25410,7 @@ _0805C4C4:
 	orrs r0, r6
 	strh r0, [r1]
 _0805C4E0:
-	ldr r3, _0805C530 @ =0x03000328
+	ldr r3, _0805C530 @ =gKeysNew
 	ldrh r1, [r3]
 	adds r0, r5, #0
 	ands r0, r1
@@ -25445,7 +25445,7 @@ _0805C518:
 	bx r0
 	.incbin "baserom_us.gba", 0x5C51E, 0x2
 _0805C520:
-	.word 0x030003B4
+	.word gKeysHeld
 _0805C524:
 	.word 0x0300085C
 _0805C528:
@@ -25453,7 +25453,7 @@ _0805C528:
 _0805C52C:
 	.word 0x0000FFEF
 _0805C530:
-	.word 0x03000328
+	.word gKeysNew
 
 	thumb_func_start sub_0805C534
 sub_0805C534:
@@ -26905,7 +26905,7 @@ sub_0805CEF8:
 	ldr r2, _0805CFB0 @ =0x0300082C
 	ldr r0, [r2]
 	strh r0, [r1, #0x10]
-	ldr r0, _0805CFB4 @ =0x03000240
+	ldr r0, _0805CFB4 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x14]
 	ldr r0, _0805CFB8 @ =0x0000FFFF
@@ -26975,7 +26975,7 @@ _0805CFAC:
 _0805CFB0:
 	.word 0x0300082C
 _0805CFB4:
-	.word 0x03000240
+	.word gFrameCount
 _0805CFB8:
 	.word 0x0000FFFF
 

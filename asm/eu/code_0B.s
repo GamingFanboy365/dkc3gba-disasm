@@ -7,7 +7,7 @@ _080B0000:
 	stm r0!, {r1, r2, r3}
 	bl WaitForVBlankStart
 	ldr r0, _080B01BC @ =0x03003D34
-	ldr r1, _080B01C0 @ =0x0871F970
+	ldr r1, _080B01C0 @ =gSongHeaderPtrs
 	str r1, [r0]
 	ldr r0, _080B01C4 @ =0x03001370
 	ldr r1, _080B01C8 @ =0x0871F644
@@ -36,14 +36,14 @@ Snd_ProcessSongRequest:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	ldr r0, _080B01D0 @ =0x03001464
+	ldr r0, _080B01D0 @ =gSongRequest
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _080B00D2
 	movs r2, #0
 	mvns r2, r2
 	str r2, [r0]
-	ldr r0, _080B01D4 @ =0x030012A0
+	ldr r0, _080B01D4 @ =gCurrentSong
 	str r1, [r0]
 	ldr r0, _080B01D8 @ =0x030027D0
 	movs r2, #0x80
@@ -107,7 +107,7 @@ _080B00D2:
 	ldr r1, [r0]
 	cmp r1, #1
 	beq _080B00FE
-	ldr r0, _080B020C @ =0x030012A0
+	ldr r0, _080B020C @ =gCurrentSong
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _080B00FE
@@ -126,7 +126,7 @@ _080B00FE:
 	bx r0
 	.incbin "baserom_eu.gba", 0xB010C, 0x38
 _080B0144:
-	.word 0x03001464
+	.word gSongRequest
 _080B0148:
 	.word 0x03003D30
 _080B014C:
@@ -162,9 +162,9 @@ _080B0184:
 _080B0188:
 	.word 0x03003D30
 _080B018C:
-	.word 0x03001464
+	.word gSongRequest
 _080B0190:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B0194:
 	.word 0x030023C0
 _080B0198:
@@ -188,7 +188,7 @@ _080B01B8:
 _080B01BC:
 	.word 0x03003D34
 _080B01C0:
-	.word 0x0871F970
+	.word gSongHeaderPtrs
 _080B01C4:
 	.word 0x03001370
 _080B01C8:
@@ -196,9 +196,9 @@ _080B01C8:
 _080B01CC:
 	.word 0x00003443
 _080B01D0:
-	.word 0x03001464
+	.word gSongRequest
 _080B01D4:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B01D8:
 	.word 0x030027D0
 _080B01DC:
@@ -226,7 +226,7 @@ _080B0204:
 _080B0208:
 	.word 0x030013E8
 _080B020C:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B0210:
 	.word 0x03003234
 	.incbin "baserom_eu.gba", 0xB0214, 0x4
@@ -236,11 +236,11 @@ _080B0218:
 
 	thumb_func_start Snd_UpdateTimedSfx
 Snd_UpdateTimedSfx:
-	ldr r5, _080B04C0 @ =0x03003C60
+	ldr r5, _080B04C0 @ =gSfxChannels
 	movs r3, #0
 	ldr r6, _080B04C4 @ =0x080E4A88
 	ldr r6, [r6]
-	ldr r0, _080B04C8 @ =0x03002430
+	ldr r0, _080B04C8 @ =gSfxTimers
 _080B0268:
 	ldrb r4, [r5, r3]
 	cmp r4, #0x11
@@ -265,7 +265,7 @@ _080B0286:
 	thumb_func_start Snd_AllocSfxChannel
 Snd_AllocSfxChannel:
 	push {lr}
-	ldr r5, _080B04CC @ =0x03003C60
+	ldr r5, _080B04CC @ =gSfxChannels
 	movs r3, #0
 	ldr r6, _080B04D0 @ =0x080E4A88
 	ldr r6, [r6]
@@ -307,7 +307,7 @@ _080B02BC:
 	adds r7, #1
 _080B02D2:
 	str r7, [r3]
-	ldr r3, _080B04D8 @ =0x030023D0
+	ldr r3, _080B04D8 @ =gSfxHandles
 	lsls r4, r4, #2
 	str r7, [r3, r4]
 	push {r7}
@@ -356,7 +356,7 @@ Sfx_IsPlaying:
 	thumb_func_start Snd_FindSfxChannel
 Snd_FindSfxChannel:
 	movs r6, #0
-	ldr r2, _080B04E4 @ =0x03003C60
+	ldr r2, _080B04E4 @ =gSfxChannels
 	movs r3, #0
 	ldr r5, _080B04E8 @ =0x080E4A88
 	ldr r5, [r5]
@@ -372,7 +372,7 @@ _080B033A:
 	movs r0, #0
 	mov pc, lr
 _080B0346:
-	ldr r4, _080B04EC @ =0x030023D0
+	ldr r4, _080B04EC @ =gSfxHandles
 	ldr r4, [r4, r6]
 	cmp r0, r4
 	bne _080B033A
@@ -441,7 +441,7 @@ Sfx_Stop:
 	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _080B03C6
-	ldr r2, _080B04F8 @ =0x03003C60
+	ldr r2, _080B04F8 @ =gSfxChannels
 	movs r1, #0x10
 	strb r1, [r2, r3]
 _080B03C6:
@@ -485,7 +485,7 @@ Snd_StopSong:
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
 	bl sub_080B06B0
-	ldr r0, _080B04FC @ =0x030012A0
+	ldr r0, _080B04FC @ =gCurrentSong
 	movs r1, #0
 	mvns r1, r1
 	str r1, [r0]
@@ -524,7 +524,7 @@ sub_080B0476:
 	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _080B0498
-	ldr r2, _080B0518 @ =0x03003C60
+	ldr r2, _080B0518 @ =gSfxChannels
 	ldrb r1, [r2, r3]
 	cmp r1, #0x11
 	bne _080B0498
@@ -551,44 +551,44 @@ PlaySfxTimed:
 	b _080B051C
 	.incbin "baserom_eu.gba", 0xB04B0, 0x10
 _080B04C0:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B04C4:
 	.word 0x080E4A88
 _080B04C8:
-	.word 0x03002430
+	.word gSfxTimers
 _080B04CC:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B04D0:
 	.word 0x080E4A88
 _080B04D4:
 	.word 0x03003C54
 _080B04D8:
-	.word 0x030023D0
+	.word gSfxHandles
 _080B04DC:
 	.word 0x03001370
 _080B04E0:
 	.word 0x03002A20
 _080B04E4:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B04E8:
 	.word 0x080E4A88
 _080B04EC:
-	.word 0x030023D0
+	.word gSfxHandles
 _080B04F0:
 	.word 0x03003C84
 _080B04F4:
 	.word 0x03003C63
 _080B04F8:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B04FC:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B0500:
 	.word 0x030023C4
 _080B0504:
 	.word 0x030013E4
 	.incbin "baserom_eu.gba", 0xB0508, 0x10
 _080B0518:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B051C:
 	cmp r1, #0
 	bne _080B0528
@@ -610,7 +610,7 @@ _080B0528:
 	pop {r3}
 	cmp r1, #0
 	bmi _080B054A
-	ldr r5, _080B071C @ =0x03002430
+	ldr r5, _080B071C @ =gSfxTimers
 	lsls r6, r1, #2
 	str r3, [r5, r6]
 _080B054A:
@@ -711,7 +711,7 @@ _080B05E2:
 
 	thumb_func_start Snd_GetCurrentSong
 Snd_GetCurrentSong:
-	ldr r0, _080B078C @ =0x030012A0
+	ldr r0, _080B078C @ =gCurrentSong
 	ldr r0, [r0]
 	bx lr
 
@@ -861,7 +861,7 @@ _080B06CC:
 
 	thumb_func_start Snd_ResetSfxChannels
 Snd_ResetSfxChannels:
-	ldr r0, _080B07C0 @ =0x03003C60
+	ldr r0, _080B07C0 @ =gSfxChannels
 	movs r5, #0
 	mvns r5, r5
 	ldr r1, _080B07C4 @ =0x080E4A8C
@@ -909,7 +909,7 @@ _080B0712:
 	bx lr
 	.incbin "baserom_eu.gba", 0xB071A, 0x2
 _080B071C:
-	.word 0x03002430
+	.word gSfxTimers
 _080B0720:
 	.word 0x040000A0
 _080B0724:
@@ -965,7 +965,7 @@ _080B0784:
 _080B0788:
 	.word 0x03001298
 _080B078C:
-	.word 0x030012A0
+	.word gCurrentSong
 _080B0790:
 	.word 0x03001410
 _080B0794:
@@ -991,7 +991,7 @@ _080B07B8:
 _080B07BC:
 	.word 0x080E4A94
 _080B07C0:
-	.word 0x03003C60
+	.word gSfxChannels
 _080B07C4:
 	.word 0x080E4A8C
 _080B07C8:

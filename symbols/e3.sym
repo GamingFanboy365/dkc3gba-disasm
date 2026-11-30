@@ -1,5 +1,13 @@
 # Prototype 2005-05-06 (A5NE) symbols, ported from us by tools/symbols.py (edit freely).
 # Format: <address> <name> [; comment]
+03000010 gRandomState                    ; data. 33-bit LFSR state (low word)
+03000014 gRandomStateHi                  ; data. LFSR bit 32
+03000304 gSoundVBlankDisabled            ; data
+03000460 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
+03001390 gCurrentSong                    ; data
+030027A0 gSfxHandles                     ; data. per-channel handle
+03002800 gSfxTimers                      ; data. per-channel timer (PlaySfxTimed)
+03004310 gSfxChannels                    ; data. 0x28 bytes per channel
 080000C0 crt0_Start                      ; arm. sets IRQ/SYS stacks, installs IRQ handler, calls main
 080000FC EnableIrqs                      ; arm. clear CPSR I
 08000114 DisableIrqs                     ; arm. set CPSR I
@@ -7,9 +15,13 @@
 08000260 main                            
 0800026C GameMain                        ; WAITCNT=0x4014, init, RNG seed 0x3407C7A5
 080003E0 InitInterrupts                  ; fills IRQ table 0x03000350, copies IrqDispatcher to IWRAM 0x030006F0, IE=VBlank|VCount
+080004D0 AckVBlank                       ; IF |= VBlank, gVBlankFlag = 1
+080004E8 WaitForVBlank                   ; clears gVBlankFlag, spins until IrqVBlank sets it
 08000500 IrqVCount                       ; IRQ table slot 2
 080005B8 IrqDma1                         ; IRQ table slot 9 (sound DMA)
 080005BC IrqDummy                        ; default handler for unused slots
+08001D40 InitSystem                      ; ClearWorkRam + more init
+08001D50 ClearWorkRam                    ; DMA3 fill 0: IWRAM 0x03000000 (0x7E00 bytes), EWRAM (256 KiB)
 08001E24 RandomBelow                     ; r0 = n -> [0, n)  (wrapper)
 08001E30 RandomRange                     ; (lo, hi) -> lo + RandomBelow(hi - lo + 1)
 08001E4C Random                          ; global 33-bit LFSR state at 0x03000010/14
@@ -17,12 +29,17 @@
 08001E7C Random_r                        ; per-instance state
 08001E90 SeedRandom_r                    
 08001E98 Divide                          ; wrapper around BIOS DivArm
+08001FBC InitKeys                        
+08001FE8 UpdateKeys                      ; KEYINPUT -> gKeysHeld/gKeysNew; A+B+START+SELECT soft-resets
+080020C4 nullsub_080020F0                
+080020C8 AdvanceFrame                    ; gFrameCount++ (unless paused), WaitForVBlank
 080020EC Abs                             
 080028B8 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
 080028D8 LoadResource                    ; (dest, type, index, *size) decompress by header method
 080029C8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
 08002EC4 Room_LoadObjectList             ; record +0x0A -> type 5 list
 08004A7C InitHeap                        ; EWRAM heap at 0x02000000
+08004AEC nullsub_08004B1C                
 08004B34 AllocA                          ; malloc wrapper -> 0x08004B84
 08004B44 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
 08004B54 HeapAlloc                       
@@ -36,6 +53,7 @@
 08006624 Room_LoadType6                  ; record +0x0C -> type 6 region list
 0800FCFC LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 08014428 IsVramAddress                   
+08014D2C ResetBlendRegs                  ; BLDCNT/BLDALPHA/BLDY = 0
 08014F38 AdaptiveHuffman_Setup           ; copies ARM decoder to RAM, allocs 0x1224-byte workspace
 08014FAC AdaptiveHuffman_DecodeToWram    
 08014FF8 AdaptiveHuffman_DecodeToVram    
@@ -60,7 +78,16 @@
 080159E0 RandomBelow_impl                ; umull scaling: (Random() * n) >> 32 (ARM tail)
 08015A34 Lfsr33Step                      ; arm. ARM's classic 33-bit LFSR generator
 08015A64 FixedMul16                      ; arm. (a * b) >> 16 via smull
+08017728 ResetVBlankCallback             ; gVBlankCallback = default (0x080161F1)
+080177A8 RunVBlankCallback               
 0808A118 EnterWorldMapRoom               ; sets 0x0300031C, LoadBackground, loaders above
+08091524 EnterGameMode7                  
+08092BC0 EnterGameMode8                  
+08094140 EnterGameMode9                  
+08094F8C EnterGameMode12                 
+080954E4 EnterGameMode13                 
+0809D088 EnterGameMode0                  
+080A0B48 EnterGameMode1                  ; modes 1 and 2
 080A771C SndArm_StartChannel             ; arm. copied to IWRAM 0x03002A20; sets volume(+3), pitch(+0x24), state 0x11
 080A909E Snd_UpdateTimedSfx              ; counts down per-channel timers (state 0x11)
 080A90C8 Snd_AllocSfxChannel             ; channel table 0x03003C60, 0x28 bytes/channel; state 0x10 free, 0x12 reusable
@@ -85,7 +112,24 @@
 080D74B4 Bios_LZ77UnCompWram             ; swi 0x11
 080D74B8 Bios_RLUnCompVram               ; swi 0x15
 080D74BC Bios_RLUnCompWram               ; swi 0x14
+080D74C0 Bios_SoftResetWithRamReset      ; IME=0, SP=0x03007F00, SWI 1 + SWI 0
+080D7964 Bios_Sqrt                       ; swi 0x08
+080D7968 EEPROMConfigure                 ; Nintendo EEPROM_V124 library: 4 = 4 Kbit, 64 = 64 Kbit
+080D79B0 EEPROM_DMA3Transfer             ; library-internal
+080D7A30 EEPROMRead                      ; (address, u16 data[4]) -> 0 or 0x80FF (bad address)
+080D7AE0 EEPROMWrite1                    ; EEPROMWrite(address, data, 1)
+080D7AF4 EEPROMWrite                     
+080D7C54 EEPROMCompare                   
+080D7CAC EEPROMWrite1_check              ; up to 3 x (EEPROMWrite1 + EEPROMCompare)
+080D7CEC CallViaR0                       ; bx r0 veneer
 080D7CF0 CallViaR1                       ; bx r1 veneer
 080D7CF4 CallViaR2                       ; bx r2 veneer
 080D7CF8 CallViaR3                       ; bx r3 veneer
 080D7CFC CallViaR4                       ; bx r4 veneer
+080D7D00 CallViaR5                       
+080D7D04 CallViaR6                       
+080E1E38 gResourceDirectory              ; data. 10 x u32 offsets into the resource archive
+080E1E60 gResourceArchive                ; data. archive base (see GetResource)
+0872BC24 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
+08730568 gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
+087333D4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)

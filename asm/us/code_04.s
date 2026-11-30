@@ -925,7 +925,7 @@ _080406F8:
 _0804070C:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080DDCE4
+	bl CallViaR6
 	b _0804075A
 	.incbin "baserom_us.gba", 0x40716, 0x2
 _08040718:
@@ -1103,7 +1103,7 @@ _080407E8:
 	.word _080408EA
 _080408D4:
 	ldr r1, [r4]
-	ldr r0, _08040918 @ =0x03000240
+	ldr r0, _08040918 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -1138,7 +1138,7 @@ _08040908:
 	pop {r0}
 	bx r0
 _08040918:
-	.word 0x03000240
+	.word gFrameCount
 _0804091C:
 	.word 0x0300087C
 _08040920:
@@ -13442,7 +13442,7 @@ sub_08046450:
 	bl sub_0805CEA4
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DDCE0
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -19482,7 +19482,7 @@ _080492F8:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08049342
-	ldr r0, _08049334 @ =0x03000240
+	ldr r0, _08049334 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #4
 	ands r0, r1
@@ -19509,7 +19509,7 @@ _0804932C:
 _08049330:
 	.word 0x0000036D
 _08049334:
-	.word 0x03000240
+	.word gFrameCount
 _08049338:
 	movs r0, #9
 	strb r0, [r1, #4]
@@ -21502,7 +21502,7 @@ sub_0804A1A4:
 	bl sub_0805CED8
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DDCE0
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -21539,7 +21539,7 @@ sub_0804A1EC:
 	bl sub_0805CED8
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080DDCE0
+	bl CallViaR5
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -24462,7 +24462,7 @@ _0804B7DE:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804B82A
-	ldr r0, _0804B81C @ =0x03000240
+	ldr r0, _0804B81C @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #4
 	ands r0, r1
@@ -24490,7 +24490,7 @@ _0804B814:
 _0804B818:
 	.word 0x0000036D
 _0804B81C:
-	.word 0x03000240
+	.word gFrameCount
 _0804B820:
 	movs r0, #9
 	strb r0, [r1, #4]

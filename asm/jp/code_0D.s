@@ -174,8 +174,8 @@ Bios_RLUnCompWram:
 	svc #0x14
 	bx lr
 
-	thumb_func_start sub_080DEF7C
-sub_080DEF7C:
+	thumb_func_start Bios_SoftResetWithRamReset
+Bios_SoftResetWithRamReset:
 	ldr r3, _080DEF8C @ =0x04000208
 	movs r2, #0
 	strb r2, [r3]
@@ -189,13 +189,13 @@ _080DEF8C:
 _080DEF90:
 	.word 0x03007F00
 
-	thumb_func_start sub_080DEF94
-sub_080DEF94:
+	thumb_func_start Bios_Sqrt
+Bios_Sqrt:
 	svc #8
 	bx lr
 
-	thumb_func_start sub_080DEF98
-sub_080DEF98:
+	thumb_func_start EEPROMConfigure
+EEPROMConfigure:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -236,8 +236,8 @@ _080DEFD8:
 _080DEFDC:
 	.word 0x080E4F1C
 
-	thumb_func_start sub_080DEFE0
-sub_080DEFE0:
+	thumb_func_start EEPROM_DMA3Transfer
+EEPROM_DMA3Transfer:
 	push {r4, r5, r6, lr}
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
@@ -305,8 +305,8 @@ _080DF058:
 _080DF05C:
 	.word 0x040000DE
 
-	thumb_func_start sub_080DF060
-sub_080DF060:
+	thumb_func_start EEPROMRead
+EEPROMRead:
 	push {r4, r5, r6, lr}
 	sub sp, #0x88
 	adds r5, r1, #0
@@ -359,11 +359,11 @@ _080DF0AA:
 	adds r2, #3
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080DEFE0
+	bl EEPROM_DMA3Transfer
 	adds r0, r4, #0
 	mov r1, sp
 	movs r2, #0x44
-	bl sub_080DEFE0
+	bl EEPROM_DMA3Transfer
 	add r2, sp, #8
 	adds r5, #6
 	movs r4, #0
@@ -400,20 +400,20 @@ _080DF102:
 _080DF10C:
 	.word 0x03003D38
 
-	thumb_func_start sub_080DF110
-sub_080DF110:
+	thumb_func_start EEPROMWrite1
+EEPROMWrite1:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r2, #1
-	bl sub_080DF124
+	bl EEPROMWrite
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080DF124
-sub_080DF124:
+	thumb_func_start EEPROMWrite
+EEPROMWrite:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xb0
 	adds r5, r1, #0
@@ -494,7 +494,7 @@ _080DF19A:
 	adds r2, #0x43
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080DEFE0
+	bl EEPROM_DMA3Transfer
 	movs r5, #0
 	add r2, sp, #0xa4
 	strh r5, [r2]
@@ -603,8 +603,8 @@ _080DF27C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080DF284
-sub_080DF284:
+	thumb_func_start EEPROMCompare
+EEPROMCompare:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -626,7 +626,7 @@ _080DF2A4:
 _080DF2A8:
 	adds r0, r1, #0
 	mov r1, sp
-	bl sub_080DF060
+	bl EEPROMRead
 	mov r2, sp
 	movs r3, #0
 	b _080DF2C0
@@ -654,8 +654,8 @@ _080DF2D2:
 	bx r1
 	.incbin "baserom_jp.gba", 0xDF2DA, 0x2
 
-	thumb_func_start sub_080DF2DC
-sub_080DF2DC:
+	thumb_func_start EEPROMWrite1_check
+EEPROMWrite1_check:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	lsls r0, r0, #0x10
@@ -671,14 +671,14 @@ _080DF2EE:
 	bhi _080DF312
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080DF110
+	bl EEPROMWrite1
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	cmp r2, #0
 	bne _080DF2E8
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080DF284
+	bl EEPROMCompare
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	cmp r2, #0
@@ -690,8 +690,8 @@ _080DF312:
 	bx r1
 	.incbin "baserom_jp.gba", 0xDF31A, 0x2
 
-	thumb_func_start sub_080DF31C
-sub_080DF31C:
+	thumb_func_start CallViaR0
+CallViaR0:
 	bx r0
 	.incbin "baserom_jp.gba", 0xDF31E, 0x2
 
@@ -715,13 +715,13 @@ CallViaR4:
 	bx r4
 	.incbin "baserom_jp.gba", 0xDF32E, 0x2
 
-	thumb_func_start sub_080DF330
-sub_080DF330:
+	thumb_func_start CallViaR5
+CallViaR5:
 	bx r5
 	.incbin "baserom_jp.gba", 0xDF332, 0x2
 
-	thumb_func_start sub_080DF334
-sub_080DF334:
+	thumb_func_start CallViaR6
+CallViaR6:
 	bx r6
 	.incbin "baserom_jp.gba", 0xDF336, 0x22
 
