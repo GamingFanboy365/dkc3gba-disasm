@@ -299,9 +299,15 @@ Possibly the E3 2005 demo (E3 2005 was 18-20 May). Not confirmed. sha1 `6e485519
   * Stampede Sprint uses prototype song 27; retail uses song 10.
   * Cobra Track 0-4 and End Sequence have **no music** (`-1`) in the prototype.
 * Resource archive: same format, same compression methods. Every entry decompresses correctly.
-* **Reported:** loading Poisonous Pipeline crashes this build. Its level record and BG resources are valid
-  (all ids in range, all decompress and render), so the cause is elsewhere: object/sprite data,
-  resource types 5-9, or code. Open.
+* **Reported:** Poisonous Pipeline crashes **as soon as it starts loading** in this build. Ruled out so far:
+  * background: all ids in range; the rendered background is **pixel-identical** to retail US (only resource
+    numbers differ, because the prototype's archive order differs);
+  * no BG size limit: it is not the largest level in tiles, metatiles, map cells or map dimensions;
+  * object list (type 5 via record `+0x0A`, parsed by `0x08002EC4` / US `0x08002EF4` using a 16-byte-per-type
+    table, prototype `0x0872BC24` / US `0x086EF444`): same length (3584 bytes), header list parses identically
+    (ends at `0x518`, max type id 10). Only **10 bytes differ**, all inside one entry near offset `0xB98`
+    (`0x139->0x036`, `0x11F->0`, `0x5C->0x64`, `0x5D->0x56`, `0x1E7->0x1EA`, `0x28E->0x2E8`).
+  * Open. Next step is dynamic: run the prototype under mGBA and catch the faulting PC.
 
 ## Misc
 
