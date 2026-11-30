@@ -3484,7 +3484,7 @@ _08091B98:
 EnterGameMode6:
 	push {r4, r5, r6, r7, lr}
 	bl Sfx_StopAll
-	ldr r4, _08091CF4 @ =0x0300025C
+	ldr r4, _08091CF4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	bl sub_08085B6C
@@ -3615,7 +3615,7 @@ _08091CD0:
 	pop {r0}
 	bx r0
 _08091CF4:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08091CF8:
 	.word 0x030002DC
 _08091CFC:
@@ -11912,15 +11912,15 @@ _08095BCC:
 _08095BD0:
 	.word 0x03000320
 
-	thumb_func_start EnterGameMode7
-EnterGameMode7:
+	thumb_func_start EnterSwankysDash
+EnterSwankysDash:
 	push {r4, r5, r6, lr}
 	ldr r5, _08095CF0 @ =0x0300121C
 	movs r0, #0xdc
 	movs r1, #8
 	bl AllocA
 	str r0, [r5]
-	ldr r4, _08095CF4 @ =0x0300025C
+	ldr r4, _08095CF4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	bl sub_08085B6C
@@ -12031,7 +12031,7 @@ _08095CC8:
 _08095CF0:
 	.word 0x0300121C
 _08095CF4:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08095CF8:
 	.word 0x03000320
 _08095CFC:
@@ -12081,7 +12081,7 @@ sub_08095D38:
 	adds r1, #0xc0
 	movs r5, #1
 	str r5, [r1]
-	ldr r0, _08095E00 @ =0x0300025C
+	ldr r0, _08095E00 @ =gCurrentRoom
 	mov r8, r0
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -12158,7 +12158,7 @@ _08095DD6:
 _08095DFC:
 	.word 0x0300121C
 _08095E00:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08095E04:
 	.word 0x03000440
 _08095E08:
@@ -12190,7 +12190,7 @@ _08095E20:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08095E68
-	ldr r0, _08095E5C @ =0x0300025C
+	ldr r0, _08095E5C @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	adds r1, r3, #0
@@ -12206,7 +12206,7 @@ _08095E54:
 _08095E58:
 	.word 0x03000440
 _08095E5C:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08095E60:
 	movs r0, #0x2f
 	bl sub_080A5D44
@@ -13644,7 +13644,7 @@ sub_08096930:
 	mov r6, r8
 	push {r6, r7}
 	adds r6, r0, #0
-	ldr r0, _08096988 @ =0x0300025C
+	ldr r0, _08096988 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080968C4
@@ -13684,7 +13684,7 @@ _08096960:
 	b _080969BE
 	.incbin "baserom_us.gba", 0x96986, 0x2
 _08096988:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0809698C:
 	.word 0x000003FF
 _08096990:
@@ -14902,11 +14902,11 @@ sub_08097278:
 	bx r1
 	.incbin "baserom_us.gba", 0x9728A, 0x2
 
-	thumb_func_start EnterGameMode8
-EnterGameMode8:
+	thumb_func_start EnterCrankysDojo
+EnterCrankysDojo:
 	push {r4, r5, r6, r7, lr}
 	bl Sfx_StopAll
-	ldr r4, _08097380 @ =0x0300025C
+	ldr r4, _08097380 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	bl sub_08085B6C
@@ -14998,7 +14998,7 @@ _0809735E:
 	bx r0
 	.incbin "baserom_us.gba", 0x9737E, 0x2
 _08097380:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08097384:
 	.word 0x030002DC
 _08097388:
@@ -15073,7 +15073,7 @@ sub_080973C0:
 	movs r0, #0x9a
 	lsls r0, r0, #1
 	adds r1, r2, r0
-	ldr r0, _0809743C @ =0x0300025C
+	ldr r0, _0809743C @ =gCurrentRoom
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	str r0, [r1]
@@ -15087,7 +15087,7 @@ _08097434:
 _08097438:
 	.word 0x03000440
 _0809743C:
-	.word 0x0300025C
+	.word gCurrentRoom
 
 	thumb_func_start sub_08097440
 sub_08097440:
@@ -17783,13 +17783,13 @@ sub_0809889C:
 _080988B0:
 	.word gLevelTable
 
-	thumb_func_start EnterGameMode9
-EnterGameMode9:
+	thumb_func_start EnterBananaBirdCave
+EnterBananaBirdCave:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	bl Sfx_StopAll
-	ldr r7, _080989CC @ =0x0300025C
+	ldr r7, _080989CC @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r7, r1]
 	bl sub_08085B6C
@@ -17893,7 +17893,7 @@ _080989A6:
 	bx r0
 	.incbin "baserom_us.gba", 0x989CA, 0x2
 _080989CC:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080989D0:
 	.word 0x030002DC
 _080989D4:
@@ -19560,13 +19560,13 @@ _08099688:
 _0809968C:
 	.word 0x00002710
 
-	thumb_func_start EnterGameMode12
-EnterGameMode12:
+	thumb_func_start EnterCredits
+EnterCredits:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	bl Sfx_StopAll
-	ldr r7, _080997A4 @ =0x0300025C
+	ldr r7, _080997A4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r7, r1]
 	bl sub_08085B6C
@@ -19669,7 +19669,7 @@ _0809977E:
 	bx r0
 	.incbin "baserom_us.gba", 0x997A2, 0x2
 _080997A4:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080997A8:
 	.word 0x030002DC
 _080997AC:
@@ -20221,13 +20221,13 @@ sub_08099B68:
 _08099BBC:
 	.word 0x0300122C
 
-	thumb_func_start EnterGameMode13
-EnterGameMode13:
+	thumb_func_start EnterAllTimeGreats
+EnterAllTimeGreats:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	bl Sfx_StopAll
-	ldr r7, _08099CD4 @ =0x0300025C
+	ldr r7, _08099CD4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r7, r1]
 	bl sub_08085B6C
@@ -20330,7 +20330,7 @@ _08099CAE:
 	bx r0
 	.incbin "baserom_us.gba", 0x99CD2, 0x2
 _08099CD4:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08099CD8:
 	.word 0x030002DC
 _08099CDC:
@@ -20875,7 +20875,7 @@ EnterGameMode11:
 	mov r7, r8
 	push {r7}
 	bl Sfx_StopAll
-	ldr r0, _0809A248 @ =0x0300025C
+	ldr r0, _0809A248 @ =gCurrentRoom
 	mov r8, r0
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -20993,7 +20993,7 @@ _0809A222:
 	bx r0
 	.incbin "baserom_us.gba", 0x9A246, 0x2
 _0809A248:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0809A24C:
 	.word 0x030002DC
 _0809A250:
@@ -22038,7 +22038,7 @@ _0809AA18:
 	ldr r0, [r1]
 	cmp r0, #0
 	beq _0809AA60
-	ldr r0, _0809AA58 @ =0x0300025C
+	ldr r0, _0809AA58 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_08085B6C
@@ -22047,7 +22047,7 @@ _0809AA18:
 	b _0809AA86
 	.incbin "baserom_us.gba", 0x9AA56, 0x2
 _0809AA58:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0809AA5C:
 	.word sub_0809AA8C+1
 _0809AA60:

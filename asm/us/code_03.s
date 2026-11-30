@@ -9083,7 +9083,7 @@ sub_080346C0:
 	movs r0, #0xff
 	str r0, [r1]
 _080346E2:
-	ldr r0, _080346FC @ =0x0300025C
+	ldr r0, _080346FC @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, #7
@@ -9097,7 +9097,7 @@ _080346E2:
 	b _08034714
 	.incbin "baserom_us.gba", 0x346FA, 0x2
 _080346FC:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08034700:
 	movs r2, #0
 	movs r1, #0x87
@@ -9145,7 +9145,7 @@ _0803473C:
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	bl sub_080A52E0
-	ldr r0, _08034794 @ =0x0300025C
+	ldr r0, _08034794 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x26
@@ -9176,7 +9176,7 @@ _0803477A:
 	b _080347A2
 	.incbin "baserom_us.gba", 0x34792, 0x2
 _08034794:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08034798:
 	.word 0x030002DC
 _0803479C:
@@ -9658,7 +9658,7 @@ sub_08034B30:
 	movs r0, #0xff
 	str r0, [r1]
 _08034B48:
-	ldr r0, _08034B60 @ =0x0300025C
+	ldr r0, _08034B60 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, #7
@@ -9671,7 +9671,7 @@ _08034B48:
 	lsls r0, r0, #0xa
 	b _08034B78
 _08034B60:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08034B64:
 	movs r2, #0
 	movs r1, #0x87
@@ -9715,7 +9715,7 @@ _08034B96:
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	bl sub_080A52E0
-	ldr r0, _08034BF0 @ =0x0300025C
+	ldr r0, _08034BF0 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x26
@@ -9748,7 +9748,7 @@ _08034BD8:
 	pop {r0}
 	bx r0
 _08034BF0:
-	.word 0x0300025C
+	.word gCurrentRoom
 _08034BF4:
 	.word sub_08034B14+1
 
@@ -11374,7 +11374,7 @@ _08035898:
 	cmp r0, #0
 	bne _080358E0
 _080358D2:
-	ldr r1, _08035968 @ =0x0300025C
+	ldr r1, _08035968 @ =gCurrentRoom
 	ldrh r0, [r4]
 	strh r0, [r1]
 	ldr r1, [r7]
@@ -11450,7 +11450,7 @@ _08035960:
 _08035964:
 	.word 0x03000434
 _08035968:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0803596C:
 	.word 0x03000898
 _08035970:

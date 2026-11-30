@@ -358,8 +358,27 @@ Side findings from running the prototype:
   * It then takes `gNextGameMode` (`0x030002EC`, -1 = none). For modes 0-13 it calls an `EnterGameMode<N>`
     handler through a jump table, and stores the mode in `gGameMode`.
   * The handlers set up a kind of screen: `LoadBackground` plus the type-5/6/7 room loaders, and sometimes a song.
-  * Mode 4 is **`EnterWorldMap`**. The others are not identified yet.
-  * The game-mode list is still being mapped with the mGBA harness (`watch` command).
+  * Game modes, identified in the emulator by forcing each one (see below):
+
+    | mode | handler | what it is |
+    |------|---------|------------|
+    | 0 | `EnterFrontend` | title, menus, name entry, pause/inventory screen, Brothers Bear huts and shops |
+    | 1, 2 | `EnterLevel` | normal rooms/levels (a level room requested with any mode is redirected here) |
+    | 3 | `EnterGameMode3` | loads the room in `0x030003BC`; shows SPRITE GRID when that is 0 |
+    | 4 | `EnterWorldMap` | world map |
+    | 5 | `ReturnToWorldMap` | world map + song request |
+    | 6 | `EnterGameMode6` | Cobra Track rooms are redirected here (probably Funky's minigames); crashes when forced without setup |
+    | 7 | `EnterSwankysDash` | Swanky's Dash |
+    | 8 | `EnterCrankysDojo` | Cranky's Dojo minigame |
+    | 9 | `EnterBananaBirdCave` | secret Banana Bird cave (crystal sequence) |
+    | 11 | `EnterGameMode11` | redirected by room type (hut -> 0, Cobra Track -> 6) |
+    | 12 | `EnterCredits` | credits ("DONKEY KONG 3 TEAM GBA") |
+    | 13 | `EnterAllTimeGreats` | "ALL-TIME GREATS" ranking |
+* **Forcing a room and mode (US):** from the world map, write the room index to `gCurrentRoom` (`0x0300025C`, u16) and
+  the mode to `gNextGameMode` (`0x030002EC`, u32).
+  * The mode decides the game logic and overlay; the room decides the background and objects.
+  * Mismatched pairs give combinations that cannot happen in normal play, e.g. the credits, the Banana Bird cave intro
+    or the ranking screen over Cranky's dojo.
 * **VBlank:** `IrqVBlank` does the following:
   * increments `gVBlankCount`;
   * runs `SoundVBlank` (mixer buffer flip + FIFO DMA restart) unless `gSoundVBlankDisabled`;
@@ -431,8 +450,8 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
   The EU French/German/Spanish/Italian names still mean "Banana Queen" (e.g. "Reine des bananes" is in the EU ROM).
 * Sound test, Enchanted Riverbank [reported]: US plays the land and underwater versions at the same time; EU/JP play
   only the underwater one.
-* Pause screen from the world map [reported]: US has a red/yellow star background, like the prototype; EU/JP have a blue
-  star. The option font differs in all three versions.
+* Pause screen from the world map: US has a red/yellow star background, like the prototype [US confirmed in the
+  emulator]; EU/JP have a blue star [reported]. The option font differs in all three versions [reported].
 * Japan [reported]: redesigned title logo; the title text is shifted left/off-centre.
 * Languages [ROM: the EU-only Warning Page records and the localised layer graphics]: EU has English, French, German,
   Spanish and Italian; US English only; JP mostly Japanese.

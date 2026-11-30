@@ -8221,7 +8221,7 @@ _08024352:
 	str r5, [sp]
 	adds r3, r6, #0
 	bl sub_0807058C
-	ldr r0, _08024398 @ =0x03000240
+	ldr r0, _08024398 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -8247,7 +8247,7 @@ _08024380:
 	bx r0
 	.incbin "baserom_jp.gba", 0x24396, 0x2
 _08024398:
-	.word 0x03000240
+	.word gFrameCount
 _0802439C:
 	.word 0x03000344
 

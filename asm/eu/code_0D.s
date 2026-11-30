@@ -184,28 +184,28 @@ EEPROMConfigure:
 	movs r2, #0
 	cmp r0, #4
 	bne _080DEB14
-	ldr r1, _080DEB0C @ =0x03003D38
-	ldr r0, _080DEB10 @ =0x080E4AA4
+	ldr r1, _080DEB0C @ =gEepromType
+	ldr r0, _080DEB10 @ =gEepromType4K
 	str r0, [r1]
 	b _080DEB30
 _080DEB0C:
-	.word 0x03003D38
+	.word gEepromType
 _080DEB10:
-	.word 0x080E4AA4
+	.word gEepromType4K
 _080DEB14:
 	cmp r0, #0x40
 	bne _080DEB28
-	ldr r1, _080DEB20 @ =0x03003D38
-	ldr r0, _080DEB24 @ =0x080E4AB0
+	ldr r1, _080DEB20 @ =gEepromType
+	ldr r0, _080DEB24 @ =gEepromType64K
 	str r0, [r1]
 	b _080DEB30
 _080DEB20:
-	.word 0x03003D38
+	.word gEepromType
 _080DEB24:
-	.word 0x080E4AB0
+	.word gEepromType64K
 _080DEB28:
-	ldr r1, _080DEB38 @ =0x03003D38
-	ldr r0, _080DEB3C @ =0x080E4AA4
+	ldr r1, _080DEB38 @ =gEepromType
+	ldr r0, _080DEB3C @ =gEepromType4K
 	str r0, [r1]
 	movs r2, #1
 _080DEB30:
@@ -214,9 +214,9 @@ _080DEB30:
 	bx r1
 	.incbin "baserom_eu.gba", 0xDEB36, 0x2
 _080DEB38:
-	.word 0x03003D38
+	.word gEepromType
 _080DEB3C:
-	.word 0x080E4AA4
+	.word gEepromType4K
 
 	thumb_func_start EEPROM_DMA3Transfer
 EEPROM_DMA3Transfer:
@@ -232,7 +232,7 @@ EEPROM_DMA3Transfer:
 	ldrh r4, [r5]
 	ldr r3, _080DEBA8 @ =0x0000F8FF
 	ands r4, r3
-	ldr r3, _080DEBAC @ =0x03003D38
+	ldr r3, _080DEBAC @ =gEepromType
 	ldr r3, [r3]
 	ldrh r3, [r3, #6]
 	orrs r4, r3
@@ -277,7 +277,7 @@ _080DEBA4:
 _080DEBA8:
 	.word 0x0000F8FF
 _080DEBAC:
-	.word 0x03003D38
+	.word gEepromType
 _080DEBB0:
 	.word 0x040000D4
 _080DEBB4:
@@ -294,7 +294,7 @@ EEPROMRead:
 	adds r5, r1, #0
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x10
-	ldr r0, _080DEBD8 @ =0x03003D38
+	ldr r0, _080DEBD8 @ =gEepromType
 	ldr r0, [r0]
 	ldrh r0, [r0, #4]
 	cmp r3, r0
@@ -302,11 +302,11 @@ EEPROMRead:
 	ldr r0, _080DEBDC @ =0x000080FF
 	b _080DEC62
 _080DEBD8:
-	.word 0x03003D38
+	.word gEepromType
 _080DEBDC:
 	.word 0x000080FF
 _080DEBE0:
-	ldr r0, _080DEC6C @ =0x03003D38
+	ldr r0, _080DEC6C @ =gEepromType
 	adds r6, r0, #0
 	ldr r0, [r0]
 	ldrb r1, [r0, #8]
@@ -335,7 +335,7 @@ _080DEC0A:
 	strh r0, [r2]
 	movs r4, #0xd0
 	lsls r4, r4, #0x14
-	ldr r0, _080DEC6C @ =0x03003D38
+	ldr r0, _080DEC6C @ =gEepromType
 	ldr r0, [r0]
 	ldrb r2, [r0, #8]
 	adds r2, #3
@@ -380,7 +380,7 @@ _080DEC62:
 	bx r1
 	.incbin "baserom_eu.gba", 0xDEC6A, 0x2
 _080DEC6C:
-	.word 0x03003D38
+	.word gEepromType
 
 	thumb_func_start EEPROMWrite1
 EEPROMWrite1:
@@ -403,7 +403,7 @@ EEPROMWrite:
 	lsrs r1, r0, #0x10
 	lsls r2, r2, #0x18
 	lsrs r7, r2, #0x18
-	ldr r0, _080DECA0 @ =0x03003D38
+	ldr r0, _080DECA0 @ =gEepromType
 	ldr r0, [r0]
 	ldrh r0, [r0, #4]
 	cmp r1, r0
@@ -411,11 +411,11 @@ EEPROMWrite:
 	ldr r0, _080DECA4 @ =0x000080FF
 	b _080DEDDC
 _080DECA0:
-	.word 0x03003D38
+	.word gEepromType
 _080DECA4:
 	.word 0x000080FF
 _080DECA8:
-	ldr r0, _080DECE8 @ =0x03003D38
+	ldr r0, _080DECE8 @ =gEepromType
 	ldr r0, [r0]
 	ldrb r0, [r0, #8]
 	lsls r0, r0, #1
@@ -445,12 +445,12 @@ _080DECC4:
 	cmp r4, #3
 	bls _080DECBE
 	movs r4, #0
-	ldr r0, _080DECE8 @ =0x03003D38
+	ldr r0, _080DECE8 @ =gEepromType
 	adds r2, r0, #0
 	ldr r0, [r0]
 	b _080DECFA
 _080DECE8:
-	.word 0x03003D38
+	.word gEepromType
 _080DECEC:
 	strh r1, [r3]
 	subs r3, #2
@@ -470,7 +470,7 @@ _080DECFA:
 	strh r6, [r3]
 	movs r4, #0xd0
 	lsls r4, r4, #0x14
-	ldr r0, _080DED6C @ =0x03003D38
+	ldr r0, _080DED6C @ =gEepromType
 	ldr r0, [r0]
 	ldrb r2, [r0, #8]
 	adds r2, #0x43
@@ -518,7 +518,7 @@ _080DED40:
 	str r1, [r2]
 	b _080DED8A
 _080DED6C:
-	.word 0x03003D38
+	.word gEepromType
 _080DED70:
 	.word 0x04000006
 _080DED74:
@@ -593,7 +593,7 @@ EEPROMCompare:
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
 	movs r5, #0
-	ldr r0, _080DEE00 @ =0x03003D38
+	ldr r0, _080DEE00 @ =gEepromType
 	ldr r0, [r0]
 	ldrh r0, [r0, #4]
 	cmp r1, r0
@@ -602,7 +602,7 @@ EEPROMCompare:
 	b _080DEE32
 	.incbin "baserom_eu.gba", 0xDEDFE, 0x2
 _080DEE00:
-	.word 0x03003D38
+	.word gEepromType
 _080DEE04:
 	.word 0x000080FF
 _080DEE08:

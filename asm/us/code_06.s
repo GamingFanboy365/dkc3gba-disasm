@@ -20201,7 +20201,7 @@ _0806A8AC:
 	ldr r0, _0806A8F8 @ =0x00000103
 	movs r1, #1
 	bl sub_080AB308
-	ldr r0, _0806A8FC @ =0x0300025C
+	ldr r0, _0806A8FC @ =gCurrentRoom
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	bl sub_0806AB44
@@ -20235,7 +20235,7 @@ _0806A8F4:
 _0806A8F8:
 	.word 0x00000103
 _0806A8FC:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0806A900:
 	cmp r6, #2
 	beq _0806A912
@@ -20488,7 +20488,7 @@ sub_0806AAA0:
 	push {lr}
 	ldr r0, _0806AAC8 @ =0x03000440
 	adds r0, #0xca
-	ldr r1, _0806AACC @ =0x0300025C
+	ldr r1, _0806AACC @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r2, [r0, r3]
 	movs r3, #0
@@ -20509,7 +20509,7 @@ _0806AABA:
 _0806AAC8:
 	.word 0x03000440
 _0806AACC:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0806AAD0:
 	.word 0x030003C0
 _0806AAD4:
@@ -20535,7 +20535,7 @@ sub_0806AAF0:
 	push {lr}
 	ldr r0, _0806AB18 @ =0x03000440
 	adds r0, #0xca
-	ldr r1, _0806AB1C @ =0x0300025C
+	ldr r1, _0806AB1C @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r2, [r0, r3]
 	movs r3, #0
@@ -20556,7 +20556,7 @@ _0806AB0A:
 _0806AB18:
 	.word 0x03000440
 _0806AB1C:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0806AB20:
 	.word 0x030003C0
 _0806AB24:

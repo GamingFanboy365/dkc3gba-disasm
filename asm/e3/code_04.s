@@ -1131,7 +1131,7 @@ _0804080C:
 	.word _0804090E
 _080408F8:
 	ldr r1, [r4]
-	ldr r0, _0804093C @ =0x03000300
+	ldr r0, _0804093C @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -1166,7 +1166,7 @@ _0804092C:
 	pop {r0}
 	bx r0
 _0804093C:
-	.word 0x03000300
+	.word gFrameCount
 _08040940:
 	.word 0x0300090C
 _08040944:

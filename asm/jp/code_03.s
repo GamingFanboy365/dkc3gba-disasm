@@ -7980,7 +7980,7 @@ sub_08033C94:
 	subs r1, r1, r7
 	asrs r1, r1, #8
 	subs r1, #0xa
-	ldr r2, _08033D04 @ =0x03000240
+	ldr r2, _08033D04 @ =gFrameCount
 	ldr r2, [r2]
 	movs r3, #7
 	ands r2, r3
@@ -8001,7 +8001,7 @@ sub_08033C94:
 _08033D00:
 	.word 0x030002DC
 _08033D04:
-	.word 0x03000240
+	.word gFrameCount
 _08033D08:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x20
@@ -9807,7 +9807,7 @@ _08034BF0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08034C4C
-	ldr r0, _08034C3C @ =0x03000328
+	ldr r0, _08034C3C @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
@@ -9837,7 +9837,7 @@ _08034C34:
 _08034C38:
 	.word 0x000002ED
 _08034C3C:
-	.word 0x03000328
+	.word gKeysNew
 _08034C40:
 	.word 0x03000880
 _08034C44:
@@ -9935,13 +9935,13 @@ _08034CEA:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08034D22
-	ldr r0, _08034D34 @ =0x03000328
+	ldr r0, _08034D34 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
 	cmp r0, #0
 	beq _08034D22
-	ldr r0, _08034D38 @ =0x030003B4
+	ldr r0, _08034D38 @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #0x80
 	ands r0, r1
@@ -9967,9 +9967,9 @@ _08034D2C:
 _08034D30:
 	.word 0x000002ED
 _08034D34:
-	.word 0x03000328
+	.word gKeysNew
 _08034D38:
-	.word 0x030003B4
+	.word gKeysHeld
 _08034D3C:
 	.word sub_08034D40+1
 
@@ -10080,7 +10080,7 @@ _08034E12:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08034E52
-	ldr r0, _08034E68 @ =0x03000328
+	ldr r0, _08034E68 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
@@ -10116,7 +10116,7 @@ _08034E60:
 _08034E64:
 	.word 0x000002ED
 _08034E68:
-	.word 0x03000328
+	.word gKeysNew
 _08034E6C:
 	.word 0x03000880
 _08034E70:
@@ -10283,7 +10283,7 @@ sub_08034F60:
 	movs r1, #0x3c
 	bl sub_080A67FC
 _08034FBE:
-	ldr r0, _0803505C @ =0x030003B4
+	ldr r0, _0803505C @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
@@ -10359,7 +10359,7 @@ _08035016:
 _08035058:
 	.word 0xFFFFFB00
 _0803505C:
-	.word 0x030003B4
+	.word gKeysHeld
 _08035060:
 	.word 0x03000880
 _08035064:
@@ -12630,12 +12630,12 @@ _0803622A:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0803624A
-	ldr r0, _080362E8 @ =0x030003B4
+	ldr r0, _080362E8 @ =gKeysHeld
 	ldrh r1, [r0]
 	adds r0, r5, #0
 	adds r0, #0x50
 	strh r1, [r0]
-	ldr r0, _080362EC @ =0x03000328
+	ldr r0, _080362EC @ =gKeysNew
 	ldrh r0, [r0]
 	adds r1, r5, #0
 	adds r1, #0x52
@@ -12719,9 +12719,9 @@ _080362B2:
 	b _08036322
 	.incbin "baserom_jp.gba", 0x362E6, 0x2
 _080362E8:
-	.word 0x030003B4
+	.word gKeysHeld
 _080362EC:
-	.word 0x03000328
+	.word gKeysNew
 _080362F0:
 	.word 0x0300085C
 _080362F4:
@@ -23327,7 +23327,7 @@ _0803BA64:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0803BAAE
-	ldr r0, _0803BAA0 @ =0x03000240
+	ldr r0, _0803BAA0 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #4
 	ands r0, r1
@@ -23354,7 +23354,7 @@ _0803BA98:
 _0803BA9C:
 	.word 0x0000036D
 _0803BAA0:
-	.word 0x03000240
+	.word gFrameCount
 _0803BAA4:
 	movs r0, #9
 	strb r0, [r1, #4]
@@ -29879,7 +29879,7 @@ _0803EBC2:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0803EC0E
-	ldr r0, _0803EC00 @ =0x03000240
+	ldr r0, _0803EC00 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #4
 	ands r0, r1
@@ -29907,7 +29907,7 @@ _0803EBF8:
 _0803EBFC:
 	.word 0x0000036D
 _0803EC00:
-	.word 0x03000240
+	.word gFrameCount
 _0803EC04:
 	movs r0, #9
 	strb r0, [r1, #4]

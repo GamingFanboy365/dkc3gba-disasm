@@ -270,18 +270,18 @@ AckVBlank:
 	movs r2, #1
 	orrs r0, r2
 	strh r0, [r1]
-	ldr r0, _08000398 @ =0x03000248
+	ldr r0, _08000398 @ =gVBlankFlag
 	strh r2, [r0]
 	bx lr
 _08000394:
 	.word 0x04000202
 _08000398:
-	.word 0x03000248
+	.word gVBlankFlag
 
 	thumb_func_start WaitForVBlank
 WaitForVBlank:
 	push {lr}
-	ldr r1, _080003B0 @ =0x03000248
+	ldr r1, _080003B0 @ =gVBlankFlag
 	movs r0, #0
 	strh r0, [r1]
 _080003A4:
@@ -292,7 +292,7 @@ _080003A4:
 	bx r0
 	.incbin "baserom_eu.gba", 0x3AE, 0x2
 _080003B0:
-	.word 0x03000248
+	.word gVBlankFlag
 
 	thumb_func_start IrqVCount
 IrqVCount:
@@ -4101,12 +4101,12 @@ _080020C0:
 	thumb_func_start InitKeys
 InitKeys:
 	push {r4, r5, lr}
-	ldr r0, _08002154 @ =0x030003B4
+	ldr r0, _08002154 @ =gKeysHeld
 	movs r4, #0
 	strh r4, [r0]
-	ldr r0, _08002158 @ =0x03000328
+	ldr r0, _08002158 @ =gKeysNew
 	strh r4, [r0]
-	ldr r5, _0800215C @ =0x03000260
+	ldr r5, _0800215C @ =gSoftResetDisabled
 	movs r0, #1
 	strb r0, [r5]
 	bl UpdateKeys
@@ -4116,11 +4116,11 @@ InitKeys:
 	bx r0
 	.incbin "baserom_eu.gba", 0x2152, 0x2
 _08002154:
-	.word 0x030003B4
+	.word gKeysHeld
 _08002158:
-	.word 0x03000328
+	.word gKeysNew
 _0800215C:
-	.word 0x03000260
+	.word gSoftResetDisabled
 
 	thumb_func_start UpdateKeys
 UpdateKeys:
@@ -4130,14 +4130,14 @@ UpdateKeys:
 	mvns r1, r1
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
-	ldr r4, _080021A4 @ =0x03000328
-	ldr r3, _080021A8 @ =0x030003B4
+	ldr r4, _080021A4 @ =gKeysNew
+	ldr r3, _080021A8 @ =gKeysHeld
 	ldrh r2, [r3]
 	adds r0, r1, #0
 	bics r0, r2
 	strh r0, [r4]
 	strh r1, [r3]
-	ldr r0, _080021AC @ =0x03000260
+	ldr r0, _080021AC @ =gSoftResetDisabled
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0800219A
@@ -4159,11 +4159,11 @@ _0800219A:
 _080021A0:
 	.word 0x04000130
 _080021A4:
-	.word 0x03000328
+	.word gKeysNew
 _080021A8:
-	.word 0x030003B4
+	.word gKeysHeld
 _080021AC:
-	.word 0x03000260
+	.word gSoftResetDisabled
 
 	thumb_func_start sub_080021B0
 sub_080021B0:
@@ -4259,7 +4259,7 @@ AdvanceFrame:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08002252
-	ldr r1, _08002260 @ =0x03000240
+	ldr r1, _08002260 @ =gFrameCount
 	ldr r0, [r1]
 	adds r0, #1
 	str r0, [r1]
@@ -4271,7 +4271,7 @@ _08002252:
 _0800225C:
 	.word 0x030008A0
 _08002260:
-	.word 0x03000240
+	.word gFrameCount
 
 	thumb_func_start Abs
 Abs:
@@ -28116,7 +28116,7 @@ _0800E824:
 	ldr r0, [sp, #8]
 	str r0, [r1, #0xc]
 _0800E850:
-	ldr r0, _0800E87C @ =0x03000240
+	ldr r0, _0800E87C @ =gFrameCount
 	ldr r0, [r0]
 	movs r3, #1
 	ands r0, r3
@@ -28140,7 +28140,7 @@ _0800E872:
 	b _0800E8FC
 	.incbin "baserom_eu.gba", 0xE87A, 0x2
 _0800E87C:
-	.word 0x03000240
+	.word gFrameCount
 _0800E880:
 	.word 0x030002DC
 _0800E884:
@@ -28152,7 +28152,7 @@ _0800E884:
 	b _0800E8F6
 _0800E890:
 	ldr r0, [r5, #0x20]
-	ldr r1, _0800E8A4 @ =0x03000328
+	ldr r1, _0800E8A4 @ =gKeysNew
 	ldrh r1, [r1]
 	movs r2, #1
 	bl sub_0800E574
@@ -28161,7 +28161,7 @@ _0800E890:
 	str r4, [r5, #0x20]
 	b _0800E8B0
 _0800E8A4:
-	.word 0x03000328
+	.word gKeysNew
 _0800E8A8:
 	ldr r0, [r5, #0x20]
 	ldr r0, [r0, #0x2c]
@@ -28172,7 +28172,7 @@ _0800E8B0:
 	str r0, [r5, #0x30]
 	b _0800E8FC
 _0800E8B6:
-	ldr r0, _0800E8E4 @ =0x03000240
+	ldr r0, _0800E8E4 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -28194,7 +28194,7 @@ _0800E8B6:
 	b _0800E8FE
 	.incbin "baserom_eu.gba", 0xE8E2, 0x2
 _0800E8E4:
-	.word 0x03000240
+	.word gFrameCount
 _0800E8E8:
 	str r4, [r5, #0x30]
 	b _0800E8FC

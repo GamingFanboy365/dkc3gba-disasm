@@ -3818,7 +3818,7 @@
 0808DA64 thumb sub_0808DA64
 0808DA78 thumb sub_0808DA78
 0808DA84 thumb EnterWorldMap
-0808DC50 thumb EnterGameMode5
+0808DC50 thumb ReturnToWorldMap
 0808DE04 thumb sub_0808DE04
 0808DE40 thumb sub_0808DE40
 0808DE68 thumb sub_0808DE68
@@ -4081,7 +4081,7 @@
 08095B1C thumb sub_08095B1C
 08095B48 thumb sub_08095B48
 08095B78 thumb sub_08095B78
-08095BD4 thumb EnterGameMode7
+08095BD4 thumb EnterSwankysDash
 08095D14 thumb sub_08095D14
 08095D28 thumb sub_08095D28
 08095D38 thumb sub_08095D38
@@ -4140,7 +4140,7 @@
 08097204 thumb sub_08097204
 08097254 thumb sub_08097254
 08097278 thumb sub_08097278
-0809728C thumb EnterGameMode8
+0809728C thumb EnterCrankysDojo
 08097394 thumb sub_08097394
 080973C0 thumb sub_080973C0
 08097440 thumb sub_08097440
@@ -4190,7 +4190,7 @@
 0809886C thumb sub_0809886C
 08098880 thumb sub_08098880
 0809889C thumb sub_0809889C
-080988B4 thumb EnterGameMode9
+080988B4 thumb EnterBananaBirdCave
 080989E4 thumb sub_080989E4
 08098A10 thumb sub_08098A10
 08098A84 thumb sub_08098A84
@@ -4217,7 +4217,7 @@
 08099588 thumb sub_08099588
 08099608 thumb sub_08099608
 08099620 thumb sub_08099620
-08099690 thumb EnterGameMode12
+08099690 thumb EnterCredits
 080997BC thumb sub_080997BC
 080997E8 thumb sub_080997E8
 080998A8 thumb sub_080998A8
@@ -4228,7 +4228,7 @@
 08099AB0 thumb sub_08099AB0
 08099ACC thumb sub_08099ACC
 08099B68 thumb sub_08099B68
-08099BC0 thumb EnterGameMode13
+08099BC0 thumb EnterAllTimeGreats
 08099CEC thumb sub_08099CEC
 08099D18 thumb sub_08099D18
 08099DC0 thumb sub_08099DC0
@@ -4542,7 +4542,7 @@
 080A2C58 thumb sub_080A2C58
 080A2C68 thumb sub_080A2C68
 080A2C74 thumb sub_080A2C74
-080A2C80 thumb EnterGameMode0
+080A2C80 thumb EnterFrontend
 080A2EE0 thumb sub_080A2EE0
 080A2F14 thumb sub_080A2F14
 080A2FAC thumb sub_080A2FAC
@@ -4686,7 +4686,7 @@
 080A6A28 thumb sub_080A6A28
 080A6AAC thumb sub_080A6AAC
 080A6AD8 thumb sub_080A6AD8
-080A6B18 thumb EnterGameMode1
+080A6B18 thumb EnterLevel
 080A71A8 thumb sub_080A71A8
 080A71E4 thumb sub_080A71E4
 080A720C thumb sub_080A720C

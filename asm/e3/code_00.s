@@ -164,7 +164,7 @@ _080002BC:
 sub_080002C0:
 	push {r4, r5, r6, r7, lr}
 	bl UpdateKeys
-	ldr r0, _08000350 @ =0x030004C0
+	ldr r0, _08000350 @ =gKeysHeld
 	ldrh r2, [r0]
 	ldr r1, _08000354 @ =0x00000205
 	adds r0, r1, #0
@@ -221,7 +221,7 @@ _080002D6:
 	b _08000378
 	.incbin "baserom_e3.gba", 0x34E, 0x2
 _08000350:
-	.word 0x030004C0
+	.word gKeysHeld
 _08000354:
 	.word 0x00000205
 _08000358:
@@ -263,7 +263,7 @@ _08000378:
 	movs r2, #0x54
 	movs r3, #0
 	bl sub_08009ED4
-	ldr r0, _080003DC @ =0x03000430
+	ldr r0, _080003DC @ =gKeysNew
 	ldrh r0, [r0]
 	cmp r0, #0
 	beq _08000368
@@ -276,7 +276,7 @@ _080003D4:
 	bx r0
 	.incbin "baserom_e3.gba", 0x3DA, 0x2
 _080003DC:
-	.word 0x03000430
+	.word gKeysNew
 
 	thumb_func_start InitInterrupts
 InitInterrupts:
@@ -409,18 +409,18 @@ AckVBlank:
 	movs r2, #1
 	orrs r0, r2
 	strh r0, [r1]
-	ldr r0, _080004E4 @ =0x03000308
+	ldr r0, _080004E4 @ =gVBlankFlag
 	strh r2, [r0]
 	bx lr
 _080004E0:
 	.word 0x04000202
 _080004E4:
-	.word 0x03000308
+	.word gVBlankFlag
 
 	thumb_func_start WaitForVBlank
 WaitForVBlank:
 	push {lr}
-	ldr r1, _080004FC @ =0x03000308
+	ldr r1, _080004FC @ =gVBlankFlag
 	movs r0, #0
 	strh r0, [r1]
 _080004F0:
@@ -431,7 +431,7 @@ _080004F0:
 	bx r0
 	.incbin "baserom_e3.gba", 0x4FA, 0x2
 _080004FC:
-	.word 0x03000308
+	.word gVBlankFlag
 
 	thumb_func_start IrqVCount
 IrqVCount:
@@ -3902,12 +3902,12 @@ _08001F48:
 	thumb_func_start InitKeys
 InitKeys:
 	push {r4, r5, lr}
-	ldr r0, _08001FDC @ =0x030004C0
+	ldr r0, _08001FDC @ =gKeysHeld
 	movs r4, #0
 	strh r4, [r0]
-	ldr r0, _08001FE0 @ =0x03000430
+	ldr r0, _08001FE0 @ =gKeysNew
 	strh r4, [r0]
-	ldr r5, _08001FE4 @ =0x03000320
+	ldr r5, _08001FE4 @ =gSoftResetDisabled
 	movs r0, #1
 	strb r0, [r5]
 	bl UpdateKeys
@@ -3917,11 +3917,11 @@ InitKeys:
 	bx r0
 	.incbin "baserom_e3.gba", 0x1FDA, 0x2
 _08001FDC:
-	.word 0x030004C0
+	.word gKeysHeld
 _08001FE0:
-	.word 0x03000430
+	.word gKeysNew
 _08001FE4:
-	.word 0x03000320
+	.word gSoftResetDisabled
 
 	thumb_func_start UpdateKeys
 UpdateKeys:
@@ -3931,14 +3931,14 @@ UpdateKeys:
 	mvns r1, r1
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
-	ldr r4, _0800202C @ =0x03000430
-	ldr r3, _08002030 @ =0x030004C0
+	ldr r4, _0800202C @ =gKeysNew
+	ldr r3, _08002030 @ =gKeysHeld
 	ldrh r2, [r3]
 	adds r0, r1, #0
 	bics r0, r2
 	strh r0, [r4]
 	strh r1, [r3]
-	ldr r0, _08002034 @ =0x03000320
+	ldr r0, _08002034 @ =gSoftResetDisabled
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08002022
@@ -3960,11 +3960,11 @@ _08002022:
 _08002028:
 	.word 0x04000130
 _0800202C:
-	.word 0x03000430
+	.word gKeysNew
 _08002030:
-	.word 0x030004C0
+	.word gKeysHeld
 _08002034:
-	.word 0x03000320
+	.word gSoftResetDisabled
 
 	thumb_func_start sub_08002038
 sub_08002038:
@@ -4060,7 +4060,7 @@ AdvanceFrame:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080020DA
-	ldr r1, _080020E8 @ =0x03000300
+	ldr r1, _080020E8 @ =gFrameCount
 	ldr r0, [r1]
 	adds r0, #1
 	str r0, [r1]
@@ -4072,7 +4072,7 @@ _080020DA:
 _080020E4:
 	.word 0x03000930
 _080020E8:
-	.word 0x03000300
+	.word gFrameCount
 
 	thumb_func_start Abs
 Abs:
@@ -27602,7 +27602,7 @@ _0800E5B8:
 	ldr r0, [sp, #8]
 	str r0, [r1, #0xc]
 _0800E5E6:
-	ldr r0, _0800E610 @ =0x03000300
+	ldr r0, _0800E610 @ =gFrameCount
 	ldr r0, [r0]
 	movs r3, #1
 	ands r0, r3
@@ -27625,7 +27625,7 @@ _0800E608:
 	str r3, [r5, #0x2c]
 	b _0800E690
 _0800E610:
-	.word 0x03000300
+	.word gFrameCount
 _0800E614:
 	.word 0x0300039C
 _0800E618:
@@ -27637,7 +27637,7 @@ _0800E618:
 	b _0800E68A
 _0800E624:
 	ldr r0, [r5, #0x1c]
-	ldr r1, _0800E638 @ =0x03000430
+	ldr r1, _0800E638 @ =gKeysNew
 	ldrh r1, [r1]
 	movs r2, #1
 	bl sub_0800E308
@@ -27646,7 +27646,7 @@ _0800E624:
 	str r4, [r5, #0x1c]
 	b _0800E644
 _0800E638:
-	.word 0x03000430
+	.word gKeysNew
 _0800E63C:
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x2c]
@@ -27657,7 +27657,7 @@ _0800E644:
 	str r0, [r5, #0x2c]
 	b _0800E690
 _0800E64A:
-	ldr r0, _0800E678 @ =0x03000300
+	ldr r0, _0800E678 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -27679,7 +27679,7 @@ _0800E64A:
 	b _0800E692
 	.incbin "baserom_e3.gba", 0xE676, 0x2
 _0800E678:
-	.word 0x03000300
+	.word gFrameCount
 _0800E67C:
 	str r4, [r5, #0x2c]
 	b _0800E690

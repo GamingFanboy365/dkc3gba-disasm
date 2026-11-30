@@ -22156,7 +22156,7 @@ sub_0808B1F8:
 	adds r0, r4, #0
 	bl sub_0808BCC0
 	ldr r1, _0808B284 @ =0x03000234
-	ldr r0, _0808B288 @ =0x0300025C
+	ldr r0, _0808B288 @ =gCurrentRoom
 	ldrh r0, [r0]
 	strh r0, [r1]
 	pop {r4}
@@ -22167,7 +22167,7 @@ _0808B280:
 _0808B284:
 	.word 0x03000234
 _0808B288:
-	.word 0x0300025C
+	.word gCurrentRoom
 
 	thumb_func_start sub_0808B28C
 sub_0808B28C:
@@ -27394,7 +27394,7 @@ _0808DAAE:
 	movs r0, #0x38
 	bl sub_08009AB0
 	bl sub_08000EDC
-	ldr r4, _0808DB74 @ =0x0300025C
+	ldr r4, _0808DB74 @ =gCurrentRoom
 	ldr r6, _0808DB70 @ =0x03000440
 	adds r6, #0xe4
 	ldr r0, [r6]
@@ -27464,7 +27464,7 @@ _0808DB4E:
 	movs r0, #4
 	bl sub_080004C4
 	ldr r1, _0808DB6C @ =0x03000234
-	ldr r0, _0808DB74 @ =0x0300025C
+	ldr r0, _0808DB74 @ =gCurrentRoom
 	ldrh r0, [r0]
 	strh r0, [r1]
 	b _0808DBE2
@@ -27473,7 +27473,7 @@ _0808DB6C:
 _0808DB70:
 	.word 0x03000440
 _0808DB74:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0808DB78:
 	.word gLevelTable
 _0808DB7C:
@@ -27526,7 +27526,7 @@ _0808DBE2:
 	bl sub_0808DE04
 	bl Sfx_StopAll
 	bl sub_08006CDC
-	ldr r4, _0808DC48 @ =0x0300025C
+	ldr r4, _0808DC48 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	bl sub_0808FB2C
@@ -27552,12 +27552,12 @@ _0808DC40:
 _0808DC44:
 	.word gNextGameMode
 _0808DC48:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0808DC4C:
 	.word 0x03000440
 
-	thumb_func_start EnterGameMode5
-EnterGameMode5:
+	thumb_func_start ReturnToWorldMap
+ReturnToWorldMap:
 	push {r4, r5, r6, lr}
 	bl sub_08009C54
 	movs r0, #0x38
@@ -27575,7 +27575,7 @@ EnterGameMode5:
 	bl sub_08085B98
 	bl sub_080AF270
 _0808DC7C:
-	ldr r4, _0808DCE4 @ =0x0300025C
+	ldr r4, _0808DCE4 @ =gCurrentRoom
 	adds r0, r5, #0
 	adds r0, #0xe4
 	ldr r0, [r0]
@@ -27618,7 +27618,7 @@ _0808DC7C:
 _0808DCE0:
 	.word 0x03000440
 _0808DCE4:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0808DCE8:
 	.word gLevelTable
 _0808DCEC:
@@ -27731,7 +27731,7 @@ _0808DDE4:
 	bl sub_0808F840
 	b _0808DDF8
 _0808DDEE:
-	ldr r0, _0808DE00 @ =0x0300025C
+	ldr r0, _0808DE00 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A5D60
@@ -27741,7 +27741,7 @@ _0808DDF8:
 	bx r0
 	.incbin "baserom_us.gba", 0x8DDFE, 0x2
 _0808DE00:
-	.word 0x0300025C
+	.word gCurrentRoom
 
 	thumb_func_start sub_0808DE04
 sub_0808DE04:
@@ -30138,7 +30138,7 @@ _0808F1A4:
 	.word _0808F3E4
 	.word _0808F322
 _0808F268:
-	ldr r0, _0808F290 @ =0x0300025C
+	ldr r0, _0808F290 @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r0, [r0, r3]
 	cmp r0, #0x99
@@ -30159,7 +30159,7 @@ _0808F268:
 	b _0808F2A2
 	.incbin "baserom_us.gba", 0x8F28E, 0x2
 _0808F290:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0808F294:
 	movs r3, #2
 	ldrsh r0, [r2, r3]

@@ -2,12 +2,20 @@
 # Format: <address> <name> [; comment]
 03000010 gRandomState                    ; data. 33-bit LFSR state (low word)
 03000014 gRandomStateHi                  ; data. LFSR bit 32
+03000300 gFrameCount                     ; data
 03000304 gSoundVBlankDisabled            ; data
+03000308 gVBlankFlag                     ; data
+03000320 gSoftResetDisabled              ; data
+030003AC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
+03000430 gKeysNew                        ; data. newly pressed this frame
 03000460 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
+030004C0 gKeysHeld                       ; data
+03001274 gVBlankCallback                 ; data
 03001390 gCurrentSong                    ; data
 030027A0 gSfxHandles                     ; data. per-channel handle
 03002800 gSfxTimers                      ; data. per-channel timer (PlaySfxTimed)
 03004310 gSfxChannels                    ; data. 0x28 bytes per channel
+03004410 gEepromType                     ; data. current EEPROM descriptor pointer
 080000C0 crt0_Start                      ; arm. sets IRQ/SYS stacks, installs IRQ handler, calls main
 080000FC EnableIrqs                      ; arm. clear CPSR I
 08000114 DisableIrqs                     ; arm. set CPSR I
@@ -81,13 +89,13 @@
 08017728 ResetVBlankCallback             ; gVBlankCallback = default (0x080161F1)
 080177A8 RunVBlankCallback               
 0808A118 EnterWorldMapRoom               ; sets 0x0300031C, LoadBackground, loaders above
-08091524 EnterGameMode7                  
-08092BC0 EnterGameMode8                  
-08094140 EnterGameMode9                  
-08094F8C EnterGameMode12                 
-080954E4 EnterGameMode13                 
-0809D088 EnterGameMode0                  
-080A0B48 EnterGameMode1                  ; modes 1 and 2
+08091524 EnterSwankysDash                ; game mode 7 [emulator]
+08092BC0 EnterCrankysDojo                ; game mode 8 [emulator]
+08094140 EnterBananaBirdCave             ; game mode 9: secret cave crystal game [emulator]
+08094F8C EnterCredits                    ; game mode 12 [emulator]
+080954E4 EnterAllTimeGreats              ; game mode 13: "ALL-TIME GREATS" ranking screen [emulator]
+0809D088 EnterFrontend                   ; game mode 0: title, menus, name entry, pause/inventory, Brothers Bear huts/shops [emulator]
+080A0B48 EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
 080A771C SndArm_StartChannel             ; arm. copied to IWRAM 0x03002A20; sets volume(+3), pitch(+0x24), state 0x11
 080A909E Snd_UpdateTimedSfx              ; counts down per-channel timers (state 0x11)
 080A90C8 Snd_AllocSfxChannel             ; channel table 0x03003C60, 0x28 bytes/channel; state 0x10 free, 0x12 reusable
@@ -128,6 +136,8 @@
 080D7CFC CallViaR4                       ; bx r4 veneer
 080D7D00 CallViaR5                       
 080D7D04 CallViaR6                       
+080E1AE8 gEepromType4K                   ; data. EEPROM_V124 descriptor, 512 bytes (used by this game)
+080E1AF4 gEepromType64K                  ; data. EEPROM_V124 descriptor, 8 KiB
 080E1E38 gResourceDirectory              ; data. 10 x u32 offsets into the resource archive
 080E1E60 gResourceArchive                ; data. archive base (see GetResource)
 0872BC24 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size

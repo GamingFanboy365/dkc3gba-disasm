@@ -1142,7 +1142,7 @@ sub_08020918:
 	ldrb r0, [r2, #6]
 	cmp r0, #0
 	bne _0802096A
-	ldr r0, _0802094C @ =0x03000300
+	ldr r0, _0802094C @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #3
 	ands r0, r1
@@ -1153,12 +1153,12 @@ sub_08020918:
 	b _08020964
 	.incbin "baserom_e3.gba", 0x2094A, 0x2
 _0802094C:
-	.word 0x03000300
+	.word gFrameCount
 _08020950:
 	ldrb r0, [r2, #6]
 	cmp r0, #0
 	beq _08020976
-	ldr r0, _0802097C @ =0x03000300
+	ldr r0, _0802097C @ =gFrameCount
 	ldr r1, [r0]
 	movs r0, #3
 	ands r1, r0
@@ -1180,7 +1180,7 @@ _08020976:
 	bx r0
 	.incbin "baserom_e3.gba", 0x2097A, 0x2
 _0802097C:
-	.word 0x03000300
+	.word gFrameCount
 	.incbin "baserom_e3.gba", 0x20980, 0xD0
 
 	thumb_func_start sub_08020A50
@@ -9340,7 +9340,7 @@ _08024B32:
 	str r5, [sp]
 	adds r3, r6, #0
 	bl sub_0806DB08
-	ldr r0, _08024B78 @ =0x03000300
+	ldr r0, _08024B78 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -9366,7 +9366,7 @@ _08024B60:
 	bx r0
 	.incbin "baserom_e3.gba", 0x24B76, 0x2
 _08024B78:
-	.word 0x03000300
+	.word gFrameCount
 _08024B7C:
 	.word 0x03000454
 	.incbin "baserom_e3.gba", 0x24B80, 0x4

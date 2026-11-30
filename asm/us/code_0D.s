@@ -57,7 +57,7 @@ _080DD8A4:
 	movs r0, #1
 	movs r1, #0
 	bl sub_08002C94
-	ldr r0, _080DD8C0 @ =0x0300025C
+	ldr r0, _080DD8C0 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_080A87D4
@@ -67,7 +67,7 @@ _080DD8A4:
 	b _080DD8E6
 	.incbin "baserom_us.gba", 0xDD8BE, 0x2
 _080DD8C0:
-	.word 0x0300025C
+	.word gCurrentRoom
 _080DD8C4:
 	movs r0, #1
 	movs r1, #0

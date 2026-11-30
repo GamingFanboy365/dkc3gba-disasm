@@ -1,12 +1,22 @@
 @ data symbols for e3 (from symbols/e3.sym)
 	.set gRandomState, 0x03000010
 	.set gRandomStateHi, 0x03000014
+	.set gFrameCount, 0x03000300
 	.set gSoundVBlankDisabled, 0x03000304
+	.set gVBlankFlag, 0x03000308
+	.set gSoftResetDisabled, 0x03000320
+	.set gNextGameMode, 0x030003AC
+	.set gKeysNew, 0x03000430
 	.set gIrqTable, 0x03000460
+	.set gKeysHeld, 0x030004C0
+	.set gVBlankCallback, 0x03001274
 	.set gCurrentSong, 0x03001390
 	.set gSfxHandles, 0x030027A0
 	.set gSfxTimers, 0x03002800
 	.set gSfxChannels, 0x03004310
+	.set gEepromType, 0x03004410
+	.set gEepromType4K, 0x080E1AE8
+	.set gEepromType64K, 0x080E1AF4
 	.set gResourceDirectory, 0x080E1E38
 	.set gResourceArchive, 0x080E1E60
 	.set gObjectTypeSizes, 0x0872BC24

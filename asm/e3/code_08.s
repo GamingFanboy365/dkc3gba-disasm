@@ -8259,7 +8259,7 @@ sub_08084310:
 	bne _08084334
 	movs r6, #0x80
 	lsls r6, r6, #8
-	ldr r0, _08084354 @ =0x030004C0
+	ldr r0, _08084354 @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #0xf0
 	ands r0, r1
@@ -8284,7 +8284,7 @@ _08084334:
 _08084350:
 	.word sub_08084630+1
 _08084354:
-	.word 0x030004C0
+	.word gKeysHeld
 _08084358:
 	movs r2, #0x87
 	lsls r2, r2, #2
@@ -8676,9 +8676,9 @@ sub_08084630:
 _08084664:
 	adds r0, r2, #0
 	adds r0, #0xe8
-	ldr r1, _0808467C @ =0x03000430
+	ldr r1, _0808467C @ =gKeysNew
 	ldrh r1, [r1]
-	ldr r2, _08084680 @ =0x030004C0
+	ldr r2, _08084680 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl sub_08091444
 	pop {r0}
@@ -8686,9 +8686,9 @@ _08084664:
 _08084678:
 	.word 0x03000550
 _0808467C:
-	.word 0x03000430
+	.word gKeysNew
 _08084680:
-	.word 0x030004C0
+	.word gKeysHeld
 
 	thumb_func_start sub_08084684
 sub_08084684:
@@ -9632,7 +9632,7 @@ _08084DAA:
 	bl sub_08088B30
 	cmp r0, #0
 	beq _08084DD4
-	ldr r0, _08084DE0 @ =0x03000430
+	ldr r0, _08084DE0 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
@@ -9647,7 +9647,7 @@ _08084DD8:
 _08084DDC:
 	.word 0x03000454
 _08084DE0:
-	.word 0x03000430
+	.word gKeysNew
 
 	thumb_func_start sub_08084DE4
 sub_08084DE4:
@@ -10097,7 +10097,7 @@ _0808513C:
 	thumb_func_start sub_08085140
 sub_08085140:
 	push {lr}
-	ldr r1, _08085154 @ =0x030003AC
+	ldr r1, _08085154 @ =gNextGameMode
 	movs r0, #0xb
 	str r0, [r1]
 	movs r0, #0xe3
@@ -10106,7 +10106,7 @@ sub_08085140:
 	bx r0
 	.incbin "baserom_e3.gba", 0x85152, 0x2
 _08085154:
-	.word 0x030003AC
+	.word gNextGameMode
 
 	thumb_func_start sub_08085158
 sub_08085158:
@@ -13463,9 +13463,9 @@ sub_08086AC8:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe8
-	ldr r1, _08086AF0 @ =0x03000430
+	ldr r1, _08086AF0 @ =gKeysNew
 	ldrh r1, [r1]
-	ldr r2, _08086AF4 @ =0x030004C0
+	ldr r2, _08086AF4 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl sub_08091444
 	movs r1, #0xb2
@@ -13479,9 +13479,9 @@ sub_08086AC8:
 	bx r0
 	.incbin "baserom_e3.gba", 0x86AEE, 0x2
 _08086AF0:
-	.word 0x03000430
+	.word gKeysNew
 _08086AF4:
-	.word 0x030004C0
+	.word gKeysHeld
 
 	thumb_func_start sub_08086AF8
 sub_08086AF8:
@@ -13916,7 +13916,7 @@ sub_08086E54:
 	ldr r0, _08086E90 @ =0x08087169
 	cmp r1, r0
 	bne _08086E74
-	ldr r0, _08086E94 @ =0x030004C0
+	ldr r0, _08086E94 @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #0xf0
 	ands r0, r1
@@ -13941,7 +13941,7 @@ _08086E74:
 _08086E90:
 	.word sub_08087168+1
 _08086E94:
-	.word 0x030004C0
+	.word gKeysHeld
 _08086E98:
 	movs r2, #0x94
 	lsls r2, r2, #2
@@ -14329,9 +14329,9 @@ sub_08087168:
 _0808719C:
 	adds r0, r2, #0
 	adds r0, #0xe8
-	ldr r1, _080871B4 @ =0x03000430
+	ldr r1, _080871B4 @ =gKeysNew
 	ldrh r1, [r1]
-	ldr r2, _080871B8 @ =0x030004C0
+	ldr r2, _080871B8 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl sub_08091444
 	pop {r0}
@@ -14339,9 +14339,9 @@ _0808719C:
 _080871B0:
 	.word 0x03000550
 _080871B4:
-	.word 0x03000430
+	.word gKeysNew
 _080871B8:
-	.word 0x030004C0
+	.word gKeysHeld
 
 	thumb_func_start sub_080871BC
 sub_080871BC:
@@ -14883,7 +14883,7 @@ sub_080875D4:
 	bne _080875F8
 	movs r6, #0x80
 	lsls r6, r6, #7
-	ldr r0, _08087618 @ =0x030004C0
+	ldr r0, _08087618 @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #0xf0
 	ands r0, r1
@@ -14908,7 +14908,7 @@ _080875F8:
 _08087614:
 	.word sub_08087880+1
 _08087618:
-	.word 0x030004C0
+	.word gKeysHeld
 _0808761C:
 	movs r2, #0x86
 	lsls r2, r2, #2
@@ -15264,9 +15264,9 @@ sub_08087880:
 _080878B4:
 	adds r0, r2, #0
 	adds r0, #0xe8
-	ldr r1, _080878CC @ =0x03000430
+	ldr r1, _080878CC @ =gKeysNew
 	ldrh r1, [r1]
-	ldr r2, _080878D0 @ =0x030004C0
+	ldr r2, _080878D0 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl sub_08091444
 	pop {r0}
@@ -15274,9 +15274,9 @@ _080878B4:
 _080878C8:
 	.word 0x03000550
 _080878CC:
-	.word 0x03000430
+	.word gKeysNew
 _080878D0:
-	.word 0x030004C0
+	.word gKeysHeld
 
 	thumb_func_start sub_080878D4
 sub_080878D4:
@@ -15786,7 +15786,7 @@ _08087CDC:
 	adds r0, r5, #0
 	bl sub_08087E80
 	adds r4, r0, #0
-	ldr r0, _08087D10 @ =0x03000430
+	ldr r0, _08087D10 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #8
 	ands r0, r1
@@ -15809,7 +15809,7 @@ _08087CF2:
 	b _08087DA4
 	.incbin "baserom_e3.gba", 0x87D0E, 0x2
 _08087D10:
-	.word 0x03000430
+	.word gKeysNew
 _08087D14:
 	cmp r4, #2
 	beq _08087D4E
@@ -17469,14 +17469,14 @@ _08088A72:
 
 	thumb_func_start sub_08088A78
 sub_08088A78:
-	ldr r0, _08088A84 @ =0x030004C0
+	ldr r0, _08088A84 @ =gKeysHeld
 	ldrh r0, [r0]
 	lsrs r0, r0, #1
 	movs r1, #1
 	ands r0, r1
 	bx lr
 _08088A84:
-	.word 0x030004C0
+	.word gKeysHeld
 
 	thumb_func_start sub_08088A88
 sub_08088A88:
@@ -18238,7 +18238,7 @@ _08089006:
 	adds r0, r5, r1
 	str r6, [r0]
 _0808900E:
-	ldr r7, _080890D0 @ =0x03000430
+	ldr r7, _080890D0 @ =gKeysNew
 	ldrh r1, [r7]
 	movs r0, #0x40
 	ands r0, r1
@@ -18332,7 +18332,7 @@ _080890BA:
 _080890CC:
 	.word 0x03000550
 _080890D0:
-	.word 0x03000430
+	.word gKeysNew
 _080890D4:
 	.word sub_08088E84+1
 _080890D8:
@@ -18690,7 +18690,7 @@ _08089390:
 	movs r1, #0
 	bl sub_0809F454
 	movs r7, #0x80
-	ldr r2, _080893D8 @ =0x030004C0
+	ldr r2, _080893D8 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #2
 	mov r8, r0
@@ -18717,7 +18717,7 @@ _080893B8:
 _080893D4:
 	.word 0x002000FF
 _080893D8:
-	.word 0x030004C0
+	.word gKeysHeld
 _080893DC:
 	cmp r2, #0x20
 	beq _08089418
@@ -18955,7 +18955,7 @@ _080895B8:
 _080895BC:
 	.word sub_08088E84+1
 _080895C0:
-	ldr r0, _080895FC @ =0x03000430
+	ldr r0, _080895FC @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
@@ -18984,7 +18984,7 @@ _080895EE:
 	bx r0
 	.incbin "baserom_e3.gba", 0x895FA, 0x2
 _080895FC:
-	.word 0x03000430
+	.word gKeysNew
 
 	thumb_func_start sub_08089600
 sub_08089600:
@@ -19025,7 +19025,7 @@ _08089642:
 	adds r2, #0xf4
 	adds r0, r5, #0
 	bl sub_0809EF80
-	ldr r2, _080896C4 @ =0x030004C0
+	ldr r2, _080896C4 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x40
 	ands r0, r1
@@ -19086,7 +19086,7 @@ _08089688:
 _080896C0:
 	.word 0x002000FF
 _080896C4:
-	.word 0x030004C0
+	.word gKeysHeld
 _080896C8:
 	.word sub_08089348+1
 _080896CC:
@@ -19095,7 +19095,7 @@ _080896D0:
 	bl sub_0808B860
 	movs r4, #0
 _080896D6:
-	ldr r0, _0808970C @ =0x03000430
+	ldr r0, _0808970C @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
@@ -19121,7 +19121,7 @@ _08089704:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8970A, 0x2
 _0808970C:
-	.word 0x03000430
+	.word gKeysNew
 
 	thumb_func_start sub_08089710
 sub_08089710:
@@ -19184,7 +19184,7 @@ _08089784:
 	movs r4, #0
 	bl sub_0808B860
 _0808978A:
-	ldr r0, _080897B0 @ =0x03000430
+	ldr r0, _080897B0 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
@@ -19205,9 +19205,9 @@ _0808979E:
 	bl sub_080869FC
 	b _0808989E
 _080897B0:
-	.word 0x03000430
+	.word gKeysNew
 _080897B4:
-	ldr r0, _08089818 @ =0x03000430
+	ldr r0, _08089818 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #1
 	ands r0, r1
@@ -19252,7 +19252,7 @@ _080897B4:
 	b _0808989E
 	.incbin "baserom_e3.gba", 0x89816, 0x2
 _08089818:
-	.word 0x03000430
+	.word gKeysNew
 _0808981C:
 	.word 0x03000910
 _08089820:
@@ -20614,7 +20614,7 @@ _0808A20C:
 	adds r0, #0x94
 	bl sub_080088F8
 _0808A262:
-	ldr r0, _0808A2C4 @ =0x030003AC
+	ldr r0, _0808A2C4 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -20655,7 +20655,7 @@ _0808A2AA:
 _0808A2C0:
 	.word 0x030012FC
 _0808A2C4:
-	.word 0x030003AC
+	.word gNextGameMode
 _0808A2C8:
 	.word 0x0300031C
 _0808A2CC:
@@ -20740,7 +20740,7 @@ _0808A354:
 	adds r0, #0x94
 	bl sub_080088F8
 _0808A3A6:
-	ldr r0, _0808A400 @ =0x030003AC
+	ldr r0, _0808A400 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -20778,7 +20778,7 @@ _0808A3A6:
 _0808A3FC:
 	.word 0x030012FC
 _0808A400:
-	.word 0x030003AC
+	.word gNextGameMode
 _0808A404:
 	.word 0x03000550
 _0808A408:
@@ -20808,7 +20808,7 @@ _0808A42A:
 	movs r1, #4
 	str r1, [r0]
 _0808A432:
-	ldr r1, _0808A444 @ =0x030003AC
+	ldr r1, _0808A444 @ =gNextGameMode
 	movs r0, #4
 	str r0, [r1]
 	bl sub_0808BC4C
@@ -20817,7 +20817,7 @@ _0808A432:
 _0808A440:
 	.word 0x03000550
 _0808A444:
-	.word 0x030003AC
+	.word gNextGameMode
 _0808A448:
 	cmp r2, #7
 	bne _0808A452
@@ -21387,7 +21387,7 @@ _0808A8D6:
 	str r0, [r1]
 	b _0808A934
 _0808A8E6:
-	ldr r0, _0808A904 @ =0x03000430
+	ldr r0, _0808A904 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #8
 	ands r0, r1
@@ -21402,7 +21402,7 @@ _0808A8E6:
 	str r1, [r0]
 	b _0808A934
 _0808A904:
-	.word 0x03000430
+	.word gKeysNew
 _0808A908:
 	cmp r3, #0
 	beq _0808A918
@@ -27819,7 +27819,7 @@ _0808DD78:
 	movs r0, #0x1e
 	movs r1, #8
 	bl sub_08014E30
-	ldr r0, _0808DE64 @ =0x030003AC
+	ldr r0, _0808DE64 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r5
 	bne _0808DE38
@@ -27869,7 +27869,7 @@ _0808DE0E:
 	ldr r0, [r0]
 	adds r0, #0x10
 	bl sub_080088F8
-	ldr r0, _0808DE64 @ =0x030003AC
+	ldr r0, _0808DE64 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -27894,7 +27894,7 @@ _0808DE5C:
 _0808DE60:
 	.word gLevelTable
 _0808DE64:
-	.word 0x030003AC
+	.word gNextGameMode
 _0808DE68:
 	.word 0x03000930
 _0808DE6C:
@@ -28684,15 +28684,15 @@ sub_0808E45C:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	ldr r1, _0808E4FC @ =0x03000430
+	ldr r1, _0808E4FC @ =gKeysNew
 	ldrh r1, [r1]
-	ldr r2, _0808E500 @ =0x030004C0
+	ldr r2, _0808E500 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl sub_08091444
 	bl sub_0808F88C
 	cmp r0, #0
 	beq _0808E4A6
-	ldr r0, _0808E504 @ =0x03000300
+	ldr r0, _0808E504 @ =gFrameCount
 	ldr r2, [r0]
 	movs r0, #3
 	ands r0, r2
@@ -28753,11 +28753,11 @@ _0808E4F4:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8E4FA, 0x2
 _0808E4FC:
-	.word 0x03000430
+	.word gKeysNew
 _0808E500:
-	.word 0x030004C0
+	.word gKeysHeld
 _0808E504:
-	.word 0x03000300
+	.word gFrameCount
 _0808E508:
 	.word sub_0808E50C+1
 
@@ -29053,9 +29053,9 @@ sub_0808E750:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r4, r1
-	ldr r1, _0808E794 @ =0x03000430
+	ldr r1, _0808E794 @ =gKeysNew
 	ldrh r1, [r1]
-	ldr r2, _0808E798 @ =0x030004C0
+	ldr r2, _0808E798 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl sub_08091444
 	movs r2, #0x84
@@ -29078,9 +29078,9 @@ sub_0808E750:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8E792, 0x2
 _0808E794:
-	.word 0x03000430
+	.word gKeysNew
 _0808E798:
-	.word 0x030004C0
+	.word gKeysHeld
 
 	thumb_func_start sub_0808E79C
 sub_0808E79C:
@@ -29343,15 +29343,15 @@ sub_0808E998:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r4, r1
-	ldr r1, _0808EA20 @ =0x03000430
+	ldr r1, _0808EA20 @ =gKeysNew
 	ldrh r1, [r1]
-	ldr r2, _0808EA24 @ =0x030004C0
+	ldr r2, _0808EA24 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl sub_08091444
 	bl sub_0808F88C
 	cmp r0, #0
 	beq _0808E9E2
-	ldr r0, _0808EA28 @ =0x03000300
+	ldr r0, _0808EA28 @ =gFrameCount
 	ldr r2, [r0]
 	movs r0, #3
 	ands r0, r2
@@ -29401,11 +29401,11 @@ _0808E9E2:
 	pop {r0}
 	bx r0
 _0808EA20:
-	.word 0x03000430
+	.word gKeysNew
 _0808EA24:
-	.word 0x030004C0
+	.word gKeysHeld
 _0808EA28:
-	.word 0x03000300
+	.word gFrameCount
 
 	thumb_func_start sub_0808EA2C
 sub_0808EA2C:
@@ -29760,9 +29760,9 @@ sub_0808ECDC:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r4, r1
-	ldr r1, _0808ED30 @ =0x03000430
+	ldr r1, _0808ED30 @ =gKeysNew
 	ldrh r1, [r1]
-	ldr r2, _0808ED34 @ =0x030004C0
+	ldr r2, _0808ED34 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl sub_08091444
 	movs r2, #0x84
@@ -29792,9 +29792,9 @@ _0808ED28:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8ED2E, 0x2
 _0808ED30:
-	.word 0x03000430
+	.word gKeysNew
 _0808ED34:
-	.word 0x030004C0
+	.word gKeysHeld
 
 	thumb_func_start sub_0808ED38
 sub_0808ED38:

@@ -28427,7 +28427,7 @@ sub_0801E4CC:
 	cmp r0, #5
 	bne _0801E52A
 	ldr r2, [r5, #0x68]
-	ldr r1, _0801E538 @ =0x030003BC
+	ldr r1, _0801E538 @ =gGameMode3Room
 	ldrh r0, [r2, #2]
 	strh r0, [r1]
 	ldr r1, _0801E53C @ =0x030003B8
@@ -28470,7 +28470,7 @@ _0801E52A:
 	pop {r0}
 	bx r0
 _0801E538:
-	.word 0x030003BC
+	.word gGameMode3Room
 _0801E53C:
 	.word 0x030003B8
 

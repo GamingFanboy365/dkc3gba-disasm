@@ -8833,7 +8833,7 @@ _080145A2:
 sub_080145A8:
 	push {r4, r5, r6, lr}
 	movs r6, #0
-	ldr r0, _080145E8 @ =0x03000300
+	ldr r0, _080145E8 @ =gFrameCount
 	ldr r2, _080145EC @ =0x03000204
 	ldr r1, [r0]
 	ldr r0, [r2]
@@ -8866,7 +8866,7 @@ _080145DA:
 	bx r0
 	.incbin "baserom_e3.gba", 0x145E6, 0x2
 _080145E8:
-	.word 0x03000300
+	.word gFrameCount
 _080145EC:
 	.word 0x03000204
 _080145F0:
@@ -12105,12 +12105,12 @@ _08017724:
 
 	thumb_func_start ResetVBlankCallback
 ResetVBlankCallback:
-	ldr r1, _08017730 @ =0x03001274
+	ldr r1, _08017730 @ =gVBlankCallback
 	ldr r0, _08017734 @ =0x080179F1
 	str r0, [r1]
 	bx lr
 _08017730:
-	.word 0x03001274
+	.word gVBlankCallback
 _08017734:
 	.word 0x080179F1
 
@@ -12186,14 +12186,14 @@ _080177A4:
 	thumb_func_start RunVBlankCallback
 RunVBlankCallback:
 	push {lr}
-	ldr r0, _080177B8 @ =0x03001274
+	ldr r0, _080177B8 @ =gVBlankCallback
 	ldr r0, [r0]
 	bl CallViaR0
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x177B6, 0x2
 _080177B8:
-	.word 0x03001274
+	.word gVBlankCallback
 
 	thumb_func_start sub_080177BC
 sub_080177BC:
@@ -12224,7 +12224,7 @@ sub_080177DC:
 	str r0, [r1]
 	cmp r2, #0
 	beq _080177EC
-	ldr r0, _080177F4 @ =0x03001274
+	ldr r0, _080177F4 @ =gVBlankCallback
 	str r2, [r0]
 _080177EC:
 	pop {r0}
@@ -12232,7 +12232,7 @@ _080177EC:
 _080177F0:
 	.word 0x03001270
 _080177F4:
-	.word 0x03001274
+	.word gVBlankCallback
 
 	thumb_func_start sub_080177F8
 sub_080177F8:
@@ -15860,7 +15860,7 @@ _08019640:
 	movs r1, #0x7f
 	bl PlaySfx
 _0801964C:
-	ldr r0, _08019668 @ =0x03000300
+	ldr r0, _08019668 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -15875,7 +15875,7 @@ _0801964C:
 _08019664:
 	.word 0x030008C4
 _08019668:
-	.word 0x03000300
+	.word gFrameCount
 _0801966C:
 	subs r0, #1
 _0801966E:
@@ -27687,7 +27687,7 @@ _0801F490:
 _0801F494:
 	str r0, [r4, #0x10]
 _0801F496:
-	ldr r0, _0801F4AC @ =0x03000300
+	ldr r0, _0801F4AC @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -27699,7 +27699,7 @@ _0801F496:
 	adds r0, #1
 	b _0801F4B2
 _0801F4AC:
-	.word 0x03000300
+	.word gFrameCount
 _0801F4B0:
 	subs r0, #1
 _0801F4B2:

@@ -5,6 +5,7 @@
 03000240 gFrameCount                     ; data
 03000244 gSoundVBlankDisabled            ; data
 03000248 gVBlankFlag                     ; data
+0300025C gCurrentRoom                    ; data. level-table index of the room being entered (US)
 03000260 gSoftResetDisabled              ; data
 030002B0 gVBlankCount                    ; data
 030002EC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
@@ -12,6 +13,7 @@
 03000350 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
 030003A8 gGameMode                       ; data. last mode taken by GameLoop
 030003B4 gKeysHeld                       ; data
+030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
 03001184 gVBlankCallback                 ; data
 030012A0 gCurrentSong                    ; data
 03001464 gSongRequest                    ; data
@@ -95,18 +97,18 @@
 08015F28 ResetVBlankCallback             ; gVBlankCallback = default (0x080161F1)
 08015FA8 RunVBlankCallback
 0808DA84 EnterWorldMap                   ; game mode 4 (prototype: 0x0808A118)
-0808DC50 EnterGameMode5                  ; also requests a song
-08091B9C EnterGameMode6
-08095BD4 EnterGameMode7
-0809728C EnterGameMode8
-080988B4 EnterGameMode9
-08099690 EnterGameMode12
-08099BC0 EnterGameMode13
-0809A10C EnterGameMode11
-080A2C80 EnterGameMode0
+0808DC50 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
+08091B9C EnterGameMode6                  ; Cobra Track rooms are redirected here (Funky minigames?); crashes when forced from the map
+08095BD4 EnterSwankysDash                ; game mode 7 [emulator]
+0809728C EnterCrankysDojo                ; game mode 8 [emulator]
+080988B4 EnterBananaBirdCave             ; game mode 9: secret cave crystal game [emulator]
+08099690 EnterCredits                    ; game mode 12 [emulator]
+08099BC0 EnterAllTimeGreats              ; game mode 13: "ALL-TIME GREATS" ranking screen [emulator]
+0809A10C EnterGameMode11                 ; requests are redirected by room type (hut -> 0, Cobra Track -> 6)
+080A2C80 EnterFrontend                   ; game mode 0: title, menus, name entry, pause/inventory, Brothers Bear huts/shops [emulator]
 080A59A0 GameLoop                        ; per-frame updates, then dispatch on gNextGameMode (0-13)
-080A6B18 EnterGameMode1                  ; modes 1 and 2
-080AB804 EnterGameMode3
+080A6B18 EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
+080AB804 EnterGameMode3                  ; loads the room in 0x030003BC (shows SPRITE GRID when it is 0) [emulator]
 080ADAAC SoundInit                       ; -> Snd_Init
 080ADAB8 SoundVBlank                     ; -> Snd_VBlankSwapBuffers
 080ADB00 SndArm_StartChannel             ; arm. copied to IWRAM 0x03002A20; sets volume(+3), pitch(+0x24), state 0x11

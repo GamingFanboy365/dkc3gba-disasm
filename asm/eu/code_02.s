@@ -7374,7 +7374,7 @@ _08023C02:
 	str r5, [sp]
 	adds r3, r6, #0
 	bl sub_0806FE3C
-	ldr r0, _08023C48 @ =0x03000240
+	ldr r0, _08023C48 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -7400,7 +7400,7 @@ _08023C30:
 	bx r0
 	.incbin "baserom_eu.gba", 0x23C46, 0x2
 _08023C48:
-	.word 0x03000240
+	.word gFrameCount
 _08023C4C:
 	.word 0x03000344
 

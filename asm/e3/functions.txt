@@ -4007,7 +4007,7 @@
 08091468 thumb sub_08091468
 08091494 thumb sub_08091494
 080914C4 thumb sub_080914C4
-08091524 thumb EnterGameMode7
+08091524 thumb EnterSwankysDash
 08091664 thumb sub_08091664
 08091678 thumb sub_08091678
 08091688 thumb sub_08091688
@@ -4066,7 +4066,7 @@
 08092B38 thumb sub_08092B38
 08092B88 thumb sub_08092B88
 08092BAC thumb sub_08092BAC
-08092BC0 thumb EnterGameMode8
+08092BC0 thumb EnterCrankysDojo
 08092CC8 thumb sub_08092CC8
 08092CF4 thumb sub_08092CF4
 08092D74 thumb sub_08092D74
@@ -4116,7 +4116,7 @@
 080940F8 thumb sub_080940F8
 0809410C thumb sub_0809410C
 08094128 thumb sub_08094128
-08094140 thumb EnterGameMode9
+08094140 thumb EnterBananaBirdCave
 08094270 thumb sub_08094270
 0809429C thumb sub_0809429C
 0809431C thumb sub_0809431C
@@ -4141,7 +4141,7 @@
 08094E84 thumb sub_08094E84
 08094F04 thumb sub_08094F04
 08094F1C thumb sub_08094F1C
-08094F8C thumb EnterGameMode12
+08094F8C thumb EnterCredits
 080950B8 thumb sub_080950B8
 080950E4 thumb sub_080950E4
 08095164 thumb sub_08095164
@@ -4153,7 +4153,7 @@
 0809542C thumb sub_0809542C
 08095458 thumb sub_08095458
 080954CC thumb sub_080954CC
-080954E4 thumb EnterGameMode13
+080954E4 thumb EnterAllTimeGreats
 08095640 thumb sub_08095640
 0809566C thumb sub_0809566C
 080956F4 thumb sub_080956F4
@@ -4437,7 +4437,7 @@
 0809D060 thumb sub_0809D060
 0809D070 thumb sub_0809D070
 0809D07C thumb sub_0809D07C
-0809D088 thumb EnterGameMode0
+0809D088 thumb EnterFrontend
 0809D2E8 thumb sub_0809D2E8
 0809D31C thumb sub_0809D31C
 0809D3B4 thumb sub_0809D3B4
@@ -4576,7 +4576,7 @@
 080A0A58 thumb sub_080A0A58
 080A0ADC thumb sub_080A0ADC
 080A0B08 thumb sub_080A0B08
-080A0B48 thumb EnterGameMode1
+080A0B48 thumb EnterLevel
 080A117C thumb sub_080A117C
 080A11B8 thumb sub_080A11B8
 080A11E0 thumb sub_080A11E0

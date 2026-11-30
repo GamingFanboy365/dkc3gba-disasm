@@ -8162,7 +8162,7 @@ _08064998:
 	ldr r1, [r5, #0x1c]
 	b _08064A1C
 _0806499C:
-	ldr r0, _080649B8 @ =0x03000240
+	ldr r0, _080649B8 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #4
 	ands r0, r1
@@ -8177,7 +8177,7 @@ _0806499C:
 	b _08064A1E
 	.incbin "baserom_eu.gba", 0x649B6, 0x2
 _080649B8:
-	.word 0x03000240
+	.word gFrameCount
 _080649BC:
 	.word 0x03000440
 _080649C0:
@@ -29457,7 +29457,7 @@ _0806F006:
 sub_0806F01C:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
-	ldr r0, _0806F080 @ =0x03000240
+	ldr r0, _0806F080 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -29501,7 +29501,7 @@ _0806F068:
 	b _0806F0A6
 	.incbin "baserom_eu.gba", 0x6F07E, 0x2
 _0806F080:
-	.word 0x03000240
+	.word gFrameCount
 _0806F084:
 	.word sub_0806F138+1
 _0806F088:

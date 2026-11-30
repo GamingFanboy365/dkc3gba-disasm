@@ -2815,7 +2815,7 @@ _080414F0:
 	.word _080415F2
 _080415DC:
 	ldr r1, [r4]
-	ldr r0, _08041620 @ =0x03000240
+	ldr r0, _08041620 @ =gFrameCount
 	ldr r0, [r0]
 	strh r0, [r1, #0x12]
 	movs r0, #2
@@ -2850,7 +2850,7 @@ _08041610:
 	pop {r0}
 	bx r0
 _08041620:
-	.word 0x03000240
+	.word gFrameCount
 _08041624:
 	.word 0x0300087C
 _08041628:
@@ -21255,7 +21255,7 @@ _0804A070:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804A0BA
-	ldr r0, _0804A0AC @ =0x03000240
+	ldr r0, _0804A0AC @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #4
 	ands r0, r1
@@ -21282,7 +21282,7 @@ _0804A0A4:
 _0804A0A8:
 	.word 0x0000036D
 _0804A0AC:
-	.word 0x03000240
+	.word gFrameCount
 _0804A0B0:
 	movs r0, #9
 	strb r0, [r1, #4]
@@ -26235,7 +26235,7 @@ _0804C556:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804C5A2
-	ldr r0, _0804C594 @ =0x03000240
+	ldr r0, _0804C594 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #4
 	ands r0, r1
@@ -26263,7 +26263,7 @@ _0804C58C:
 _0804C590:
 	.word 0x0000036D
 _0804C594:
-	.word 0x03000240
+	.word gFrameCount
 _0804C598:
 	movs r0, #9
 	strb r0, [r1, #4]

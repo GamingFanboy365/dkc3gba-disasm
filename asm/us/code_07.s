@@ -28939,7 +28939,7 @@ sub_0807F26C:
 	ands r0, r1
 	cmp r0, #0
 	beq _0807F29E
-	ldr r0, _0807F2D4 @ =0x0300025C
+	ldr r0, _0807F2D4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_0808FB2C
@@ -28962,7 +28962,7 @@ _0807F29E:
 	bl sub_0800D05C
 	cmp r0, #0
 	beq _0807F2CE
-	ldr r0, _0807F2D4 @ =0x0300025C
+	ldr r0, _0807F2D4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl sub_0808FB2C
@@ -28982,7 +28982,7 @@ _0807F2CE:
 	pop {r0}
 	bx r0
 _0807F2D4:
-	.word 0x0300025C
+	.word gCurrentRoom
 _0807F2D8:
 	.word 0x086EF3A0
 _0807F2DC:

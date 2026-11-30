@@ -1,14 +1,25 @@
 @ data symbols for eu (from symbols/eu.sym)
 	.set gRandomState, 0x03000010
 	.set gRandomStateHi, 0x03000014
+	.set gFrameCount, 0x03000240
 	.set gSoundVBlankDisabled, 0x03000244
+	.set gVBlankFlag, 0x03000248
+	.set gSoftResetDisabled, 0x03000260
 	.set gVBlankCount, 0x030002B0
+	.set gNextGameMode, 0x030002EC
+	.set gKeysNew, 0x03000328
 	.set gIrqTable, 0x03000350
+	.set gGameMode, 0x030003A8
+	.set gKeysHeld, 0x030003B4
+	.set gVBlankCallback, 0x03001184
 	.set gCurrentSong, 0x030012A0
 	.set gSongRequest, 0x03001464
 	.set gSfxHandles, 0x030023D0
 	.set gSfxTimers, 0x03002430
 	.set gSfxChannels, 0x03003C60
+	.set gEepromType, 0x03003D38
+	.set gEepromType4K, 0x080E4AA4
+	.set gEepromType64K, 0x080E4AB0
 	.set gResourceDirectory, 0x080E4BD8
 	.set gResourceArchive, 0x080E4C00
 	.set gObjectTypeSizes, 0x0870D084

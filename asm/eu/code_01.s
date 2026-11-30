@@ -9211,7 +9211,7 @@ _08014872:
 sub_08014878:
 	push {r4, r5, r6, lr}
 	movs r6, #0
-	ldr r0, _080148B8 @ =0x03000240
+	ldr r0, _080148B8 @ =gFrameCount
 	ldr r2, _080148BC @ =0x030001F8
 	ldr r1, [r0]
 	ldr r0, [r2]
@@ -9244,7 +9244,7 @@ _080148AA:
 	bx r0
 	.incbin "baserom_eu.gba", 0x148B6, 0x2
 _080148B8:
-	.word 0x03000240
+	.word gFrameCount
 _080148BC:
 	.word 0x030001F8
 _080148C0:
@@ -12040,12 +12040,12 @@ _0801612C:
 
 	thumb_func_start ResetVBlankCallback
 ResetVBlankCallback:
-	ldr r1, _08016138 @ =0x03001184
+	ldr r1, _08016138 @ =gVBlankCallback
 	ldr r0, _0801613C @ =0x080163F9
 	str r0, [r1]
 	bx lr
 _08016138:
-	.word 0x03001184
+	.word gVBlankCallback
 _0801613C:
 	.word 0x080163F9
 
@@ -12121,14 +12121,14 @@ _080161AC:
 	thumb_func_start RunVBlankCallback
 RunVBlankCallback:
 	push {lr}
-	ldr r0, _080161C0 @ =0x03001184
+	ldr r0, _080161C0 @ =gVBlankCallback
 	ldr r0, [r0]
 	bl CallViaR0
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x161BE, 0x2
 _080161C0:
-	.word 0x03001184
+	.word gVBlankCallback
 
 	thumb_func_start sub_080161C4
 sub_080161C4:
@@ -12159,7 +12159,7 @@ sub_080161E4:
 	str r0, [r1]
 	cmp r2, #0
 	beq _080161F4
-	ldr r0, _080161FC @ =0x03001184
+	ldr r0, _080161FC @ =gVBlankCallback
 	str r2, [r0]
 _080161F4:
 	pop {r0}
@@ -12167,7 +12167,7 @@ _080161F4:
 _080161F8:
 	.word 0x03001180
 _080161FC:
-	.word 0x03001184
+	.word gVBlankCallback
 
 	thumb_func_start sub_08016200
 sub_08016200:
@@ -15873,7 +15873,7 @@ _080180EC:
 	movs r1, #0x7f
 	bl PlaySfx
 _080180F8:
-	ldr r0, _08018114 @ =0x03000240
+	ldr r0, _08018114 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -15888,7 +15888,7 @@ _080180F8:
 _08018110:
 	.word 0x03000834
 _08018114:
-	.word 0x03000240
+	.word gFrameCount
 _08018118:
 	subs r0, #1
 _0801811A:
@@ -27951,7 +27951,7 @@ _0801E114:
 _0801E118:
 	str r0, [r4, #0x10]
 _0801E11A:
-	ldr r0, _0801E130 @ =0x03000240
+	ldr r0, _0801E130 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -27963,7 +27963,7 @@ _0801E11A:
 	adds r0, #1
 	b _0801E136
 _0801E130:
-	.word 0x03000240
+	.word gFrameCount
 _0801E134:
 	subs r0, #1
 _0801E136:
@@ -30728,7 +30728,7 @@ sub_0801F6E4:
 	ldrb r0, [r2, #6]
 	cmp r0, #0
 	bne _0801F736
-	ldr r0, _0801F718 @ =0x03000240
+	ldr r0, _0801F718 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #3
 	ands r0, r1
@@ -30739,12 +30739,12 @@ sub_0801F6E4:
 	b _0801F730
 	.incbin "baserom_eu.gba", 0x1F716, 0x2
 _0801F718:
-	.word 0x03000240
+	.word gFrameCount
 _0801F71C:
 	ldrb r0, [r2, #6]
 	cmp r0, #0
 	beq _0801F742
-	ldr r0, _0801F748 @ =0x03000240
+	ldr r0, _0801F748 @ =gFrameCount
 	ldr r1, [r0]
 	movs r0, #3
 	ands r1, r0
@@ -30766,7 +30766,7 @@ _0801F742:
 	bx r0
 	.incbin "baserom_eu.gba", 0x1F746, 0x2
 _0801F748:
-	.word 0x03000240
+	.word gFrameCount
 	.incbin "baserom_eu.gba", 0x1F74C, 0xD0
 
 	thumb_func_start sub_0801F81C

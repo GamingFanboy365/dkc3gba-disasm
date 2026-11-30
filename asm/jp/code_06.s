@@ -9137,7 +9137,7 @@ _080650E8:
 	ldr r1, [r5, #0x1c]
 	b _0806516C
 _080650EC:
-	ldr r0, _08065108 @ =0x03000240
+	ldr r0, _08065108 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #4
 	ands r0, r1
@@ -9152,7 +9152,7 @@ _080650EC:
 	b _0806516E
 	.incbin "baserom_jp.gba", 0x65106, 0x2
 _08065108:
-	.word 0x03000240
+	.word gFrameCount
 _0806510C:
 	.word 0x03000440
 _08065110:
@@ -30432,7 +30432,7 @@ _0806F756:
 sub_0806F76C:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
-	ldr r0, _0806F7D0 @ =0x03000240
+	ldr r0, _0806F7D0 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -30476,7 +30476,7 @@ _0806F7B8:
 	b _0806F7F6
 	.incbin "baserom_jp.gba", 0x6F7CE, 0x2
 _0806F7D0:
-	.word 0x03000240
+	.word gFrameCount
 _0806F7D4:
 	.word sub_0806F888+1
 _0806F7D8:

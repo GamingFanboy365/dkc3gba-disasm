@@ -1821,7 +1821,7 @@ _080A0EBA:
 	movs r0, #0xa
 	b _080A0F1E
 _080A0EC8:
-	ldr r4, _080A0EE4 @ =0x03000328
+	ldr r4, _080A0EE4 @ =gKeysNew
 	ldrh r1, [r4]
 	movs r0, #1
 	ands r0, r1
@@ -1836,7 +1836,7 @@ _080A0EDE:
 	b _080A0F1E
 	.incbin "baserom_eu.gba", 0xA0EE2, 0x2
 _080A0EE4:
-	.word 0x03000328
+	.word gKeysNew
 _080A0EE8:
 	ldrh r1, [r4]
 	movs r0, #0x20
@@ -4757,7 +4757,7 @@ sub_080A25EC:
 	ldrb r0, [r0, #0x18]
 	cmp r0, #0
 	bne _080A262E
-	ldr r2, _080A2618 @ =0x03000328
+	ldr r2, _080A2618 @ =gKeysNew
 	ldrh r1, [r2]
 	movs r0, #0x30
 	ands r0, r1
@@ -4774,7 +4774,7 @@ sub_080A25EC:
 	movs r0, #0x10
 	b _080A2624
 _080A2618:
-	.word 0x03000328
+	.word gKeysNew
 _080A261C:
 	.word 0x03000834
 _080A2620:
@@ -6010,7 +6010,7 @@ _080A2FD0:
 sub_080A2FD4:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _080A30C0 @ =0x03000328
+	ldr r0, _080A30C0 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #0x40
 	ands r0, r1
@@ -6056,7 +6056,7 @@ _080A3010:
 	adds r0, r4, #0
 	bl sub_080A36DC
 _080A3034:
-	ldr r0, _080A30C0 @ =0x03000328
+	ldr r0, _080A30C0 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #0x80
 	ands r0, r1
@@ -6103,7 +6103,7 @@ _080A306A:
 _080A308E:
 	adds r0, r4, #0
 	bl sub_080A373C
-	ldr r2, _080A30C0 @ =0x03000328
+	ldr r2, _080A30C0 @ =gKeysNew
 	ldrh r1, [r2]
 	movs r0, #1
 	ands r0, r1
@@ -6125,7 +6125,7 @@ _080A308E:
 	ldr r0, [r0, #0x10]
 	b _080A30E2
 _080A30C0:
-	.word 0x03000328
+	.word gKeysNew
 _080A30C4:
 	ldrh r1, [r2]
 	movs r0, #2
@@ -6558,7 +6558,7 @@ _080A337E:
 	adds r2, r2, r3
 	movs r3, #0
 	bl sub_0800A18C
-	ldr r2, _080A3414 @ =0x03000328
+	ldr r2, _080A3414 @ =gKeysNew
 	ldrh r1, [r2]
 	movs r0, #1
 	ands r0, r1
@@ -6572,7 +6572,7 @@ _080A340C:
 _080A3410:
 	.word 0x03001008
 _080A3414:
-	.word 0x03000328
+	.word gKeysNew
 _080A3418:
 	ldrh r1, [r2]
 	movs r0, #2
@@ -6858,7 +6858,7 @@ _080A3600:
 	subs r2, r2, r3
 	movs r3, #0
 	bl sub_0800A18C
-	ldr r0, _080A3644 @ =0x03000328
+	ldr r0, _080A3644 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #0xb
 	ands r0, r1
@@ -6876,7 +6876,7 @@ _080A363C:
 _080A3640:
 	.word 0x03001008
 _080A3644:
-	.word 0x03000328
+	.word gKeysNew
 _080A3648:
 	adds r0, r4, #0
 	adds r0, #0x10
@@ -7181,7 +7181,7 @@ sub_080A3860:
 	cmp r0, #0
 	beq _080A38D0
 	movs r2, #0
-	ldr r3, _080A387C @ =0x03000328
+	ldr r3, _080A387C @ =gKeysNew
 	ldrh r1, [r3]
 	movs r0, #0x40
 	ands r0, r1
@@ -7190,7 +7190,7 @@ sub_080A3860:
 	movs r2, #8
 	b _080A38C8
 _080A387C:
-	.word 0x03000328
+	.word gKeysNew
 _080A3880:
 	ldrh r1, [r3]
 	movs r0, #0x80
@@ -7814,8 +7814,8 @@ sub_080A3CF8:
 _080A3D00:
 	.word 0x03001234
 
-	thumb_func_start EnterGameMode0
-EnterGameMode0:
+	thumb_func_start EnterFrontend
+EnterFrontend:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7851,7 +7851,7 @@ _080A3D1A:
 _080A3D48:
 	movs r1, #1
 	mov sl, r1
-	ldr r0, _080A3D9C @ =0x030002EC
+	ldr r0, _080A3D9C @ =gNextGameMode
 	movs r2, #1
 	rsbs r2, r2, #0
 	str r2, [r0]
@@ -7890,7 +7890,7 @@ _080A3D94:
 _080A3D98:
 	.word 0x0000FFFF
 _080A3D9C:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A3DA0:
 	.word 0x0300101C
 _080A3DA4:
@@ -8024,7 +8024,7 @@ _080A3EAE:
 	strb r1, [r0]
 	ldr r0, [r2]
 	strh r1, [r0, #0x1c]
-	ldr r1, _080A3FA4 @ =0x030002EC
+	ldr r1, _080A3FA4 @ =gNextGameMode
 	ldr r0, [r1]
 	movs r2, #1
 	rsbs r2, r2, #0
@@ -8058,7 +8058,7 @@ _080A3EDE:
 	strh r0, [r2]
 	bl sub_080A414C
 	bl sub_080A471C
-	ldr r0, _080A3FA4 @ =0x030002EC
+	ldr r0, _080A3FA4 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080A3F1E
@@ -8103,7 +8103,7 @@ _080A3F62:
 	bl AdvanceFrame
 	bl sub_080A3FC0
 	bl sub_08014F10
-	ldr r0, _080A3FA4 @ =0x030002EC
+	ldr r0, _080A3FA4 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080A3F80
@@ -8130,7 +8130,7 @@ _080A3F9C:
 _080A3FA0:
 	.word 0x03001234
 _080A3FA4:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A3FA8:
 	.word IrqVBlank+1
 _080A3FAC:
@@ -8428,7 +8428,7 @@ _080A4202:
 	bl sub_080A44F8
 	cmp r0, #0
 	beq _080A4224
-	ldr r1, _080A422C @ =0x030002EC
+	ldr r1, _080A422C @ =gNextGameMode
 	ldr r2, [r4]
 	movs r6, #0x20
 	ldrsh r0, [r2, r6]
@@ -8442,7 +8442,7 @@ _080A4224:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA422A, 0x2
 _080A422C:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A4230:
 	.word 0x0300025C
 	.incbin "baserom_eu.gba", 0xA4234, 0x20
@@ -13566,7 +13566,7 @@ _080A6A88:
 	thumb_func_start GameLoop
 GameLoop:
 	push {r4, r5, lr}
-	ldr r0, _080A6B30 @ =0x030002EC
+	ldr r0, _080A6B30 @ =gNextGameMode
 	movs r2, #0
 	str r2, [r0]
 	ldr r0, _080A6B34 @ =0x030002D8
@@ -13610,12 +13610,12 @@ _080A6AE8:
 	bl sub_0800517C
 	bl sub_080A6C04
 	bl sub_08002DA8
-	ldr r4, _080A6B30 @ =0x030002EC
+	ldr r4, _080A6B30 @ =gNextGameMode
 	ldr r0, [r4]
 	bl sub_080DE9EC
 	bl ResetBlendRegs
 	bl sub_0807FF44
-	ldr r0, _080A6B44 @ =0x030003A8
+	ldr r0, _080A6B44 @ =gGameMode
 	ldr r1, [r4]
 	str r1, [r0]
 	movs r0, #1
@@ -13630,7 +13630,7 @@ _080A6AE8:
 	mov pc, r0
 	.incbin "baserom_eu.gba", 0xA6B2E, 0x2
 _080A6B30:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6B34:
 	.word 0x030002D8
 _080A6B38:
@@ -13640,7 +13640,7 @@ _080A6B3C:
 _080A6B40:
 	.word 0x030002D4
 _080A6B44:
-	.word 0x030003A8
+	.word gGameMode
 _080A6B48:
 	.word 0x080A6B4C
 	.word _080A6B84
@@ -13658,10 +13658,10 @@ _080A6B48:
 	.word _080A6BBA
 	.word _080A6BC0
 _080A6B84:
-	bl EnterGameMode0
+	bl EnterFrontend
 	b _080A6BCA
 _080A6B8A:
-	bl EnterGameMode1
+	bl EnterLevel
 	b _080A6BCA
 _080A6B90:
 	bl EnterGameMode3
@@ -13670,30 +13670,30 @@ _080A6B96:
 	bl EnterWorldMap
 	b _080A6BCA
 _080A6B9C:
-	bl EnterGameMode5
+	bl ReturnToWorldMap
 	b _080A6BCA
 _080A6BA2:
 	bl EnterGameMode6
 	b _080A6BCA
 _080A6BA8:
-	bl EnterGameMode7
+	bl EnterSwankysDash
 	b _080A6BCA
 _080A6BAE:
-	bl EnterGameMode8
+	bl EnterCrankysDojo
 	b _080A6BCA
 _080A6BB4:
-	bl EnterGameMode9
+	bl EnterBananaBirdCave
 	b _080A6BCA
 _080A6BBA:
-	bl EnterGameMode12
+	bl EnterCredits
 	b _080A6BCA
 _080A6BC0:
-	bl EnterGameMode13
+	bl EnterAllTimeGreats
 	b _080A6BCA
 _080A6BC6:
 	bl EnterGameMode11
 _080A6BCA:
-	ldr r0, _080A6BF4 @ =0x030003A8
+	ldr r0, _080A6BF4 @ =gGameMode
 	ldr r1, [r0]
 	adds r5, r0, #0
 	cmp r1, #0xa
@@ -13704,7 +13704,7 @@ _080A6BCA:
 	rsbs r3, r3, #0
 	cmp r1, r3
 	beq _080A6BEC
-	ldr r2, _080A6BFC @ =0x030002EC
+	ldr r2, _080A6BFC @ =gNextGameMode
 	ldr r0, [r2]
 	cmp r0, #5
 	beq _080A6BEC
@@ -13716,11 +13716,11 @@ _080A6BEC:
 	str r0, [r1]
 	b _080A6AC0
 _080A6BF4:
-	.word 0x030003A8
+	.word gGameMode
 _080A6BF8:
 	.word 0x0300038C
 _080A6BFC:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6C00:
 	.word 0x030002D8
 
@@ -13747,7 +13747,7 @@ sub_080A6C04:
 	strb r4, [r0]
 	ldr r0, _080A6DA0 @ =0x030008AC
 	strb r4, [r0]
-	ldr r0, _080A6DA4 @ =0x03000240
+	ldr r0, _080A6DA4 @ =gFrameCount
 	str r4, [r0]
 	ldr r0, _080A6DA8 @ =gVBlankCount
 	str r4, [r0]
@@ -13929,7 +13929,7 @@ _080A6D9C:
 _080A6DA0:
 	.word 0x030008AC
 _080A6DA4:
-	.word 0x03000240
+	.word gFrameCount
 _080A6DA8:
 	.word gVBlankCount
 _080A6DAC:
@@ -13999,7 +13999,7 @@ _080A6E28:
 
 	thumb_func_start sub_080A6E2C
 sub_080A6E2C:
-	ldr r2, _080A6E40 @ =0x030002EC
+	ldr r2, _080A6E40 @ =gNextGameMode
 	movs r1, #0
 	str r1, [r2]
 	ldr r1, _080A6E44 @ =0x03000440
@@ -14010,7 +14010,7 @@ sub_080A6E2C:
 	bx lr
 	.incbin "baserom_eu.gba", 0xA6E3E, 0x2
 _080A6E40:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6E44:
 	.word 0x03000440
 
@@ -14021,18 +14021,18 @@ sub_080A6E48:
 	bl sub_080A896C
 	cmp r0, #0
 	beq _080A6E60
-	ldr r1, _080A6E5C @ =0x030002EC
+	ldr r1, _080A6E5C @ =gNextGameMode
 	movs r0, #1
 	str r0, [r1]
 	b _080A6F26
 _080A6E5C:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6E60:
 	adds r0, r4, #0
 	bl sub_08090788
 	cmp r0, #0
 	beq _080A6E88
-	ldr r1, _080A6E80 @ =0x030002EC
+	ldr r1, _080A6E80 @ =gNextGameMode
 	movs r0, #4
 	str r0, [r1]
 	adds r0, r4, #0
@@ -14043,7 +14043,7 @@ _080A6E60:
 	b _080A6F26
 	.incbin "baserom_eu.gba", 0xA6E7E, 0x2
 _080A6E80:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6E84:
 	.word 0x03000440
 _080A6E88:
@@ -14052,12 +14052,12 @@ _080A6E88:
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _080A6EA0
-	ldr r1, _080A6E9C @ =0x030002EC
+	ldr r1, _080A6E9C @ =gNextGameMode
 	movs r0, #6
 	str r0, [r1]
 	b _080A6F26
 _080A6E9C:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6EA0:
 	adds r0, r4, #0
 	bl sub_080A22F8
@@ -14067,48 +14067,48 @@ _080A6EA0:
 	bl sub_080997B0
 	cmp r0, #0
 	beq _080A6EC0
-	ldr r1, _080A6EBC @ =0x030002EC
+	ldr r1, _080A6EBC @ =gNextGameMode
 	movs r0, #9
 	str r0, [r1]
 	b _080A6F26
 _080A6EBC:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6EC0:
 	adds r0, r4, #0
 	bl sub_0809A51C
 	cmp r0, #0
 	beq _080A6ED8
-	ldr r1, _080A6ED4 @ =0x030002EC
+	ldr r1, _080A6ED4 @ =gNextGameMode
 	movs r0, #0xc
 	str r0, [r1]
 	b _080A6F26
 	.incbin "baserom_eu.gba", 0xA6ED2, 0x2
 _080A6ED4:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6ED8:
 	adds r0, r4, #0
 	bl sub_0809A9C4
 	cmp r0, #0
 	beq _080A6EF0
-	ldr r1, _080A6EEC @ =0x030002EC
+	ldr r1, _080A6EEC @ =gNextGameMode
 	movs r0, #0xd
 	str r0, [r1]
 	b _080A6F26
 	.incbin "baserom_eu.gba", 0xA6EEA, 0x2
 _080A6EEC:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6EF0:
 	adds r0, r4, #0
 	bl sub_0809B058
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _080A6F08
-	ldr r1, _080A6F04 @ =0x030002EC
+	ldr r1, _080A6F04 @ =gNextGameMode
 	movs r0, #0xb
 	str r0, [r1]
 	b _080A6F26
 _080A6F04:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6F08:
 	adds r0, r4, #0
 	bl sub_080A429C
@@ -14122,7 +14122,7 @@ _080A6F12:
 	lsls r2, r2, #1
 	adds r1, r1, r2
 	strh r0, [r1]
-	ldr r0, _080A6F34 @ =0x030002EC
+	ldr r0, _080A6F34 @ =gNextGameMode
 	str r5, [r0]
 _080A6F26:
 	ldr r0, _080A6F38 @ =0x0300025C
@@ -14133,7 +14133,7 @@ _080A6F26:
 _080A6F30:
 	.word 0x03000440
 _080A6F34:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A6F38:
 	.word 0x0300025C
 
@@ -15812,8 +15812,8 @@ _080A7C38:
 _080A7C3C:
 	.word 0x3FFFFFFF
 
-	thumb_func_start EnterGameMode1
-EnterGameMode1:
+	thumb_func_start EnterLevel
+EnterLevel:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -16283,7 +16283,7 @@ _080A8000:
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	beq _080A806E
-	ldr r0, _080A80A4 @ =0x030003A8
+	ldr r0, _080A80A4 @ =gGameMode
 	ldr r0, [r0]
 	cmp r0, #2
 	bne _080A8018
@@ -16359,7 +16359,7 @@ _080A806E:
 	b _080A80CE
 	.incbin "baserom_eu.gba", 0xA80A2, 0x2
 _080A80A4:
-	.word 0x030003A8
+	.word gGameMode
 _080A80A8:
 	.word 0x03000434
 _080A80AC:
@@ -16478,7 +16478,7 @@ _080A818C:
 	bl sub_08008B40
 	bl sub_080868F0
 _080A81C4:
-	ldr r0, _080A8254 @ =0x030002EC
+	ldr r0, _080A8254 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -16514,7 +16514,7 @@ _080A81F4:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	bne _080A822C
-	ldr r1, _080A8254 @ =0x030002EC
+	ldr r1, _080A8254 @ =gNextGameMode
 	movs r0, #0
 	str r0, [r1]
 	movs r3, #0x88
@@ -16526,7 +16526,7 @@ _080A822C:
 	ldr r0, [r2]
 	cmp r0, #1
 	bne _080A8260
-	ldr r0, _080A8254 @ =0x030002EC
+	ldr r0, _080A8254 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, #4
 	bne _080A8260
@@ -16544,7 +16544,7 @@ _080A822C:
 _080A8250:
 	.word 0x03000434
 _080A8254:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A8258:
 	.word 0x03000440
 _080A825C:
@@ -16552,7 +16552,7 @@ _080A825C:
 _080A825E:
 	str r0, [r2, #0x14]
 _080A8260:
-	ldr r0, _080A8274 @ =0x030002EC
+	ldr r0, _080A8274 @ =gNextGameMode
 	ldr r0, [r0]
 	subs r0, #2
 	cmp r0, #1
@@ -16561,7 +16561,7 @@ _080A8260:
 	bl sub_08006890
 	b _080A8284
 _080A8274:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A8278:
 	ldr r1, _080A82B0 @ =0x03000440
 	adds r2, r1, #0
@@ -16570,7 +16570,7 @@ _080A8278:
 	strb r0, [r2]
 	strh r0, [r1, #0x20]
 _080A8284:
-	ldr r0, _080A82B4 @ =0x030002EC
+	ldr r0, _080A82B4 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, #4
 	beq _080A8290
@@ -16596,7 +16596,7 @@ _080A8296:
 _080A82B0:
 	.word 0x03000440
 _080A82B4:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A82B8:
 	.word 0x030008A0
 
@@ -16811,14 +16811,14 @@ _080A8456:
 
 	thumb_func_start sub_080A845C
 sub_080A845C:
-	ldr r1, _080A8468 @ =0x030002EC
+	ldr r1, _080A8468 @ =gNextGameMode
 	ldr r0, _080A846C @ =0x03000434
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	str r0, [r1]
 	bx lr
 _080A8468:
-	.word 0x030002EC
+	.word gNextGameMode
 _080A846C:
 	.word 0x03000434
 
@@ -16968,7 +16968,7 @@ _080A8574:
 	thumb_func_start sub_080A8594
 sub_080A8594:
 	push {lr}
-	ldr r0, _080A85A8 @ =0x030003A8
+	ldr r0, _080A85A8 @ =gGameMode
 	ldr r0, [r0]
 	cmp r0, #2
 	bhi _080A85AC
@@ -16977,7 +16977,7 @@ sub_080A8594:
 	bl sub_080A4254
 	b _080A85BE
 _080A85A8:
-	.word 0x030003A8
+	.word gGameMode
 _080A85AC:
 	cmp r0, #3
 	beq _080A85BA
@@ -17711,7 +17711,7 @@ _080A8B90:
 	ldr r0, [r2, #0x1c]
 	cmp r0, #4
 	bne _080A8BB8
-	ldr r0, _080A8BB4 @ =0x03000328
+	ldr r0, _080A8BB4 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #8
 	ands r0, r1
@@ -17725,7 +17725,7 @@ _080A8B90:
 _080A8BB0:
 	.word 0x03000434
 _080A8BB4:
-	.word 0x03000328
+	.word gKeysNew
 _080A8BB8:
 	movs r0, #0
 _080A8BBA:
@@ -17999,7 +17999,7 @@ _080A8DAC:
 	movs r3, #0
 	bl sub_0800A18C
 _080A8DC4:
-	ldr r0, _080A8DE8 @ =0x03000328
+	ldr r0, _080A8DE8 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #4
 	ands r0, r1
@@ -18016,7 +18016,7 @@ _080A8DC4:
 	bl sub_080AD598
 	b _080A8E08
 _080A8DE8:
-	.word 0x03000328
+	.word gKeysNew
 _080A8DEC:
 	.word 0x030002DC
 _080A8DF0:
@@ -18035,7 +18035,7 @@ _080A8E08:
 	ldr r1, [r0]
 	movs r0, #0
 	strb r0, [r1, #0x18]
-	ldr r2, _080A8E28 @ =0x03000328
+	ldr r2, _080A8E28 @ =gKeysNew
 	ldrh r1, [r2]
 	ldr r0, _080A8E2C @ =0x0000FFFB
 	ands r0, r1
@@ -18048,7 +18048,7 @@ _080A8E1A:
 _080A8E24:
 	.word 0x03000434
 _080A8E28:
-	.word 0x03000328
+	.word gKeysNew
 _080A8E2C:
 	.word 0x0000FFFB
 
@@ -18301,7 +18301,7 @@ _080A9000:
 	movs r3, #0
 	bl sub_0800A18C
 _080A9018:
-	ldr r0, _080A9038 @ =0x03000328
+	ldr r0, _080A9038 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #4
 	ands r0, r1
@@ -18318,7 +18318,7 @@ _080A9030:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA9036, 0x2
 _080A9038:
-	.word 0x03000328
+	.word gKeysNew
 _080A903C:
 	.word 0x03000434
 
@@ -26024,7 +26024,7 @@ _080ACAE6:
 	bl sub_08006934
 	bl sub_08016140
 	bl sub_08085C80
-	ldr r0, _080ACB68 @ =0x030002EC
+	ldr r0, _080ACB68 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r4
 	bne _080ACBC2
@@ -26067,7 +26067,7 @@ _080ACB60:
 _080ACB64:
 	.word 0x030002F4
 _080ACB68:
-	.word 0x030002EC
+	.word gNextGameMode
 _080ACB6C:
 	.word 0x030008A0
 _080ACB70:
@@ -26095,7 +26095,7 @@ _080ACB98:
 	ldr r0, [r0]
 	adds r0, #0x24
 	bl sub_08008B40
-	ldr r0, _080ACC38 @ =0x030002EC
+	ldr r0, _080ACC38 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -26125,7 +26125,7 @@ _080ACBE6:
 	bl sub_080086D0
 	bl AdvanceFrame
 	bl sub_080ACC9C
-	ldr r0, _080ACC38 @ =0x030002EC
+	ldr r0, _080ACC38 @ =gNextGameMode
 	ldr r1, [r0]
 	cmp r1, #4
 	beq _080ACC16
@@ -26154,7 +26154,7 @@ _080ACC30:
 _080ACC34:
 	.word 0x03001284
 _080ACC38:
-	.word 0x030002EC
+	.word gNextGameMode
 _080ACC3C:
 	.word 0x03000440
 _080ACC40:
@@ -26437,7 +26437,7 @@ _080ACE62:
 	adds r0, #0x90
 	movs r1, #4
 	str r1, [r0]
-	ldr r0, _080ACE8C @ =0x030002EC
+	ldr r0, _080ACE8C @ =gNextGameMode
 	str r1, [r0]
 	b _080ACECE
 _080ACE84:
@@ -26445,7 +26445,7 @@ _080ACE84:
 _080ACE88:
 	.word 0x03000440
 _080ACE8C:
-	.word 0x030002EC
+	.word gNextGameMode
 _080ACE90:
 	cmp r4, #0
 	beq _080ACEB4
@@ -26473,7 +26473,7 @@ _080ACEB4:
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x28]
-	ldr r1, _080ACEE4 @ =0x030002EC
+	ldr r1, _080ACEE4 @ =gNextGameMode
 	movs r0, #1
 	str r0, [r1]
 _080ACECE:
@@ -26488,7 +26488,7 @@ _080ACECE:
 _080ACEE0:
 	.word 0x03001284
 _080ACEE4:
-	.word 0x030002EC
+	.word gNextGameMode
 _080ACEE8:
 	cmp r4, #0
 	beq _080ACEF4
@@ -26504,7 +26504,7 @@ _080ACEF4:
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x28]
-	ldr r2, _080ACF38 @ =0x030002EC
+	ldr r2, _080ACF38 @ =gNextGameMode
 	movs r0, #1
 	str r0, [r2]
 	ldr r0, [r1, #0xc]
@@ -26531,7 +26531,7 @@ _080ACF2E:
 _080ACF34:
 	.word 0x03001284
 _080ACF38:
-	.word 0x030002EC
+	.word gNextGameMode
 
 	thumb_func_start sub_080ACF3C
 sub_080ACF3C:
@@ -26678,7 +26678,7 @@ _080AD048:
 	adds r4, r0, #0
 	cmp r1, #9
 	bgt _080AD098
-	ldr r0, _080AD094 @ =0x03000240
+	ldr r0, _080AD094 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0xf
 	ands r0, r1
@@ -26709,7 +26709,7 @@ _080AD08C:
 _080AD090:
 	.word 0x03001284
 _080AD094:
-	.word 0x03000240
+	.word gFrameCount
 _080AD098:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x1c]
@@ -27108,7 +27108,7 @@ _080AD3AC:
 	str r0, [r1]
 	b _080AD3EE
 _080AD3BC:
-	ldr r0, _080AD3D0 @ =0x03000328
+	ldr r0, _080AD3D0 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #0xb
 	ands r0, r1
@@ -27119,7 +27119,7 @@ _080AD3BC:
 	b _080AD3EE
 	.incbin "baserom_eu.gba", 0xAD3CE, 0x2
 _080AD3D0:
-	.word 0x03000328
+	.word gKeysNew
 _080AD3D4:
 	cmp r3, #0
 	beq _080AD3E0
@@ -29349,7 +29349,7 @@ _080AE76C:
 	ldrsh r0, [r0, r3]
 	lsls r0, r0, #1
 	str r0, [sp, #0x20]
-	ldr r0, _080AE920 @ =0x03000240
+	ldr r0, _080AE920 @ =gFrameCount
 	ldr r0, [r0]
 	asrs r0, r0, #2
 	str r0, [sp, #0x54]
@@ -29540,7 +29540,7 @@ _080AE918:
 _080AE91C:
 	.word 0x03000FF4
 _080AE920:
-	.word 0x03000240
+	.word gFrameCount
 _080AE924:
 	.word 0x030002FC
 _080AE928:
@@ -29748,7 +29748,7 @@ sub_080AEA90:
 	bl sub_0800BD40
 	lsls r0, r0, #1
 	mov sb, r0
-	ldr r0, _080AEB54 @ =0x03000240
+	ldr r0, _080AEB54 @ =gFrameCount
 	ldr r0, [r0]
 	asrs r0, r0, #2
 	mov r8, r0
@@ -29834,7 +29834,7 @@ _080AEB3C:
 _080AEB50:
 	.word 0x030002DC
 _080AEB54:
-	.word 0x03000240
+	.word gFrameCount
 _080AEB58:
 	.word 0x03000FF4
 _080AEB5C:
