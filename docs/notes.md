@@ -206,7 +206,10 @@ in all four versions** (US 1542, EU 1559, JP 1546, prototype 1546 entries). See 
 | 2 | 122/126/122/120 | **"fours"**: BG metatile definitions (layer block `+0x00`) |
 | 3 | 425/429/426/421 | **BG maps** (layer block `+0x04`) |
 | 4 | 127/131/129/125 | **BG "chars"**: 4bpp tile graphics (layer block `+0x02`) |
-| 5-9 | | unknown |
+| 5 | 189/189/189/190 | per-room object list (record `+0x0A`; parsed with a 16-byte-per-type size table) |
+| 6 | 194/194/194/195 | per-room region list (record `+0x0C`; boxes -> grid cells) |
+| 7 | 30/31/31/29 | world-map data (record `+0x0E`) |
+| 8, 9 | | unknown |
 
 ## Backgrounds
 
@@ -299,15 +302,48 @@ Possibly the E3 2005 demo (E3 2005 was 18-20 May). Not confirmed. sha1 `6e485519
   * Stampede Sprint uses prototype song 27; retail uses song 10.
   * Cobra Track 0-4 and End Sequence have **no music** (`-1`) in the prototype.
 * Resource archive: same format, same compression methods. Every entry decompresses correctly.
-* **Reported:** Poisonous Pipeline crashes **as soon as it starts loading** in this build. Ruled out so far:
-  * background: all ids in range; the rendered background is **pixel-identical** to retail US (only resource
-    numbers differ, because the prototype's archive order differs);
-  * no BG size limit: it is not the largest level in tiles, metatiles, map cells or map dimensions;
-  * object list (type 5 via record `+0x0A`, parsed by `0x08002EC4` / US `0x08002EF4` using a 16-byte-per-type
-    table, prototype `0x0872BC24` / US `0x086EF444`): same length (3584 bytes), header list parses identically
-    (ends at `0x518`, max type id 10). Only **10 bytes differ**, all inside one entry near offset `0xB98`
-    (`0x139->0x036`, `0x11F->0`, `0x5C->0x64`, `0x5D->0x56`, `0x1E7->0x1EA`, `0x28E->0x2E8`).
-  * Open. Next step is dynamic: run the prototype under mGBA and catch the faulting PC.
+* **Poisonous Pipeline crashes this build on load: SOLVED (stack buffer overflow).** See the section below.
+
+## Prototype crash: Poisonous Pipeline (stack buffer overflow)
+
+Reproduced in mGBA with `tools/mgba_harness`. The room load was redirected to record 49, see the harness README.
+
+**Chain** (prototype addresses; retail US in brackets):
+
+* `Room_LoadType6` `0x08006624` [`0x08006654`] loads the room's **type-6 region list** (record `+0x0C`; 121 entries
+  for Poisonous Pipeline). It is called on every room entry (6 call sites).
+* `Room_BuildCellLists` `0x08006398` [`0x080063C8`] then calls `CellList_Query0` `0x0800631C` [`0x0800634C`] for each entry.
+  `CellList_Query1`/`Query2` (`0x08006330`, `0x08006364`) use the same pattern.
+* `CellList_Query*` reserves a stack list: `sub sp,#0x104` = u32 count + **64** cell pointers.
+* `CollectGridCellsInBox` `0x08006280` [`0x080062B0`] turns the entry's box (shape index = `hw[0] >> 11`, table
+  `0x08730568`, converted to grid cells by `0x08017618`/`0x08017638`) into a list of cell pointers
+  (`0x08017658`). **It never checks the list size.**
+
+**Fault:** seven entries in Poisonous Pipeline's list each cover **72 cells**:
+`0800 00E9 xxxx 00B9` with x = `0x06D 0x1ED 0x426 0x4EC 0x5A8 0x66D 0x72D` (shape 1, 233, y = 185).
+The other 114 entries cover 1-4 cells. Entry 64 of the list lands on the saved LR (`0x03007EA4`). It holds an
+EWRAM cell pointer (`0x0200D04C`), so `pop {r1}; bx r1` jumps into EWRAM in ARM mode and runs data as code.
+mGBA stops at `0x0200D070` (invalid opcode); on hardware the game crashes.
+
+**Retail fix:** Rare fixed it twice:
+
+1. all three `CellList_Query*` buffers became `0x124` bytes = **exactly 72** entries;
+2. the seven entries were changed to `1000 00C9 ...` (shape 2, 201).
+
+The rest of the type-6 list was also adjusted (111 bytes differ).
+
+**Patch:** `patches/proto_poisonous_pipeline_fix.ips` (built by `tools/make_patches.py`) applies the retail buffer
+size to the prototype (6 halfwords). Verified in the harness: the same redirect no longer overflows or crashes.
+A full playthrough of the level with the patch has not been tested.
+
+Side findings from running the prototype:
+
+* `0x08073860` writes through a null pointer every few frames on the world map (`Store32` to `0x28`). It is harmless
+  on hardware.
+* `EnterWorldMapRoom` `0x0808A118`:
+  * stores the room in `0x0300031C` and calls `LoadBackground`;
+  * then calls `0x08083154(room)`, which builds the room state at `*0x0300039C` (`+6` = room id);
+  * then calls `Room_LoadType6(+0x0C)`, `Room_LoadObjectList`, and `Room_LoadType7(+0x0E)` (world-map data, type 7).
 
 ## Misc
 
@@ -324,5 +360,4 @@ Possibly the E3 2005 demo (E3 2005 was 18-20 May). Not confirmed. sha1 `6e485519
 * Rip and compare the prototype's changed/cut songs.
 * After the disassembly is done: MediaWiki articles on the game's subjects and technical topics.
 * After the disassembly is done: scripts that extract every asset, including metasprites assembled from their tiles.
-* Find out why Poisonous Pipeline crashes in the prototype.
 * Palette animation (magenta placeholder slots), BG layer `+0x06`.. fields, 8bpp layers (if any).

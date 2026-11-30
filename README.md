@@ -37,10 +37,10 @@ This counts code only; data formats are tracked in [`docs/notes.md`](docs/notes.
 <!-- progress:start -->
 | Version | Named functions | Known functions | Progress |
 |---------|-----------------|-----------------|----------|
-| USA (BDQE) | 50 | 2682 | 1.86% |
-| Europe (BDQP) | 50 | 2693 | 1.86% |
-| Japan (BDQJ) | 50 | 2695 | 1.86% |
-| Prototype 2005-05-06 (A5NE) | 50 | 2701 | 1.85% |
+| USA (BDQE) | 58 | 2682 | 2.16% |
+| Europe (BDQP) | 58 | 2693 | 2.15% |
+| Japan (BDQJ) | 58 | 2695 | 2.15% |
+| Prototype 2005-05-06 (A5NE) | 59 | 2701 | 2.18% |
 <!-- progress:end -->
 
 ## Tools
@@ -54,6 +54,13 @@ This counts code only; data formats are tracked in [`docs/notes.md`](docs/notes.
 | `tools/decompress.py <ver> --test` / `<ver> <type> <index> -o f` | Resource archive reader; every compression method (LZ77, RLE, static + adaptive Huffman) |
 | `tools/render_bg.py <ver> <record\|name\|--all> [-o dir]` | Render level/screen backgrounds (each layer + composite) to PNG (needs Pillow) |
 | `tools/symbols.py port us <ver>` / `progress` | Port symbols between versions; print the progress table |
+| `tools/mgba_harness/` | Headless mGBA harness (breakpoints, stepping, save states, screenshots) for dynamic analysis |
+| `tools/make_patches.py` | Build the IPS patches in `patches/` |
+
+## Patches
+
+* `patches/proto_poisonous_pipeline_fix.ips`: fixes the prototype's Poisonous Pipeline crash, a stack buffer
+  overflow, by applying retail's buffer size. Apply to `A5NE` only.
 | `tools/disasm.py <ver> <addr> [len] [--arm]` | Quick Thumb/ARM disassembly with literal-pool annotation (`pip install capstone`) |
 
 ## Docs

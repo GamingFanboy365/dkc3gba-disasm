@@ -8,3 +8,7 @@ __pycache__/
 *.pyc
 bg_out/
 *.png
+tools/mgba_harness/harness
+*.state
+*.ppm
+*.harness

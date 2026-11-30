@@ -9,10 +9,18 @@
 080028B8 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
 080028D8 LoadResource                    ; (dest, type, index, *size) decompress by header method
 080029C8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
+08002EC4 Room_LoadObjectList             ; record +0x0A -> type 5 list
 08004B34 AllocA                          ; malloc wrapper -> 0x08004B84
 08004B44 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
 08004B54 HeapAlloc                       
 08004E14 Free                            
+080057B0 Room_LoadType7                  ; record +0x0E -> type 7 (world-map data)
+08006280 CollectGridCellsInBox           ; appends grid cells covered by a box to a list. NO bounds check
+0800631C CellList_Query0                 ; 0x104-byte stack list = 64 cells: overflows in Poisonous Pipeline
+08006330 CellList_Query1                 ; same
+08006364 CellList_Query2                 ; same
+08006398 Room_BuildCellLists
+08006624 Room_LoadType6                  ; record +0x0C -> type 6 region list
 0800FCFC LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 08014428 IsVramAddress                   
 08014F38 AdaptiveHuffman_Setup           ; copies ARM decoder to RAM, allocs 0x1224-byte workspace
@@ -36,6 +44,7 @@
 08015840 AdaptiveHuffman_ReadByte        ; arm. 8 raw bits, bit-reversed via nibble table
 080158B0 StaticHuffman_DecodeBytes       ; arm
 08015910 StaticHuffman_DecodeHalfwords   ; arm
+0808A118 EnterWorldMapRoom               ; sets 0x0300031C, LoadBackground, loaders above
 080D7494 Bios_ArcTan2                    ; swi 0x0A
 080D7498 Bios_CpuFastSet                 ; swi 0x0C
 080D749C Bios_CpuSet                     ; swi 0x0B

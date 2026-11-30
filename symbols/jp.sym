@@ -9,10 +9,18 @@
 08002AB8 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
 08002AD8 LoadResource                    ; (dest, type, index, *size) decompress by header method
 08002BC8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
+080030FC Room_LoadObjectList             ; record +0x0A -> type 5 list
 08004D94 AllocA                          ; malloc wrapper -> 0x08004B84
 08004DA4 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
 08004DB4 HeapAlloc                       
 08005074 Free                            
+08005A10 Room_LoadType7                  ; record +0x0E -> type 7 (world-map data)
+080064E0 CollectGridCellsInBox           ; appends grid cells covered by a box to a list. NO bounds check
+0800657C CellList_Query0                 ; 0x124-byte stack list (72 cells); prototype had 0x104 (64)
+08006590 CellList_Query1                 ; same
+080065C4 CellList_Query2                 ; same
+080065F8 Room_BuildCellLists             
+08006884 Room_LoadType6                  ; record +0x0C -> type 6 region list
 080106F0 LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 08014E40 IsVramAddress                   
 0801595C AdaptiveHuffman_Setup           ; copies ARM decoder to RAM, allocs 0x1224-byte workspace
