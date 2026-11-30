@@ -78,7 +78,7 @@ Code also uses the end-of-table address (US `0x087000E4`).
 | `+0x40` | u32 | **bonus-room type** (BR rooms only) | confirmed |
 | `+0x44` | u32 | **bonus-room time limit** in seconds (10-60) | high |
 | `+0x48` | u32 | **bonus-room target count** (0 for "find the coin") | high |
-| `+0x4C`, `+0x60`, `+0x74`, `+0x88` | 4 x 0x14 | one block per background layer; first two u16s are indices (0-126) into a graphics table, `0xFFFF` = layer unused | likely |
+| `+0x4C`, `+0x60`, `+0x74`, `+0x88` | 4 x 0x14 | one block per BG layer: `u16 fours_id` (type 2; `0xFFFF` = layer unused), `u16 chars_id` (type 4), `u16 map_id` (type 3), `u16 ?`, then 12 more bytes | confirmed |
 
 Evidence for `+0x38` = music: all bosses share 8; all Brothers Bear huts plus Funky, Swanky and Wrinkly share 9;
 all world maps share 2; Cranky's Dojo 1-9 share `0x1B`; the credits and HEROPAGE screens share `0x1E`; mill levels
@@ -111,12 +111,12 @@ type 4 (counts 10-30) = probably stars. This still needs confirming in code.
   (240-243), giving 5 in total, one per language. The EU debug log (below) shows record **241** being loaded.
 * **EU**: 41 records differ from US, all inside the background-layer blocks. The affected records are the world
   maps, Cobra Track 0 and Blunder Bear, which are screens with on-screen text, so the graphics are probably localised.
-* **JP**: nearly every record differs, but only at layer-block `+0x02`, and always by **+2** for values >= 5.
-  JP has two extra entries inserted into the background graphics table.
+* **JP**: nearly every record differs, but only at layer-block `+0x02` (the chars id), and always by **+2** for
+  values >= 5. JP's type-4 bank has 129 entries instead of 127: two JP-only tile sets inserted at index 5.
 
 ## Sound / music
 
-* No BIOS sound or decompression calls (see below). The game has its own sequencer.
+* The game has its own sequencer.
 * **31 song headers** (US `0x08701B3C`, EU `0x0871F9EC`, JP `0x08707EF0`), each 0x14 bytes:
   `{u32 track_count, u32 480, ptr track_list, ptr channel_map, ptr instrument_table}`.
   480 is the classic MIDI PPQN (ticks per quarter note), so this is a MIDI-derived format.
@@ -130,13 +130,81 @@ type 4 (counts 10-30) = probably stars. This still needs confirming in code.
   hit `SOUNDCNT_H` (`0x04000082`) and `SOUNDBIAS` (`0x04000088`). This is most likely the software mixer.
 * `tools/songs.py` lists the headers.
 
-## BIOS usage / compression
+## Resource archive and compression
 
-* The game makes **no BIOS SWI calls at all**: no `LZ77UnComp`, `RLUnComp`, `HuffUnComp`, `CpuSet`,
-  `Div` or `VBlankIntrWait` in either Thumb (`DFxx`) or ARM (`EFxx0000`) form.
-  Any decompression is custom code. Not yet identified.
-* The developer log mentions `fours` (probably 4x4 metatiles), `chars` (4bpp tiles: 368 chars = `0x2E00` bytes)
-  and background modes `DM_1024` and `DM_DLOAD_2_LAYERS`. These are good names for the BG loader once it is found.
+**Correction:** an earlier version of these notes said the game makes no BIOS calls. That was wrong: the scan
+only covered `0x08000000-0x080B0000`. The game's BIOS wrapper library is at **`0x080DD900`** (US):
+
+| addr | SWI | wrapper |
+|------|-----|---------|
+| `0x080DD900` | `0x0A` | ArcTan2 |
+| `0x080DD904` | `0x0C` | CpuFastSet |
+| `0x080DD908` | `0x0B` | CpuSet |
+| `0x080DD90C` / `0x080DD910` | `0x07` | DivArm (quotient / remainder) |
+| `0x080DD918` | `0x13` | HuffUnComp |
+| `0x080DD91C` / `0x080DD920` | `0x12` / `0x11` | LZ77UnComp Vram / Wram |
+| `0x080DD924` / `0x080DD928` | `0x15` / `0x14` | RLUnComp Vram / Wram |
+| `0x080DDCD0`... | n/a | `bx r1` .. `bx r4` call veneers |
+
+### Archive
+
+All graphics and level data go through one archive (US: directory `0x080E3A10`, base `0x080E3A38`;
+EU `0x080E4BD8`, JP `0x080E5050`, prototype `0x080E1E38`):
+
+```
+GetResource(type, index)        @ 0x080028E8
+    sub = base + dir[type]                  ; dir = 10 x u32 offsets
+    return base + u32[sub + 4 + index*4]    ; u32[sub] = entry count
+```
+
+Every entry of types 1-9 starts with a BIOS-style header: `u32 = size << 8 | method << 4`.
+`LoadResource(dest, type, index, *size)` @ `0x08002908` and `AllocLoadResource(type, index, heap, *size)`
+@ `0x080029F8` switch on the method:
+
+| method | meaning | implementation |
+|--------|---------|----------------|
+| `0x00`, `0x50` | stored | BIOS CpuSet |
+| `0x10` | LZ77 (BIOS format) | SWI 0x11 / 0x12 |
+| `0x20` | Huffman (BIOS format) | SWI 0x13, **never used by data** |
+| `0x30` | RLE (BIOS format) | SWI 0x14 / 0x15 |
+| `0x40` | static Huffman, Mark Nelson *HUFF.C* layout (count runs `first,last,counts...`, 0-terminated; EOS = `0x100`; tree built with strict `<` and sentinel `0x201`) | Thumb setup `0x08015330`, ARM decoder `0x08015970`/`0x080159D0`. **No resource is compressed this way**: the 19 type-1 entries with `0x40` are animation banks that the sprite code (e.g. `0x08009A90`) detects and reads *in place*, i.e. stored. |
+| `0x60` | **adaptive Huffman (no LZ)**, see below | Thumb setup `0x08015000`, ARM decoder `0x080155E0` (bytes) / `0x08015660` (halfwords, VRAM) |
+
+`IsVramAddress` (`0x080144E4`) picks the byte or halfword-writing decoder. The ARM decoders are copied
+into RAM before running.
+
+### Method 0x60: adaptive Huffman
+
+* Workspace `0x1224` bytes: `+0` source pointer, `+4` next free node, `+8` symbol->node map (`0x102` x s16),
+  `+0x20C` node array (`0x203` x 8 bytes: `u32 weight, s16 parent, u16 child`).
+  `child` bit 15 set = leaf with symbol in the low bits; otherwise the node's children are `child` (bit 0) and `child+1` (bit 1).
+* Initial tree: root(weight 2) -> leaf `0x100` (end of stream, weight 1), leaf `0x101` (escape, weight 1). Next free node = 3.
+* Bits are read **LSB-first from little-endian 32-bit words**.
+* Escape: the next 8 bits are a literal, most significant bit first. A new symbol is added by splitting the
+  **last** node (index `free-1`) into a copy of itself plus the new leaf (weight 0).
+* After each output symbol: if root weight >= `0x8000`, rescale (halve leaf weights rounding up, rebuild);
+  then FGK-style update: increment, swap with the lowest-index node of the same old weight, move to parent.
+* `tools/decompress.py` has a 1:1 Python port.
+
+### Verification
+
+`tools/decompress.py <ver> --test` decompresses every entry of types 1-9. **All of them come out exactly at their
+header size in all four versions** (US 1542, EU 1559, JP 1546, prototype 1546 entries). See `docs/resources_*.txt`.
+
+### Resource types (partly identified)
+
+| type | count US/EU/JP/proto | contents |
+|------|----------------------|----------|
+| 0 | 482/482/482/468 | no compression header; first word is often a GBA colour. Unknown |
+| 1 | 444/444/444/456 | sprite/animation banks (code checks the method nibble) |
+| 2 | 122/126/122/120 | **"fours"**: BG metatile definitions (layer block `+0x00`) |
+| 3 | 425/429/426/421 | **BG maps** (layer block `+0x04`) |
+| 4 | 127/131/129/125 | **BG "chars"**: 4bpp tile graphics (layer block `+0x02`) |
+| 5-9 | | unknown |
+
+Proof for types 2/3/4: the developer log's sizes match exactly. For example, Warning Page layer 0
+(`fours layer 0:1172`, `chars, size:368, 0x2e00`, `map layer 0 size :76`) = type 2 #93 (1172 bytes),
+type 4 #98 (`0x2E00`), type 3 #370 (76). All eight figures for Barrel Drop Bounce match too.
 
 ## Debugger leftovers at the end of the ROM
 
@@ -181,6 +249,26 @@ The cartridge bus mirrors a 16 MiB ROM, so `0x09FDxxxx`/`0x09FExxxx` read file o
 * `0x0FFF000`-`0x0FFFEFF` (file offset): about 3.8 KB of mostly-zero data that differs per version. Probably also
   debugger work RAM. Not identified.
 
+## Prototype (A5NE, cartridge dated 2005-05-06)
+
+Possibly the E3 2005 demo (E3 2005 was 18-20 May). Not confirmed. sha1 `6e4855197b7deffd089dfde46875bebdc4739fa2`.
+
+* Game code **`A5NE`** (retail US is `BDQE`). Same crt0; `main` is also at `0x08000260`, but the compiler
+  allocated registers differently.
+* Only about 46% of functions match retail by exact fingerprint (`tools/funcmatch.py us e3`), against about 80% between the retail versions.
+* Has the same `0x09FE0000` debugger module, but **no debug log** in the AGBPrint buffer.
+* **Level table: 239 entries.**
+  * Record 206 is **`NOT USED`**; retail reuses it as `Warning Page`.
+  * **`Cranky's Dojo 9` does not exist yet.**
+  * `BR2 Barrel Shield Bust Up` asks for **15** items in the prototype and **10** in retail.
+* **Music: 32 songs (retail 31), 250 tracks (retail 238).**
+  * Prototype song **13 (12 tracks) was cut**, and no level uses it. Every song from 14 up moves down by one in retail.
+  * Songs 6, 12, 21, 22, 27 and 31 have different sequence data from their retail counterparts
+    (earlier arrangements, or different tunes).
+  * Stampede Sprint uses prototype song 27; retail uses song 10.
+  * Cobra Track 0-4 and End Sequence have **no music** (`-1`) in the prototype.
+* Resource archive: same format, same compression methods. Every entry decompresses correctly.
+
 ## Misc
 
 * The JP ROM contains a partly LZ-compressed `©1996-2005 Nintendo / Game By Rare` string
@@ -188,9 +276,11 @@ The cartridge bus mirrors a 16 MiB ROM, so `0x09FDxxxx`/`0x09FExxxx` read file o
 
 ## TODO / open questions
 
-* Find the custom decompressor(s) (BG loader: search for code using the layer-block ids).
-* Find the graphics table that the layer-block ids index (JP has 2 extra entries).
+* Decode the "fours" (metatile) and map formats and render backgrounds to PNG; find the palettes.
+* Identify resource types 0 and 5-9.
 * Confirm bonus types 1/2/4 in code.
 * Decode the remaining record fields (`+0x08`-`+0x14`, `+0x20`, `+0x2C`-`+0x34`, `+0x3C`).
 * Work out whether `SPRITE GRID` / `Trev's Test Level` can be reached (debug menu? cheat?).
 * Decode the music track stream format and the 0x44-byte instrument records.
+* Rip and compare the prototype's changed/cut songs.
+* After the disassembly is done: MediaWiki articles on the game's subjects and technical topics.

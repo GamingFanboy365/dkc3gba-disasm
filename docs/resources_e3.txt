@@ -1,0 +1,11 @@
+archive dir 0x080E1E38 base 0x080E1E60
+type 0: 468 entries (no compression header; format unknown)
+type 1:  456 entries  methods {'00': 299, '10': 39, '30': 3, '40': 17, '60': 98}  -> 456 ok, 0 bad
+type 2:  120 entries  methods {'00': 4, '10': 38, '30': 29, '50': 12, '60': 37}  -> 120 ok, 0 bad
+type 3:  421 entries  methods {'00': 45, '10': 169, '30': 115, '60': 92}  -> 421 ok, 0 bad
+type 4:  125 entries  methods {'00': 17, '10': 47, '50': 9, '60': 52}  -> 125 ok, 0 bad
+type 5:  190 entries  methods {'00': 4, '10': 56, '60': 130}  -> 190 ok, 0 bad
+type 6:  195 entries  methods {'10': 38, '60': 157}  -> 195 ok, 0 bad
+type 7:   29 entries  methods {'10': 3, '60': 26}  -> 29 ok, 0 bad
+type 8:    2 entries  methods {'01': 1, '06': 1}  -> 2 ok, 0 bad
+type 9:    8 entries  methods {'10': 8}  -> 8 ok, 0 bad

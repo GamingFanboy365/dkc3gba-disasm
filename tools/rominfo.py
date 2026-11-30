@@ -8,7 +8,7 @@ import os
 import sys
 import zlib
 
-from common import baserom_path, identify, u32
+from common import VERSIONS, baserom_path, identify, u32
 
 
 def header_checksum(d):
@@ -56,5 +56,5 @@ def main(paths):
 
 
 if __name__ == "__main__":
-    args = sys.argv[1:] or [baserom_path(v) for v in ("us", "eu", "jp")]
+    args = sys.argv[1:] or [baserom_path(v) for v in VERSIONS]
     main(args)

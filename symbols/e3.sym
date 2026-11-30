@@ -1,0 +1,52 @@
+# Prototype 2005-05-06 (A5NE) symbols, ported from us by tools/symbols.py (edit freely).
+# Format: <address> <name> [; comment]
+080000C0 crt0_Start                      ; arm. sets IRQ/SYS stacks, installs IRQ handler, calls main
+080000FC EnableIrqs                      ; arm. clear CPSR I
+08000114 DisableIrqs                     ; arm. set CPSR I
+0800012C IrqDispatcher                   ; arm. IE&IF priority dispatch through table at 0x03000350
+08000260 main
+0800026C GameMain                        ; WAITCNT=0x4014, init, RNG seed 0x3407C7A5
+080028B8 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
+080028D8 LoadResource                    ; (dest, type, index, *size) decompress by header method
+080029C8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
+08004B34 AllocA                          ; malloc wrapper -> 0x08004B84
+08004B44 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
+08004B54 HeapAlloc                       
+08004E14 Free                            
+0800FCFC LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
+08014428 IsVramAddress                   
+08014F38 AdaptiveHuffman_Setup           ; copies ARM decoder to RAM, allocs 0x1224-byte workspace
+08014FAC AdaptiveHuffman_DecodeToWram    
+08014FF8 AdaptiveHuffman_DecodeToVram    
+08015044 AdaptiveHuffman_Teardown        
+08015070 AdaptiveHuffman_InitTree        
+0801510C AdaptiveHuffman_Rescale         ; halve weights + rebuild when root weight >= 0x8000
+08015268 StaticHuffman_Setup             ; method 0x40 (unused by data)
+080152F8 StaticHuffman_DecodeToWram      
+08015350 StaticHuffman_DecodeToVram      
+080153A8 StaticHuffman_Teardown          
+080153E0 StaticHuffman_ReadCounts        ; Nelson-style first,last,counts...,0
+0801545C StaticHuffman_BuildTree         
+08015520 AdaptiveHuffman_DecodeBytes     ; arm. copied to RAM before use
+080155A0 AdaptiveHuffman_DecodeHalfwords ; arm. VRAM-safe variant
+08015644 AdaptiveHuffman_DecodeSymbol    ; arm
+0801568C AdaptiveHuffman_AddSymbol       ; arm
+08015700 AdaptiveHuffman_Update          ; arm
+08015770 AdaptiveHuffman_SwapNodes       ; arm
+08015840 AdaptiveHuffman_ReadByte        ; arm. 8 raw bits, bit-reversed via nibble table
+080158B0 StaticHuffman_DecodeBytes       ; arm
+08015910 StaticHuffman_DecodeHalfwords   ; arm
+080D7494 Bios_ArcTan2                    ; swi 0x0A
+080D7498 Bios_CpuFastSet                 ; swi 0x0C
+080D749C Bios_CpuSet                     ; swi 0x0B
+080D74A0 Bios_DivArm                     ; swi 0x07
+080D74A4 Bios_DivArmMod                  ; swi 0x07, returns remainder
+080D74AC Bios_HuffUnComp                 ; swi 0x13
+080D74B0 Bios_LZ77UnCompVram             ; swi 0x12
+080D74B4 Bios_LZ77UnCompWram             ; swi 0x11
+080D74B8 Bios_RLUnCompVram               ; swi 0x15
+080D74BC Bios_RLUnCompWram               ; swi 0x14
+080D7CF0 CallViaR1                       ; bx r1 veneer
+080D7CF4 CallViaR2                       ; bx r2 veneer
+080D7CF8 CallViaR3                       ; bx r3 veneer
+080D7CFC CallViaR4                       ; bx r4 veneer
