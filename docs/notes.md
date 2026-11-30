@@ -345,6 +345,160 @@ Side findings from running the prototype:
   * then calls `0x08083154(room)`, which builds the room state at `*0x0300039C` (`+6` = room id);
   * then calls `Room_LoadType6(+0x0C)`, `Room_LoadObjectList`, and `Room_LoadType7(+0x0E)` (world-map data, type 7).
 
+## Music track names
+
+Song indices (level record `+0x38`) matched to track names via the levels that use them.
+"=" means the level groups line up exactly with known track usage. "?" means unconfirmed.
+
+| # | track | used by (record names) |
+|---|-------|------------------------|
+| 0 | Stilt Village | Lakeside Limbo, Tidal Trouble, Kreeping Klasps, Stormy Seas, SPRITE GRID, Trev's Test Level, WORLDMAP PAUSE, FRONTEND, End Sequence |
+| 1 | Mill Fever | Doorstop Dash, Murky Mill, Squeals on Wheels |
+| 2 | world map theme (name ?) | all 10 map screens |
+| 3 | intro tune | Diddymask Frontend (diving-mask intro) |
+| 4 | title theme (arrangement of DKC's "Aquatic Ambience", per reports) | Title Screen |
+| 5 | Frosty Frolics | Skidda's Row, Lemguin Lunge |
+| 6 | Bonus Time | every BR (bonus room) |
+| 8 | Boss Boogie | Belcha, Squirt, KAOS, Bleak, Barbos, Kastle Kaos, Knautilus |
+| 9 | Brothers Bear theme (also Funky, Wrinkly, Swanky, Banana Queen) | all bear huts, Funky hut, Wrinkly, Swanky |
+| 10 | "Banana Queen" (US sound test) / "Jungle Ambience" (EU sound test) | Stampede Sprint (start) |
+| 11 | Treetop Tumble | Barrel Shield Bust-Up, Springin' Spiders, Ripsaw Rage, Sunken Spruce, Swoopy Salvo |
+| 12 | River Ambience / Enchanted Riverbank | Riverside Race, Bobbing Barrel Brawl, Lightning Lookout |
+| 13 | Water World | Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish |
+| 14 | Arich boss theme | Arich's Ambush, Kroctopus Krush |
+| 17 | Cascade Capers | Rocket Barrel Ride, Tracker Barrel Trek, Barrel Drop Bounce |
+| 18 | Nuts and Bolts | Fire-Ball Frenzy, Blazing Bazukas, Krack Shot Kroc |
+| 19 | Pokey Pipes | Low-G Labyrinth, Dingy Drainpipe, Poisonous Pipeline |
+| 20 | Cavern Caprice | Buzzer Barrage, Pot Hole Panic, Creepy Caverns, Tyrant Twin Tussle, the four "Exit ..." rooms |
+| 21 | Jangle Bells | Demolition Drainpipe, Tearaway Toboggan, Surf's Up, Rocket Rush, Swankys World 1-8 |
+| 22 | Rockface Rumble | Krevice Kreepers, Cliffside Blast, Kong-Fused Cliffs, Ropey Rumpus, Criss Kross Cliffs |
+| 23 | Jungle Jitter | Konveyor Rope Klash, Koindozer Klamber |
+| 24 | secret-cave theme (name ?) | all "Cave ..." rooms, WHIRLPOOL WRECK |
+| 25 | Cranky interior | Cranky Interior |
+| 27 | Cranky's Dojo theme | Cranky's Dojo 1-9 |
+| 28 | Funky minigame theme | Cobra Track 0-4, DK Hut for intro |
+| 29 | game over (arrangement of the arcade Donkey Kong "Opening", per reports) | Game Over Page |
+| 30 | credits | CREDITS, HEROPAGE 1-3 |
+
+Songs 7, 15, 16 and 26 are not referenced by any level record. They are presumably played by code
+(e.g. a chase theme for Stampede Sprint, boss variants), or unused.
+The prototype has one more song (its #13 was cut), so its indices from 14 upward are one higher.
+
+## Regional differences
+
+Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
+
+* **US was built from an earlier build than EU/JP** [ROM]: the object/region lists (types 5/6) of **44 rooms differ
+  between US and EU, while EU and JP are identical in every room**. Affected rooms include Lakeside Limbo, Doorstop Dash,
+  Tidal Trouble, Skidda's Row, Surf's Up, Stormy Seas, Swoopy Salvo, the main world map and many bonus rooms. The US-only
+  level bugs below are consistent with this.
+* US-only level bugs [reported; the affected rooms' data does differ in US, ROM]:
+  * Surf's Up: only the "N" KONG letter is present in US. US also lacks the second blast barrel that stops you skipping
+    the first toboggan by throwing Dixie over it.
+  * Tidal Trouble: a Knocka can be led to the breakable floor near the end and then floats in mid-air (US only).
+  * The first time you touch a level's end flag, you can pause and exit as if the level were already cleared (US only).
+* Sound test [ROM]: the Stampede Sprint opening song is named "Banana Queen" in US and "Jungle Ambience" in EU English.
+  The EU French/German/Spanish/Italian names still mean "Banana Queen" (e.g. "Reine des bananes" is in the EU ROM).
+* Sound test, Enchanted Riverbank [reported]: US plays the land and underwater versions at the same time; EU/JP play
+  only the underwater one.
+* Pause screen from the world map [reported]: US has a red/yellow star background, like the prototype; EU/JP have a blue
+  star. The option font differs in all three versions.
+* Japan [reported]: redesigned title logo; the title text is shifted left/off-centre.
+* Languages [ROM: the EU-only Warning Page records and the localised layer graphics]: EU has English, French, German,
+  Spanish and Italian; US English only; JP mostly Japanese.
+* Data [ROM]: JP inserts two extra BG tile sets (type 4, +2 shift); EU has 4 extra Warning Page records and localised BG
+  graphics for the world maps, Cobra Track 0 and Blunder Bear.
+* Serials: AGB-BDQE-USA, AGB-BDQP-EUR, AGB-BDQJ-JPN; an Australian AGB-BDQU also exists [reported, no dump].
+* Release dates [reported]: 3 Nov 2005 (NA), 4 Nov 2005 (EU), 7 Nov 2005 (AU), 1 Dec 2005 (JP).
+
+## Unused and leftover content
+
+* **SPRITE GRID** (record 0) and **Trev's Test Level** (record 1) [ROM]. Reported behaviour:
+  * Both can be reached by forcing a level number into `0x03000050` (32-bit, US) and then picking any stage.
+    Use value 0 for SPRITE GRID and 1 for Trev's Test Level.
+  * SPRITE GRID: no pause menu; you can only move two ski-lift sprites around, with Stilt Village playing (song 0 [ROM]).
+  * Trev's Test Level: enter a bonus game first; when it ends, you land in a test map that shows only a broken background.
+  * "Trev" is presumably programmer Trevor Attwood.
+* **Unused Funky minigame = Cobra Track 4 (record 235)** [ROM]:
+  * Funky's minigame selection uses four level-record bytes: US `0x91DCA/0x91DCE/0x91DD2/0x91DD6` (`movs r1, #imm`);
+    EU `0x92B9E/0x92BA2/0x92BA6/0x92BAA`; JP `0x93042/0x93046/0x9304A/0x9304E`.
+  * Values used are `0xB7` (Cobra Track 0), `0xB9` (2), `0xB8` (1) and `0xEA` (Cobra Track 3).
+  * `0xEB` (Cobra Track 4) is never selected. Reportedly it's an unfinished minigame: grass with nowhere to use the
+    boat, and "MISSION END" right after it starts.
+* **Audio driver error strings** [ROM, all four builds including the prototype]: "AUDIO ERROR, ..." messages, e.g.
+  pitch too high/low, MIDI delta time too big, too many notes on channel N (polyphony), more than 16 tracks in song,
+  tune number out of range. They match the sound driver's MIDI-based design and its 16-track limit (see Sound).
+* **Developer name table / debug text** [ROM]: the internal room names (see Level table) start at US `0x0E2734`,
+  EU `0x0E38FC`, JP `0x0E3D78`.
+* **AGBPrint debug log** in the US/EU images [ROM], see "Debugger leftovers".
+* **Hidden background art**: background images larger than what is shown.
+  * Brigadier Bazooka Bear's bunker holds a full image of Mekanos (earlier map version, simpler Cranky's Dojo entrance)
+    [ROM: record 175, layer 2 is a 192x168 Mekanos map scene].
+  * Benny's Chairlift holds the left half of Razor Ridge (earlier version, grey paths) [record 173, layer 3 is 288 px wide].
+  * Boomer's Bomb Shelter has trees that are almost completely covered [record 172, layer 2].
+
+  The Brothers Bear huts are records 169-182; render them with `tools/render_bg.py us "Bazooka Bear"` etc.
+* **Cheat codes** [strings in ROM, retail only, none in the prototype]: entered via Options > Enter Cheat.
+  * EXTRAS: minigames on the main menu.
+  * AQUA: all 98 Bonus Coins on new files.
+  * MUSIC: music test.
+  * MONKEY: +50 lives.
+  * HARDER: no Star Barrels.
+  * TUFFER: no DK or Star Barrels on new games.
+  * KREDITS: plays the credits.
+
+## Prototype (v0.6) differences, reported
+
+Reported for the 2005-05-06 build (cartridge labelled v0.6). Items marked [ROM] are confirmed here.
+
+* Boot and title:
+  * No health/safety screen [ROM: record 206 is "NOT USED"].
+  * Title opens with an iris instead of a fade.
+  * The copyright years are separated by a comma, not a dash.
+  * Main Game / Extras are unlocked from the start.
+  * No cheats [ROM: no cheat strings].
+* Text and UI:
+  * Thinner pause-menu font, also used for "BEST SCORE".
+  * Shorter save message ("SAVING GAME, DO NOT TURN OFF.").
+  * Many small grammar fixes in dialogue later on.
+  * The Bonus Coin total (98) is shown on pickup.
+  * Wrong count of Brothers Bear icon squares.
+* Map:
+  * Belcha's Barn has no flag.
+  * The Kremwood Forest level order matches the SNES (Barrel Shield Bust-Up first).
+  * "Brash's Cabin" instead of "Brash's Stadium".
+  * Level flags are always pink (Dixie's colour).
+  * Arich's flag never changes.
+  * Krematoa's flag is hidden by the volcano.
+  * Smaller Bounty Bay opening.
+  * Benny's chairlift quirks.
+  * You can't swim down Kaos Kore's waterfall.
+  * Barbos' Barrier and Kroctopus Krush are marked with banana peels.
+* Funky:
+  * The Extras menu lists "Funky's Challenge".
+  * Challenges 2 and 3 are swapped.
+  * Challenge 4 (Race) crashes, so Funky's Banana Bird can't be obtained.
+  * No minigame music or sound effects: the Brothers Bear theme continues instead.
+  * Bullets are white.
+* Cranky's Dojo gives bigger rewards. Swanky's Dash: Dixie is faster.
+* Levels:
+  * Fire-Ball Frenzy: the Karbines lag behind their platform.
+  * Waterfall misalignment in Rocket Barrel Ride and Tracker Barrel Trek.
+  * Squirt's Showdown has memory problems.
+  * Konveyor Rope Klash: crash if a defeated Koin touches the Kongs.
+  * Lightning Lookout BR2: a static lightning sprite on a red background, and the stage is glitched afterwards.
+  * Stampede Sprint:
+    * the Chase theme starts immediately and doesn't loop [ROM: the prototype uses song 27 here];
+    * the Ellie barrel can be bypassed;
+    * the three Sneeks are missing.
+  * Kroctopus drops TNT barrels.
+  * Floodlit Fish: the Gleamin' Breams are always lit.
+  * Poisonous Pipeline crashes: **cause found [ROM]**, see "Prototype crash".
+* Audio:
+  * The boss theme has a stuck instrument.
+  * Enchanted Riverbank is one long track that plays the land and water halves in sequence
+    [ROM: the prototype's songs differ, see Prototype].
+
 ## Misc
 
 * The JP ROM contains a partly LZ-compressed `©1996-2005 Nintendo / Game By Rare` string

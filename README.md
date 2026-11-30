@@ -85,7 +85,10 @@ Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in
 
 ## Docs
 
-* [`docs/notes.md`](docs/notes.md): findings so far
+* [`docs/notes.md`](docs/notes.md): technical findings, including regional differences, unused/leftover content,
+  prototype differences and music track names (each item marked as verified in the ROMs or reported)
+* [`docs/game_facts.md`](docs/game_facts.md): game facts (characters, worlds, items, changes from the SNES version),
+  collected as source material for the planned wiki articles
 * `docs/levels_{us,eu,jp,e3}.txt`: level table dumps (with decoded fields)
 * `docs/songs_{us,eu,jp,e3}.txt`: music song header lists
 * `docs/resources_{us,eu,jp,e3}.txt`: resource archive summary and decompression test results
