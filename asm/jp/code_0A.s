@@ -14143,7 +14143,7 @@ _080A6F08:
 	bl sub_080854F0
 	bl sub_080051FC
 	bl sub_080A7028
-	bl sub_08002E28
+	bl TextCache_Reset
 	ldr r4, _080A6F50 @ =gNextGameMode
 	ldr r0, [r4]
 	bl sub_080DEE8C
@@ -18155,7 +18155,7 @@ _080A8F0E:
 	asrs r5, r0, #0x10
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08003068
+	bl GetText
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #6

@@ -42,10 +42,10 @@ _080D73DC:
 _080D7418:
 	movs r0, #0
 	movs r1, #0
-	bl sub_08002C64
+	bl TextCache_LoadGroup
 	ldr r0, _080D742C @ =0x00002710
 	movs r1, #0
-	bl sub_08002C64
+	bl TextCache_LoadGroup
 	movs r0, #5
 	b _080D746A
 _080D742C:
@@ -56,7 +56,7 @@ _080D7430:
 _080D7434:
 	movs r0, #1
 	movs r1, #0
-	bl sub_08002C64
+	bl TextCache_LoadGroup
 	ldr r0, _080D7450 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -71,7 +71,7 @@ _080D7450:
 _080D7454:
 	movs r0, #1
 	movs r1, #0
-	bl sub_08002C64
+	bl TextCache_LoadGroup
 	movs r0, #2
 	b _080D7472
 _080D7460:
@@ -84,19 +84,19 @@ _080D7468:
 	movs r0, #4
 _080D746A:
 	movs r1, #0
-	bl sub_08002C64
+	bl TextCache_LoadGroup
 	movs r0, #1
 _080D7472:
 	movs r1, #0
-	bl sub_08002C64
+	bl TextCache_LoadGroup
 	b _080D748A
 _080D747A:
 	ldr r0, _080D7490 @ =0x00002710
 	movs r1, #0
-	bl sub_08002C64
+	bl TextCache_LoadGroup
 	movs r0, #1
 	movs r1, #0
-	bl sub_08002C64
+	bl TextCache_LoadGroup
 _080D748A:
 	pop {r0}
 	bx r0

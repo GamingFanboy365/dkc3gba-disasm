@@ -19,6 +19,8 @@
 03000438 gLoadedAnimBanks                ; data. table of loaded animation banks (8-byte entries, -1 terminated)
 03000440 gGameState                      ; data. large game state block (current file/progress; +0xBA flag bits, +0xE4 map position)
 0300044C gPlayerName                     ; data. 3 letters + NUL (gGameState + 0x0C); default "DKC"
+03000454 gLeadKong                       ; data. probably the Kong in front (gGameState + 0x14; read by EnterLevel and the player classes) [tentative]
+03000458 gLives                          ; data. s16 (gGameState + 0x18) [emulator: in-level pause shows it]
 030004C0 gLevelStatus                    ; data. 2 bits per level, 55 levels (gGameState + 0x80)
 030004E4 gBearCoins                      ; data. u8 count (gGameState + 0xA4) [emulator: pause screen]
 030004E5 gBonusCoinBits                  ; data. 13 bytes, one bit per Bonus Coin (98) [emulator]
@@ -29,6 +31,7 @@
 030006A0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
+03000DC0 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
 03000E5C gCollisionList                  ; data. registered collision nodes
 03000EC0 gSaveManager                    ; data. slot status words; +0x10 pointers to the 3 loaded slots
 03000EDC gGlobalSave                     ; data. 0x88-byte global save (in-RAM copy)
@@ -88,6 +91,9 @@
 080028E8 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
 08002908 LoadResource                    ; (dest, type, index, *size) decompress by header method
 080029F8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
+08002C58 TextCache_Reset                 ; marks the gTextCache slots empty (called by GameLoop)
+08002C94 TextCache_LoadGroup             ; loads a string group into one of the cache slots
+08002E60 GetText                         ; (id): id >= 10000 -> secondary bank (type 8 entry 1, id - 10000)
 08002EF4 Room_LoadObjectList             ; record +0x0A -> type 5 list
 08004AAC InitHeap                        ; EWRAM heap at 0x02000000
 08004B1C nullsub_08004B1C

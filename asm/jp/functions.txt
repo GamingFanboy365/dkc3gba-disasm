@@ -83,9 +83,9 @@
 08002BC8 thumb AllocLoadResource
 08002CE4 thumb sub_08002CE4
 08002DE4 thumb sub_08002DE4
-08002E28 thumb sub_08002E28
-08002E9C thumb sub_08002E9C
-08003068 thumb sub_08003068
+08002E28 thumb TextCache_Reset
+08002E9C thumb TextCache_LoadGroup
+08003068 thumb GetText
 080030FC thumb Room_LoadObjectList
 08003160 thumb sub_08003160
 080032E0 thumb sub_080032E0

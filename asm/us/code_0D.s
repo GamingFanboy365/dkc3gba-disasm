@@ -42,10 +42,10 @@ _080DD84C:
 _080DD888:
 	movs r0, #0
 	movs r1, #0
-	bl sub_08002C94
+	bl TextCache_LoadGroup
 	ldr r0, _080DD89C @ =0x00002710
 	movs r1, #0
-	bl sub_08002C94
+	bl TextCache_LoadGroup
 	movs r0, #5
 	b _080DD8DE
 _080DD89C:
@@ -56,7 +56,7 @@ _080DD8A0:
 _080DD8A4:
 	movs r0, #1
 	movs r1, #0
-	bl sub_08002C94
+	bl TextCache_LoadGroup
 	ldr r0, _080DD8C0 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -71,7 +71,7 @@ _080DD8C0:
 _080DD8C4:
 	movs r0, #1
 	movs r1, #0
-	bl sub_08002C94
+	bl TextCache_LoadGroup
 	movs r0, #2
 	b _080DD8E6
 _080DD8D0:
@@ -87,11 +87,11 @@ _080DD8DC:
 	ldr r0, _080DD8F0 @ =0x00002710
 _080DD8DE:
 	movs r1, #0
-	bl sub_08002C94
+	bl TextCache_LoadGroup
 	movs r0, #1
 _080DD8E6:
 	movs r1, #0
-	bl sub_08002C94
+	bl TextCache_LoadGroup
 	b _080DD8FC
 	.incbin "baserom_us.gba", 0xDD8EE, 0x2
 _080DD8F0:
@@ -99,7 +99,7 @@ _080DD8F0:
 _080DD8F4:
 	movs r0, #5
 	movs r1, #0
-	bl sub_08002C94
+	bl TextCache_LoadGroup
 _080DD8FC:
 	pop {r0}
 	bx r0

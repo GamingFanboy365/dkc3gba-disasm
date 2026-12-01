@@ -11514,7 +11514,7 @@ _080A59FC:
 	bl sub_0808443C
 	bl sub_08004FCC
 	bl sub_080A5B1C
-	bl sub_08002C58
+	bl TextCache_Reset
 	ldr r4, _080A5A44 @ =gNextGameMode
 	ldr r0, [r4]
 	bl sub_080DD83C

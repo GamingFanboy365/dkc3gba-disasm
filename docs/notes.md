@@ -209,7 +209,8 @@ in all four versions** (US 1542, EU 1559, JP 1546, prototype 1546 entries). See 
 | 5 | 189/189/189/190 | per-room object list (record `+0x0A`; 28 entry types, e.g. type 1 = item paths such as banana trails?; sizes in `gObjectTypeSizes`) |
 | 6 | 194/194/194/195 | per-room **actor placement list** (record `+0x0C`; see Actor system) |
 | 7 | 30/31/31/29 | world-map data (record `+0x0E`) |
-| 8, 9 | | unknown |
+| 8 | 2/6/2/2 | **text banks**: entry 0 = main text (EU: one entry per language), entry 1 = secondary bank for ids >= 10000 (see Text) |
+| 9 | | unknown |
 
 ## Backgrounds
 
@@ -412,11 +413,11 @@ Side findings from running the prototype:
     |------|------|------------|---------|
     | `+0x00` | 4 | n/a | signature `"D315"` (global block: `"G315"`) |
     | `+0x06` | 2 | n/a | checksum |
-    | `+0x08` | 1 | `+0x14` | ? (1 on a new game) |
+    | `+0x08` | 1 | `+0x14` | probably the **lead Kong** (1 on a new game; read by `EnterLevel` and the player classes) [tentative] |
     | `+0x09` | 3 | `+0x0C` | **player name** (default `"DKC"` [emulator]) |
     | `+0x0C` | 4 | `+0x08` | ? |
     | `+0x10` | 1 | `+0x00` | ? |
-    | `+0x11` | s8 | `+0x18` | probably **lives** (5 on a new game) |
+    | `+0x11` | s8 | `+0x18` | **lives** (5 on a new game) [emulator: in-level pause shows the poked value] |
     | `+0x12`, `+0x14` | 2 + 2 | `+0x7A`, `+0x7C` | ? |
     | `+0x16` | s8 | `+0xE4` | **world-map location** (read by `EnterWorldMap`) |
     | `+0x17` | s8 | `+0xE8` | ? |
@@ -504,6 +505,17 @@ Side findings from running the prototype:
     (* = room distribution only.)
   * **Corrections from emulator checks:** class 184 is the "No Nibbla" sign, not the friendly Nibbla. The Nid is
     123/124, not 52 (52 is still unidentified).
+
+## Text
+
+* All game text lives in archive **type 8**. `GetText(id)` (US `0x08002E60`) serves ids < 10000 from entry 0 and
+  ids >= 10000 from entry 1 (id - 10000). Entry counts: US 2, EU 6 (five languages + secondary), JP 2, prototype 2.
+* Bank format (US entry 0 at `0x08692170`): `u32 group count` (6), then `{u16 first id, u16 last id, u32 offset}`
+  per group. Each group has a table of u16 string offsets, followed by the text.
+  US groups: ids 0-4, 5-23, 24-30, 31-37, 38, 39-453 (454 strings).
+* Group 2 (ids 5-23: "Press START to continue.", the bonus prompts "BASH THE BADDIES!" etc., the save questions)
+  is plain ASCII; `\n` separates lines. The other groups look compressed; the format is still to be decoded.
+* `gTextCache` (`0x03000DC0`) keeps up to 4 loaded groups. `TextCache_Reset` runs every frame in `GameLoop`.
 
 ## Music track names
 

@@ -13619,7 +13619,7 @@ _080A6AE8:
 	bl sub_0808504C
 	bl sub_0800517C
 	bl sub_080A6C04
-	bl sub_08002DA8
+	bl TextCache_Reset
 	ldr r4, _080A6B30 @ =gNextGameMode
 	ldr r0, [r4]
 	bl sub_080DE9EC

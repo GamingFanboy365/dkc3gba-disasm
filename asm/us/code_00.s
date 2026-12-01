@@ -4554,11 +4554,11 @@ _08002C44:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08002C58
-sub_08002C58:
+	thumb_func_start TextCache_Reset
+TextCache_Reset:
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
-	ldr r1, _08002C8C @ =0x03000DC0
+	ldr r1, _08002C8C @ =gTextCache
 	movs r3, #0
 	movs r7, #1
 	rsbs r7, r7, #0
@@ -4584,12 +4584,12 @@ _08002C6E:
 	pop {r0}
 	bx r0
 _08002C8C:
-	.word 0x03000DC0
+	.word gTextCache
 _08002C90:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_08002C94
-sub_08002C94:
+	thumb_func_start TextCache_LoadGroup
+TextCache_LoadGroup:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4598,7 +4598,7 @@ sub_08002C94:
 	movs r0, #0
 	mov r8, r0
 	movs r3, #0
-	ldr r0, _08002CB8 @ =0x03000DC0
+	ldr r0, _08002CB8 @ =gTextCache
 	ldr r2, [r0, #4]
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -4609,7 +4609,7 @@ sub_08002C94:
 	b _08002CDA
 	.incbin "baserom_us.gba", 0x2CB6, 0x2
 _08002CB8:
-	.word 0x03000DC0
+	.word gTextCache
 _08002CBC:
 	adds r3, #1
 	cmp r3, #3
@@ -4773,16 +4773,16 @@ _08002E10:
 	.word 0x03000398
 	.incbin "baserom_us.gba", 0x2E14, 0x4C
 
-	thumb_func_start sub_08002E60
-sub_08002E60:
+	thumb_func_start GetText
+GetText:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
-	ldr r5, _08002E6C @ =0x03000DC0
+	ldr r5, _08002E6C @ =gTextCache
 	b _08002E72
 	.incbin "baserom_us.gba", 0x2E6A, 0x2
 _08002E6C:
-	.word 0x03000DC0
+	.word gTextCache
 _08002E70:
 	adds r5, #0xc
 _08002E72:
@@ -27001,7 +27001,7 @@ sub_0800E17C:
 	adds r4, r0, #0
 	adds r0, r5, #0
 	mov r1, sp
-	bl sub_08002E60
+	bl GetText
 	ldr r1, [sp]
 	orrs r1, r6
 	str r1, [r4, #0x20]
@@ -27815,7 +27815,7 @@ sub_0800EA5C:
 	adds r4, r0, #0
 	adds r0, r1, #0
 	mov r1, sp
-	bl sub_08002E60
+	bl GetText
 	b _0800EA72
 _0800EA6C:
 	strb r1, [r4]
@@ -27842,7 +27842,7 @@ sub_0800EA88:
 	adds r0, r1, #0
 	adds r4, r2, #0
 	mov r1, sp
-	bl sub_08002E60
+	bl GetText
 	adds r1, r0, #0
 	cmp r4, #0
 	beq _0800EAB6
@@ -27967,7 +27967,7 @@ sub_0800EB80:
 	sub sp, #4
 	movs r4, #1
 	mov r1, sp
-	bl sub_08002E60
+	bl GetText
 	b _0800EB96
 _0800EB8E:
 	cmp r1, #0xa
@@ -28605,7 +28605,7 @@ sub_0800F018:
 	adds r5, r0, #0
 	adds r0, r6, #0
 	mov r1, sp
-	bl sub_08002E60
+	bl GetText
 	ldr r0, [sp]
 	orrs r4, r0
 	adds r0, r5, #0
@@ -28632,7 +28632,7 @@ sub_0800F064:
 	sub sp, #4
 	adds r4, r1, #0
 	mov r1, sp
-	bl sub_08002E60
+	bl GetText
 	ldr r1, [sp]
 	orrs r1, r4
 	bl sub_0800EEE8

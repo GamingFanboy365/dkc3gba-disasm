@@ -32443,7 +32443,7 @@ _0809FB60:
 	bl sub_08081B44
 	bl sub_08004F9C
 	bl sub_0809FC7C
-	bl sub_08002C28
+	bl TextCache_Reset
 	ldr r4, _0809FBA8 @ =gNextGameMode
 	ldr r0, [r4]
 	bl sub_080D73CC

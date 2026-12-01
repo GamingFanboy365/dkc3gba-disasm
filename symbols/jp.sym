@@ -81,6 +81,9 @@
 08002AB8 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
 08002AD8 LoadResource                    ; (dest, type, index, *size) decompress by header method
 08002BC8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
+08002E28 TextCache_Reset                 ; marks the gTextCache slots empty (called by GameLoop)
+08002E9C TextCache_LoadGroup             ; loads a string group into one of the cache slots
+08003068 GetText                         ; (id): id >= 10000 -> secondary bank (type 8 entry 1, id - 10000)
 080030FC Room_LoadObjectList             ; record +0x0A -> type 5 list
 08004CDC InitHeap                        ; EWRAM heap at 0x02000000
 08004D4C nullsub_08004B1C                

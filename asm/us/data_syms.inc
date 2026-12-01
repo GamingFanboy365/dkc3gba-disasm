@@ -18,6 +18,8 @@
 	.set gLoadedAnimBanks, 0x03000438
 	.set gGameState, 0x03000440
 	.set gPlayerName, 0x0300044C
+	.set gLeadKong, 0x03000454
+	.set gLives, 0x03000458
 	.set gLevelStatus, 0x030004C0
 	.set gBearCoins, 0x030004E4
 	.set gBonusCoinBits, 0x030004E5
@@ -28,6 +30,7 @@
 	.set gCamera, 0x030006A0
 	.set gGamePaused, 0x030008A0
 	.set gActorFreeze, 0x030008B0
+	.set gTextCache, 0x03000DC0
 	.set gCollisionList, 0x03000E5C
 	.set gSaveManager, 0x03000EC0
 	.set gGlobalSave, 0x03000EDC

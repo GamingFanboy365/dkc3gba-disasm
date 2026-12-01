@@ -4727,8 +4727,8 @@ _08002D94:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08002DA8
-sub_08002DA8:
+	thumb_func_start TextCache_Reset
+TextCache_Reset:
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r1, _08002DDC @ =0x03000DC0
@@ -4785,15 +4785,15 @@ _08002E04:
 	subs r4, #1
 	cmp r4, #0
 	bge _08002DF0
-	bl sub_08002DA8
+	bl TextCache_Reset
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 _08002E18:
 	.word 0x03000DC0
 
-	thumb_func_start sub_08002E1C
-sub_08002E1C:
+	thumb_func_start TextCache_LoadGroup
+TextCache_LoadGroup:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4977,8 +4977,8 @@ _08002F98:
 	.word 0x03000398
 	.incbin "baserom_eu.gba", 0x2F9C, 0x4C
 
-	thumb_func_start sub_08002FE8
-sub_08002FE8:
+	thumb_func_start GetText
+GetText:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -27515,7 +27515,7 @@ sub_0800E388:
 	adds r4, r0, #0
 	adds r0, r5, #0
 	mov r1, sp
-	bl sub_08002FE8
+	bl GetText
 	ldr r1, [sp]
 	orrs r1, r6
 	str r1, [r4, #0x20]
@@ -28329,7 +28329,7 @@ sub_0800EC68:
 	adds r4, r0, #0
 	adds r0, r1, #0
 	mov r1, sp
-	bl sub_08002FE8
+	bl GetText
 	b _0800EC7E
 _0800EC78:
 	strb r1, [r4]
@@ -28356,7 +28356,7 @@ sub_0800EC94:
 	adds r0, r1, #0
 	adds r4, r2, #0
 	mov r1, sp
-	bl sub_08002FE8
+	bl GetText
 	adds r1, r0, #0
 	cmp r4, #0
 	beq _0800ECC2
@@ -28481,7 +28481,7 @@ sub_0800ED8C:
 	sub sp, #4
 	movs r4, #1
 	mov r1, sp
-	bl sub_08002FE8
+	bl GetText
 	b _0800EDA2
 _0800ED9A:
 	cmp r1, #0xa
@@ -29119,7 +29119,7 @@ sub_0800F224:
 	adds r5, r0, #0
 	adds r0, r6, #0
 	mov r1, sp
-	bl sub_08002FE8
+	bl GetText
 	ldr r0, [sp]
 	orrs r4, r0
 	adds r0, r5, #0
@@ -29146,7 +29146,7 @@ sub_0800F270:
 	sub sp, #4
 	adds r4, r1, #0
 	mov r1, sp
-	bl sub_08002FE8
+	bl GetText
 	ldr r1, [sp]
 	orrs r1, r4
 	bl sub_0800F0F4
