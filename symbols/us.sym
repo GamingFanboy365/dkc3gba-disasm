@@ -13,6 +13,7 @@
 03000344 gActorList                      ; data. head of the active actor list
 03000350 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
 030003A8 gGameMode                       ; data. last mode taken by GameLoop
+030003AC gSaveInProgress                 ; data
 030003B4 gKeysHeld                       ; data
 030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
 03000438 gLoadedAnimBanks                ; data. table of loaded animation banks (8-byte entries, -1 terminated)
@@ -22,6 +23,9 @@
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03000E5C gCollisionList                  ; data. registered collision nodes
+03000EC0 gSaveManager                    ; data. slot status words; +0x10 pointers to the 3 loaded slots
+03000EDC gGlobalSave                     ; data. 0x88-byte global save (in-RAM copy)
+03000F64 gCurrentSaveSlot                ; data. 0x78-byte slot being played (+0x7C = slot index)
 03001184 gVBlankCallback                 ; data
 030012A0 gCurrentSong                    ; data
 03001464 gSongRequest                    ; data
@@ -120,6 +124,19 @@
 08007650 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
 08007AEC Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
 08007B18 Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
+08008FC4 AnySaveFileUsed
+08008FF8 LoadSaveSlots                   ; allocates 360 bytes, reads the 3 slots (0x78 bytes each, blocks 0/15/30)
+0800911C LoadGlobalSave                  ; 0x88 bytes from block 45 into gGlobalSave
+080091E4 GetSaveSlotStatus
+08009384 SaveIo_Begin                    ; IME=0, sound VBlank off, gSaveInProgress=1, wait VBlank, Snd_HaltDma
+080093B8 SaveIo_End
+080093D8 WriteGlobalSave                 ; checksum -> +6, write 0x88 bytes at block 45
+08009408 WriteCurrentSaveSlot            ; gCurrentSaveSlot: checksum -> +6, write 0x78 bytes at block (slot*15); slot index at +0x7C
+08009440 SaveIo_WaitAfterWrite           ; 30 frames
+08009454 SaveSlot_Checksum               ; u16 sum of halfwords +8..+0x77
+08009474 GlobalSave_Checksum
+08009494 EraseSaveSlot                   ; fill 0xEE, write
+080094E8 EraseGlobalSave                 ; fill 0xEE, write
 08009524 SaveWriteBlocks                 ; (buf, size, first 8-byte block) via EEPROMWrite1_check
 0800959C SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
 080099C0 GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
@@ -433,6 +450,7 @@
 080AF244 Snd_StopSong                    ; current song = -1
 080AF2F2 PlaySfx                         ; (id, volume 0-127, pitch 16.16) -> handle (-1 if volume 0)
 080AF2F6 PlaySfxTimed                    ; same + r3 = timer (frames)
+080AF3A4 Snd_HaltDma                     ; DMA1 -> FIFO A reset, SOUNDCNT_X = 0
 080AF3C2 Snd_SetMixRate                  ; Hz: 10512 / 13379 (max accepted) / 18157 / 21024
 080AF43C Snd_GetCurrentSong
 080AF448 WaitForVBlankStart              ; busy-waits on VCOUNT == 160

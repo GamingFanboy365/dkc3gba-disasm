@@ -13635,7 +13635,7 @@ _080170DC:
 	cmp r4, #2
 	ble _080170DC
 	movs r1, #0xc
-	ldr r0, _08017154 @ =0x03000440
+	ldr r0, _08017154 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #2
 	bne _08017122
@@ -13664,7 +13664,7 @@ _0801714C:
 _08017150:
 	.word 0x0300085C
 _08017154:
-	.word 0x03000440
+	.word gGameState
 _08017158:
 	.word 0x03000834
 _0801715C:
@@ -13722,7 +13722,7 @@ _08017174:
 	bl sub_0805D78C
 	cmp r0, #0
 	beq _080171D4
-	ldr r0, _08017238 @ =0x03000440
+	ldr r0, _08017238 @ =gGameState
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
 	bne _080171E4
@@ -13778,7 +13778,7 @@ _08017230:
 _08017234:
 	.word 0x03000834
 _08017238:
-	.word 0x03000440
+	.word gGameState
 _0801723C:
 	.word 0x0300087C
 
@@ -28592,7 +28592,7 @@ _0801E728:
 	movs r1, #0x1d
 	bl CollisionNode_Register
 _0801E734:
-	ldr r0, _0801E758 @ =0x03000440
+	ldr r0, _0801E758 @ =gGameState
 	ldrh r1, [r0, #6]
 	movs r0, #0x80
 	ands r0, r1
@@ -28610,7 +28610,7 @@ _0801E74C:
 _0801E754:
 	.word sub_0801EA70+1
 _0801E758:
-	.word 0x03000440
+	.word gGameState
 
 	thumb_func_start StarBarrel_Update
 StarBarrel_Update:
@@ -28663,7 +28663,7 @@ sub_0801E784:
 	bl sub_0806BA18
 	ldr r0, _0801E7E8 @ =0x030002DC
 	ldr r1, [r0]
-	ldr r0, _0801E7EC @ =0x03000440
+	ldr r0, _0801E7EC @ =gGameState
 	adds r0, #0x7c
 	movs r2, #6
 	ldrsh r1, [r1, r2]
@@ -28686,7 +28686,7 @@ _0801E7E4:
 _0801E7E8:
 	.word 0x030002DC
 _0801E7EC:
-	.word 0x03000440
+	.word gGameState
 
 	thumb_func_start sub_0801E7F0
 sub_0801E7F0:
@@ -28805,7 +28805,7 @@ _0801E8A8:
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r5, #0x6c]
-	ldr r0, _0801E908 @ =0x03000440
+	ldr r0, _0801E908 @ =gGameState
 	ldr r0, [r0, #0x14]
 	adds r7, r1, #0
 	cmp r0, #1
@@ -28840,7 +28840,7 @@ _0801E900:
 _0801E904:
 	.word sub_0801EAB0+1
 _0801E908:
-	.word 0x03000440
+	.word gGameState
 _0801E90C:
 	.word 0x0801E910
 	.word _0801E924
@@ -29038,7 +29038,7 @@ sub_0801EA70:
 	thumb_func_start sub_0801EA80
 sub_0801EA80:
 	push {lr}
-	ldr r1, _0801EAA8 @ =0x03000440
+	ldr r1, _0801EAA8 @ =gGameState
 	ldr r0, _0801EAAC @ =0x030002DC
 	ldr r2, [r0]
 	ldrh r3, [r2, #6]
@@ -29058,7 +29058,7 @@ _0801EAA2:
 	bx r0
 	.incbin "baserom_jp.gba", 0x1EAA6, 0x2
 _0801EAA8:
-	.word 0x03000440
+	.word gGameState
 _0801EAAC:
 	.word 0x030002DC
 

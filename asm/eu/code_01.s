@@ -12844,7 +12844,7 @@ _0801698C:
 	cmp r4, #2
 	ble _0801698C
 	movs r1, #0xc
-	ldr r0, _08016A04 @ =0x03000440
+	ldr r0, _08016A04 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #2
 	bne _080169D2
@@ -12873,7 +12873,7 @@ _080169FC:
 _08016A00:
 	.word 0x0300085C
 _08016A04:
-	.word 0x03000440
+	.word gGameState
 _08016A08:
 	.word 0x03000834
 _08016A0C:
@@ -12931,7 +12931,7 @@ _08016A24:
 	bl sub_0805D03C
 	cmp r0, #0
 	beq _08016A84
-	ldr r0, _08016AE8 @ =0x03000440
+	ldr r0, _08016AE8 @ =gGameState
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
 	bne _08016A94
@@ -12987,7 +12987,7 @@ _08016AE0:
 _08016AE4:
 	.word 0x03000834
 _08016AE8:
-	.word 0x03000440
+	.word gGameState
 _08016AEC:
 	.word 0x0300087C
 
@@ -27801,7 +27801,7 @@ _0801DFD8:
 	movs r1, #0x1d
 	bl CollisionNode_Register
 _0801DFE4:
-	ldr r0, _0801E008 @ =0x03000440
+	ldr r0, _0801E008 @ =gGameState
 	ldrh r1, [r0, #6]
 	movs r0, #0x80
 	ands r0, r1
@@ -27819,7 +27819,7 @@ _0801DFFC:
 _0801E004:
 	.word sub_0801E320+1
 _0801E008:
-	.word 0x03000440
+	.word gGameState
 
 	thumb_func_start StarBarrel_Update
 StarBarrel_Update:
@@ -27872,7 +27872,7 @@ sub_0801E034:
 	bl sub_0806B2C8
 	ldr r0, _0801E098 @ =0x030002DC
 	ldr r1, [r0]
-	ldr r0, _0801E09C @ =0x03000440
+	ldr r0, _0801E09C @ =gGameState
 	adds r0, #0x7c
 	movs r2, #6
 	ldrsh r1, [r1, r2]
@@ -27895,7 +27895,7 @@ _0801E094:
 _0801E098:
 	.word 0x030002DC
 _0801E09C:
-	.word 0x03000440
+	.word gGameState
 
 	thumb_func_start sub_0801E0A0
 sub_0801E0A0:
@@ -28014,7 +28014,7 @@ _0801E158:
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r5, #0x6c]
-	ldr r0, _0801E1B8 @ =0x03000440
+	ldr r0, _0801E1B8 @ =gGameState
 	ldr r0, [r0, #0x14]
 	adds r7, r1, #0
 	cmp r0, #1
@@ -28049,7 +28049,7 @@ _0801E1B0:
 _0801E1B4:
 	.word sub_0801E360+1
 _0801E1B8:
-	.word 0x03000440
+	.word gGameState
 _0801E1BC:
 	.word 0x0801E1C0
 	.word _0801E1D4
@@ -28247,7 +28247,7 @@ sub_0801E320:
 	thumb_func_start sub_0801E330
 sub_0801E330:
 	push {lr}
-	ldr r1, _0801E358 @ =0x03000440
+	ldr r1, _0801E358 @ =gGameState
 	ldr r0, _0801E35C @ =0x030002DC
 	ldr r2, [r0]
 	ldrh r3, [r2, #6]
@@ -28267,7 +28267,7 @@ _0801E352:
 	bx r0
 	.incbin "baserom_eu.gba", 0x1E356, 0x2
 _0801E358:
-	.word 0x03000440
+	.word gGameState
 _0801E35C:
 	.word 0x030002DC
 

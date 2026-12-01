@@ -1392,7 +1392,7 @@ _08020BA0:
 	movs r1, #0
 	bl sub_080AA0F8
 _08020BA8:
-	ldr r0, _08020BDC @ =0x03000440
+	ldr r0, _08020BDC @ =gGameState
 	ldrh r1, [r0, #6]
 	movs r0, #0x40
 	ands r0, r1
@@ -1417,7 +1417,7 @@ _08020BA8:
 	b _08020BE8
 	.incbin "baserom_jp.gba", 0x20BDA, 0x2
 _08020BDC:
-	.word 0x03000440
+	.word gGameState
 _08020BE0:
 	adds r0, r1, #0
 	movs r1, #0
@@ -1711,7 +1711,7 @@ sub_08020E04:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
-	ldr r5, _08020E68 @ =0x03000440
+	ldr r5, _08020E68 @ =gGameState
 	ldrb r0, [r5, #0x1b]
 	cmp r0, #0
 	bne _08020EE8
@@ -1756,7 +1756,7 @@ sub_08020E04:
 	b _08020EE8
 	.incbin "baserom_jp.gba", 0x20E66, 0x2
 _08020E68:
-	.word 0x03000440
+	.word gGameState
 _08020E6C:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -2341,7 +2341,7 @@ _08021392:
 	bl sub_080A5A6C
 	cmp r0, #0
 	bne _080213AC
-	ldr r0, _080213E4 @ =0x030006A0
+	ldr r0, _080213E4 @ =gCamera
 	ldr r1, [r4, #4]
 	ldr r0, [r0, #4]
 	cmp r1, r0
@@ -2375,7 +2375,7 @@ _080213DA:
 	b _08021432
 	.incbin "baserom_jp.gba", 0x213E2, 0x2
 _080213E4:
-	.word 0x030006A0
+	.word gCamera
 _080213E8:
 	.word 0xFFFFFDFF
 _080213EC:
@@ -2465,7 +2465,7 @@ _08021482:
 	bl sub_080A5A6C
 	cmp r0, #0
 	bne _0802149C
-	ldr r0, _080214D8 @ =0x030006A0
+	ldr r0, _080214D8 @ =gCamera
 	ldr r1, [r4, #4]
 	ldr r0, [r0, #4]
 	cmp r1, r0
@@ -2501,7 +2501,7 @@ _080214CA:
 _080214D4:
 	.word 0xFFFFFDFF
 _080214D8:
-	.word 0x030006A0
+	.word gCamera
 _080214DC:
 	ldr r0, [r5]
 	cmp r0, #0
@@ -2558,7 +2558,7 @@ sub_0802152C:
 	bl sub_080217C8
 	cmp r0, #0
 	beq _08021552
-	ldr r0, _0802156C @ =0x03000440
+	ldr r0, _0802156C @ =gGameState
 	adds r0, #0x22
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -2579,7 +2579,7 @@ _08021552:
 _08021568:
 	.word 0xFFFFFDFF
 _0802156C:
-	.word 0x03000440
+	.word gGameState
 
 	thumb_func_start sub_08021570
 sub_08021570:
@@ -2691,7 +2691,7 @@ _08021634:
 	cmp r0, #0
 	beq _08021678
 _08021658:
-	ldr r0, _08021674 @ =0x03000440
+	ldr r0, _08021674 @ =gGameState
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
 	beq _08021678
@@ -2704,9 +2704,9 @@ _08021658:
 _08021670:
 	.word 0x030002DC
 _08021674:
-	.word 0x03000440
+	.word gGameState
 _08021678:
-	ldr r0, _08021698 @ =0x03000440
+	ldr r0, _08021698 @ =gGameState
 	ldrh r1, [r0, #6]
 	movs r0, #0x40
 	ands r0, r1
@@ -2722,7 +2722,7 @@ _08021690:
 	bx r0
 	.incbin "baserom_jp.gba", 0x21696, 0x2
 _08021698:
-	.word 0x03000440
+	.word gGameState
 
 	thumb_func_start sub_0802169C
 sub_0802169C:
@@ -2890,7 +2890,7 @@ sub_080217C8:
 	bl sub_08064BBC
 	cmp r0, #0
 	bne _080217EC
-	ldr r0, _080217E8 @ =0x03000440
+	ldr r0, _080217E8 @ =gGameState
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
 	bne _080217EC
@@ -2901,7 +2901,7 @@ sub_080217C8:
 	b _080217EE
 	.incbin "baserom_jp.gba", 0x217E6, 0x2
 _080217E8:
-	.word 0x03000440
+	.word gGameState
 _080217EC:
 	movs r0, #0
 _080217EE:
@@ -2967,7 +2967,7 @@ sub_08021840:
 sub_08021858:
 	push {lr}
 	adds r1, r0, #0
-	ldr r0, _08021874 @ =0x03000440
+	ldr r0, _08021874 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08021878
@@ -2979,7 +2979,7 @@ sub_08021858:
 	bl Hitbox_Init
 	b _08021886
 _08021874:
-	.word 0x03000440
+	.word gGameState
 _08021878:
 	adds r0, r1, #0
 	adds r0, #0x70
@@ -3116,7 +3116,7 @@ sub_0802198C:
 	ldr r0, [r0]
 	cmp r0, #0x16
 	beq _080219B6
-	ldr r0, _080219C4 @ =0x03000440
+	ldr r0, _080219C4 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080219CC
@@ -3129,7 +3129,7 @@ _080219B6:
 _080219C0:
 	.word 0x0300085C
 _080219C4:
-	.word 0x03000440
+	.word gGameState
 _080219C8:
 	.word 0xFFFFF9C0
 _080219CC:
@@ -3168,7 +3168,7 @@ _080219F0:
 _08021A04:
 	.word 0xFFFFFEE0
 _08021A08:
-	ldr r0, _08021A1C @ =0x03000440
+	ldr r0, _08021A1C @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08021A20
@@ -3179,7 +3179,7 @@ _08021A08:
 	b _08021A26
 	.incbin "baserom_jp.gba", 0x21A1A, 0x2
 _08021A1C:
-	.word 0x03000440
+	.word gGameState
 _08021A20:
 	movs r4, #0x84
 	lsls r4, r4, #3
@@ -17117,7 +17117,7 @@ sub_080287C0:
 	ands r0, r1
 	cmp r0, #0
 	beq _08028840
-	ldr r0, _080287E8 @ =0x03000440
+	ldr r0, _080287E8 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080287F0
@@ -17128,7 +17128,7 @@ sub_080287C0:
 _080287E4:
 	.word 0x0300085C
 _080287E8:
-	.word 0x03000440
+	.word gGameState
 _080287EC:
 	.word 0xFFFFFAC0
 _080287F0:
@@ -17170,7 +17170,7 @@ _08028808:
 _0802883C:
 	.word 0xFFFFF800
 _08028840:
-	ldr r0, _08028894 @ =0x03000440
+	ldr r0, _08028894 @ =gGameState
 	ldr r0, [r0, #0x14]
 	movs r2, #0x84
 	lsls r2, r2, #3
@@ -17210,7 +17210,7 @@ _0802888E:
 	pop {r0}
 	bx r0
 _08028894:
-	.word 0x03000440
+	.word gGameState
 
 	thumb_func_start sub_08028898
 sub_08028898:
@@ -17361,7 +17361,7 @@ _080289A8:
 	adds r0, r4, #0
 	movs r1, #0x5a
 	bl Motion_SetAccel
-	ldr r0, _080289E4 @ =0x03000440
+	ldr r0, _080289E4 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080289E8
@@ -17374,7 +17374,7 @@ _080289A8:
 	b _080289F6
 	.incbin "baserom_jp.gba", 0x289E2, 0x2
 _080289E4:
-	.word 0x03000440
+	.word gGameState
 _080289E8:
 	adds r0, r5, #0
 	adds r0, #0x68
@@ -23242,7 +23242,7 @@ _0802B68C:
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	strb r7, [r0, #4]
-	ldr r1, _0802B6B4 @ =0x030006A0
+	ldr r1, _0802B6B4 @ =gCamera
 	ldr r0, [r5, #4]
 	ldr r1, [r1, #4]
 	subs r0, r0, r1
@@ -23256,7 +23256,7 @@ _0802B68C:
 	orrs r0, r1
 	b _0802B6C8
 _0802B6B4:
-	.word 0x030006A0
+	.word gCamera
 _0802B6B8:
 	.word 0x00001DFF
 _0802B6BC:
@@ -23338,7 +23338,7 @@ sub_0802B72C:
 	adds r0, r4, r1
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	ldr r3, _0802B79C @ =0x030006A0
+	ldr r3, _0802B79C @ =gCamera
 	ldr r1, [r4]
 	ldr r2, [r3]
 	subs r1, r1, r2
@@ -23378,7 +23378,7 @@ _0802B794:
 	pop {r0}
 	bx r0
 _0802B79C:
-	.word 0x030006A0
+	.word gCamera
 
 	thumb_func_start sub_0802B7A0
 sub_0802B7A0:
@@ -27275,7 +27275,7 @@ _0802D58C:
 	bl sub_0800D6DC
 	movs r0, #0xc7
 	lsls r0, r0, #1
-	ldr r3, _0802D5D0 @ =0x030006A0
+	ldr r3, _0802D5D0 @ =gCamera
 	ldr r1, [r6]
 	ldr r2, [r3]
 	subs r1, r1, r2
@@ -27305,7 +27305,7 @@ _0802D5C8:
 _0802D5CC:
 	.word gActorList
 _0802D5D0:
-	.word 0x030006A0
+	.word gCamera
 _0802D5D4:
 	movs r1, #0xe2
 	lsls r1, r1, #1
@@ -27319,7 +27319,7 @@ _0802D5E6:
 	ldr r0, _0802D618 @ =0x0000018F
 	ldr r1, _0802D61C @ =0x03000834
 	ldr r3, [r1]
-	ldr r4, _0802D620 @ =0x030006A0
+	ldr r4, _0802D620 @ =gCamera
 	ldr r1, [r3]
 	ldr r2, [r4]
 	subs r1, r1, r2
@@ -27345,7 +27345,7 @@ _0802D618:
 _0802D61C:
 	.word 0x03000834
 _0802D620:
-	.word 0x030006A0
+	.word gCamera
 _0802D624:
 	movs r0, #0xe2
 	lsls r0, r0, #1
@@ -27356,7 +27356,7 @@ _0802D624:
 	beq _0802D714
 	movs r0, #0xc8
 	lsls r0, r0, #1
-	ldr r3, _0802D664 @ =0x030006A0
+	ldr r3, _0802D664 @ =gCamera
 	ldr r1, [r6]
 	ldr r2, [r3]
 	subs r1, r1, r2
@@ -27378,7 +27378,7 @@ _0802D624:
 	str r0, [r1]
 	b _0802D7FE
 _0802D664:
-	.word 0x030006A0
+	.word gCamera
 _0802D668:
 	movs r0, #0xe2
 	lsls r0, r0, #1
@@ -27390,7 +27390,7 @@ _0802D668:
 	ldr r0, _0802D6A8 @ =0x00000191
 	ldr r1, _0802D6AC @ =0x03000834
 	ldr r3, [r1]
-	ldr r4, _0802D6B0 @ =0x030006A0
+	ldr r4, _0802D6B0 @ =gCamera
 	ldr r1, [r3]
 	ldr r2, [r4]
 	subs r1, r1, r2
@@ -27415,7 +27415,7 @@ _0802D6A8:
 _0802D6AC:
 	.word 0x03000834
 _0802D6B0:
-	.word 0x030006A0
+	.word gCamera
 _0802D6B4:
 	movs r0, #0xe2
 	lsls r0, r0, #1
@@ -27426,7 +27426,7 @@ _0802D6B4:
 	beq _0802D714
 	movs r0, #0xc9
 	lsls r0, r0, #1
-	ldr r3, _0802D6F4 @ =0x030006A0
+	ldr r3, _0802D6F4 @ =gCamera
 	ldr r1, [r6]
 	ldr r2, [r3]
 	subs r1, r1, r2
@@ -27448,7 +27448,7 @@ _0802D6B4:
 	str r0, [r1]
 	b _0802D7FE
 _0802D6F4:
-	.word 0x030006A0
+	.word gCamera
 _0802D6F8:
 	movs r1, #0xe2
 	lsls r1, r1, #1
@@ -28876,7 +28876,7 @@ _0802E1E0:
 	bl GetGameFlag
 	cmp r0, #0
 	beq _0802E228
-	ldr r2, _0802E224 @ =0x03000440
+	ldr r2, _0802E224 @ =gGameState
 	movs r0, #0x84
 	lsls r0, r0, #2
 	adds r1, r2, r0
@@ -28893,12 +28893,12 @@ _0802E1E0:
 	bl sub_080A726C
 	b _0802E286
 _0802E224:
-	.word 0x03000440
+	.word gGameState
 _0802E228:
 	bl sub_0801B7A8
 	cmp r0, #0
 	beq _0802E258
-	ldr r2, _0802E254 @ =0x03000440
+	ldr r2, _0802E254 @ =gGameState
 	movs r3, #0x84
 	lsls r3, r3, #2
 	adds r1, r2, r3
@@ -28916,9 +28916,9 @@ _0802E228:
 	b _0802E286
 	.incbin "baserom_jp.gba", 0x2E252, 0x2
 _0802E254:
-	.word 0x03000440
+	.word gGameState
 _0802E258:
-	ldr r2, _0802E27C @ =0x03000440
+	ldr r2, _0802E27C @ =gGameState
 	adds r0, r2, #0
 	adds r0, #0xe8
 	ldrh r1, [r0]
@@ -28935,7 +28935,7 @@ _0802E258:
 	b _0802E286
 	.incbin "baserom_jp.gba", 0x2E27A, 0x2
 _0802E27C:
-	.word 0x03000440
+	.word gGameState
 _0802E280:
 	movs r0, #0xee
 	bl sub_080A726C
@@ -29022,7 +29022,7 @@ _0802E320:
 	ldr r0, [r1]
 	cmp r0, #0
 	bne _0802E388
-	ldr r0, _0802E340 @ =0x03000440
+	ldr r0, _0802E340 @ =gGameState
 	ldr r2, _0802E344 @ =0x00000221
 	adds r1, r0, r2
 	ldrb r0, [r1]
@@ -29033,7 +29033,7 @@ _0802E320:
 	adds r1, r5, r0
 	b _0802E436
 _0802E340:
-	.word 0x03000440
+	.word gGameState
 _0802E344:
 	.word 0x00000221
 _0802E348:
@@ -29041,7 +29041,7 @@ _0802E348:
 	strb r4, [r1]
 	bl sub_0800D6DC
 	ldr r0, _0802E380 @ =0x00000193
-	ldr r3, _0802E384 @ =0x030006A0
+	ldr r3, _0802E384 @ =gCamera
 	ldr r1, [r5]
 	ldr r2, [r3]
 	subs r1, r1, r2
@@ -29066,7 +29066,7 @@ _0802E348:
 _0802E380:
 	.word 0x00000193
 _0802E384:
-	.word 0x030006A0
+	.word gCamera
 _0802E388:
 	subs r0, #1
 	str r0, [r1]
@@ -29083,7 +29083,7 @@ _0802E38E:
 	lsls r0, r0, #1
 	ldr r1, _0802E3D0 @ =0x03000834
 	ldr r3, [r1]
-	ldr r4, _0802E3D4 @ =0x030006A0
+	ldr r4, _0802E3D4 @ =gCamera
 	ldr r1, [r3]
 	ldr r2, [r4]
 	subs r1, r1, r2
@@ -29106,7 +29106,7 @@ _0802E38E:
 _0802E3D0:
 	.word 0x03000834
 _0802E3D4:
-	.word 0x030006A0
+	.word gCamera
 _0802E3D8:
 	movs r1, #0xe2
 	lsls r1, r1, #1
@@ -29116,7 +29116,7 @@ _0802E3D8:
 	cmp r0, #0
 	beq _0802E43C
 	ldr r0, _0802E418 @ =0x00000195
-	ldr r3, _0802E41C @ =0x030006A0
+	ldr r3, _0802E41C @ =gCamera
 	ldr r1, [r5]
 	ldr r2, [r3]
 	subs r1, r1, r2
@@ -29141,7 +29141,7 @@ _0802E3D8:
 _0802E418:
 	.word 0x00000195
 _0802E41C:
-	.word 0x030006A0
+	.word gCamera
 _0802E420:
 	movs r1, #0xe2
 	lsls r1, r1, #1
@@ -29341,7 +29341,7 @@ _0802E594:
 	movs r4, #0xaa
 	lsls r4, r4, #1
 _0802E59A:
-	ldr r1, _0802E5B0 @ =0x030006A0
+	ldr r1, _0802E5B0 @ =gCamera
 	ldr r0, [r1]
 	asrs r0, r0, #8
 	adds r5, r1, #0
@@ -29353,7 +29353,7 @@ _0802E59A:
 	b _0802E5BE
 	.incbin "baserom_jp.gba", 0x2E5AE, 0x2
 _0802E5B0:
-	.word 0x030006A0
+	.word gCamera
 _0802E5B4:
 	.word 0x030011C0
 _0802E5B8:
@@ -30903,7 +30903,7 @@ _0802F150:
 sub_0802F154:
 	push {r4, r5, lr}
 	adds r3, r0, #0
-	ldr r0, _0802F17C @ =0x030006A0
+	ldr r0, _0802F17C @ =gCamera
 	ldr r4, [r3]
 	ldr r5, [r0]
 	subs r2, r4, r5
@@ -30922,7 +30922,7 @@ sub_0802F154:
 	subs r2, r0, r5
 	b _0802F18E
 _0802F17C:
-	.word 0x030006A0
+	.word gCamera
 _0802F180:
 	adds r0, r3, #0
 	adds r0, #0xcc

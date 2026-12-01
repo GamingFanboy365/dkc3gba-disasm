@@ -390,6 +390,23 @@ Side findings from running the prototype:
   US `0x080DD948`-`0x080DDCCB`). It is configured for the 4 Kbit chip (`gEepromType4K`).
   * The game's `SaveWriteBlocks` / `SaveReadBlocks` move data in 8-byte EEPROM blocks.
   * The layout is 3 slots x 120 bytes + 136 bytes of global data (debug log).
+* **Save format** (4 Kbit EEPROM = 64 blocks x 8 bytes, 496 bytes used):
+
+  | bytes | EEPROM blocks | content |
+  |-------|---------------|---------|
+  | 0-119 | 0-14 | slot 1 (0x78 bytes) |
+  | 120-239 | 15-29 | slot 2 |
+  | 240-359 | 30-44 | slot 3 |
+  | 360-495 | 45-61 | global data (0x88 bytes) |
+
+  * Each slot has a **u16 checksum at `+6`**, the sum of the halfwords at `+8..+0x77` (`SaveSlot_Checksum`).
+    The global block is checked the same way.
+  * Erasing fills a block with `0xEE`.
+  * Writes are wrapped in `SaveIo_Begin`/`SaveIo_End`: interrupts off, the sound mixer halted, and a 30-frame wait
+    after the write.
+  * The slot being played is in `gCurrentSaveSlot` (`0x03000F64`; its slot number at `+0x7C` is not saved). The global
+    data is in `gGlobalSave` (`0x03000EDC`).
+  * Slot field layout: TODO (compare saves before/after known events in the emulator).
 * **Data symbols:** symbols whose comment starts with `data` (e.g. `gLevelTable`, `gKeysHeld`) are written to
   `asm/<ver>/data_syms.inc` and used by name in literal pools. RAM symbols differ per version.
   `tools/symbols.py port` carries them over by pairing literal pools of functions matched in both versions.

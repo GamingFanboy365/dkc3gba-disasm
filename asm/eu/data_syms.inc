@@ -14,8 +14,13 @@
 	.set gGameMode, 0x030003A8
 	.set gKeysHeld, 0x030003B4
 	.set gGameMode3Room, 0x030003BC
+	.set gLoadedAnimBanks, 0x03000438
+	.set gGameState, 0x03000440
+	.set gLoadedAnimBankCount, 0x0300066C
+	.set gCamera, 0x030006A0
 	.set gGamePaused, 0x030008A0
 	.set gActorFreeze, 0x030008B0
+	.set gCollisionList, 0x03000E5C
 	.set gVBlankCallback, 0x03001184
 	.set gCurrentSong, 0x030012A0
 	.set gSongRequest, 0x03001464
@@ -30,6 +35,7 @@
 	.set gSineTable, 0x087099C8
 	.set gObjectTypeSizes, 0x0870D084
 	.set gBoxShapeTable, 0x08711B7C
+	.set gHitboxDefs, 0x08711BC0
 	.set gActorClasses, 0x08712214
 	.set gLevelTable, 0x08714AE4
 	.set gSongHeaderPtrs, 0x0871F970

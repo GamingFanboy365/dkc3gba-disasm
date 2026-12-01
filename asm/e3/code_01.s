@@ -12897,7 +12897,7 @@ _08017F74:
 	cmp r4, #2
 	ble _08017F74
 	movs r1, #0xc
-	ldr r0, _08017FEC @ =0x03000550
+	ldr r0, _08017FEC @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #2
 	bne _08017FBA
@@ -12926,7 +12926,7 @@ _08017FE4:
 _08017FE8:
 	.word 0x030008EC
 _08017FEC:
-	.word 0x03000550
+	.word gGameState
 _08017FF0:
 	.word 0x030008C4
 _08017FF4:
@@ -12984,7 +12984,7 @@ _0801800C:
 	bl sub_0805B9FC
 	cmp r0, #0
 	beq _0801806C
-	ldr r0, _080180D0 @ =0x03000550
+	ldr r0, _080180D0 @ =gGameState
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
 	bne _0801807C
@@ -13040,7 +13040,7 @@ _080180C8:
 _080180CC:
 	.word 0x030008C4
 _080180D0:
-	.word 0x03000550
+	.word gGameState
 _080180D4:
 	.word 0x0300090C
 
@@ -27537,7 +27537,7 @@ _0801F354:
 	movs r1, #0x1d
 	bl CollisionNode_Register
 _0801F360:
-	ldr r0, _0801F384 @ =0x03000550
+	ldr r0, _0801F384 @ =gGameState
 	ldrh r1, [r0, #4]
 	movs r0, #0x80
 	ands r0, r1
@@ -27555,7 +27555,7 @@ _0801F378:
 _0801F380:
 	.word sub_0801F69C+1
 _0801F384:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start StarBarrel_Update
 StarBarrel_Update:
@@ -27608,7 +27608,7 @@ sub_0801F3B0:
 	bl sub_080690A4
 	ldr r0, _0801F414 @ =0x0300039C
 	ldr r1, [r0]
-	ldr r0, _0801F418 @ =0x03000550
+	ldr r0, _0801F418 @ =gGameState
 	adds r0, #0x7c
 	movs r2, #6
 	ldrsh r1, [r1, r2]
@@ -27631,7 +27631,7 @@ _0801F410:
 _0801F414:
 	.word 0x0300039C
 _0801F418:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start sub_0801F41C
 sub_0801F41C:
@@ -27750,7 +27750,7 @@ _0801F4D4:
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r5, #0x6c]
-	ldr r0, _0801F534 @ =0x03000550
+	ldr r0, _0801F534 @ =gGameState
 	ldr r0, [r0, #0x14]
 	adds r7, r1, #0
 	cmp r0, #1
@@ -27785,7 +27785,7 @@ _0801F52C:
 _0801F530:
 	.word sub_0801F700+1
 _0801F534:
-	.word 0x03000550
+	.word gGameState
 _0801F538:
 	.word 0x0801F53C
 	.word _0801F550
@@ -27983,7 +27983,7 @@ sub_0801F69C:
 	thumb_func_start sub_0801F6AC
 sub_0801F6AC:
 	push {r4, r5, lr}
-	ldr r4, _0801F6F8 @ =0x03000550
+	ldr r4, _0801F6F8 @ =gGameState
 	ldr r5, _0801F6FC @ =0x0300039C
 	ldr r0, [r5]
 	ldrh r1, [r0, #6]
@@ -28022,7 +28022,7 @@ _0801F6F0:
 	bx r0
 	.incbin "baserom_e3.gba", 0x1F6F6, 0x2
 _0801F6F8:
-	.word 0x03000550
+	.word gGameState
 _0801F6FC:
 	.word 0x0300039C
 

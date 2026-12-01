@@ -8,12 +8,17 @@
 0300031C gCurrentRoom                    ; data. level-table index of the room being entered (US)
 03000320 gSoftResetDisabled              ; data
 030003AC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
+030003E0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
 03000430 gKeysNew                        ; data. newly pressed this frame
 03000454 gActorList                      ; data. head of the active actor list
 03000460 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
 030004C0 gKeysHeld                       ; data
+03000548 gLoadedAnimBanks                ; data. table of loaded animation banks (8-byte entries, -1 terminated)
+03000550 gGameState                      ; data. large game state block (current file/progress; +0xBA flag bits, +0xE4 map position)
+03000754 gLoadedAnimBankCount            ; data
 03000930 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 03000940 gActorFreeze                    ; data. only a few classes (players?) update
+03000EEC gCollisionList                  ; data. registered collision nodes
 03001274 gVBlankCallback                 ; data
 03001390 gCurrentSong                    ; data
 030027A0 gSfxHandles                     ; data. per-channel handle
@@ -110,6 +115,17 @@
 08007620 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
 08007AB0 Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
 08007ADC Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
+08008EE0 AnySaveFileUsed                 
+08008F14 LoadSaveSlots                   ; allocates 360 bytes, reads the 3 slots (0x78 bytes each, blocks 0/15/30)
+08009038 LoadGlobalSave                  ; 0x88 bytes from block 45 into gGlobalSave
+08009100 GetSaveSlotStatus               
+080092A0 SaveIo_Begin                    ; IME=0, sound VBlank off, gSaveInProgress=1, wait VBlank, Snd_HaltDma
+080092D4 SaveIo_End                      
+080092F4 WriteGlobalSave                 ; checksum -> +6, write 0x88 bytes at block 45
+08009360 SaveIo_WaitAfterWrite           ; 30 frames
+08009394 GlobalSave_Checksum             
+080093B4 EraseSaveSlot                   ; fill 0xEE, write
+08009408 EraseGlobalSave                 ; fill 0xEE, write
 08009444 SaveWriteBlocks                 ; (buf, size, first 8-byte block) via EEPROMWrite1_check
 080094BC SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
 080098E0 GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
@@ -378,7 +394,9 @@
 080A9218 Sfx_StopAll                     
 080A923C Snd_StopSong                    ; current song = -1
 080A92EA PlaySfx                         ; (id, volume 0-127, pitch 16.16) -> handle (-1 if volume 0)
+080A93BA Snd_HaltDma                     ; DMA1 -> FIFO A reset, SOUNDCNT_X = 0
 080A9458 Snd_GetCurrentSong              
+080A9464 WaitForVBlankStart              ; busy-waits on VCOUNT == 160
 080A9554 Snd_ResetSfxChannels            ; prototype: 0x30 bytes/channel (retail 0x28)
 080A956C Snd_ResetTrackVolumes           ; 16 x 0x7F
 080D7494 Bios_ArcTan2                    ; swi 0x0A
@@ -414,5 +432,6 @@
 087286A4 gSineTable                      ; data. s16 sine table used by Sin/Cos
 0872BC24 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
 08730568 gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
+087305A8 gHitboxDefs                     ; data. 8-byte hitbox definitions
 08730BE4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 087333D4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)

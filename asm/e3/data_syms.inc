@@ -7,12 +7,17 @@
 	.set gCurrentRoom, 0x0300031C
 	.set gSoftResetDisabled, 0x03000320
 	.set gNextGameMode, 0x030003AC
+	.set gCamera, 0x030003E0
 	.set gKeysNew, 0x03000430
 	.set gActorList, 0x03000454
 	.set gIrqTable, 0x03000460
 	.set gKeysHeld, 0x030004C0
+	.set gLoadedAnimBanks, 0x03000548
+	.set gGameState, 0x03000550
+	.set gLoadedAnimBankCount, 0x03000754
 	.set gGamePaused, 0x03000930
 	.set gActorFreeze, 0x03000940
+	.set gCollisionList, 0x03000EEC
 	.set gVBlankCallback, 0x03001274
 	.set gCurrentSong, 0x03001390
 	.set gSfxHandles, 0x030027A0
@@ -26,5 +31,6 @@
 	.set gSineTable, 0x087286A4
 	.set gObjectTypeSizes, 0x0872BC24
 	.set gBoxShapeTable, 0x08730568
+	.set gHitboxDefs, 0x087305A8
 	.set gActorClasses, 0x08730BE4
 	.set gLevelTable, 0x087333D4

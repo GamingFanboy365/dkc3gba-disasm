@@ -8914,7 +8914,7 @@ _080344DA:
 	bl sub_0805B9FC
 	cmp r0, #0
 	beq _080344EA
-	ldr r0, _08034554 @ =0x03000550
+	ldr r0, _08034554 @ =gGameState
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
 	bne _080344FA
@@ -8974,7 +8974,7 @@ _0803454C:
 _08034550:
 	.word 0x030008C4
 _08034554:
-	.word 0x03000550
+	.word gGameState
 _08034558:
 	.word 0x0300090C
 
@@ -11258,7 +11258,7 @@ sub_08035714:
 	ands r1, r0
 	movs r2, #1
 	lsls r2, r1
-	ldr r0, _0803572C @ =0x03000550
+	ldr r0, _0803572C @ =gGameState
 	adds r0, #0xa5
 	adds r3, r3, r0
 	ldrb r0, [r3]
@@ -11266,7 +11266,7 @@ sub_08035714:
 	strb r2, [r3]
 	bx lr
 _0803572C:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start sub_08035730
 sub_08035730:
@@ -11275,7 +11275,7 @@ sub_08035730:
 	ands r1, r0
 	movs r2, #1
 	lsls r2, r1
-	ldr r0, _08035748 @ =0x03000550
+	ldr r0, _08035748 @ =gGameState
 	adds r0, #0xa5
 	adds r3, r3, r0
 	ldrb r0, [r3]
@@ -11283,7 +11283,7 @@ sub_08035730:
 	bx lr
 	.incbin "baserom_e3.gba", 0x35746, 0x2
 _08035748:
-	.word 0x03000550
+	.word gGameState
 	.incbin "baserom_e3.gba", 0x3574C, 0x20
 
 	thumb_func_start sub_0803576C
@@ -11363,7 +11363,7 @@ sub_080357F4:
 	ands r1, r0
 	movs r2, #1
 	lsls r2, r1
-	ldr r0, _0803580C @ =0x03000550
+	ldr r0, _0803580C @ =gGameState
 	adds r0, #0xb2
 	adds r3, r3, r0
 	ldrb r0, [r3]
@@ -11371,7 +11371,7 @@ sub_080357F4:
 	strb r2, [r3]
 	bx lr
 _0803580C:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start sub_08035810
 sub_08035810:
@@ -11380,7 +11380,7 @@ sub_08035810:
 	ands r1, r0
 	movs r2, #1
 	lsls r2, r1
-	ldr r0, _08035828 @ =0x03000550
+	ldr r0, _08035828 @ =gGameState
 	adds r0, #0xb2
 	adds r3, r3, r0
 	ldrb r0, [r3]
@@ -11388,7 +11388,7 @@ sub_08035810:
 	bx lr
 	.incbin "baserom_e3.gba", 0x35826, 0x2
 _08035828:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start sub_0803582C
 sub_0803582C:
@@ -11477,7 +11477,7 @@ sub_080358B4:
 	ands r1, r0
 	movs r2, #1
 	lsls r2, r1
-	ldr r0, _080358CC @ =0x03000550
+	ldr r0, _080358CC @ =gGameState
 	adds r0, #0xb8
 	adds r3, r3, r0
 	ldrb r0, [r3]
@@ -11485,7 +11485,7 @@ sub_080358B4:
 	strb r2, [r3]
 	bx lr
 _080358CC:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start sub_080358D0
 sub_080358D0:
@@ -11494,7 +11494,7 @@ sub_080358D0:
 	ands r1, r0
 	movs r2, #1
 	lsls r2, r1
-	ldr r0, _080358E8 @ =0x03000550
+	ldr r0, _080358E8 @ =gGameState
 	adds r0, #0xb8
 	adds r3, r3, r0
 	ldrb r0, [r3]
@@ -11502,7 +11502,7 @@ sub_080358D0:
 	bx lr
 	.incbin "baserom_e3.gba", 0x358E6, 0x2
 _080358E8:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start sub_080358EC
 sub_080358EC:
@@ -12044,7 +12044,7 @@ _08035D08:
 	strh r1, [r0]
 	adds r0, r7, #0
 	bl sub_0803B9EC
-	ldr r0, _08035DF0 @ =0x03000550
+	ldr r0, _08035DF0 @ =gGameState
 	adds r0, #0x22
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -12110,7 +12110,7 @@ _08035DE8:
 _08035DEC:
 	.word 0x0000FFFF
 _08035DF0:
-	.word 0x03000550
+	.word gGameState
 _08035DF4:
 	.word 0x00000404
 _08035DF8:
@@ -12120,7 +12120,7 @@ _08035DF8:
 sub_08035DFC:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, _08035E10 @ =0x03000550
+	ldr r0, _08035E10 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08035E14
@@ -12128,7 +12128,7 @@ sub_08035DFC:
 	bl sub_08035E24
 	b _08035E1E
 _08035E10:
-	.word 0x03000550
+	.word gGameState
 _08035E14:
 	cmp r0, #2
 	bne _08035E1E
@@ -12486,7 +12486,7 @@ _080360D2:
 	adds r1, r5, #0
 	bl sub_080363E8
 _080360DA:
-	ldr r0, _080360F0 @ =0x03000550
+	ldr r0, _080360F0 @ =gGameState
 	adds r0, #0x22
 	ldrb r1, [r0]
 	cmp r1, #0
@@ -12498,7 +12498,7 @@ _080360DA:
 	strh r0, [r1]
 	b _080360FC
 _080360F0:
-	.word 0x03000550
+	.word gGameState
 _080360F4:
 	movs r2, #0xd4
 	lsls r2, r2, #2
@@ -12517,7 +12517,7 @@ _080360FC:
 	orrs r0, r1
 	str r0, [r6, #0x10]
 _08036112:
-	ldr r0, _08036124 @ =0x03000550
+	ldr r0, _08036124 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08036128
@@ -12526,7 +12526,7 @@ _08036112:
 	bl sub_08063370
 	b _08036130
 _08036124:
-	.word 0x03000550
+	.word gGameState
 _08036128:
 	adds r0, r6, #0
 	adds r1, r5, #0
@@ -12703,7 +12703,7 @@ _08036274:
 _08036276:
 	str r0, [r5]
 _08036278:
-	ldr r1, _080362A4 @ =0x03000550
+	ldr r1, _080362A4 @ =gGameState
 	adds r0, r1, #0
 	adds r0, #0x52
 	ldrb r0, [r0]
@@ -12725,7 +12725,7 @@ _08036278:
 	b _080362BC
 	.incbin "baserom_e3.gba", 0x362A2, 0x2
 _080362A4:
-	.word 0x03000550
+	.word gGameState
 _080362A8:
 	bl sub_080625FC
 	cmp r0, #0
@@ -12946,7 +12946,7 @@ _08036458:
 	ldr r0, [r4]
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
-	ldr r1, _080365A0 @ =0x03000550
+	ldr r1, _080365A0 @ =gGameState
 	ldrb r0, [r1, #0x1c]
 	cmp r0, #0
 	beq _08036474
@@ -13090,7 +13090,7 @@ _08036530:
 	bl Abs
 	cmp r0, #0x31
 	bgt _080365D6
-	ldr r0, _080365A0 @ =0x03000550
+	ldr r0, _080365A0 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080365C4
@@ -13102,7 +13102,7 @@ _08036598:
 _0803659C:
 	.word 0x03000920
 _080365A0:
-	.word 0x03000550
+	.word gGameState
 _080365A4:
 	.word 0x0000032E
 _080365A8:
@@ -13173,7 +13173,7 @@ _080365E4:
 	ands r0, r1
 	cmp r0, #0
 	beq _080366CA
-	ldr r0, _0803664C @ =0x03000550
+	ldr r0, _0803664C @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08036654
@@ -13190,7 +13190,7 @@ _08036644:
 _08036648:
 	.word 0x002237FE
 _0803664C:
-	.word 0x03000550
+	.word gGameState
 _08036650:
 	.word sub_080434FC+1
 _08036654:
@@ -13212,14 +13212,14 @@ _08036660:
 	cmp r0, #0
 	beq _0803669C
 _08036678:
-	ldr r0, _08036684 @ =0x03000550
+	ldr r0, _08036684 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _0803668C
 	ldr r0, _08036688 @ =0x08041BD1
 	b _0803668E
 _08036684:
-	.word 0x03000550
+	.word gGameState
 _08036688:
 	.word sub_08041BD0+1
 _0803668C:
@@ -13290,7 +13290,7 @@ _080366F6:
 	bl sub_08061EC4
 	cmp r0, #0
 	bne _08036734
-	ldr r0, _08036724 @ =0x03000550
+	ldr r0, _08036724 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _0803672C
@@ -13299,7 +13299,7 @@ _080366F6:
 _08036720:
 	.word 0x00000399
 _08036724:
-	.word 0x03000550
+	.word gGameState
 _08036728:
 	.word sub_080436C8+1
 _0803672C:
@@ -13464,7 +13464,7 @@ _08036860:
 	movs r0, #0
 	str r0, [r4]
 _08036876:
-	ldr r0, _08036888 @ =0x03000550
+	ldr r0, _08036888 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _0803688C
@@ -13473,7 +13473,7 @@ _08036876:
 	bl sub_0803698C
 	b _08036894
 _08036888:
-	.word 0x03000550
+	.word gGameState
 _0803688C:
 	adds r0, r7, #0
 	adds r1, r6, #0
@@ -14384,7 +14384,7 @@ _08036FC2:
 	mov r2, sp
 	adds r3, r4, #0
 	bl sub_0806098C
-	ldr r7, _08037040 @ =0x03000550
+	ldr r7, _08037040 @ =gGameState
 	ldrb r0, [r7, #0x1e]
 	cmp r0, #0
 	beq _08036FEC
@@ -14435,7 +14435,7 @@ _08037038:
 _0803703C:
 	.word 0x0000FFFF
 _08037040:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start sub_08037044
 sub_08037044:
@@ -14709,7 +14709,7 @@ sub_0803723C:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
-	ldr r5, _080372C4 @ =0x03000550
+	ldr r5, _080372C4 @ =gGameState
 	ldrb r0, [r5, #0x1e]
 	cmp r0, #0
 	bne _080372E8
@@ -14761,7 +14761,7 @@ _08037290:
 	ands r0, r1
 	cmp r0, #0
 	beq _080372E8
-	ldr r0, _080372C4 @ =0x03000550
+	ldr r0, _080372C4 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080372D4
@@ -14772,7 +14772,7 @@ _08037290:
 	ldr r0, _080372D0 @ =0x0805E479
 	b _080372DE
 _080372C4:
-	.word 0x03000550
+	.word gGameState
 _080372C8:
 	.word sub_08046EF8+1
 _080372CC:
@@ -14817,7 +14817,7 @@ sub_080372FC:
 	beq _08037312
 	b _0803747C
 _08037312:
-	ldr r6, _080373DC @ =0x03000550
+	ldr r6, _080373DC @ =gGameState
 	ldrb r0, [r6, #0x1b]
 	cmp r0, #0
 	bne _0803731C
@@ -14904,7 +14904,7 @@ _080373A6:
 	movs r0, #0xe
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r0, _080373DC @ =0x03000550
+	ldr r0, _080373DC @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080373EC
@@ -14918,7 +14918,7 @@ _080373D4:
 _080373D8:
 	.word 0x000003DE
 _080373DC:
-	.word 0x03000550
+	.word gGameState
 _080373E0:
 	.word 0x0300090C
 _080373E4:
@@ -15480,7 +15480,7 @@ _080377FC:
 _0803782C:
 	.word sub_0801B408+1
 _08037830:
-	ldr r1, _08037844 @ =0x03000550
+	ldr r1, _08037844 @ =gGameState
 	ldr r0, [r1, #0x14]
 	cmp r0, #1
 	bne _08037854
@@ -15490,7 +15490,7 @@ _08037830:
 	ldr r0, _08037848 @ =0x0803AAC9
 	bl sub_08038122
 _08037844:
-	.word 0x03000550
+	.word gGameState
 _08037848:
 	.word sub_0803AAC8+1
 _0803784C:
@@ -15542,7 +15542,7 @@ _0803786C:
 _080378A4:
 	.word sub_0801AE30+1
 _080378A8:
-	ldr r1, _080378BC @ =0x03000550
+	ldr r1, _080378BC @ =gGameState
 	ldr r0, [r1, #0x14]
 	cmp r0, #1
 	bne _080378CC
@@ -15552,7 +15552,7 @@ _080378A8:
 	ldr r0, _080378C0 @ =0x0803AAC9
 	bl sub_08038122
 _080378BC:
-	.word 0x03000550
+	.word gGameState
 _080378C0:
 	.word sub_0803AAC8+1
 _080378C4:
@@ -15602,7 +15602,7 @@ _0803790E:
 _08037918:
 	.word sub_0801B900+1
 _0803791C:
-	ldr r1, _08037930 @ =0x03000550
+	ldr r1, _08037930 @ =gGameState
 	ldr r0, [r1, #0x14]
 	cmp r0, #1
 	bne _08037940
@@ -15612,7 +15612,7 @@ _0803791C:
 	ldr r0, _08037934 @ =0x0803AAC9
 	bl sub_08038122
 _08037930:
-	.word 0x03000550
+	.word gGameState
 _08037934:
 	.word sub_0803AAC8+1
 _08037938:
@@ -15642,7 +15642,7 @@ _08037958:
 	ldrsh r4, [r0, r1]
 	cmp r4, #0
 	bne _080379B4
-	ldr r1, _0803797C @ =0x03000550
+	ldr r1, _0803797C @ =gGameState
 	ldr r0, [r1, #0x14]
 	cmp r0, #1
 	bne _08037994
@@ -15653,7 +15653,7 @@ _08037958:
 	b _08037FD2
 	.incbin "baserom_e3.gba", 0x3797A, 0x2
 _0803797C:
-	.word 0x03000550
+	.word gGameState
 _08037980:
 	.word sub_0803AAC8+1
 _08037984:
@@ -15682,7 +15682,7 @@ _080379A4:
 _080379B0:
 	.word sub_0804B46C+1
 _080379B4:
-	ldr r1, _080379C8 @ =0x03000550
+	ldr r1, _080379C8 @ =gGameState
 	ldr r0, [r1, #0x14]
 	cmp r0, #1
 	bne _080379D8
@@ -15692,7 +15692,7 @@ _080379B4:
 	ldr r0, _080379CC @ =0x0803AAC9
 	bl sub_08038122
 _080379C8:
-	.word 0x03000550
+	.word gGameState
 _080379CC:
 	.word sub_0803AAC8+1
 _080379D0:
@@ -15714,7 +15714,7 @@ _080379E8:
 _080379EC:
 	.word sub_0804B314+1
 _080379F0:
-	ldr r4, _08037A10 @ =0x03000550
+	ldr r4, _08037A10 @ =gGameState
 	ldr r0, [r4, #0x14]
 	cmp r0, #1
 	bne _08037A84
@@ -15730,7 +15730,7 @@ _080379F0:
 	bl sub_08038122
 	movs r0, r0
 _08037A10:
-	.word 0x03000550
+	.word gGameState
 _08037A14:
 	.word sub_0803AFE0+1
 _08037A18:
@@ -15900,7 +15900,7 @@ _08037B30:
 	adds r1, #0xa4
 	movs r0, #1
 	str r0, [r1]
-	ldr r0, _08037B54 @ =0x03000550
+	ldr r0, _08037B54 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037B5C
@@ -15908,7 +15908,7 @@ _08037B30:
 	b sub_08038122
 	.incbin "baserom_e3.gba", 0x37B52, 0x2
 _08037B54:
-	.word 0x03000550
+	.word gGameState
 _08037B58:
 	.word sub_08046B78+1
 _08037B5C:
@@ -15921,14 +15921,14 @@ _08037B64:
 	ldrb r0, [r0, #0x10]
 	cmp r0, #0
 	beq _08037B88
-	ldr r0, _08037B78 @ =0x03000550
+	ldr r0, _08037B78 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037B80
 	ldr r0, _08037B7C @ =0x08046CC1
 	b sub_08038122
 _08037B78:
-	.word 0x03000550
+	.word gGameState
 _08037B7C:
 	.word sub_08046CC0+1
 _08037B80:
@@ -15947,7 +15947,7 @@ _08037B88:
 	adds r0, #0x74
 	adds r1, r2, #0
 	bl sub_080610D0
-	ldr r0, _08037BAC @ =0x03000550
+	ldr r0, _08037BAC @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037BB4
@@ -15955,7 +15955,7 @@ _08037B88:
 	b sub_08038122
 	.incbin "baserom_e3.gba", 0x37BAA, 0x2
 _08037BAC:
-	.word 0x03000550
+	.word gGameState
 _08037BB0:
 	.word sub_0803E2F8+1
 _08037BB4:
@@ -15974,7 +15974,7 @@ _08037BBC:
 	adds r0, #0x74
 	adds r1, r2, #0
 	bl sub_080610D0
-	ldr r0, _08037BE0 @ =0x03000550
+	ldr r0, _08037BE0 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037BE8
@@ -15982,7 +15982,7 @@ _08037BBC:
 	b sub_08038122
 	.incbin "baserom_e3.gba", 0x37BDE, 0x2
 _08037BE0:
-	.word 0x03000550
+	.word gGameState
 _08037BE4:
 	.word sub_0803E36C+1
 _08037BE8:
@@ -15999,14 +15999,14 @@ _08037BF0:
 	lsls r3, r3, #2
 	adds r0, r2, r3
 	str r1, [r0]
-	ldr r0, _08037C0C @ =0x03000550
+	ldr r0, _08037C0C @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037C14
 	ldr r0, _08037C10 @ =0x08047CF1
 	b sub_08038122
 _08037C0C:
-	.word 0x03000550
+	.word gGameState
 _08037C10:
 	.word sub_08047CF0+1
 _08037C14:
@@ -16025,14 +16025,14 @@ _08037C1C:
 	adds r1, r0, r2
 	ldr r0, [sp, #0x3c]
 	str r0, [r1]
-	ldr r0, _08037C3C @ =0x03000550
+	ldr r0, _08037C3C @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037C44
 	ldr r0, _08037C40 @ =0x0803ED15
 	b sub_08038122
 _08037C3C:
-	.word 0x03000550
+	.word gGameState
 _08037C40:
 	.word sub_0803ED14+1
 _08037C44:
@@ -16051,14 +16051,14 @@ _08037C4C:
 	adds r1, r4, r0
 	ldr r0, [sp, #0x44]
 	str r0, [r1]
-	ldr r0, _08037C6C @ =0x03000550
+	ldr r0, _08037C6C @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037C74
 	ldr r0, _08037C70 @ =0x0803EE89
 	b sub_08038122
 _08037C6C:
-	.word 0x03000550
+	.word gGameState
 _08037C70:
 	.word sub_0803EE88+1
 _08037C74:
@@ -16077,14 +16077,14 @@ _08037C7C:
 	adds r1, r2, r3
 	ldr r0, [sp, #0x14]
 	str r0, [r1]
-	ldr r0, _08037C9C @ =0x03000550
+	ldr r0, _08037C9C @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037CA4
 	ldr r0, _08037CA0 @ =0x0803EEE9
 	b sub_08038122
 _08037C9C:
-	.word 0x03000550
+	.word gGameState
 _08037CA0:
 	.word sub_0803EEE8+1
 _08037CA4:
@@ -16103,14 +16103,14 @@ _08037CAC:
 	adds r1, r4, r0
 	ldr r0, [sp, #0x1c]
 	str r0, [r1]
-	ldr r0, _08037CCC @ =0x03000550
+	ldr r0, _08037CCC @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037CD4
 	ldr r0, _08037CD0 @ =0x0803E5F5
 	b sub_08038122
 _08037CCC:
-	.word 0x03000550
+	.word gGameState
 _08037CD0:
 	.word sub_0803E5F4+1
 _08037CD4:
@@ -16129,14 +16129,14 @@ _08037CDC:
 	adds r1, r2, r3
 	ldr r0, [sp, #0x24]
 	str r0, [r1]
-	ldr r0, _08037CFC @ =0x03000550
+	ldr r0, _08037CFC @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037D04
 	ldr r0, _08037D00 @ =0x0803E84D
 	b sub_08038122
 _08037CFC:
-	.word 0x03000550
+	.word gGameState
 _08037D00:
 	.word sub_0803E84C+1
 _08037D04:
@@ -16155,14 +16155,14 @@ _08037D0C:
 	adds r1, r0, r2
 	ldr r0, [sp, #0x2c]
 	str r0, [r1]
-	ldr r0, _08037D2C @ =0x03000550
+	ldr r0, _08037D2C @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037D34
 	ldr r0, _08037D30 @ =0x0803F111
 	b sub_08038122
 _08037D2C:
-	.word 0x03000550
+	.word gGameState
 _08037D30:
 	.word sub_0803F110+1
 _08037D34:
@@ -16181,14 +16181,14 @@ _08037D3C:
 	adds r1, r4, r0
 	ldr r0, [sp, #0x34]
 	str r0, [r1]
-	ldr r0, _08037D5C @ =0x03000550
+	ldr r0, _08037D5C @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037D64
 	ldr r0, _08037D60 @ =0x0803EA15
 	b sub_08038122
 _08037D5C:
-	.word 0x03000550
+	.word gGameState
 _08037D60:
 	.word sub_0803EA14+1
 _08037D64:
@@ -16210,14 +16210,14 @@ _08037D6C:
 	b sub_08038198
 _08037D82:
 	str r2, [r1]
-	ldr r0, _08037D90 @ =0x03000550
+	ldr r0, _08037D90 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037D98
 	ldr r0, _08037D94 @ =0x08040021
 	b sub_08038122
 _08037D90:
-	.word 0x03000550
+	.word gGameState
 _08037D94:
 	.word sub_08040020+1
 _08037D98:
@@ -16245,14 +16245,14 @@ _08037DA0:
 	beq _08037DC4
 	b sub_08038198
 _08037DC4:
-	ldr r0, _08037DD0 @ =0x03000550
+	ldr r0, _08037DD0 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037DD8
 	ldr r0, _08037DD4 @ =0x0804012D
 	b _08037DDA
 _08037DD0:
-	.word 0x03000550
+	.word gGameState
 _08037DD4:
 	.word sub_0804012C+1
 _08037DD8:
@@ -16377,7 +16377,7 @@ _08037EBC:
 	ldr r0, [r0]
 	bl sub_0803D734
 _08037ECE:
-	ldr r0, _08037EE8 @ =0x03000550
+	ldr r0, _08037EE8 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037EF0
@@ -16391,7 +16391,7 @@ _08037EE0:
 _08037EE4:
 	.word 0x030008C4
 _08037EE8:
-	.word 0x03000550
+	.word gGameState
 _08037EEC:
 	.word sub_08042014+1
 _08037EF0:
@@ -16403,25 +16403,25 @@ _08037EF8:
 	bl sub_0805BC94
 	cmp r0, #0
 	beq _08037F14
-	ldr r0, _08037F0C @ =0x03000550
+	ldr r0, _08037F0C @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037FD0
 	ldr r0, _08037F10 @ =0x0804767D
 	b _08037FD2
 _08037F0C:
-	.word 0x03000550
+	.word gGameState
 _08037F10:
 	.word sub_0804767C+1
 _08037F14:
-	ldr r0, _08037F20 @ =0x03000550
+	ldr r0, _08037F20 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037F28
 	ldr r0, _08037F24 @ =0x0803D5A5
 	b sub_08038122
 _08037F20:
-	.word 0x03000550
+	.word gGameState
 _08037F24:
 	.word sub_0803D5A4+1
 _08037F28:
@@ -16467,14 +16467,14 @@ _08037F52:
 _08037F74:
 	.word 0x03000924
 _08037F78:
-	ldr r0, _08037F84 @ =0x03000550
+	ldr r0, _08037F84 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037F8C
 	ldr r0, _08037F88 @ =0x08042015
 	b sub_08038122
 _08037F84:
-	.word 0x03000550
+	.word gGameState
 _08037F88:
 	.word sub_08042014+1
 _08037F8C:
@@ -16483,14 +16483,14 @@ _08037F8C:
 _08037F90:
 	.word sub_0804EEA4+1
 _08037F94:
-	ldr r0, _08037FA0 @ =0x03000550
+	ldr r0, _08037FA0 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037FA8
 	ldr r0, _08037FA4 @ =0x08044A45
 	b _08037FAA
 _08037FA0:
-	.word 0x03000550
+	.word gGameState
 _08037FA4:
 	.word sub_08044A44+1
 _08037FA8:
@@ -16505,14 +16505,14 @@ _08037FB4:
 	bl sub_0805BC94
 	cmp r0, #0
 	beq _08037FDC
-	ldr r0, _08037FC8 @ =0x03000550
+	ldr r0, _08037FC8 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037FD0
 	ldr r0, _08037FCC @ =0x0804767D
 	b _08037FD2
 _08037FC8:
-	.word 0x03000550
+	.word gGameState
 _08037FCC:
 	.word sub_0804767C+1
 _08037FD0:
@@ -16524,14 +16524,14 @@ _08037FD2:
 _08037FD8:
 	.word sub_08053E28+1
 _08037FDC:
-	ldr r0, _08037FE8 @ =0x03000550
+	ldr r0, _08037FE8 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08037FF0
 	ldr r0, _08037FEC @ =0x0803C925
 	b sub_08038122
 _08037FE8:
-	.word 0x03000550
+	.word gGameState
 _08037FEC:
 	.word sub_0803C924+1
 _08037FF0:
@@ -16544,7 +16544,7 @@ _08037FF8:
 	ldrb r0, [r0, #2]
 	cmp r0, #0
 	beq _08038024
-	ldr r0, _08038010 @ =0x03000550
+	ldr r0, _08038010 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08038018
@@ -16553,7 +16553,7 @@ _08037FF8:
 	b sub_08038198
 	.incbin "baserom_e3.gba", 0x3800E, 0x2
 _08038010:
-	.word 0x03000550
+	.word gGameState
 _08038014:
 	.word sub_0803D8B4+1
 _08038018:
@@ -16601,7 +16601,7 @@ _08038058:
 	cmp r0, #0
 	bne _08038090
 _08038070:
-	ldr r0, _08038080 @ =0x03000550
+	ldr r0, _08038080 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08038088
@@ -16610,7 +16610,7 @@ _08038070:
 _0803807C:
 	.word 0x03000924
 _08038080:
-	.word 0x03000550
+	.word gGameState
 _08038084:
 	.word sub_08047B88+1
 _08038088:
@@ -16649,7 +16649,7 @@ _080380BC:
 	str r0, [r1, #0x2c]
 	ldr r0, [sp, #0xc]
 	str r0, [r1, #0x30]
-	ldr r0, _080380D4 @ =0x03000550
+	ldr r0, _080380D4 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080380DC
@@ -16657,7 +16657,7 @@ _080380BC:
 	b sub_08038122
 	.incbin "baserom_e3.gba", 0x380D2, 0x2
 _080380D4:
-	.word 0x03000550
+	.word gGameState
 _080380D8:
 	.word sub_08043290+1
 _080380DC:
@@ -16671,7 +16671,7 @@ _080380E4:
 	str r0, [r2, #0x2c]
 	ldr r0, [sp, #0xc]
 	str r0, [r2, #0x30]
-	ldr r0, _080380FC @ =0x03000550
+	ldr r0, _080380FC @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08038104
@@ -16679,7 +16679,7 @@ _080380E4:
 	b sub_08038122
 	.incbin "baserom_e3.gba", 0x380FA, 0x2
 _080380FC:
-	.word 0x03000550
+	.word gGameState
 _08038100:
 	.word sub_08044C44+1
 _08038104:
@@ -16688,14 +16688,14 @@ _08038104:
 _08038108:
 	.word sub_0805175C+1
 _0803810C:
-	ldr r0, _08038118 @ =0x03000550
+	ldr r0, _08038118 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08038120
 	ldr r0, _0803811C @ =0x0803D469
 	b sub_08038122
 _08038118:
-	.word 0x03000550
+	.word gGameState
 _0803811C:
 	.word sub_0803D468+1
 _08038120:
@@ -16724,7 +16724,7 @@ _08038130:
 	adds r4, #0xac
 	adds r0, r1, r4
 	str r2, [r0]
-	ldr r0, _08038158 @ =0x03000550
+	ldr r0, _08038158 @ =gGameState
 	ldr r1, [r0, #0x14]
 	adds r2, r0, #0
 	cmp r1, #2
@@ -16733,7 +16733,7 @@ _08038130:
 	b _08038162
 	.incbin "baserom_e3.gba", 0x38156, 0x2
 _08038158:
-	.word 0x03000550
+	.word gGameState
 _0803815C:
 	.word sub_0804CCF0+1
 _08038160:
@@ -16750,7 +16750,7 @@ _08038170:
 	ldr r1, [sp, #0x54]
 	cmp r1, #0
 	beq sub_08038198
-	ldr r0, _08038184 @ =0x03000550
+	ldr r0, _08038184 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _0803818C
@@ -16758,7 +16758,7 @@ _08038170:
 	b _0803818E
 	.incbin "baserom_e3.gba", 0x38182, 0x2
 _08038184:
-	.word 0x03000550
+	.word gGameState
 _08038188:
 	.word sub_08046730+1
 _0803818C:
@@ -16785,7 +16785,7 @@ _08038198:
 	ldr r0, [sp, #0x60]
 	cmp r0, #0
 	bne _080381D8
-	ldr r0, _080381C8 @ =0x03000550
+	ldr r0, _080381C8 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080381D0
@@ -16797,7 +16797,7 @@ _080381C0:
 _080381C4:
 	.word 0x0300039C
 _080381C8:
-	.word 0x03000550
+	.word gGameState
 _080381CC:
 	.word sub_0803C76C+1
 _080381D0:
@@ -21007,7 +21007,7 @@ _0803A80A:
 	beq _0803A816
 	b sub_0803AA08
 _0803A816:
-	ldr r0, _0803A840 @ =0x03000550
+	ldr r0, _0803A840 @ =gGameState
 	ldr r1, [r0, #0x14]
 	adds r4, r0, #0
 	cmp r1, #1
@@ -21029,7 +21029,7 @@ _0803A816:
 	b _0803A86A
 	.incbin "baserom_e3.gba", 0x3A83E, 0x2
 _0803A840:
-	.word 0x03000550
+	.word gGameState
 _0803A844:
 	.word 0x0300090C
 _0803A848:
@@ -21076,7 +21076,7 @@ _0803A880:
 	bgt _0803A898
 	b sub_0803AA08
 _0803A898:
-	ldr r0, _0803A8D0 @ =0x03000550
+	ldr r0, _0803A8D0 @ =gGameState
 	ldr r2, [r0, #0x14]
 	cmp r2, #1
 	bne _0803A8F4
@@ -21105,7 +21105,7 @@ _0803A898:
 _0803A8CC:
 	.word 0x03000924
 _0803A8D0:
-	.word 0x03000550
+	.word gGameState
 _0803A8D4:
 	.word 0x0872AB0C
 _0803A8D8:
@@ -21164,7 +21164,7 @@ _0803A930:
 _0803A93C:
 	.word sub_0805391C+1
 _0803A940:
-	ldr r0, _0803A984 @ =0x03000550
+	ldr r0, _0803A984 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne sub_0803AA08
@@ -21198,7 +21198,7 @@ _0803A974:
 	b sub_0803AA08
 	.incbin "baserom_e3.gba", 0x3A982, 0x2
 _0803A984:
-	.word 0x03000550
+	.word gGameState
 _0803A988:
 	.word 0x030008EC
 _0803A98C:
@@ -21257,7 +21257,7 @@ _0803A9C0:
 	adds r1, r6, #0
 	bl sub_080610D0
 	bl sub_08070144
-	ldr r0, _0803AA28 @ =0x03000550
+	ldr r0, _0803AA28 @ =gGameState
 	strb r4, [r0, #0x1e]
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
@@ -21290,7 +21290,7 @@ _0803AA20:
 _0803AA24:
 	.word 0x030008C4
 _0803AA28:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start sub_0803AA2C
 sub_0803AA2C:
@@ -21312,7 +21312,7 @@ sub_0803AA38:
 	ldr r1, [r0, #0x30]
 	cmp r1, #0
 	blt _0803AA80
-	ldr r0, _0803AA78 @ =0x03000550
+	ldr r0, _0803AA78 @ =gGameState
 	ldr r0, [r0, #0x14]
 	subs r0, #1
 	cmp r0, #1
@@ -21333,7 +21333,7 @@ _0803AA74:
 	movs r0, #0
 	b _0803AA88
 _0803AA78:
-	.word 0x03000550
+	.word gGameState
 _0803AA7C:
 	.word 0x00000277
 _0803AA80:
@@ -21411,7 +21411,7 @@ sub_0803AAD4:
 	adds r0, r0, r1
 	str r0, [r5, #4]
 _0803AAFE:
-	ldr r4, _0803AB24 @ =0x03000550
+	ldr r4, _0803AB24 @ =gGameState
 	movs r0, #1
 	strb r0, [r4, #0x1d]
 	ldr r0, _0803AB28 @ =0x0300039C
@@ -21430,7 +21430,7 @@ _0803AB1C:
 _0803AB20:
 	.word 0xFFFFEC00
 _0803AB24:
-	.word 0x03000550
+	.word gGameState
 _0803AB28:
 	.word 0x0300039C
 _0803AB2C:
@@ -21523,7 +21523,7 @@ _0803ABD4:
 	ldr r0, _0803AC44 @ =0x0803AAC9
 	cmp r1, r0
 	beq _0803AC90
-	ldr r2, _0803AC48 @ =0x03000550
+	ldr r2, _0803AC48 @ =gGameState
 	mov r8, r2
 	movs r0, #2
 	str r0, [r2, #0x14]
@@ -21573,7 +21573,7 @@ _0803ABD4:
 _0803AC44:
 	.word sub_0803AAC8+1
 _0803AC48:
-	.word 0x03000550
+	.word gGameState
 _0803AC4C:
 	.word 0x0300090C
 _0803AC50:
@@ -21626,7 +21626,7 @@ _0803AC90:
 	bl sub_08061388
 	cmp r0, #0
 	beq _0803AD70
-	ldr r7, _0803AD18 @ =0x03000550
+	ldr r7, _0803AD18 @ =gGameState
 	movs r0, #2
 	str r0, [r7, #0x14]
 	adds r0, r5, #0
@@ -21676,7 +21676,7 @@ _0803AC90:
 _0803AD14:
 	.word sub_0803AAC8+1
 _0803AD18:
-	.word 0x03000550
+	.word gGameState
 _0803AD1C:
 	.word 0x0300090C
 _0803AD20:
@@ -21717,7 +21717,7 @@ _0803AD44:
 	movs r1, #0
 	movs r0, #0x82
 	strh r0, [r2]
-	ldr r0, _0803ADA0 @ =0x03000550
+	ldr r0, _0803ADA0 @ =gGameState
 	adds r0, #0x52
 	strb r1, [r0]
 _0803AD70:
@@ -21744,7 +21744,7 @@ _0803AD98:
 _0803AD9C:
 	.word 0x03000934
 _0803ADA0:
-	.word 0x03000550
+	.word gGameState
 
 	thumb_func_start sub_0803ADA4
 sub_0803ADA4:
@@ -21758,7 +21758,7 @@ sub_0803ADA4:
 	ldr r0, [r7, #0x68]
 	cmp r0, #0
 	bne _0803AE16
-	ldr r4, _0803ADD4 @ =0x03000550
+	ldr r4, _0803ADD4 @ =gGameState
 	movs r0, #1
 	strb r0, [r4, #0x1d]
 	ldr r0, _0803ADD8 @ =0x0300039C
@@ -21772,7 +21772,7 @@ sub_0803ADA4:
 	b _0803ADEA
 	.incbin "baserom_e3.gba", 0x3ADD2, 0x2
 _0803ADD4:
-	.word 0x03000550
+	.word gGameState
 _0803ADD8:
 	.word 0x0300039C
 _0803ADDC:
@@ -21814,7 +21814,7 @@ _0803AE16:
 	ldr r0, [r7, #0x68]
 	cmp r0, #0x1e
 	bne _0803AEB8
-	ldr r1, _0803AE94 @ =0x03000550
+	ldr r1, _0803AE94 @ =gGameState
 	movs r0, #2
 	str r0, [r1, #0x14]
 	adds r0, r7, #0
@@ -21863,7 +21863,7 @@ _0803AE8C:
 _0803AE90:
 	.word 0x0300039C
 _0803AE94:
-	.word 0x03000550
+	.word gGameState
 _0803AE98:
 	.word 0x0300090C
 _0803AE9C:
@@ -21917,7 +21917,7 @@ sub_0803AEEC:
 	ldr r2, [r7, #0x68]
 	cmp r2, #0
 	bne _0803AF0C
-	ldr r0, _0803AF84 @ =0x03000550
+	ldr r0, _0803AF84 @ =gGameState
 	movs r1, #1
 	strb r1, [r0, #0x1d]
 	strb r2, [r0, #0x1b]
@@ -21935,7 +21935,7 @@ _0803AF0C:
 	ldr r1, _0803AF8C @ =0x03000934
 	movs r0, #1
 	strb r0, [r1]
-	ldr r1, _0803AF84 @ =0x03000550
+	ldr r1, _0803AF84 @ =gGameState
 	movs r0, #2
 	str r0, [r1, #0x14]
 	adds r0, r7, #0
@@ -21981,7 +21981,7 @@ _0803AF0C:
 	b _0803AFD2
 	.incbin "baserom_e3.gba", 0x3AF82, 0x2
 _0803AF84:
-	.word 0x03000550
+	.word gGameState
 _0803AF88:
 	.word 0x0300092C
 _0803AF8C:
@@ -22039,7 +22039,7 @@ sub_0803AFE0:
 	ldr r0, [r7, #0x68]
 	cmp r0, #0
 	bne _0803B044
-	ldr r4, _0803B010 @ =0x03000550
+	ldr r4, _0803B010 @ =gGameState
 	movs r0, #1
 	strb r0, [r4, #0x1d]
 	ldr r0, _0803B014 @ =0x0300039C
@@ -22053,7 +22053,7 @@ sub_0803AFE0:
 	b _0803B026
 	.incbin "baserom_e3.gba", 0x3B00E, 0x2
 _0803B010:
-	.word 0x03000550
+	.word gGameState
 _0803B014:
 	.word 0x0300039C
 _0803B018:
@@ -22088,7 +22088,7 @@ _0803B044:
 	ldr r0, [r7, #0x68]
 	cmp r0, #0x1e
 	bne _0803B0E4
-	ldr r1, _0803B0C0 @ =0x03000550
+	ldr r1, _0803B0C0 @ =gGameState
 	movs r0, #2
 	str r0, [r1, #0x14]
 	adds r0, r7, #0
@@ -22136,7 +22136,7 @@ _0803B0B8:
 _0803B0BC:
 	.word 0x0300039C
 _0803B0C0:
-	.word 0x03000550
+	.word gGameState
 _0803B0C4:
 	.word 0x0300090C
 _0803B0C8:
@@ -22355,7 +22355,7 @@ _0803B256:
 	adds r1, r5, r1
 	ldr r0, [r1]
 	str r0, [r4, #4]
-	ldr r4, _0803B2EC @ =0x03000550
+	ldr r4, _0803B2EC @ =gGameState
 	movs r0, #2
 	str r0, [r4, #0x14]
 	adds r0, r7, #0
@@ -22413,7 +22413,7 @@ _0803B2E4:
 _0803B2E8:
 	.word 0x0872AB74
 _0803B2EC:
-	.word 0x03000550
+	.word gGameState
 _0803B2F0:
 	.word 0x03000934
 _0803B2F4:
@@ -22439,7 +22439,7 @@ _0803B306:
 _0803B318:
 	ldr r0, _0803B354 @ =0x03000904
 	str r4, [r0]
-	ldr r1, _0803B358 @ =0x03000550
+	ldr r1, _0803B358 @ =gGameState
 	movs r0, #2
 	str r0, [r1, #0x14]
 	adds r0, r7, #0
@@ -22467,7 +22467,7 @@ _0803B350:
 _0803B354:
 	.word 0x03000904
 _0803B358:
-	.word 0x03000550
+	.word gGameState
 _0803B35C:
 	.word 0x0300090C
 _0803B360:
@@ -23117,7 +23117,7 @@ _0803B816:
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
 	bl sub_0800787C
-	ldr r4, _0803B910 @ =0x03000550
+	ldr r4, _0803B910 @ =gGameState
 	movs r0, #2
 	str r0, [r4, #0x14]
 	adds r0, r7, #0
@@ -23158,7 +23158,7 @@ _0803B8A6:
 	ldr r1, _0803B91C @ =0x03000934
 	movs r0, #1
 	strb r0, [r1]
-	ldr r1, _0803B910 @ =0x03000550
+	ldr r1, _0803B910 @ =gGameState
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r1, [r7, #0x1c]
@@ -23196,7 +23196,7 @@ _0803B908:
 _0803B90C:
 	.word 0x03000924
 _0803B910:
-	.word 0x03000550
+	.word gGameState
 _0803B914:
 	.word 0x0872A370
 _0803B918:
@@ -23310,7 +23310,7 @@ sub_0803B9EC:
 	ldrsh r1, [r2, r0]
 	cmp r1, #1
 	bne _0803BA22
-	ldr r0, _0803BA18 @ =0x03000550
+	ldr r0, _0803BA18 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _0803BA1C
@@ -23327,7 +23327,7 @@ sub_0803B9EC:
 	b _0803BA40
 	.incbin "baserom_e3.gba", 0x3BA16, 0x2
 _0803BA18:
-	.word 0x03000550
+	.word gGameState
 _0803BA1C:
 	cmp r0, #2
 	bne _0803BA6A
@@ -23335,7 +23335,7 @@ _0803BA1C:
 _0803BA22:
 	cmp r1, #2
 	bne _0803BA6A
-	ldr r0, _0803BA48 @ =0x03000550
+	ldr r0, _0803BA48 @ =gGameState
 	ldr r1, [r0, #0x14]
 	cmp r1, #1
 	bne _0803BA4C
@@ -23354,7 +23354,7 @@ _0803BA40:
 	bl sub_0800CB7C
 	b _0803BA6A
 _0803BA48:
-	.word 0x03000550
+	.word gGameState
 _0803BA4C:
 	cmp r1, #2
 	bne _0803BA6A
@@ -30337,7 +30337,7 @@ _0803EDF2:
 	str r0, [r5]
 	ldr r0, [r6, #4]
 	str r0, [r5, #4]
-	ldr r4, _0803EE44 @ =0x03000550
+	ldr r4, _0803EE44 @ =gGameState
 	adds r1, r4, #0
 	adds r1, #0x22
 	movs r0, #1
@@ -30364,7 +30364,7 @@ _0803EE32:
 	bl CallViaR2
 	b _0803EE76
 _0803EE44:
-	.word 0x03000550
+	.word gGameState
 _0803EE48:
 	adds r0, r5, #0
 	adds r0, #0xa4

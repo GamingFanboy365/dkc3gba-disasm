@@ -5779,7 +5779,7 @@ EnterFrontend:
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
-	bl sub_08008FC4
+	bl AnySaveFileUsed
 	cmp r0, #0
 	bne _080A2C96
 	bl sub_080A5F60
@@ -12134,7 +12134,7 @@ sub_080A5EEC:
 	bl AdvanceFrame
 	bl sub_080090A4
 	bl sub_080A6434
-	bl sub_08009408
+	bl WriteCurrentSaveSlot
 	adds r4, r0, #0
 	bl sub_080A5F28
 	movs r0, #0
@@ -12157,7 +12157,7 @@ sub_080A5F28:
 	bl AdvanceFrame
 	bl sub_080090E0
 	bl sub_080A5F74
-	bl sub_080093D8
+	bl WriteGlobalSave
 	adds r4, r0, #0
 	movs r0, #0
 	bl sub_08014710
@@ -12172,7 +12172,7 @@ sub_080A5F28:
 	thumb_func_start sub_080A5F60
 sub_080A5F60:
 	push {lr}
-	bl sub_08008FF8
+	bl LoadSaveSlots
 	bl sub_08009200
 	bl sub_080A6104
 	pop {r0}
@@ -29042,8 +29042,8 @@ _080AF392:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080AF3A4
-sub_080AF3A4:
+	thumb_func_start Snd_HaltDma
+Snd_HaltDma:
 	ldr r2, _080AF568 @ =0x040000A0
 	ldr r0, _080AF56C @ =0x040000C0
 	str r2, [r0]

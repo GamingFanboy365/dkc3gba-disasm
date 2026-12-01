@@ -20906,7 +20906,7 @@ _0807B254:
 	.word gKeysNew
 _0807B258:
 	adds r0, r1, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807B280
 	movs r4, #0x38
@@ -21024,7 +21024,7 @@ _0807B340:
 _0807B346:
 	movs r2, #0x38
 	ldrsh r0, [r7, r2]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807B340
 _0807B352:
@@ -21049,7 +21049,7 @@ _0807B362:
 _0807B374:
 	movs r3, #0x38
 	ldrsh r0, [r7, r3]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807B362
 	movs r2, #0x80
@@ -21077,7 +21077,7 @@ _0807B39A:
 _0807B3AA:
 	movs r1, #0x38
 	ldrsh r0, [r7, r1]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807B39A
 	movs r2, #0x80
@@ -21276,7 +21276,7 @@ _0807B530:
 	beq _0807B582
 	movs r4, #0x38
 	ldrsh r0, [r7, r4]
-	bl sub_08009494
+	bl EraseSaveSlot
 	cmp r0, #8
 	beq _0807B568
 	adds r1, r7, #0
@@ -21503,18 +21503,18 @@ _0807B706:
 	ldr r0, [r1]
 	bl sub_080014FC
 	movs r0, #0
-	bl sub_08009494
+	bl EraseSaveSlot
 	cmp r0, #8
 	bne _0807B748
 	movs r0, #1
-	bl sub_08009494
+	bl EraseSaveSlot
 	cmp r0, #8
 	bne _0807B748
 	movs r0, #2
-	bl sub_08009494
+	bl EraseSaveSlot
 	cmp r0, #8
 	bne _0807B748
-	bl sub_080094E8
+	bl EraseGlobalSave
 	cmp r0, #8
 	beq _0807B768
 _0807B748:
@@ -21781,7 +21781,7 @@ _0807B970:
 _0807B976:
 	movs r4, #0x38
 	ldrsh r0, [r7, r4]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807B970
 _0807B982:
@@ -21806,7 +21806,7 @@ _0807B992:
 _0807B9A4:
 	movs r1, #0x38
 	ldrsh r0, [r7, r1]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807B992
 	movs r2, #0x80
@@ -21834,7 +21834,7 @@ _0807B9CA:
 _0807B9DA:
 	movs r2, #0x38
 	ldrsh r0, [r7, r2]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807B9CA
 	movs r2, #0x80
@@ -21922,7 +21922,7 @@ _0807BA6C:
 _0807BA7C:
 	movs r4, #0x38
 	ldrsh r0, [r7, r4]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _0807BA6C
@@ -21948,7 +21948,7 @@ _0807BA9A:
 _0807BAAC:
 	movs r1, #0x38
 	ldrsh r0, [r7, r1]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807BA9A
 	movs r2, #0x80
@@ -21976,7 +21976,7 @@ _0807BAD2:
 _0807BAE2:
 	movs r2, #0x38
 	ldrsh r0, [r7, r2]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807BAD2
 	movs r2, #0x80
@@ -22024,18 +22024,18 @@ _0807BB22:
 	adds r5, r7, #0
 	adds r5, #0x9c
 	ldrb r0, [r5]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807BB70
 	ldrb r0, [r4]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #6
 	bne _0807BB70
 	ldrb r0, [r5]
 	bl sub_0800914C
 	ldrb r0, [r4]
 	bl sub_08009178
-	bl sub_08009408
+	bl WriteCurrentSaveSlot
 	cmp r0, #8
 	bne _0807BB70
 	adds r1, r7, #0
@@ -22649,28 +22649,28 @@ _0807C03C:
 sub_0807C044:
 	push {lr}
 	movs r0, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807C064
 	movs r0, #1
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807C064
 	movs r0, #2
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807C086
 _0807C064:
 	movs r0, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807C082
 	movs r0, #1
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807C082
 	movs r0, #2
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807C086
 _0807C082:
@@ -22686,15 +22686,15 @@ _0807C088:
 sub_0807C08C:
 	push {lr}
 	movs r0, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807C0AC
 	movs r0, #1
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807C0AC
 	movs r0, #2
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807C0B0
 _0807C0AC:
@@ -22720,7 +22720,7 @@ sub_0807C0B8:
 	str r0, [r5]
 	str r0, [r5, #4]
 	adds r0, r4, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807C0D8
 	b _0807C218
@@ -23441,7 +23441,7 @@ _0807C6FE:
 	ldr r0, [r5]
 	ldr r0, [r0, #8]
 	ldr r0, [r0]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807C6F8
 	add sp, #4
@@ -23657,7 +23657,7 @@ _0807C8CE:
 	ldr r0, [r5]
 	ldr r0, [r0, #8]
 	ldr r0, [r0]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807C8C8
 	add sp, #4
@@ -24004,7 +24004,7 @@ _0807CB94:
 	cmp r0, #0
 	beq _0807CBE4
 	ldr r0, [r6, #0x20]
-	bl sub_08009494
+	bl EraseSaveSlot
 	cmp r0, #8
 	beq _0807CBB8
 	movs r0, #2
@@ -24456,27 +24456,27 @@ _0807CF30:
 	beq _0807CFC4
 	str r2, [r4]
 	movs r0, #0
-	bl sub_08009494
+	bl EraseSaveSlot
 	cmp r0, #8
 	beq _0807CF4E
 	movs r0, #2
 	str r0, [r4]
 _0807CF4E:
 	movs r0, #1
-	bl sub_08009494
+	bl EraseSaveSlot
 	cmp r0, #8
 	beq _0807CF5C
 	movs r0, #2
 	str r0, [r4]
 _0807CF5C:
 	movs r0, #2
-	bl sub_08009494
+	bl EraseSaveSlot
 	cmp r0, #8
 	beq _0807CF6A
 	movs r0, #2
 	str r0, [r4]
 _0807CF6A:
-	bl sub_080094E8
+	bl EraseGlobalSave
 	cmp r0, #8
 	beq _0807CF76
 	movs r0, #2
@@ -24816,18 +24816,18 @@ _0807D220:
 	bl sub_080A32AC
 	adds r4, r0, #0
 	movs r7, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807D256
 	adds r0, r6, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #6
 	bne _0807D256
 	adds r0, r4, #0
 	bl sub_0800914C
 	adds r0, r6, #0
 	bl sub_08009178
-	bl sub_08009408
+	bl WriteCurrentSaveSlot
 	cmp r0, #8
 	bne _0807D256
 	movs r7, #1
@@ -25097,7 +25097,7 @@ _0807D454:
 _0807D470:
 	ldr r4, [r5]
 	adds r0, r4, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807D48A
 	adds r0, r4, #0
@@ -25231,7 +25231,7 @@ _0807D598:
 	bl sub_080A28C8
 	ldr r0, [r4, #8]
 	ldr r0, [r0]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807D598
 	b _0807D616
@@ -25246,7 +25246,7 @@ _0807D5B8:
 	bl sub_080A288C
 	ldr r0, [r4, #8]
 	ldr r0, [r0]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807D5B8
 	b _0807D616
@@ -25342,7 +25342,7 @@ _0807D68E:
 	bl sub_080A28C8
 	ldr r0, [r4, #8]
 	ldr r0, [r0]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807D68E
 	b _0807D77E
@@ -25351,7 +25351,7 @@ _0807D6A2:
 	bl sub_080A28C8
 	ldr r0, [r4, #8]
 	ldr r0, [r0]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #6
 	bne _0807D6A2
 	b _0807D77E
@@ -25375,7 +25375,7 @@ _0807D6D4:
 	bl sub_080A288C
 	ldr r0, [r4, #8]
 	ldr r0, [r0]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807D6D4
 	b _0807D77E
@@ -25384,7 +25384,7 @@ _0807D6E8:
 	bl sub_080A288C
 	ldr r0, [r4, #8]
 	ldr r0, [r0]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #6
 	bne _0807D6E8
 	b _0807D77E
@@ -25431,7 +25431,7 @@ _0807D74A:
 _0807D750:
 	ldr r0, [r4, #8]
 	ldr r0, [r0]
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #6
 	bne _0807D74A
 	b _0807D77E
@@ -25764,7 +25764,7 @@ _0807D9CC:
 	b _0807DB26
 _0807D9E4:
 	adds r0, r4, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807DA9C
 	movs r0, #0x10
@@ -25932,15 +25932,15 @@ _0807DB48:
 sub_0807DB4C:
 	push {lr}
 	movs r0, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807DB6C
 	movs r0, #1
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807DB6C
 	movs r0, #2
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807DB70
 _0807DB6C:
@@ -25957,28 +25957,28 @@ _0807DB72:
 sub_0807DB78:
 	push {lr}
 	movs r0, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807DB98
 	movs r0, #1
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807DB98
 	movs r0, #2
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807DBBA
 _0807DB98:
 	movs r0, #0
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807DBB6
 	movs r0, #1
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	bne _0807DBB6
 	movs r0, #2
-	bl sub_080091E4
+	bl GetSaveSlotStatus
 	cmp r0, #0
 	beq _0807DBBA
 _0807DBB6:

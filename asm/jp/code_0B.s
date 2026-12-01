@@ -913,8 +913,8 @@ _080B09CA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B09DC
-sub_080B09DC:
+	thumb_func_start Snd_HaltDma
+Snd_HaltDma:
 	ldr r2, _080B0BA0 @ =0x040000A0
 	ldr r0, _080B0BA4 @ =0x040000C0
 	str r2, [r0]
