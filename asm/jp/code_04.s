@@ -19235,7 +19235,7 @@ _08049044:
 	lsls r0, r0, #1
 	str r0, [r6, #0x30]
 _08049082:
-	ldr r0, _080490F4 @ =0x030008B0
+	ldr r0, _080490F4 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08049092
@@ -19288,7 +19288,7 @@ _080490CC:
 	str r4, [r5, #0x68]
 	b _0804910E
 _080490F4:
-	.word 0x030008B0
+	.word gActorFreeze
 _080490F8:
 	.word 0x00000404
 _080490FC:
@@ -26052,7 +26052,7 @@ _0804C3EA:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C3FA
-	ldr r0, _0804C420 @ =0x030008B0
+	ldr r0, _0804C420 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804C46E
@@ -26075,7 +26075,7 @@ _0804C418:
 _0804C41C:
 	.word 0x030002DC
 _0804C420:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804C424:
 	ldr r1, _0804C43C @ =0x030008A4
 	movs r0, #1
@@ -26120,7 +26120,7 @@ _0804C46E:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C47E
-	ldr r0, _0804C4D8 @ =0x030008B0
+	ldr r0, _0804C4D8 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C4A8
@@ -26169,7 +26169,7 @@ _0804C4A8:
 _0804C4D4:
 	.word 0x030008A4
 _0804C4D8:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804C4DC:
 	.word 0x0300089C
 _0804C4E0:
@@ -26300,7 +26300,7 @@ _0804C5D4:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C5E4
-	ldr r0, _0804C614 @ =0x030008B0
+	ldr r0, _0804C614 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804C646
@@ -26329,7 +26329,7 @@ _0804C5E4:
 _0804C610:
 	.word 0x0300089C
 _0804C614:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804C618:
 	.word 0x086F472C
 _0804C61C:
@@ -26360,7 +26360,7 @@ _0804C646:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C658
-	ldr r0, _0804C6C4 @ =0x030008B0
+	ldr r0, _0804C6C4 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804C658
@@ -26423,7 +26423,7 @@ _0804C6BC:
 _0804C6C0:
 	.word 0x030008A4
 _0804C6C4:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804C6C8:
 	.word 0x0300089C
 _0804C6CC:
@@ -26561,7 +26561,7 @@ _0804C7BC:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C7DE
-	ldr r0, _0804C814 @ =0x030008B0
+	ldr r0, _0804C814 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804C7E6
@@ -26593,7 +26593,7 @@ _0804C80C:
 _0804C810:
 	.word 0x0300089C
 _0804C814:
-	.word 0x030008B0
+	.word gActorFreeze
 _0804C818:
 	.word 0x030008AC
 

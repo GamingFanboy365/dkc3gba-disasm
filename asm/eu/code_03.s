@@ -2432,7 +2432,7 @@ _080312BC:
 sub_080312C8:
 	push {lr}
 	ldr r0, _080312E0 @ =0x00000143
-	ldr r1, _080312E4 @ =0x03000344
+	ldr r1, _080312E4 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	ldr r1, _080312E8 @ =0x0803151D
@@ -2443,7 +2443,7 @@ sub_080312C8:
 _080312E0:
 	.word 0x00000143
 _080312E4:
-	.word 0x03000344
+	.word gActorList
 _080312E8:
 	.word sub_0803151C+1
 
@@ -5474,14 +5474,14 @@ sub_08032920:
 	ldr r5, [r0, #0x5c]
 	movs r0, #0xa2
 	lsls r0, r0, #1
-	ldr r1, _08032944 @ =0x03000344
+	ldr r1, _08032944 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	b _08032960
 _08032940:
 	.word 0x030002DC
 _08032944:
-	.word 0x03000344
+	.word gActorList
 _08032948:
 	adds r0, r4, #0
 	adds r0, #0x8c
@@ -5502,14 +5502,14 @@ _08032960:
 	bne _08032948
 _0803296C:
 	ldr r0, _08032978 @ =0x00000145
-	ldr r1, _0803297C @ =0x03000344
+	ldr r1, _0803297C @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	b _08032996
 _08032978:
 	.word 0x00000145
 _0803297C:
-	.word 0x03000344
+	.word gActorList
 _08032980:
 	adds r0, r4, #0
 	adds r0, #0x80
@@ -5530,14 +5530,14 @@ _08032996:
 _080329A2:
 	movs r0, #0xa3
 	lsls r0, r0, #1
-	ldr r1, _080329B4 @ =0x03000344
+	ldr r1, _080329B4 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	b _080329D2
 _080329B0:
 	.word 0x00000145
 _080329B4:
-	.word 0x03000344
+	.word gActorList
 _080329B8:
 	movs r1, #0xf6
 	lsls r1, r1, #1
@@ -7889,7 +7889,7 @@ sub_08033C94:
 	ldr r0, _08033CD4 @ =0x080342DD
 	str r0, [r4, #0x5c]
 	movs r5, #0
-	ldr r0, _08033CD8 @ =0x03000344
+	ldr r0, _08033CD8 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0x78
 	bl FindActorByClass
@@ -7898,7 +7898,7 @@ sub_08033C94:
 _08033CD4:
 	.word sub_080342DC+1
 _08033CD8:
-	.word 0x03000344
+	.word gActorList
 _08033CDC:
 	adds r5, #1
 	movs r0, #0x78
@@ -10967,14 +10967,14 @@ sub_08035570:
 	thumb_func_start sub_08035580
 sub_08035580:
 	push {lr}
-	ldr r0, _08035590 @ =0x03000344
+	ldr r0, _08035590 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xd6
 	bl FindActorByClass
 	pop {r1}
 	bx r1
 _08035590:
-	.word 0x03000344
+	.word gActorList
 
 	thumb_func_start sub_08035594
 sub_08035594:
@@ -12586,7 +12586,7 @@ _08036218:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0803624C
-	ldr r0, _08036294 @ =0x030008B0
+	ldr r0, _08036294 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0803624C
@@ -12643,7 +12643,7 @@ _08036266:
 _08036290:
 	.word gCurrentSong
 _08036294:
-	.word 0x030008B0
+	.word gActorFreeze
 _08036298:
 	.word 0x000003B1
 _0803629C:
@@ -13593,7 +13593,7 @@ _080369DC:
 	lsls r0, r0, #1
 	str r0, [r6, #0x30]
 _08036A1A:
-	ldr r0, _08036A8C @ =0x030008B0
+	ldr r0, _08036A8C @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08036A2A
@@ -13646,7 +13646,7 @@ _08036A64:
 	str r4, [r5, #0x68]
 	b _08036AA6
 _08036A8C:
-	.word 0x030008B0
+	.word gActorFreeze
 _08036A90:
 	.word 0x00000404
 _08036A94:
@@ -15004,7 +15004,7 @@ _080374DC:
 	bl sub_0806446C
 	cmp r0, #0
 	bne _08037564
-	ldr r0, _08037618 @ =0x030008B0
+	ldr r0, _08037618 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08037564
@@ -15144,7 +15144,7 @@ _080375E6:
 _08037614:
 	.word 0xFFFFEC00
 _08037618:
-	.word 0x030008B0
+	.word gActorFreeze
 _0803761C:
 	.word 0x0300085C
 _08037620:
@@ -17719,7 +17719,7 @@ _08038B50:
 	str r2, [r0, #0x20]
 	bl sub_0800D35C
 _08038B7E:
-	ldr r0, _08038BD8 @ =0x03000344
+	ldr r0, _08038BD8 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xf9
 	bl FindActorByClass
@@ -17764,7 +17764,7 @@ _08038BD0:
 _08038BD4:
 	.word 0x03000834
 _08038BD8:
-	.word 0x03000344
+	.word gActorList
 _08038BDC:
 	bl sub_08063F00
 	cmp r0, #0
@@ -28721,7 +28721,7 @@ _0803E30E:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0803E31E
-	ldr r0, _0803E344 @ =0x030008B0
+	ldr r0, _0803E344 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0803E38C
@@ -28744,7 +28744,7 @@ _0803E33C:
 _0803E340:
 	.word 0x030002DC
 _0803E344:
-	.word 0x030008B0
+	.word gActorFreeze
 _0803E348:
 	ldr r1, _0803E360 @ =0x030008A4
 	movs r0, #1
@@ -28787,7 +28787,7 @@ _0803E38C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0803E39C
-	ldr r0, _0803E3F4 @ =0x030008B0
+	ldr r0, _0803E3F4 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0803E3C6
@@ -28835,7 +28835,7 @@ _0803E3C6:
 _0803E3F0:
 	.word 0x030008A4
 _0803E3F4:
-	.word 0x030008B0
+	.word gActorFreeze
 _0803E3F8:
 	.word 0x0300089C
 _0803E3FC:
@@ -28966,7 +28966,7 @@ _0803E4F0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0803E500
-	ldr r0, _0803E530 @ =0x030008B0
+	ldr r0, _0803E530 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0803E562
@@ -28995,7 +28995,7 @@ _0803E500:
 _0803E52C:
 	.word 0x0300089C
 _0803E530:
-	.word 0x030008B0
+	.word gActorFreeze
 _0803E534:
 	.word 0x0870B770
 _0803E538:
@@ -29026,7 +29026,7 @@ _0803E562:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0803E574
-	ldr r0, _0803E5E4 @ =0x030008B0
+	ldr r0, _0803E5E4 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0803E574
@@ -29091,7 +29091,7 @@ _0803E5DC:
 _0803E5E0:
 	.word 0x030008A4
 _0803E5E4:
-	.word 0x030008B0
+	.word gActorFreeze
 _0803E5E8:
 	.word 0x0300089C
 _0803E5EC:
@@ -29224,7 +29224,7 @@ _0803E6D0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0803E6F2
-	ldr r0, _0803E728 @ =0x030008B0
+	ldr r0, _0803E728 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0803E6FA
@@ -29256,7 +29256,7 @@ _0803E720:
 _0803E724:
 	.word 0x0300089C
 _0803E728:
-	.word 0x030008B0
+	.word gActorFreeze
 _0803E72C:
 	.word 0x030008AC
 

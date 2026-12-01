@@ -128,12 +128,31 @@
 0802F3A0 Kroctopus_Init                  ; class 294 (only in Kroctopus Krush)
 0802F514 Kroctopus_Update
 0802F550 Kroctopus_Destroy
-080682B4 Kracka_Init                     ; class 162 (only in Stormy Seas); update/destroy shared with 1 other class
+080653B0 GleaminBream_Init               ; class 144: Gleamin' Bream with light radius (Floodlit Fish) [emulator]
+080653E4 GleaminBream2_Init              ; class 145: second Gleamin' Bream variant [emulator]
+08065424 GleaminBream_Update             ; shared by classes 144/145
+08065444 GleaminBream_Destroy            ; shared by classes 144/145
+08065E18 Karbine_Init                    ; class 164: owl with fireball cannon (Fire-Ball Frenzy) [emulator]
+08065E6C Karbine_Update                  ; shared by classes 163/164
+08065E88 Karbine_Destroy                 ; shared by classes 163/164
+080682B4 Kracka_Init                     ; class 162: TNT-barrel Kremling (only in Stormy Seas) [emulator]; update/destroy shared with 1 other class
 0806ABB8 Kopter_Init                     ; class 91 (only Buzzer Barrage + Pot Hole Panic); update/destroy shared with 3 other classes
-0806E2CC FriendlyNibbla_Init             ; class 184 (only in Fish Food Frenzy)
-0806E304 FriendlyNibbla_Update
-0806E308 FriendlyNibbla_Destroy
-08073304 KillerBees_Init                 ; class 169 (only in Riverside Race)
+0806AE24 NoKrocSign_Init                 ; class 176: "No Kroc" sign (Krack Shot Kroc) [emulator]
+0806AE48 NoKrocSign_Update
+0806AE78 NoKrocSign_Destroy
+0806AE7C WarningSign_Init                ; class 174: "!" sign (Krack Shot Kroc) [emulator]
+0806AEAC WarningSign_Update
+0806AED8 WarningSign_Destroy
+0806AEDC KrocCrosshair_Init              ; class 175: green target reticle (Krack Shot Kroc) [emulator]
+0806AF68 KrocCrosshair_Update
+0806AF74 KrocCrosshair_Destroy
+0806E2CC NoNibblaSign_Init             ; class 184: "No Nibbla" sign (only in Fish Food Frenzy) [emulator]
+0806E304 NoNibblaSign_Update
+0806E308 NoNibblaSign_Destroy
+0806F2A4 Platform131_Init                ; class 131: wooden platform (Fire-Ball Frenzy) [emulator]
+0806F370 Platform_Update                 ; shared by classes 127-131 (platform family; 131 seen in emulator)
+0806F3A8 Platform_Destroy                ; shared by classes 127-131
+08073304 KillerBees_Init                 ; class 169: red bee swarm (only in Riverside Race) [emulator]
 0807338C KillerBees_Update
 080733E4 KillerBees_Destroy
 0808DA84 EnterWorldMap                   ; game mode 4 (prototype: 0x0808A118)

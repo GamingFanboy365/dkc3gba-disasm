@@ -10468,7 +10468,7 @@ sub_08054E18:
 	push {lr}
 	movs r0, #0x8d
 	lsls r0, r0, #1
-	ldr r1, _08054E34 @ =0x03000454
+	ldr r1, _08054E34 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	adds r0, #0xb4
@@ -10479,7 +10479,7 @@ sub_08054E18:
 	bx r0
 	.incbin "baserom_e3.gba", 0x54E32, 0x2
 _08054E34:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_08054E38
 sub_08054E38:
@@ -33260,7 +33260,7 @@ _0805FCA8:
 	ldr r1, _0805FCDC @ =0xFFFFE000
 _0805FCAC:
 	adds r5, r0, r1
-	ldr r0, _0805FCE0 @ =0x03000454
+	ldr r0, _0805FCE0 @ =gActorList
 	ldr r4, [r0]
 	cmp r4, #0
 	beq _0805FD5A
@@ -33286,7 +33286,7 @@ _0805FCB6:
 _0805FCDC:
 	.word 0xFFFFE000
 _0805FCE0:
-	.word 0x03000454
+	.word gActorList
 _0805FCE4:
 	.word 0x00001FFF
 _0805FCE8:

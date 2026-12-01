@@ -9481,7 +9481,7 @@ _08014B94:
 	beq _08014C1A
 	ldr r5, [r4]
 	movs r6, #0
-	ldr r0, _08014BC8 @ =0x03000930
+	ldr r0, _08014BC8 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08014BAC
@@ -9503,7 +9503,7 @@ _08014BAC:
 _08014BC4:
 	.word 0x0300120C
 _08014BC8:
-	.word 0x03000930
+	.word gGamePaused
 _08014BCC:
 	ldr r0, _08014BE8 @ =0x0300039C
 	ldr r0, [r0]
@@ -12516,7 +12516,7 @@ sub_08017C9C:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
-	ldr r0, _08017CCC @ =0x03000454
+	ldr r0, _08017CCC @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0x36
 	bl FindActorByClass
@@ -12535,7 +12535,7 @@ _08017CBE:
 	bl Actor_Destroy
 	b _08017EF2
 _08017CCC:
-	.word 0x03000454
+	.word gActorList
 _08017CD0:
 	ldr r1, [r7, #0x1c]
 	movs r0, #0x23
@@ -16044,7 +16044,7 @@ _08019794:
 _080197A6:
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
-	ldr r1, _080197D8 @ =0x03000454
+	ldr r1, _080197D8 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	adds r2, r0, #0
@@ -16067,7 +16067,7 @@ _080197A6:
 	b _080197E4
 	.incbin "baserom_e3.gba", 0x197D6, 0x2
 _080197D8:
-	.word 0x03000454
+	.word gActorList
 _080197DC:
 	ldr r1, [r2]
 	ldr r0, [r4]

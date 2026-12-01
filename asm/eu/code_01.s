@@ -9859,7 +9859,7 @@ _08014E64:
 	beq _08014EEA
 	ldr r5, [r4]
 	movs r6, #0
-	ldr r0, _08014E98 @ =0x030008A0
+	ldr r0, _08014E98 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08014E7C
@@ -9881,7 +9881,7 @@ _08014E7C:
 _08014E94:
 	.word 0x0300115C
 _08014E98:
-	.word 0x030008A0
+	.word gGamePaused
 _08014E9C:
 	ldr r0, _08014EB8 @ =0x030002DC
 	ldr r0, [r0]
@@ -12451,7 +12451,7 @@ sub_0801669C:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
-	ldr r0, _080166CC @ =0x03000344
+	ldr r0, _080166CC @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0x37
 	bl FindActorByClass
@@ -12470,7 +12470,7 @@ _080166BE:
 	bl Actor_Destroy
 	b _0801690A
 _080166CC:
-	.word 0x03000344
+	.word gActorList
 _080166D0:
 	ldr r1, [r7, #0x1c]
 	movs r0, #0x23
@@ -16100,7 +16100,7 @@ _08018290:
 _080182A4:
 	lsls r0, r2, #0x10
 	asrs r0, r0, #0x10
-	ldr r1, _080182E4 @ =0x03000344
+	ldr r1, _080182E4 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	adds r4, r0, #0
@@ -16129,7 +16129,7 @@ _080182A4:
 	bge _080182F2
 	b _080182F0
 _080182E4:
-	.word 0x03000344
+	.word gActorList
 _080182E8:
 	ldr r1, [r4]
 	ldr r0, [r5]
@@ -21701,7 +21701,7 @@ sub_0801B134:
 	adds r5, r0, #0
 	movs r0, #0x8d
 	lsls r0, r0, #1
-	ldr r1, _0801B154 @ =0x03000344
+	ldr r1, _0801B154 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	adds r1, r0, #0
@@ -21715,7 +21715,7 @@ _0801B150:
 	movs r0, #1
 	b _0801B16E
 _0801B154:
-	.word 0x03000344
+	.word gActorList
 _0801B158:
 	movs r0, #0x8d
 	lsls r0, r0, #1

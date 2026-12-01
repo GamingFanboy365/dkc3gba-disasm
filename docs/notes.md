@@ -415,20 +415,27 @@ Side findings from running the prototype:
     and 0xAC update (probably the players).
   * Actor fields so far: `+0x10` flags, `+0x14` placement entry, `+0x18` s16 class, `+0x60`/`+0x64` links.
     Positions are 24.8 fixed point (`Actor_Draw` shifts by 8).
-* **Identified classes** (only in the rooms where that enemy/object appears; callbacks named when not shared):
+* **Identified classes.** Candidates come from room distribution (a class used only in the rooms where an
+  enemy/object appears). Each is then checked **[emulator]** with `tools/mgba_harness/spawn_actor.py`, which spawns a
+  real placement entry next to the player and compares against a control run.
 
-  | class | identity | evidence |
-  |-------|----------|----------|
-  | 52 | Nid | only Springin' Spiders + Barrel Shield Bust-Up (its two levels) |
-  | 91 | Kopter | only Buzzer Barrage + Pot Hole Panic (its first/last levels) |
-  | 162 | Kracka | only Stormy Seas |
-  | 169 | killer bees | only Riverside Race |
-  | 184 | friendly Nibbla | only Fish Food Frenzy |
-  | 202 | Arich | only Arich's Ambush |
-  | 249 | KAOS | only Kaos Karnage + Kastle Kaos |
-  | 294 | Kroctopus | only Kroctopus Krush |
-
-  Next step: identify the rest in the emulator (spawn a class next to the player and look at it).
+  | class | identity | status |
+  |-------|----------|--------|
+  | 1, 2 | the two player Kongs (both at the start position; 47 follows them) | emulator, actor list |
+  | 52 | Nid (by distribution) | spawn showed only a plank-like object, unconfirmed |
+  | 91 | Kopter (by distribution) | nothing visible on spawn, unconfirmed |
+  | 127-131 | platform family (shared update); 131 = Fire-Ball Frenzy wooden platform | emulator (131) |
+  | 144, 145 | Gleamin' Bream (two variants, shared update) | emulator |
+  | 162 | Kracka (Kremling in a TNT barrel) | emulator |
+  | 163, 164 | Karbine (164 seen: owl with fireball cannon; 163 shares its code) | emulator (164) |
+  | 169 | killer bees (red swarm) | emulator |
+  | 174 | "!" warning sign (Krack Shot Kroc) | emulator |
+  | 175 | Kroc's green target reticle | emulator |
+  | 176 | "No Kroc" sign | emulator |
+  | 184 | **"No Nibbla" sign**: the distribution guess "friendly Nibbla" was **wrong** | emulator |
+  | 202 | Arich | distribution (single boss room) |
+  | 249 | KAOS | distribution (Kaos Karnage + Kastle Kaos) |
+  | 294 | Kroctopus | distribution (single boss room) |
 
 ## Music track names
 

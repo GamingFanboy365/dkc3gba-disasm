@@ -12162,7 +12162,7 @@ sub_08055B00:
 	push {lr}
 	movs r0, #0x8e
 	lsls r0, r0, #1
-	ldr r1, _08055B1C @ =0x03000344
+	ldr r1, _08055B1C @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	adds r0, #0xb4
@@ -12173,7 +12173,7 @@ sub_08055B00:
 	bx r0
 	.incbin "baserom_eu.gba", 0x55B1A, 0x2
 _08055B1C:
-	.word 0x03000344
+	.word gActorList
 
 	thumb_func_start sub_08055B20
 sub_08055B20:

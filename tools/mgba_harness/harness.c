@@ -14,6 +14,9 @@
  *                      stops on a logged error or a PC outside ROM/IWRAM/EWRAM/BIOS
  *   trace N            like step, but print every PC
  *   bp ADDR N          single-step up to N instructions until PC == ADDR
+ *   call ADDR [r0..r3]  run a Thumb function and return (do a bp first so the CPU is in game code)
+ *   pokebytes ADDR HEX  write bytes
+ *   list HEAD NEXT N    walk a linked list from *HEAD via +NEXT, dumping N bytes per node
  *   watch ADDR N [KEYS] run N frames holding KEYS, print the u32 at ADDR whenever it changes
  *   hold [KEYS...]     hold keys for following step/bp/trace commands (run releases them)
  *   setreg R VAL       set register rR
@@ -26,6 +29,7 @@
 #include <mgba/core/log.h>
 #include <mgba/core/serialize.h>
 #include <mgba/internal/arm/arm.h>
+#include <mgba/internal/arm/isa-inlines.h>
 #include <mgba-util/vfs.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -257,6 +261,61 @@ int main(int argc, char** argv) {
 				}
 			}
 			core->setKeys(core, 0);
+		} else if (!strcmp(cmd, "list")) {
+			/* list HEADPTR NEXTOFF BYTES: walk a linked list starting at *HEADPTR, dump BYTES of each node */
+			long head = 0, nxt = 0, nb = 32;
+			sscanf(rest, "%li %li %li", &head, &nxt, &nb);
+			uint32_t node = core->busRead32(core, head);
+			for (int k = 0; node && k < 512; ++k) {
+				printf("node %08X:", node);
+				for (long i = 0; i < nb; ++i) {
+					printf(" %02X", core->busRead8(core, node + i));
+				}
+				printf("\n");
+				node = core->busRead32(core, node + nxt);
+			}
+		} else if (!strcmp(cmd, "pokebytes")) {
+			/* pokebytes ADDR hexstring */
+			char* p = rest;
+			long addr = strtol(p, &p, 0);
+			while (*p == ' ' || *p == '\t') ++p;
+			for (int i = 0; p[0] && p[1] && p[0] != '\n'; p += 2, ++i) {
+				char h[3] = { p[0], p[1], 0 };
+				core->busWrite8(core, addr + i, strtol(h, NULL, 16));
+			}
+		} else if (!strcmp(cmd, "call")) {
+			/* call ADDR [r0 r1 r2 r3]: run a Thumb function from the current (Thumb) context and return */
+			struct ARMCore* cpu = core->cpu;
+			long fn = 0, a[4] = { 0, 0, 0, 0 };
+			sscanf(rest, "%li %li %li %li %li", &fn, &a[0], &a[1], &a[2], &a[3]);
+			if (!cpu->cpsr.t) {
+				printf("call: CPU not in Thumb mode, use a bp first\n");
+				continue;
+			}
+			int32_t saved[16];
+			memcpy(saved, cpu->gprs, sizeof(saved));
+			uint32_t savedCpsr = cpu->cpsr.packed;
+			uint32_t ret = cur_pc();
+			for (int i = 0; i < 4; ++i) {
+				cpu->gprs[i] = a[i];
+			}
+			cpu->gprs[ARM_LR] = ret | 1;
+			cpu->gprs[ARM_PC] = fn & ~1;
+			ThumbWritePC(cpu);
+			long n;
+			for (n = 0; n < 50000000; ++n) {
+				core->step(core);
+				/* right after a BX the prefetch PC is target+2, during normal flow target+4 */
+				uint32_t r15 = cpu->gprs[ARM_PC];
+				if ((r15 == ret + 2 || r15 == ret + 4) && cpu->gprs[ARM_SP] == saved[ARM_SP] && cpu->cpsr.t) {
+					break;
+				}
+			}
+			printf("call %08lX -> r0=%08X (%ld steps%s)\n", fn, (unsigned) cpu->gprs[0], n, n == 50000000 ? ", DID NOT RETURN" : "");
+			memcpy(cpu->gprs, saved, sizeof(saved));
+			cpu->cpsr.packed = savedCpsr;
+			cpu->gprs[ARM_PC] = ret;
+			ThumbWritePC(cpu);
 		} else if (!strcmp(cmd, "hold")) {
 			core->setKeys(core, keymask(rest));
 		} else if (!strcmp(cmd, "setreg")) {

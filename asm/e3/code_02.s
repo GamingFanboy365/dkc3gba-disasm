@@ -2773,7 +2773,7 @@ _08021754:
 sub_08021758:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, _08021780 @ =0x03000454
+	ldr r0, _08021780 @ =gActorList
 	ldr r1, [r0]
 	cmp r1, #0
 	beq _0802178A
@@ -2793,7 +2793,7 @@ _08021764:
 	movs r0, #1
 	b _0802178C
 _08021780:
-	.word 0x03000454
+	.word gActorList
 _08021784:
 	ldr r1, [r1, #0x60]
 	cmp r1, #0
@@ -8222,7 +8222,7 @@ _080241EC:
 	thumb_func_start sub_08024238
 sub_08024238:
 	push {lr}
-	ldr r0, _08024250 @ =0x03000454
+	ldr r0, _08024250 @ =gActorList
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08024248
@@ -8236,7 +8236,7 @@ _08024248:
 	bx r1
 	.incbin "baserom_e3.gba", 0x2424E, 0x2
 _08024250:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_08024254
 sub_08024254:
@@ -9346,7 +9346,7 @@ _08024B32:
 	ands r0, r1
 	cmp r0, #0
 	bne _08024B60
-	ldr r0, _08024B7C @ =0x03000454
+	ldr r0, _08024B7C @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0x14
 	bl FindActorByClass
@@ -9368,7 +9368,7 @@ _08024B60:
 _08024B78:
 	.word gFrameCount
 _08024B7C:
-	.word 0x03000454
+	.word gActorList
 	.incbin "baserom_e3.gba", 0x24B80, 0x4
 
 	thumb_func_start sub_08024B84
@@ -9524,7 +9524,7 @@ _08024C76:
 	thumb_func_start sub_08024C98
 sub_08024C98:
 	push {lr}
-	ldr r0, _08024CAC @ =0x03000454
+	ldr r0, _08024CAC @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xc3
 	bl FindActorByClass
@@ -9532,19 +9532,19 @@ sub_08024C98:
 	pop {r0}
 	bx r0
 _08024CAC:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_08024CB0
 sub_08024CB0:
 	push {lr}
-	ldr r0, _08024CC0 @ =0x03000454
+	ldr r0, _08024CC0 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xc3
 	bl FindActorByClass
 	pop {r1}
 	bx r1
 _08024CC0:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_08024CC4
 sub_08024CC4:
@@ -12824,7 +12824,7 @@ sub_08026600:
 	push {lr}
 	movs r0, #0x86
 	lsls r0, r0, #1
-	ldr r1, _08026618 @ =0x03000454
+	ldr r1, _08026618 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	movs r1, #0
@@ -12832,7 +12832,7 @@ sub_08026600:
 	pop {r0}
 	bx r0
 _08026618:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802661C
 sub_0802661C:
@@ -13071,7 +13071,7 @@ sub_080267C0:
 	adds r4, r0, #0
 	movs r0, #0x86
 	lsls r0, r0, #1
-	ldr r1, _080267F8 @ =0x03000454
+	ldr r1, _080267F8 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	adds r2, r0, #0
@@ -13095,7 +13095,7 @@ sub_080267C0:
 	str r0, [r3]
 	b _0802680C
 _080267F8:
-	.word 0x03000454
+	.word gActorList
 _080267FC:
 	str r0, [r1]
 	adds r0, r2, #0
@@ -15641,7 +15641,7 @@ _08027B5C:
 	thumb_func_start sub_08027B84
 sub_08027B84:
 	push {r4, lr}
-	ldr r0, _08027BA8 @ =0x03000454
+	ldr r0, _08027BA8 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xf5
 	bl FindActorByClass
@@ -15656,7 +15656,7 @@ sub_08027B84:
 	bx r0
 	.incbin "baserom_e3.gba", 0x27BA6, 0x2
 _08027BA8:
-	.word 0x03000454
+	.word gActorList
 _08027BAC:
 	.word sub_080280A4+1
 
@@ -15736,7 +15736,7 @@ _08027C1E:
 sub_08027C38:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _08027C60 @ =0x03000454
+	ldr r0, _08027C60 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xf5
 	bl FindActorByClass
@@ -15754,13 +15754,13 @@ sub_08027C38:
 	pop {r0}
 	bx r0
 _08027C60:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_08027C64
 sub_08027C64:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _08027C84 @ =0x03000454
+	ldr r0, _08027C84 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xf5
 	bl FindActorByClass
@@ -15775,12 +15775,12 @@ _08027C7C:
 	pop {r1}
 	bx r1
 _08027C84:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_08027C88
 sub_08027C88:
 	push {lr}
-	ldr r0, _08027CB0 @ =0x03000454
+	ldr r0, _08027CB0 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xf5
 	bl FindActorByClass
@@ -15799,14 +15799,14 @@ _08027CAA:
 	pop {r1}
 	bx r1
 _08027CB0:
-	.word 0x03000454
+	.word gActorList
 _08027CB4:
 	.word 0x000006FF
 
 	thumb_func_start sub_08027CB8
 sub_08027CB8:
 	push {lr}
-	ldr r0, _08027CE4 @ =0x03000454
+	ldr r0, _08027CE4 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xf5
 	bl FindActorByClass
@@ -15827,7 +15827,7 @@ _08027CDC:
 	bx r1
 	.incbin "baserom_e3.gba", 0x27CE2, 0x2
 _08027CE4:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_08027CE8
 sub_08027CE8:
@@ -16821,7 +16821,7 @@ sub_0802844C:
 	adds r0, r5, #0
 	movs r1, #3
 	bl sub_08027D40
-	ldr r0, _080284CC @ =0x03000454
+	ldr r0, _080284CC @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xf9
 	bl FindActorByClass
@@ -16866,7 +16866,7 @@ _080284B6:
 	beq _080284D6
 	b _080285CE
 _080284CC:
-	.word 0x03000454
+	.word gActorList
 _080284D0:
 	cmp r0, #2
 	beq _080285B0
@@ -17522,7 +17522,7 @@ _08028A4E:
 	ldr r1, [r4, #0x10]
 	movs r0, #0xd
 	str r0, [r1, #0x14]
-	ldr r0, _08028A90 @ =0x03000454
+	ldr r0, _08028A90 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xf5
 	bl FindActorByClass
@@ -17551,7 +17551,7 @@ _08028A7C:
 _08028A8C:
 	.word sub_08028CD4+1
 _08028A90:
-	.word 0x03000454
+	.word gActorList
 _08028A94:
 	.word 0xFFFFE800
 
@@ -18641,7 +18641,7 @@ sub_080292B4:
 sub_08029304:
 	push {lr}
 	ldr r0, _08029324 @ =0x00000135
-	ldr r1, _08029328 @ =0x03000454
+	ldr r1, _08029328 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	movs r1, #0xa6
@@ -18656,7 +18656,7 @@ sub_08029304:
 _08029324:
 	.word 0x00000135
 _08029328:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802932C
 sub_0802932C:
@@ -20939,7 +20939,7 @@ _0802A3F0:
 sub_0802A3F4:
 	push {lr}
 	ldr r0, _0802A404 @ =0x00000135
-	ldr r1, _0802A408 @ =0x03000454
+	ldr r1, _0802A408 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	pop {r1}
@@ -20947,7 +20947,7 @@ sub_0802A3F4:
 _0802A404:
 	.word 0x00000135
 _0802A408:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802A40C
 sub_0802A40C:
@@ -22451,7 +22451,7 @@ sub_0802AF84:
 	strb r0, [r1]
 	ldr r0, [r5, #0x1c]
 	str r4, [r0, #0x20]
-	ldr r0, _0802AFD0 @ =0x03000454
+	ldr r0, _0802AFD0 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xfa
 	bl FindActorByClass
@@ -22467,7 +22467,7 @@ sub_0802AF84:
 _0802AFCC:
 	.word 0x03000428
 _0802AFD0:
-	.word 0x03000454
+	.word gActorList
 _0802AFD4:
 	ldr r0, [r5, #0x10]
 	movs r1, #2
@@ -23644,7 +23644,7 @@ Kaos_Destroy:
 	thumb_func_start sub_0802B934
 sub_0802B934:
 	push {r4, lr}
-	ldr r0, _0802B998 @ =0x03000454
+	ldr r0, _0802B998 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xfa
 	bl FindActorByClass
@@ -23685,7 +23685,7 @@ sub_0802B934:
 	bl sub_0802D22C
 	b _0802B9AC
 _0802B998:
-	.word 0x03000454
+	.word gActorList
 _0802B99C:
 	.word sub_0802C6FC+1
 _0802B9A0:
@@ -25314,7 +25314,7 @@ _0802C590:
 	cmp r0, r6
 	bge _0802C5E4
 	ldr r0, _0802C5D8 @ =0x00000103
-	ldr r1, _0802C5DC @ =0x03000454
+	ldr r1, _0802C5DC @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	movs r1, #0x9a
@@ -25344,7 +25344,7 @@ _0802C5D4:
 _0802C5D8:
 	.word 0x00000103
 _0802C5DC:
-	.word 0x03000454
+	.word gActorList
 _0802C5E0:
 	.word 0x030008C4
 _0802C5E4:
@@ -26283,7 +26283,7 @@ _0802CD2C:
 sub_0802CD38:
 	push {r4, lr}
 	ldr r0, _0802CD6C @ =0x00000103
-	ldr r1, _0802CD70 @ =0x03000454
+	ldr r1, _0802CD70 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	adds r4, r0, #0
@@ -26305,7 +26305,7 @@ sub_0802CD38:
 _0802CD6C:
 	.word 0x00000103
 _0802CD70:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802CD74
 sub_0802CD74:
@@ -26803,7 +26803,7 @@ sub_0802D118:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0802D140 @ =0x00000103
-	ldr r1, _0802D144 @ =0x03000454
+	ldr r1, _0802D144 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	adds r4, r0, #0
@@ -26821,7 +26821,7 @@ _0802D138:
 _0802D140:
 	.word 0x00000103
 _0802D144:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802D148
 sub_0802D148:
@@ -26953,7 +26953,7 @@ _0802D21A:
 sub_0802D22C:
 	push {lr}
 	ldr r0, _0802D240 @ =0x0000012D
-	ldr r1, _0802D244 @ =0x03000454
+	ldr r1, _0802D244 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	bl Actor_Destroy
@@ -26962,7 +26962,7 @@ sub_0802D22C:
 _0802D240:
 	.word 0x0000012D
 _0802D244:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802D248
 sub_0802D248:
@@ -26974,7 +26974,7 @@ sub_0802D248:
 	ands r0, r1
 	cmp r0, #0
 	beq _0802D26A
-	ldr r0, _0802D294 @ =0x03000454
+	ldr r0, _0802D294 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xfa
 	bl FindActorByClass
@@ -27004,7 +27004,7 @@ _0802D28C:
 	bx r0
 	.incbin "baserom_e3.gba", 0x2D292, 0x2
 _0802D294:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802D298
 sub_0802D298:
@@ -27848,7 +27848,7 @@ sub_0802D900:
 	adds r0, r6, r2
 	str r1, [r0]
 	ldr r0, _0802D954 @ =0x0000012D
-	ldr r1, _0802D958 @ =0x03000454
+	ldr r1, _0802D958 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	bl sub_0802FB50
@@ -27874,7 +27874,7 @@ _0802D94A:
 _0802D954:
 	.word 0x0000012D
 _0802D958:
-	.word 0x03000454
+	.word gActorList
 _0802D95C:
 	.word 0x0802D960
 	.word _0802D98C
@@ -27960,7 +27960,7 @@ _0802DA0E:
 	adds r0, #1
 	strb r0, [r1]
 	ldr r0, _0802DA74 @ =0x0000012B
-	ldr r1, _0802DA78 @ =0x03000454
+	ldr r1, _0802DA78 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	cmp r0, #0
@@ -28001,7 +28001,7 @@ _0802DA3C:
 _0802DA74:
 	.word 0x0000012B
 _0802DA78:
-	.word 0x03000454
+	.word gActorList
 _0802DA7C:
 	.word 0x0000018B
 _0802DA80:
@@ -29336,7 +29336,7 @@ sub_0802E4B8:
 	bne _0802E4D6
 	movs r0, #0x83
 	lsls r0, r0, #1
-	ldr r1, _0802E504 @ =0x03000454
+	ldr r1, _0802E504 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	str r0, [r4]
@@ -29363,7 +29363,7 @@ _0802E4D6:
 	bx r0
 	.incbin "baserom_e3.gba", 0x2E502, 0x2
 _0802E504:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802E508
 sub_0802E508:
@@ -32142,7 +32142,7 @@ _0802F9A8:
 	thumb_func_start sub_0802F9B0
 sub_0802F9B0:
 	push {r4, lr}
-	ldr r0, _0802F9DC @ =0x03000454
+	ldr r0, _0802F9DC @ =gActorList
 	ldr r1, [r0]
 	cmp r1, #0
 	beq _0802F9D6
@@ -32167,12 +32167,12 @@ _0802F9D6:
 	pop {r0}
 	bx r0
 _0802F9DC:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802F9E0
 sub_0802F9E0:
 	push {r4, r5, lr}
-	ldr r0, _0802FA0C @ =0x03000454
+	ldr r0, _0802FA0C @ =gActorList
 	ldr r4, [r0]
 	cmp r4, #0
 	beq _0802FA06
@@ -32196,12 +32196,12 @@ _0802FA06:
 	pop {r0}
 	bx r0
 _0802FA0C:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802FA10
 sub_0802FA10:
 	push {r4, r5, lr}
-	ldr r0, _0802FA3C @ =0x03000454
+	ldr r0, _0802FA3C @ =gActorList
 	ldr r4, [r0]
 	cmp r4, #0
 	beq _0802FA34
@@ -32225,7 +32225,7 @@ _0802FA34:
 	bx r0
 	.incbin "baserom_e3.gba", 0x2FA3A, 0x2
 _0802FA3C:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802FA40
 sub_0802FA40:
@@ -32312,7 +32312,7 @@ sub_0802FAEC:
 	push {lr}
 	movs r0, #0x96
 	lsls r0, r0, #1
-	ldr r1, _0802FB08 @ =0x03000454
+	ldr r1, _0802FB08 @ =gActorList
 	ldr r1, [r1]
 	bl FindActorByClass
 	ldr r1, [r0, #0x10]
@@ -32323,7 +32323,7 @@ sub_0802FAEC:
 	pop {r0}
 	bx r0
 _0802FB08:
-	.word 0x03000454
+	.word gActorList
 
 	thumb_func_start sub_0802FB0C
 sub_0802FB0C:

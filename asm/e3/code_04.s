@@ -17263,7 +17263,7 @@ _08048108:
 	lsls r0, r0, #1
 	str r0, [r6, #0x30]
 _08048146:
-	ldr r0, _080481BC @ =0x03000940
+	ldr r0, _080481BC @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08048156
@@ -17318,7 +17318,7 @@ _08048192:
 	b _080481CA
 	.incbin "baserom_e3.gba", 0x481BA, 0x2
 _080481BC:
-	.word 0x03000940
+	.word gActorFreeze
 _080481C0:
 	.word sub_0804DA1C+1
 _080481C4:
@@ -23923,7 +23923,7 @@ _0804B372:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B382
-	ldr r0, _0804B3A8 @ =0x03000940
+	ldr r0, _0804B3A8 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804B3F6
@@ -23946,7 +23946,7 @@ _0804B3A0:
 _0804B3A4:
 	.word 0x0300039C
 _0804B3A8:
-	.word 0x03000940
+	.word gActorFreeze
 _0804B3AC:
 	ldr r1, _0804B3C4 @ =0x03000934
 	movs r0, #1
@@ -23991,7 +23991,7 @@ _0804B3F6:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B406
-	ldr r0, _0804B460 @ =0x03000940
+	ldr r0, _0804B460 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B430
@@ -24040,7 +24040,7 @@ _0804B430:
 _0804B45C:
 	.word 0x03000934
 _0804B460:
-	.word 0x03000940
+	.word gActorFreeze
 _0804B464:
 	.word 0x0300092C
 _0804B468:
@@ -24153,7 +24153,7 @@ _0804B540:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B550
-	ldr r0, _0804B580 @ =0x03000940
+	ldr r0, _0804B580 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804B5B2
@@ -24182,7 +24182,7 @@ _0804B550:
 _0804B57C:
 	.word 0x0300092C
 _0804B580:
-	.word 0x03000940
+	.word gActorFreeze
 _0804B584:
 	.word 0x0872AC3C
 _0804B588:
@@ -24213,7 +24213,7 @@ _0804B5B2:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B5C4
-	ldr r0, _0804B62C @ =0x03000940
+	ldr r0, _0804B62C @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804B5C4
@@ -24274,7 +24274,7 @@ _0804B624:
 _0804B628:
 	.word 0x03000934
 _0804B62C:
-	.word 0x03000940
+	.word gActorFreeze
 _0804B630:
 	.word 0x0300092C
 _0804B634:
@@ -24401,7 +24401,7 @@ _0804B70C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B72E
-	ldr r0, _0804B764 @ =0x03000940
+	ldr r0, _0804B764 @ =gActorFreeze
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804B736
@@ -24433,7 +24433,7 @@ _0804B75C:
 _0804B760:
 	.word 0x0300092C
 _0804B764:
-	.word 0x03000940
+	.word gActorFreeze
 _0804B768:
 	.word 0x0300093C
 

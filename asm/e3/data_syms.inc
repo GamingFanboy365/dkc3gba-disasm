@@ -8,8 +8,11 @@
 	.set gSoftResetDisabled, 0x03000320
 	.set gNextGameMode, 0x030003AC
 	.set gKeysNew, 0x03000430
+	.set gActorList, 0x03000454
 	.set gIrqTable, 0x03000460
 	.set gKeysHeld, 0x030004C0
+	.set gGamePaused, 0x03000930
+	.set gActorFreeze, 0x03000940
 	.set gVBlankCallback, 0x03001274
 	.set gCurrentSong, 0x03001390
 	.set gSfxHandles, 0x030027A0
@@ -22,4 +25,5 @@
 	.set gResourceArchive, 0x080E1E60
 	.set gObjectTypeSizes, 0x0872BC24
 	.set gBoxShapeTable, 0x08730568
+	.set gActorClasses, 0x08730BE4
 	.set gLevelTable, 0x087333D4

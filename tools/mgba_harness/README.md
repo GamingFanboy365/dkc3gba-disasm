@@ -21,3 +21,11 @@ Example: reproduce the prototype Poisonous Pipeline crash (see `docs/notes.md`).
 3. `setreg 0 49; poke8 0x0300031C 49; poke8 0x0300031D 0; step 400000000` redirects the room load to
    Poisonous Pipeline. About 3.8M instructions later the game jumps to `0x0200D04C` (EWRAM) and hits an
    invalid opcode.
+
+`spawn_actor.py <class> [room]` identifies an actor class on screen.
+* It spawns a copy of a real placement entry next to the player.
+* It then compares the result with a deterministic control run without the spawn.
+* It needs a world-map save state, `us_map.state`.
+
+`call ADDR [r0..r3]` runs a game function, `list HEAD NEXT N` walks a linked list (e.g. `list 0x03000344 0x60 28`
+for the actors), `pokebytes ADDR HEX` writes memory, and `watch ADDR N` logs value changes per frame.

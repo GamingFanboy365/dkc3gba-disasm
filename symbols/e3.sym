@@ -9,8 +9,11 @@
 03000320 gSoftResetDisabled              ; data
 030003AC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
 03000430 gKeysNew                        ; data. newly pressed this frame
+03000454 gActorList                      ; data. head of the active actor list
 03000460 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
 030004C0 gKeysHeld                       ; data
+03000930 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
+03000940 gActorFreeze                    ; data. only a few classes (players?) update
 03001274 gVBlankCallback                 ; data
 03001390 gCurrentSong                    ; data
 030027A0 gSfxHandles                     ; data. per-channel handle
@@ -115,7 +118,23 @@
 0802B8F0 Kaos_Destroy                    
 0802FFA4 Kroctopus_Update                
 0802FFE0 Kroctopus_Destroy               
+08063E10 GleaminBream_Update             ; shared by classes 144/145
+08063E30 GleaminBream_Destroy            ; shared by classes 144/145
+080647B8 Karbine_Init                    ; class 164: owl with fireball cannon (Fire-Ball Frenzy) [emulator]
+0806480C Karbine_Update                  ; shared by classes 163/164
+08064828 Karbine_Destroy                 ; shared by classes 163/164
 08069214 Kopter_Init                     ; class 91 (only Buzzer Barrage + Pot Hole Panic); update/destroy shared with 3 other classes
+08069480 NoKrocSign_Init                 ; class 176: "No Kroc" sign (Krack Shot Kroc) [emulator]
+080694D4 NoKrocSign_Destroy              
+080694D8 WarningSign_Init                ; class 174: "!" sign (Krack Shot Kroc) [emulator]
+08069508 WarningSign_Update              
+08069534 WarningSign_Destroy             
+08069538 KrocCrosshair_Init              ; class 175: green target reticle (Krack Shot Kroc) [emulator]
+080695C4 KrocCrosshair_Update            
+080695D0 KrocCrosshair_Destroy           
+0806D814 Platform131_Init                ; class 131: wooden platform (Fire-Ball Frenzy) [emulator]
+0806D8E0 Platform_Update                 ; shared by classes 127-131 (platform family; 131 seen in emulator)
+0806D918 Platform_Destroy                ; shared by classes 127-131
 08071564 KillerBees_Init                 ; class 169 (only in Riverside Race)
 080715EC KillerBees_Update               
 08071644 KillerBees_Destroy              
@@ -173,4 +192,5 @@
 080E1E60 gResourceArchive                ; data. archive base (see GetResource)
 0872BC24 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
 08730568 gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
+08730BE4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 087333D4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)

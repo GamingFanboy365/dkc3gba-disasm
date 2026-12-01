@@ -10,10 +10,13 @@
 030002B0 gVBlankCount                    ; data
 030002EC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
 03000328 gKeysNew                        ; data. newly pressed this frame
+03000344 gActorList                      ; data. head of the active actor list
 03000350 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
 030003A8 gGameMode                       ; data. last mode taken by GameLoop
 030003B4 gKeysHeld                       ; data
 030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
+030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
+030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03001184 gVBlankCallback                 ; data
 030012A0 gCurrentSong                    ; data
 03001464 gSongRequest                    ; data
@@ -125,11 +128,30 @@
 0802F6F0 Kroctopus_Init                  ; class 294 (only in Kroctopus Krush)
 0802F864 Kroctopus_Update                
 0802F8A0 Kroctopus_Destroy               
+08065B94 GleaminBream_Init               ; class 144: Gleamin' Bream with light radius (Floodlit Fish) [emulator]
+08065BC8 GleaminBream2_Init              ; class 145: second Gleamin' Bream variant [emulator]
+08065C24 GleaminBream_Update             ; shared by classes 144/145
+08065C44 GleaminBream_Destroy            ; shared by classes 144/145
+080666C0 Karbine_Init                    ; class 164: owl with fireball cannon (Fire-Ball Frenzy) [emulator]
+08066714 Karbine_Update                  ; shared by classes 163/164
+08066730 Karbine_Destroy                 ; shared by classes 163/164
 08068B5C Kracka_Init                     ; class 162 (only in Stormy Seas); update/destroy shared with 1 other class
 0806B438 Kopter_Init                     ; class 91 (only Buzzer Barrage + Pot Hole Panic); update/destroy shared with 3 other classes
-0806EB4C FriendlyNibbla_Init             ; class 184 (only in Fish Food Frenzy)
-0806EB84 FriendlyNibbla_Update           
-0806EB88 FriendlyNibbla_Destroy          
+0806B6A4 NoKrocSign_Init                 ; class 176: "No Kroc" sign (Krack Shot Kroc) [emulator]
+0806B6C8 NoKrocSign_Update               
+0806B6F8 NoKrocSign_Destroy              
+0806B6FC WarningSign_Init                ; class 174: "!" sign (Krack Shot Kroc) [emulator]
+0806B72C WarningSign_Update              
+0806B758 WarningSign_Destroy             
+0806B75C KrocCrosshair_Init              ; class 175: green target reticle (Krack Shot Kroc) [emulator]
+0806B7E8 KrocCrosshair_Update            
+0806B7F4 KrocCrosshair_Destroy           
+0806EB4C NoNibblaSign_Init               ; class 184: "No Nibbla" sign (only in Fish Food Frenzy) [emulator]
+0806EB84 NoNibblaSign_Update             
+0806EB88 NoNibblaSign_Destroy            
+0806FB48 Platform131_Init                ; class 131: wooden platform (Fire-Ball Frenzy) [emulator]
+0806FC14 Platform_Update                 ; shared by classes 127-131 (platform family; 131 seen in emulator)
+0806FC4C Platform_Destroy                ; shared by classes 127-131
 08073BA8 KillerBees_Init                 ; class 169 (only in Riverside Race)
 08073C30 KillerBees_Update               
 08073C88 KillerBees_Destroy              
@@ -203,5 +225,6 @@
 080E4C00 gResourceArchive                ; data. archive base (see GetResource)
 0870D084 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
 08711B7C gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
+08712214 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 08714AE4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 0871F970 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries

@@ -56,10 +56,10 @@ Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in
 <!-- progress:start -->
 | Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |
 |---------|-----------------------|-------------------|-----------------|------------------|
-| USA (BDQE) | yes | 74.3% | 176 / 4993 | 3.52% |
-| Europe (BDQP) | yes | 68.8% | 176 / 5010 | 3.51% |
-| Japan (BDQJ) | yes | 74.5% | 176 / 5016 | 3.51% |
-| Prototype 2005-05-06 (A5NE) | yes | 73.5% | 150 / 4974 | 3.02% |
+| USA (BDQE) | yes | 74.3% | 195 / 4999 | 3.90% |
+| Europe (BDQP) | yes | 68.8% | 195 / 5016 | 3.89% |
+| Japan (BDQJ) | yes | 74.5% | 195 / 5022 | 3.88% |
+| Prototype 2005-05-06 (A5NE) | yes | 73.5% | 166 / 4980 | 3.33% |
 <!-- progress:end -->
 
 ## Tools

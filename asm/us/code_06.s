@@ -9561,8 +9561,8 @@ _08065378:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080653B0
-sub_080653B0:
+	thumb_func_start GleaminBream_Init
+GleaminBream_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x14]
@@ -9588,8 +9588,8 @@ sub_080653B0:
 _080653E0:
 	.word sub_080654F8+1
 
-	thumb_func_start sub_080653E4
-sub_080653E4:
+	thumb_func_start GleaminBream2_Init
+GleaminBream2_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x14]
@@ -9620,8 +9620,8 @@ sub_080653E4:
 _08065420:
 	.word sub_08065574+1
 
-	thumb_func_start sub_08065424
-sub_08065424:
+	thumb_func_start GleaminBream_Update
+GleaminBream_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08065448
@@ -9635,7 +9635,11 @@ sub_08065424:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x65444, 0x4
+
+	thumb_func_start GleaminBream_Destroy
+GleaminBream_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x65446, 0x2
 
 	thumb_func_start sub_08065448
 sub_08065448:
@@ -10923,8 +10927,8 @@ sub_08065DF0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08065E18
-sub_08065E18:
+	thumb_func_start Karbine_Init
+Karbine_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl sub_08065DBC
@@ -10965,8 +10969,8 @@ sub_08065E18:
 	bx r0
 	.incbin "baserom_us.gba", 0x65E6A, 0x2
 
-	thumb_func_start sub_08065E6C
-sub_08065E6C:
+	thumb_func_start Karbine_Update
+Karbine_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08006D4C
@@ -10978,7 +10982,12 @@ sub_08065E6C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x65E86, 0x6
+	.incbin "baserom_us.gba", 0x65E86, 0x2
+
+	thumb_func_start Karbine_Destroy
+Karbine_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x65E8A, 0x2
 
 	thumb_func_start sub_08065E8C
 sub_08065E8C:
@@ -20960,8 +20969,8 @@ _0806AE1E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0806AE24
-sub_0806AE24:
+	thumb_func_start NoKrocSign_Init
+NoKrocSign_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -20980,8 +20989,8 @@ sub_0806AE24:
 _0806AE44:
 	.word 0x03000E24
 
-	thumb_func_start sub_0806AE48
-sub_0806AE48:
+	thumb_func_start NoKrocSign_Update
+NoKrocSign_Update:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, _0806AE6C @ =0x03000834
@@ -21006,10 +21015,14 @@ _0806AE70:
 _0806AE74:
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x6AE78, 0x4
 
-	thumb_func_start sub_0806AE7C
-sub_0806AE7C:
+	thumb_func_start NoKrocSign_Destroy
+NoKrocSign_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x6AE7A, 0x2
+
+	thumb_func_start WarningSign_Init
+WarningSign_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -21033,8 +21046,8 @@ sub_0806AE7C:
 _0806AEA8:
 	.word 0x03000E24
 
-	thumb_func_start sub_0806AEAC
-sub_0806AEAC:
+	thumb_func_start WarningSign_Update
+WarningSign_Update:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0806AED4 @ =0x03000834
@@ -21057,10 +21070,14 @@ _0806AECE:
 	.incbin "baserom_us.gba", 0x6AED2, 0x2
 _0806AED4:
 	.word 0x03000834
-	.incbin "baserom_us.gba", 0x6AED8, 0x4
 
-	thumb_func_start sub_0806AEDC
-sub_0806AEDC:
+	thumb_func_start WarningSign_Destroy
+WarningSign_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x6AEDA, 0x2
+
+	thumb_func_start KrocCrosshair_Init
+KrocCrosshair_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _0806AF00 @ =gActorList
@@ -21128,13 +21145,18 @@ _0806AF5C:
 _0806AF64:
 	.word 0x0806B1CD
 
-	thumb_func_start sub_0806AF68
-sub_0806AF68:
+	thumb_func_start KrocCrosshair_Update
+KrocCrosshair_Update:
 	push {lr}
 	bl sub_08006D4C
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x6AF72, 0x6
+	.incbin "baserom_us.gba", 0x6AF72, 0x2
+
+	thumb_func_start KrocCrosshair_Destroy
+KrocCrosshair_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x6AF76, 0x2
 
 	thumb_func_start sub_0806AF78
 sub_0806AF78:
@@ -27657,8 +27679,8 @@ _0806E2C2:
 _0806E2C8:
 	.word 0x030002DC
 
-	thumb_func_start FriendlyNibbla_Init
-FriendlyNibbla_Init:
+	thumb_func_start NoNibblaSign_Init
+NoNibblaSign_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -27687,13 +27709,13 @@ FriendlyNibbla_Init:
 	pop {r0}
 	bx r0
 
-	thumb_func_start FriendlyNibbla_Update
-FriendlyNibbla_Update:
+	thumb_func_start NoNibblaSign_Update
+NoNibblaSign_Update:
 	bx lr
 	.incbin "baserom_us.gba", 0x6E306, 0x2
 
-	thumb_func_start FriendlyNibbla_Destroy
-FriendlyNibbla_Destroy:
+	thumb_func_start NoNibblaSign_Destroy
+NoNibblaSign_Destroy:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x1c
@@ -29771,8 +29793,8 @@ _0806F294:
 _0806F2A0:
 	.word sub_0806F5F0+1
 
-	thumb_func_start sub_0806F2A4
-sub_0806F2A4:
+	thumb_func_start Platform131_Init
+Platform131_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl sub_0806F0FC
@@ -29878,8 +29900,8 @@ _0806F356:
 _0806F36C:
 	.word 0x0806F76D
 
-	thumb_func_start sub_0806F370
-sub_0806F370:
+	thumb_func_start Platform_Update
+Platform_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -29903,10 +29925,15 @@ sub_0806F370:
 	thumb_func_start sub_0806F39C
 sub_0806F39C:
 	push {lr}
-	bl sub_0806F370
+	bl Platform_Update
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x6F3A6, 0xA
+	.incbin "baserom_us.gba", 0x6F3A6, 0x2
+
+	thumb_func_start Platform_Destroy
+Platform_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x6F3AA, 0x6
 
 	thumb_func_start sub_0806F3B0
 sub_0806F3B0:
