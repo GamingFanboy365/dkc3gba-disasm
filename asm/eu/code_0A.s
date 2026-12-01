@@ -554,7 +554,7 @@ _080A0400:
 	movs r1, #3
 	movs r2, #0
 	bl sub_0800C438
-	ldr r0, _080A0490 @ =0x0300101C
+	ldr r0, _080A0490 @ =gLanguage
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -573,7 +573,7 @@ _080A0488:
 _080A048C:
 	.word 0x03001014
 _080A0490:
-	.word 0x0300101C
+	.word gLanguage
 _080A0494:
 	movs r0, #0xbb
 	movs r1, #3
@@ -3058,7 +3058,7 @@ _080A180A:
 	movs r1, #3
 	movs r2, #0
 	bl sub_0800C438
-	ldr r0, _080A188C @ =0x0300101C
+	ldr r0, _080A188C @ =gLanguage
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -3078,7 +3078,7 @@ _080A1884:
 _080A1888:
 	.word 0x03001014
 _080A188C:
-	.word 0x0300101C
+	.word gLanguage
 _080A1890:
 	movs r0, #0xbb
 	movs r1, #3
@@ -4952,7 +4952,7 @@ sub_080A27A4:
 	b _080A27C8
 _080A27C2:
 	adds r0, r4, #0
-	bl sub_080A42C4
+	bl Frontend_SetNextRoom
 _080A27C8:
 	movs r0, #5
 	bl sub_080A2704
@@ -5002,7 +5002,7 @@ _080A2822:
 	adds r0, r2, #0
 	bl sub_0809048C
 	adds r0, r4, #0
-	bl sub_080A42C4
+	bl Frontend_SetNextRoom
 	movs r0, #5
 	bl sub_080A2704
 	pop {r4}
@@ -5010,8 +5010,8 @@ _080A2822:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA283A, 0x2
 
-	thumb_func_start sub_080A283C
-sub_080A283C:
+	thumb_func_start HutScreen_Init
+HutScreen_Init:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	movs r0, #0x1c
@@ -5308,8 +5308,8 @@ _080A2AA4:
 _080A2AA8:
 	.word gCurrentRoom
 
-	thumb_func_start sub_080A2AAC
-sub_080A2AAC:
+	thumb_func_start HutScreen_Update
+HutScreen_Update:
 	push {r4, lr}
 	bl sub_080A432C
 	adds r4, r0, #0
@@ -5457,8 +5457,8 @@ _080A2BD8:
 _080A2BE0:
 	.word 0x087118AC
 
-	thumb_func_start sub_080A2BE4
-sub_080A2BE4:
+	thumb_func_start HutScreen_Draw
+HutScreen_Draw:
 	push {r4, lr}
 	bl sub_080A432C
 	adds r4, r0, #0
@@ -5478,16 +5478,16 @@ sub_080A2BE4:
 _080A2C0C:
 	.word 0x087118F8
 
-	thumb_func_start sub_080A2C10
-sub_080A2C10:
+	thumb_func_start HutScreen_VBlank
+HutScreen_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0xA2C1A, 0x2
 
-	thumb_func_start sub_080A2C1C
-sub_080A2C1C:
+	thumb_func_start HutScreen_Exit
+HutScreen_Exit:
 	push {lr}
 	bl sub_080A432C
 	bl Free
@@ -7784,45 +7784,45 @@ _080A3CBC:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA3CC6, 0x2
 
-	thumb_func_start sub_080A3CC8
-sub_080A3CC8:
+	thumb_func_start GetFrontendScreen
+GetFrontendScreen:
 	adds r1, r0, #0
 	lsls r0, r1, #3
 	subs r0, r0, r1
 	lsls r0, r0, #2
-	ldr r1, _080A3CD8 @ =0x080E3304
+	ldr r1, _080A3CD8 @ =gFrontendScreens
 	adds r0, r0, r1
 	bx lr
 	.incbin "baserom_eu.gba", 0xA3CD6, 0x2
 _080A3CD8:
-	.word 0x080E3304
+	.word gFrontendScreens
 
-	thumb_func_start sub_080A3CDC
-sub_080A3CDC:
+	thumb_func_start FrontendScreen_GetRoom
+FrontendScreen_GetRoom:
 	push {lr}
-	bl sub_080A3CC8
+	bl GetFrontendScreen
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	pop {r1}
 	bx r1
 	.incbin "baserom_eu.gba", 0xA3CEA, 0x2
 
-	thumb_func_start sub_080A3CEC
-sub_080A3CEC:
+	thumb_func_start FrontendScreen_GetByte2
+FrontendScreen_GetByte2:
 	push {lr}
-	bl sub_080A3CC8
+	bl GetFrontendScreen
 	ldrb r0, [r0, #2]
 	pop {r1}
 	bx r1
 
 	thumb_func_start sub_080A3CF8
 sub_080A3CF8:
-	ldr r1, _080A3D00 @ =0x03001234
+	ldr r1, _080A3D00 @ =gFrontend
 	movs r0, #0
 	str r0, [r1]
 	bx lr
 _080A3D00:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start EnterFrontend
 EnterFrontend:
@@ -7870,7 +7870,7 @@ _080A3D48:
 	add r0, sb
 	movs r3, #0
 	ldrsh r0, [r0, r3]
-	bl sub_080A3CDC
+	bl FrontendScreen_GetRoom
 	mov r1, r8
 	strh r0, [r1]
 	bl sub_080A43F0
@@ -7884,7 +7884,7 @@ _080A3D70:
 	ldrsh r0, [r2, r3]
 	cmp r0, #0xce
 	bne _080A3DDA
-	ldr r0, _080A3DA0 @ =0x0300101C
+	ldr r0, _080A3DA0 @ =gLanguage
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -7902,7 +7902,7 @@ _080A3D98:
 _080A3D9C:
 	.word gNextGameMode
 _080A3DA0:
-	.word 0x0300101C
+	.word gLanguage
 _080A3DA4:
 	cmp r0, #3
 	beq _080A3DC6
@@ -8025,7 +8025,7 @@ _080A3E74:
 	strh r0, [r1]
 _080A3EAE:
 	bl sub_080A46C0
-	ldr r2, _080A3FA0 @ =0x03001234
+	ldr r2, _080A3FA0 @ =gFrontend
 	ldr r0, [r2]
 	movs r1, #0xa0
 	lsls r1, r1, #1
@@ -8050,10 +8050,10 @@ _080A3ED4:
 _080A3EDE:
 	movs r0, #0
 	ldr r1, _080A3FA8 @ =0x08000359
-	bl sub_08000474
+	bl SetIrqHandler
 	movs r0, #1
 	ldr r1, _080A3FAC @ =0x08000471
-	bl sub_08000474
+	bl SetIrqHandler
 	ldr r2, _080A3FB0 @ =0x04000200
 	ldrh r0, [r2]
 	ldr r3, _080A3FB4 @ =0x0000FFFD
@@ -8066,7 +8066,7 @@ _080A3EDE:
 	adds r1, r3, #0
 	ands r0, r1
 	strh r0, [r2]
-	bl sub_080A414C
+	bl Frontend_ExitScreen
 	bl sub_080A471C
 	ldr r0, _080A3FA4 @ =gNextGameMode
 	ldr r0, [r0]
@@ -8138,7 +8138,7 @@ _080A3F98:
 _080A3F9C:
 	.word 0x03000234
 _080A3FA0:
-	.word 0x03001234
+	.word gFrontend
 _080A3FA4:
 	.word gNextGameMode
 _080A3FA8:
@@ -8183,7 +8183,7 @@ sub_080A3FF4:
 	bl AdvanceFrame
 	bl sub_080A3FC0
 	bl UpdateKeys
-	ldr r4, _080A4080 @ =0x03001234
+	ldr r4, _080A4080 @ =gFrontend
 	ldr r0, [r4]
 	movs r1, #0xa0
 	lsls r1, r1, #1
@@ -8191,7 +8191,7 @@ sub_080A3FF4:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A4022
-	bl sub_080A40B4
+	bl Frontend_EnterScreen
 	ldr r0, [r4]
 	movs r2, #0xa0
 	lsls r2, r2, #1
@@ -8216,7 +8216,7 @@ _080A4022:
 	bl sub_08006934
 _080A4042:
 	bl UpdateAllActors
-	bl sub_080A4178
+	bl Frontend_Update
 	bl sub_08000510
 	bl sub_08086494
 	bl sub_08016168
@@ -8234,7 +8234,7 @@ _080A4042:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA407E, 0x2
 _080A4080:
-	.word 0x03001234
+	.word gFrontend
 _080A4084:
 	.word gLevelTable
 _080A4088:
@@ -8243,7 +8243,7 @@ _080A4088:
 	thumb_func_start sub_080A408C
 sub_080A408C:
 	push {r4, lr}
-	ldr r4, _080A40B0 @ =0x03001234
+	ldr r4, _080A40B0 @ =gFrontend
 	movs r0, #0xa2
 	lsls r0, r0, #1
 	movs r1, #8
@@ -8259,10 +8259,10 @@ sub_080A408C:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA40AE, 0x2
 _080A40B0:
-	.word 0x03001234
+	.word gFrontend
 
-	thumb_func_start sub_080A40B4
-sub_080A40B4:
+	thumb_func_start Frontend_EnterScreen
+Frontend_EnterScreen:
 	push {r4, r5, r6, lr}
 	ldr r6, _080A412C @ =gGameState
 	movs r0, #0x88
@@ -8270,8 +8270,8 @@ sub_080A40B4:
 	adds r5, r6, r0
 	movs r1, #0
 	ldrsh r0, [r5, r1]
-	bl sub_080A3CC8
-	ldr r4, _080A4130 @ =0x03001234
+	bl GetFrontendScreen
+	ldr r4, _080A4130 @ =gFrontend
 	ldr r2, [r4]
 	str r0, [r2, #0x18]
 	ldrh r0, [r5]
@@ -8291,10 +8291,10 @@ sub_080A40B4:
 	ldr r0, [r0, #0x18]
 	ldr r1, [r0, #0x14]
 	movs r0, #0
-	bl sub_08000474
+	bl SetIrqHandler
 	ldr r1, _080A413C @ =0x080A49B1
 	movs r0, #1
-	bl sub_08000474
+	bl SetIrqHandler
 	ldr r2, _080A4140 @ =0x04000200
 	ldrh r0, [r2]
 	movs r1, #2
@@ -8307,7 +8307,7 @@ sub_080A40B4:
 	strh r0, [r2]
 	movs r1, #0
 	ldrsh r0, [r6, r1]
-	bl sub_080A3CEC
+	bl FrontendScreen_GetByte2
 	ldr r1, [r4]
 	strh r0, [r1, #4]
 	ldr r0, _080A4148 @ =0x0000FFFF
@@ -8321,7 +8321,7 @@ sub_080A40B4:
 _080A412C:
 	.word gGameState
 _080A4130:
-	.word 0x03001234
+	.word gFrontend
 _080A4134:
 	.word 0x03000238
 _080A4138:
@@ -8335,10 +8335,10 @@ _080A4144:
 _080A4148:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_080A414C
-sub_080A414C:
+	thumb_func_start Frontend_ExitScreen
+Frontend_ExitScreen:
 	push {r4, lr}
-	ldr r4, _080A4174 @ =0x03001234
+	ldr r4, _080A4174 @ =gFrontend
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	ldr r0, [r0, #0x18]
@@ -8357,13 +8357,13 @@ _080A416C:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA4172, 0x2
 _080A4174:
-	.word 0x03001234
+	.word gFrontend
 
-	thumb_func_start sub_080A4178
-sub_080A4178:
+	thumb_func_start Frontend_Update
+Frontend_Update:
 	push {r4, r5, r6, lr}
 	movs r5, #0
-	ldr r4, _080A41A8 @ =0x03001234
+	ldr r4, _080A41A8 @ =gFrontend
 	ldr r2, [r4]
 	ldrh r3, [r2, #0x1c]
 	movs r0, #0x1c
@@ -8387,7 +8387,7 @@ _080A4192:
 	b _080A4224
 	.incbin "baserom_eu.gba", 0xA41A6, 0x2
 _080A41A8:
-	.word 0x03001234
+	.word gFrontend
 _080A41AC:
 	cmp r0, #3
 	beq _080A41FA
@@ -8457,10 +8457,10 @@ _080A4230:
 	.word gCurrentRoom
 	.incbin "baserom_eu.gba", 0xA4234, 0x20
 
-	thumb_func_start sub_080A4254
-sub_080A4254:
+	thumb_func_start Frontend_IsLeaving
+Frontend_IsLeaving:
 	push {lr}
-	ldr r0, _080A4268 @ =0x03001234
+	ldr r0, _080A4268 @ =gFrontend
 	ldr r0, [r0]
 	movs r1, #0x1c
 	ldrsh r0, [r0, r1]
@@ -8470,7 +8470,7 @@ sub_080A4254:
 	b _080A426E
 	.incbin "baserom_eu.gba", 0xA4266, 0x2
 _080A4268:
-	.word 0x03001234
+	.word gFrontend
 _080A426C:
 	movs r0, #1
 _080A426E:
@@ -8478,14 +8478,14 @@ _080A426E:
 	bx r1
 	.incbin "baserom_eu.gba", 0xA4272, 0x2
 
-	thumb_func_start sub_080A4274
-sub_080A4274:
+	thumb_func_start FindFrontendScreenByRoom
+FindFrontendScreenByRoom:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
 _080A427A:
 	adds r0, r4, #0
-	bl sub_080A3CC8
+	bl GetFrontendScreen
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, r5
@@ -8503,14 +8503,14 @@ _080A4296:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A429C
-sub_080A429C:
+	thumb_func_start IsFrontendRoom
+IsFrontendRoom:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
 _080A42A2:
 	adds r0, r4, #0
-	bl sub_080A3CC8
+	bl GetFrontendScreen
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, r5
@@ -8528,19 +8528,19 @@ _080A42BC:
 	bx r1
 	.incbin "baserom_eu.gba", 0xA42C2, 0x2
 
-	thumb_func_start sub_080A42C4
-sub_080A42C4:
-	ldr r1, _080A42CC @ =0x03001234
+	thumb_func_start Frontend_SetNextRoom
+Frontend_SetNextRoom:
+	ldr r1, _080A42CC @ =gFrontend
 	ldr r1, [r1]
 	str r0, [r1, #0x2c]
 	bx lr
 _080A42CC:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start sub_080A42D0
 sub_080A42D0:
 	push {r4, lr}
-	ldr r4, _080A4318 @ =0x03001234
+	ldr r4, _080A4318 @ =gFrontend
 	ldr r0, [r4]
 	ldr r0, [r0, #0x2c]
 	bl sub_080A6F3C
@@ -8550,7 +8550,7 @@ sub_080A42D0:
 	cmp r0, #0
 	bne _080A42F6
 	ldr r0, [r1, #0x2c]
-	bl sub_080A4274
+	bl FindFrontendScreenByRoom
 	ldr r1, _080A431C @ =gGameState
 	movs r2, #0x88
 	lsls r2, r2, #1
@@ -8576,36 +8576,36 @@ _080A4312:
 	pop {r0}
 	bx r0
 _080A4318:
-	.word 0x03001234
+	.word gFrontend
 _080A431C:
 	.word gGameState
 
 	thumb_func_start sub_080A4320
 sub_080A4320:
-	ldr r1, _080A4328 @ =0x03001234
+	ldr r1, _080A4328 @ =gFrontend
 	ldr r1, [r1]
 	str r0, [r1, #0x24]
 	bx lr
 _080A4328:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start sub_080A432C
 sub_080A432C:
-	ldr r0, _080A4334 @ =0x03001234
+	ldr r0, _080A4334 @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #0x24]
 	bx lr
 _080A4334:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start sub_080A4338
 sub_080A4338:
-	ldr r1, _080A4340 @ =0x03001234
+	ldr r1, _080A4340 @ =gFrontend
 	ldr r1, [r1]
 	strh r0, [r1, #0x20]
 	bx lr
 _080A4340:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start sub_080A4344
 sub_080A4344:
@@ -8615,14 +8615,14 @@ sub_080A4344:
 	adds r1, r1, r2
 	movs r2, #0
 	strh r0, [r1]
-	ldr r0, _080A435C @ =0x03001234
+	ldr r0, _080A435C @ =gFrontend
 	ldr r0, [r0]
 	strh r2, [r0, #0x20]
 	bx lr
 _080A4358:
 	.word gGameState
 _080A435C:
-	.word 0x03001234
+	.word gFrontend
 	.incbin "baserom_eu.gba", 0xA4360, 0x4
 
 	thumb_func_start sub_080A4364
@@ -8693,7 +8693,7 @@ _080A4410:
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 _080A441A:
-	bl sub_080A3CDC
+	bl FrontendScreen_GetRoom
 	adds r1, r0, #0
 	movs r2, #0x8b
 	lsls r2, r2, #1
@@ -8722,7 +8722,7 @@ sub_080A4438:
 	cmp r1, r0
 	beq _080A4470
 	adds r0, r1, #0
-	bl sub_080A3CDC
+	bl FrontendScreen_GetRoom
 	adds r1, r0, #0
 	movs r2, #0x8a
 	lsls r2, r2, #1
@@ -8750,7 +8750,7 @@ sub_080A4478:
 	bl sub_080A4438
 	cmp r0, #0
 	bne _080A44A8
-	ldr r0, _080A44A4 @ =0x03001234
+	ldr r0, _080A44A4 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -8765,9 +8765,9 @@ sub_080A4478:
 	bl sub_08015100
 	b _080A44F0
 _080A44A4:
-	.word 0x03001234
+	.word gFrontend
 _080A44A8:
-	ldr r5, _080A44E0 @ =0x03001234
+	ldr r5, _080A44E0 @ =gFrontend
 	ldr r0, [r5]
 	ldr r1, [r0, #0x18]
 	ldrb r0, [r1, #5]
@@ -8782,7 +8782,7 @@ _080A44A8:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	beq _080A44D0
-	bl sub_080A3CEC
+	bl FrontendScreen_GetByte2
 	ldr r1, [r5]
 	str r0, [r1, #0x14]
 _080A44D0:
@@ -8795,7 +8795,7 @@ _080A44D0:
 	str r0, [r1, #0x14]
 	b _080A44F0
 _080A44E0:
-	.word 0x03001234
+	.word gFrontend
 _080A44E4:
 	.word gGameState
 _080A44E8:
@@ -8816,7 +8816,7 @@ sub_080A44F8:
 	bl sub_080A4438
 	cmp r0, #0
 	bne _080A4530
-	ldr r2, _080A452C @ =0x03001234
+	ldr r2, _080A452C @ =gFrontend
 	ldr r1, [r2]
 	ldr r0, [r1, #0x14]
 	subs r0, #0x10
@@ -8836,9 +8836,9 @@ _080A4518:
 	bl sub_080151D8
 	b _080A4570
 _080A452C:
-	.word 0x03001234
+	.word gFrontend
 _080A4530:
-	ldr r5, _080A4550 @ =0x03001234
+	ldr r5, _080A4550 @ =gFrontend
 	ldr r2, [r5]
 	ldr r0, [r2, #0x18]
 	ldrb r0, [r0, #5]
@@ -8855,7 +8855,7 @@ _080A4530:
 	b _080A4560
 	.incbin "baserom_eu.gba", 0xA454E, 0x2
 _080A4550:
-	.word 0x03001234
+	.word gFrontend
 _080A4554:
 	bl sub_080A79A8
 	cmp r0, #0
@@ -8865,7 +8865,7 @@ _080A4554:
 _080A4560:
 	movs r4, #1
 _080A4562:
-	ldr r0, _080A457C @ =0x03001234
+	ldr r0, _080A457C @ =gFrontend
 	ldr r1, [r0]
 	ldr r0, [r1, #0x14]
 	cmp r0, #0
@@ -8881,7 +8881,7 @@ _080A4570:
 	bx r1
 	.incbin "baserom_eu.gba", 0xA457A, 0x2
 _080A457C:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start sub_080A4580
 sub_080A4580:
@@ -8889,7 +8889,7 @@ sub_080A4580:
 	bl sub_080A43F0
 	cmp r0, #0
 	bne _080A45B0
-	ldr r0, _080A45AC @ =0x03001234
+	ldr r0, _080A45AC @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0x10
 	rsbs r0, r0, #0
@@ -8904,9 +8904,9 @@ sub_080A4580:
 	bl sub_08015100
 	b _080A45D4
 _080A45AC:
-	.word 0x03001234
+	.word gFrontend
 _080A45B0:
-	ldr r0, _080A45C4 @ =0x03001234
+	ldr r0, _080A45C4 @ =gFrontend
 	ldr r2, [r0]
 	ldr r1, [r2, #0x18]
 	ldrb r0, [r1, #4]
@@ -8917,7 +8917,7 @@ _080A45B0:
 	b _080A45D4
 	.incbin "baserom_eu.gba", 0xA45C2, 0x2
 _080A45C4:
-	.word 0x03001234
+	.word gFrontend
 _080A45C8:
 	ldrb r0, [r1, #2]
 	str r0, [r2, #0x14]
@@ -8936,7 +8936,7 @@ sub_080A45D8:
 	bl sub_080A43F0
 	cmp r0, #0
 	bne _080A4614
-	ldr r2, _080A4610 @ =0x03001234
+	ldr r2, _080A4610 @ =gFrontend
 	ldr r1, [r2]
 	ldr r0, [r1, #0x14]
 	adds r0, #0x10
@@ -8958,9 +8958,9 @@ _080A45FC:
 	bl sub_080151D8
 	b _080A4646
 _080A4610:
-	.word 0x03001234
+	.word gFrontend
 _080A4614:
-	ldr r0, _080A4630 @ =0x03001234
+	ldr r0, _080A4630 @ =gFrontend
 	ldr r2, [r0]
 	ldr r1, [r2, #0x18]
 	ldrb r0, [r1, #4]
@@ -8975,7 +8975,7 @@ _080A4614:
 	str r1, [r2, #0x14]
 	b _080A463C
 _080A4630:
-	.word 0x03001234
+	.word gFrontend
 _080A4634:
 	bl sub_080A79A8
 	cmp r0, #0
@@ -8983,7 +8983,7 @@ _080A4634:
 _080A463C:
 	movs r4, #1
 _080A463E:
-	ldr r0, _080A4650 @ =0x03001234
+	ldr r0, _080A4650 @ =gFrontend
 	ldr r1, [r0]
 	ldr r0, [r1, #0x14]
 	strh r0, [r1, #4]
@@ -8994,12 +8994,12 @@ _080A4646:
 	pop {r1}
 	bx r1
 _080A4650:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start sub_080A4654
 sub_080A4654:
 	push {lr}
-	ldr r0, _080A466C @ =0x03001234
+	ldr r0, _080A466C @ =gFrontend
 	ldr r0, [r0]
 	movs r1, #0
 	str r1, [r0, #0x34]
@@ -9010,30 +9010,30 @@ sub_080A4654:
 	pop {r0}
 	bx r0
 _080A466C:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start sub_080A4670
 sub_080A4670:
 	push {lr}
-	ldr r0, _080A4680 @ =0x03001234
+	ldr r0, _080A4680 @ =gFrontend
 	ldr r0, [r0]
 	adds r0, #0x30
 	bl sub_080804A8
 	pop {r0}
 	bx r0
 _080A4680:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start sub_080A4684
 sub_080A4684:
-	ldr r1, _080A4690 @ =0x03001234
+	ldr r1, _080A4690 @ =gFrontend
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
 	strh r0, [r1, #4]
 	bx lr
 	.incbin "baserom_eu.gba", 0xA468E, 0x2
 _080A4690:
-	.word 0x03001234
+	.word gFrontend
 
 	thumb_func_start sub_080A4694
 sub_080A4694:
@@ -9831,8 +9831,8 @@ _080A4C60:
 _080A4C64:
 	.word 0x00008C64
 
-	thumb_func_start sub_080A4C68
-sub_080A4C68:
+	thumb_func_start GlobalState_SetDefaults
+GlobalState_SetDefaults:
 	push {r4, lr}
 	ldr r1, _080A4CA4 @ =gGameState
 	movs r0, #0
@@ -9849,7 +9849,7 @@ sub_080A4C68:
 	strh r2, [r0]
 	adds r1, #0xc9
 	strb r3, [r1]
-	ldr r0, _080A4CAC @ =0x0300101C
+	ldr r0, _080A4CAC @ =gLanguage
 	strb r3, [r0]
 	bl sub_080AA068
 	bl sub_080AA2D4
@@ -9864,7 +9864,7 @@ _080A4CA4:
 _080A4CA8:
 	.word 0x00000216
 _080A4CAC:
-	.word 0x0300101C
+	.word gLanguage
 
 	thumb_func_start sub_080A4CB0
 sub_080A4CB0:
@@ -14121,12 +14121,12 @@ _080A6F04:
 	.word gNextGameMode
 _080A6F08:
 	adds r0, r4, #0
-	bl sub_080A429C
+	bl IsFrontendRoom
 	cmp r0, #0
 	beq _080A6F26
 _080A6F12:
 	adds r0, r4, #0
-	bl sub_080A4274
+	bl FindFrontendScreenByRoom
 	ldr r1, _080A6F30 @ =gGameState
 	movs r2, #0x88
 	lsls r2, r2, #1
@@ -14292,7 +14292,7 @@ GlobalSave_Pack:
 	sub sp, #0x18
 	bl GetGlobalSave
 	adds r6, r0, #0
-	ldr r0, _080A71D0 @ =0x0300101C
+	ldr r0, _080A71D0 @ =gLanguage
 	ldrb r0, [r0]
 	strb r0, [r6, #8]
 	ldr r3, _080A71D4 @ =0x03000450
@@ -14471,7 +14471,7 @@ _080A718E:
 	pop {r0}
 	bx r0
 _080A71D0:
-	.word 0x0300101C
+	.word gLanguage
 _080A71D4:
 	.word 0x03000450
 _080A71D8:
@@ -14495,7 +14495,7 @@ GlobalSave_Unpack:
 	sub sp, #0x18
 	bl GetGlobalSave
 	adds r6, r0, #0
-	ldr r1, _080A7380 @ =0x0300101C
+	ldr r1, _080A7380 @ =gLanguage
 	ldrb r0, [r6, #8]
 	strb r0, [r1]
 	ldr r3, _080A7384 @ =0x03000450
@@ -14686,7 +14686,7 @@ _080A733C:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA737E, 0x2
 _080A7380:
-	.word 0x0300101C
+	.word gLanguage
 _080A7384:
 	.word 0x03000450
 _080A7388:
@@ -16984,7 +16984,7 @@ sub_080A8594:
 	bhi _080A85AC
 	cmp r0, #1
 	bhs _080A85B4
-	bl sub_080A4254
+	bl Frontend_IsLeaving
 	b _080A85BE
 _080A85A8:
 	.word gGameMode
@@ -18420,7 +18420,7 @@ sub_080A90DC:
 	movs r0, #0x1e
 	bl sub_08009EA0
 	adds r4, r0, #0
-	ldr r0, _080A9100 @ =0x0300101C
+	ldr r0, _080A9100 @ =gLanguage
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -18433,7 +18433,7 @@ sub_080A90DC:
 	mov pc, r0
 	.incbin "baserom_eu.gba", 0xA90FE, 0x2
 _080A9100:
-	.word 0x0300101C
+	.word gLanguage
 _080A9104:
 	.word 0x080A9108
 	.word _080A911C
@@ -24836,7 +24836,7 @@ _080AC1CA:
 	ble _080AC1CA
 	movs r0, #0x19
 	movs r1, #0
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	adds r4, r0, #0
 	subs r4, #1
 	lsls r4, r4, #8

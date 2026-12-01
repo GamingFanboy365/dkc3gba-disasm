@@ -16235,8 +16235,8 @@ _08077BCC:
 _08077BD0:
 	.word 0x086F5578
 
-	thumb_func_start sub_08077BD4
-sub_08077BD4:
+	thumb_func_start SaveResult_Init
+SaveResult_Init:
 	push {r4, lr}
 	movs r0, #0x60
 	movs r1, #8
@@ -16256,8 +16256,8 @@ sub_08077BD4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08077C00
-sub_08077C00:
+	thumb_func_start SaveResult_Update
+SaveResult_Update:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -16405,7 +16405,7 @@ _08077D14:
 	b _08077D30
 _08077D26:
 	ldr r0, [r4, #0x58]
-	bl sub_080A46E0
+	bl Frontend_SetNextRoom
 	bl sub_080A46EC
 _08077D30:
 	pop {r4}
@@ -16413,24 +16413,24 @@ _08077D30:
 	bx r0
 	.incbin "baserom_jp.gba", 0x77D36, 0x2
 
-	thumb_func_start sub_08077D38
-sub_08077D38:
+	thumb_func_start SaveResult_Draw
+SaveResult_Draw:
 	push {lr}
 	bl sub_080A4748
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x77D42, 0x2
 
-	thumb_func_start sub_08077D44
-sub_08077D44:
+	thumb_func_start SaveResult_VBlank
+SaveResult_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x77D4E, 0x2
 
-	thumb_func_start sub_08077D50
-sub_08077D50:
+	thumb_func_start SaveResult_Exit
+SaveResult_Exit:
 	push {lr}
 	bl sub_080A4748
 	bl Free
@@ -16438,8 +16438,8 @@ sub_08077D50:
 	bx r0
 	.incbin "baserom_jp.gba", 0x77D5E, 0x2
 
-	thumb_func_start sub_08077D60
-sub_08077D60:
+	thumb_func_start FunkyNameEntry_Init
+FunkyNameEntry_Init:
 	push {r4, r5, lr}
 	movs r0, #0xde
 	lsls r0, r0, #1
@@ -16500,8 +16500,8 @@ _08077DDC:
 _08077DE0:
 	.word 0x03001014
 
-	thumb_func_start sub_08077DE4
-sub_08077DE4:
+	thumb_func_start FunkyNameEntry_Update
+FunkyNameEntry_Update:
 	push {r4, r5, lr}
 	sub sp, #4
 	bl sub_080A4748
@@ -16560,8 +16560,8 @@ _08077E54:
 _08077E5C:
 	.word gGameState
 
-	thumb_func_start sub_08077E60
-sub_08077E60:
+	thumb_func_start FunkyNameEntry_Draw
+FunkyNameEntry_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -16583,16 +16583,16 @@ sub_08077E60:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08077E90
-sub_08077E90:
+	thumb_func_start FunkyNameEntry_VBlank
+FunkyNameEntry_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x77E9A, 0x2
 
-	thumb_func_start sub_08077E9C
-sub_08077E9C:
+	thumb_func_start FunkyNameEntry_Exit
+FunkyNameEntry_Exit:
 	push {lr}
 	bl sub_080A4748
 	adds r0, #8
@@ -16600,8 +16600,8 @@ sub_08077E9C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08077EAC
-sub_08077EAC:
+	thumb_func_start FunkyChallengeSelect_Init
+FunkyChallengeSelect_Init:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0x94
@@ -16710,8 +16710,8 @@ _08077FA4:
 _08077FA8:
 	.word 0x00000139
 
-	thumb_func_start sub_08077FAC
-sub_08077FAC:
+	thumb_func_start FunkyChallengeSelect_Update
+FunkyChallengeSelect_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, [r0, #8]
@@ -16719,8 +16719,8 @@ sub_08077FAC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08077FBC
-sub_08077FBC:
+	thumb_func_start FunkyChallengeSelect_Draw
+FunkyChallengeSelect_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -16745,16 +16745,16 @@ sub_08077FBC:
 	bx r0
 	.incbin "baserom_jp.gba", 0x77FF2, 0x2
 
-	thumb_func_start sub_08077FF4
-sub_08077FF4:
+	thumb_func_start FunkyChallengeSelect_VBlank
+FunkyChallengeSelect_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x77FFE, 0x2
 
-	thumb_func_start sub_08078000
-sub_08078000:
+	thumb_func_start FunkyChallengeSelect_Exit
+FunkyChallengeSelect_Exit:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -16779,7 +16779,7 @@ sub_08078020:
 	push {r4, lr}
 	bl sub_08093024
 	adds r4, r0, #0
-	bl sub_080A46E0
+	bl Frontend_SetNextRoom
 	ldr r1, _0807804C @ =gGameState
 	movs r2, #0xda
 	lsls r2, r2, #1
@@ -17199,8 +17199,8 @@ _08078376:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7837E, 0x2
 
-	thumb_func_start sub_08078380
-sub_08078380:
+	thumb_func_start DojoNameEntry_Init
+DojoNameEntry_Init:
 	push {r4, r5, lr}
 	movs r0, #0xde
 	lsls r0, r0, #1
@@ -17261,8 +17261,8 @@ _080783FC:
 _08078400:
 	.word 0x03001014
 
-	thumb_func_start sub_08078404
-sub_08078404:
+	thumb_func_start DojoNameEntry_Update
+DojoNameEntry_Update:
 	push {r4, r5, lr}
 	sub sp, #4
 	bl sub_080A4748
@@ -17321,8 +17321,8 @@ _08078474:
 _0807847C:
 	.word gGameState
 
-	thumb_func_start sub_08078480
-sub_08078480:
+	thumb_func_start DojoNameEntry_Draw
+DojoNameEntry_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -17344,16 +17344,16 @@ sub_08078480:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080784B0
-sub_080784B0:
+	thumb_func_start DojoNameEntry_VBlank
+DojoNameEntry_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x784BA, 0x2
 
-	thumb_func_start sub_080784BC
-sub_080784BC:
+	thumb_func_start DojoNameEntry_Exit
+DojoNameEntry_Exit:
 	push {lr}
 	bl sub_080A4748
 	adds r0, #8
@@ -17361,8 +17361,8 @@ sub_080784BC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080784CC
-sub_080784CC:
+	thumb_func_start DojoCourseSelect_Init
+DojoCourseSelect_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -17483,8 +17483,8 @@ _080785D8:
 _080785DC:
 	.word 0x03001014
 
-	thumb_func_start sub_080785E0
-sub_080785E0:
+	thumb_func_start DojoCourseSelect_Update
+DojoCourseSelect_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, [r0, #8]
@@ -17492,8 +17492,8 @@ sub_080785E0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080785F0
-sub_080785F0:
+	thumb_func_start DojoCourseSelect_Draw
+DojoCourseSelect_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -17518,16 +17518,16 @@ sub_080785F0:
 	bx r0
 	.incbin "baserom_jp.gba", 0x78626, 0x2
 
-	thumb_func_start sub_08078628
-sub_08078628:
+	thumb_func_start DojoCourseSelect_VBlank
+DojoCourseSelect_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x78632, 0x2
 
-	thumb_func_start sub_08078634
-sub_08078634:
+	thumb_func_start DojoCourseSelect_Exit
+DojoCourseSelect_Exit:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -17556,7 +17556,7 @@ sub_08078660:
 	push {r4, lr}
 	bl sub_080AA2D0
 	adds r4, r0, #0
-	bl sub_080A46E0
+	bl Frontend_SetNextRoom
 	ldr r1, _0807868C @ =gGameState
 	movs r2, #0x9a
 	lsls r2, r2, #1
@@ -17950,8 +17950,8 @@ _08078998:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7899E, 0x2
 
-	thumb_func_start sub_080789A0
-sub_080789A0:
+	thumb_func_start ExtrasMenu_Init
+ExtrasMenu_Init:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #8
 	movs r1, #8
@@ -18050,8 +18050,8 @@ _08078A4A:
 _08078A6C:
 	.word gGameState
 
-	thumb_func_start sub_08078A70
-sub_08078A70:
+	thumb_func_start ExtrasMenu_Update
+ExtrasMenu_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, [r0, #4]
@@ -18059,8 +18059,8 @@ sub_08078A70:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08078A80
-sub_08078A80:
+	thumb_func_start ExtrasMenu_Draw
+ExtrasMenu_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -18085,16 +18085,16 @@ sub_08078AA4:
 	bx r0
 	.incbin "baserom_jp.gba", 0x78AB2, 0x2
 
-	thumb_func_start sub_08078AB4
-sub_08078AB4:
+	thumb_func_start ExtrasMenu_VBlank
+ExtrasMenu_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x78ABE, 0x2
 
-	thumb_func_start sub_08078AC0
-sub_08078AC0:
+	thumb_func_start ExtrasMenu_Exit
+ExtrasMenu_Exit:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -18159,8 +18159,8 @@ _08078B30:
 	bx r0
 	.incbin "baserom_jp.gba", 0x78B36, 0x2
 
-	thumb_func_start sub_08078B38
-sub_08078B38:
+	thumb_func_start GameOverScreen_Init
+GameOverScreen_Init:
 	push {r4, lr}
 	movs r0, #0x78
 	movs r1, #8
@@ -18256,8 +18256,8 @@ _08078C08:
 _08078C0C:
 	.word 0x00000167
 
-	thumb_func_start sub_08078C10
-sub_08078C10:
+	thumb_func_start GameOverScreen_Update
+GameOverScreen_Update:
 	push {r4, r5, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -18307,8 +18307,8 @@ _08078C70:
 _08078C74:
 	.word gGameState
 
-	thumb_func_start sub_08078C78
-sub_08078C78:
+	thumb_func_start GameOverScreen_Draw
+GameOverScreen_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -18319,14 +18319,19 @@ sub_08078C78:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08078C90
-sub_08078C90:
+	thumb_func_start GameOverScreen_VBlank
+GameOverScreen_VBlank:
 	push {lr}
 	bl sub_08014FCC
 	bl IrqVBlank
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x78C9E, 0x6
+	.incbin "baserom_jp.gba", 0x78C9E, 0x2
+
+	thumb_func_start GameOverScreen_Exit
+GameOverScreen_Exit:
+	bx lr
+	.incbin "baserom_jp.gba", 0x78CA2, 0x2
 
 	thumb_func_start sub_08078CA4
 sub_08078CA4:
@@ -18584,8 +18589,8 @@ _08078E82:
 	bx r0
 	.incbin "baserom_jp.gba", 0x78E8E, 0x2
 
-	thumb_func_start sub_08078E90
-sub_08078E90:
+	thumb_func_start PlayerModeMenu_Init
+PlayerModeMenu_Init:
 	push {r4, r5, r6, lr}
 	movs r0, #8
 	movs r1, #8
@@ -18653,8 +18658,8 @@ _08078F18:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08078F24
-sub_08078F24:
+	thumb_func_start PlayerModeMenu_Update
+PlayerModeMenu_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, [r0, #4]
@@ -18662,8 +18667,8 @@ sub_08078F24:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08078F34
-sub_08078F34:
+	thumb_func_start PlayerModeMenu_Draw
+PlayerModeMenu_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -18688,16 +18693,16 @@ sub_08078F58:
 	bx r0
 	.incbin "baserom_jp.gba", 0x78F66, 0x2
 
-	thumb_func_start sub_08078F68
-sub_08078F68:
+	thumb_func_start PlayerModeMenu_VBlank
+PlayerModeMenu_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x78F72, 0x2
 
-	thumb_func_start sub_08078F74
-sub_08078F74:
+	thumb_func_start PlayerModeMenu_Exit
+PlayerModeMenu_Exit:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -18751,8 +18756,8 @@ _08078FD2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08078FD8
-sub_08078FD8:
+	thumb_func_start WarningScreen_Init
+WarningScreen_Init:
 	push {r4, lr}
 	movs r0, #0x10
 	movs r1, #8
@@ -18770,8 +18775,8 @@ sub_08078FD8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08078FFC
-sub_08078FFC:
+	thumb_func_start WarningScreen_Update
+WarningScreen_Update:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -18860,15 +18865,25 @@ _08079092:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x7909E, 0x6
+	.incbin "baserom_jp.gba", 0x7909E, 0x2
 
-	thumb_func_start sub_080790A4
-sub_080790A4:
+	thumb_func_start WarningScreen_Draw
+WarningScreen_Draw:
+	bx lr
+	.incbin "baserom_jp.gba", 0x790A2, 0x2
+
+	thumb_func_start WarningScreen_VBlank
+WarningScreen_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x790AE, 0x6
+	.incbin "baserom_jp.gba", 0x790AE, 0x2
+
+	thumb_func_start WarningScreen_Exit
+WarningScreen_Exit:
+	bx lr
+	.incbin "baserom_jp.gba", 0x790B2, 0x2
 
 	thumb_func_start sub_080790B4
 sub_080790B4:
@@ -18880,8 +18895,8 @@ sub_080790B4:
 	bx r0
 	.incbin "baserom_jp.gba", 0x790C2, 0x2
 
-	thumb_func_start sub_080790C4
-sub_080790C4:
+	thumb_func_start LogoIntro_Init
+LogoIntro_Init:
 	push {r4, lr}
 	movs r0, #0xac
 	movs r1, #8
@@ -18987,8 +19002,8 @@ _080791B4:
 _080791B8:
 	.word 0x0000016B
 
-	thumb_func_start sub_080791BC
-sub_080791BC:
+	thumb_func_start LogoIntro_Update
+LogoIntro_Update:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -19194,8 +19209,8 @@ _08079348:
 	bx r0
 	.incbin "baserom_jp.gba", 0x79366, 0x2
 
-	thumb_func_start sub_08079368
-sub_08079368:
+	thumb_func_start LogoIntro_Draw
+LogoIntro_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -19231,8 +19246,8 @@ sub_08079388:
 	bx r0
 	.incbin "baserom_jp.gba", 0x793B2, 0x2
 
-	thumb_func_start sub_080793B4
-sub_080793B4:
+	thumb_func_start LogoIntro_VBlank
+LogoIntro_VBlank:
 	push {lr}
 	bl sub_080A4748
 	bl sub_08079698
@@ -19240,7 +19255,12 @@ sub_080793B4:
 	bl IrqVBlank
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x793CA, 0x6
+	.incbin "baserom_jp.gba", 0x793CA, 0x2
+
+	thumb_func_start LogoIntro_Exit
+LogoIntro_Exit:
+	bx lr
+	.incbin "baserom_jp.gba", 0x793CE, 0x2
 
 	thumb_func_start sub_080793D0
 sub_080793D0:
@@ -19727,8 +19747,8 @@ _0807976C:
 	.word 0x0000FFFF
 	.incbin "baserom_jp.gba", 0x79770, 0x14
 
-	thumb_func_start sub_08079784
-sub_08079784:
+	thumb_func_start MainMenu_Init
+MainMenu_Init:
 	push {r4, r5, r6, lr}
 	movs r0, #8
 	movs r1, #8
@@ -19794,8 +19814,8 @@ _08079808:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08079814
-sub_08079814:
+	thumb_func_start MainMenu_Update
+MainMenu_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, [r0, #4]
@@ -19803,8 +19823,8 @@ sub_08079814:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08079824
-sub_08079824:
+	thumb_func_start MainMenu_Draw
+MainMenu_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -19829,16 +19849,16 @@ sub_08079848:
 	bx r0
 	.incbin "baserom_jp.gba", 0x79856, 0x2
 
-	thumb_func_start sub_08079858
-sub_08079858:
+	thumb_func_start MainMenu_VBlank
+MainMenu_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x79862, 0x2
 
-	thumb_func_start sub_08079864
-sub_08079864:
+	thumb_func_start MainMenu_Exit
+MainMenu_Exit:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -19909,8 +19929,8 @@ sub_080798DC:
 _080798F8:
 	.word 0x086F55F0
 
-	thumb_func_start sub_080798FC
-sub_080798FC:
+	thumb_func_start MusicPlayer_Init
+MusicPlayer_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20062,8 +20082,8 @@ _08079A38:
 _08079A3C:
 	.word 0x086F566C
 
-	thumb_func_start sub_08079A40
-sub_08079A40:
+	thumb_func_start MusicPlayer_Update
+MusicPlayer_Update:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -20152,8 +20172,8 @@ _08079AE8:
 _08079AEC:
 	.word 0x086F55F0
 
-	thumb_func_start sub_08079AF0
-sub_08079AF0:
+	thumb_func_start MusicPlayer_Draw
+MusicPlayer_Draw:
 	push {r4, r5, r6, lr}
 	bl sub_080A4748
 	adds r6, r0, #0
@@ -20378,16 +20398,21 @@ _08079C96:
 _08079CAC:
 	.word gSineTable
 
-	thumb_func_start sub_08079CB0
-sub_08079CB0:
+	thumb_func_start MusicPlayer_VBlank
+MusicPlayer_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x79CBA, 0x6
+	.incbin "baserom_jp.gba", 0x79CBA, 0x2
 
-	thumb_func_start sub_08079CC0
-sub_08079CC0:
+	thumb_func_start MusicPlayer_Exit
+MusicPlayer_Exit:
+	bx lr
+	.incbin "baserom_jp.gba", 0x79CBE, 0x2
+
+	thumb_func_start TextEntry_Init
+TextEntry_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -20551,8 +20576,8 @@ _08079E1C:
 _08079E20:
 	.word sub_0807A0F0+1
 
-	thumb_func_start sub_08079E24
-sub_08079E24:
+	thumb_func_start TextEntry_Update
+TextEntry_Update:
 	push {lr}
 	bl sub_080A4748
 	bl sub_0807A238
@@ -20573,8 +20598,8 @@ _08079E46:
 	bx r0
 	.incbin "baserom_jp.gba", 0x79E4A, 0x2
 
-	thumb_func_start sub_08079E4C
-sub_08079E4C:
+	thumb_func_start TextEntry_Draw
+TextEntry_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -20592,16 +20617,16 @@ sub_08079E4C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08079E74
-sub_08079E74:
+	thumb_func_start TextEntry_VBlank
+TextEntry_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x79E7E, 0x2
 
-	thumb_func_start sub_08079E80
-sub_08079E80:
+	thumb_func_start TextEntry_Exit
+TextEntry_Exit:
 	push {lr}
 	bl sub_080A4748
 	bl sub_0807A1B0
@@ -20827,7 +20852,7 @@ _08079FD8:
 	movs r0, #1
 	strb r0, [r1]
 	movs r0, #0xe8
-	bl sub_080A46E0
+	bl Frontend_SetNextRoom
 	movs r0, #0xc
 	bl sub_080A4754
 	b _0807A0EA
@@ -21846,8 +21871,8 @@ _0807B904:
 _0807B908:
 	.word 0x00001001
 
-	thumb_func_start sub_0807B90C
-sub_0807B90C:
+	thumb_func_start OptionsMenu_Init
+OptionsMenu_Init:
 	push {r4, lr}
 	movs r0, #0x48
 	movs r1, #8
@@ -21918,8 +21943,8 @@ _0807B99E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807B9A4
-sub_0807B9A4:
+	thumb_func_start OptionsMenu_Update
+OptionsMenu_Update:
 	push {r4, r5, r6, r7, lr}
 	bl sub_080A4748
 	adds r5, r0, #0
@@ -22309,8 +22334,8 @@ _0807BCBC:
 _0807BCC4:
 	.word gKeysNew
 
-	thumb_func_start sub_0807BCC8
-sub_0807BCC8:
+	thumb_func_start OptionsMenu_Draw
+OptionsMenu_Draw:
 	push {r4, r5, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -22381,16 +22406,16 @@ sub_0807BCC8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807BD68
-sub_0807BD68:
+	thumb_func_start OptionsMenu_VBlank
+OptionsMenu_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7BD72, 0x2
 
-	thumb_func_start sub_0807BD74
-sub_0807BD74:
+	thumb_func_start OptionsMenu_Exit
+OptionsMenu_Exit:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -22527,8 +22552,8 @@ sub_0807BE4C:
 _0807BE74:
 	.word gGameState
 
-	thumb_func_start sub_0807BE78
-sub_0807BE78:
+	thumb_func_start GameOverSave_Init
+GameOverSave_Init:
 	push {r4, lr}
 	movs r0, #0x70
 	movs r1, #8
@@ -22548,8 +22573,8 @@ sub_0807BE78:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807BEA4
-sub_0807BEA4:
+	thumb_func_start GameOverSave_Update
+GameOverSave_Update:
 	push {r4, r5, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -22616,7 +22641,7 @@ _0807BF10:
 	b _0807BF2C
 _0807BF22:
 	ldr r0, [r4, #0x68]
-	bl sub_080A46E0
+	bl Frontend_SetNextRoom
 	bl sub_080A46EC
 _0807BF2C:
 	pop {r4, r5}
@@ -22624,24 +22649,24 @@ _0807BF2C:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7BF32, 0x2
 
-	thumb_func_start sub_0807BF34
-sub_0807BF34:
+	thumb_func_start GameOverSave_Draw
+GameOverSave_Draw:
 	push {lr}
 	bl sub_080A4748
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7BF3E, 0x2
 
-	thumb_func_start sub_0807BF40
-sub_0807BF40:
+	thumb_func_start GameOverSave_VBlank
+GameOverSave_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7BF4A, 0x2
 
-	thumb_func_start sub_0807BF4C
-sub_0807BF4C:
+	thumb_func_start GameOverSave_Exit
+GameOverSave_Exit:
 	push {lr}
 	bl sub_080A4748
 	bl Free
@@ -22649,8 +22674,8 @@ sub_0807BF4C:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7BF5A, 0x2
 
-	thumb_func_start sub_0807BF5C
-sub_0807BF5C:
+	thumb_func_start SaveSlotSelect_Init
+SaveSlotSelect_Init:
 	push {r4, r5, r6, lr}
 	movs r0, #0xc0
 	movs r1, #8
@@ -22737,8 +22762,8 @@ _0807C01C:
 _0807C020:
 	.word sub_0807D3E0+1
 
-	thumb_func_start sub_0807C024
-sub_0807C024:
+	thumb_func_start SaveSlotSelect_Update
+SaveSlotSelect_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -24463,8 +24488,8 @@ _0807CDB8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807CDC8
-sub_0807CDC8:
+	thumb_func_start SaveSlotSelect_Draw
+SaveSlotSelect_Draw:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -24730,16 +24755,16 @@ _0807CFE0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807D000
-sub_0807D000:
+	thumb_func_start SaveSlotSelect_VBlank
+SaveSlotSelect_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7D00A, 0x2
 
-	thumb_func_start sub_0807D00C
-sub_0807D00C:
+	thumb_func_start SaveSlotSelect_Exit
+SaveSlotSelect_Exit:
 	push {r4, r5, r6, lr}
 	bl sub_080A4748
 	adds r5, r0, #0
@@ -25197,8 +25222,8 @@ sub_0807D3E0:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7D3EA, 0x2
 
-	thumb_func_start sub_0807D3EC
-sub_0807D3EC:
+	thumb_func_start SaveSlotSelect2_Init
+SaveSlotSelect2_Init:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0x88
@@ -25361,8 +25386,8 @@ _0807D50E:
 _0807D558:
 	.word 0x03001014
 
-	thumb_func_start sub_0807D55C
-sub_0807D55C:
+	thumb_func_start SaveSlotSelect2_Update
+SaveSlotSelect2_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, [r0]
@@ -25384,8 +25409,8 @@ _0807D57E:
 _0807D584:
 	.word gKeysHeld
 
-	thumb_func_start sub_0807D588
-sub_0807D588:
+	thumb_func_start SaveSlotSelect2_Draw
+SaveSlotSelect2_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -25450,16 +25475,16 @@ _0807D5F6:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7D612, 0x2
 
-	thumb_func_start sub_0807D614
-sub_0807D614:
+	thumb_func_start SaveSlotSelect2_VBlank
+SaveSlotSelect2_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7D61E, 0x2
 
-	thumb_func_start sub_0807D620
-sub_0807D620:
+	thumb_func_start SaveSlotSelect2_Exit
+SaveSlotSelect2_Exit:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -25502,8 +25527,8 @@ _0807D670:
 _0807D678:
 	.word 0x000001B9
 
-	thumb_func_start sub_0807D67C
-sub_0807D67C:
+	thumb_func_start EraseSlotSelect_Init
+EraseSlotSelect_Init:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0x88
@@ -25619,8 +25644,8 @@ _0807D772:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807D788
-sub_0807D788:
+	thumb_func_start EraseSlotSelect_Update
+EraseSlotSelect_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, [r0]
@@ -25628,8 +25653,8 @@ sub_0807D788:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807D798
-sub_0807D798:
+	thumb_func_start EraseSlotSelect_Draw
+EraseSlotSelect_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -25694,16 +25719,16 @@ _0807D806:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7D822, 0x2
 
-	thumb_func_start sub_0807D824
-sub_0807D824:
+	thumb_func_start EraseSlotSelect_VBlank
+EraseSlotSelect_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7D82E, 0x2
 
-	thumb_func_start sub_0807D830
-sub_0807D830:
+	thumb_func_start EraseSlotSelect_Exit
+EraseSlotSelect_Exit:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -25718,8 +25743,8 @@ _0807D846:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807D84C
-sub_0807D84C:
+	thumb_func_start CopySlotSelect_Init
+CopySlotSelect_Init:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0x88
@@ -25835,8 +25860,8 @@ _0807D942:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807D958
-sub_0807D958:
+	thumb_func_start CopySlotSelect_Update
+CopySlotSelect_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, [r0]
@@ -25844,8 +25869,8 @@ sub_0807D958:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807D968
-sub_0807D968:
+	thumb_func_start CopySlotSelect_Draw
+CopySlotSelect_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -25950,16 +25975,16 @@ _0807DA2A:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7DA46, 0x2
 
-	thumb_func_start sub_0807DA48
-sub_0807DA48:
+	thumb_func_start CopySlotSelect_VBlank
+CopySlotSelect_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7DA52, 0x2
 
-	thumb_func_start sub_0807DA54
-sub_0807DA54:
+	thumb_func_start CopySlotSelect_Exit
+CopySlotSelect_Exit:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -25974,8 +25999,8 @@ _0807DA6A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807DA70
-sub_0807DA70:
+	thumb_func_start EraseConfirm_Init
+EraseConfirm_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -26145,8 +26170,8 @@ _0807DBDA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807DBE4
-sub_0807DBE4:
+	thumb_func_start EraseConfirm_Update
+EraseConfirm_Update:
 	push {r4, r5, r6, lr}
 	bl sub_080A4748
 	adds r6, r0, #0
@@ -26288,8 +26313,8 @@ _0807DCF4:
 _0807DCF8:
 	.word gKeysNew
 
-	thumb_func_start sub_0807DCFC
-sub_0807DCFC:
+	thumb_func_start EraseConfirm_Draw
+EraseConfirm_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -26377,16 +26402,16 @@ _0807DD9E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807DDAC
-sub_0807DDAC:
+	thumb_func_start EraseConfirm_VBlank
+EraseConfirm_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7DDB6, 0x2
 
-	thumb_func_start sub_0807DDB8
-sub_0807DDB8:
+	thumb_func_start EraseConfirm_Exit
+EraseConfirm_Exit:
 	push {r4, r5, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -26417,8 +26442,8 @@ _0807DDE4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807DDF8
-sub_0807DDF8:
+	thumb_func_start EraseAllConfirm_Init
+EraseAllConfirm_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -26594,8 +26619,8 @@ _0807DF74:
 _0807DF78:
 	.word 0x00004404
 
-	thumb_func_start sub_0807DF7C
-sub_0807DF7C:
+	thumb_func_start EraseAllConfirm_Update
+EraseAllConfirm_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -26654,10 +26679,10 @@ _0807DFE0:
 	movs r0, #2
 	str r0, [r4]
 _0807DFEC:
-	ldr r6, _0807E044 @ =0x0300101C
+	ldr r6, _0807E044 @ =gLanguage
 	movs r5, #0
 	ldrsb r5, [r6, r5]
-	bl sub_080A5084
+	bl GlobalState_SetDefaults
 	bl sub_080A7434
 	cmp r0, #8
 	beq _0807E002
@@ -26693,7 +26718,7 @@ _0807E002:
 _0807E040:
 	.word gKeysNew
 _0807E044:
-	.word 0x0300101C
+	.word gLanguage
 _0807E048:
 	ldrh r1, [r3]
 	movs r0, #2
@@ -26781,8 +26806,8 @@ _0807E0F0:
 _0807E0F4:
 	.word gKeysNew
 
-	thumb_func_start sub_0807E0F8
-sub_0807E0F8:
+	thumb_func_start EraseAllConfirm_Draw
+EraseAllConfirm_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -26876,16 +26901,16 @@ _0807E19A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807E1B8
-sub_0807E1B8:
+	thumb_func_start EraseAllConfirm_VBlank
+EraseAllConfirm_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7E1C2, 0x2
 
-	thumb_func_start sub_0807E1C4
-sub_0807E1C4:
+	thumb_func_start EraseAllConfirm_Exit
+EraseAllConfirm_Exit:
 	push {r4, r5, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -26952,8 +26977,8 @@ _0807E226:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7E24E, 0x2
 
-	thumb_func_start sub_0807E250
-sub_0807E250:
+	thumb_func_start CopyResult_Init
+CopyResult_Init:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0x88
 	lsls r0, r0, #1
@@ -27081,8 +27106,8 @@ _0807E362:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807E368
-sub_0807E368:
+	thumb_func_start CopyResult_Update
+CopyResult_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, _0807E390 @ =gKeysNew
@@ -27104,8 +27129,8 @@ _0807E38C:
 _0807E390:
 	.word gKeysNew
 
-	thumb_func_start sub_0807E394
-sub_0807E394:
+	thumb_func_start CopyResult_Draw
+CopyResult_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -27141,16 +27166,16 @@ _0807E3CE:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807E3DC
-sub_0807E3DC:
+	thumb_func_start CopyResult_VBlank
+CopyResult_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7E3E6, 0x2
 
-	thumb_func_start sub_0807E3E8
-sub_0807E3E8:
+	thumb_func_start CopyResult_Exit
+CopyResult_Exit:
 	push {lr}
 	bl sub_080A4748
 	bl sub_08007F8C
@@ -28173,8 +28198,8 @@ _0807EC50:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0807EC54
-sub_0807EC54:
+	thumb_func_start SpriteGrid_Init
+SpriteGrid_Init:
 	push {r4, r5, r6, lr}
 	movs r0, #0xa1
 	lsls r0, r0, #2
@@ -28211,8 +28236,8 @@ _0807EC78:
 _0807ECA0:
 	.word 0x00000139
 
-	thumb_func_start sub_0807ECA4
-sub_0807ECA4:
+	thumb_func_start SpriteGrid_Update
+SpriteGrid_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -28279,7 +28304,7 @@ _0807ECF6:
 	cmp r0, #0
 	bge _0807ED34
 	ldr r0, _0807EEAC @ =0x00000139
-	bl sub_0800A200
+	bl AnimBank_GetAnimCount
 	ldr r2, [r4]
 	adds r2, r6, r2
 	ldrb r1, [r2]
@@ -28309,11 +28334,11 @@ _0807ED34:
 	ldr r2, _0807EEAC @ =0x00000139
 	mov r8, r2
 	mov r0, r8
-	bl sub_0800A200
+	bl AnimBank_GetAnimCount
 	cmp r4, r0
 	blt _0807ED7A
 	mov r0, r8
-	bl sub_0800A200
+	bl AnimBank_GetAnimCount
 	ldr r2, [r6]
 	adds r2, r7, r2
 	ldrb r1, [r2]
@@ -28351,7 +28376,7 @@ _0807ED7A:
 	ldrb r1, [r1]
 	lsls r1, r1, #0x18
 	asrs r1, r1, #0x18
-	bl sub_0800A1E4
+	bl AnimBank_GetFrameCount
 	ldr r2, [r6]
 	adds r2, r4, r2
 	ldrb r1, [r2]
@@ -28389,7 +28414,7 @@ _0807EDC6:
 	lsls r1, r1, #0x18
 	asrs r1, r1, #0x18
 	mov r0, sb
-	bl sub_0800A1E4
+	bl AnimBank_GetFrameCount
 	cmp r4, r0
 	blt _0807EE24
 	ldr r0, [r6]
@@ -28397,7 +28422,7 @@ _0807EDC6:
 	movs r1, #0
 	ldrsb r1, [r0, r1]
 	mov r0, sb
-	bl sub_0800A1E4
+	bl AnimBank_GetFrameCount
 	ldr r2, [r6]
 	adds r2, r7, r2
 	ldrb r1, [r2]
@@ -28478,8 +28503,8 @@ _0807EEAC:
 _0807EEB0:
 	.word 0x0000027A
 
-	thumb_func_start sub_0807EEB4
-sub_0807EEB4:
+	thumb_func_start SpriteGrid_Draw
+SpriteGrid_Draw:
 	push {r4, r5, r6, r7, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -28554,25 +28579,50 @@ _0807EF2E:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7EF42, 0x2
 
-	thumb_func_start sub_0807EF44
-sub_0807EF44:
+	thumb_func_start SpriteGrid_VBlank
+SpriteGrid_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7EF4E, 0x2
 
-	thumb_func_start sub_0807EF50
-sub_0807EF50:
+	thumb_func_start SpriteGrid_Exit
+SpriteGrid_Exit:
 	push {lr}
 	bl sub_080A4748
 	bl Free
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x7EF5E, 0x16
+	.incbin "baserom_jp.gba", 0x7EF5E, 0x2
 
-	thumb_func_start sub_0807EF74
-sub_0807EF74:
+	thumb_func_start NullScreen_Init
+NullScreen_Init:
+	bx lr
+	.incbin "baserom_jp.gba", 0x7EF62, 0x2
+
+	thumb_func_start NullScreen_Update
+NullScreen_Update:
+	bx lr
+	.incbin "baserom_jp.gba", 0x7EF66, 0x2
+
+	thumb_func_start NullScreen_Draw
+NullScreen_Draw:
+	bx lr
+	.incbin "baserom_jp.gba", 0x7EF6A, 0x2
+
+	thumb_func_start NullScreen_VBlank
+NullScreen_VBlank:
+	bx lr
+	.incbin "baserom_jp.gba", 0x7EF6E, 0x2
+
+	thumb_func_start NullScreen_Exit
+NullScreen_Exit:
+	bx lr
+	.incbin "baserom_jp.gba", 0x7EF72, 0x2
+
+	thumb_func_start TitleScreen_Init
+TitleScreen_Init:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -28690,8 +28740,8 @@ _0807F074:
 _0807F078:
 	.word 0x00000222
 
-	thumb_func_start sub_0807F07C
-sub_0807F07C:
+	thumb_func_start TitleScreen_Update
+TitleScreen_Update:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -28727,8 +28777,8 @@ _0807F0B2:
 _0807F0C0:
 	.word gKeysNew
 
-	thumb_func_start sub_0807F0C4
-sub_0807F0C4:
+	thumb_func_start TitleScreen_Draw
+TitleScreen_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -28809,14 +28859,19 @@ _0807F148:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807F168
-sub_0807F168:
+	thumb_func_start TitleScreen_VBlank
+TitleScreen_VBlank:
 	push {lr}
 	bl sub_08014FCC
 	bl IrqVBlank
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x7F176, 0x6
+	.incbin "baserom_jp.gba", 0x7F176, 0x2
+
+	thumb_func_start TitleScreen_Exit
+TitleScreen_Exit:
+	bx lr
+	.incbin "baserom_jp.gba", 0x7F17A, 0x2
 
 	thumb_func_start sub_0807F17C
 sub_0807F17C:
@@ -28874,8 +28929,8 @@ _0807F1D0:
 _0807F1D8:
 	.word 0x00000155
 
-	thumb_func_start sub_0807F1DC
-sub_0807F1DC:
+	thumb_func_start SwankyNameEntry_Init
+SwankyNameEntry_Init:
 	push {r4, r5, lr}
 	movs r0, #0xde
 	lsls r0, r0, #1
@@ -28936,8 +28991,8 @@ _0807F258:
 _0807F25C:
 	.word 0x03001014
 
-	thumb_func_start sub_0807F260
-sub_0807F260:
+	thumb_func_start SwankyNameEntry_Update
+SwankyNameEntry_Update:
 	push {r4, r5, lr}
 	sub sp, #4
 	bl sub_080A4748
@@ -28996,8 +29051,8 @@ _0807F2D0:
 _0807F2D8:
 	.word gGameState
 
-	thumb_func_start sub_0807F2DC
-sub_0807F2DC:
+	thumb_func_start SwankyNameEntry_Draw
+SwankyNameEntry_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -29019,16 +29074,16 @@ sub_0807F2DC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807F30C
-sub_0807F30C:
+	thumb_func_start SwankyNameEntry_VBlank
+SwankyNameEntry_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7F316, 0x2
 
-	thumb_func_start sub_0807F318
-sub_0807F318:
+	thumb_func_start SwankyNameEntry_Exit
+SwankyNameEntry_Exit:
 	push {lr}
 	bl sub_080A4748
 	adds r0, #8
@@ -29036,8 +29091,8 @@ sub_0807F318:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807F328
-sub_0807F328:
+	thumb_func_start SwankyWorldSelect_Init
+SwankyWorldSelect_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -29153,8 +29208,8 @@ _0807F428:
 _0807F42C:
 	.word 0x03001014
 
-	thumb_func_start sub_0807F430
-sub_0807F430:
+	thumb_func_start SwankyWorldSelect_Update
+SwankyWorldSelect_Update:
 	push {lr}
 	bl sub_080A4748
 	ldr r0, [r0, #8]
@@ -29162,8 +29217,8 @@ sub_0807F430:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807F440
-sub_0807F440:
+	thumb_func_start SwankyWorldSelect_Draw
+SwankyWorldSelect_Draw:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -29188,16 +29243,16 @@ sub_0807F440:
 	bx r0
 	.incbin "baserom_jp.gba", 0x7F476, 0x2
 
-	thumb_func_start sub_0807F478
-sub_0807F478:
+	thumb_func_start SwankyWorldSelect_VBlank
+SwankyWorldSelect_VBlank:
 	push {lr}
 	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x7F482, 0x2
 
-	thumb_func_start sub_0807F484
-sub_0807F484:
+	thumb_func_start SwankyWorldSelect_Exit
+SwankyWorldSelect_Exit:
 	push {r4, lr}
 	bl sub_080A4748
 	adds r4, r0, #0
@@ -29226,7 +29281,7 @@ sub_0807F4B0:
 	push {r4, r5, lr}
 	bl sub_080AA60C
 	adds r4, r0, #0
-	bl sub_080A46E0
+	bl Frontend_SetNextRoom
 	ldr r5, _0807F4DC @ =gGameState
 	movs r1, #0xbc
 	lsls r1, r1, #1

@@ -9028,7 +9028,7 @@ sub_080147FC:
 	bl sub_0800B9CC
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_08009EAC
+	bl AnimBank_GetFrameCount
 	adds r4, r0, #0
 	adds r0, r5, #0
 	movs r1, #0
@@ -9043,7 +9043,7 @@ sub_080147FC:
 	cmp r7, r0
 	bne _08014866
 	adds r0, r5, #0
-	bl sub_0800999C
+	bl GetAnimBank
 	ldrh r7, [r0]
 _08014866:
 	adds r0, r7, #0
@@ -17283,7 +17283,7 @@ sub_0801A190:
 	cmp r0, #0
 	beq _0801A1DC
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _0801A1DC:

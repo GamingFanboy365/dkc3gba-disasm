@@ -10197,7 +10197,7 @@ sub_08015220:
 	bl sub_0800BD0C
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_0800A1E4
+	bl AnimBank_GetFrameCount
 	adds r4, r0, #0
 	adds r0, r5, #0
 	movs r1, #0
@@ -10212,7 +10212,7 @@ sub_08015220:
 	cmp r7, r0
 	bne _0801528A
 	adds r0, r5, #0
-	bl sub_08009CD4
+	bl GetAnimBank
 	ldrh r7, [r0]
 _0801528A:
 	adds r0, r7, #0

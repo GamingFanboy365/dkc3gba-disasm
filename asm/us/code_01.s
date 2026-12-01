@@ -9133,7 +9133,7 @@ sub_080148C4:
 	bl sub_0800BA80
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_08009F58
+	bl AnimBank_GetFrameCount
 	adds r4, r0, #0
 	adds r0, r5, #0
 	movs r1, #0
@@ -9148,7 +9148,7 @@ sub_080148C4:
 	cmp r7, r0
 	bne _0801492E
 	adds r0, r5, #0
-	bl sub_08009A48
+	bl GetAnimBank
 	ldrh r7, [r0]
 _0801492E:
 	adds r0, r7, #0

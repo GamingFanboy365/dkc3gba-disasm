@@ -2873,7 +2873,7 @@ sub_080916F8:
 	movs r1, #0x1a
 	ldrsh r0, [r5, r1]
 	ldrb r1, [r5, #4]
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	cmp r4, r0
 	ble _08091722
 	ldr r0, [r5, #0x28]
@@ -5113,7 +5113,7 @@ sub_080928C4:
 	ldr r4, [r0, #0x34]
 	movs r0, #0xb5
 	movs r1, #0
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	subs r0, #1
 	movs r1, #0x80
 	lsls r1, r1, #1
@@ -11556,7 +11556,7 @@ _08095A60:
 	ldrsh r4, [r5, r0]
 	ldrb r1, [r5, #4]
 	movs r0, #0x9f
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	lsls r0, r0, #8
 	subs r0, #1
 	cmp r4, r0
@@ -13659,7 +13659,7 @@ EnterSwankysDash:
 	str r4, [r0]
 	ldr r1, _08096C28 @ =0x08096C51
 	movs r0, #0
-	bl sub_08000474
+	bl SetIrqHandler
 	ldr r0, _08096C2C @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -13740,7 +13740,7 @@ _08096BF0:
 	bl sub_08096C3C
 	ldr r1, _08096C38 @ =0x08000359
 	movs r0, #0
-	bl sub_08000474
+	bl SetIrqHandler
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -22446,7 +22446,7 @@ _0809AF02:
 	adds r1, r4, #0
 	mov r2, sl
 	bl sub_080016D4
-	ldr r0, _0809AF4C @ =0x0300101C
+	ldr r0, _0809AF4C @ =gLanguage
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -22473,7 +22473,7 @@ _0809AF44:
 _0809AF48:
 	.word 0x0000020A
 _0809AF4C:
-	.word 0x0300101C
+	.word gLanguage
 _0809AF50:
 	adds r0, r7, #0
 	adds r1, r4, #0
@@ -22565,7 +22565,7 @@ _0809AFC0:
 	adds r6, #1
 	cmp r6, #4
 	ble _0809AFC0
-	ldr r0, _0809B034 @ =0x0300101C
+	ldr r0, _0809B034 @ =gLanguage
 	ldrb r0, [r0]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -22586,7 +22586,7 @@ _0809B02C:
 _0809B030:
 	.word 0x080E3296
 _0809B034:
-	.word 0x0300101C
+	.word gLanguage
 _0809B038:
 	ldr r0, _0809B054 @ =0x0300122C
 	ldr r1, [r0]
@@ -26613,7 +26613,7 @@ _0809CE0C:
 _0809CE0E:
 	movs r0, #0xcc
 	movs r1, #0
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	lsls r0, r0, #8
 	bl RandomBelow
 	ldr r1, [r4, #0x1c]

@@ -401,8 +401,8 @@ IrqDummy:
 	bx lr
 	.incbin "baserom_eu.gba", 0x472, 0x2
 
-	thumb_func_start sub_08000474
-sub_08000474:
+	thumb_func_start SetIrqHandler
+SetIrqHandler:
 	ldr r3, _08000488 @ =0x04000208
 	movs r2, #0
 	strh r2, [r3]
@@ -2239,7 +2239,7 @@ _080011AE:
 	movs r3, #0x20
 	ldrsh r0, [r5, r3]
 	ldrb r1, [r5, #2]
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	adds r1, r0, #0
 	movs r2, #0x26
 	ldrsh r0, [r5, r2]
@@ -2492,7 +2492,7 @@ _08001396:
 	movs r4, #0x20
 	ldrsh r0, [r5, r4]
 	ldrb r1, [r5, #2]
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	adds r4, r0, #0
 	ldr r0, [r5, #0x14]
 	movs r1, #0x80
@@ -2615,7 +2615,7 @@ _08001486:
 	movs r1, #0x20
 	ldrsh r0, [r5, r1]
 	ldrb r1, [r5, #2]
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	adds r4, r0, #0
 	ldrh r0, [r5, #0x26]
 	ldrh r2, [r5, #0x22]
@@ -2648,7 +2648,7 @@ _080014D0:
 	movs r3, #0x20
 	ldrsh r0, [r5, r3]
 	ldrb r1, [r5, #2]
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	adds r4, r0, #0
 	ldrh r0, [r5, #0x26]
 	ldrh r6, [r5, #0x22]
@@ -4731,7 +4731,7 @@ _08002D94:
 TextCache_Reset:
 	push {r4, r5, r6, r7, lr}
 	movs r4, #0
-	ldr r1, _08002DDC @ =0x03000DC0
+	ldr r1, _08002DDC @ =gTextCache
 	movs r3, #0
 	movs r7, #1
 	rsbs r7, r7, #0
@@ -4757,14 +4757,14 @@ _08002DBE:
 	pop {r0}
 	bx r0
 _08002DDC:
-	.word 0x03000DC0
+	.word gTextCache
 _08002DE0:
 	.word 0x0000FFFF
 
 	thumb_func_start sub_08002DE4
 sub_08002DE4:
 	push {r4, r5, r6, r7, lr}
-	ldr r7, _08002E18 @ =0x03000DC0
+	ldr r7, _08002E18 @ =gTextCache
 	adds r6, r7, #0
 	adds r6, #8
 	movs r5, #0
@@ -4790,7 +4790,7 @@ _08002E04:
 	pop {r0}
 	bx r0
 _08002E18:
-	.word 0x03000DC0
+	.word gTextCache
 
 	thumb_func_start TextCache_LoadGroup
 TextCache_LoadGroup:
@@ -4802,7 +4802,7 @@ TextCache_LoadGroup:
 	movs r0, #0
 	mov r8, r0
 	movs r3, #0
-	ldr r0, _08002E40 @ =0x03000DC0
+	ldr r0, _08002E40 @ =gTextCache
 	ldr r2, [r0, #4]
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -4813,7 +4813,7 @@ TextCache_LoadGroup:
 	b _08002E62
 	.incbin "baserom_eu.gba", 0x2E3E, 0x2
 _08002E40:
-	.word 0x03000DC0
+	.word gTextCache
 _08002E44:
 	adds r3, #1
 	cmp r3, #3
@@ -4848,7 +4848,7 @@ _08002E7C:
 _08002E80:
 	.word 0xFFFFD8F0
 _08002E84:
-	ldr r0, _08002ED0 @ =0x0300101C
+	ldr r0, _08002ED0 @ =gLanguage
 	movs r1, #0
 	ldrsb r1, [r0, r1]
 	movs r0, #8
@@ -4887,7 +4887,7 @@ _08002E92:
 	ldr r0, [r0]
 	mov pc, r0
 _08002ED0:
-	.word 0x0300101C
+	.word gLanguage
 _08002ED4:
 	.word 0x08002ED8
 	.word _08002EF4
@@ -4982,11 +4982,11 @@ GetText:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
-	ldr r5, _08002FF4 @ =0x03000DC0
+	ldr r5, _08002FF4 @ =gTextCache
 	b _08002FFA
 	.incbin "baserom_eu.gba", 0x2FF2, 0x2
 _08002FF4:
-	.word 0x03000DC0
+	.word gTextCache
 _08002FF8:
 	adds r5, #0xc
 _08002FFA:
@@ -5011,7 +5011,7 @@ _0800301C:
 _08003020:
 	.word 0xFFFFD8F0
 _08003024:
-	ldr r0, _08003058 @ =0x0300101C
+	ldr r0, _08003058 @ =gLanguage
 	movs r1, #0
 	ldrsb r1, [r0, r1]
 	movs r0, #8
@@ -5039,7 +5039,7 @@ _0800304E:
 	pop {r1}
 	bx r1
 _08003058:
-	.word 0x0300101C
+	.word gLanguage
 	.incbin "baserom_eu.gba", 0x305C, 0x20
 
 	thumb_func_start Room_LoadObjectList
@@ -17555,7 +17555,7 @@ _0800952C:
 	movs r1, #1
 	str r1, [r0]
 _08009544:
-	bl sub_080A4C68
+	bl GlobalState_SetDefaults
 	bl sub_080A7010
 _0800954C:
 	pop {r0}
@@ -18443,8 +18443,8 @@ _08009C4E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08009C54
-sub_08009C54:
+	thumb_func_start GetAnimBank
+GetAnimBank:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -18841,7 +18841,7 @@ sub_08009F7C:
 	push {r7}
 	mov r8, r0
 	adds r6, r1, #0
-	bl sub_08009C54
+	bl GetAnimBank
 	adds r5, r0, #0
 	bl sub_08009E40
 	adds r4, r0, #0
@@ -19086,11 +19086,11 @@ _0800A15E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0800A164
-sub_0800A164:
+	thumb_func_start AnimBank_GetFrameCount
+AnimBank_GetFrameCount:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08009C54
+	bl GetAnimBank
 	lsls r4, r4, #2
 	adds r1, r0, #0
 	adds r1, #8
@@ -19102,10 +19102,10 @@ sub_0800A164:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0800A180
-sub_0800A180:
+	thumb_func_start AnimBank_GetAnimCount
+AnimBank_GetAnimCount:
 	push {lr}
-	bl sub_08009C54
+	bl GetAnimBank
 	ldrb r0, [r0, #2]
 	pop {r1}
 	bx r1
@@ -19374,7 +19374,7 @@ sub_0800A350:
 	adds r4, r0, #0
 	adds r6, r1, #0
 	mov r8, r2
-	bl sub_08009C54
+	bl GetAnimBank
 	adds r5, r0, #0
 	adds r0, r4, #0
 	bl sub_0800BD40
@@ -24568,7 +24568,7 @@ _0800CC3C:
 	movs r1, #0x1a
 	ldrsh r0, [r2, r1]
 	ldrb r1, [r2, #4]
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 _0800CC46:
 	pop {r1}
 	bx r1

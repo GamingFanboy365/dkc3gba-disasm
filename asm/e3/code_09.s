@@ -2840,7 +2840,7 @@ EnterSwankysDash:
 	str r4, [r0]
 	ldr r1, _08091650 @ =0x08091679
 	movs r0, #0
-	bl sub_080005C0
+	bl SetIrqHandler
 	ldr r0, _08091654 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -2921,7 +2921,7 @@ _08091618:
 	bl sub_08091664
 	ldr r1, _08091660 @ =0x08000489
 	movs r0, #0
-	bl sub_080005C0
+	bl SetIrqHandler
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -2942,7 +2942,7 @@ _08091658:
 _0809165C:
 	.word 0x0000FFFF
 _08091660:
-	.word sub_08000488+1
+	.word IrqVBlank+1
 
 	thumb_func_start sub_08091664
 sub_08091664:
@@ -2957,7 +2957,7 @@ sub_08091664:
 	thumb_func_start sub_08091678
 sub_08091678:
 	push {lr}
-	bl sub_08000488
+	bl IrqVBlank
 	bl sub_080145A8
 	pop {r0}
 	bx r0
@@ -13944,7 +13944,7 @@ _080969D0:
 _080969D2:
 	movs r0, #0xd5
 	movs r1, #0
-	bl sub_08009EAC
+	bl AnimBank_GetFrameCount
 	lsls r0, r0, #8
 	bl RandomBelow
 	ldr r1, [r4, #0x1c]
@@ -24266,7 +24266,7 @@ sub_0809BBAC:
 	b _0809BBD0
 _0809BBCA:
 	adds r0, r4, #0
-	bl sub_0809D5EC
+	bl Frontend_SetNextRoom
 _0809BBD0:
 	movs r0, #5
 	bl sub_0809BB0C
@@ -24315,7 +24315,7 @@ _0809BC26:
 	adds r0, r2, #0
 	bl sub_0808BC3C
 	adds r0, r4, #0
-	bl sub_0809D5EC
+	bl Frontend_SetNextRoom
 	movs r0, #5
 	bl sub_0809BB0C
 	pop {r4}
@@ -24323,8 +24323,8 @@ _0809BC26:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9BC3E, 0x2
 
-	thumb_func_start sub_0809BC40
-sub_0809BC40:
+	thumb_func_start HutScreen_Init
+HutScreen_Init:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	movs r0, #0x18
@@ -24576,8 +24576,8 @@ _0809BE58:
 _0809BE5C:
 	.word gCurrentRoom
 
-	thumb_func_start sub_0809BE60
-sub_0809BE60:
+	thumb_func_start HutScreen_Update
+HutScreen_Update:
 	push {r4, lr}
 	bl sub_0809D654
 	adds r4, r0, #0
@@ -24725,8 +24725,8 @@ _0809BF8C:
 _0809BF94:
 	.word 0x087302A8
 
-	thumb_func_start sub_0809BF98
-sub_0809BF98:
+	thumb_func_start HutScreen_Draw
+HutScreen_Draw:
 	push {r4, lr}
 	bl sub_0809D654
 	adds r4, r0, #0
@@ -24746,16 +24746,16 @@ sub_0809BF98:
 _0809BFC0:
 	.word 0x087302F4
 
-	thumb_func_start sub_0809BFC4
-sub_0809BFC4:
+	thumb_func_start HutScreen_VBlank
+HutScreen_VBlank:
 	push {lr}
-	bl sub_08000488
+	bl IrqVBlank
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x9BFCE, 0x2
 
-	thumb_func_start sub_0809BFD0
-sub_0809BFD0:
+	thumb_func_start HutScreen_Exit
+HutScreen_Exit:
 	push {lr}
 	bl sub_0809D654
 	bl Free
@@ -27020,45 +27020,45 @@ _0809D040:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9D04A, 0x2
 
-	thumb_func_start sub_0809D04C
-sub_0809D04C:
+	thumb_func_start GetFrontendScreen
+GetFrontendScreen:
 	adds r1, r0, #0
 	lsls r0, r1, #3
 	subs r0, r0, r1
 	lsls r0, r0, #2
-	ldr r1, _0809D05C @ =0x080E0324
+	ldr r1, _0809D05C @ =gFrontendScreens
 	adds r0, r0, r1
 	bx lr
 	.incbin "baserom_e3.gba", 0x9D05A, 0x2
 _0809D05C:
-	.word 0x080E0324
+	.word gFrontendScreens
 
-	thumb_func_start sub_0809D060
-sub_0809D060:
+	thumb_func_start FrontendScreen_GetRoom
+FrontendScreen_GetRoom:
 	push {lr}
-	bl sub_0809D04C
+	bl GetFrontendScreen
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	pop {r1}
 	bx r1
 	.incbin "baserom_e3.gba", 0x9D06E, 0x2
 
-	thumb_func_start sub_0809D070
-sub_0809D070:
+	thumb_func_start FrontendScreen_GetByte2
+FrontendScreen_GetByte2:
 	push {lr}
-	bl sub_0809D04C
+	bl GetFrontendScreen
 	ldrb r0, [r0, #2]
 	pop {r1}
 	bx r1
 
 	thumb_func_start sub_0809D07C
 sub_0809D07C:
-	ldr r1, _0809D084 @ =0x0300131C
+	ldr r1, _0809D084 @ =gFrontend
 	movs r0, #0
 	str r0, [r1]
 	bx lr
 _0809D084:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start EnterFrontend
 EnterFrontend:
@@ -27106,7 +27106,7 @@ _0809D0CC:
 	add r0, r8
 	movs r3, #0
 	ldrsh r0, [r0, r3]
-	bl sub_0809D060
+	bl FrontendScreen_GetRoom
 	mov r1, sb
 	strh r0, [r1]
 	bl sub_0809D718
@@ -27211,7 +27211,7 @@ _0809D19C:
 	strh r0, [r1]
 _0809D1D6:
 	bl sub_0809D9B0
-	ldr r2, _0809D2C8 @ =0x0300131C
+	ldr r2, _0809D2C8 @ =gFrontend
 	ldr r0, [r2]
 	movs r1, #0xa0
 	lsls r1, r1, #1
@@ -27236,10 +27236,10 @@ _0809D1FC:
 _0809D206:
 	movs r0, #0
 	ldr r1, _0809D2D0 @ =0x08000489
-	bl sub_080005C0
+	bl SetIrqHandler
 	movs r0, #1
 	ldr r1, _0809D2D4 @ =0x080005BD
-	bl sub_080005C0
+	bl SetIrqHandler
 	ldr r2, _0809D2D8 @ =0x04000200
 	ldrh r0, [r2]
 	ldr r3, _0809D2DC @ =0x0000FFFD
@@ -27252,7 +27252,7 @@ _0809D206:
 	adds r1, r3, #0
 	ands r0, r1
 	strh r0, [r2]
-	bl sub_0809D474
+	bl Frontend_ExitScreen
 	bl sub_0809DA0C
 	ldr r0, _0809D2CC @ =gNextGameMode
 	ldr r0, [r0]
@@ -27324,11 +27324,11 @@ _0809D2C0:
 _0809D2C4:
 	.word 0x030002F4
 _0809D2C8:
-	.word 0x0300131C
+	.word gFrontend
 _0809D2CC:
 	.word gNextGameMode
 _0809D2D0:
-	.word sub_08000488+1
+	.word IrqVBlank+1
 _0809D2D4:
 	.word IrqDummy+1
 _0809D2D8:
@@ -27369,7 +27369,7 @@ sub_0809D31C:
 	bl AdvanceFrame
 	bl sub_0809D2E8
 	bl UpdateKeys
-	ldr r4, _0809D3A8 @ =0x0300131C
+	ldr r4, _0809D3A8 @ =gFrontend
 	ldr r0, [r4]
 	movs r1, #0xa0
 	lsls r1, r1, #1
@@ -27377,7 +27377,7 @@ sub_0809D31C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0809D34A
-	bl sub_0809D3DC
+	bl Frontend_EnterScreen
 	ldr r0, [r4]
 	movs r2, #0xa0
 	lsls r2, r2, #1
@@ -27402,7 +27402,7 @@ _0809D34A:
 	bl sub_08006754
 _0809D36A:
 	bl UpdateAllActors
-	bl sub_0809D4A0
+	bl Frontend_Update
 	bl sub_0800065C
 	bl sub_08082EA0
 	bl sub_08017760
@@ -27420,7 +27420,7 @@ _0809D36A:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9D3A6, 0x2
 _0809D3A8:
-	.word 0x0300131C
+	.word gFrontend
 _0809D3AC:
 	.word gLevelTable
 _0809D3B0:
@@ -27429,7 +27429,7 @@ _0809D3B0:
 	thumb_func_start sub_0809D3B4
 sub_0809D3B4:
 	push {r4, lr}
-	ldr r4, _0809D3D8 @ =0x0300131C
+	ldr r4, _0809D3D8 @ =gFrontend
 	movs r0, #0xa2
 	lsls r0, r0, #1
 	movs r1, #8
@@ -27445,10 +27445,10 @@ sub_0809D3B4:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9D3D6, 0x2
 _0809D3D8:
-	.word 0x0300131C
+	.word gFrontend
 
-	thumb_func_start sub_0809D3DC
-sub_0809D3DC:
+	thumb_func_start Frontend_EnterScreen
+Frontend_EnterScreen:
 	push {r4, r5, r6, lr}
 	ldr r5, _0809D454 @ =gGameState
 	movs r0, #0x87
@@ -27456,8 +27456,8 @@ sub_0809D3DC:
 	adds r6, r5, r0
 	movs r1, #0
 	ldrsh r0, [r6, r1]
-	bl sub_0809D04C
-	ldr r4, _0809D458 @ =0x0300131C
+	bl GetFrontendScreen
+	ldr r4, _0809D458 @ =gFrontend
 	ldr r2, [r4]
 	str r0, [r2, #0x18]
 	ldrh r0, [r6]
@@ -27477,10 +27477,10 @@ sub_0809D3DC:
 	ldr r0, [r0, #0x18]
 	ldr r1, [r0, #0x14]
 	movs r0, #0
-	bl sub_080005C0
+	bl SetIrqHandler
 	ldr r1, _0809D464 @ =0x0809DC71
 	movs r0, #1
-	bl sub_080005C0
+	bl SetIrqHandler
 	ldr r2, _0809D468 @ =0x04000200
 	ldrh r0, [r2]
 	movs r1, #2
@@ -27493,7 +27493,7 @@ sub_0809D3DC:
 	strh r0, [r2]
 	movs r1, #0
 	ldrsh r0, [r5, r1]
-	bl sub_0809D070
+	bl FrontendScreen_GetByte2
 	ldr r1, [r4]
 	strh r0, [r1, #4]
 	ldr r0, _0809D470 @ =0x0000FFFF
@@ -27507,7 +27507,7 @@ sub_0809D3DC:
 _0809D454:
 	.word gGameState
 _0809D458:
-	.word 0x0300131C
+	.word gFrontend
 _0809D45C:
 	.word 0x030002F8
 _0809D460:
@@ -27521,10 +27521,10 @@ _0809D46C:
 _0809D470:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0809D474
-sub_0809D474:
+	thumb_func_start Frontend_ExitScreen
+Frontend_ExitScreen:
 	push {r4, lr}
-	ldr r4, _0809D49C @ =0x0300131C
+	ldr r4, _0809D49C @ =gFrontend
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	ldr r0, [r0, #0x18]
@@ -27543,13 +27543,13 @@ _0809D494:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9D49A, 0x2
 _0809D49C:
-	.word 0x0300131C
+	.word gFrontend
 
-	thumb_func_start sub_0809D4A0
-sub_0809D4A0:
+	thumb_func_start Frontend_Update
+Frontend_Update:
 	push {r4, r5, r6, lr}
 	movs r5, #0
-	ldr r4, _0809D4D0 @ =0x0300131C
+	ldr r4, _0809D4D0 @ =gFrontend
 	ldr r2, [r4]
 	ldrh r3, [r2, #0x1c]
 	movs r0, #0x1c
@@ -27573,7 +27573,7 @@ _0809D4BA:
 	b _0809D54C
 	.incbin "baserom_e3.gba", 0x9D4CE, 0x2
 _0809D4D0:
-	.word 0x0300131C
+	.word gFrontend
 _0809D4D4:
 	cmp r0, #3
 	beq _0809D522
@@ -27643,10 +27643,10 @@ _0809D558:
 	.word gCurrentRoom
 	.incbin "baserom_e3.gba", 0x9D55C, 0x20
 
-	thumb_func_start sub_0809D57C
-sub_0809D57C:
+	thumb_func_start Frontend_IsLeaving
+Frontend_IsLeaving:
 	push {lr}
-	ldr r0, _0809D590 @ =0x0300131C
+	ldr r0, _0809D590 @ =gFrontend
 	ldr r0, [r0]
 	movs r1, #0x1c
 	ldrsh r0, [r0, r1]
@@ -27656,7 +27656,7 @@ sub_0809D57C:
 	b _0809D596
 	.incbin "baserom_e3.gba", 0x9D58E, 0x2
 _0809D590:
-	.word 0x0300131C
+	.word gFrontend
 _0809D594:
 	movs r0, #1
 _0809D596:
@@ -27664,14 +27664,14 @@ _0809D596:
 	bx r1
 	.incbin "baserom_e3.gba", 0x9D59A, 0x2
 
-	thumb_func_start sub_0809D59C
-sub_0809D59C:
+	thumb_func_start FindFrontendScreenByRoom
+FindFrontendScreenByRoom:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
 _0809D5A2:
 	adds r0, r4, #0
-	bl sub_0809D04C
+	bl GetFrontendScreen
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, r5
@@ -27689,14 +27689,14 @@ _0809D5BE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809D5C4
-sub_0809D5C4:
+	thumb_func_start IsFrontendRoom
+IsFrontendRoom:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
 _0809D5CA:
 	adds r0, r4, #0
-	bl sub_0809D04C
+	bl GetFrontendScreen
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, r5
@@ -27714,19 +27714,19 @@ _0809D5E4:
 	bx r1
 	.incbin "baserom_e3.gba", 0x9D5EA, 0x2
 
-	thumb_func_start sub_0809D5EC
-sub_0809D5EC:
-	ldr r1, _0809D5F4 @ =0x0300131C
+	thumb_func_start Frontend_SetNextRoom
+Frontend_SetNextRoom:
+	ldr r1, _0809D5F4 @ =gFrontend
 	ldr r1, [r1]
 	str r0, [r1, #0x2c]
 	bx lr
 _0809D5F4:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start sub_0809D5F8
 sub_0809D5F8:
 	push {r4, lr}
-	ldr r4, _0809D640 @ =0x0300131C
+	ldr r4, _0809D640 @ =gFrontend
 	ldr r0, [r4]
 	ldr r0, [r0, #0x2c]
 	bl sub_0809FFB4
@@ -27736,7 +27736,7 @@ sub_0809D5F8:
 	cmp r0, #0
 	bne _0809D61E
 	ldr r0, [r1, #0x2c]
-	bl sub_0809D59C
+	bl FindFrontendScreenByRoom
 	ldr r1, _0809D644 @ =gGameState
 	movs r2, #0x87
 	lsls r2, r2, #1
@@ -27762,36 +27762,36 @@ _0809D63A:
 	pop {r0}
 	bx r0
 _0809D640:
-	.word 0x0300131C
+	.word gFrontend
 _0809D644:
 	.word gGameState
 
 	thumb_func_start sub_0809D648
 sub_0809D648:
-	ldr r1, _0809D650 @ =0x0300131C
+	ldr r1, _0809D650 @ =gFrontend
 	ldr r1, [r1]
 	str r0, [r1, #0x24]
 	bx lr
 _0809D650:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start sub_0809D654
 sub_0809D654:
-	ldr r0, _0809D65C @ =0x0300131C
+	ldr r0, _0809D65C @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #0x24]
 	bx lr
 _0809D65C:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start sub_0809D660
 sub_0809D660:
-	ldr r1, _0809D668 @ =0x0300131C
+	ldr r1, _0809D668 @ =gFrontend
 	ldr r1, [r1]
 	strh r0, [r1, #0x20]
 	bx lr
 _0809D668:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start sub_0809D66C
 sub_0809D66C:
@@ -27801,14 +27801,14 @@ sub_0809D66C:
 	adds r2, r1, r3
 	movs r1, #0
 	strh r0, [r2]
-	ldr r0, _0809D684 @ =0x0300131C
+	ldr r0, _0809D684 @ =gFrontend
 	ldr r0, [r0]
 	strh r1, [r0, #0x20]
 	bx lr
 _0809D680:
 	.word gGameState
 _0809D684:
-	.word 0x0300131C
+	.word gFrontend
 	.incbin "baserom_e3.gba", 0x9D688, 0x4
 
 	thumb_func_start sub_0809D68C
@@ -27879,7 +27879,7 @@ _0809D738:
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 _0809D742:
-	bl sub_0809D060
+	bl FrontendScreen_GetRoom
 	adds r1, r0, #0
 	movs r2, #0x8a
 	lsls r2, r2, #1
@@ -27908,7 +27908,7 @@ sub_0809D760:
 	cmp r1, r0
 	beq _0809D798
 	adds r0, r1, #0
-	bl sub_0809D060
+	bl FrontendScreen_GetRoom
 	adds r1, r0, #0
 	movs r2, #0x89
 	lsls r2, r2, #1
@@ -27936,7 +27936,7 @@ sub_0809D7A0:
 	bl sub_0809D760
 	cmp r0, #0
 	bne _0809D7D0
-	ldr r0, _0809D7CC @ =0x0300131C
+	ldr r0, _0809D7CC @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -27951,9 +27951,9 @@ sub_0809D7A0:
 	bl sub_08014E30
 	b _0809D80C
 _0809D7CC:
-	.word 0x0300131C
+	.word gFrontend
 _0809D7D0:
-	ldr r4, _0809D7FC @ =0x0300131C
+	ldr r4, _0809D7FC @ =gFrontend
 	ldr r0, [r4]
 	ldr r1, [r0, #0x18]
 	ldrb r0, [r1, #5]
@@ -27968,13 +27968,13 @@ _0809D7D0:
 	ldrsh r0, [r1, r2]
 	cmp r0, #0
 	beq _0809D80C
-	bl sub_0809D070
+	bl FrontendScreen_GetByte2
 	ldr r1, [r4]
 	str r0, [r1, #0x14]
 	b _0809D80C
 	.incbin "baserom_e3.gba", 0x9D7FA, 0x2
 _0809D7FC:
-	.word 0x0300131C
+	.word gFrontend
 _0809D800:
 	.word gGameState
 _0809D804:
@@ -27995,7 +27995,7 @@ sub_0809D814:
 	bl sub_0809D760
 	cmp r0, #0
 	bne _0809D84C
-	ldr r2, _0809D848 @ =0x0300131C
+	ldr r2, _0809D848 @ =gFrontend
 	ldr r1, [r2]
 	ldr r0, [r1, #0x14]
 	subs r0, #0x10
@@ -28015,9 +28015,9 @@ _0809D834:
 	bl sub_08014F08
 	b _0809D88C
 _0809D848:
-	.word 0x0300131C
+	.word gFrontend
 _0809D84C:
-	ldr r5, _0809D86C @ =0x0300131C
+	ldr r5, _0809D86C @ =gFrontend
 	ldr r2, [r5]
 	ldr r0, [r2, #0x18]
 	ldrb r0, [r0, #5]
@@ -28034,7 +28034,7 @@ _0809D84C:
 	b _0809D87C
 	.incbin "baserom_e3.gba", 0x9D86A, 0x2
 _0809D86C:
-	.word 0x0300131C
+	.word gFrontend
 _0809D870:
 	bl sub_080A08C8
 	cmp r0, #0
@@ -28044,7 +28044,7 @@ _0809D870:
 _0809D87C:
 	movs r4, #1
 _0809D87E:
-	ldr r0, _0809D898 @ =0x0300131C
+	ldr r0, _0809D898 @ =gFrontend
 	ldr r1, [r0]
 	ldr r0, [r1, #0x14]
 	cmp r0, #0
@@ -28060,7 +28060,7 @@ _0809D88C:
 	bx r1
 	.incbin "baserom_e3.gba", 0x9D896, 0x2
 _0809D898:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start sub_0809D89C
 sub_0809D89C:
@@ -28068,7 +28068,7 @@ sub_0809D89C:
 	bl sub_0809D718
 	cmp r0, #0
 	bne _0809D8CC
-	ldr r0, _0809D8C8 @ =0x0300131C
+	ldr r0, _0809D8C8 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0x10
 	rsbs r0, r0, #0
@@ -28083,9 +28083,9 @@ sub_0809D89C:
 	bl sub_08014E30
 	b _0809D8F0
 _0809D8C8:
-	.word 0x0300131C
+	.word gFrontend
 _0809D8CC:
-	ldr r0, _0809D8E0 @ =0x0300131C
+	ldr r0, _0809D8E0 @ =gFrontend
 	ldr r2, [r0]
 	ldr r1, [r2, #0x18]
 	ldrb r0, [r1, #4]
@@ -28096,7 +28096,7 @@ _0809D8CC:
 	b _0809D8F0
 	.incbin "baserom_e3.gba", 0x9D8DE, 0x2
 _0809D8E0:
-	.word 0x0300131C
+	.word gFrontend
 _0809D8E4:
 	ldrb r0, [r1, #2]
 	str r0, [r2, #0x14]
@@ -28115,7 +28115,7 @@ sub_0809D8F4:
 	bl sub_0809D718
 	cmp r0, #0
 	bne _0809D930
-	ldr r2, _0809D92C @ =0x0300131C
+	ldr r2, _0809D92C @ =gFrontend
 	ldr r1, [r2]
 	ldr r0, [r1, #0x14]
 	adds r0, #0x10
@@ -28137,9 +28137,9 @@ _0809D918:
 	bl sub_08014F08
 	b _0809D962
 _0809D92C:
-	.word 0x0300131C
+	.word gFrontend
 _0809D930:
-	ldr r0, _0809D94C @ =0x0300131C
+	ldr r0, _0809D94C @ =gFrontend
 	ldr r2, [r0]
 	ldr r1, [r2, #0x18]
 	ldrb r0, [r1, #4]
@@ -28154,7 +28154,7 @@ _0809D930:
 	str r1, [r2, #0x14]
 	b _0809D958
 _0809D94C:
-	.word 0x0300131C
+	.word gFrontend
 _0809D950:
 	bl sub_080A08C8
 	cmp r0, #0
@@ -28162,7 +28162,7 @@ _0809D950:
 _0809D958:
 	movs r4, #1
 _0809D95A:
-	ldr r0, _0809D96C @ =0x0300131C
+	ldr r0, _0809D96C @ =gFrontend
 	ldr r1, [r0]
 	ldr r0, [r1, #0x14]
 	strh r0, [r1, #4]
@@ -28173,12 +28173,12 @@ _0809D962:
 	pop {r1}
 	bx r1
 _0809D96C:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start sub_0809D970
 sub_0809D970:
 	push {lr}
-	ldr r0, _0809D988 @ =0x0300131C
+	ldr r0, _0809D988 @ =gFrontend
 	ldr r0, [r0]
 	movs r1, #0
 	str r1, [r0, #0x34]
@@ -28189,30 +28189,30 @@ sub_0809D970:
 	pop {r0}
 	bx r0
 _0809D988:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start sub_0809D98C
 sub_0809D98C:
 	push {lr}
-	ldr r0, _0809D99C @ =0x0300131C
+	ldr r0, _0809D99C @ =gFrontend
 	ldr r0, [r0]
 	adds r0, #0x30
 	bl sub_0807D68C
 	pop {r0}
 	bx r0
 _0809D99C:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start sub_0809D9A0
 sub_0809D9A0:
-	ldr r1, _0809D9AC @ =0x0300131C
+	ldr r1, _0809D9AC @ =gFrontend
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
 	strh r0, [r1, #4]
 	bx lr
 	.incbin "baserom_e3.gba", 0x9D9AA, 0x2
 _0809D9AC:
-	.word 0x0300131C
+	.word gFrontend
 
 	thumb_func_start sub_0809D9B0
 sub_0809D9B0:
@@ -28948,7 +28948,7 @@ sub_0809DEF0:
 	adds r0, r3, #0
 	adds r0, #0xc8
 	strb r2, [r0]
-	ldr r0, _0809DF2C @ =0x030010C4
+	ldr r0, _0809DF2C @ =gLanguage
 	strb r2, [r0]
 	bl sub_080A2BE8
 	bl sub_080A2E3C
@@ -28959,7 +28959,7 @@ sub_0809DEF0:
 _0809DF28:
 	.word gGameState
 _0809DF2C:
-	.word 0x030010C4
+	.word gLanguage
 
 	thumb_func_start sub_0809DF30
 sub_0809DF30:
@@ -32945,12 +32945,12 @@ _0809FF7C:
 	.word gNextGameMode
 _0809FF80:
 	adds r0, r4, #0
-	bl sub_0809D5C4
+	bl IsFrontendRoom
 	cmp r0, #0
 	beq _0809FF9E
 _0809FF8A:
 	adds r0, r4, #0
-	bl sub_0809D59C
+	bl FindFrontendScreenByRoom
 	ldr r1, _0809FFA8 @ =gGameState
 	movs r2, #0x87
 	lsls r2, r2, #1

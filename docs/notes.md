@@ -434,6 +434,25 @@ Side findings from running the prototype:
     | `+0x59` | 14 | `+0x80` | **level status**, 2 bits x 55 levels (`55 55 ... 15` on a new game) [emulator] |
     | `+0x67`, `+0x70` | 9 + 8 | `+0x164`, `+0x1A4` | ? |
 
+  * **Global block fields** (`GlobalSave_Pack`, US `0x080A5F74`; `gs` = `gGameState`):
+
+    | global | size | source | meaning |
+    |--------|------|--------|---------|
+    | `+0x00` | 4 | n/a | signature `"G315"` |
+    | `+0x06` | 2 | n/a | checksum |
+    | `+0x08` | 1 | `gLanguage` (`0x0300101C`) | **language** (text bank index; EU 0-4) |
+    | `+0x09` | 3 | `gs+0x10` | ? |
+    | `+0x0C`, `+0x0E` | 2 + 2 | `gs+0x216`, `gs+0x218` | probably **music / SFX volume** (0x100 by default) [tentative] |
+    | `+0x10` | 1 | `gs+0xC9` | ? (cleared with the language by the defaults routine) |
+    | `+0x11` / `+0x2C` | 9 x 3 / 9 x 1 | `gs+0x140` / `gs+0x15B` | 9 records: 3-letter name + value. 9 matches the nine Cranky's Dojo rooms [tentative] |
+    | `+0x35` / `+0x4D` | 8 x 3 / 8 x 1 | `0x030005C4` / `0x030005DC` | 8 records: name + value. 8 matches Swanky's World 1-8 [tentative] |
+    | `+0x55` | 4 x 3 | `0x03000600` | 4 names. 4 matches Funky's four challenges [tentative] |
+    | `+0x61`-`+0x63` | 3 x 1 | `gs+0x1CC/0x1D0/0x1D4` | ? |
+    | `+0x64` | 4 | `gs+0x1D8` | ? (perhaps Brash's Riverside Race record) |
+    | `+0x68` / `+0x78` / `+0x82` | 5 x 3 / 5 x u16 / 5 x 1 | `gs+0x1EC` (stride 4) / `gs+0x200` / `gs+0x20A` | 5-entry high-score table (name, score, extra) |
+
+    `GlobalState_SetDefaults` (US `0x080A3B94`) sets the language to 0, both volumes to 0x100 and `gs+0xC9` to 0.
+
     Method for the counters: write a value into the field from a world-map save state, open the pause screen, and
     diff against an unmodified run. Fields that do not show on the pause screen (lives, the `?` rows) still need
     in-level tests.
@@ -506,55 +525,159 @@ Side findings from running the prototype:
   * **Corrections from emulator checks:** class 184 is the "No Nibbla" sign, not the friendly Nibbla. The Nid is
     123/124, not 52 (52 is still unidentified).
 
+## Frontend screens (game mode 0)
+
+`EnterFrontend` runs every menu-like screen from one table, `gFrontendScreens` (US `0x080E213C`, EU `0x080E3304`,
+JP `0x080E3780`, prototype `0x080E0324`). Records are 28 bytes:
+
+| offset | meaning |
+|--------|---------|
+| `+0x00` | u16 level-table room drawn as the background (`FrontendScreen_GetRoom`) |
+| `+0x02` | u16 ? (0xFF, 0xBE or 0x96; the low byte is copied to `gFrontend+4`) |
+| `+0x04` | u32 flags (0, 1 or 0x101) |
+| `+0x08` | Init: called once by `Frontend_EnterScreen` |
+| `+0x0C` | Draw: called every frame in all phases |
+| `+0x10` | Update: called only while the screen is active (input handling) |
+| `+0x14` | VBlank: installed as IRQ slot 0 with `SetIrqHandler` |
+| `+0x18` | Exit: called by `Frontend_ExitScreen` |
+
+The requested screen index is `gGameState+0x10E`. `gFrontend` (`0x03001234`, pointer) holds the active record at
+`+0x18`, the phase at `+0x1C` (1 fade in, 2 active, 3 fade out), the next game mode at `+0x20` and its room at `+0x2C`.
+Screens were identified by forcing each index in the emulator: break on `FrontendScreen_GetRoom` (US `0x080A2C58`)
+during boot and replace r0 and `gGameState+0x10E`.
+
+| # (US) | room | screen |
+|--------|------|--------|
+| 0 | Warning Page | Health and Safety warning (not in the prototype) |
+| 1 | Diddymask Frontend | Nintendo/Rare logos through the diving mask |
+| 2 | Title Screen | title ("PRESS START") |
+| 3 | FRONTEND | main menu: Main Game / Extras |
+| 4 | FRONTEND | Extras: Funky's Rentals / Swanky's Dash / Cranky's Dojo (prototype: "Funky's Challenge") |
+| 5, 6 | FRONTEND | Select Save Slot (with Erase / Copy / Options) |
+| 7 | FRONTEND | slot to erase [tentative; black when forced] |
+| 8 | FRONTEND | "Are you sure you want to erase this saved game?" |
+| 9 | FRONTEND | slot to copy [tentative; black when forced] |
+| 10 | FRONTEND | copy result ("Copy failed!" / "Game copied!") |
+| 11 | FRONTEND | erase all save data confirmation |
+| 12 | FRONTEND | Single Player / Two-Player Team |
+| 13, 15 | FRONTEND | text entry: ENTER NAME (13) and ENTER CHEAT (15) share one set of callbacks |
+| 14 | FRONTEND | Options: Music Volume / SFX Volume / Cheats (EU: also cycles the language with Left/Right) |
+| 16 | FRONTEND | save result ("Save successful.") |
+| 17 | none (`0xFFFF`) | empty stub callbacks; crashes when forced |
+| 18 | FRONTEND | Music Player (track names from text string 19) |
+| 19 | Game Over Page | "Do you want to save?" after a game over |
+| 20-38 | each hut room | Brothers Bear huts, Funky, Cranky, Wrinkly, Swanky, Banana Queen (one shared set of callbacks) |
+| 39 | SAVE PAGE | pause screen: Save Game / Return to Game / Quit Game, with the collectibles grid |
+| 40 | Game Over Page | GAME OVER |
+| 41, 42, 43 | Cranky menu background | Cranky's Dojo: course select (9 worlds), record name entry, save result |
+| 44, 45, 46 | funky backdrop | Funky's Rentals: Challenge 1-4 select, record name entry, save result |
+| 47, 48, 49 | Swanky Backdrop | Swanky's Dash: world select (8 worlds), record name entry, save result |
+| 50 | SPRITE GRID | **debug animation tester** (see below) |
+
+* The minigame record tables in the global save (9 / 8 / 4 entries) match the Dojo's 9 courses, Swanky's 8 worlds and
+  Funky's 4 challenges.
+* **Regional difference:** US screen 49 (Swanky's save message) uses room 201 "Swanky Kong" as its background; EU and JP
+  use room 231 "Swanky Backdrop" like screens 47-48.
+* **Prototype:** 49 screens. It has no warning screen and no separate save-result screen (US 16). Its Dojo/Funky/Swanky
+  save messages reuse the game-over save prompt's callbacks, and its Swanky save message uses room 199 "Cranky Interior".
+  The Extras menu says "Funky's Challenge" instead of "Funky's Rentals".
+
+### SPRITE GRID: leftover animation tester
+
+Screen 50 uses room 0 ("SPRITE GRID", music 0). It is not reached by any menu. It draws a cyan grid with two copies of a
+sprite from animation bank 0x139. `SpriteGrid_Update` reads the keys:
+
+| keys | action |
+|------|--------|
+| A / B | next / previous step (0-256) |
+| Up / Down | change the animation for that step (wraps at the bank's animation count) |
+| Left / Right | change the frame for that step (wraps at that animation's frame count) |
+| Start | toggle playback of the built sequence (`+0x274`) |
+
+`GetAnimBank` (US `0x08009A48`) returns animation bank N (archive type 1), unpacked through the cache if compressed;
+byte +2 is the number of animations and the first byte of each animation is its frame count. The tester is still in all
+four versions (prototype screen 48).
+
 ## Text
 
-* All game text lives in archive **type 8**. `GetText(id)` (US `0x08002E60`) serves ids < 10000 from entry 0 and
-  ids >= 10000 from entry 1 (id - 10000). Entry counts: US 2, EU 6 (five languages + secondary), JP 2, prototype 2.
-* Bank format (US entry 0 at `0x08692170`): `u32 group count` (6), then `{u16 first id, u16 last id, u32 offset}`
-  per group. Each group has a table of u16 string offsets, followed by the text.
-  US groups: ids 0-4, 5-23, 24-30, 31-37, 38, 39-453 (454 strings).
-* Group 2 (ids 5-23: "Press START to continue.", the bonus prompts "BASH THE BADDIES!" etc., the save questions)
-  is plain ASCII; `\n` separates lines. The other groups look compressed; the format is still to be decoded.
-* `gTextCache` (`0x03000DC0`) keeps up to 4 loaded groups. `TextCache_Reset` runs every frame in `GameLoop`.
+* All game text lives in archive **type 8**. `GetText(id)` (US `0x08002E60`) serves ids < 10000 from the language
+  bank and ids >= 10000 from the last entry (index id - 10000). Entry counts: US 2, EU 6 (English, French,
+  Spanish, Italian, German + secondary), JP 2, prototype 2. The language bank is chosen by the byte
+  `gLanguage` (`0x0300101C`).
+* Bank format (decoded by `tools/text.py`; US entry 0 at `0x08692170`):
+  * `u32 group_count`;
+  * `group_count x {u16 first_id, u16 last_id, u32 offset}`; offsets are relative to the index table that follows;
+  * `u16 index[]`: one entry per string id (counted from the bank's first id), giving offset/4 of the string record
+    inside its *unpacked* group;
+  * the groups, each a normal archive blob (compression header + data, any method from `decompress.py`).
+* String record: `u32` flags, then the NUL-terminated text. Flag 0x100 is set on message and dialogue text
+  (US 392 strings) and clear on labels, menu items and lists (62). JP sets 0x2000 on every string (16-bit text).
+  `\n` breaks lines; `\x0C` starts a new dialogue page; `XXXXX` is replaced by the player's name and `XX`/`YY`
+  by numbers.
+* `TextCache_LoadGroup` (`0x08002C94`) unpacks a group into `gTextCache` (`0x03000DC0`, up to 4 groups).
+  `TextCache_Reset` runs every frame in `GameLoop`.
+* US bank 0: 454 strings in groups 0-4, 5-23, 24-30, 31-37, 38, 39-453. EU banks have 456 each.
+  The prototype's bank 0 has 446; its secondary bank splits the credits into two strings (10000, 10001).
+* String 19 is the Music Player track list; it gives the official song names (see below).
+* JP text decodes structurally but uses a 16-bit encoding that still needs the font's character map.
+
+### Credits differences (secondary bank, string 10000)
+
+| | prototype | US/JP | EU |
+|-|-----------|-------|----|
+| sprites | Keri Wood | Keri Gunn | Keri Gunn |
+| design heading | DESIGN | GAME DESIGN | GAME DESIGN |
+| manual credit | Leigh Loveday | (none) | (none) |
+| original DKC3 team | initials only | initials only | full names, adds Mark Wilson |
+| NCL / NOA names | initials, different people (e.g. K. Nakamichi translation) | full names (Norihide Sasaki translation) | as US |
+| localization | (none) | (none) | "EUROPEAN LOCALIZATION" block (German, French, Spanish, Italian translators) |
+| producer | S. Miyamoto | Kensuke Tanabe | Kensuke Tanabe |
+| copyright line | "(c) 1996, 2005" | "(c) 1996-2005" | "(c) 1996-2005" |
+
+The EU music credit reads "MUSIC SCORE & SE" where US has "& SOUND".
 
 ## Music track names
 
-Song indices (level record `+0x38`) matched to track names via the levels that use them.
-"=" means the level groups line up exactly with known track usage. "?" means unconfirmed.
+Official names come from the Music Player list (text string 19, retail only). The index is the song number used by
+the level record `+0x38`. EU English names song 10 "Jungle Ambience" instead of "Banana Queen".
 
-| # | track | used by (record names) |
-|---|-------|------------------------|
+| # | name | used by (record names) |
+|---|------|------------------------|
 | 0 | Stilt Village | Lakeside Limbo, Tidal Trouble, Kreeping Klasps, Stormy Seas, SPRITE GRID, Trev's Test Level, WORLDMAP PAUSE, FRONTEND, End Sequence |
 | 1 | Mill Fever | Doorstop Dash, Murky Mill, Squeals on Wheels |
-| 2 | world map theme (name ?) | all 10 map screens |
-| 3 | intro tune | Diddymask Frontend (diving-mask intro) |
-| 4 | title theme (arrangement of DKC's "Aquatic Ambience", per reports) | Title Screen |
+| 2 | Northern Kremisphere | all 10 map screens |
+| 3 | Intro Tune 1 | Diddymask Frontend (diving-mask intro) |
+| 4 | Intro Tune 2 | Title Screen (arranges DKC's "Aquatic Ambience", per reports) |
 | 5 | Frosty Frolics | Skidda's Row, Lemguin Lunge |
 | 6 | Bonus Time | every BR (bonus room) |
+| 7 | Bonus Lose | (code: failed bonus) |
 | 8 | Boss Boogie | Belcha, Squirt, KAOS, Bleak, Barbos, Kastle Kaos, Knautilus |
-| 9 | Brothers Bear theme (also Funky, Wrinkly, Swanky, Banana Queen) | all bear huts, Funky hut, Wrinkly, Swanky |
-| 10 | "Banana Queen" (US sound test) / "Jungle Ambience" (EU sound test) | Stampede Sprint (start) |
+| 9 | Brothers Bear | all bear huts, Funky hut, Wrinkly, Swanky |
+| 10 | Banana Queen (EU: Jungle Ambience) | Stampede Sprint (start) |
 | 11 | Treetop Tumble | Barrel Shield Bust-Up, Springin' Spiders, Ripsaw Rage, Sunken Spruce, Swoopy Salvo |
-| 12 | River Ambience / Enchanted Riverbank | Riverside Race, Bobbing Barrel Brawl, Lightning Lookout |
+| 12 | Enchanted River | Riverside Race, Bobbing Barrel Brawl, Lightning Lookout |
 | 13 | Water World | Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish |
-| 14 | Arich boss theme | Arich's Ambush, Kroctopus Krush |
-| 17 | Cascade Capers | Rocket Barrel Ride, Tracker Barrel Trek, Barrel Drop Bounce |
+| 14 | Arich Boss | Arich's Ambush, Kroctopus Krush |
+| 15 | Win Level | (code: level clear) |
+| 16 | Win Bonus | (code: bonus won) |
+| 17 | Waterfall | Rocket Barrel Ride, Tracker Barrel Trek, Barrel Drop Bounce |
 | 18 | Nuts and Bolts | Fire-Ball Frenzy, Blazing Bazukas, Krack Shot Kroc |
 | 19 | Pokey Pipes | Low-G Labyrinth, Dingy Drainpipe, Poisonous Pipeline |
 | 20 | Cavern Caprice | Buzzer Barrage, Pot Hole Panic, Creepy Caverns, Tyrant Twin Tussle, the four "Exit ..." rooms |
 | 21 | Jangle Bells | Demolition Drainpipe, Tearaway Toboggan, Surf's Up, Rocket Rush, Swankys World 1-8 |
 | 22 | Rockface Rumble | Krevice Kreepers, Cliffside Blast, Kong-Fused Cliffs, Ropey Rumpus, Criss Kross Cliffs |
 | 23 | Jungle Jitter | Konveyor Rope Klash, Koindozer Klamber |
-| 24 | secret-cave theme (name ?) | all "Cave ..." rooms, WHIRLPOOL WRECK |
-| 25 | Cranky interior | Cranky Interior |
-| 27 | Cranky's Dojo theme | Cranky's Dojo 1-9 |
-| 28 | Funky minigame theme | Cobra Track 0-4, DK Hut for intro |
-| 29 | game over (arrangement of the arcade Donkey Kong "Opening", per reports) | Game Over Page |
-| 30 | credits | CREDITS, HEROPAGE 1-3 |
+| 24 | Crystal Chasm | all "Cave ..." rooms, WHIRLPOOL WRECK |
+| 25 | Cranky's Dojo | Cranky Interior |
+| 26 | Chase | (code: chase sequences) |
+| 27 | Cranky's Dojo 2 | Cranky's Dojo 1-9 |
+| 28 | Funky's Game | Cobra Track 0-4, DK Hut for intro |
+| 29 | Game Over | Game Over Page (arranges the arcade Donkey Kong "Opening", per reports) |
+| 30 | Credits | CREDITS, HEROPAGE 1-3 |
 
-Songs 7, 15, 16 and 26 are not referenced by any level record. They are presumably played by code
-(e.g. a chase theme for Stampede Sprint, boss variants), or unused.
-The prototype has one more song (its #13 was cut), so its indices from 14 upward are one higher.
+Songs 7, 15, 16 and 26 are not referenced by any level record; their names show they are started by code.
+The prototype has no Music Player list. It has one more song (its #13 was cut), so its indices from 14 upward are
+one higher.
 
 ## Regional differences
 
@@ -580,6 +703,10 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
   Spanish and Italian; US English only; JP mostly Japanese.
 * Data [ROM]: JP inserts two extra BG tile sets (type 4, +2 shift); EU has 4 extra Warning Page records and localised BG
   graphics for the world maps, Cobra Track 0 and Blunder Bear.
+* Swanky's Dash save message [ROM]: US frontend screen 49 uses the "Swanky Kong" hut room as its background; EU/JP
+  use "Swanky Backdrop" (see "Frontend screens").
+* Credits [ROM, text bank]: EU names the original DKC3 team in full and adds Mark Wilson and a European localization
+  block. Its music credit reads "MUSIC SCORE & SE" (US: "& SOUND"). See "Credits differences" under Text.
 * Serials: AGB-BDQE-USA, AGB-BDQP-EUR, AGB-BDQJ-JPN; an Australian AGB-BDQU also exists [reported, no dump].
 * Release dates [reported]: 3 Nov 2005 (NA), 4 Nov 2005 (EU), 7 Nov 2005 (AU), 1 Dec 2005 (JP).
 
@@ -589,6 +716,8 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
   * Both can be reached by forcing a level number into `0x03000050` (32-bit, US) and then picking any stage.
     Use value 0 for SPRITE GRID and 1 for Trev's Test Level.
   * SPRITE GRID: no pause menu; you can only move two ski-lift sprites around, with Stilt Village playing (song 0 [ROM]).
+    [ROM, emulator] It is frontend screen 50, an **animation tester**: A/B pick a step, Up/Down the animation,
+    Left/Right the frame, Start plays the sequence (see "Frontend screens").
   * Trev's Test Level: enter a bonus game first; when it ends, you land in a test map that shows only a broken background.
   * "Trev" is presumably programmer Trevor Attwood.
 * **Unused Funky minigame = Cobra Track 4 (record 235)** [ROM]:
@@ -624,9 +753,9 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
 Reported for the 2005-05-06 build (cartridge labelled v0.6). Items marked [ROM] are confirmed here.
 
 * Boot and title:
-  * No health/safety screen [ROM: record 206 is "NOT USED"].
+  * No health/safety screen [ROM: record 206 is "NOT USED" and the frontend screen table has no warning screen].
   * Title opens with an iris instead of a fade.
-  * The copyright years are separated by a comma, not a dash.
+  * The copyright years are separated by a comma, not a dash [ROM: credits text "(c) 1996, 2005"].
   * Main Game / Extras are unlocked from the start.
   * No cheats [ROM: no cheat strings].
 * Text and UI:
@@ -647,11 +776,13 @@ Reported for the 2005-05-06 build (cartridge labelled v0.6). Items marked [ROM] 
   * You can't swim down Kaos Kore's waterfall.
   * Barbos' Barrier and Kroctopus Krush are marked with banana peels.
 * Funky:
-  * The Extras menu lists "Funky's Challenge".
+  * The Extras menu lists "Funky's Challenge" [ROM, emulator: forced frontend screen 3].
   * Challenges 2 and 3 are swapped.
   * Challenge 4 (Race) crashes, so Funky's Banana Bird can't be obtained.
   * No minigame music or sound effects: the Brothers Bear theme continues instead.
   * Bullets are white.
+* Credits [ROM, text bank]: "Keri Wood" for sprites (retail: Keri Gunn), a "MANUAL Leigh Loveday" credit, short initials
+  for the NCL/NOA staff, a different NCL translator (K. Nakamichi) and "PRODUCER S. Miyamoto" (retail: Kensuke Tanabe).
 * Cranky's Dojo gives bigger rewards. Swanky's Dash: Dixie is faster.
 * Levels:
   * Fire-Ball Frenzy: the Karbines lag behind their platform.

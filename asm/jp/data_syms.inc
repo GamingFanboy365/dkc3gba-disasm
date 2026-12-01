@@ -22,17 +22,21 @@
 	.set gCamera, 0x030006A0
 	.set gGamePaused, 0x030008A0
 	.set gActorFreeze, 0x030008B0
+	.set gTextCache, 0x03000DC0
 	.set gCollisionList, 0x03000E5C
 	.set gSaveManager, 0x03000EC0
 	.set gGlobalSave, 0x03000EDC
 	.set gCurrentSaveSlot, 0x03000F64
+	.set gLanguage, 0x0300101C
 	.set gVBlankCallback, 0x03001184
+	.set gFrontend, 0x03001234
 	.set gCurrentSong, 0x030012A0
 	.set gSongRequest, 0x03001464
 	.set gSfxHandles, 0x030023D0
 	.set gSfxTimers, 0x03002430
 	.set gSfxChannels, 0x03003C60
 	.set gEepromType, 0x03003D38
+	.set gFrontendScreens, 0x080E3780
 	.set gEepromType4K, 0x080E4F1C
 	.set gEepromType64K, 0x080E4F28
 	.set gResourceDirectory, 0x080E5050

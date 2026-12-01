@@ -1170,7 +1170,7 @@ sub_08090924:
 	movs r1, #0x1a
 	ldrsh r0, [r5, r1]
 	ldrb r1, [r5, #4]
-	bl sub_08009F58
+	bl AnimBank_GetFrameCount
 	cmp r4, r0
 	ble _0809094E
 	ldr r0, [r5, #0x28]
@@ -3410,7 +3410,7 @@ sub_08091AF0:
 	ldr r4, [r0, #0x34]
 	movs r0, #0xb5
 	movs r1, #0
-	bl sub_08009F58
+	bl AnimBank_GetFrameCount
 	subs r0, #1
 	movs r1, #0x80
 	lsls r1, r1, #1
@@ -9873,7 +9873,7 @@ _08094C80:
 	ldrsh r4, [r5, r0]
 	ldrb r1, [r5, #4]
 	movs r0, #0x9f
-	bl sub_08009F58
+	bl AnimBank_GetFrameCount
 	lsls r0, r0, #8
 	subs r0, #1
 	cmp r4, r0
@@ -11943,7 +11943,7 @@ EnterSwankysDash:
 	str r4, [r0]
 	ldr r1, _08095D00 @ =0x08095D29
 	movs r0, #0
-	bl sub_08000474
+	bl SetIrqHandler
 	ldr r0, _08095D04 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -12024,7 +12024,7 @@ _08095CC8:
 	bl sub_08095D14
 	ldr r1, _08095D10 @ =0x08000359
 	movs r0, #0
-	bl sub_08000474
+	bl SetIrqHandler
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -24860,7 +24860,7 @@ _0809BEA4:
 _0809BEA6:
 	movs r0, #0xcc
 	movs r1, #0
-	bl sub_08009F58
+	bl AnimBank_GetFrameCount
 	lsls r0, r0, #8
 	bl RandomBelow
 	ldr r1, [r4, #0x1c]

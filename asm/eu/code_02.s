@@ -20700,7 +20700,7 @@ sub_0802A208:
 	strb r4, [r0, #4]
 	movs r0, #0xf3
 	movs r1, #0
-	bl sub_0800A164
+	bl AnimBank_GetFrameCount
 	ldr r1, [r5, #0x1c]
 	subs r0, #1
 	lsls r0, r0, #8
@@ -28552,7 +28552,7 @@ sub_0802DE94:
 	bne _0802DEB6
 	ldr r1, _0802DF24 @ =0x08000401
 	movs r0, #2
-	bl sub_08000474
+	bl SetIrqHandler
 _0802DEB6:
 	movs r0, #1
 	bl sub_08015010
@@ -28881,7 +28881,7 @@ sub_0802E10C:
 	strh r0, [r1]
 	ldr r1, _0802E148 @ =0x080003B5
 	movs r0, #2
-	bl sub_08000474
+	bl SetIrqHandler
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x2E13A, 0x2

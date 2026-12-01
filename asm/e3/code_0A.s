@@ -49,7 +49,7 @@ sub_080A004C:
 	bl AdvanceFrame
 	bl sub_08008FC0
 	bl SaveSlot_Pack
-	bl sub_08009324
+	bl WriteCurrentSaveSlot
 	adds r4, r0, #0
 	bl sub_080A0088
 	movs r0, #0
@@ -104,7 +104,7 @@ GlobalSave_Pack:
 	sub sp, #4
 	bl GetGlobalSave
 	adds r6, r0, #0
-	ldr r0, _080A01D8 @ =0x030010C4
+	ldr r0, _080A01D8 @ =gLanguage
 	ldrb r0, [r0]
 	strb r0, [r6, #8]
 	ldr r3, _080A01DC @ =0x03000560
@@ -227,7 +227,7 @@ _080A01A6:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA01D6, 0x2
 _080A01D8:
-	.word 0x030010C4
+	.word gLanguage
 _080A01DC:
 	.word 0x03000560
 _080A01E0:
@@ -247,7 +247,7 @@ GlobalSave_Unpack:
 	sub sp, #4
 	bl GetGlobalSave
 	adds r6, r0, #0
-	ldr r1, _080A02FC @ =0x030010C4
+	ldr r1, _080A02FC @ =gLanguage
 	ldrb r0, [r6, #8]
 	strb r0, [r1]
 	ldr r3, _080A0300 @ =0x03000560
@@ -376,7 +376,7 @@ _080A02C4:
 	pop {r0}
 	bx r0
 _080A02FC:
-	.word 0x030010C4
+	.word gLanguage
 _080A0300:
 	.word 0x03000560
 _080A0304:
@@ -2568,7 +2568,7 @@ sub_080A1444:
 	bhi _080A145C
 	cmp r0, #1
 	bhs _080A1464
-	bl sub_0809D57C
+	bl Frontend_IsLeaving
 	b _080A146E
 _080A1458:
 	.word 0x030004B8
@@ -9940,7 +9940,7 @@ _080A4C8A:
 	ble _080A4C8A
 	movs r0, #0x19
 	movs r1, #0
-	bl sub_08009EAC
+	bl AnimBank_GetFrameCount
 	adds r4, r0, #0
 	subs r4, #1
 	lsls r4, r4, #8
@@ -11713,7 +11713,7 @@ _080A5A6C:
 	.word 0x0300136C
 _080A5A70:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 	bl sub_080A6054
@@ -15114,7 +15114,7 @@ sub_080A7700:
 	cmp r0, r4
 	beq _080A7712
 	adds r0, r4, #0
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 _080A7712:
 	pop {r4}
 	pop {r0}
@@ -15144,8 +15144,8 @@ SndArm_StartChannel:
 	bx lr
 	.incbin "baserom_e3.gba", 0xA7768, 0x14C4
 
-	thumb_func_start sub_080A8C2C
-sub_080A8C2C:
+	thumb_func_start Snd_RequestSong
+Snd_RequestSong:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb

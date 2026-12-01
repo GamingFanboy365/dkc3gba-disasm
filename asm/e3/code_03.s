@@ -10678,7 +10678,7 @@ sub_080352A8:
 	beq _080352CC
 	bl sub_080A6090
 	movs r0, #0x11
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _080352CC:
@@ -21435,7 +21435,7 @@ _0803AB28:
 	.word 0x0300039C
 _0803AB2C:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _0803AB3A:
@@ -21777,7 +21777,7 @@ _0803ADD8:
 	.word 0x0300039C
 _0803ADDC:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _0803ADEA:
@@ -22058,7 +22058,7 @@ _0803B014:
 	.word 0x0300039C
 _0803B018:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _0803B026:
@@ -28486,7 +28486,7 @@ _0803DFB4:
 	.word 0x0300039C
 _0803DFB8:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _0803DFC6:

@@ -502,7 +502,7 @@ _080403B4:
 	.word 0x0300039C
 _080403B8:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _080403C6:
@@ -18557,7 +18557,7 @@ _08048B7C:
 	.word 0x0300039C
 _08048B80:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _08048B8E:
@@ -18905,7 +18905,7 @@ _08048E38:
 	.word 0x0300039C
 _08048E3C:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _08048E4A:
@@ -19196,7 +19196,7 @@ _08049088:
 	.word 0x0300039C
 _0804908C:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _0804909A:
@@ -24081,7 +24081,7 @@ _0804B4AC:
 	.word 0x0300039C
 _0804B4B0:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _0804B4BE:
@@ -28919,7 +28919,7 @@ _0804D998:
 	.word 0x0300039C
 _0804D99C:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 _0804D9AA:

@@ -11253,7 +11253,7 @@ _08055432:
 	bl sub_08083DB8
 _08055444:
 	movs r0, #0x10
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 _0805544A:
 	adds r5, r4, #0
 	adds r5, #0xa8
@@ -22933,7 +22933,7 @@ _0805B000:
 	.word gGameState
 _0805B004:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 	ldr r1, _0805B044 @ =0x0300092C
@@ -31408,7 +31408,7 @@ _0805EEA8:
 	.word gGameState
 _0805EEAC:
 	movs r0, #7
-	bl sub_080A8C2C
+	bl Snd_RequestSong
 	bl sub_08083180
 	bl sub_080A9268
 	ldr r1, _0805EEEC @ =0x0300092C

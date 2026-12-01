@@ -311,6 +311,48 @@ def port_classes(src, dst):
     print("%s -> %s: %d actor callbacks added via gActorClasses" % (src, dst, len(added)))
 
 
+def screen_table(ver):
+    """gFrontendScreens: (offset, records) from the data symbol, or None."""
+    for a, n, _ in read_syms(ver):
+        if n == "gFrontendScreens":
+            d, off, i = load(ver), a - ROM_BASE, 0
+            while all(ROM_BASE <= u32(d, off + 28 * i + k) < ROM_BASE + 0x100000 for k in range(8, 28, 4)):
+                i += 1
+            return off, i
+    return None
+
+
+def port_screens(src, dst):
+    """Port frontend screen callbacks (Init/Draw/Update/VBlank/Exit) through gFrontendScreens.
+    Records are aligned on their room ids (difflib), since the prototype lacks some screens."""
+    import difflib
+    ts, td = screen_table(src), screen_table(dst)
+    if not ts or not td:
+        print("%s -> %s: gFrontendScreens not named in both, skipped" % (src, dst))
+        return
+    ds, dd = load(src), load(dst)
+    rs = [u32(ds, ts[0] + 28 * i) & 0xFFFF for i in range(ts[1])]
+    rd = [u32(dd, td[0] + 28 * i) & 0xFFFF for i in range(td[1])]
+    s_syms = {a: (n, c) for a, n, c in read_syms(src)}
+    d_syms = read_syms(dst)
+    have_n = {n for _, n, _ in d_syms}
+    have_a = {a for a, _, _ in d_syms}
+    added = []
+    for blk in difflib.SequenceMatcher(None, rs, rd, autojunk=False).get_matching_blocks():
+        for j in range(blk.size):
+            i_s, i_d = blk.a + j, blk.b + j
+            for k in range(8, 28, 4):
+                fs = u32(ds, ts[0] + 28 * i_s + k) & ~1
+                fd = u32(dd, td[0] + 28 * i_d + k) & ~1
+                if fs in s_syms and s_syms[fs][0] not in have_n and fd not in have_a:
+                    added.append((fd, s_syms[fs][0], s_syms[fs][1]))
+                    have_n.add(s_syms[fs][0])
+                    have_a.add(fd)
+    write_syms(dst, d_syms + added, "# %s symbols, ported from %s by tools/symbols.py (edit freely).\n"
+               "# Format: <address> <name> [; comment]\n" % (LABELS[dst], src))
+    print("%s -> %s: %d screen callbacks added via gFrontendScreens" % (src, dst, len(added)))
+
+
 def progress():
     """Code decoded: share of the code area the generated asm decodes as instructions/literals
     (asm/<ver>/stats.json). Functions named: symbols/<ver>.sym out of all functions gen_asm found."""
@@ -345,6 +387,7 @@ if __name__ == "__main__":
         port(sys.argv[2], sys.argv[3])
         propagate(sys.argv[2], sys.argv[3])
         port_classes(sys.argv[2], sys.argv[3])
+        port_screens(sys.argv[2], sys.argv[3])
         port_data(sys.argv[2], sys.argv[3])
     elif len(sys.argv) >= 2 and sys.argv[1] == "progress":
         progress()

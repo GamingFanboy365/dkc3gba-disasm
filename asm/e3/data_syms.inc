@@ -19,16 +19,20 @@
 	.set gLoadedAnimBankCount, 0x03000754
 	.set gGamePaused, 0x03000930
 	.set gActorFreeze, 0x03000940
+	.set gTextCache, 0x03000E50
 	.set gCollisionList, 0x03000EEC
 	.set gSaveManager, 0x03000F50
 	.set gGlobalSave, 0x03000F6C
 	.set gCurrentSaveSlot, 0x03000FE4
+	.set gLanguage, 0x030010C4
 	.set gVBlankCallback, 0x03001274
+	.set gFrontend, 0x0300131C
 	.set gCurrentSong, 0x03001390
 	.set gSfxHandles, 0x030027A0
 	.set gSfxTimers, 0x03002800
 	.set gSfxChannels, 0x03004310
 	.set gEepromType, 0x03004410
+	.set gFrontendScreens, 0x080E0324
 	.set gEepromType4K, 0x080E1AE8
 	.set gEepromType64K, 0x080E1AF4
 	.set gResourceDirectory, 0x080E1E38

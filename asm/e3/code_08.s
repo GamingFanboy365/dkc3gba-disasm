@@ -15698,8 +15698,8 @@ _08087C10:
 _08087C14:
 	.word gGameState
 
-	thumb_func_start sub_08087C18
-sub_08087C18:
+	thumb_func_start PauseScreen_Init
+PauseScreen_Init:
 	push {r4, lr}
 	movs r0, #0xba
 	lsls r0, r0, #1
@@ -15756,8 +15756,8 @@ _08087CA4:
 _08087CA8:
 	.word gCurrentRoom
 
-	thumb_func_start sub_08087CAC
-sub_08087CAC:
+	thumb_func_start PauseScreen_Update
+PauseScreen_Update:
 	push {r4, r5, r6, lr}
 	bl sub_0809D654
 	adds r5, r0, #0
@@ -15891,8 +15891,8 @@ _08087DA4:
 	bx r0
 	.incbin "baserom_e3.gba", 0x87DAA, 0x2
 
-	thumb_func_start sub_08087DAC
-sub_08087DAC:
+	thumb_func_start PauseScreen_Draw
+PauseScreen_Draw:
 	push {r4, lr}
 	bl sub_0809D654
 	adds r4, r0, #0
@@ -15904,14 +15904,19 @@ sub_08087DAC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08087DC8
-sub_08087DC8:
+	thumb_func_start PauseScreen_VBlank
+PauseScreen_VBlank:
 	push {lr}
 	bl sub_0809D654
-	bl sub_08000488
+	bl IrqVBlank
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87DD6, 0x6
+	.incbin "baserom_e3.gba", 0x87DD6, 0x2
+
+	thumb_func_start PauseScreen_Exit
+PauseScreen_Exit:
+	bx lr
+	.incbin "baserom_e3.gba", 0x87DDA, 0x2
 
 	thumb_func_start sub_08087DDC
 sub_08087DDC:
@@ -20936,7 +20941,7 @@ _0808A528:
 _0808A52C:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_0809D5C4
+	bl IsFrontendRoom
 	cmp r0, #0
 	beq _0808A53C
 	movs r0, #6
@@ -25733,7 +25738,7 @@ sub_0808CCD4:
 	movs r1, #0x1a
 	ldrsh r0, [r5, r1]
 	ldrb r1, [r5, #4]
-	bl sub_08009EAC
+	bl AnimBank_GetFrameCount
 	cmp r4, r0
 	ble _0808CCFE
 	ldr r0, [r5, #0x28]
@@ -27687,7 +27692,7 @@ sub_0808DC68:
 	ldr r6, [r0, #0x34]
 	movs r0, #0xbe
 	movs r1, #0
-	bl sub_08009EAC
+	bl AnimBank_GetFrameCount
 	adds r4, r0, #0
 	bl sub_0808F3BC
 	subs r4, #1

@@ -23,11 +23,14 @@
 030006A0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
+03000DC0 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
 03000E5C gCollisionList                  ; data. registered collision nodes
 03000EC0 gSaveManager                    ; data. slot status words; +0x10 pointers to the 3 loaded slots
 03000EDC gGlobalSave                     ; data. 0x88-byte global save (in-RAM copy)
 03000F64 gCurrentSaveSlot                ; data. 0x78-byte slot being played (+0x7C = slot index)
+0300101C gLanguage                       ; data. text bank index (EU 0-4: English, French, Spanish, Italian, German); saved in the global block +8
 03001184 gVBlankCallback                 ; data
+03001234 gFrontend                       ; data. pointer to the frontend state
 030012A0 gCurrentSong                    ; data
 03001464 gSongRequest                    ; data
 030023D0 gSfxHandles                     ; data. per-channel handle
@@ -47,6 +50,7 @@
 080003B4 IrqVCount                       ; IRQ table slot 2
 0800046C IrqDma1                         ; IRQ table slot 9 (sound DMA)
 08000470 IrqDummy                        ; default handler for unused slots
+08000474 SetIrqHandler                   ; (slot, fn) with IME off
 08001BE4 StrLen                          
 08001BFC CharIsLower                     ; 'a'-'z' or accented lowercase (> 0xDC)
 08001C20 CharIsUpper                     ; 'A'-'Z' or accented uppercase (0xC0-0xDC)
@@ -149,6 +153,9 @@
 08009730 SaveWriteBlocks                 ; (buf, size, first 8-byte block) via EEPROMWrite1_check
 080097A8 SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
 08009BCC GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
+08009C54 GetAnimBank                     ; (bank) -> animation bank (archive type 1), unpacked through the cache if compressed
+0800A164 AnimBank_GetFrameCount          ; (bank, anim) -> first byte of the animation
+0800A180 AnimBank_GetAnimCount           ; (bank) -> byte +2
 0800BDB0 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
 0800BDF8 AnimBank_IsLoaded               
 0800BE38 AnimBank_Load                   ; load if not already in gLoadedAnimBanks
@@ -358,6 +365,146 @@
 0807704C Buzz81_Init                     ; class 81 [emu]
 080770E8 Buzz78_Init                     ; class 78 [emu]
 08077154 Buzz79_Init                     ; class 79 [emu]
+08077484 SaveResult_Init                 ; frontend screen 16 init
+080774B0 SaveResult_Update               ; frontend screen 16 update
+080775E8 SaveResult_Draw                 ; frontend screen 16 draw
+080775F4 SaveResult_VBlank               ; frontend screen 16 vblank
+08077600 SaveResult_Exit                 ; frontend screen 16 exit
+08077610 FunkyNameEntry_Init             ; frontend screen 45 init
+08077694 FunkyNameEntry_Update           ; frontend screen 45 update
+08077710 FunkyNameEntry_Draw             ; frontend screen 45 draw
+08077740 FunkyNameEntry_VBlank           ; frontend screen 45 vblank
+0807774C FunkyNameEntry_Exit             ; frontend screen 45 exit
+0807775C FunkyChallengeSelect_Init       ; frontend screen 44 init
+0807785C FunkyChallengeSelect_Update     ; frontend screen 44 update
+0807786C FunkyChallengeSelect_Draw       ; frontend screen 44 draw
+080778A4 FunkyChallengeSelect_VBlank     ; frontend screen 44 vblank
+080778B0 FunkyChallengeSelect_Exit       ; frontend screen 44 exit
+08077C30 DojoNameEntry_Init              ; frontend screen 42 init
+08077CB4 DojoNameEntry_Update            ; frontend screen 42 update
+08077D30 DojoNameEntry_Draw              ; frontend screen 42 draw
+08077D60 DojoNameEntry_VBlank            ; frontend screen 42 vblank
+08077D6C DojoNameEntry_Exit              ; frontend screen 42 exit
+08077D7C DojoCourseSelect_Init           ; frontend screen 41 init
+08077E90 DojoCourseSelect_Update         ; frontend screen 41 update
+08077EA0 DojoCourseSelect_Draw           ; frontend screen 41 draw
+08077ED8 DojoCourseSelect_VBlank         ; frontend screen 41 vblank
+08077EE4 DojoCourseSelect_Exit           ; frontend screen 41 exit
+08078250 ExtrasMenu_Init                 ; frontend screen 4 init
+08078320 ExtrasMenu_Update               ; frontend screen 4 update
+08078330 ExtrasMenu_Draw                 ; frontend screen 4 draw
+08078364 ExtrasMenu_VBlank               ; frontend screen 4 vblank
+08078370 ExtrasMenu_Exit                 ; frontend screen 4 exit
+080783E8 GameOverScreen_Init             ; frontend screen 40 init
+080784C0 GameOverScreen_Update           ; frontend screen 40 update
+08078528 GameOverScreen_Draw             ; frontend screen 40 draw
+08078540 GameOverScreen_VBlank           ; frontend screen 40 vblank
+08078550 GameOverScreen_Exit             ; frontend screen 40 exit
+08078740 PlayerModeMenu_Init             ; frontend screen 12 init
+080787D4 PlayerModeMenu_Update           ; frontend screen 12 update
+080787E4 PlayerModeMenu_Draw             ; frontend screen 12 draw
+08078818 PlayerModeMenu_VBlank           ; frontend screen 12 vblank
+08078824 PlayerModeMenu_Exit             ; frontend screen 12 exit
+08078888 WarningScreen_Init              ; frontend screen 0 init
+080788C0 WarningScreen_Update            ; frontend screen 0 update
+08078968 WarningScreen_Draw              ; frontend screen 0 draw
+0807896C WarningScreen_VBlank            ; frontend screen 0 vblank
+08078978 WarningScreen_Exit              ; frontend screen 0 exit
+0807898C LogoIntro_Init                  ; frontend screen 1 init
+08078A84 LogoIntro_Update                ; frontend screen 1 update
+08078C30 LogoIntro_Draw                  ; frontend screen 1 draw
+08078C7C LogoIntro_VBlank                ; frontend screen 1 vblank
+08078C94 LogoIntro_Exit                  ; frontend screen 1 exit
+0807904C MainMenu_Init                   ; frontend screen 3 init
+080790DC MainMenu_Update                 ; frontend screen 3 update
+080790EC MainMenu_Draw                   ; frontend screen 3 draw
+08079120 MainMenu_VBlank                 ; frontend screen 3 vblank
+0807912C MainMenu_Exit                   ; frontend screen 3 exit
+080791C4 MusicPlayer_Init                ; frontend screen 18 init
+08079308 MusicPlayer_Update              ; frontend screen 18 update
+080793B8 MusicPlayer_Draw                ; frontend screen 18 draw
+08079578 MusicPlayer_VBlank              ; frontend screen 18 vblank
+08079584 MusicPlayer_Exit                ; frontend screen 18 exit
+08079588 TextEntry_Init                  ; frontend screen 13 init
+080796EC TextEntry_Update                ; frontend screen 13 update
+08079714 TextEntry_Draw                  ; frontend screen 13 draw
+0807973C TextEntry_VBlank                ; frontend screen 13 vblank
+08079748 TextEntry_Exit                  ; frontend screen 13 exit
+0807B218 OptionsMenu_Init                ; frontend screen 14 init
+0807B2B0 OptionsMenu_Update              ; frontend screen 14 update
+0807B71C OptionsMenu_Draw                ; frontend screen 14 draw
+0807B7FC OptionsMenu_VBlank              ; frontend screen 14 vblank
+0807B808 OptionsMenu_Exit                ; frontend screen 14 exit
+0807B90C GameOverSave_Init               ; frontend screen 19 init
+0807B938 GameOverSave_Update             ; frontend screen 19 update
+0807B9C8 GameOverSave_Draw               ; frontend screen 19 draw
+0807B9D4 GameOverSave_VBlank             ; frontend screen 19 vblank
+0807B9E0 GameOverSave_Exit               ; frontend screen 19 exit
+0807B9F0 SaveSlotSelect_Init             ; frontend screen 5 init
+0807BAB8 SaveSlotSelect_Update           ; frontend screen 5 update
+0807C908 SaveSlotSelect_Draw             ; frontend screen 5 draw
+0807CB40 SaveSlotSelect_VBlank           ; frontend screen 5 vblank
+0807CB4C SaveSlotSelect_Exit             ; frontend screen 5 exit
+0807CF2C SaveSlotSelect2_Init            ; frontend screen 6 init
+0807D09C SaveSlotSelect2_Update          ; frontend screen 6 update
+0807D0C8 SaveSlotSelect2_Draw            ; frontend screen 6 draw
+0807D154 SaveSlotSelect2_VBlank          ; frontend screen 6 vblank
+0807D160 SaveSlotSelect2_Exit            ; frontend screen 6 exit
+0807D1BC EraseSlotSelect_Init            ; frontend screen 7 init. "Select slot to erase" (by position before EraseConfirm) [tentative]
+0807D2C8 EraseSlotSelect_Update          ; frontend screen 7 update. "Select slot to erase" (by position before EraseConfirm) [tentative]
+0807D2D8 EraseSlotSelect_Draw            ; frontend screen 7 draw. "Select slot to erase" (by position before EraseConfirm) [tentative]
+0807D364 EraseSlotSelect_VBlank          ; frontend screen 7 vblank. "Select slot to erase" (by position before EraseConfirm) [tentative]
+0807D370 EraseSlotSelect_Exit            ; frontend screen 7 exit. "Select slot to erase" (by position before EraseConfirm) [tentative]
+0807D38C CopySlotSelect_Init             ; frontend screen 9 init. "Select slot to copy from/to" (by position before CopyResult) [tentative]
+0807D498 CopySlotSelect_Update           ; frontend screen 9 update. "Select slot to copy from/to" (by position before CopyResult) [tentative]
+0807D4A8 CopySlotSelect_Draw             ; frontend screen 9 draw. "Select slot to copy from/to" (by position before CopyResult) [tentative]
+0807D588 CopySlotSelect_VBlank           ; frontend screen 9 vblank. "Select slot to copy from/to" (by position before CopyResult) [tentative]
+0807D594 CopySlotSelect_Exit             ; frontend screen 9 exit. "Select slot to copy from/to" (by position before CopyResult) [tentative]
+0807D5B0 EraseConfirm_Init               ; frontend screen 8 init
+0807D724 EraseConfirm_Update             ; frontend screen 8 update
+0807D83C EraseConfirm_Draw               ; frontend screen 8 draw
+0807D8EC EraseConfirm_VBlank             ; frontend screen 8 vblank
+0807D8F8 EraseConfirm_Exit               ; frontend screen 8 exit
+0807D938 EraseAllConfirm_Init            ; frontend screen 11 init
+0807DABC EraseAllConfirm_Update          ; frontend screen 11 update
+0807DC38 EraseAllConfirm_Draw            ; frontend screen 11 draw
+0807DCF8 EraseAllConfirm_VBlank          ; frontend screen 11 vblank
+0807DD04 EraseAllConfirm_Exit            ; frontend screen 11 exit
+0807DD90 CopyResult_Init                 ; frontend screen 10 init
+0807DEA8 CopyResult_Update               ; frontend screen 10 update
+0807DED4 CopyResult_Draw                 ; frontend screen 10 draw
+0807DF1C CopyResult_VBlank               ; frontend screen 10 vblank
+0807DF28 CopyResult_Exit                 ; frontend screen 10 exit
+0807E7B0 SpriteGrid_Init                 ; frontend screen 50 init
+0807E800 SpriteGrid_Update               ; frontend screen 50 update
+0807EA10 SpriteGrid_Draw                 ; frontend screen 50 draw
+0807EAA0 SpriteGrid_VBlank               ; frontend screen 50 vblank
+0807EAAC SpriteGrid_Exit                 ; frontend screen 50 exit
+0807EABC NullScreen_Init                 ; frontend screen 17 init
+0807EAC0 NullScreen_Update               ; frontend screen 17 update
+0807EAC4 NullScreen_Draw                 ; frontend screen 17 draw
+0807EAC8 NullScreen_VBlank               ; frontend screen 17 vblank
+0807EACC NullScreen_Exit                 ; frontend screen 17 exit
+0807EAD0 TitleScreen_Init                ; frontend screen 2 init
+0807EBD8 TitleScreen_Update              ; frontend screen 2 update
+0807EC20 TitleScreen_Draw                ; frontend screen 2 draw
+0807ECC4 TitleScreen_VBlank              ; frontend screen 2 vblank
+0807ECD4 TitleScreen_Exit                ; frontend screen 2 exit
+0807ED38 SwankyNameEntry_Init            ; frontend screen 48 init
+0807EDBC SwankyNameEntry_Update          ; frontend screen 48 update
+0807EE38 SwankyNameEntry_Draw            ; frontend screen 48 draw
+0807EE68 SwankyNameEntry_VBlank          ; frontend screen 48 vblank
+0807EE74 SwankyNameEntry_Exit            ; frontend screen 48 exit
+0807EE84 SwankyWorldSelect_Init          ; frontend screen 47 init
+0807EF8C SwankyWorldSelect_Update        ; frontend screen 47 update
+0807EF9C SwankyWorldSelect_Draw          ; frontend screen 47 draw
+0807EFD4 SwankyWorldSelect_VBlank        ; frontend screen 47 vblank
+0807EFE0 SwankyWorldSelect_Exit          ; frontend screen 47 exit
+0808BE00 PauseScreen_Init                ; frontend screen 39 init
+0808BE94 PauseScreen_Update              ; frontend screen 39 update
+0808BF90 PauseScreen_Draw                ; frontend screen 39 draw
+0808BFAC PauseScreen_VBlank              ; frontend screen 39 vblank
+0808BFBC PauseScreen_Exit                ; frontend screen 39 exit
 0808E6CC EnterWorldMap                   ; game mode 4 (prototype: 0x0808A118)
 0808E8D0 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
 08092970 EnterGameMode6                  
@@ -424,13 +571,29 @@
 080A1F58 NpcFunky223_Update              ; classes 223,224,225 [emu]
 080A1F70 NpcFunky226_Update              ; class 226 [emu]
 080A1F84 NpcFunky223_Destroy             ; classes 223,224,225,226 [emu]
+080A283C HutScreen_Init                  ; frontend screen 20 init
+080A2AAC HutScreen_Update                ; frontend screen 20 update
+080A2BE4 HutScreen_Draw                  ; frontend screen 20 draw
+080A2C10 HutScreen_VBlank                ; frontend screen 20 vblank
+080A2C1C HutScreen_Exit                  ; frontend screen 20 exit
 080A2DB0 NpcSwanky_Init                  ; class 217 [emu]
 080A2E20 NpcSwanky_Update                ; class 217 [emu]
 080A2E2C NpcSwanky_Destroy               ; class 217 [emu]
 080A2F20 NpcWrinkly216_Init              ; class 216 [emu]
 080A2F44 NpcWrinkly216_Update            ; class 216 [emu]
 080A2F54 NpcWrinkly216_Destroy           ; class 216 [emu]
+080A3CC8 GetFrontendScreen               ; (index) -> 28-byte record in gFrontendScreens
+080A3CDC FrontendScreen_GetRoom          ; record +0: level-table room used as the background
+080A3CEC FrontendScreen_GetByte2         ; record +2
 080A3D04 EnterFrontend                   ; game mode 0: title, menus, name entry, pause/inventory, Brothers Bear huts/shops [emulator]
+080A40B4 Frontend_EnterScreen            ; screen index from gGameState+0x10E; calls Init, installs the VBlank handler
+080A414C Frontend_ExitScreen             ; calls the screen Exit callback
+080A4178 Frontend_Update                 ; phase machine: 1 fade in, 2 active (Update+Draw), 3 fade out then leave
+080A4254 Frontend_IsLeaving              ; phase == 3
+080A4274 FindFrontendScreenByRoom        ; (room) -> screen index or -1
+080A429C IsFrontendRoom                  ; (room) -> 1 if a frontend screen uses the room
+080A42C4 Frontend_SetNextRoom            ; sets gFrontend->+0x2C (room for the next game mode)
+080A4C68 GlobalState_SetDefaults         ; language 0, volumes 0x100 (new global save)
 080A5F08 Motion_Apply                    ; position += velocity (+0x2C/+0x2E) scaled by +0x34 (x/256)
 080A63C8 Motion_SetVelX                  ; current (+0x2C) and target (+0x28) x velocity
 080A63D0 Motion_SetVelY                  ; current (+0x2E) and target (+0x2A) y velocity
@@ -496,6 +659,7 @@
 080DEE8C CallViaR4                       ; bx r4 veneer
 080DEE90 CallViaR5                       
 080DEE94 CallViaR6                       
+080E3304 gFrontendScreens                ; data. frontend screen records (see us.sym)
 080E4AA4 gEepromType4K                   ; data. EEPROM_V124 descriptor, 512 bytes (used by this game)
 080E4AB0 gEepromType64K                  ; data. EEPROM_V124 descriptor, 8 KiB
 080E4BD8 gResourceDirectory              ; data. 10 x u32 offsets into the resource archive
