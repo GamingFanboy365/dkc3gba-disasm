@@ -7772,7 +7772,7 @@ _080A3BD8:
 sub_080A3BDC:
 	push {r4, lr}
 	movs r2, #0
-	ldr r4, _080A3BF8 @ =0x030004E5
+	ldr r4, _080A3BF8 @ =gBonusCoinBits
 	movs r3, #0xff
 _080A3BE4:
 	adds r1, r2, r4
@@ -7786,7 +7786,7 @@ _080A3BE4:
 	pop {r0}
 	bx r0
 _080A3BF8:
-	.word 0x030004E5
+	.word gBonusCoinBits
 
 	thumb_func_start sub_080A3BFC
 sub_080A3BFC:

@@ -19,6 +19,10 @@
 	.set gGameState, 0x03000440
 	.set gPlayerName, 0x0300044C
 	.set gLevelStatus, 0x030004C0
+	.set gBearCoins, 0x030004E4
+	.set gBonusCoinBits, 0x030004E5
+	.set gDkCoinBits, 0x030004F2
+	.set gCogBits, 0x030004F8
 	.set gProgressFlags, 0x030004FA
 	.set gLoadedAnimBankCount, 0x0300066C
 	.set gCamera, 0x030006A0

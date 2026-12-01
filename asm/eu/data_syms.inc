@@ -17,6 +17,7 @@
 	.set gGameMode3Room, 0x030003BC
 	.set gLoadedAnimBanks, 0x03000438
 	.set gGameState, 0x03000440
+	.set gPlayerName, 0x0300044C
 	.set gLoadedAnimBankCount, 0x0300066C
 	.set gCamera, 0x030006A0
 	.set gGamePaused, 0x030008A0

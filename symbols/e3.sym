@@ -16,12 +16,14 @@
 030004C0 gKeysHeld                       ; data
 03000548 gLoadedAnimBanks                ; data. table of loaded animation banks (8-byte entries, -1 terminated)
 03000550 gGameState                      ; data. large game state block (current file/progress; +0xBA flag bits, +0xE4 map position)
+0300055C gPlayerName                     ; data. 3 letters + NUL (gGameState + 0x0C); default "DKC"
 03000754 gLoadedAnimBankCount            ; data
 03000930 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 03000940 gActorFreeze                    ; data. only a few classes (players?) update
 03000EEC gCollisionList                  ; data. registered collision nodes
 03000F50 gSaveManager                    ; data. slot status words; +0x10 pointers to the 3 loaded slots
 03000F6C gGlobalSave                     ; data. 0x88-byte global save (in-RAM copy)
+03000FE4 gCurrentSaveSlot                ; data. 0x78-byte slot being played (+0x7C = slot index)
 03001274 gVBlankCallback                 ; data
 03001390 gCurrentSong                    ; data
 030027A0 gSfxHandles                     ; data. per-channel handle

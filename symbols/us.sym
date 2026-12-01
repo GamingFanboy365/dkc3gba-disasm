@@ -20,6 +20,10 @@
 03000440 gGameState                      ; data. large game state block (current file/progress; +0xBA flag bits, +0xE4 map position)
 0300044C gPlayerName                     ; data. 3 letters + NUL (gGameState + 0x0C); default "DKC"
 030004C0 gLevelStatus                    ; data. 2 bits per level, 55 levels (gGameState + 0x80)
+030004E4 gBearCoins                      ; data. u8 count (gGameState + 0xA4) [emulator: pause screen]
+030004E5 gBonusCoinBits                  ; data. 13 bytes, one bit per Bonus Coin (98) [emulator]
+030004F2 gDkCoinBits                     ; data. 6 bytes, one bit per DK Coin (46) [emulator]
+030004F8 gCogBits                        ; data. probably Krematoa cogs (shown in the pause-screen cloud) [emulator, tentative]
 030004FA gProgressFlags                  ; data. 15 bytes = 120 flag bits (gGameState + 0xBA, GetGameFlag)
 0300066C gLoadedAnimBankCount            ; data
 030006A0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point

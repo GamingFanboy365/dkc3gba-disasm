@@ -15,12 +15,14 @@
 	.set gKeysHeld, 0x030004C0
 	.set gLoadedAnimBanks, 0x03000548
 	.set gGameState, 0x03000550
+	.set gPlayerName, 0x0300055C
 	.set gLoadedAnimBankCount, 0x03000754
 	.set gGamePaused, 0x03000930
 	.set gActorFreeze, 0x03000940
 	.set gCollisionList, 0x03000EEC
 	.set gSaveManager, 0x03000F50
 	.set gGlobalSave, 0x03000F6C
+	.set gCurrentSaveSlot, 0x03000FE4
 	.set gVBlankCallback, 0x03001274
 	.set gCurrentSong, 0x03001390
 	.set gSfxHandles, 0x030027A0

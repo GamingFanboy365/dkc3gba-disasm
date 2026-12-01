@@ -14709,7 +14709,7 @@ SaveSlot_Unpack:
 	adds r5, r0, #0
 	adds r1, r5, #0
 	adds r1, #9
-	ldr r2, _080A753C @ =0x0300044C
+	ldr r2, _080A753C @ =gPlayerName
 	movs r3, #2
 _080A73B0:
 	ldrb r0, [r1]
@@ -14719,7 +14719,7 @@ _080A73B0:
 	subs r3, #1
 	cmp r3, #0
 	bge _080A73B0
-	ldr r4, _080A753C @ =0x0300044C
+	ldr r4, _080A753C @ =gPlayerName
 	movs r0, #0
 	strb r0, [r2]
 	adds r6, r4, #0
@@ -14905,7 +14905,7 @@ _080A7534:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA753A, 0x2
 _080A753C:
-	.word 0x0300044C
+	.word gPlayerName
 _080A7540:
 	.word 0x00000A8C
 
@@ -14914,7 +14914,7 @@ SaveSlot_Pack:
 	push {r4, r5, r6, lr}
 	bl GetCurrentSaveSlot
 	adds r5, r0, #0
-	ldr r3, _080A757C @ =0x0300044C
+	ldr r3, _080A757C @ =gPlayerName
 	adds r1, r5, #0
 	adds r1, #9
 	movs r2, #2
@@ -14940,7 +14940,7 @@ _080A7554:
 	b _080A7586
 	.incbin "baserom_eu.gba", 0xA757A, 0x2
 _080A757C:
-	.word 0x0300044C
+	.word gPlayerName
 _080A7580:
 	.word gGameState
 _080A7584:

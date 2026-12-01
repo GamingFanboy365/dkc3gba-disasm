@@ -16583,7 +16583,7 @@ _08008FBC:
 	thumb_func_start sub_08008FC0
 sub_08008FC0:
 	push {r4, lr}
-	ldr r1, _08008FF4 @ =0x03000FE4
+	ldr r1, _08008FF4 @ =gCurrentSaveSlot
 	movs r3, #0
 	adds r2, r1, #0
 	ldr r4, _08008FF8 @ =0x080DD84C
@@ -16610,7 +16610,7 @@ _08008FDC:
 	pop {r0}
 	bx r0
 _08008FF4:
-	.word 0x03000FE4
+	.word gCurrentSaveSlot
 _08008FF8:
 	.word 0x080DD84C
 
@@ -16742,7 +16742,7 @@ _080090D8:
 	thumb_func_start StoreCurrentSlotInManager
 StoreCurrentSlotInManager:
 	push {lr}
-	ldr r3, _080090FC @ =0x03000FE4
+	ldr r3, _080090FC @ =gCurrentSaveSlot
 	lsls r0, r0, #2
 	adds r1, r3, #0
 	subs r1, #0x84
@@ -16759,7 +16759,7 @@ _080090EC:
 	bx r0
 	.incbin "baserom_e3.gba", 0x90FA, 0x2
 _080090FC:
-	.word 0x03000FE4
+	.word gCurrentSaveSlot
 
 	thumb_func_start GetSaveSlotStatus
 GetSaveSlotStatus:
@@ -16801,10 +16801,10 @@ _08009130:
 
 	thumb_func_start GetCurrentSaveSlot
 GetCurrentSaveSlot:
-	ldr r0, _08009138 @ =0x03000FE4
+	ldr r0, _08009138 @ =gCurrentSaveSlot
 	bx lr
 _08009138:
-	.word 0x03000FE4
+	.word gCurrentSaveSlot
 
 	thumb_func_start sub_0800913C
 sub_0800913C:
@@ -17079,7 +17079,7 @@ _08009320:
 sub_08009324:
 	push {r4, lr}
 	bl SaveIo_Begin
-	ldr r4, _0800935C @ =0x03000FE4
+	ldr r4, _0800935C @ =gCurrentSaveSlot
 	adds r0, r4, #0
 	bl sub_08009374
 	strh r0, [r4, #6]
@@ -17101,7 +17101,7 @@ sub_08009324:
 	pop {r1}
 	bx r1
 _0800935C:
-	.word 0x03000FE4
+	.word gCurrentSaveSlot
 
 	thumb_func_start SaveIo_WaitAfterWrite
 SaveIo_WaitAfterWrite:

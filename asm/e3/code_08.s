@@ -17058,7 +17058,7 @@ sub_08088728:
 	movs r2, #0
 	movs r3, #0xc0
 	bl sub_08008CA8
-	ldr r0, _080887CC @ =0x0300055C
+	ldr r0, _080887CC @ =gPlayerName
 	movs r1, #1
 	bl sub_0800EE80
 	movs r2, #0xaa
@@ -17109,7 +17109,7 @@ sub_08088728:
 _080887C8:
 	.word 0x00000181
 _080887CC:
-	.word 0x0300055C
+	.word gPlayerName
 _080887D0:
 	.word 0x030010BC
 _080887D4:

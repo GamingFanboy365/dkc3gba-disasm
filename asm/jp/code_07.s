@@ -25007,7 +25007,7 @@ _0807D214:
 	bl sub_0800F56C
 	str r0, [r5, #0xc]
 	movs r2, #0
-	ldr r3, _0807D288 @ =0x0300044C
+	ldr r3, _0807D288 @ =gPlayerName
 _0807D252:
 	mov r1, sp
 	adds r0, r1, r2
@@ -25033,7 +25033,7 @@ _0807D252:
 _0807D284:
 	.word 0x080E3530
 _0807D288:
-	.word 0x0300044C
+	.word gPlayerName
 _0807D28C:
 	ldr r0, _0807D2EC @ =0x080E3534
 	movs r1, #1

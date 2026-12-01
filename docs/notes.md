@@ -424,12 +424,18 @@ Side findings from running the prototype:
     | `+0x20`, `+0x22` | s16 + s16 | `+0xFC`, `+0x100` | **Kong position on the map** (pixels, expanded to 24.8) |
     | `+0x24`-`+0x2F` | | `+0xCC`-`+0xDC` | ? (vehicle/map state?) |
     | `+0x30`, `+0x32` | 2 + 2 | `+0x94`, `+0x98` | ? |
-    | `+0x34`-`+0x48` | 21 | `+0xA4`-`+0xB9` | ? (counters/inventory?) |
+    | `+0x34` | 1 | `+0xA4` | **Bear Coins** (count) [emulator] |
+    | `+0x35` | 13 | `+0xA5` | **Bonus Coins**, one bit each (98) [emulator] |
+    | `+0x42` | 6 | `+0xB2` | **DK Coins**, one bit each (46) [emulator] |
+    | `+0x48` | 1 | `+0xB9` | ? |
+    | `+0x49` | 1 | `+0xB8` | probably **Krematoa cogs** (bits; shown in the pause-screen cloud) [emulator, tentative] |
     | `+0x4A` | 15 | `+0xBA` | **progress flags** (120 bits, `GetGameFlag`) |
     | `+0x59` | 14 | `+0x80` | **level status**, 2 bits x 55 levels (`55 55 ... 15` on a new game) [emulator] |
     | `+0x67`, `+0x70` | 9 + 8 | `+0x164`, `+0x1A4` | ? |
 
-    Next: fill in the `?` rows by comparing `gGameState` before/after known events (collect a Bear Coin, finish a level, ...).
+    Method for the counters: write a value into the field from a world-map save state, open the pause screen, and
+    diff against an unmodified run. Fields that do not show on the pause screen (lives, the `?` rows) still need
+    in-level tests.
 * **Data symbols:** symbols whose comment starts with `data` (e.g. `gLevelTable`, `gKeysHeld`) are written to
   `asm/<ver>/data_syms.inc` and used by name in literal pools. RAM symbols differ per version.
   `tools/symbols.py port` carries them over by pairing literal pools of functions matched in both versions.

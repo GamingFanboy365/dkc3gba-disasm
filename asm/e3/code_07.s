@@ -18145,7 +18145,7 @@ _08079DD0:
 	bl sub_0800EE80
 	str r0, [r5, #0xc]
 	movs r2, #0
-	ldr r3, _08079E44 @ =0x0300055C
+	ldr r3, _08079E44 @ =gPlayerName
 _08079E0E:
 	mov r1, sp
 	adds r0, r1, r2
@@ -18171,7 +18171,7 @@ _08079E0E:
 _08079E40:
 	.word 0x080E0134
 _08079E44:
-	.word 0x0300055C
+	.word gPlayerName
 _08079E48:
 	ldr r0, _08079EA8 @ =0x080E0138
 	movs r1, #1
@@ -21145,7 +21145,7 @@ _0807B680:
 	mov r1, sl
 	str r0, [r1]
 	movs r2, #0
-	ldr r3, _0807B6FC @ =0x0300055C
+	ldr r3, _0807B6FC @ =gPlayerName
 _0807B6C2:
 	mov r1, sp
 	adds r0, r1, r2
@@ -21173,7 +21173,7 @@ _0807B6C2:
 _0807B6F8:
 	.word 0x080E0148
 _0807B6FC:
-	.word 0x0300055C
+	.word gPlayerName
 _0807B700:
 	ldr r0, _0807B790 @ =0x080E014C
 	movs r1, #1

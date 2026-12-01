@@ -18,6 +18,7 @@
 030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
 03000438 gLoadedAnimBanks                ; data. table of loaded animation banks (8-byte entries, -1 terminated)
 03000440 gGameState                      ; data. large game state block (current file/progress; +0xBA flag bits, +0xE4 map position)
+0300044C gPlayerName                     ; data. 3 letters + NUL (gGameState + 0x0C); default "DKC"
 0300066C gLoadedAnimBankCount            ; data
 030006A0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
