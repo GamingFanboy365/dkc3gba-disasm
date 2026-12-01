@@ -4242,7 +4242,7 @@ _0808203C:
 	adds r1, r0, #0
 	subs r1, #0xb
 	movs r0, #0x18
-	bl sub_08001EA4
+	bl Modulo
 	adds r1, r0, #0
 	cmp r1, #4
 	bls _08082070
@@ -4311,7 +4311,7 @@ _080820C0:
 	adds r1, r0, #0
 	subs r1, #0xb
 	movs r0, #0x18
-	bl sub_08001EA4
+	bl Modulo
 	adds r1, r0, #0
 	cmp r1, #4
 	bls _080820FA
@@ -8374,9 +8374,9 @@ _080843F8:
 	adds r4, r5, #0
 	adds r4, #0xf8
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -8386,9 +8386,9 @@ _080843F8:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -8398,9 +8398,9 @@ _080843F8:
 	adds r6, r5, r0
 	strh r1, [r6]
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -8411,9 +8411,9 @@ _080843F8:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -13106,18 +13106,18 @@ sub_08086814:
 	adds r5, r6, #0
 	adds r5, #0xf8
 	ldrh r0, [r5]
-	bl sub_08001F08
+	bl Cos
 	ldrh r0, [r5]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #2
 	movs r1, #0xbc
 	lsls r1, r1, #1
 	adds r4, r6, r1
 	strh r0, [r4]
 	ldrh r0, [r5]
-	bl sub_08001EC8
+	bl Sin
 	ldrh r0, [r5]
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	rsbs r0, r0, #0
@@ -13146,10 +13146,10 @@ _08086878:
 	adds r5, r6, #0
 	adds r5, #0xf8
 	ldrh r0, [r5]
-	bl sub_08001F08
+	bl Cos
 	adds r4, r0, #0
 	ldrh r0, [r5]
-	bl sub_08001EC8
+	bl Sin
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	lsls r1, r4, #1
@@ -13162,10 +13162,10 @@ _08086878:
 	adds r0, r6, r2
 	strh r1, [r0]
 	ldrh r0, [r5]
-	bl sub_08001EC8
+	bl Sin
 	adds r4, r0, #0
 	ldrh r0, [r5]
-	bl sub_08001F08
+	bl Cos
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	lsls r1, r4, #1
@@ -13178,10 +13178,10 @@ _08086878:
 	adds r7, r6, r0
 	strh r1, [r7]
 	ldrh r0, [r5]
-	bl sub_08001F08
+	bl Cos
 	adds r4, r0, #0
 	ldrh r0, [r5]
-	bl sub_08001EC8
+	bl Sin
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	lsls r1, r4, #1
@@ -13194,10 +13194,10 @@ _08086878:
 	adds r1, r6, r2
 	strh r0, [r1]
 	ldrh r0, [r5]
-	bl sub_08001EC8
+	bl Sin
 	adds r4, r0, #0
 	ldrh r0, [r5]
-	bl sub_08001F08
+	bl Cos
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	lsls r1, r4, #1
@@ -14027,9 +14027,9 @@ _08086F30:
 	adds r4, r5, #0
 	adds r4, #0xf8
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -14039,9 +14039,9 @@ _08086F30:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -14051,9 +14051,9 @@ _08086F30:
 	adds r6, r5, r0
 	strh r1, [r6]
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -14064,9 +14064,9 @@ _08086F30:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -14996,9 +14996,9 @@ _080876B8:
 	adds r4, r5, #0
 	adds r4, #0xf8
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -15008,9 +15008,9 @@ _080876B8:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -15020,9 +15020,9 @@ _080876B8:
 	adds r6, r5, r0
 	strh r1, [r6]
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -15033,9 +15033,9 @@ _080876B8:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F08
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -26120,11 +26120,11 @@ sub_0808CFB8:
 	subs r5, r0, r5
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001F08
+	bl Cos
 	adds r4, r0, #0
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001EC8
+	bl Sin
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r2, r4, #0
@@ -26138,11 +26138,11 @@ sub_0808CFB8:
 	add sb, r2
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001EC8
+	bl Sin
 	adds r4, r0, #0
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001F08
+	bl Cos
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r2, r4, #0
@@ -26190,7 +26190,7 @@ sub_0808CFB8:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r6, r0
@@ -26198,7 +26198,7 @@ sub_0808CFB8:
 	rsbs r0, r0, #0
 	strh r0, [r5, #0x28]
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r6, r0
@@ -26501,14 +26501,14 @@ sub_0808D2A8:
 	lsls r5, r0, #0x10
 	lsrs r4, r5, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
 	adds r1, r1, r0
 	asrs r7, r1, #6
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x15
 	rsbs r6, r0, #0
@@ -26522,14 +26522,14 @@ _0808D2E8:
 	lsls r5, r0, #0x10
 	lsrs r4, r5, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
 	adds r1, r1, r0
 	asrs r7, r1, #6
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x15
 	rsbs r6, r0, #0
@@ -26540,12 +26540,12 @@ _0808D30E:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x16
 	adds r7, r7, r0
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x17
 	subs r6, r6, r0
@@ -26562,14 +26562,14 @@ _0808D30E:
 	adds r5, r0, #0
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	adds r1, r5, #0
 	adds r1, #0xe0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xd
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	adds r1, r5, #0
 	adds r1, #0xe4
 	lsls r0, r0, #0x10
@@ -27844,12 +27844,12 @@ _0808DDAC:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	adds r5, r0, #0
 	lsls r5, r5, #0x10
 	asrs r5, r5, #0x13
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #3
@@ -28181,7 +28181,7 @@ sub_0808E018:
 	adds r1, r1, r0
 	adds r0, r5, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -30206,7 +30206,7 @@ sub_0808F030:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	ldr r2, [r5]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -30217,7 +30217,7 @@ sub_0808F030:
 	adds r0, r0, r1
 	str r0, [r6]
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	ldr r1, [r5]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xc
@@ -30301,14 +30301,14 @@ _0808F0D4:
 	adds r4, r4, r0
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r5]
 	adds r1, r1, r0
 	str r1, [r5]
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r5, #4]
@@ -30443,14 +30443,14 @@ sub_0808F1E8:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r7]
 	adds r1, r1, r0
 	str r1, [r7]
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r2, [r7, #4]
@@ -30522,14 +30522,14 @@ _0808F288:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r7]
 	adds r1, r1, r0
 	str r1, [r7]
 	adds r0, r4, #0
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r2, [r7, #4]

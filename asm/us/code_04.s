@@ -17730,7 +17730,7 @@ _080484F2:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_08001ED0
+	bl Modulo
 	cmp r0, #0xb
 	bgt _08048558
 	lsls r1, r0, #8
@@ -17772,7 +17772,7 @@ _08048570:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_08001ED0
+	bl Modulo
 	cmp r0, #0xb
 	bgt _08048596
 	lsls r1, r0, #8
@@ -17798,7 +17798,7 @@ _080485AE:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_08001ED0
+	bl Modulo
 	lsls r0, r0, #8
 	ldr r1, [r5, #4]
 	subs r1, r1, r0
@@ -25881,7 +25881,7 @@ _0804C2BC:
 	cmp r0, #0
 	blt _0804C2FC
 	rsbs r4, r4, #0
-	ldr r2, _0804C2F8 @ =0x086EBD8C
+	ldr r2, _0804C2F8 @ =gSineTable
 	adds r0, r1, #0
 	adds r0, #0x40
 	lsls r0, r0, #0x18
@@ -25906,7 +25906,7 @@ _0804C2BC:
 	b _0804C4A4
 	.incbin "baserom_us.gba", 0x4C2F6, 0x2
 _0804C2F8:
-	.word 0x086EBD8C
+	.word gSineTable
 _0804C2FC:
 	movs r1, #8
 	ldrsh r0, [r6, r1]
@@ -27853,7 +27853,7 @@ _0804D1EC:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_08001ED0
+	bl Modulo
 	lsls r0, r0, #8
 	ldr r1, [r5, #4]
 	subs r1, r1, r0

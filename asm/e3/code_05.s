@@ -12330,8 +12330,8 @@ _08055CA4:
 _08055CA8:
 	.word 0x00000395
 
-	thumb_func_start sub_08055CAC
-sub_08055CAC:
+	thumb_func_start PlayerKong2_Destroy
+PlayerKong2_Destroy:
 	push {lr}
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -23257,10 +23257,10 @@ sub_0805B21C:
 	subs r0, r0, r6
 	strh r0, [r5, #6]
 	mov r0, sl
-	bl sub_08001F08
+	bl Cos
 	adds r4, r0, #0
 	mov r0, sl
-	bl sub_08001EC8
+	bl Sin
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	mov r1, r8
@@ -23272,10 +23272,10 @@ sub_0805B21C:
 	asrs r1, r1, #8
 	mov sb, r1
 	mov r0, sl
-	bl sub_08001EC8
+	bl Sin
 	adds r4, r0, #0
 	mov r0, sl
-	bl sub_08001F08
+	bl Cos
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	mov r1, r8

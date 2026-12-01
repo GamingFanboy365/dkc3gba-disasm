@@ -11946,8 +11946,8 @@ _08055990:
 _08055998:
 	.word sub_08055924+1
 
-	thumb_func_start sub_0805599C
-sub_0805599C:
+	thumb_func_start LevelFlagpole_Init
+LevelFlagpole_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r6, #0
@@ -12078,8 +12078,8 @@ _08055A92:
 _08055A9C:
 	.word 0x030002DC
 
-	thumb_func_start sub_08055AA0
-sub_08055AA0:
+	thumb_func_start LevelFlagpole_Update
+LevelFlagpole_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0xa8
@@ -12225,8 +12225,8 @@ _08055BBA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08055BC0
-sub_08055BC0:
+	thumb_func_start LevelFlagpole_Destroy
+LevelFlagpole_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -13030,8 +13030,8 @@ sub_08056200:
 	str r1, [r0]
 	bx lr
 
-	thumb_func_start sub_08056208
-sub_08056208:
+	thumb_func_start PlayerKong2_Init
+PlayerKong2_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x85
@@ -13263,8 +13263,8 @@ _080563C8:
 _080563CC:
 	.word sub_0805ADF4+1
 
-	thumb_func_start sub_080563D0
-sub_080563D0:
+	thumb_func_start PlayerKong2_Update
+PlayerKong2_Update:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r1, #0x8a
@@ -13478,8 +13478,8 @@ _0805657E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08056584
-sub_08056584:
+	thumb_func_start PlayerKong2_Destroy
+PlayerKong2_Destroy:
 	push {lr}
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -25032,10 +25032,10 @@ sub_0805C1B8:
 	subs r0, r0, r6
 	strh r0, [r5, #6]
 	mov r0, sl
-	bl sub_08001F34
+	bl Cos
 	adds r4, r0, #0
 	mov r0, sl
-	bl sub_08001EF4
+	bl Sin
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	mov r1, r8
@@ -25047,10 +25047,10 @@ sub_0805C1B8:
 	asrs r1, r1, #8
 	mov sb, r1
 	mov r0, sl
-	bl sub_08001EF4
+	bl Sin
 	adds r4, r0, #0
 	mov r0, sl
-	bl sub_08001F34
+	bl Cos
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	mov r1, r8

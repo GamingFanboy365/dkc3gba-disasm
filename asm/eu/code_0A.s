@@ -3770,8 +3770,8 @@ _080A1E1C:
 _080A1E20:
 	.word 0x080E3300
 
-	thumb_func_start sub_080A1E24
-sub_080A1E24:
+	thumb_func_start NpcFunky223_Init
+NpcFunky223_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -3817,8 +3817,8 @@ _080A1E5A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A1E80
-sub_080A1E80:
+	thumb_func_start NpcFunky225_Init
+NpcFunky225_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -3864,8 +3864,8 @@ _080A1EB6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A1EDC
-sub_080A1EDC:
+	thumb_func_start NpcFunky226_Init
+NpcFunky226_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, [r5, #0x1c]
@@ -3926,8 +3926,8 @@ _080A1F18:
 _080A1F54:
 	.word 0x00000195
 
-	thumb_func_start sub_080A1F58
-sub_080A1F58:
+	thumb_func_start NpcFunky223_Update
+NpcFunky223_Update:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -3941,8 +3941,8 @@ _080A1F6C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A1F70
-sub_080A1F70:
+	thumb_func_start NpcFunky226_Update
+NpcFunky226_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	ldr r0, [r0, #0x30]
@@ -3953,8 +3953,8 @@ sub_080A1F70:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA1F82, 0x2
 
-	thumb_func_start sub_080A1F84
-sub_080A1F84:
+	thumb_func_start NpcFunky223_Destroy
+NpcFunky223_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	b _080A1F94
@@ -5703,8 +5703,8 @@ _080A2DAC:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A2DB0
-sub_080A2DB0:
+	thumb_func_start NpcSwanky_Init
+NpcSwanky_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x1c]
@@ -5767,13 +5767,18 @@ _080A2E14:
 _080A2E1C:
 	.word sub_080A2E30+1
 
-	thumb_func_start sub_080A2E20
-sub_080A2E20:
+	thumb_func_start NpcSwanky_Update
+NpcSwanky_Update:
 	push {lr}
 	bl sub_08006EFC
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0xA2E2A, 0x6
+	.incbin "baserom_eu.gba", 0xA2E2A, 0x2
+
+	thumb_func_start NpcSwanky_Destroy
+NpcSwanky_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0xA2E2E, 0x2
 
 	thumb_func_start sub_080A2E30
 sub_080A2E30:
@@ -5910,8 +5915,8 @@ _080A2F14:
 _080A2F1C:
 	.word sub_080A2E30+1
 
-	thumb_func_start sub_080A2F20
-sub_080A2F20:
+	thumb_func_start NpcWrinkly216_Init
+NpcWrinkly216_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -5932,15 +5937,20 @@ _080A2F38:
 	bx r0
 	.incbin "baserom_eu.gba", 0xA2F42, 0x2
 
-	thumb_func_start sub_080A2F44
-sub_080A2F44:
+	thumb_func_start NpcWrinkly216_Update
+NpcWrinkly216_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl sub_0800D008
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0xA2F52, 0x6
+	.incbin "baserom_eu.gba", 0xA2F52, 0x2
+
+	thumb_func_start NpcWrinkly216_Destroy
+NpcWrinkly216_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0xA2F56, 0x2
 
 	thumb_func_start sub_080A2F58
 sub_080A2F58:
@@ -12579,7 +12589,7 @@ _080A6114:
 	muls r0, r1, r0
 	asrs r5, r0, #8
 	ldrh r0, [r4, #8]
-	bl sub_08002040
+	bl Sin
 	movs r2, #0x16
 	ldrsh r1, [r4, r2]
 	lsls r0, r0, #0x10
@@ -12589,7 +12599,7 @@ _080A6114:
 	subs r0, r0, r1
 	str r0, [r6]
 	ldrh r0, [r4, #8]
-	bl sub_08002080
+	bl Cos
 	movs r2, #0x18
 	ldrsh r1, [r4, r2]
 	lsls r0, r0, #0x10
@@ -12606,7 +12616,7 @@ _080A6114:
 	b _080A61D6
 _080A6156:
 	ldrh r0, [r4, #8]
-	bl sub_08002040
+	bl Sin
 	movs r2, #0x16
 	ldrsh r1, [r4, r2]
 	lsls r0, r0, #0x10
@@ -12616,7 +12626,7 @@ _080A6156:
 	subs r0, r0, r1
 	str r0, [r6]
 	ldrh r0, [r4, #8]
-	bl sub_08002080
+	bl Cos
 	movs r2, #0x18
 	ldrsh r1, [r4, r2]
 	lsls r0, r0, #0x10
@@ -12672,7 +12682,7 @@ _080A61D6:
 	str r0, [r4, #8]
 _080A61D8:
 	ldrh r0, [r4, #8]
-	bl sub_08002040
+	bl Sin
 	movs r2, #0x16
 	ldrsh r1, [r4, r2]
 	lsls r0, r0, #0x10
@@ -12682,7 +12692,7 @@ _080A61D8:
 	adds r0, r0, r1
 	str r0, [r6]
 	ldrh r0, [r4, #8]
-	bl sub_08002080
+	bl Cos
 	movs r2, #0x18
 	ldrsh r1, [r4, r2]
 	lsls r0, r0, #0x10
@@ -12913,7 +12923,7 @@ sub_080A6404:
 	adds r0, r0, r1
 	strh r0, [r4, #4]
 	ldrh r0, [r4, #4]
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r2, #2
@@ -14341,7 +14351,7 @@ _080A70DA:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	movs r2, #3
-	bl sub_08001E44
+	bl MemCopy8
 	mov r1, sb
 	adds r0, r1, r5
 	mov r2, r8
@@ -14365,7 +14375,7 @@ _080A710A:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	movs r2, #3
-	bl sub_08001E44
+	bl MemCopy8
 	mov r2, sl
 	adds r0, r2, r5
 	mov r2, r8
@@ -14385,7 +14395,7 @@ _080A7132:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	movs r2, #3
-	bl sub_08001E44
+	bl MemCopy8
 	adds r4, #3
 	adds r7, #3
 	subs r5, #1
@@ -14433,7 +14443,7 @@ _080A718E:
 	adds r1, r7, #0
 	movs r2, #3
 	str r3, [sp, #0x14]
-	bl sub_08001E44
+	bl MemCopy8
 	mov r0, r8
 	adds r0, #0x14
 	adds r0, r0, r4
@@ -14553,7 +14563,7 @@ _080A7284:
 	adds r0, r4, #0
 	adds r1, r7, #0
 	movs r2, #3
-	bl sub_08001E44
+	bl MemCopy8
 	mov r1, r8
 	adds r0, r1, r5
 	mov r2, sb
@@ -14577,7 +14587,7 @@ _080A72B4:
 	adds r0, r4, #0
 	adds r1, r7, #0
 	movs r2, #3
-	bl sub_08001E44
+	bl MemCopy8
 	mov r1, r8
 	adds r0, r1, r5
 	mov r2, sl
@@ -14597,7 +14607,7 @@ _080A72DC:
 	adds r0, r4, #0
 	adds r1, r7, #0
 	movs r2, #3
-	bl sub_08001E44
+	bl MemCopy8
 	adds r7, #3
 	adds r4, #3
 	subs r5, #1
@@ -14647,7 +14657,7 @@ _080A733C:
 	adds r1, r7, #0
 	movs r2, #3
 	str r3, [sp, #0x14]
-	bl sub_08001E44
+	bl MemCopy8
 	mov r0, r8
 	adds r0, #0x14
 	adds r0, r0, r4
@@ -14825,45 +14835,45 @@ _080A7470:
 	adds r0, #0x35
 	subs r1, #0x14
 	movs r2, #0xd
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0x42
 	adds r1, r4, #0
 	adds r1, #0xa6
 	movs r2, #6
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0x4a
 	adds r1, r4, #0
 	adds r1, #0xae
 	movs r2, #0xf
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0x59
 	adds r1, r4, #0
 	adds r1, #0x74
 	movs r2, #0xe
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0x49
 	adds r1, r4, #0
 	adds r1, #0xac
 	movs r2, #1
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0x67
 	movs r2, #0xac
 	lsls r2, r2, #1
 	adds r1, r4, r2
 	movs r2, #9
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0x70
 	movs r3, #0xcc
 	lsls r3, r3, #1
 	adds r1, r4, r3
 	movs r2, #8
-	bl sub_08001E44
+	bl MemCopy8
 	ldrh r1, [r6, #6]
 	movs r0, #0x41
 	rsbs r0, r0, #0
@@ -15055,45 +15065,45 @@ _080A7668:
 	adds r1, r5, #0
 	adds r1, #0x35
 	movs r2, #0xd
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r6, #0
 	adds r0, #0xb2
 	adds r1, r5, #0
 	adds r1, #0x42
 	movs r2, #6
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r6, #0
 	adds r0, #0xba
 	adds r1, r5, #0
 	adds r1, #0x4a
 	movs r2, #0xf
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r6, #0
 	adds r0, #0x80
 	adds r1, r5, #0
 	adds r1, #0x59
 	movs r2, #0xe
-	bl sub_08001E44
+	bl MemCopy8
 	adds r0, r6, #0
 	adds r0, #0xb8
 	adds r1, r5, #0
 	adds r1, #0x49
 	movs r2, #1
-	bl sub_08001E44
+	bl MemCopy8
 	movs r1, #0xb2
 	lsls r1, r1, #1
 	adds r0, r6, r1
 	adds r1, r5, #0
 	adds r1, #0x67
 	movs r2, #9
-	bl sub_08001E44
+	bl MemCopy8
 	movs r3, #0xd2
 	lsls r3, r3, #1
 	adds r0, r6, r3
 	adds r1, r5, #0
 	adds r1, #0x70
 	movs r2, #8
-	bl sub_08001E44
+	bl MemCopy8
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -20451,7 +20461,7 @@ _080AA0FC:
 	adds r1, r1, r0
 	adds r0, r5, #0
 	movs r2, #3
-	bl sub_08001E44
+	bl MemCopy8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -20801,7 +20811,7 @@ _080AA36A:
 	adds r1, r1, r0
 	adds r0, r5, #0
 	movs r2, #3
-	bl sub_08001E44
+	bl MemCopy8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -29313,7 +29323,7 @@ _080AE712:
 _080AE76C:
 	movs r0, #0xb0
 	ldr r1, [sp, #0x14]
-	bl sub_0800201C
+	bl Modulo
 	ldr r7, [sp, #0x14]
 	subs r0, r7, r0
 	str r0, [sp]
@@ -29323,7 +29333,7 @@ _080AE76C:
 	lsls r4, r4, #1
 	adds r0, r4, #0
 	ldr r1, [sp, #0x10]
-	bl sub_0800201C
+	bl Modulo
 	ldr r1, [sp, #0x10]
 	subs r0, r1, r0
 	str r0, [sp, #8]

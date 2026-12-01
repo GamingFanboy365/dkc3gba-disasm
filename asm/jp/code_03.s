@@ -6590,8 +6590,8 @@ _08033150:
 	bx r0
 	.incbin "baserom_jp.gba", 0x33196, 0x2
 
-	thumb_func_start sub_08033198
-sub_08033198:
+	thumb_func_start KocoRed_Init
+KocoRed_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080A9E38
@@ -7202,8 +7202,8 @@ _080336C0:
 _080336C4:
 	.word 0x03000E24
 
-	thumb_func_start sub_080336C8
-sub_080336C8:
+	thumb_func_start Bristles74_Init
+Bristles74_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -7230,8 +7230,8 @@ sub_080336C8:
 _080336FC:
 	.word sub_0803379C+1
 
-	thumb_func_start sub_08033700
-sub_08033700:
+	thumb_func_start Bristles76_Init
+Bristles76_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -7260,8 +7260,8 @@ _08033734:
 _08033738:
 	.word sub_08033864+1
 
-	thumb_func_start sub_0803373C
-sub_0803373C:
+	thumb_func_start Bristles75_Init
+Bristles75_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -7282,8 +7282,8 @@ sub_0803373C:
 _08033764:
 	.word sub_0803379C+1
 
-	thumb_func_start sub_08033768
-sub_08033768:
+	thumb_func_start Bristles_Update
+Bristles_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl sub_08033578
@@ -7303,7 +7303,11 @@ sub_08033768:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x33798, 0x4
+
+	thumb_func_start Bristles_Destroy
+Bristles_Destroy:
+	bx lr
+	.incbin "baserom_jp.gba", 0x3379A, 0x2
 
 	thumb_func_start sub_0803379C
 sub_0803379C:
@@ -8168,8 +8172,8 @@ _08033EBA:
 	bx r0
 	.incbin "baserom_jp.gba", 0x33EC6, 0x2
 
-	thumb_func_start sub_08033EC8
-sub_08033EC8:
+	thumb_func_start FuseFlame_Init
+FuseFlame_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8240,8 +8244,8 @@ sub_08033EC8:
 _08033F60:
 	.word sub_080340DC+1
 
-	thumb_func_start sub_08033F64
-sub_08033F64:
+	thumb_func_start FuseFlame_Update
+FuseFlame_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -8264,8 +8268,8 @@ sub_08033F64:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08033F94
-sub_08033F94:
+	thumb_func_start FuseFlame_Destroy
+FuseFlame_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x66
@@ -11012,8 +11016,8 @@ _08035564:
 _0803556C:
 	.word sub_0803567C+1
 
-	thumb_func_start sub_08035570
-sub_08035570:
+	thumb_func_start BearCoin_Init
+BearCoin_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r1, [r6, #0x1c]
@@ -11083,8 +11087,8 @@ _080355E2:
 _080355FC:
 	.word sub_08035660+1
 
-	thumb_func_start sub_08035600
-sub_08035600:
+	thumb_func_start BearCoin_Update
+BearCoin_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_0803562C
@@ -11101,7 +11105,11 @@ sub_08035600:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x35628, 0x4
+
+	thumb_func_start BearCoin_Destroy
+BearCoin_Destroy:
+	bx lr
+	.incbin "baserom_jp.gba", 0x3562A, 0x2
 
 	thumb_func_start sub_0803562C
 sub_0803562C:
@@ -11878,8 +11886,8 @@ sub_08035B88:
 	bx r0
 	.incbin "baserom_jp.gba", 0x35BE0, 0x74
 
-	thumb_func_start sub_08035C54
-sub_08035C54:
+	thumb_func_start NpcCranky_Init
+NpcCranky_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x6c
@@ -11934,13 +11942,18 @@ _08035CB8:
 _08035CBC:
 	.word sub_08035D1C+1
 
-	thumb_func_start sub_08035CC0
-sub_08035CC0:
+	thumb_func_start NpcCranky_Update
+NpcCranky_Update:
 	push {lr}
 	bl sub_08006F7C
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x35CCA, 0x6
+	.incbin "baserom_jp.gba", 0x35CCA, 0x2
+
+	thumb_func_start NpcCranky_Destroy
+NpcCranky_Destroy:
+	bx lr
+	.incbin "baserom_jp.gba", 0x35CCE, 0x2
 
 	thumb_func_start sub_08035CD0
 sub_08035CD0:
@@ -12126,8 +12139,8 @@ _08035E34:
 _08035E38:
 	.word sub_08035D1C+1
 
-	thumb_func_start sub_08035E3C
-sub_08035E3C:
+	thumb_func_start PlayerKong1_Init
+PlayerKong1_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12483,8 +12496,8 @@ _080360FC:
 _08036104:
 	.word sub_0803C954+1
 
-	thumb_func_start sub_08036108
-sub_08036108:
+	thumb_func_start PlayerKong1_Update
+PlayerKong1_Update:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r1, #0x8a
@@ -13133,8 +13146,8 @@ _080365F6:
 _0803661C:
 	.word 0x000001B1
 
-	thumb_func_start sub_08036620
-sub_08036620:
+	thumb_func_start PlayerKong1_Destroy
+PlayerKong1_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08036658 @ =0x0300085C
@@ -14812,7 +14825,7 @@ _0803731C:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_08002098
+	bl Modulo
 	cmp r0, #0xb
 	bgt _08037384
 	lsls r1, r0, #8
@@ -14855,7 +14868,7 @@ _0803739C:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_08002098
+	bl Modulo
 	cmp r0, #0xb
 	bgt _080373C2
 	lsls r1, r0, #8
@@ -14881,7 +14894,7 @@ _080373DA:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_08002098
+	bl Modulo
 	lsls r0, r0, #8
 	ldr r1, [r5, #4]
 	subs r1, r1, r0

@@ -415,27 +415,33 @@ Side findings from running the prototype:
     and 0xAC update (probably the players).
   * Actor fields so far: `+0x10` flags, `+0x14` placement entry, `+0x18` s16 class, `+0x60`/`+0x64` links.
     Positions are 24.8 fixed point (`Actor_Draw` shifts by 8).
-* **Identified classes.** Candidates come from room distribution (a class used only in the rooms where an
-  enemy/object appears). Each is then checked **[emulator]** with `tools/mgba_harness/spawn_actor.py`, which spawns a
-  real placement entry next to the player and compares against a control run.
+* **Identified classes.** The single source of truth is **`tools/actor_names.py`** (class -> name, and whether it was
+  seen on screen or inferred). `python3 tools/actor_names.py` generates the callback symbols.
+  * A callback is only named when every class sharing it has the same identity.
+  * Variants with their own code get the class number, e.g. `Buzz77_Init`.
+  * Method:
+    * Candidates come from the room distribution (`tools/actors.py --by-class`).
+    * `tools/mgba_harness/spawn_actor.py` spawns a real placement entry of the class next to the player and diffs the
+      frame against a deterministic control run.
+    * A batch run covered 229 classes: 175 spawned, 146 showed something visible.
+  * Summary of identified classes (US numbering; EU/JP share it):
+    * players 1/2;
+    * items: balloons 4/9, KONG letters 10-13, Bear Coin 69;
+    * barrels: Star 14, TNT 15, Bonus 16, Steel 17, plain 20/32, Switch 103, Ghost 180, Rocket 185, Enguarde 45,
+      Fuel 343;
+    * other objects: crates (Ellie 37, Parry 38), No Animal / No Nibbla / No Kroc / "!" signs (43, 184, 176, 174),
+      level flagpole 50, platforms 127-131, Kong-Fused Cliffs fuse flame 179;
+    * enemies: Bristles 74-76, Buzz 77-79/81, Skidda 86, Sneek 87-89 (+ Sneek wheel 117), Krumple 95, Klasp 96/97,
+      Bazuka 98, Bazza 105, Re-Koil 111-114, Koin 115, Nid 123/124, Booty Bird 125/126, Koco 134 (green) / 142 (red),
+      Knik-Knak 137-139 (red) / 140 (yellow), Gleamin' Bream 144/145, Kuff 'n' Klout 154/156, Knocka 161,
+      Kracka 162, Karbine 163/164, killer bees 169, Kroc's crosshair 175;
+    * bosses: Belcha 244, Arich 202*, KAOS 249*, Kroctopus 294*, Barbos 267, Baron K. Roolenstein 258;
+    * Rocket Rush rocket 342;
+    * the hut/NPC actors 195-228, 283, 290/293 (spawning one opens its hut scene).
 
-  | class | identity | status |
-  |-------|----------|--------|
-  | 1, 2 | the two player Kongs (both at the start position; 47 follows them) | emulator, actor list |
-  | 52 | Nid (by distribution) | spawn showed only a plank-like object, unconfirmed |
-  | 91 | Kopter (by distribution) | nothing visible on spawn, unconfirmed |
-  | 127-131 | platform family (shared update); 131 = Fire-Ball Frenzy wooden platform | emulator (131) |
-  | 144, 145 | Gleamin' Bream (two variants, shared update) | emulator |
-  | 162 | Kracka (Kremling in a TNT barrel) | emulator |
-  | 163, 164 | Karbine (164 seen: owl with fireball cannon; 163 shares its code) | emulator (164) |
-  | 169 | killer bees (red swarm) | emulator |
-  | 174 | "!" warning sign (Krack Shot Kroc) | emulator |
-  | 175 | Kroc's green target reticle | emulator |
-  | 176 | "No Kroc" sign | emulator |
-  | 184 | **"No Nibbla" sign**: the distribution guess "friendly Nibbla" was **wrong** | emulator |
-  | 202 | Arich | distribution (single boss room) |
-  | 249 | KAOS | distribution (Kaos Karnage + Kastle Kaos) |
-  | 294 | Kroctopus | distribution (single boss room) |
+    (* = room distribution only.)
+  * **Corrections from emulator checks:** class 184 is the "No Nibbla" sign, not the friendly Nibbla. The Nid is
+    123/124, not 52 (52 is still unidentified).
 
 ## Music track names
 

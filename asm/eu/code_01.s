@@ -150,7 +150,7 @@ _08010114:
 	adds r6, r0, #0
 	mov r0, r8
 	adds r1, r6, #0
-	bl sub_0800201C
+	bl Modulo
 	adds r6, r0, #0
 	ldr r1, [r4, #0x20]
 	movs r0, #0x18
@@ -158,7 +158,7 @@ _08010114:
 	adds r5, r0, #0
 	mov r0, sb
 	adds r1, r5, #0
-	bl sub_0800201C
+	bl Modulo
 	adds r5, r0, #0
 	ldr r1, [r4, #0x1c]
 	cmp r1, #0
@@ -167,7 +167,7 @@ _08010114:
 _08010146:
 	asrs r1, r1, #3
 	movs r0, #3
-	bl sub_0800201C
+	bl Modulo
 	adds r7, r0, #0
 	ldr r1, [r4, #0x20]
 	cmp r1, #0
@@ -176,7 +176,7 @@ _08010146:
 _08010158:
 	asrs r1, r1, #3
 	movs r0, #3
-	bl sub_0800201C
+	bl Modulo
 	adds r2, r0, #0
 	ldr r1, [r4, #0x20]
 	cmp r1, #0
@@ -186,7 +186,7 @@ _0801016A:
 	asrs r1, r1, #3
 	movs r0, #0x15
 	str r2, [sp]
-	bl sub_0800201C
+	bl Modulo
 	str r0, [r4, #0x24]
 	ldrh r1, [r4, #0x2a]
 	movs r0, #4
@@ -760,7 +760,7 @@ _080106A2:
 	movs r0, #3
 	ldr r2, [sp, #0x2c]
 	adds r1, r2, #0
-	bl sub_0800201C
+	bl Modulo
 	lsls r1, r0, #1
 	adds r7, r1, r0
 	ldr r1, [sp]
@@ -785,7 +785,7 @@ _080106E4:
 	movs r0, #3
 	adds r1, r4, #0
 	str r2, [sp, #0x2c]
-	bl sub_0800201C
+	bl Modulo
 	adds r5, r0, #0
 	adds r3, r7, #3
 	mov sl, r3
@@ -820,20 +820,20 @@ _08010702:
 	adds r4, #1
 	adds r1, r5, #1
 	movs r0, #3
-	bl sub_0800201C
+	bl Modulo
 	adds r5, r0, #0
 	subs r6, #1
 	cmp r6, #0
 	bge _08010702
 	movs r0, #9
 	mov r1, sl
-	bl sub_0800201C
+	bl Modulo
 	adds r7, r0, #0
 	ldr r2, [sp, #0x24]
 	movs r0, #3
 	adds r1, r2, #0
 	str r2, [sp, #0x2c]
-	bl sub_0800201C
+	bl Modulo
 	ldr r2, [sp, #0x2c]
 	cmp r0, #0
 	bne _08010760
@@ -857,7 +857,7 @@ _08010776:
 	movs r0, #3
 	adds r1, r4, #0
 	str r2, [sp, #0x2c]
-	bl sub_0800201C
+	bl Modulo
 	adds r5, r0, #0
 	adds r0, r7, #3
 	mov sl, r0
@@ -893,20 +893,20 @@ _08010794:
 	adds r4, #1
 	adds r1, r5, #1
 	movs r0, #3
-	bl sub_0800201C
+	bl Modulo
 	adds r5, r0, #0
 	subs r6, #1
 	cmp r6, #0
 	bge _08010794
 	movs r0, #9
 	mov r1, sl
-	bl sub_0800201C
+	bl Modulo
 	adds r7, r0, #0
 	ldr r2, [sp, #0x24]
 	movs r0, #3
 	adds r1, r2, #0
 	str r2, [sp, #0x2c]
-	bl sub_0800201C
+	bl Modulo
 	ldr r2, [sp, #0x2c]
 	cmp r0, #0
 	bne _080107F4
@@ -12911,11 +12911,11 @@ _08016A24:
 	lsls r2, r2, #1
 	adds r4, r6, r2
 	ldrh r0, [r4]
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r5, r0, #0x10
 	ldrh r0, [r4]
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r4, r0, #0x10
 	ldr r0, _08016AE4 @ =0x03000834
@@ -13662,7 +13662,7 @@ _08016FE4:
 	bgt _0801704C
 	adds r4, r1, #0
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
@@ -13671,7 +13671,7 @@ _08016FE4:
 	rsbs r1, r1, #0
 	asrs r6, r1, #8
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
@@ -13690,14 +13690,14 @@ _08017048:
 _0801704C:
 	ldr r4, [sp, #0x20]
 	adds r0, r4, #0
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
 	adds r1, r1, r0
 	asrs r6, r1, #6
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
@@ -13711,7 +13711,7 @@ _08017070:
 	ble _080170A8
 	adds r4, r2, #0
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
@@ -13720,7 +13720,7 @@ _08017070:
 	rsbs r1, r1, #0
 	asrs r6, r1, #8
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
@@ -13735,7 +13735,7 @@ _080170A4:
 _080170A8:
 	ldr r4, [sp, #0x20]
 	adds r0, r4, #0
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
@@ -13744,7 +13744,7 @@ _080170A8:
 	rsbs r1, r1, #0
 	asrs r6, r1, #8
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
@@ -13852,7 +13852,7 @@ sub_0801715C:
 	adds r5, r0, #0
 	lsls r5, r5, #0xa
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -13869,7 +13869,7 @@ sub_0801715C:
 	adds r0, r7, #0
 	bl sub_08017260
 	adds r0, r6, #0
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
@@ -13903,7 +13903,7 @@ _080171F8:
 	bl sub_08017260
 	lsls r0, r6, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
@@ -14209,7 +14209,7 @@ _08017424:
 	bl sub_0801AAD8
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	ldr r1, [r5]
@@ -14439,12 +14439,12 @@ sub_0801760C:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08002040
+	bl Sin
 	adds r5, r0, #0
 	lsls r5, r5, #0x10
 	asrs r5, r5, #0x10
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	mov r1, sb
@@ -14661,7 +14661,7 @@ _080177BA:
 	adds r0, r4, r3
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08002080
+	bl Cos
 	movs r4, #0xb2
 	lsls r4, r4, #1
 	adds r1, r6, r4
@@ -14800,7 +14800,7 @@ _080178DC:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	adds r2, r6, r1
@@ -14827,7 +14827,7 @@ _08017920:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08002040
+	bl Sin
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	adds r2, r6, r1
@@ -14845,7 +14845,7 @@ _08017940:
 	adds r0, r0, r1
 	str r0, [r2]
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	movs r4, #0xb2
 	lsls r4, r4, #1
 	adds r2, r6, r4
@@ -14870,7 +14870,7 @@ _0801796A:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	adds r2, r6, r1
@@ -14887,7 +14887,7 @@ _0801796A:
 	subs r0, r0, r1
 	str r0, [r2]
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	movs r4, #0xb2
 	lsls r4, r4, #1
 	adds r2, r6, r4
@@ -14906,7 +14906,7 @@ _080179C0:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08002040
+	bl Sin
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	adds r2, r6, r1
@@ -14923,7 +14923,7 @@ _080179C0:
 	subs r0, r0, r1
 	str r0, [r2]
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	movs r4, #0xb2
 	lsls r4, r4, #1
 	adds r2, r6, r4
@@ -15120,7 +15120,7 @@ _08017B2C:
 	bgt _08017B60
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r4, r0
@@ -15129,7 +15129,7 @@ _08017B2C:
 _08017B60:
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #0x80
@@ -15168,7 +15168,7 @@ _08017B98:
 	bgt _08017BC0
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r4, r0
@@ -15177,7 +15177,7 @@ _08017B98:
 _08017BC0:
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #0x80
@@ -15479,7 +15479,7 @@ sub_08017DE8:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08002040
+	bl Sin
 	movs r2, #0xb0
 	lsls r2, r2, #1
 	adds r1, r6, r2
@@ -15489,7 +15489,7 @@ sub_08017DE8:
 	asrs r0, r0, #8
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08002080
+	bl Cos
 	movs r2, #0xb2
 	lsls r2, r2, #1
 	adds r1, r6, r2
@@ -15511,12 +15511,12 @@ sub_08017E28:
 	lsls r0, r0, #1
 	adds r5, r6, r0
 	ldrh r0, [r5]
-	bl sub_08002040
+	bl Sin
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	ldrh r0, [r5]
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r4, #0xa
@@ -15556,12 +15556,12 @@ sub_08017E80:
 	lsls r0, r0, #1
 	adds r5, r6, r0
 	ldrh r0, [r5]
-	bl sub_08002040
+	bl Sin
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	ldrh r0, [r5]
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r2, r4, #0xa
@@ -15603,12 +15603,12 @@ sub_08017EDC:
 	lsls r0, r0, #1
 	adds r5, r6, r0
 	ldrh r0, [r5]
-	bl sub_08002040
+	bl Sin
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	ldrh r0, [r5]
-	bl sub_08002080
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r2, r4, #0xa
@@ -15642,8 +15642,8 @@ sub_08017EDC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08017F38
-sub_08017F38:
+	thumb_func_start EnguardeBarrel_Init
+EnguardeBarrel_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -15703,8 +15703,8 @@ _08017FA4:
 _08017FB0:
 	.word 0x080180B5
 
-	thumb_func_start sub_08017FB4
-sub_08017FB4:
+	thumb_func_start EnguardeBarrel_Update
+EnguardeBarrel_Update:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r4, [r6, #0x68]
@@ -15795,8 +15795,8 @@ _0801805C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801806C
-sub_0801806C:
+	thumb_func_start EnguardeBarrel_Destroy
+EnguardeBarrel_Destroy:
 	push {lr}
 	ldr r0, [r0, #0x68]
 	cmp r0, #0
@@ -15919,8 +15919,8 @@ _08018142:
 _08018148:
 	.word 0x00014880
 
-	thumb_func_start sub_0801814C
-sub_0801814C:
+	thumb_func_start NoAnimalSign_Init
+NoAnimalSign_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x1c
@@ -15997,8 +15997,8 @@ _080181CC:
 _080181E0:
 	.word 0x03000E24
 
-	thumb_func_start sub_080181E4
-sub_080181E4:
+	thumb_func_start NoAnimalSign_Update
+NoAnimalSign_Update:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, _08018280 @ =0x030002DC
@@ -16142,8 +16142,8 @@ _080182F2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080182F8
-sub_080182F8:
+	thumb_func_start NoAnimalSign_Destroy
+NoAnimalSign_Destroy:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x1c
@@ -16725,8 +16725,8 @@ _0801874E:
 	bx r1
 	.incbin "baserom_eu.gba", 0x18752, 0x2
 
-	thumb_func_start sub_08018754
-sub_08018754:
+	thumb_func_start EllieCrate_Init
+EllieCrate_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r2, [r6, #0x14]
@@ -16819,8 +16819,8 @@ _0801880C:
 _08018810:
 	.word 0x03000E24
 
-	thumb_func_start sub_08018814
-sub_08018814:
+	thumb_func_start EllieCrate_Update
+EllieCrate_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080188DC
@@ -16844,8 +16844,8 @@ _0801883A:
 _08018840:
 	.word 0x0870A210
 
-	thumb_func_start sub_08018844
-sub_08018844:
+	thumb_func_start EllieCrate_Destroy
+EllieCrate_Destroy:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, [r1, #0x1c]
@@ -17005,8 +17005,8 @@ _08018960:
 _08018970:
 	.word 0x0870A210
 
-	thumb_func_start sub_08018974
-sub_08018974:
+	thumb_func_start ParryCrate_Init
+ParryCrate_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r3, [r6, #0x14]
@@ -17057,13 +17057,18 @@ _080189D4:
 	bx r0
 	.incbin "baserom_eu.gba", 0x189DA, 0x2
 
-	thumb_func_start sub_080189DC
-sub_080189DC:
+	thumb_func_start ParryCrate_Update
+ParryCrate_Update:
 	push {lr}
 	bl sub_080189EC
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x189E6, 0x6
+	.incbin "baserom_eu.gba", 0x189E6, 0x2
+
+	thumb_func_start ParryCrate_Destroy
+ParryCrate_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x189EA, 0x2
 
 	thumb_func_start sub_080189EC
 sub_080189EC:
@@ -22241,8 +22246,8 @@ _0801B53A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801B540
-sub_0801B540:
+	thumb_func_start NpcWrinkly283_Init
+NpcWrinkly283_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -22281,7 +22286,16 @@ sub_0801B540:
 	bx r0
 _0801B590:
 	.word 0x0000FFD8
-	.incbin "baserom_eu.gba", 0x1B594, 0x8
+
+	thumb_func_start NpcWrinkly283_Update
+NpcWrinkly283_Update:
+	bx lr
+	.incbin "baserom_eu.gba", 0x1B596, 0x2
+
+	thumb_func_start NpcWrinkly283_Destroy
+NpcWrinkly283_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x1B59A, 0x2
 
 	thumb_func_start sub_0801B59C
 sub_0801B59C:
@@ -23252,8 +23266,8 @@ _0801BCD6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801BCE0
-sub_0801BCE0:
+	thumb_func_start Barrel20_Init
+Barrel20_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -23389,8 +23403,8 @@ _0801BDFC:
 _0801BE00:
 	.word sub_0801C4E4+1
 
-	thumb_func_start sub_0801BE04
-sub_0801BE04:
+	thumb_func_start Barrel20_Update
+Barrel20_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -23643,8 +23657,8 @@ _0801BFEC:
 _0801BFF0:
 	.word sub_0801C388+1
 
-	thumb_func_start sub_0801BFF4
-sub_0801BFF4:
+	thumb_func_start Barrel20_Destroy
+Barrel20_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x68]
@@ -25631,8 +25645,8 @@ _0801D014:
 _0801D018:
 	.word 0xFFFFF400
 
-	thumb_func_start sub_0801D01C
-sub_0801D01C:
+	thumb_func_start Barrel32_Init
+Barrel32_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x40
@@ -25685,8 +25699,8 @@ _0801D084:
 _0801D088:
 	.word sub_0801D67C+1
 
-	thumb_func_start sub_0801D08C
-sub_0801D08C:
+	thumb_func_start Barrel32_Update
+Barrel32_Update:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	bl sub_0801D694
@@ -25736,8 +25750,8 @@ _0801D0E4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801D0F0
-sub_0801D0F0:
+	thumb_func_start Barrel32_Destroy
+Barrel32_Destroy:
 	push {lr}
 	ldr r0, [r0, #0x68]
 	bl Free
@@ -27729,8 +27743,8 @@ _0801DF60:
 	bx r0
 	.incbin "baserom_eu.gba", 0x1DF6E, 0x2
 
-	thumb_func_start sub_0801DF70
-sub_0801DF70:
+	thumb_func_start StarBarrel_Init
+StarBarrel_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r0, #4
@@ -27807,8 +27821,8 @@ _0801E004:
 _0801E008:
 	.word 0x03000440
 
-	thumb_func_start sub_0801E00C
-sub_0801E00C:
+	thumb_func_start StarBarrel_Update
+StarBarrel_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_0801E034
@@ -27822,8 +27836,8 @@ sub_0801E00C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x1E026, 0x2
 
-	thumb_func_start sub_0801E028
-sub_0801E028:
+	thumb_func_start StarBarrel_Destroy
+StarBarrel_Destroy:
 	push {lr}
 	ldr r0, [r0, #0x68]
 	bl Free
@@ -28512,8 +28526,8 @@ sub_0801E3DC:
 _0801E578:
 	.word 0xFFFFFF00
 
-	thumb_func_start sub_0801E57C
-sub_0801E57C:
+	thumb_func_start BonusBarrel_Init
+BonusBarrel_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -28627,8 +28641,8 @@ _0801E650:
 	bx r0
 	.incbin "baserom_eu.gba", 0x1E65A, 0x2
 
-	thumb_func_start sub_0801E65C
-sub_0801E65C:
+	thumb_func_start BonusBarrel_Update
+BonusBarrel_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -28655,8 +28669,8 @@ _0801E682:
 	bx r0
 	.incbin "baserom_eu.gba", 0x1E68E, 0x2
 
-	thumb_func_start sub_0801E690
-sub_0801E690:
+	thumb_func_start BonusBarrel_Destroy
+BonusBarrel_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x1c
@@ -28965,8 +28979,8 @@ _0801E8DA:
 _0801E8E8:
 	.word 0x030003B8
 
-	thumb_func_start sub_0801E8EC
-sub_0801E8EC:
+	thumb_func_start SteelBarrel_Init
+SteelBarrel_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -29088,8 +29102,8 @@ _0801E9EC:
 _0801E9F0:
 	.word 0x080E2D84
 
-	thumb_func_start sub_0801E9F4
-sub_0801E9F4:
+	thumb_func_start SteelBarrel_Update
+SteelBarrel_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -29446,8 +29460,8 @@ _0801ECAC:
 _0801ECB0:
 	.word sub_0801F1C8+1
 
-	thumb_func_start sub_0801ECB4
-sub_0801ECB4:
+	thumb_func_start SteelBarrel_Destroy
+SteelBarrel_Destroy:
 	push {lr}
 	ldr r0, [r0, #0x68]
 	bl Free
@@ -30913,8 +30927,8 @@ _0801F92A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801F930
-sub_0801F930:
+	thumb_func_start TntBarrel_Init
+TntBarrel_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r0, #0x34
@@ -31035,8 +31049,8 @@ _0801FA2C:
 _0801FA30:
 	.word sub_0801FFB4+1
 
-	thumb_func_start sub_0801FA34
-sub_0801FA34:
+	thumb_func_start TntBarrel_Update
+TntBarrel_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -31250,8 +31264,8 @@ _0801FBB8:
 _0801FBD0:
 	.word sub_0801FE4C+1
 
-	thumb_func_start sub_0801FBD4
-sub_0801FBD4:
+	thumb_func_start TntBarrel_Destroy
+TntBarrel_Destroy:
 	push {lr}
 	ldr r0, [r0, #0x68]
 	bl Free

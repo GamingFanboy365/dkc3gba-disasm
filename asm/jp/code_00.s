@@ -134,7 +134,7 @@ GameMain:
 	adds r1, r2, #0
 	strh r1, [r0]
 	bl InitSystem
-	bl sub_0800229C
+	bl InitStackGuard
 	bl InitHeap
 	bl SoundInit
 	bl InitInterrupts
@@ -3693,10 +3693,32 @@ _08001C72:
 	adds r0, r3, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0x1C78, 0x24
 
-	thumb_func_start sub_08001C9C
-sub_08001C9C:
+	thumb_func_start CharIsLower
+CharIsLower:
+	push {lr}
+	lsls r0, r0, #0x10
+	lsrs r1, r0, #0x10
+	ldr r2, _08001C90 @ =0xFF9F0000
+	adds r0, r0, r2
+	lsrs r0, r0, #0x10
+	cmp r0, #0x19
+	bls _08001C94
+	cmp r1, #0xdc
+	bhi _08001C94
+	movs r0, #0
+	b _08001C96
+_08001C90:
+	.word 0xFF9F0000
+_08001C94:
+	movs r0, #1
+_08001C96:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x1C9A, 0x2
+
+	thumb_func_start CharIsUpper
+CharIsUpper:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -3747,8 +3769,8 @@ _08001E50:
 _08001E60:
 	.word 0x0000FFFD
 
-	thumb_func_start sub_08001E64
-sub_08001E64:
+	thumb_func_start MemFill32
+MemFill32:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3799,8 +3821,8 @@ _08001EB2:
 _08001EBC:
 	.word 0x040000D4
 
-	thumb_func_start sub_08001EC0
-sub_08001EC0:
+	thumb_func_start MemCopy8
+MemCopy8:
 	push {r4, lr}
 	adds r3, r0, #0
 	subs r2, #1
@@ -3822,17 +3844,17 @@ _08001EDE:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08001EE4
-sub_08001EE4:
+	thumb_func_start ClearAllVram
+ClearAllVram:
 	push {lr}
-	bl sub_08001EF4
-	bl sub_08001F14
+	bl ClearBgVram
+	bl ClearObjVram
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x1EF2, 0x2
 
-	thumb_func_start sub_08001EF4
-sub_08001EF4:
+	thumb_func_start ClearBgVram
+ClearBgVram:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3849,8 +3871,8 @@ sub_08001EF4:
 _08001F10:
 	.word 0x01004000
 
-	thumb_func_start sub_08001F14
-sub_08001F14:
+	thumb_func_start ClearObjVram
+ClearObjVram:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3871,7 +3893,7 @@ _08001F30:
 InitSystem:
 	push {lr}
 	bl ClearWorkRam
-	bl sub_08001F80
+	bl ClearVideoMemory
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x1F42, 0x2
@@ -3909,18 +3931,18 @@ _08001F78:
 _08001F7C:
 	.word 0x85010000
 
-	thumb_func_start sub_08001F80
-sub_08001F80:
+	thumb_func_start ClearVideoMemory
+ClearVideoMemory:
 	push {lr}
-	bl sub_08001EE4
-	bl sub_08001FB4
-	bl sub_08001F94
+	bl ClearAllVram
+	bl ResetOam
+	bl ClearPaletteRam
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0x1F92, 0x2
 
-	thumb_func_start sub_08001F94
-sub_08001F94:
+	thumb_func_start ClearPaletteRam
+ClearPaletteRam:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3937,8 +3959,8 @@ sub_08001F94:
 _08001FB0:
 	.word 0x01000100
 
-	thumb_func_start sub_08001FB4
-sub_08001FB4:
+	thumb_func_start ResetOam
+ResetOam:
 	push {r4, lr}
 	movs r0, #0xe0
 	lsls r0, r0, #0x13
@@ -4073,16 +4095,16 @@ Divide:
 	bx r1
 	.incbin "baserom_jp.gba", 0x2096, 0x2
 
-	thumb_func_start sub_08002098
-sub_08002098:
+	thumb_func_start Modulo
+Modulo:
 	push {lr}
 	bl Bios_DivArmMod
 	pop {r1}
 	bx r1
 	.incbin "baserom_jp.gba", 0x20A2, 0x2
 
-	thumb_func_start sub_080020A4
-sub_080020A4:
+	thumb_func_start Reciprocal16
+Reciprocal16:
 	push {lr}
 	movs r1, #0x80
 	lsls r1, r1, #9
@@ -4095,8 +4117,8 @@ sub_080020A4:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080020BC
-sub_080020BC:
+	thumb_func_start Sin
+Sin:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
@@ -4130,8 +4152,8 @@ sub_080020BC:
 _080020F8:
 	.word 0x086F201C
 
-	thumb_func_start sub_080020FC
-sub_080020FC:
+	thumb_func_start Cos
+Cos:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
@@ -4300,8 +4322,8 @@ _08002294:
 	bx r1
 	.incbin "baserom_jp.gba", 0x229A, 0x2
 
-	thumb_func_start sub_0800229C
-sub_0800229C:
+	thumb_func_start InitStackGuard
+InitStackGuard:
 	ldr r0, _080022B4 @ =0x03007600
 	movs r1, #0x11
 	strb r1, [r0]
@@ -4353,8 +4375,8 @@ _080022E8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080022EC
-sub_080022EC:
+	thumb_func_start Max
+Max:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -4365,8 +4387,8 @@ _080022F8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080022FC
-sub_080022FC:
+	thumb_func_start Min
+Min:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -9053,7 +9075,7 @@ _08004FB4:
 	movs r0, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl sub_08001E64
+	bl MemFill32
 _08004FC4:
 	ldr r1, _08004FD4 @ =0x03000398
 	ldr r0, [r1]
@@ -16859,7 +16881,7 @@ sub_08009208:
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #0x49
-	bl sub_08001E64
+	bl MemFill32
 	movs r1, #0xff
 	adds r5, r4, #0
 	adds r0, r5, #0
@@ -24294,19 +24316,19 @@ _0800CB92:
 	adds r5, r0, r5
 	adds r6, r4, r6
 	ldr r1, [sp]
-	bl sub_080022FC
+	bl Min
 	str r0, [sp]
 	adds r0, r4, #0
 	ldr r1, [sp, #4]
-	bl sub_080022FC
+	bl Min
 	str r0, [sp, #4]
 	adds r0, r5, #0
 	ldr r1, [sp, #8]
-	bl sub_080022EC
+	bl Max
 	str r0, [sp, #8]
 	adds r0, r6, #0
 	mov r1, sl
-	bl sub_080022EC
+	bl Max
 	mov sl, r0
 	adds r7, #4
 	movs r0, #1
@@ -24392,7 +24414,7 @@ sub_0800CC48:
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #0x38
-	bl sub_08001E64
+	bl MemFill32
 	movs r0, #0
 	strh r5, [r4, #0x1a]
 	str r0, [r4, #0x2c]
@@ -27805,7 +27827,7 @@ sub_0800E708:
 	ldrsh r2, [r0, r1]
 	movs r0, #0
 	adds r1, r4, #0
-	bl sub_08001E64
+	bl MemFill32
 _0800E796:
 	ldr r0, [r5, #0x2c]
 	ldr r1, [r5, #8]
@@ -29158,7 +29180,7 @@ _0800F3C8:
 	lsls r2, r2, #6
 	movs r0, #0
 	adds r1, r6, #0
-	bl sub_08001E64
+	bl MemFill32
 	movs r0, #0x80
 	lsls r0, r0, #6
 	mov r1, sl
@@ -29429,7 +29451,7 @@ _0800F5D8:
 	ldrsh r2, [r1, r3]
 	movs r0, #0
 	adds r1, r4, #0
-	bl sub_08001E64
+	bl MemFill32
 	movs r0, #0
 	ldrsh r2, [r5, r0]
 	mov r0, r8
@@ -30402,7 +30424,7 @@ _0800FD16:
 	cmp r0, #0
 	bne _0800FD3E
 	mov r0, r8
-	bl sub_08001C9C
+	bl CharIsUpper
 	cmp r0, #0
 	beq _0800FD3E
 	movs r2, #0xa

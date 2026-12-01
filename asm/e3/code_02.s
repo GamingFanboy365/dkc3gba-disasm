@@ -1291,8 +1291,8 @@ _08020B16:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08020B1C
-sub_08020B1C:
+	thumb_func_start TntBarrel_Init
+TntBarrel_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r0, #0x30
@@ -1408,8 +1408,8 @@ _08020C0C:
 _08020C10:
 	.word sub_08021180+1
 
-	thumb_func_start sub_08020C14
-sub_08020C14:
+	thumb_func_start TntBarrel_Update
+TntBarrel_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1623,8 +1623,8 @@ _08020D98:
 _08020DB0:
 	.word sub_0802100C+1
 
-	thumb_func_start sub_08020DB4
-sub_08020DB4:
+	thumb_func_start TntBarrel_Destroy
+TntBarrel_Destroy:
 	push {lr}
 	ldr r0, [r0, #0x68]
 	bl Free
@@ -4519,8 +4519,8 @@ sub_08022518:
 	bx r0
 	.incbin "baserom_e3.gba", 0x22532, 0x6
 
-	thumb_func_start sub_08022538
-sub_08022538:
+	thumb_func_start Bazuka_Init
+Bazuka_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r1, #0x9c
@@ -4613,8 +4613,8 @@ _080225F4:
 _080225FC:
 	.word sub_08022AC4+1
 
-	thumb_func_start sub_08022600
-sub_08022600:
+	thumb_func_start Bazuka_Update
+Bazuka_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4639,7 +4639,11 @@ sub_08022600:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x22638, 0x4
+
+	thumb_func_start Bazuka_Destroy
+Bazuka_Destroy:
+	bx lr
+	.incbin "baserom_e3.gba", 0x2263A, 0x2
 
 	thumb_func_start sub_0802263C
 sub_0802263C:
@@ -6356,8 +6360,8 @@ _080233DA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080233EC
-sub_080233EC:
+	thumb_func_start Bazza_Init
+Bazza_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6529,13 +6533,18 @@ _08023510:
 _08023528:
 	.word sub_080236D4+1
 
-	thumb_func_start sub_0802352C
-sub_0802352C:
+	thumb_func_start Bazza_Update
+Bazza_Update:
 	push {lr}
 	bl sub_08006D1C
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x23536, 0x6
+	.incbin "baserom_e3.gba", 0x23536, 0x2
+
+	thumb_func_start Bazza_Destroy
+Bazza_Destroy:
+	bx lr
+	.incbin "baserom_e3.gba", 0x2353A, 0x2
 
 	thumb_func_start sub_0802353C
 sub_0802353C:
@@ -8317,8 +8326,8 @@ _0802429C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080242E4
-sub_080242E4:
+	thumb_func_start BootyBird125_Init
+BootyBird125_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08024284
@@ -8334,8 +8343,8 @@ sub_080242E4:
 _08024300:
 	.word sub_08024590+1
 
-	thumb_func_start sub_08024304
-sub_08024304:
+	thumb_func_start BootyBird126_Init
+BootyBird126_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl sub_08024284
@@ -8356,8 +8365,8 @@ sub_08024304:
 _0802432C:
 	.word sub_08024538+1
 
-	thumb_func_start sub_08024330
-sub_08024330:
+	thumb_func_start BootyBird_Update
+BootyBird_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08024348
@@ -8366,7 +8375,11 @@ sub_08024330:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x24344, 0x4
+
+	thumb_func_start BootyBird_Destroy
+BootyBird_Destroy:
+	bx lr
+	.incbin "baserom_e3.gba", 0x24346, 0x2
 
 	thumb_func_start sub_08024348
 sub_08024348:
@@ -15248,8 +15261,8 @@ sub_08027810:
 _0802784C:
 	.word 0x087286A4
 
-	thumb_func_start sub_08027850
-sub_08027850:
+	thumb_func_start Belcha_Init
+Belcha_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15584,8 +15597,8 @@ _08027B10:
 _08027B14:
 	.word 0x08028015
 
-	thumb_func_start sub_08027B18
-sub_08027B18:
+	thumb_func_start Belcha_Update
+Belcha_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -15609,8 +15622,8 @@ sub_08027B18:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08027B4C
-sub_08027B4C:
+	thumb_func_start Belcha_Destroy
+Belcha_Destroy:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r5, #0
@@ -21824,7 +21837,7 @@ _0802AAC6:
 	adds r0, r0, r3
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xf
 	ldr r1, [r4]
@@ -21924,7 +21937,7 @@ _0802AB8C:
 	adds r0, r0, r3
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xf
 	ldr r1, [r4]
@@ -22187,7 +22200,7 @@ _0802AD96:
 	adds r0, r0, r2
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xd
 	ldr r1, [r4]
@@ -23992,7 +24005,7 @@ _0802BB9C:
 	adds r0, r0, r2
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08001EC8
+	bl Sin
 	movs r2, #0xb2
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -25221,7 +25234,7 @@ _0802C4D6:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	ldrh r0, [r0]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x17
 	strh r0, [r7, #0xc]
@@ -25786,8 +25799,8 @@ _0802C934:
 _0802C938:
 	.word 0xFFFFDC00
 
-	thumb_func_start sub_0802C93C
-sub_0802C93C:
+	thumb_func_start KRoolenstein_Init
+KRoolenstein_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, _0802C954 @ =0x0300039C
@@ -26129,8 +26142,8 @@ _0802CC00:
 _0802CC08:
 	.word sub_0802D248+1
 
-	thumb_func_start sub_0802CC0C
-sub_0802CC0C:
+	thumb_func_start KRoolenstein_Update
+KRoolenstein_Update:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	bl sub_0802CE28
@@ -26675,7 +26688,7 @@ sub_0802D018:
 	str r0, [r2]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08001EC8
+	bl Sin
 	movs r2, #0xd0
 	lsls r2, r2, #1
 	adds r1, r4, r2

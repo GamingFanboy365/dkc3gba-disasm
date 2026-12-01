@@ -18543,7 +18543,7 @@ _08048AEA:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_0800201C
+	bl Modulo
 	cmp r0, #0xb
 	bgt _08048B50
 	lsls r1, r0, #8
@@ -18585,7 +18585,7 @@ _08048B68:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_0800201C
+	bl Modulo
 	cmp r0, #0xb
 	bgt _08048B8E
 	lsls r1, r0, #8
@@ -18611,7 +18611,7 @@ _08048BA6:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_0800201C
+	bl Modulo
 	lsls r0, r0, #8
 	ldr r1, [r5, #4]
 	subs r1, r1, r0
@@ -28698,7 +28698,7 @@ _0804D824:
 	adds r1, r1, r4
 	asrs r1, r1, #8
 	movs r0, #0x18
-	bl sub_0800201C
+	bl Modulo
 	lsls r0, r0, #8
 	ldr r1, [r5, #4]
 	subs r1, r1, r0

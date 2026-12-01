@@ -9098,8 +9098,8 @@ _0806502A:
 	bx r0
 	.incbin "baserom_us.gba", 0x65042, 0x2
 
-	thumb_func_start sub_08065044
-sub_08065044:
+	thumb_func_start GhostBarrel_Init
+GhostBarrel_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, [r5, #0x1c]
@@ -9141,8 +9141,8 @@ sub_08065044:
 _08065098:
 	.word sub_0806517C+1
 
-	thumb_func_start sub_0806509C
-sub_0806509C:
+	thumb_func_start GhostBarrel_Update
+GhostBarrel_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080650B4
@@ -9151,7 +9151,11 @@ sub_0806509C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x650B0, 0x4
+
+	thumb_func_start GhostBarrel_Destroy
+GhostBarrel_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x650B2, 0x2
 
 	thumb_func_start sub_080650B4
 sub_080650B4:
@@ -10905,8 +10909,8 @@ sub_08065DBC:
 _08065DEC:
 	.word sub_08065F7C+1
 
-	thumb_func_start sub_08065DF0
-sub_08065DF0:
+	thumb_func_start Karbine163_Init
+Karbine163_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08065DBC
@@ -12793,8 +12797,8 @@ _08066C54:
 	bx r0
 	.incbin "baserom_us.gba", 0x66C92, 0x2
 
-	thumb_func_start sub_08066C94
-sub_08066C94:
+	thumb_func_start Klasp96_Init
+Klasp96_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x98
@@ -12824,8 +12828,8 @@ sub_08066C94:
 _08066CCC:
 	.word sub_08067040+1
 
-	thumb_func_start sub_08066CD0
-sub_08066CD0:
+	thumb_func_start Klasp97_Init
+Klasp97_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x98
@@ -12843,8 +12847,8 @@ sub_08066CD0:
 _08066CF0:
 	.word sub_08066DF4+1
 
-	thumb_func_start sub_08066CF4
-sub_08066CF4:
+	thumb_func_start Klasp_Update
+Klasp_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08066BA8
@@ -12853,7 +12857,11 @@ sub_08066CF4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x66D08, 0x4
+
+	thumb_func_start Klasp_Destroy
+Klasp_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x66D0A, 0x2
 
 	thumb_func_start sub_08066D0C
 sub_08066D0C:
@@ -13896,8 +13904,8 @@ _08067590:
 	bx r0
 	.incbin "baserom_us.gba", 0x675E2, 0x2
 
-	thumb_func_start sub_080675E4
-sub_080675E4:
+	thumb_func_start KnikKnak137_Init
+KnikKnak137_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08067578
@@ -13913,8 +13921,8 @@ sub_080675E4:
 _08067600:
 	.word sub_08067954+1
 
-	thumb_func_start sub_08067604
-sub_08067604:
+	thumb_func_start KnikKnak138_Init
+KnikKnak138_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl sub_08067578
@@ -13935,8 +13943,8 @@ sub_08067604:
 _0806762C:
 	.word sub_080678FC+1
 
-	thumb_func_start sub_08067630
-sub_08067630:
+	thumb_func_start KnikKnakYellow_Init
+KnikKnakYellow_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl sub_08067578
@@ -14054,8 +14062,8 @@ _08067728:
 _0806772C:
 	.word sub_08067A60+1
 
-	thumb_func_start sub_08067730
-sub_08067730:
+	thumb_func_start KnikKnak139_Init
+KnikKnak139_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08067578
@@ -15494,8 +15502,8 @@ _08068294:
 _08068298:
 	.word sub_08068978+1
 
-	thumb_func_start sub_0806829C
-sub_0806829C:
+	thumb_func_start Knocka_Init
+Knocka_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080681AC
@@ -17697,8 +17705,8 @@ _080694F4:
 _08069500:
 	.word sub_0806992C+1
 
-	thumb_func_start sub_08069504
-sub_08069504:
+	thumb_func_start Koin_Init
+Koin_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, #0xd8
@@ -17796,8 +17804,8 @@ _080695CC:
 _080695D0:
 	.word 0x03000834
 
-	thumb_func_start sub_080695D4
-sub_080695D4:
+	thumb_func_start Koin_Update
+Koin_Update:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -17841,8 +17849,8 @@ _0806960C:
 	bx r0
 	.incbin "baserom_us.gba", 0x69626, 0x2
 
-	thumb_func_start sub_08069628
-sub_08069628:
+	thumb_func_start Koin_Destroy
+Koin_Destroy:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x1c
@@ -19405,8 +19413,8 @@ sub_0806A1E4:
 _0806A214:
 	.word sub_0806A2AC+1
 
-	thumb_func_start sub_0806A218
-sub_0806A218:
+	thumb_func_start KocoGreen_Init
+KocoGreen_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r4, [r6, #0x14]
@@ -19807,8 +19815,8 @@ _0806A530:
 	bx r0
 	.incbin "baserom_us.gba", 0x6A536, 0x5A
 
-	thumb_func_start sub_0806A590
-sub_0806A590:
+	thumb_func_start KongLetterK_Init
+KongLetterK_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #0
@@ -19862,8 +19870,8 @@ _0806A5FA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0806A600
-sub_0806A600:
+	thumb_func_start KongLetterO_Init
+KongLetterO_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #1
@@ -19919,8 +19927,8 @@ _0806A66E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0806A674
-sub_0806A674:
+	thumb_func_start KongLetterN_Init
+KongLetterN_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #2
@@ -19976,8 +19984,8 @@ _0806A6E2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0806A6E8
-sub_0806A6E8:
+	thumb_func_start KongLetterG_Init
+KongLetterG_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r1, #3
@@ -23177,8 +23185,8 @@ sub_0806BF48:
 	bx r0
 	.incbin "baserom_us.gba", 0x6BF62, 0x2
 
-	thumb_func_start sub_0806BF64
-sub_0806BF64:
+	thumb_func_start Krumple_Init
+Krumple_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -23728,8 +23736,8 @@ _0806C3B2:
 _0806C3BC:
 	.word sub_0806CBA0+1
 
-	thumb_func_start sub_0806C3C0
-sub_0806C3C0:
+	thumb_func_start KuffNKlout154_Init
+KuffNKlout154_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -23849,11 +23857,11 @@ _0806C4AC:
 _0806C4BC:
 	.word sub_0806D094+1
 
-	thumb_func_start sub_0806C4C0
-sub_0806C4C0:
+	thumb_func_start KuffNKlout156_Init
+KuffNKlout156_Init:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0806C3C0
+	bl KuffNKlout154_Init
 	ldr r1, [r4, #0x14]
 	movs r2, #0x16
 	ldrsh r0, [r1, r2]
@@ -29092,8 +29100,8 @@ _0806ED48:
 _0806ED4C:
 	.word sub_0806EF58+1
 
-	thumb_func_start sub_0806ED50
-sub_0806ED50:
+	thumb_func_start Nid123_Init
+Nid123_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x14]
@@ -29139,8 +29147,8 @@ _0806ED68:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0806EDAC
-sub_0806EDAC:
+	thumb_func_start Nid124_Init
+Nid124_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r6, [r7, #0x14]
@@ -29223,8 +29231,8 @@ _0806EE48:
 	bx r0
 	.incbin "baserom_us.gba", 0x6EE4E, 0x2
 
-	thumb_func_start sub_0806EE50
-sub_0806EE50:
+	thumb_func_start Nid_Update
+Nid_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -29247,7 +29255,12 @@ sub_0806EE50:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x6EE82, 0x6
+	.incbin "baserom_us.gba", 0x6EE82, 0x2
+
+	thumb_func_start Nid_Destroy
+Nid_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x6EE86, 0x2
 
 	thumb_func_start sub_0806EE88
 sub_0806EE88:
@@ -29675,8 +29688,8 @@ _0806F1B8:
 _0806F1BC:
 	.word sub_0806F5E0+1
 
-	thumb_func_start sub_0806F1C0
-sub_0806F1C0:
+	thumb_func_start Platform127_Init
+Platform127_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_0806F0FC
@@ -29688,8 +29701,8 @@ sub_0806F1C0:
 	bx r0
 	.incbin "baserom_us.gba", 0x6F1D6, 0x2
 
-	thumb_func_start sub_0806F1D8
-sub_0806F1D8:
+	thumb_func_start Platform128_Init
+Platform128_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl sub_0806F0FC
@@ -29706,8 +29719,8 @@ sub_0806F1D8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0806F1FC
-sub_0806F1FC:
+	thumb_func_start Platform129_Init
+Platform129_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl sub_0806F0FC
@@ -29724,8 +29737,8 @@ sub_0806F1FC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0806F220
-sub_0806F220:
+	thumb_func_start Platform130_Init
+Platform130_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl sub_0806F0FC
@@ -30759,7 +30772,7 @@ _0806F984:
 _0806F99C:
 	adds r5, r6, #0
 	adds r5, #0x68
-	ldr r4, _0806F9B8 @ =0x086EBD8C
+	ldr r4, _0806F9B8 @ =gSineTable
 	adds r0, r4, #0
 	adds r0, #0x40
 	movs r2, #0
@@ -30771,11 +30784,11 @@ _0806F99C:
 	b _0806FA3A
 	.incbin "baserom_us.gba", 0x6F9B6, 0x2
 _0806F9B8:
-	.word 0x086EBD8C
+	.word gSineTable
 _0806F9BC:
 	adds r4, r6, #0
 	adds r4, #0x68
-	ldr r5, _0806F9E8 @ =0x086EBD8C
+	ldr r5, _0806F9E8 @ =gSineTable
 	adds r0, r5, #0
 	adds r0, #0xc0
 	movs r2, #0
@@ -30794,11 +30807,11 @@ _0806F9BC:
 	bl sub_080A52EC
 	b _0806FA64
 _0806F9E8:
-	.word 0x086EBD8C
+	.word gSineTable
 _0806F9EC:
 	adds r4, r6, #0
 	adds r4, #0x68
-	ldr r5, _0806FA1C @ =0x086EBD8C
+	ldr r5, _0806FA1C @ =gSineTable
 	movs r1, #0xa0
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -30819,11 +30832,11 @@ _0806F9EC:
 	b _0806FA64
 	.incbin "baserom_us.gba", 0x6FA1A, 0x2
 _0806FA1C:
-	.word 0x086EBD8C
+	.word gSineTable
 _0806FA20:
 	adds r5, r6, #0
 	adds r5, #0x68
-	ldr r4, _0806FA4C @ =0x086EBD8C
+	ldr r4, _0806FA4C @ =gSineTable
 	movs r1, #0xe0
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -30843,7 +30856,7 @@ _0806FA3A:
 	b _0806FA66
 	.incbin "baserom_us.gba", 0x6FA4A, 0x2
 _0806FA4C:
-	.word 0x086EBD8C
+	.word gSineTable
 _0806FA50:
 	adds r4, r6, #0
 	adds r4, #0x68
@@ -31088,8 +31101,8 @@ _0806FC74:
 _0806FC78:
 	.word 0x080DF9B8
 
-	thumb_func_start sub_0806FC7C
-sub_0806FC7C:
+	thumb_func_start ReKoil111_Init
+ReKoil111_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -31105,8 +31118,8 @@ sub_0806FC7C:
 _0806FC98:
 	.word sub_0806FE20+1
 
-	thumb_func_start sub_0806FC9C
-sub_0806FC9C:
+	thumb_func_start ReKoil113_Init
+ReKoil113_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xe0
@@ -31152,8 +31165,8 @@ sub_0806FC9C:
 _0806FCF8:
 	.word sub_0806FE84+1
 
-	thumb_func_start sub_0806FCFC
-sub_0806FCFC:
+	thumb_func_start ReKoil112_Init
+ReKoil112_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, #0xe0
@@ -31224,8 +31237,8 @@ _0806FD78:
 _0806FD88:
 	.word sub_0806FE84+1
 
-	thumb_func_start sub_0806FD8C
-sub_0806FD8C:
+	thumb_func_start ReKoil114_Init
+ReKoil114_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r0, #0xe0
@@ -31278,8 +31291,8 @@ sub_0806FD8C:
 _0806FDF8:
 	.word sub_0806FE84+1
 
-	thumb_func_start sub_0806FDFC
-sub_0806FDFC:
+	thumb_func_start ReKoil_Update
+ReKoil_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_0806FAF0
@@ -31293,7 +31306,11 @@ sub_0806FDFC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x6FE1C, 0x4
+
+	thumb_func_start ReKoil_Destroy
+ReKoil_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x6FE1E, 0x2
 
 	thumb_func_start sub_0806FE20
 sub_0806FE20:

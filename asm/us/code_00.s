@@ -134,7 +134,7 @@ GameMain:
 	adds r1, r2, #0
 	strh r1, [r0]
 	bl InitSystem
-	bl sub_080020D4
+	bl InitStackGuard
 	bl InitHeap
 	bl SoundInit
 	bl InitInterrupts
@@ -2719,11 +2719,11 @@ sub_08001588:
 	adds r4, r0, #0
 	adds r6, r2, #0
 	mov r8, r3
-	bl sub_08001A98
+	bl StrLen
 	adds r5, r0, #0
 	adds r0, r6, #0
 	mov r1, r8
-	bl sub_08001A98
+	bl StrLen
 	adds r4, r4, r5
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -2828,7 +2828,7 @@ sub_08001640:
 	adds r5, r1, #0
 	adds r1, r2, #0
 	adds r0, r5, #0
-	bl sub_08001A98
+	bl StrLen
 	adds r3, r0, #0
 	b _0800167E
 _08001652:
@@ -2874,7 +2874,7 @@ sub_0800168C:
 	adds r5, r1, #0
 	adds r1, r2, #0
 	adds r0, r5, #0
-	bl sub_08001A98
+	bl StrLen
 	adds r3, r0, #0
 	ldrh r0, [r4]
 	ldr r1, _080016D4 @ =0x0000FFFD
@@ -2935,16 +2935,16 @@ sub_080016E8:
 	str r2, [sp, #4]
 	adds r0, r1, #0
 	mov r1, sb
-	bl sub_08001A98
+	bl StrLen
 	mov sl, r0
 	ldr r0, [sp, #4]
 	mov r1, sb
-	bl sub_08001A98
+	bl StrLen
 	mov r8, r0
 	adds r4, r6, #0
 	adds r0, r6, #0
 	mov r1, sb
-	bl sub_08001A98
+	bl StrLen
 	adds r5, r0, #0
 	mov r0, sl
 	lsls r7, r0, #1
@@ -3066,16 +3066,16 @@ sub_080017E0:
 	mov r8, r3
 	adds r0, r1, #0
 	mov r1, r8
-	bl sub_08001A98
+	bl StrLen
 	mov sb, r0
 	mov r0, sl
 	mov r1, r8
-	bl sub_08001A98
+	bl StrLen
 	adds r7, r0, #0
 	adds r4, r6, #0
 	adds r0, r6, #0
 	mov r1, r8
-	bl sub_08001A98
+	bl StrLen
 	adds r5, r0, #0
 	b _0800181E
 _08001816:
@@ -3323,10 +3323,10 @@ sub_080019BC:
 	adds r0, r1, #0
 	adds r7, r2, #0
 	movs r1, #0
-	bl sub_08001A98
+	bl StrLen
 	adds r0, r7, #0
 	movs r1, #0
-	bl sub_08001A98
+	bl StrLen
 	adds r5, r7, #0
 	movs r6, #0
 	b _080019E2
@@ -3339,7 +3339,7 @@ _080019D8:
 _080019E2:
 	adds r0, r7, #0
 	movs r1, #0
-	bl sub_08001A98
+	bl StrLen
 	cmp r6, r0
 	blt _080019D8
 	adds r0, r4, #0
@@ -3437,8 +3437,8 @@ _08001A88:
 	bx r1
 	.incbin "baserom_us.gba", 0x1A96, 0x2
 
-	thumb_func_start sub_08001A98
-sub_08001A98:
+	thumb_func_start StrLen
+StrLen:
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0
@@ -3454,8 +3454,8 @@ _08001AA2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08001AB0
-sub_08001AB0:
+	thumb_func_start CharIsLower
+CharIsLower:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -3477,8 +3477,8 @@ _08001ACE:
 	bx r1
 	.incbin "baserom_us.gba", 0x1AD2, 0x2
 
-	thumb_func_start sub_08001AD4
-sub_08001AD4:
+	thumb_func_start CharIsUpper
+CharIsUpper:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -3504,8 +3504,8 @@ _08001AFA:
 	bx r1
 	.incbin "baserom_us.gba", 0x1AFE, 0x19E
 
-	thumb_func_start sub_08001C9C
-sub_08001C9C:
+	thumb_func_start MemFill32
+MemFill32:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3556,8 +3556,8 @@ _08001CEA:
 _08001CF4:
 	.word 0x040000D4
 
-	thumb_func_start sub_08001CF8
-sub_08001CF8:
+	thumb_func_start MemCopy8
+MemCopy8:
 	push {r4, lr}
 	adds r3, r0, #0
 	subs r2, #1
@@ -3579,17 +3579,17 @@ _08001D16:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08001D1C
-sub_08001D1C:
+	thumb_func_start ClearAllVram
+ClearAllVram:
 	push {lr}
-	bl sub_08001D2C
-	bl sub_08001D4C
+	bl ClearBgVram
+	bl ClearObjVram
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x1D2A, 0x2
 
-	thumb_func_start sub_08001D2C
-sub_08001D2C:
+	thumb_func_start ClearBgVram
+ClearBgVram:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3606,8 +3606,8 @@ sub_08001D2C:
 _08001D48:
 	.word 0x01004000
 
-	thumb_func_start sub_08001D4C
-sub_08001D4C:
+	thumb_func_start ClearObjVram
+ClearObjVram:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3628,7 +3628,7 @@ _08001D68:
 InitSystem:
 	push {lr}
 	bl ClearWorkRam
-	bl sub_08001DB8
+	bl ClearVideoMemory
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x1D7A, 0x2
@@ -3666,18 +3666,18 @@ _08001DB0:
 _08001DB4:
 	.word 0x85010000
 
-	thumb_func_start sub_08001DB8
-sub_08001DB8:
+	thumb_func_start ClearVideoMemory
+ClearVideoMemory:
 	push {lr}
-	bl sub_08001D1C
-	bl sub_08001DEC
-	bl sub_08001DCC
+	bl ClearAllVram
+	bl ResetOam
+	bl ClearPaletteRam
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x1DCA, 0x2
 
-	thumb_func_start sub_08001DCC
-sub_08001DCC:
+	thumb_func_start ClearPaletteRam
+ClearPaletteRam:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3694,8 +3694,8 @@ sub_08001DCC:
 _08001DE8:
 	.word 0x01000100
 
-	thumb_func_start sub_08001DEC
-sub_08001DEC:
+	thumb_func_start ResetOam
+ResetOam:
 	push {r4, lr}
 	movs r0, #0xe0
 	lsls r0, r0, #0x13
@@ -3830,16 +3830,16 @@ Divide:
 	bx r1
 	.incbin "baserom_us.gba", 0x1ECE, 0x2
 
-	thumb_func_start sub_08001ED0
-sub_08001ED0:
+	thumb_func_start Modulo
+Modulo:
 	push {lr}
 	bl Bios_DivArmMod
 	pop {r1}
 	bx r1
 	.incbin "baserom_us.gba", 0x1EDA, 0x2
 
-	thumb_func_start sub_08001EDC
-sub_08001EDC:
+	thumb_func_start Reciprocal16
+Reciprocal16:
 	push {lr}
 	movs r1, #0x80
 	lsls r1, r1, #9
@@ -3852,12 +3852,12 @@ sub_08001EDC:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08001EF4
-sub_08001EF4:
+	thumb_func_start Sin
+Sin:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
-	ldr r2, _08001F30 @ =0x086EBD8C
+	ldr r2, _08001F30 @ =gSineTable
 	lsrs r0, r3, #0x18
 	lsls r1, r0, #1
 	adds r1, r1, r2
@@ -3885,14 +3885,14 @@ sub_08001EF4:
 	bx r1
 	.incbin "baserom_us.gba", 0x1F2E, 0x2
 _08001F30:
-	.word 0x086EBD8C
+	.word gSineTable
 
-	thumb_func_start sub_08001F34
-sub_08001F34:
+	thumb_func_start Cos
+Cos:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
-	ldr r2, _08001F74 @ =0x086EBD8C
+	ldr r2, _08001F74 @ =gSineTable
 	lsrs r0, r3, #0x18
 	adds r1, r0, #0
 	adds r1, #0x40
@@ -3922,7 +3922,7 @@ sub_08001F34:
 	pop {r1}
 	bx r1
 _08001F74:
-	.word 0x086EBD8C
+	.word gSineTable
 	.incbin "baserom_us.gba", 0x1F78, 0x70
 
 	thumb_func_start InitKeys
@@ -4057,8 +4057,8 @@ _080020CC:
 	bx r1
 	.incbin "baserom_us.gba", 0x20D2, 0x2
 
-	thumb_func_start sub_080020D4
-sub_080020D4:
+	thumb_func_start InitStackGuard
+InitStackGuard:
 	ldr r0, _080020EC @ =0x03007600
 	movs r1, #0x11
 	strb r1, [r0]
@@ -4110,8 +4110,8 @@ _08002120:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08002124
-sub_08002124:
+	thumb_func_start Max
+Max:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -4122,8 +4122,8 @@ _08002130:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08002134
-sub_08002134:
+	thumb_func_start Min
+Min:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -8787,7 +8787,7 @@ _08004D84:
 	movs r0, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl sub_08001C9C
+	bl MemFill32
 _08004D94:
 	ldr r1, _08004DA4 @ =0x03000398
 	ldr r0, [r1]
@@ -16539,7 +16539,7 @@ sub_08008F7C:
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #0x49
-	bl sub_08001C9C
+	bl MemFill32
 	movs r1, #0xff
 	adds r5, r4, #0
 	adds r0, r5, #0
@@ -20310,7 +20310,7 @@ _0800AC28:
 	lsrs r3, r0, #0x10
 _0800AC36:
 	lsls r2, r4, #1
-	ldr r7, _0800ACD0 @ =0x086EBD8C
+	ldr r7, _0800ACD0 @ =gSineTable
 	adds r2, r2, r7
 	adds r0, r4, #0
 	adds r0, #0x40
@@ -20388,7 +20388,7 @@ _0800ACC8:
 _0800ACCC:
 	.word 0x080DF580
 _0800ACD0:
-	.word 0x086EBD8C
+	.word gSineTable
 _0800ACD4:
 	mov r2, r8
 	movs r0, #0
@@ -23899,19 +23899,19 @@ _0800C906:
 	adds r5, r0, r5
 	adds r6, r4, r6
 	ldr r1, [sp]
-	bl sub_08002134
+	bl Min
 	str r0, [sp]
 	adds r0, r4, #0
 	ldr r1, [sp, #4]
-	bl sub_08002134
+	bl Min
 	str r0, [sp, #4]
 	adds r0, r5, #0
 	ldr r1, [sp, #8]
-	bl sub_08002124
+	bl Max
 	str r0, [sp, #8]
 	adds r0, r6, #0
 	mov r1, sl
-	bl sub_08002124
+	bl Max
 	mov sl, r0
 	adds r7, #4
 	movs r0, #1
@@ -23997,7 +23997,7 @@ sub_0800C9BC:
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #0x38
-	bl sub_08001C9C
+	bl MemFill32
 	movs r0, #0
 	strh r5, [r4, #0x1a]
 	str r0, [r4, #0x2c]
@@ -27045,7 +27045,7 @@ sub_0800E1E0:
 	adds r6, r1, #0
 	mov sb, r2
 	mov sl, r3
-	bl sub_08001A98
+	bl StrLen
 	adds r4, r0, #0
 	adds r4, #2
 	movs r0, #0x34
@@ -27290,7 +27290,7 @@ sub_0800E368:
 	ldrsh r2, [r0, r1]
 	movs r0, #0
 	adds r1, r4, #0
-	bl sub_08001C9C
+	bl MemFill32
 _0800E3F6:
 	ldr r0, [r5, #0x2c]
 	ldr r1, [r5, #8]
@@ -27715,11 +27715,11 @@ sub_0800E9A0:
 	adds r6, r1, #0
 	adds r5, r2, #0
 	movs r1, #0
-	bl sub_08001A98
+	bl StrLen
 	adds r4, r0, #0
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_08001A98
+	bl StrLen
 	adds r4, r4, r0
 	adds r4, #2
 	adds r0, r4, #0
@@ -28173,7 +28173,7 @@ sub_0800ECB4:
 	lsls r2, r1, #0x10
 	cmp r2, #0
 	beq _0800ED12
-	ldr r6, _0800ED18 @ =0x086EBD8C
+	ldr r6, _0800ED18 @ =gSineTable
 _0800ECE8:
 	lsls r1, r4, #1
 	adds r1, r1, r6
@@ -28201,7 +28201,7 @@ _0800ED12:
 	pop {r0}
 	bx r0
 _0800ED18:
-	.word 0x086EBD8C
+	.word gSineTable
 _0800ED1C:
 	.word 0xFFFF0000
 
@@ -28336,7 +28336,7 @@ _0800EE00:
 	lsls r2, r2, #6
 	movs r0, #0
 	adds r1, r5, #0
-	bl sub_08001C9C
+	bl MemFill32
 	ldr r4, [sp, #0xc]
 	b _0800EEC8
 	.incbin "baserom_us.gba", 0xEE32, 0x2
@@ -28510,7 +28510,7 @@ _0800EF54:
 	ldrsh r2, [r1, r3]
 	movs r0, #0
 	adds r1, r4, #0
-	bl sub_08001C9C
+	bl MemFill32
 	movs r0, #0
 	ldrsh r2, [r5, r0]
 	mov r0, r8
@@ -29022,7 +29022,7 @@ _0800F334:
 	ands r5, r2
 	adds r0, r5, #0
 	ldr r1, [sp, #0xc]
-	bl sub_08001AB0
+	bl CharIsLower
 	cmp r0, #0
 	beq _0800F35A
 	movs r3, #8
@@ -29031,7 +29031,7 @@ _0800F334:
 _0800F35A:
 	adds r0, r5, #0
 	ldr r1, [sp, #0xc]
-	bl sub_08001AD4
+	bl CharIsUpper
 	cmp r0, #0
 	beq _0800F36C
 	movs r1, #0xa
@@ -29185,7 +29185,7 @@ _0800F468:
 	cmp r0, #0
 	bne _0800F490
 	mov r0, r8
-	bl sub_08001AD4
+	bl CharIsUpper
 	cmp r0, #0
 	beq _0800F490
 	movs r2, #0xa
@@ -29553,7 +29553,7 @@ sub_0800F8E0:
 	push {r5, r6, r7}
 	sub sp, #0xc
 	adds r5, r0, #0
-	bl sub_08001D2C
+	bl ClearBgVram
 	ldr r4, _0800F95C @ =0x030002DC
 	movs r0, #0xb2
 	lsls r0, r0, #1
@@ -30388,7 +30388,7 @@ _0800FF0C:
 	adds r6, r0, #0
 	mov r0, r8
 	adds r1, r6, #0
-	bl sub_08001ED0
+	bl Modulo
 	adds r6, r0, #0
 	ldr r1, [r4, #0x20]
 	movs r0, #0x18
@@ -30396,7 +30396,7 @@ _0800FF0C:
 	adds r5, r0, #0
 	mov r0, sb
 	adds r1, r5, #0
-	bl sub_08001ED0
+	bl Modulo
 	adds r5, r0, #0
 	ldr r1, [r4, #0x1c]
 	cmp r1, #0
@@ -30405,7 +30405,7 @@ _0800FF0C:
 _0800FF3E:
 	asrs r1, r1, #3
 	movs r0, #3
-	bl sub_08001ED0
+	bl Modulo
 	adds r7, r0, #0
 	ldr r1, [r4, #0x20]
 	cmp r1, #0
@@ -30414,7 +30414,7 @@ _0800FF3E:
 _0800FF50:
 	asrs r1, r1, #3
 	movs r0, #3
-	bl sub_08001ED0
+	bl Modulo
 	adds r2, r0, #0
 	ldr r1, [r4, #0x20]
 	cmp r1, #0
@@ -30424,7 +30424,7 @@ _0800FF62:
 	asrs r1, r1, #3
 	movs r0, #0x15
 	str r2, [sp]
-	bl sub_08001ED0
+	bl Modulo
 	str r0, [r4, #0x24]
 	ldrh r1, [r4, #0x2a]
 	movs r0, #4

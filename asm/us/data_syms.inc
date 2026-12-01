@@ -27,6 +27,7 @@
 	.set gEepromType64K, 0x080E38E8
 	.set gResourceDirectory, 0x080E3A10
 	.set gResourceArchive, 0x080E3A38
+	.set gSineTable, 0x086EBD8C
 	.set gObjectTypeSizes, 0x086EF444
 	.set gBoxShapeTable, 0x086F3F3C
 	.set gActorClasses, 0x086F45D4

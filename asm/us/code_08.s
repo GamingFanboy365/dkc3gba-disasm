@@ -29,7 +29,7 @@ sub_08080018:
 	adds r0, r0, r1
 	strh r0, [r5, #0x10]
 	ldrh r0, [r5, #0x10]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r6, r0, #0x16
 	adds r0, r5, #0
@@ -162,7 +162,7 @@ _08080110:
 	ldrh r0, [r0]
 	lsrs r0, r0, #8
 	lsls r0, r0, #1
-	ldr r2, _080801B8 @ =0x086EBD8C
+	ldr r2, _080801B8 @ =gSineTable
 	adds r0, r0, r2
 	movs r2, #0
 	ldrsh r0, [r0, r2]
@@ -233,7 +233,7 @@ _080801B0:
 _080801B4:
 	.word 0x030002DC
 _080801B8:
-	.word 0x086EBD8C
+	.word gSineTable
 _080801BC:
 	.word 0x080E1F08
 _080801C0:
@@ -246,7 +246,7 @@ _080801C4:
 	movs r1, #0x7f
 	ands r0, r1
 	lsls r0, r0, #1
-	ldr r1, _08080210 @ =0x086EBD8C
+	ldr r1, _08080210 @ =gSineTable
 	adds r0, r0, r1
 	movs r2, #0
 	ldrsh r0, [r0, r2]
@@ -278,7 +278,7 @@ _080801F6:
 	pop {r0}
 	bx r0
 _08080210:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08080214
 sub_08080214:
@@ -367,7 +367,7 @@ _080802A2:
 	blt _080802A2
 _080802AE:
 	ldrh r0, [r7, #0xc]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	ldr r1, [r7, #4]
@@ -375,7 +375,7 @@ _080802AE:
 	asrs r0, r0, #8
 	mov r8, r0
 	ldrh r0, [r7, #0x10]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	ldr r1, [r7, #8]
@@ -4673,7 +4673,7 @@ _080823B4:
 	ldr r3, [r5, #0x14]
 	asrs r0, r3, #8
 	movs r1, #0x7f
-	ldr r2, _08082408 @ =0x086EBD8C
+	ldr r2, _08082408 @ =gSineTable
 	ands r0, r1
 	lsls r0, r0, #1
 	adds r0, r0, r2
@@ -4713,7 +4713,7 @@ _080823B4:
 	b _080824D8
 	.incbin "baserom_us.gba", 0x82406, 0x2
 _08082408:
-	.word 0x086EBD8C
+	.word gSineTable
 _0808240C:
 	ldr r1, [r5, #0x14]
 	subs r1, #0x40
@@ -4736,7 +4736,7 @@ _0808242C:
 	ldr r4, [r5, #0x14]
 	asrs r0, r4, #8
 	movs r1, #0x7f
-	ldr r2, _08082494 @ =0x086EBD8C
+	ldr r2, _08082494 @ =gSineTable
 	ands r0, r1
 	lsls r0, r0, #1
 	adds r0, r0, r2
@@ -4785,7 +4785,7 @@ _0808242C:
 	bl PlaySfx
 	b _080824D8
 _08082494:
-	.word 0x086EBD8C
+	.word gSineTable
 _08082498:
 	.word 0x80FF0000
 _0808249C:
@@ -5585,7 +5585,7 @@ _08082AB8:
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
-	ldr r2, _08082B9C @ =0x086EBD8C
+	ldr r2, _08082B9C @ =gSineTable
 	adds r0, r0, r2
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -5698,7 +5698,7 @@ _08082B94:
 _08082B98:
 	.word 0x030002DC
 _08082B9C:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08082BA0
 sub_08082BA0:
@@ -5776,7 +5776,7 @@ _08082C22:
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
-	ldr r7, _08082C70 @ =0x086EBD8C
+	ldr r7, _08082C70 @ =gSineTable
 	adds r0, r0, r7
 	movs r2, #0
 	ldrsh r0, [r0, r2]
@@ -5812,7 +5812,7 @@ _08082C68:
 _08082C6C:
 	.word 0x030002DC
 _08082C70:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08082C74
 sub_08082C74:
@@ -5893,7 +5893,7 @@ _08082CFC:
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
-	ldr r7, _08082D4C @ =0x086EBD8C
+	ldr r7, _08082D4C @ =gSineTable
 	adds r0, r0, r7
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -5930,7 +5930,7 @@ _08082D44:
 _08082D48:
 	.word 0x030002DC
 _08082D4C:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08082D50
 sub_08082D50:
@@ -6016,7 +6016,7 @@ _08082DE2:
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
-	ldr r2, _08082E34 @ =0x086EBD8C
+	ldr r2, _08082E34 @ =gSineTable
 	adds r0, r0, r2
 	movs r7, #0
 	ldrsh r0, [r0, r7]
@@ -6054,7 +6054,7 @@ _08082E2C:
 _08082E30:
 	.word 0x030002DC
 _08082E34:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08082E38
 sub_08082E38:
@@ -6135,7 +6135,7 @@ _08082EC0:
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
-	ldr r2, _08082F18 @ =0x086EBD8C
+	ldr r2, _08082F18 @ =gSineTable
 	adds r0, r0, r2
 	movs r7, #0
 	ldrsh r0, [r0, r7]
@@ -6176,7 +6176,7 @@ _08082F10:
 _08082F14:
 	.word 0x030002DC
 _08082F18:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08082F1C
 sub_08082F1C:
@@ -6267,7 +6267,7 @@ _08082FB6:
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
-	ldr r1, _08083028 @ =0x086EBD8C
+	ldr r1, _08083028 @ =gSineTable
 	adds r0, r0, r1
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -6319,7 +6319,7 @@ _08083020:
 _08083024:
 	.word 0x030002DC
 _08083028:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_0808302C
 sub_0808302C:
@@ -6429,7 +6429,7 @@ _080830EA:
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
-	ldr r1, _08083170 @ =0x086EBD8C
+	ldr r1, _08083170 @ =gSineTable
 	adds r0, r0, r1
 	movs r3, #0
 	ldrsh r0, [r0, r3]
@@ -6490,7 +6490,7 @@ _08083168:
 _0808316C:
 	.word 0x030002DC
 _08083170:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08083174
 sub_08083174:
@@ -9615,7 +9615,7 @@ _08084934:
 	adds r1, r0, #0
 	subs r1, #0xb
 	movs r0, #0x18
-	bl sub_08001ED0
+	bl Modulo
 	adds r1, r0, #0
 	cmp r1, #4
 	bls _08084968
@@ -9684,7 +9684,7 @@ _080849B8:
 	adds r1, r0, #0
 	subs r1, #0xb
 	movs r0, #0x18
-	bl sub_08001ED0
+	bl Modulo
 	adds r1, r0, #0
 	cmp r1, #4
 	bls _080849F2
@@ -12751,7 +12751,7 @@ sub_08086530:
 	adds r0, r0, r1
 	ldr r1, [r2, #0x58]
 	adds r2, r0, r1
-	ldr r0, _080865BC @ =0x086EBD8C
+	ldr r0, _080865BC @ =gSineTable
 	mov r8, r0
 	adds r5, r3, #0
 	ldr r0, [sp]
@@ -12803,7 +12803,7 @@ _080865B4:
 _080865B8:
 	.word 0x030002DC
 _080865BC:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_080865C0
 sub_080865C0:
@@ -13980,7 +13980,7 @@ _08087294:
 	movs r1, #0x82
 	lsls r1, r1, #1
 	adds r3, r6, r1
-	ldr r2, _080873AC @ =0x086EBD8C
+	ldr r2, _080873AC @ =gSineTable
 	adds r2, #0x40
 	movs r0, #0
 	ldrsh r1, [r2, r0]
@@ -14012,7 +14012,7 @@ _080873A4:
 _080873A8:
 	.word 0x03000440
 _080873AC:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_080873B0
 sub_080873B0:
@@ -14229,9 +14229,9 @@ _08087544:
 	adds r4, r5, #0
 	adds r4, #0xf8
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -14241,9 +14241,9 @@ _08087544:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -14253,9 +14253,9 @@ _08087544:
 	adds r6, r5, r0
 	strh r1, [r6]
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -14266,9 +14266,9 @@ _08087544:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -17744,7 +17744,7 @@ _08089034:
 	.word _0808912C
 	.word _0808914C
 _08089058:
-	ldr r2, _08089078 @ =0x086EBD8C
+	ldr r2, _08089078 @ =gSineTable
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r2, r1
@@ -17761,9 +17761,9 @@ _08089058:
 	b _08089166
 	.incbin "baserom_us.gba", 0x89076, 0x2
 _08089078:
-	.word 0x086EBD8C
+	.word gSineTable
 _0808907C:
-	ldr r2, _0808909C @ =0x086EBD8C
+	ldr r2, _0808909C @ =gSineTable
 	movs r1, #0xa0
 	lsls r1, r1, #1
 	adds r0, r2, r1
@@ -17780,9 +17780,9 @@ _0808907C:
 	b _08089166
 	.incbin "baserom_us.gba", 0x8909A, 0x2
 _0808909C:
-	.word 0x086EBD8C
+	.word gSineTable
 _080890A0:
-	ldr r2, _080890C0 @ =0x086EBD8C
+	ldr r2, _080890C0 @ =gSineTable
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	adds r0, r2, r1
@@ -17799,9 +17799,9 @@ _080890A0:
 	b _0808916C
 	.incbin "baserom_us.gba", 0x890BE, 0x2
 _080890C0:
-	.word 0x086EBD8C
+	.word gSineTable
 _080890C4:
-	ldr r2, _080890E4 @ =0x086EBD8C
+	ldr r2, _080890E4 @ =gSineTable
 	movs r1, #0xde
 	lsls r1, r1, #1
 	adds r0, r2, r1
@@ -17818,9 +17818,9 @@ _080890C4:
 	b _0808916C
 	.incbin "baserom_us.gba", 0x890E2, 0x2
 _080890E4:
-	.word 0x086EBD8C
+	.word gSineTable
 _080890E8:
-	ldr r2, _08089104 @ =0x086EBD8C
+	ldr r2, _08089104 @ =gSineTable
 	movs r1, #0
 	ldrsh r0, [r2, r1]
 	lsls r1, r0, #3
@@ -17835,9 +17835,9 @@ _080890E8:
 	b _0808916C
 	.incbin "baserom_us.gba", 0x89102, 0x2
 _08089104:
-	.word 0x086EBD8C
+	.word gSineTable
 _08089108:
-	ldr r2, _08089128 @ =0x086EBD8C
+	ldr r2, _08089128 @ =gSineTable
 	adds r0, r2, #0
 	adds r0, #0x40
 	movs r1, #0
@@ -17854,9 +17854,9 @@ _08089108:
 	b _0808916C
 	.incbin "baserom_us.gba", 0x89126, 0x2
 _08089128:
-	.word 0x086EBD8C
+	.word gSineTable
 _0808912C:
-	ldr r2, _08089148 @ =0x086EBD8C
+	ldr r2, _08089148 @ =gSineTable
 	adds r0, r2, #0
 	adds r0, #0x80
 	movs r1, #0
@@ -17871,9 +17871,9 @@ _0808912C:
 	lsls r1, r1, #1
 	b _08089166
 _08089148:
-	.word 0x086EBD8C
+	.word gSineTable
 _0808914C:
-	ldr r2, _08089180 @ =0x086EBD8C
+	ldr r2, _08089180 @ =gSineTable
 	adds r0, r2, #0
 	adds r0, #0xc0
 	movs r1, #0
@@ -17903,7 +17903,7 @@ _08089178:
 	bx r0
 	.incbin "baserom_us.gba", 0x8917E, 0x2
 _08089180:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08089184
 sub_08089184:
@@ -19002,7 +19002,7 @@ _080898E8:
 	movs r1, #0x82
 	lsls r1, r1, #1
 	adds r2, r7, r1
-	ldr r0, _08089A18 @ =0x086EBD8C
+	ldr r0, _08089A18 @ =gSineTable
 	adds r0, #0x40
 	movs r4, #0
 	ldrsh r1, [r0, r4]
@@ -19026,7 +19026,7 @@ _08089A10:
 _08089A14:
 	.word 0x03000440
 _08089A18:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08089A1C
 sub_08089A1C:
@@ -19278,17 +19278,17 @@ sub_08089BE0:
 	adds r4, r6, #0
 	adds r4, #0xf8
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	movs r0, #0xca
 	lsls r0, r0, #1
 	adds r5, r6, r0
 	strh r7, [r5]
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	movs r2, #0xcb
 	lsls r2, r2, #1
 	adds r1, r6, r2
@@ -19368,9 +19368,9 @@ _08089CA4:
 	adds r4, r6, #0
 	adds r4, #0xf8
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -19380,9 +19380,9 @@ _08089CA4:
 	adds r0, r6, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -19392,9 +19392,9 @@ _08089CA4:
 	adds r5, r6, r0
 	strh r1, [r5]
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -19405,9 +19405,9 @@ _08089CA4:
 	adds r0, r6, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -20096,7 +20096,7 @@ _0808A154:
 	movs r0, #0x82
 	lsls r0, r0, #1
 	adds r3, r6, r0
-	ldr r2, _0808A278 @ =0x086EBD8C
+	ldr r2, _0808A278 @ =gSineTable
 	adds r2, #0x40
 	movs r0, #0
 	ldrsh r1, [r2, r0]
@@ -20127,7 +20127,7 @@ _0808A270:
 _0808A274:
 	.word 0x03000440
 _0808A278:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_0808A27C
 sub_0808A27C:
@@ -20357,9 +20357,9 @@ _0808A42C:
 	adds r4, r5, #0
 	adds r4, #0xf8
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -20369,9 +20369,9 @@ _0808A42C:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -20381,9 +20381,9 @@ _0808A42C:
 	adds r6, r5, r0
 	strh r1, [r6]
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -20394,9 +20394,9 @@ _0808A42C:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -21084,7 +21084,7 @@ _0808A91C:
 	movs r1, #0x82
 	lsls r1, r1, #1
 	adds r3, r6, r1
-	ldr r2, _0808AA2C @ =0x086EBD8C
+	ldr r2, _0808AA2C @ =gSineTable
 	adds r2, #0x40
 	movs r0, #0
 	ldrsh r1, [r2, r0]
@@ -21115,7 +21115,7 @@ _0808AA24:
 _0808AA28:
 	.word 0x03000440
 _0808AA2C:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_0808AA30
 sub_0808AA30:
@@ -21389,9 +21389,9 @@ _0808AC34:
 	adds r4, r5, #0
 	adds r4, #0xf8
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -21401,9 +21401,9 @@ _0808AC34:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -21413,9 +21413,9 @@ _0808AC34:
 	adds r6, r5, r0
 	strh r1, [r6]
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -21426,9 +21426,9 @@ _0808AC34:
 	adds r0, r5, r2
 	strh r1, [r0]
 	ldrh r0, [r4]
-	bl sub_08001F34
+	bl Cos
 	ldrh r0, [r4]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
@@ -25252,7 +25252,7 @@ _0808CA80:
 	movs r0, #5
 	b _0808CB56
 _0808CA90:
-	ldr r4, _0808CAC0 @ =0x086EBD8C
+	ldr r4, _0808CAC0 @ =gSineTable
 	adds r4, #0x40
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -25275,9 +25275,9 @@ _0808CA90:
 	movs r0, #8
 	b _0808CB56
 _0808CAC0:
-	.word 0x086EBD8C
+	.word gSineTable
 _0808CAC4:
-	ldr r4, _0808CAF4 @ =0x086EBD8C
+	ldr r4, _0808CAF4 @ =gSineTable
 	adds r4, #0x40
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -25300,9 +25300,9 @@ _0808CAC4:
 	str r1, [r0]
 	b _0808CB58
 _0808CAF4:
-	.word 0x086EBD8C
+	.word gSineTable
 _0808CAF8:
-	ldr r4, _0808CB28 @ =0x086EBD8C
+	ldr r4, _0808CB28 @ =gSineTable
 	adds r4, #0x40
 	movs r2, #0
 	ldrsh r0, [r4, r2]
@@ -25325,9 +25325,9 @@ _0808CAF8:
 	b _0808CB56
 	.incbin "baserom_us.gba", 0x8CB26, 0x2
 _0808CB28:
-	.word 0x086EBD8C
+	.word gSineTable
 _0808CB2C:
-	ldr r4, _0808CB98 @ =0x086EBD8C
+	ldr r4, _0808CB98 @ =gSineTable
 	adds r4, #0x40
 	movs r2, #0
 	ldrsh r0, [r4, r2]
@@ -25378,7 +25378,7 @@ _0808CB58:
 	bl sub_0808F424
 	b _0808CBA6
 _0808CB98:
-	.word 0x086EBD8C
+	.word gSineTable
 _0808CB9C:
 	.word 0x03000440
 _0808CBA0:

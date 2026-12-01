@@ -1577,11 +1577,11 @@ sub_08090C30:
 	subs r5, r0, r5
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001F34
+	bl Cos
 	adds r4, r0, #0
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001EF4
+	bl Sin
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r2, r4, #0
@@ -1595,11 +1595,11 @@ sub_08090C30:
 	add sb, r2
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001EF4
+	bl Sin
 	adds r4, r0, #0
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001F34
+	bl Cos
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r2, r4, #0
@@ -1648,7 +1648,7 @@ sub_08090C30:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r6, r0
@@ -1656,7 +1656,7 @@ sub_08090C30:
 	rsbs r0, r0, #0
 	strh r0, [r5, #0x28]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r6, r0
@@ -1962,14 +1962,14 @@ sub_08090F28:
 	lsls r5, r0, #0x10
 	lsrs r4, r5, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
 	adds r1, r1, r0
 	asrs r7, r1, #6
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x15
 	rsbs r6, r0, #0
@@ -1983,14 +1983,14 @@ _08090F68:
 	lsls r5, r0, #0x10
 	lsrs r4, r5, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #1
 	adds r1, r1, r0
 	asrs r7, r1, #6
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x15
 	rsbs r6, r0, #0
@@ -2001,12 +2001,12 @@ _08090F8E:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x16
 	adds r7, r7, r0
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x17
 	subs r6, r6, r0
@@ -2023,14 +2023,14 @@ _08090F8E:
 	adds r5, r0, #0
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	adds r1, r5, #0
 	adds r1, #0xe0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xd
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	adds r1, r5, #0
 	adds r1, #0xe4
 	lsls r0, r0, #0x10
@@ -3569,12 +3569,12 @@ _08091C40:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	adds r5, r0, #0
 	lsls r5, r5, #0x10
 	asrs r5, r5, #0x13
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	adds r1, r0, #0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #3
@@ -3914,7 +3914,7 @@ _08091ECC:
 	adds r1, r1, r0
 	adds r0, r5, #0
 	movs r2, #3
-	bl sub_08001CF8
+	bl MemCopy8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -6507,7 +6507,7 @@ sub_080932E0:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	ldr r2, [r5]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -6518,7 +6518,7 @@ sub_080932E0:
 	adds r0, r0, r1
 	str r0, [r6]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	ldr r1, [r5]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xc
@@ -6602,14 +6602,14 @@ _08093384:
 	adds r4, r4, r0
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r5]
 	adds r1, r1, r0
 	str r1, [r5]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r5, #4]
@@ -6744,14 +6744,14 @@ sub_08093498:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r7]
 	adds r1, r1, r0
 	str r1, [r7]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r2, [r7, #4]
@@ -6823,14 +6823,14 @@ _08093538:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r7]
 	adds r1, r1, r0
 	str r1, [r7]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r2, [r7, #4]
@@ -9127,7 +9127,7 @@ _0809469E:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	ldr r2, [r5]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
@@ -9138,7 +9138,7 @@ _0809469E:
 	adds r0, r0, r1
 	str r0, [r6]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	ldr r1, [r5]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xc
@@ -9295,14 +9295,14 @@ _080947B0:
 	adds r4, r4, r0
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r5]
 	adds r1, r1, r0
 	str r1, [r5]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r5, #4]
@@ -9445,14 +9445,14 @@ _080948E0:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r1, [r7]
 	adds r1, r1, r0
 	str r1, [r7]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
 	ldr r2, [r7, #4]
@@ -9660,11 +9660,11 @@ sub_08094AD0:
 	subs r5, r0, r5
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001F34
+	bl Cos
 	adds r4, r0, #0
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001EF4
+	bl Sin
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r2, r4, #0
@@ -9678,11 +9678,11 @@ sub_08094AD0:
 	add sb, r2
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001EF4
+	bl Sin
 	adds r4, r0, #0
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001F34
+	bl Cos
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r2, r4, #0
@@ -9730,7 +9730,7 @@ sub_08094AD0:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r6, r0
@@ -9738,7 +9738,7 @@ sub_08094AD0:
 	rsbs r0, r0, #0
 	strh r0, [r5, #0x28]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r6, r0
@@ -10007,20 +10007,20 @@ sub_08094DA0:
 	subs r4, r0, r4
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001EF4
+	bl Sin
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r4, r0
 	add sb, r0
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001F34
+	bl Cos
 	mov r1, r8
 	ldrh r0, [r1, #0x18]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r4, r0
@@ -10062,7 +10062,7 @@ sub_08094DA0:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r6, r0
@@ -10070,7 +10070,7 @@ sub_08094DA0:
 	rsbs r0, r0, #0
 	strh r0, [r5, #0x28]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	muls r0, r6, r0
@@ -10558,10 +10558,10 @@ _080951EA:
 	lsls r5, r5, #0x10
 	lsrs r5, r5, #0x10
 	adds r0, r5, #0
-	bl sub_08001F34
+	bl Cos
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	ldr r1, [r6, #0x1c]
@@ -10574,10 +10574,10 @@ _080951EA:
 	subs r2, r2, r0
 	asrs r7, r2, #8
 	adds r0, r5, #0
-	bl sub_08001EF4
+	bl Sin
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	ldr r1, [r6, #0x1c]
@@ -10857,7 +10857,7 @@ sub_08095400:
 	cmp r0, #0
 	ble _08095428
 	ldrh r0, [r4, #0xc]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -10873,7 +10873,7 @@ _08095428:
 	cmp r0, #0
 	bge _0809544A
 	ldrh r0, [r4, #0xc]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -10892,7 +10892,7 @@ _0809544A:
 	cmp r0, #0
 	ble _0809546C
 	ldrh r0, [r4, #0xc]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -10908,7 +10908,7 @@ _0809546C:
 	cmp r0, #0
 	bge _0809548E
 	ldrh r0, [r4, #0xc]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -10936,7 +10936,7 @@ sub_08095494:
 	cmp r0, #0
 	bne _080954CE
 	ldrh r0, [r4, #0x10]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -10946,7 +10946,7 @@ sub_08095494:
 	adds r0, r0, r1
 	str r0, [r4, #0x1c]
 	ldrh r0, [r4, #0x10]
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -11090,7 +11090,7 @@ _0809559C:
 	adds r4, r4, r0
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -11100,7 +11100,7 @@ _0809559C:
 	adds r0, r0, r1
 	str r0, [r6, #0x1c]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -11111,7 +11111,7 @@ _0809559C:
 	adds r0, r0, r1
 	str r0, [r6, #0x20]
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -11121,7 +11121,7 @@ _0809559C:
 	subs r0, r0, r1
 	str r0, [r7, #0x1c]
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r0, #0
@@ -11180,10 +11180,10 @@ sub_08095658:
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	lsls r5, r5, #0x10
 	asrs r5, r5, #0x10
 	ldr r1, [r7, #0x1c]
@@ -11196,10 +11196,10 @@ sub_08095658:
 	subs r6, r6, r0
 	asrs r6, r6, #8
 	adds r0, r4, #0
-	bl sub_08001EF4
+	bl Sin
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_08001F34
+	bl Cos
 	lsls r5, r5, #0x10
 	asrs r5, r5, #0x10
 	ldr r1, [r7, #0x1c]
@@ -12223,7 +12223,7 @@ _08095E6E:
 sub_08095E74:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
-	bl sub_08001D1C
+	bl ClearAllVram
 	movs r6, #1
 	rsbs r6, r6, #0
 	adds r1, r6, #0
@@ -13110,7 +13110,7 @@ _08096538:
 	adds r4, r0, #0
 	ldr r1, [r5, #0x68]
 	subs r1, r1, r4
-	ldr r3, _080965A0 @ =0x086EBD8C
+	ldr r3, _080965A0 @ =gSineTable
 	asrs r1, r1, #8
 	lsls r0, r1, #0x18
 	lsrs r0, r0, #0x17
@@ -13157,7 +13157,7 @@ _08096598:
 	pop {r0}
 	bx r0
 _080965A0:
-	.word 0x086EBD8C
+	.word gSineTable
 	.incbin "baserom_us.gba", 0x965A4, 0x4
 
 	thumb_func_start sub_080965A8
@@ -13411,7 +13411,7 @@ _0809677C:
 	adds r4, r0, #0
 	ldr r1, [r5, #0x68]
 	subs r1, r1, r4
-	ldr r2, _080967E4 @ =0x086EBD8C
+	ldr r2, _080967E4 @ =gSineTable
 	asrs r1, r1, #8
 	lsls r0, r1, #0x18
 	lsrs r0, r0, #0x17
@@ -13458,7 +13458,7 @@ _080967D2:
 	bx r0
 	.incbin "baserom_us.gba", 0x967E2, 0x2
 _080967E4:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_080967E8
 sub_080967E8:
@@ -15890,7 +15890,7 @@ _08097A50:
 	ldr r0, [r4]
 	ldr r1, _08097AB8 @ =0x00007FFF
 	ands r0, r1
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #8
@@ -21222,7 +21222,7 @@ sub_0809A408:
 	ldrb r1, [r2]
 	adds r1, #7
 	strb r1, [r2]
-	ldr r3, _0809A42C @ =0x086EBD8C
+	ldr r3, _0809A42C @ =gSineTable
 	ldrb r1, [r2]
 	lsls r1, r1, #1
 	adds r1, r1, r3
@@ -21236,7 +21236,7 @@ sub_0809A408:
 	str r0, [r1, #0x54]
 	bx lr
 _0809A42C:
-	.word 0x086EBD8C
+	.word gSineTable
 _0809A430:
 	.word 0x030002DC
 
@@ -21627,7 +21627,7 @@ _0809A6FC:
 	strh r0, [r1]
 	adds r2, r5, #0
 	adds r2, #0xe4
-	ldr r1, _0809A740 @ =0x086EBD8C
+	ldr r1, _0809A740 @ =gSineTable
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x17
 	lsls r0, r0, #0x18
@@ -21643,7 +21643,7 @@ _0809A6FC:
 	bx r0
 	.incbin "baserom_us.gba", 0x9A73E, 0x2
 _0809A740:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_0809A744
 sub_0809A744:
@@ -23195,8 +23195,8 @@ _0809B2FC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809B300
-sub_0809B300:
+	thumb_func_start NpcBachelor_Init
+NpcBachelor_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -23217,18 +23217,23 @@ _0809B318:
 	bx r0
 	.incbin "baserom_us.gba", 0x9B322, 0x2
 
-	thumb_func_start sub_0809B324
-sub_0809B324:
+	thumb_func_start NpcBachelor_Update
+NpcBachelor_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl sub_0800CD08
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9B332, 0x6
+	.incbin "baserom_us.gba", 0x9B332, 0x2
 
-	thumb_func_start sub_0809B338
-sub_0809B338:
+	thumb_func_start NpcBachelor_Destroy
+NpcBachelor_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B336, 0x2
+
+	thumb_func_start NpcBaffle_Init
+NpcBaffle_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -23249,15 +23254,20 @@ _0809B350:
 	bx r0
 	.incbin "baserom_us.gba", 0x9B35A, 0x2
 
-	thumb_func_start sub_0809B35C
-sub_0809B35C:
+	thumb_func_start NpcBaffle_Update
+NpcBaffle_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl sub_0800CDFC
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9B36A, 0x6
+	.incbin "baserom_us.gba", 0x9B36A, 0x2
+
+	thumb_func_start NpcBaffle_Destroy
+NpcBaffle_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B36E, 0x2
 
 	thumb_func_start sub_0809B370
 sub_0809B370:
@@ -23438,8 +23448,8 @@ _0809B4B8:
 _0809B4C0:
 	.word 0x0000012B
 
-	thumb_func_start sub_0809B4C4
-sub_0809B4C4:
+	thumb_func_start NpcBananaQueen290_Init
+NpcBananaQueen290_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -23466,8 +23476,8 @@ _0809B4DC:
 _0809B4F0:
 	.word 0x0809B551
 
-	thumb_func_start sub_0809B4F4
-sub_0809B4F4:
+	thumb_func_start NpcBananaQueen290_Update
+NpcBananaQueen290_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08006D4C
@@ -23477,7 +23487,12 @@ sub_0809B4F4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9B50A, 0x6
+	.incbin "baserom_us.gba", 0x9B50A, 0x2
+
+	thumb_func_start NpcBananaQueen290_Destroy
+NpcBananaQueen290_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B50E, 0x2
 
 	thumb_func_start sub_0809B510
 sub_0809B510:
@@ -23892,8 +23907,8 @@ _0809B82A:
 	bx r0
 	.incbin "baserom_us.gba", 0x9B836, 0x2
 
-	thumb_func_start sub_0809B838
-sub_0809B838:
+	thumb_func_start NpcBananaQueen293_Init
+NpcBananaQueen293_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0x96
@@ -23933,10 +23948,19 @@ _0809B85A:
 	bx r0
 _0809B888:
 	.word 0x0000FFD8
-	.incbin "baserom_us.gba", 0x9B88C, 0x8
 
-	thumb_func_start sub_0809B894
-sub_0809B894:
+	thumb_func_start NpcBananaQueen293_Update
+NpcBananaQueen293_Update:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B88E, 0x2
+
+	thumb_func_start NpcBananaQueen293_Destroy
+NpcBananaQueen293_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B892, 0x2
+
+	thumb_func_start NpcBarnacle_Init
+NpcBarnacle_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -23957,18 +23981,23 @@ _0809B8AC:
 	bx r0
 	.incbin "baserom_us.gba", 0x9B8B6, 0x2
 
-	thumb_func_start sub_0809B8B8
-sub_0809B8B8:
+	thumb_func_start NpcBarnacle_Update
+NpcBarnacle_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl sub_0800CDFC
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9B8C6, 0x6
+	.incbin "baserom_us.gba", 0x9B8C6, 0x2
 
-	thumb_func_start sub_0809B8CC
-sub_0809B8CC:
+	thumb_func_start NpcBarnacle_Destroy
+NpcBarnacle_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B8CA, 0x2
+
+	thumb_func_start NpcBarter_Init
+NpcBarter_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -23989,15 +24018,20 @@ _0809B8E4:
 	bx r0
 	.incbin "baserom_us.gba", 0x9B8EE, 0x2
 
-	thumb_func_start sub_0809B8F0
-sub_0809B8F0:
+	thumb_func_start NpcBarter_Update
+NpcBarter_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl sub_0800CD08
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9B8FE, 0x6
+	.incbin "baserom_us.gba", 0x9B8FE, 0x2
+
+	thumb_func_start NpcBarter_Destroy
+NpcBarter_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B902, 0x2
 
 	thumb_func_start sub_0809B904
 sub_0809B904:
@@ -24063,8 +24097,8 @@ sub_0809B998:
 	bx r0
 	.incbin "baserom_us.gba", 0x9B9A6, 0x6
 
-	thumb_func_start sub_0809B9AC
-sub_0809B9AC:
+	thumb_func_start NpcBjorn_Init
+NpcBjorn_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -24085,8 +24119,8 @@ _0809B9C4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809B9D0
-sub_0809B9D0:
+	thumb_func_start NpcBjorn_Update
+NpcBjorn_Update:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, [r1, #0x68]
@@ -24098,15 +24132,20 @@ sub_0809B9D0:
 _0809B9E2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9B9E6, 0x6
+	.incbin "baserom_us.gba", 0x9B9E6, 0x2
+
+	thumb_func_start NpcBjorn_Destroy
+NpcBjorn_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B9EA, 0x2
 
 	thumb_func_start sub_0809B9EC
 sub_0809B9EC:
 	str r1, [r0, #0x68]
 	bx lr
 
-	thumb_func_start sub_0809B9F0
-sub_0809B9F0:
+	thumb_func_start NpcBlizzard_Init
+NpcBlizzard_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -24127,18 +24166,23 @@ _0809BA08:
 	bx r0
 	.incbin "baserom_us.gba", 0x9BA12, 0x2
 
-	thumb_func_start sub_0809BA14
-sub_0809BA14:
+	thumb_func_start NpcBlizzard_Update
+NpcBlizzard_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl sub_0800CDFC
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BA22, 0x6
+	.incbin "baserom_us.gba", 0x9BA22, 0x2
 
-	thumb_func_start sub_0809BA28
-sub_0809BA28:
+	thumb_func_start NpcBlizzard_Destroy
+NpcBlizzard_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BA26, 0x2
+
+	thumb_func_start NpcBlue205_Init
+NpcBlue205_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -24159,18 +24203,23 @@ _0809BA40:
 	bx r0
 	.incbin "baserom_us.gba", 0x9BA4A, 0x2
 
-	thumb_func_start sub_0809BA4C
-sub_0809BA4C:
+	thumb_func_start NpcBlue205_Update
+NpcBlue205_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl sub_0800CDFC
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BA5A, 0x6
+	.incbin "baserom_us.gba", 0x9BA5A, 0x2
 
-	thumb_func_start sub_0809BA60
-sub_0809BA60:
+	thumb_func_start NpcBlue205_Destroy
+NpcBlue205_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BA5E, 0x2
+
+	thumb_func_start NpcBlunder_Init
+NpcBlunder_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -24191,18 +24240,23 @@ _0809BA78:
 	bx r0
 	.incbin "baserom_us.gba", 0x9BA82, 0x2
 
-	thumb_func_start sub_0809BA84
-sub_0809BA84:
+	thumb_func_start NpcBlunder_Update
+NpcBlunder_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl sub_0800CDFC
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BA92, 0x6
+	.incbin "baserom_us.gba", 0x9BA92, 0x2
 
-	thumb_func_start sub_0809BA98
-sub_0809BA98:
+	thumb_func_start NpcBlunder_Destroy
+NpcBlunder_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BA96, 0x2
+
+	thumb_func_start NpcBoomer207_Init
+NpcBoomer207_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -24223,18 +24277,23 @@ _0809BAB0:
 	bx r0
 	.incbin "baserom_us.gba", 0x9BABA, 0x2
 
-	thumb_func_start sub_0809BABC
-sub_0809BABC:
+	thumb_func_start NpcBoomer207_Update
+NpcBoomer207_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x20
 	bl sub_0800CD08
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BACA, 0x6
+	.incbin "baserom_us.gba", 0x9BACA, 0x2
 
-	thumb_func_start sub_0809BAD0
-sub_0809BAD0:
+	thumb_func_start NpcBoomer207_Destroy
+NpcBoomer207_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BACE, 0x2
+
+	thumb_func_start NpcBramble_Init
+NpcBramble_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -24255,18 +24314,23 @@ _0809BAE8:
 	bx r0
 	.incbin "baserom_us.gba", 0x9BAF2, 0x2
 
-	thumb_func_start sub_0809BAF4
-sub_0809BAF4:
+	thumb_func_start NpcBramble_Update
+NpcBramble_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl sub_0800CDFC
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BB02, 0x6
+	.incbin "baserom_us.gba", 0x9BB02, 0x2
 
-	thumb_func_start sub_0809BB08
-sub_0809BB08:
+	thumb_func_start NpcBramble_Destroy
+NpcBramble_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BB06, 0x2
+
+	thumb_func_start NpcBrash211_Init
+NpcBrash211_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -24291,13 +24355,18 @@ _0809BB20:
 _0809BB30:
 	.word sub_0809BB60+1
 
-	thumb_func_start sub_0809BB34
-sub_0809BB34:
+	thumb_func_start NpcBrash211_Update
+NpcBrash211_Update:
 	push {lr}
 	bl sub_08006D4C
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BB3E, 0x6
+	.incbin "baserom_us.gba", 0x9BB3E, 0x2
+
+	thumb_func_start NpcBrash211_Destroy
+NpcBrash211_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BB42, 0x2
 
 	thumb_func_start sub_0809BB44
 sub_0809BB44:
@@ -24348,8 +24417,8 @@ _0809BB86:
 _0809BB94:
 	.word 0x086F3440
 
-	thumb_func_start sub_0809BB98
-sub_0809BB98:
+	thumb_func_start NpcBoomer195_Init
+NpcBoomer195_Init:
 	push {lr}
 	adds r3, r0, #0
 	ldr r1, [r3, #0x1c]
@@ -24395,8 +24464,8 @@ _0809BBE8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809BBEC
-sub_0809BBEC:
+	thumb_func_start NpcBoomer195_Update
+NpcBoomer195_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -24430,10 +24499,14 @@ _0809BC2A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BC30, 0x4
 
-	thumb_func_start sub_0809BC34
-sub_0809BC34:
+	thumb_func_start NpcBoomer195_Destroy
+NpcBoomer195_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BC32, 0x2
+
+	thumb_func_start NpcFunky213_Init
+NpcFunky213_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x14]
@@ -24468,8 +24541,8 @@ _0809BC4C:
 _0809BC74:
 	.word sub_0809BDCC+1
 
-	thumb_func_start sub_0809BC78
-sub_0809BC78:
+	thumb_func_start NpcFunky213_Update
+NpcFunky213_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_0809BD90
@@ -24480,7 +24553,12 @@ sub_0809BC78:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BC92, 0x6
+	.incbin "baserom_us.gba", 0x9BC92, 0x2
+
+	thumb_func_start NpcFunky213_Destroy
+NpcFunky213_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BC96, 0x2
 
 	thumb_func_start sub_0809BC98
 sub_0809BC98:
@@ -24753,8 +24831,8 @@ _0809BE68:
 	bx r0
 	.incbin "baserom_us.gba", 0x9BE7A, 0x2
 
-	thumb_func_start sub_0809BE7C
-sub_0809BE7C:
+	thumb_func_start NpcBrash227_Init
+NpcBrash227_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -24792,25 +24870,42 @@ _0809BEA6:
 	bx r0
 	.incbin "baserom_us.gba", 0x9BEBE, 0x2
 
-	thumb_func_start sub_0809BEC0
-sub_0809BEC0:
+	thumb_func_start NpcBrash227_Update
+NpcBrash227_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x40
 	bl sub_0800CD08
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BECE, 0xE
+	.incbin "baserom_us.gba", 0x9BECE, 0x2
 
-	thumb_func_start sub_0809BEDC
-sub_0809BEDC:
+	thumb_func_start NpcBrash227_Destroy
+NpcBrash227_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BED2, 0x2
+
+	thumb_func_start NpcBlue228_Init
+NpcBlue228_Init:
+	ldr r1, [r0, #0x1c]
+	movs r0, #0xfc
+	strb r0, [r1]
+	bx lr
+
+	thumb_func_start NpcBlue228_Update
+NpcBlue228_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x40
 	bl sub_0800CDFC
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9BEEA, 0x6
+	.incbin "baserom_us.gba", 0x9BEEA, 0x2
+
+	thumb_func_start NpcBlue228_Destroy
+NpcBlue228_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9BEEE, 0x2
 
 	thumb_func_start sub_0809BEF0
 sub_0809BEF0:

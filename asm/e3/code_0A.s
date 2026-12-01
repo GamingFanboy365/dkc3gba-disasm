@@ -156,7 +156,7 @@ _080A0144:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	mov r1, sb
 	adds r0, r1, r4
 	mov r2, r8
@@ -180,7 +180,7 @@ _080A0174:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	mov r2, sl
 	adds r0, r2, r4
 	mov r2, r8
@@ -205,7 +205,7 @@ _080A01A6:
 	adds r0, r6, #0
 	adds r1, r5, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	mov r2, r8
 	adds r2, #4
 	mov r8, r2
@@ -301,7 +301,7 @@ _080A0260:
 	adds r0, r5, #0
 	adds r1, r7, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	mov r2, r8
 	adds r0, r2, r4
 	mov r3, sb
@@ -325,7 +325,7 @@ _080A0290:
 	adds r0, r5, #0
 	adds r1, r7, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	mov r2, r8
 	adds r0, r2, r4
 	mov r3, sl
@@ -351,7 +351,7 @@ _080A02C4:
 	adds r0, r5, #0
 	adds r1, r7, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	mov r3, r8
 	adds r3, #4
 	mov r8, r3
@@ -513,38 +513,38 @@ _080A0320:
 	adds r0, #0x35
 	subs r1, #0x14
 	movs r2, #0xd
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r4, #0
 	adds r0, #0x42
 	adds r1, r5, #0
 	adds r1, #0xa6
 	movs r2, #6
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r4, #0
 	adds r0, #0x4a
 	adds r1, r5, #0
 	adds r1, #0xae
 	movs r2, #0xe
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r4, #0
 	adds r0, #0x58
 	adds r1, r5, #0
 	adds r1, #0x74
 	movs r2, #0xe
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r4, #0
 	adds r0, #0x49
 	adds r1, r5, #0
 	adds r1, #0xac
 	movs r2, #1
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r4, #0
 	adds r0, #0x66
 	movs r2, #0xaa
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	movs r2, #8
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r4, #0x6e
 	movs r0, #0xc8
 	lsls r0, r0, #1
@@ -552,11 +552,11 @@ _080A0320:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #8
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x14
-	bl sub_08001CCC
+	bl MemCopy8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -698,52 +698,52 @@ _080A04BA:
 	adds r1, r4, #0
 	adds r1, #0x35
 	movs r2, #0xd
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0xb2
 	adds r1, r4, #0
 	adds r1, #0x42
 	movs r2, #6
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0xba
 	adds r1, r4, #0
 	adds r1, #0x4a
 	movs r2, #0xe
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0x80
 	adds r1, r4, #0
 	adds r1, #0x58
 	movs r2, #0xe
-	bl sub_08001CCC
+	bl MemCopy8
 	adds r0, r5, #0
 	adds r0, #0xb8
 	adds r1, r4, #0
 	adds r1, #0x49
 	movs r2, #1
-	bl sub_08001CCC
+	bl MemCopy8
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	adds r1, r4, #0
 	adds r1, #0x66
 	movs r2, #8
-	bl sub_08001CCC
+	bl MemCopy8
 	movs r3, #0xce
 	lsls r3, r3, #1
 	adds r0, r5, r3
 	adds r1, r4, #0
 	adds r1, #0x6e
 	movs r2, #8
-	bl sub_08001CCC
+	bl MemCopy8
 	movs r1, #0xee
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	adds r1, r4, #0
 	adds r1, #0x88
 	movs r2, #0x14
-	bl sub_08001CCC
+	bl MemCopy8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -5651,7 +5651,7 @@ sub_080A2C58:
 	adds r1, r1, r0
 	adds r0, r5, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -5986,7 +5986,7 @@ sub_080A2EAC:
 	adds r1, r1, r0
 	adds r0, r5, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -14431,7 +14431,7 @@ _080A71B2:
 _080A720C:
 	movs r0, #0xb0
 	ldr r1, [sp, #0x14]
-	bl sub_08001EA4
+	bl Modulo
 	ldr r7, [sp, #0x14]
 	subs r0, r7, r0
 	str r0, [sp]
@@ -14441,7 +14441,7 @@ _080A720C:
 	lsls r4, r4, #1
 	adds r0, r4, #0
 	ldr r1, [sp, #0x10]
-	bl sub_08001EA4
+	bl Modulo
 	ldr r1, [sp, #0x10]
 	subs r0, r1, r0
 	str r0, [sp, #8]

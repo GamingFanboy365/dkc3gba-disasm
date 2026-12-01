@@ -67,8 +67,8 @@ _0802007A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08020080
-sub_08020080:
+	thumb_func_start TntBarrel_Init
+TntBarrel_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r0, #0x34
@@ -189,8 +189,8 @@ _0802017C:
 _08020180:
 	.word sub_08020704+1
 
-	thumb_func_start sub_08020184
-sub_08020184:
+	thumb_func_start TntBarrel_Update
+TntBarrel_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -404,8 +404,8 @@ _08020308:
 _08020320:
 	.word sub_0802059C+1
 
-	thumb_func_start sub_08020324
-sub_08020324:
+	thumb_func_start TntBarrel_Destroy
+TntBarrel_Destroy:
 	push {lr}
 	ldr r0, [r0, #0x68]
 	bl Free
@@ -3582,8 +3582,8 @@ sub_08021CD8:
 	bx r0
 	.incbin "baserom_jp.gba", 0x21CF2, 0x6
 
-	thumb_func_start sub_08021CF8
-sub_08021CF8:
+	thumb_func_start Bazuka_Init
+Bazuka_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r1, #0x9c
@@ -3676,8 +3676,8 @@ _08021DB4:
 _08021DBC:
 	.word sub_08022288+1
 
-	thumb_func_start sub_08021DC0
-sub_08021DC0:
+	thumb_func_start Bazuka_Update
+Bazuka_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3702,7 +3702,11 @@ sub_08021DC0:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x21DF8, 0x4
+
+	thumb_func_start Bazuka_Destroy
+Bazuka_Destroy:
+	bx lr
+	.incbin "baserom_jp.gba", 0x21DFA, 0x2
 
 	thumb_func_start sub_08021DFC
 sub_08021DFC:
@@ -5468,8 +5472,8 @@ _08022BF6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08022C08
-sub_08022C08:
+	thumb_func_start Bazza_Init
+Bazza_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5641,13 +5645,18 @@ _08022D2C:
 _08022D44:
 	.word sub_08022EF0+1
 
-	thumb_func_start sub_08022D48
-sub_08022D48:
+	thumb_func_start Bazza_Update
+Bazza_Update:
 	push {lr}
 	bl sub_08006F7C
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x22D52, 0x6
+	.incbin "baserom_jp.gba", 0x22D52, 0x2
+
+	thumb_func_start Bazza_Destroy
+Bazza_Destroy:
+	bx lr
+	.incbin "baserom_jp.gba", 0x22D56, 0x2
 
 	thumb_func_start sub_08022D58
 sub_08022D58:
@@ -7198,8 +7207,8 @@ _08023ABC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08023B04
-sub_08023B04:
+	thumb_func_start BootyBird125_Init
+BootyBird125_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08023AA4
@@ -7215,8 +7224,8 @@ sub_08023B04:
 _08023B20:
 	.word sub_08023DB0+1
 
-	thumb_func_start sub_08023B24
-sub_08023B24:
+	thumb_func_start BootyBird126_Init
+BootyBird126_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl sub_08023AA4
@@ -7237,8 +7246,8 @@ sub_08023B24:
 _08023B4C:
 	.word sub_08023D58+1
 
-	thumb_func_start sub_08023B50
-sub_08023B50:
+	thumb_func_start BootyBird_Update
+BootyBird_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08023B68
@@ -7247,7 +7256,11 @@ sub_08023B50:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x23B64, 0x4
+
+	thumb_func_start BootyBird_Destroy
+BootyBird_Destroy:
+	bx lr
+	.incbin "baserom_jp.gba", 0x23B66, 0x2
 
 	thumb_func_start sub_08023B68
 sub_08023B68:
@@ -11209,8 +11222,8 @@ _08025A4A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08025A50
-sub_08025A50:
+	thumb_func_start Barbos_Init
+Barbos_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r4, _08025C04 @ =0x0000010D
@@ -11721,8 +11734,8 @@ _08025E46:
 _08025E4C:
 	.word 0xFFFFE400
 
-	thumb_func_start sub_08025E50
-sub_08025E50:
+	thumb_func_start Barbos_Update
+Barbos_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -11772,7 +11785,11 @@ _08025E9A:
 	.incbin "baserom_jp.gba", 0x25EB2, 0x2
 _08025EB4:
 	.word sub_08026780+1
-	.incbin "baserom_jp.gba", 0x25EB8, 0x4
+
+	thumb_func_start Barbos_Destroy
+Barbos_Destroy:
+	bx lr
+	.incbin "baserom_jp.gba", 0x25EBA, 0x2
 
 	thumb_func_start sub_08025EBC
 sub_08025EBC:
@@ -14316,8 +14333,8 @@ sub_080271AC:
 	bx r0
 	.incbin "baserom_jp.gba", 0x271E8, 0xC
 
-	thumb_func_start sub_080271F4
-sub_080271F4:
+	thumb_func_start Belcha_Init
+Belcha_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -14652,8 +14669,8 @@ _080274B4:
 _080274B8:
 	.word 0x080279B5
 
-	thumb_func_start sub_080274BC
-sub_080274BC:
+	thumb_func_start Belcha_Update
+Belcha_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -14677,8 +14694,8 @@ sub_080274BC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080274F0
-sub_080274F0:
+	thumb_func_start Belcha_Destroy
+Belcha_Destroy:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r5, #0
@@ -20904,7 +20921,7 @@ _0802A482:
 	adds r0, r0, r3
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_080020BC
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xf
 	ldr r1, [r4]
@@ -21007,7 +21024,7 @@ _0802A54E:
 	adds r0, r0, r3
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_080020BC
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xf
 	ldr r1, [r4]
@@ -21281,7 +21298,7 @@ _0802A76C:
 	adds r0, r0, r2
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_080020BC
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xd
 	ldr r1, [r4]
@@ -23113,7 +23130,7 @@ _0802B5AC:
 	adds r0, r0, r2
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_080020BC
+	bl Sin
 	movs r2, #0xbe
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -24394,7 +24411,7 @@ _0802BF4A:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	ldrh r0, [r0]
-	bl sub_080020BC
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x17
 	strh r0, [r7, #0xc]
@@ -25003,8 +25020,8 @@ sub_0802C3D8:
 	bx r0
 	.incbin "baserom_jp.gba", 0x2C402, 0x2
 
-	thumb_func_start sub_0802C404
-sub_0802C404:
+	thumb_func_start KRoolenstein_Init
+KRoolenstein_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, _0802C41C @ =0x030002DC
@@ -25332,8 +25349,8 @@ _0802C6AC:
 _0802C6B4:
 	.word sub_0802CD80+1
 
-	thumb_func_start sub_0802C6B8
-sub_0802C6B8:
+	thumb_func_start KRoolenstein_Update
+KRoolenstein_Update:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl sub_0802C920
@@ -25485,8 +25502,8 @@ _0802C7E2:
 _0802C7EC:
 	.word 0x0300085C
 
-	thumb_func_start sub_0802C7F0
-sub_0802C7F0:
+	thumb_func_start KRoolenstein_Destroy
+KRoolenstein_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_0802CD64
@@ -25933,7 +25950,7 @@ sub_0802CB38:
 	str r0, [r2]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_080020BC
+	bl Sin
 	movs r2, #0xd0
 	lsls r2, r2, #1
 	adds r1, r4, r2

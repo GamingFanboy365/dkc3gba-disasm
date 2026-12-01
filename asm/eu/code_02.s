@@ -2735,8 +2735,8 @@ sub_08021588:
 	bx r0
 	.incbin "baserom_eu.gba", 0x215A2, 0x6
 
-	thumb_func_start sub_080215A8
-sub_080215A8:
+	thumb_func_start Bazuka_Init
+Bazuka_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r1, #0x9c
@@ -2829,8 +2829,8 @@ _08021664:
 _0802166C:
 	.word sub_08021B38+1
 
-	thumb_func_start sub_08021670
-sub_08021670:
+	thumb_func_start Bazuka_Update
+Bazuka_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2855,7 +2855,11 @@ sub_08021670:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x216A8, 0x4
+
+	thumb_func_start Bazuka_Destroy
+Bazuka_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x216AA, 0x2
 
 	thumb_func_start sub_080216AC
 sub_080216AC:
@@ -4621,8 +4625,8 @@ _080224A6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080224B8
-sub_080224B8:
+	thumb_func_start Bazza_Init
+Bazza_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4794,13 +4798,18 @@ _080225DC:
 _080225F4:
 	.word sub_080227A0+1
 
-	thumb_func_start sub_080225F8
-sub_080225F8:
+	thumb_func_start Bazza_Update
+Bazza_Update:
 	push {lr}
 	bl sub_08006EFC
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22602, 0x6
+	.incbin "baserom_eu.gba", 0x22602, 0x2
+
+	thumb_func_start Bazza_Destroy
+Bazza_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x22606, 0x2
 
 	thumb_func_start sub_08022608
 sub_08022608:
@@ -6351,8 +6360,8 @@ _0802336C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080233B4
-sub_080233B4:
+	thumb_func_start BootyBird125_Init
+BootyBird125_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08023354
@@ -6368,8 +6377,8 @@ sub_080233B4:
 _080233D0:
 	.word sub_08023660+1
 
-	thumb_func_start sub_080233D4
-sub_080233D4:
+	thumb_func_start BootyBird126_Init
+BootyBird126_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl sub_08023354
@@ -6390,8 +6399,8 @@ sub_080233D4:
 _080233FC:
 	.word sub_08023608+1
 
-	thumb_func_start sub_08023400
-sub_08023400:
+	thumb_func_start BootyBird_Update
+BootyBird_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08023418
@@ -6400,7 +6409,11 @@ sub_08023400:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23414, 0x4
+
+	thumb_func_start BootyBird_Destroy
+BootyBird_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x23416, 0x2
 
 	thumb_func_start sub_08023418
 sub_08023418:
@@ -10362,8 +10375,8 @@ _080252FA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08025300
-sub_08025300:
+	thumb_func_start Barbos_Init
+Barbos_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r4, _080254B4 @ =0x0000010D
@@ -10874,8 +10887,8 @@ _080256F6:
 _080256FC:
 	.word 0xFFFFE400
 
-	thumb_func_start sub_08025700
-sub_08025700:
+	thumb_func_start Barbos_Update
+Barbos_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -10925,7 +10938,11 @@ _0802574A:
 	.incbin "baserom_eu.gba", 0x25762, 0x2
 _08025764:
 	.word sub_08026030+1
-	.incbin "baserom_eu.gba", 0x25768, 0x4
+
+	thumb_func_start Barbos_Destroy
+Barbos_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x2576A, 0x2
 
 	thumb_func_start sub_0802576C
 sub_0802576C:
@@ -13469,8 +13486,8 @@ sub_08026A5C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x26A98, 0xC
 
-	thumb_func_start sub_08026AA4
-sub_08026AA4:
+	thumb_func_start Belcha_Init
+Belcha_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13805,8 +13822,8 @@ _08026D64:
 _08026D68:
 	.word 0x08027265
 
-	thumb_func_start sub_08026D6C
-sub_08026D6C:
+	thumb_func_start Belcha_Update
+Belcha_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -13830,8 +13847,8 @@ sub_08026D6C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08026DA0
-sub_08026DA0:
+	thumb_func_start Belcha_Destroy
+Belcha_Destroy:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r5, #0
@@ -20057,7 +20074,7 @@ _08029D32:
 	adds r0, r0, r3
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xf
 	ldr r1, [r4]
@@ -20160,7 +20177,7 @@ _08029DFE:
 	adds r0, r0, r3
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xf
 	ldr r1, [r4]
@@ -20434,7 +20451,7 @@ _0802A01C:
 	adds r0, r0, r2
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xd
 	ldr r1, [r4]
@@ -22266,7 +22283,7 @@ _0802AE5C:
 	adds r0, r0, r2
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08002040
+	bl Sin
 	movs r2, #0xbe
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -23547,7 +23564,7 @@ _0802B7FA:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	ldrh r0, [r0]
-	bl sub_08002040
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x17
 	strh r0, [r7, #0xc]
@@ -24156,8 +24173,8 @@ sub_0802BC88:
 	bx r0
 	.incbin "baserom_eu.gba", 0x2BCB2, 0x2
 
-	thumb_func_start sub_0802BCB4
-sub_0802BCB4:
+	thumb_func_start KRoolenstein_Init
+KRoolenstein_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, _0802BCCC @ =0x030002DC
@@ -24485,8 +24502,8 @@ _0802BF5C:
 _0802BF64:
 	.word sub_0802C630+1
 
-	thumb_func_start sub_0802BF68
-sub_0802BF68:
+	thumb_func_start KRoolenstein_Update
+KRoolenstein_Update:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl sub_0802C1D0
@@ -24638,8 +24655,8 @@ _0802C092:
 _0802C09C:
 	.word 0x0300085C
 
-	thumb_func_start sub_0802C0A0
-sub_0802C0A0:
+	thumb_func_start KRoolenstein_Destroy
+KRoolenstein_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_0802C614
@@ -25086,7 +25103,7 @@ sub_0802C3E8:
 	str r0, [r2]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08002040
+	bl Sin
 	movs r2, #0xd0
 	lsls r2, r2, #1
 	adds r1, r4, r2

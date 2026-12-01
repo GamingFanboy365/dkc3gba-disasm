@@ -2361,8 +2361,8 @@ sub_080212B0:
 	bx r0
 	.incbin "baserom_us.gba", 0x212CA, 0x6
 
-	thumb_func_start sub_080212D0
-sub_080212D0:
+	thumb_func_start Bazuka_Init
+Bazuka_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r1, #0x9c
@@ -2455,8 +2455,8 @@ _0802138C:
 _08021394:
 	.word sub_0802185C+1
 
-	thumb_func_start sub_08021398
-sub_08021398:
+	thumb_func_start Bazuka_Update
+Bazuka_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2481,7 +2481,11 @@ sub_08021398:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x213D0, 0x4
+
+	thumb_func_start Bazuka_Destroy
+Bazuka_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x213D2, 0x2
 
 	thumb_func_start sub_080213D4
 sub_080213D4:
@@ -4200,8 +4204,8 @@ _08022176:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08022188
-sub_08022188:
+	thumb_func_start Bazza_Init
+Bazza_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4373,13 +4377,18 @@ _080222AC:
 _080222C4:
 	.word sub_08022470+1
 
-	thumb_func_start sub_080222C8
-sub_080222C8:
+	thumb_func_start Bazza_Update
+Bazza_Update:
 	push {lr}
 	bl sub_08006D4C
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x222D2, 0x6
+	.incbin "baserom_us.gba", 0x222D2, 0x2
+
+	thumb_func_start Bazza_Destroy
+Bazza_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x222D6, 0x2
 
 	thumb_func_start sub_080222D8
 sub_080222D8:
@@ -5930,8 +5939,8 @@ _0802303C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08023084
-sub_08023084:
+	thumb_func_start BootyBird125_Init
+BootyBird125_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08023024
@@ -5947,8 +5956,8 @@ sub_08023084:
 _080230A0:
 	.word sub_08023330+1
 
-	thumb_func_start sub_080230A4
-sub_080230A4:
+	thumb_func_start BootyBird126_Init
+BootyBird126_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	bl sub_08023024
@@ -5969,8 +5978,8 @@ sub_080230A4:
 _080230CC:
 	.word sub_080232D8+1
 
-	thumb_func_start sub_080230D0
-sub_080230D0:
+	thumb_func_start BootyBird_Update
+BootyBird_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080230E8
@@ -5979,7 +5988,11 @@ sub_080230D0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x230E4, 0x4
+
+	thumb_func_start BootyBird_Destroy
+BootyBird_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x230E6, 0x2
 
 	thumb_func_start sub_080230E8
 sub_080230E8:
@@ -9941,8 +9954,8 @@ _08024FCA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08024FD0
-sub_08024FD0:
+	thumb_func_start Barbos_Init
+Barbos_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r4, _08025184 @ =0x0000010D
@@ -10453,8 +10466,8 @@ _080253C6:
 _080253CC:
 	.word 0xFFFFE400
 
-	thumb_func_start sub_080253D0
-sub_080253D0:
+	thumb_func_start Barbos_Update
+Barbos_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -10496,7 +10509,12 @@ sub_080253D0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x2542A, 0x6
+	.incbin "baserom_us.gba", 0x2542A, 0x2
+
+	thumb_func_start Barbos_Destroy
+Barbos_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x2542E, 0x2
 
 	thumb_func_start sub_08025430
 sub_08025430:
@@ -12296,7 +12314,7 @@ _0802619A:
 	ldrh r2, [r1]
 	adds r0, r0, r2
 	strh r0, [r1]
-	ldr r1, _080261D8 @ =0x086EBD8C
+	ldr r1, _080261D8 @ =gSineTable
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x18
 	lsls r0, r0, #1
@@ -12319,7 +12337,7 @@ _0802619A:
 _080261D4:
 	.word 0xFFFFFE00
 _080261D8:
-	.word 0x086EBD8C
+	.word gSineTable
 _080261DC:
 	ldr r1, [r4, #0x1c]
 	movs r0, #0
@@ -12987,7 +13005,7 @@ sub_080266E0:
 	adds r0, #0x40
 	strb r0, [r1, #3]
 	adds r5, #0x98
-	ldr r6, _0802671C @ =0x086EBD8C
+	ldr r6, _0802671C @ =gSineTable
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
 	adds r0, r0, r6
@@ -13008,7 +13026,7 @@ sub_080266E0:
 	pop {r0}
 	bx r0
 _0802671C:
-	.word 0x086EBD8C
+	.word gSineTable
 
 	thumb_func_start sub_08026720
 sub_08026720:
@@ -13040,8 +13058,8 @@ sub_08026720:
 	bx r0
 	.incbin "baserom_us.gba", 0x2675C, 0xC
 
-	thumb_func_start sub_08026768
-sub_08026768:
+	thumb_func_start Belcha_Init
+Belcha_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13376,8 +13394,8 @@ _08026A28:
 _08026A2C:
 	.word 0x08026F29
 
-	thumb_func_start sub_08026A30
-sub_08026A30:
+	thumb_func_start Belcha_Update
+Belcha_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -13401,8 +13419,8 @@ sub_08026A30:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08026A64
-sub_08026A64:
+	thumb_func_start Belcha_Destroy
+Belcha_Destroy:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r5, #0
@@ -16555,7 +16573,7 @@ sub_080282C8:
 	rsbs r0, r0, #0
 	cmp r6, r0
 	beq _0802835A
-	ldr r2, _0802837C @ =0x086EBD8C
+	ldr r2, _0802837C @ =gSineTable
 	movs r0, #0xba
 	lsls r0, r0, #1
 	add r0, ip
@@ -16624,7 +16642,7 @@ _08028374:
 _08028378:
 	.word 0x080E0268
 _0802837C:
-	.word 0x086EBD8C
+	.word gSineTable
 _08028380:
 	.word 0x03000394
 _08028384:
@@ -19628,7 +19646,7 @@ _080299F6:
 	adds r0, r0, r3
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xf
 	ldr r1, [r4]
@@ -19731,7 +19749,7 @@ _08029AC2:
 	adds r0, r0, r3
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xf
 	ldr r1, [r4]
@@ -20005,7 +20023,7 @@ _08029CE0:
 	adds r0, r0, r2
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xd
 	ldr r1, [r4]
@@ -21828,7 +21846,7 @@ _0802AB0C:
 	adds r0, r0, r2
 	strh r0, [r1]
 	ldrh r0, [r1]
-	bl sub_08001EF4
+	bl Sin
 	movs r2, #0xbe
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -23109,7 +23127,7 @@ _0802B4AA:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	ldrh r0, [r0]
-	bl sub_08001EF4
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x17
 	strh r0, [r7, #0xc]
@@ -23718,8 +23736,8 @@ sub_0802B938:
 	bx r0
 	.incbin "baserom_us.gba", 0x2B962, 0x2
 
-	thumb_func_start sub_0802B964
-sub_0802B964:
+	thumb_func_start KRoolenstein_Init
+KRoolenstein_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, _0802B97C @ =0x030002DC
@@ -24047,8 +24065,8 @@ _0802BC0C:
 _0802BC14:
 	.word sub_0802C2E0+1
 
-	thumb_func_start sub_0802BC18
-sub_0802BC18:
+	thumb_func_start KRoolenstein_Update
+KRoolenstein_Update:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl sub_0802BE80
@@ -24200,8 +24218,8 @@ _0802BD42:
 _0802BD4C:
 	.word 0x0300085C
 
-	thumb_func_start sub_0802BD50
-sub_0802BD50:
+	thumb_func_start KRoolenstein_Destroy
+KRoolenstein_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_0802C2C4
@@ -24648,7 +24666,7 @@ sub_0802C098:
 	str r0, [r2]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl sub_08001EF4
+	bl Sin
 	movs r2, #0xd0
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -31688,7 +31706,7 @@ _0802F606:
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x18
 	ldr r2, [r4, #0x1c]
-	ldr r1, _0802F664 @ =0x086EBD8C
+	ldr r1, _0802F664 @ =gSineTable
 	adds r0, r3, #0
 	adds r0, #0x40
 	lsls r0, r0, #0x18
@@ -31715,7 +31733,7 @@ _0802F65C:
 _0802F660:
 	.word 0x03000834
 _0802F664:
-	.word 0x086EBD8C
+	.word gSineTable
 _0802F668:
 	ldr r5, _0802F698 @ =0x00000266
 	adds r1, r4, r5
@@ -31726,7 +31744,7 @@ _0802F668:
 	adds r0, r0, r3
 	strh r0, [r1]
 	ldr r2, [r4, #0x1c]
-	ldr r1, _0802F69C @ =0x086EBD8C
+	ldr r1, _0802F69C @ =gSineTable
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x18
 	lsls r0, r0, #1
@@ -31744,7 +31762,7 @@ _0802F668:
 _0802F698:
 	.word 0x00000266
 _0802F69C:
-	.word 0x086EBD8C
+	.word gSineTable
 _0802F6A0:
 	ldr r0, _0802F6E4 @ =0x00000266
 	adds r1, r4, r0
@@ -31756,7 +31774,7 @@ _0802F6A0:
 	movs r3, #0
 	strh r0, [r1]
 	ldr r2, [r4, #0x1c]
-	ldr r1, _0802F6E8 @ =0x086EBD8C
+	ldr r1, _0802F6E8 @ =gSineTable
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x18
 	lsls r0, r0, #1
@@ -31784,7 +31802,7 @@ _0802F6CC:
 _0802F6E4:
 	.word 0x00000266
 _0802F6E8:
-	.word 0x086EBD8C
+	.word gSineTable
 _0802F6EC:
 	cmp r0, #0
 	blt _0802F7A0
@@ -31806,7 +31824,7 @@ _0802F6EC:
 	bl Bios_ArcTan2
 	lsls r0, r0, #0x10
 	lsrs r3, r0, #0x18
-	ldr r2, _0802F74C @ =0x086EBD8C
+	ldr r2, _0802F74C @ =gSineTable
 	adds r0, r3, #0
 	adds r0, #0x40
 	lsls r0, r0, #0x18
@@ -31834,9 +31852,9 @@ _0802F6EC:
 _0802F748:
 	.word 0x03000834
 _0802F74C:
-	.word 0x086EBD8C
+	.word gSineTable
 _0802F750:
-	ldr r1, _0802F774 @ =0x086EBD8C
+	ldr r1, _0802F774 @ =gSineTable
 	ldr r3, _0802F778 @ =0x00000266
 	adds r0, r4, r3
 	ldrh r0, [r0]
@@ -31855,11 +31873,11 @@ _0802F750:
 	strh r0, [r1]
 	b _0802F7A0
 _0802F774:
-	.word 0x086EBD8C
+	.word gSineTable
 _0802F778:
 	.word 0x00000266
 _0802F77C:
-	ldr r1, _0802F7A8 @ =0x086EBD8C
+	ldr r1, _0802F7A8 @ =gSineTable
 	ldr r2, _0802F7AC @ =0x00000266
 	adds r0, r4, r2
 	ldrh r0, [r0]
@@ -31883,7 +31901,7 @@ _0802F7A0:
 	bx r0
 	.incbin "baserom_us.gba", 0x2F7A6, 0x2
 _0802F7A8:
-	.word 0x086EBD8C
+	.word gSineTable
 _0802F7AC:
 	.word 0x00000266
 
@@ -32231,7 +32249,7 @@ sub_0802FA24:
 	ldrh r0, [r1]
 	adds r0, #0x80
 	strh r0, [r1]
-	ldr r1, _0802FA64 @ =0x086EBD8C
+	ldr r1, _0802FA64 @ =gSineTable
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x18
 	lsls r0, r0, #1
@@ -32251,7 +32269,7 @@ _0802FA5C:
 _0802FA60:
 	.word sub_0802FED8+1
 _0802FA64:
-	.word 0x086EBD8C
+	.word gSineTable
 	.incbin "baserom_us.gba", 0x2FA68, 0x4
 
 	thumb_func_start sub_0802FA6C

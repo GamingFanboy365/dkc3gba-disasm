@@ -37,8 +37,19 @@
 080003B4 IrqVCount                       ; IRQ table slot 2
 0800046C IrqDma1                         ; IRQ table slot 9 (sound DMA)
 08000470 IrqDummy                        ; default handler for unused slots
+08001A98 StrLen
+08001AB0 CharIsLower                     ; 'a'-'z' or accented lowercase (> 0xDC)
+08001AD4 CharIsUpper                     ; 'A'-'Z' or accented uppercase (0xC0-0xDC)
+08001C9C MemFill32                       ; (value, dest, size) via CpuSet fill
+08001CF8 MemCopy8                        ; (src, dest, size) bytewise
+08001D1C ClearAllVram                    ; ClearBgVram + ClearObjVram
+08001D2C ClearBgVram                     ; 0x06000000, 64 KiB
+08001D4C ClearObjVram                    ; 0x06010000, 32 KiB
 08001D6C InitSystem                      ; ClearWorkRam + more init
 08001D7C ClearWorkRam                    ; DMA3 fill 0: IWRAM 0x03000000 (0x7E00 bytes), EWRAM (256 KiB)
+08001DB8 ClearVideoMemory                ; ClearAllVram, ResetOam, ClearPaletteRam
+08001DCC ClearPaletteRam                 ; 0x05000000, 1 KiB
+08001DEC ResetOam                        ; all 128 sprites hidden (attr0 = 0x200)
 08001E50 RandomBelow                     ; r0 = n -> [0, n)  (wrapper)
 08001E5C RandomRange                     ; (lo, hi) -> lo + RandomBelow(hi - lo + 1)
 08001E78 Random                          ; global 33-bit LFSR state at 0x03000010/14
@@ -46,11 +57,18 @@
 08001EA8 Random_r                        ; per-instance state
 08001EBC SeedRandom_r
 08001EC4 Divide                          ; wrapper around BIOS DivArm
+08001ED0 Modulo                          ; BIOS DivArm remainder
+08001EDC Reciprocal16                    ; 0x10000 / x
+08001EF4 Sin                             ; angle u16 (0x10000 = full turn), interpolated from gSineTable
+08001F34 Cos                             ; Sin + quarter turn
 08001FE8 InitKeys
 08002014 UpdateKeys                      ; KEYINPUT -> gKeysHeld/gKeysNew; A+B+START+SELECT soft-resets
+080020D4 InitStackGuard                  ; writes 11 33 55 77 at 0x03007600 (bottom of the stack area)
 080020F0 nullsub_080020F0
 080020F4 AdvanceFrame                    ; gFrameCount++ (unless paused), WaitForVBlank
 08002118 Abs
+08002124 Max
+08002134 Min
 080028E8 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
 08002908 LoadResource                    ; (dest, type, index, *size) decompress by header method
 080029F8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
@@ -119,23 +137,120 @@
 08015B24 FixedMul16                      ; arm. (a * b) >> 16 via smull
 08015F28 ResetVBlankCallback             ; gVBlankCallback = default (0x080161F1)
 08015FA8 RunVBlankCallback
+08017D38 EnguardeBarrel_Init             ; class 45 [emu]
+08017DB4 EnguardeBarrel_Update           ; class 45 [emu]
+08017E6C EnguardeBarrel_Destroy          ; class 45 [emu]
+08017F4C NoAnimalSign_Init               ; class 43 [emu]
+08017FE4 NoAnimalSign_Update             ; class 43 [emu]
+080180F4 NoAnimalSign_Destroy            ; class 43 [emu]
+08018550 EllieCrate_Init                 ; class 37 [emu]
+08018610 EllieCrate_Update               ; class 37 [emu]
+08018640 EllieCrate_Destroy              ; class 37 [emu]
+08018770 ParryCrate_Init                 ; class 38 [emu]
+080187D8 ParryCrate_Update               ; class 38 [emu]
+080187E4 ParryCrate_Destroy              ; class 38 [emu]
+0801B33C NpcWrinkly283_Init              ; class 283 [emu]
+0801B390 NpcWrinkly283_Update            ; class 283 [emu]
+0801B394 NpcWrinkly283_Destroy           ; class 283 [emu]
+0801BADC Barrel20_Init                   ; class 20 [emu]
+0801BC00 Barrel20_Update                 ; class 20 [emu]
+0801BDF0 Barrel20_Destroy                ; class 20 [emu]
+0801CE18 Barrel32_Init                   ; class 32 [emu]
+0801CE88 Barrel32_Update                 ; class 32 [emu]
+0801CEEC Barrel32_Destroy                ; class 32 [emu]
+0801DD6C StarBarrel_Init                 ; class 14 [emu]
+0801DE08 StarBarrel_Update               ; class 14 [emu]
+0801DE24 StarBarrel_Destroy              ; class 14 [emu]
+0801E39C BonusBarrel_Init                ; class 16 [emu]
+0801E47C BonusBarrel_Update              ; class 16 [emu]
+0801E4B0 BonusBarrel_Destroy             ; class 16 [emu]
+0801E70C SteelBarrel_Init                ; class 17 [emu]
+0801E814 SteelBarrel_Update              ; class 17 [emu]
+0801EAB4 SteelBarrel_Destroy             ; class 17 [emu]
+0801F728 TntBarrel_Init                  ; class 15 [emu]
+0801F82C TntBarrel_Update                ; class 15 [emu]
+0801F9CC TntBarrel_Destroy               ; class 15 [emu]
+080212D0 Bazuka_Init                     ; class 98 [emu]
+08021398 Bazuka_Update                   ; class 98 [emu]
+080213D0 Bazuka_Destroy                  ; class 98 [emu]
+08022188 Bazza_Init                      ; class 105 [emu]
+080222C8 Bazza_Update                    ; class 105 [emu]
+080222D4 Bazza_Destroy                   ; class 105 [emu]
+08023084 BootyBird125_Init               ; class 125 [emu]
+080230A4 BootyBird126_Init               ; class 126 [emu]
+080230D0 BootyBird_Update                ; classes 125,126 [emu]
+080230E4 BootyBird_Destroy               ; classes 125,126 [emu]
 0802357C Arich_Init                      ; class 202 (only in Arich's Ambush)
 08023890 Arich_Update
 08023920 Arich_Destroy
+08024FD0 Barbos_Init                     ; class 267 [emu]
+080253D0 Barbos_Update                   ; class 267 [emu]
+0802542C Barbos_Destroy                  ; class 267 [emu]
+08026768 Belcha_Init                     ; class 244 [emu]
+08026A30 Belcha_Update                   ; class 244 [emu]
+08026A64 Belcha_Destroy                  ; class 244 [emu]
 0802A404 Kaos_Init                       ; class 249 (only in Kaos Karnage + Kastle Kaos)
 0802A780 Kaos_Update
 0802A860 Kaos_Destroy
+0802B964 KRoolenstein_Init               ; class 258 [emu]
+0802BC18 KRoolenstein_Update             ; class 258 [emu]
+0802BD50 KRoolenstein_Destroy            ; class 258 [emu]
 0802F3A0 Kroctopus_Init                  ; class 294 (only in Kroctopus Krush)
 0802F514 Kroctopus_Update
 0802F550 Kroctopus_Destroy
+0803266C KocoRed_Init                    ; class 142 [emu]
+08032B9C Bristles74_Init                 ; class 74 [emu]
+08032BD4 Bristles76_Init                 ; class 76 [emu]
+08032C10 Bristles75_Init                 ; class 75 [emu]
+08032C3C Bristles_Update                 ; classes 74,75,76 [emu]
+08032C6C Bristles_Destroy                ; classes 74,75,76 [emu]
+0803337C FuseFlame_Init                  ; class 179 [emu]
+08033418 FuseFlame_Update                ; class 179 [emu]
+08033448 FuseFlame_Destroy               ; class 179 [emu]
+08034A24 BearCoin_Init                   ; class 69 [emu]
+08034AB4 BearCoin_Update                 ; class 69 [emu]
+08034ADC BearCoin_Destroy                ; class 69 [emu]
+08035108 NpcCranky_Init                  ; class 214 [emu]
+08035174 NpcCranky_Update                ; class 214 [emu]
+08035180 NpcCranky_Destroy               ; class 214 [emu]
+080352F0 PlayerKong1_Init                ; class 1 [emu]
+080355BC PlayerKong1_Update              ; class 1 [emu]
+08035AD4 PlayerKong1_Destroy             ; class 1 [emu]
+0805599C LevelFlagpole_Init              ; class 50 [emu]
+08055AA0 LevelFlagpole_Update            ; class 50 [emu]
+08055BC0 LevelFlagpole_Destroy           ; class 50 [emu]
+08056208 PlayerKong2_Init                ; class 2 [emu]
+080563D0 PlayerKong2_Update              ; class 2 [emu]
+08056584 PlayerKong2_Destroy             ; class 2 [emu]
+08065044 GhostBarrel_Init                ; class 180 [emu]
+0806509C GhostBarrel_Update              ; class 180 [emu]
+080650B0 GhostBarrel_Destroy             ; class 180 [emu]
 080653B0 GleaminBream_Init               ; class 144: Gleamin' Bream with light radius (Floodlit Fish) [emulator]
 080653E4 GleaminBream2_Init              ; class 145: second Gleamin' Bream variant [emulator]
 08065424 GleaminBream_Update             ; shared by classes 144/145
 08065444 GleaminBream_Destroy            ; shared by classes 144/145
+08065DF0 Karbine163_Init                 ; class 163 [emu]
 08065E18 Karbine_Init                    ; class 164: owl with fireball cannon (Fire-Ball Frenzy) [emulator]
 08065E6C Karbine_Update                  ; shared by classes 163/164
 08065E88 Karbine_Destroy                 ; shared by classes 163/164
+08066C94 Klasp96_Init                    ; class 96 [emu]
+08066CD0 Klasp97_Init                    ; class 97 [emu]
+08066CF4 Klasp_Update                    ; classes 96,97 [emu]
+08066D08 Klasp_Destroy                   ; classes 96,97 [emu]
+080675E4 KnikKnak137_Init                ; class 137 [emu]
+08067604 KnikKnak138_Init                ; class 138 [emu]
+08067630 KnikKnakYellow_Init             ; class 140 [emu]
+08067730 KnikKnak139_Init                ; class 139 [emu]
+0806829C Knocka_Init                     ; class 161 [emu]
 080682B4 Kracka_Init                     ; class 162: TNT-barrel Kremling (only in Stormy Seas) [emulator]; update/destroy shared with 1 other class
+08069504 Koin_Init                       ; class 115 [emu]
+080695D4 Koin_Update                     ; class 115 [emu]
+08069628 Koin_Destroy                    ; class 115 [emu]
+0806A218 KocoGreen_Init                  ; class 134 [emu]
+0806A590 KongLetterK_Init                ; class 10 [emu]
+0806A600 KongLetterO_Init                ; class 11 [emu]
+0806A674 KongLetterN_Init                ; class 12 [emu]
+0806A6E8 KongLetterG_Init                ; class 13 [emu]
 0806ABB8 Kopter_Init                     ; class 91 (only Buzzer Barrage + Pot Hole Panic); update/destroy shared with 3 other classes
 0806AE24 NoKrocSign_Init                 ; class 176: "No Kroc" sign (Krack Shot Kroc) [emulator]
 0806AE48 NoKrocSign_Update
@@ -146,15 +261,56 @@
 0806AEDC KrocCrosshair_Init              ; class 175: green target reticle (Krack Shot Kroc) [emulator]
 0806AF68 KrocCrosshair_Update
 0806AF74 KrocCrosshair_Destroy
+0806BF64 Krumple_Init                    ; class 95 [emu]
+0806C3C0 KuffNKlout154_Init              ; class 154 [emu]
+0806C4C0 KuffNKlout156_Init              ; class 156 [emu]
 0806E2CC NoNibblaSign_Init             ; class 184: "No Nibbla" sign (only in Fish Food Frenzy) [emulator]
 0806E304 NoNibblaSign_Update
 0806E308 NoNibblaSign_Destroy
+0806ED50 Nid123_Init                     ; class 123 [emu]
+0806EDAC Nid124_Init                     ; class 124 [emu]
+0806EE50 Nid_Update                      ; classes 123,124 [emu]
+0806EE84 Nid_Destroy                     ; classes 123,124 [emu]
+0806F1C0 Platform127_Init                ; class 127 [emu]
+0806F1D8 Platform128_Init                ; class 128 [emu]
+0806F1FC Platform129_Init                ; class 129 [emu]
+0806F220 Platform130_Init                ; class 130 [emu]
 0806F2A4 Platform131_Init                ; class 131: wooden platform (Fire-Ball Frenzy) [emulator]
 0806F370 Platform_Update                 ; shared by classes 127-131 (platform family; 131 seen in emulator)
 0806F3A8 Platform_Destroy                ; shared by classes 127-131
+0806FC7C ReKoil111_Init                  ; class 111 [emu]
+0806FC9C ReKoil113_Init                  ; class 113 [emu]
+0806FCFC ReKoil112_Init                  ; class 112 [emu]
+0806FD8C ReKoil114_Init                  ; class 114 [emu]
+0806FDFC ReKoil_Update                   ; classes 111,112,113,114 [emu]
+0806FE1C ReKoil_Destroy                  ; classes 111,112,113,114 [emu]
+08070A48 RocketRushRocket_Init           ; class 342 [emu]
+08070CF4 RocketRushRocket_Update         ; class 342 [emu]
+08070E20 RocketRushRocket_Destroy        ; class 342 [emu]
+08071F28 FuelBarrel_Init                 ; class 343 [emu]
+08071F60 FuelBarrel_Update               ; class 343 [emu]
+08071F6C FuelBarrel_Destroy              ; class 343 [emu]
+08072598 Skidda_Init                     ; class 86 [emu]
+08072874 Sneek87_Init                    ; class 87 [emu]
+080728A4 Sneek88_Init                    ; classes 88,89 [emu]
+080728C0 Sneek_Update                    ; classes 87,88,89 [emu]
+080728E0 Sneek_Destroy                   ; classes 87,88,89 [emu]
+08072D0C SneekWheel_Init                 ; class 117 [emu]
+08072DD0 SneekWheel_Update               ; class 117 [emu]
+08072DFC SneekWheel_Destroy              ; class 117 [emu]
 08073304 KillerBees_Init                 ; class 169: red bee swarm (only in Riverside Race) [emulator]
 0807338C KillerBees_Update
 080733E4 KillerBees_Destroy
+08073568 SwitchBarrel_Init               ; class 103 [emu]
+080735B8 SwitchBarrel_Update             ; class 103 [emu]
+080735CC SwitchBarrel_Destroy            ; class 103 [emu]
+08074F50 RocketBarrel_Init               ; class 185 [emu]
+0807501C RocketBarrel_Update             ; class 185 [emu]
+08075088 RocketBarrel_Destroy            ; class 185 [emu]
+08076678 Buzz77_Init                     ; class 77 [emu]
+08076754 Buzz81_Init                     ; class 81 [emu]
+080767F0 Buzz78_Init                     ; class 78 [emu]
+0807685C Buzz79_Init                     ; class 79 [emu]
 0808DA84 EnterWorldMap                   ; game mode 4 (prototype: 0x0808A118)
 0808DC50 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
 08091B9C EnterGameMode6                  ; Cobra Track rooms are redirected here (Funky minigames?); crashes when forced from the map
@@ -164,6 +320,69 @@
 08099690 EnterCredits                    ; game mode 12 [emulator]
 08099BC0 EnterAllTimeGreats              ; game mode 13: "ALL-TIME GREATS" ranking screen [emulator]
 0809A10C EnterGameMode11                 ; requests are redirected by room type (hut -> 0, Cobra Track -> 6)
+0809B300 NpcBachelor_Init                ; class 218 [emu]
+0809B324 NpcBachelor_Update              ; class 218 [emu]
+0809B334 NpcBachelor_Destroy             ; class 218 [emu]
+0809B338 NpcBaffle_Init                  ; class 222 [emu]
+0809B35C NpcBaffle_Update                ; class 222 [emu]
+0809B36C NpcBaffle_Destroy               ; class 222 [emu]
+0809B4C4 NpcBananaQueen290_Init          ; class 290 [emu]
+0809B4F4 NpcBananaQueen290_Update        ; class 290 [emu]
+0809B50C NpcBananaQueen290_Destroy       ; class 290 [emu]
+0809B838 NpcBananaQueen293_Init          ; class 293 [emu]
+0809B88C NpcBananaQueen293_Update        ; class 293 [emu]
+0809B890 NpcBananaQueen293_Destroy       ; class 293 [emu]
+0809B894 NpcBarnacle_Init                ; class 219 [emu]
+0809B8B8 NpcBarnacle_Update              ; class 219 [emu]
+0809B8C8 NpcBarnacle_Destroy             ; class 219 [emu]
+0809B8CC NpcBarter_Init                  ; class 221 [emu]
+0809B8F0 NpcBarter_Update                ; class 221 [emu]
+0809B900 NpcBarter_Destroy               ; class 221 [emu]
+0809B9AC NpcBjorn_Init                   ; class 209 [emu]
+0809B9D0 NpcBjorn_Update                 ; class 209 [emu]
+0809B9E8 NpcBjorn_Destroy                ; class 209 [emu]
+0809B9F0 NpcBlizzard_Init                ; class 212 [emu]
+0809BA14 NpcBlizzard_Update              ; class 212 [emu]
+0809BA24 NpcBlizzard_Destroy             ; class 212 [emu]
+0809BA28 NpcBlue205_Init                 ; class 205 [emu]
+0809BA4C NpcBlue205_Update               ; class 205 [emu]
+0809BA5C NpcBlue205_Destroy              ; class 205 [emu]
+0809BA60 NpcBlunder_Init                 ; class 206 [emu]
+0809BA84 NpcBlunder_Update               ; class 206 [emu]
+0809BA94 NpcBlunder_Destroy              ; class 206 [emu]
+0809BA98 NpcBoomer207_Init               ; class 207 [emu]
+0809BABC NpcBoomer207_Update             ; class 207 [emu]
+0809BACC NpcBoomer207_Destroy            ; class 207 [emu]
+0809BAD0 NpcBramble_Init                 ; class 220 [emu]
+0809BAF4 NpcBramble_Update               ; class 220 [emu]
+0809BB04 NpcBramble_Destroy              ; class 220 [emu]
+0809BB08 NpcBrash211_Init                ; class 211 [emu]
+0809BB34 NpcBrash211_Update              ; class 211 [emu]
+0809BB40 NpcBrash211_Destroy             ; class 211 [emu]
+0809BB98 NpcBoomer195_Init               ; class 195 [emu]
+0809BBEC NpcBoomer195_Update             ; class 195 [emu]
+0809BC30 NpcBoomer195_Destroy            ; class 195 [emu]
+0809BC34 NpcFunky213_Init                ; class 213 [emu]
+0809BC78 NpcFunky213_Update              ; class 213 [emu]
+0809BC94 NpcFunky213_Destroy             ; class 213 [emu]
+0809BE7C NpcBrash227_Init                ; class 227 [emu]
+0809BEC0 NpcBrash227_Update              ; class 227 [emu]
+0809BED0 NpcBrash227_Destroy             ; class 227 [emu]
+0809BED4 NpcBlue228_Init                 ; class 228 [emu]
+0809BEDC NpcBlue228_Update               ; class 228 [emu]
+0809BEEC NpcBlue228_Destroy              ; class 228 [emu]
+080A0E14 NpcFunky223_Init                ; classes 223,224 [emu]
+080A0E70 NpcFunky225_Init                ; class 225 [emu]
+080A0ECC NpcFunky226_Init                ; class 226 [emu]
+080A0F48 NpcFunky223_Update              ; classes 223,224,225 [emu]
+080A0F60 NpcFunky226_Update              ; class 226 [emu]
+080A0F74 NpcFunky223_Destroy             ; classes 223,224,225,226 [emu]
+080A1D3C NpcSwanky_Init                  ; class 217 [emu]
+080A1DAC NpcSwanky_Update                ; class 217 [emu]
+080A1DB8 NpcSwanky_Destroy               ; class 217 [emu]
+080A1EAC NpcWrinkly216_Init              ; class 216 [emu]
+080A1ED0 NpcWrinkly216_Update            ; class 216 [emu]
+080A1EE0 NpcWrinkly216_Destroy           ; class 216 [emu]
 080A2C80 EnterFrontend                   ; game mode 0: title, menus, name entry, pause/inventory, Brothers Bear huts/shops [emulator]
 080A59A0 GameLoop                        ; per-frame updates, then dispatch on gNextGameMode (0-13)
 080A6B18 EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
@@ -223,6 +442,7 @@
 080E38E8 gEepromType64K                  ; data. EEPROM_V124 descriptor, 8 KiB
 080E3A10 gResourceDirectory              ; data. 10 x u32 offsets into the resource archive
 080E3A38 gResourceArchive                ; data. archive base (see GetResource)
+086EBD8C gSineTable                      ; data. s16 sine table used by Sin/Cos
 086EF444 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
 086F3F3C gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
 086F45D4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}

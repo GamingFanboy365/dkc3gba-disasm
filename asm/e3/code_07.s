@@ -287,8 +287,8 @@ _0807021C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08070220
-sub_08070220:
+	thumb_func_start FuelBarrel_Init
+FuelBarrel_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -315,13 +315,18 @@ sub_08070220:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08070258
-sub_08070258:
+	thumb_func_start FuelBarrel_Update
+FuelBarrel_Update:
 	push {lr}
 	bl sub_08070268
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x70262, 0x6
+	.incbin "baserom_e3.gba", 0x70262, 0x2
+
+	thumb_func_start FuelBarrel_Destroy
+FuelBarrel_Destroy:
+	bx lr
+	.incbin "baserom_e3.gba", 0x70266, 0x2
 
 	thumb_func_start sub_08070268
 sub_08070268:
@@ -1121,8 +1126,8 @@ sub_08070868:
 	bx r0
 	.incbin "baserom_e3.gba", 0x7088E, 0x2
 
-	thumb_func_start sub_08070890
-sub_08070890:
+	thumb_func_start Skidda_Init
+Skidda_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r4, #0
@@ -1480,8 +1485,8 @@ _08070B5C:
 _08070B64:
 	.word sub_08070EC4+1
 
-	thumb_func_start sub_08070B68
-sub_08070B68:
+	thumb_func_start Sneek87_Init
+Sneek87_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x14]
@@ -1505,8 +1510,8 @@ _08070B8C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08070B98
-sub_08070B98:
+	thumb_func_start Sneek88_Init
+Sneek88_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -1520,8 +1525,8 @@ sub_08070B98:
 	bx r0
 	.incbin "baserom_e3.gba", 0x70BB2, 0x2
 
-	thumb_func_start sub_08070BB4
-sub_08070BB4:
+	thumb_func_start Sneek_Update
+Sneek_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08070BD8
@@ -1965,8 +1970,8 @@ _08070F74:
 _08070F78:
 	.word 0x0872B900
 
-	thumb_func_start sub_08070F7C
-sub_08070F7C:
+	thumb_func_start SneekWheel_Init
+SneekWheel_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x14]
@@ -2059,8 +2064,8 @@ _08071034:
 _08071038:
 	.word sub_0807114C+1
 
-	thumb_func_start sub_0807103C
-sub_0807103C:
+	thumb_func_start SneekWheel_Update
+SneekWheel_Update:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2081,8 +2086,8 @@ sub_0807103C:
 	bx r0
 	.incbin "baserom_e3.gba", 0x71066, 0x2
 
-	thumb_func_start sub_08071068
-sub_08071068:
+	thumb_func_start SneekWheel_Destroy
+SneekWheel_Destroy:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x1c
@@ -3080,8 +3085,8 @@ _080717C2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080717C8
-sub_080717C8:
+	thumb_func_start SwitchBarrel_Init
+SwitchBarrel_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r4, #0
@@ -3118,8 +3123,8 @@ sub_080717C8:
 _08071814:
 	.word sub_0807198C+1
 
-	thumb_func_start sub_08071818
-sub_08071818:
+	thumb_func_start SwitchBarrel_Update
+SwitchBarrel_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080718B4
@@ -3129,8 +3134,8 @@ sub_08071818:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807182C
-sub_0807182C:
+	thumb_func_start SwitchBarrel_Destroy
+SwitchBarrel_Destroy:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x1c
@@ -6358,8 +6363,8 @@ _080730AC:
 	bx r0
 	.incbin "baserom_e3.gba", 0x730B2, 0x2
 
-	thumb_func_start sub_080730B4
-sub_080730B4:
+	thumb_func_start RocketBarrel_Init
+RocketBarrel_Init:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, [r5, #0x14]
@@ -6457,8 +6462,8 @@ _080730D4:
 _0807317C:
 	.word sub_08073228+1
 
-	thumb_func_start sub_08073180
-sub_08073180:
+	thumb_func_start RocketBarrel_Update
+RocketBarrel_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080731FC
@@ -6517,8 +6522,8 @@ _080731DC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080731EC
-sub_080731EC:
+	thumb_func_start RocketBarrel_Destroy
+RocketBarrel_Destroy:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x1c
@@ -9395,8 +9400,8 @@ _080747B4:
 _080747B8:
 	.word sub_08074AFC+1
 
-	thumb_func_start sub_080747BC
-sub_080747BC:
+	thumb_func_start Buzz77_Init
+Buzz77_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xe0
@@ -9507,8 +9512,8 @@ _08074890:
 	bx r0
 	.incbin "baserom_e3.gba", 0x74896, 0x2
 
-	thumb_func_start sub_08074898
-sub_08074898:
+	thumb_func_start Buzz81_Init
+Buzz81_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -9588,8 +9593,8 @@ _0807492E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08074934
-sub_08074934:
+	thumb_func_start Buzz78_Init
+Buzz78_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -9644,8 +9649,8 @@ _08074998:
 	bx r0
 	.incbin "baserom_e3.gba", 0x7499E, 0x2
 
-	thumb_func_start sub_080749A0
-sub_080749A0:
+	thumb_func_start Buzz79_Init
+Buzz79_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -11459,7 +11464,7 @@ _08075804:
 	adds r0, r0, r1
 	adds r1, r6, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	movs r0, #0
 	strb r0, [r6, #3]
 	adds r0, r6, #0
@@ -12986,7 +12991,7 @@ _08076404:
 	adds r4, r0, #0
 	lsls r0, r6, #0x10
 	asrs r0, r0, #0x10
-	bl sub_08001EB0
+	bl Reciprocal16
 	lsls r0, r0, #0x10
 	asrs r6, r0, #0x10
 	movs r0, #0xa0
@@ -22686,7 +22691,7 @@ _0807C4C4:
 	adds r0, r0, r1
 	adds r1, r6, #0
 	movs r2, #3
-	bl sub_08001CCC
+	bl MemCopy8
 	movs r0, #0
 	strb r0, [r6, #3]
 	adds r0, r6, #0
@@ -25481,7 +25486,7 @@ _0807D99A:
 	mov r1, sb
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
-	bl sub_08001EB0
+	bl Reciprocal16
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	mov sb, r0
@@ -26026,7 +26031,7 @@ sub_0807DD98:
 	adds r0, r0, r1
 	strh r0, [r5, #0x10]
 	ldrh r0, [r5, #0x10]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r6, r0, #0x16
 	adds r0, r5, #0
@@ -26364,7 +26369,7 @@ _0807E022:
 	blt _0807E022
 _0807E02E:
 	ldrh r0, [r7, #0xc]
-	bl sub_08001EC8
+	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	ldr r1, [r7, #4]
@@ -26372,7 +26377,7 @@ _0807E02E:
 	asrs r0, r0, #8
 	mov r8, r0
 	ldrh r0, [r7, #0x10]
-	bl sub_08001F08
+	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	ldr r1, [r7, #8]

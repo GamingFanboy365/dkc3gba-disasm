@@ -134,7 +134,7 @@ GameMain:
 	adds r1, r2, #0
 	strh r1, [r0]
 	bl InitSystem
-	bl sub_08002220
+	bl InitStackGuard
 	bl InitHeap
 	bl SoundInit
 	bl InitInterrupts
@@ -2892,11 +2892,11 @@ sub_080016D4:
 	adds r4, r0, #0
 	adds r6, r2, #0
 	mov r8, r3
-	bl sub_08001BE4
+	bl StrLen
 	adds r5, r0, #0
 	adds r0, r6, #0
 	mov r1, r8
-	bl sub_08001BE4
+	bl StrLen
 	adds r4, r4, r5
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -3001,7 +3001,7 @@ sub_0800178C:
 	adds r5, r1, #0
 	adds r1, r2, #0
 	adds r0, r5, #0
-	bl sub_08001BE4
+	bl StrLen
 	adds r3, r0, #0
 	b _080017CA
 _0800179E:
@@ -3047,7 +3047,7 @@ sub_080017D8:
 	adds r5, r1, #0
 	adds r1, r2, #0
 	adds r0, r5, #0
-	bl sub_08001BE4
+	bl StrLen
 	adds r3, r0, #0
 	ldrh r0, [r4]
 	ldr r1, _08001820 @ =0x0000FFFD
@@ -3108,16 +3108,16 @@ sub_08001834:
 	str r2, [sp, #4]
 	adds r0, r1, #0
 	mov r1, sb
-	bl sub_08001BE4
+	bl StrLen
 	mov sl, r0
 	ldr r0, [sp, #4]
 	mov r1, sb
-	bl sub_08001BE4
+	bl StrLen
 	mov r8, r0
 	adds r4, r6, #0
 	adds r0, r6, #0
 	mov r1, sb
-	bl sub_08001BE4
+	bl StrLen
 	adds r5, r0, #0
 	mov r0, sl
 	lsls r7, r0, #1
@@ -3239,16 +3239,16 @@ sub_0800192C:
 	mov r8, r3
 	adds r0, r1, #0
 	mov r1, r8
-	bl sub_08001BE4
+	bl StrLen
 	mov sb, r0
 	mov r0, sl
 	mov r1, r8
-	bl sub_08001BE4
+	bl StrLen
 	adds r7, r0, #0
 	adds r4, r6, #0
 	adds r0, r6, #0
 	mov r1, r8
-	bl sub_08001BE4
+	bl StrLen
 	adds r5, r0, #0
 	b _0800196A
 _08001962:
@@ -3496,10 +3496,10 @@ sub_08001B08:
 	adds r0, r1, #0
 	adds r7, r2, #0
 	movs r1, #0
-	bl sub_08001BE4
+	bl StrLen
 	adds r0, r7, #0
 	movs r1, #0
-	bl sub_08001BE4
+	bl StrLen
 	adds r5, r7, #0
 	movs r6, #0
 	b _08001B2E
@@ -3512,7 +3512,7 @@ _08001B24:
 _08001B2E:
 	adds r0, r7, #0
 	movs r1, #0
-	bl sub_08001BE4
+	bl StrLen
 	cmp r6, r0
 	blt _08001B24
 	adds r0, r4, #0
@@ -3610,8 +3610,8 @@ _08001BD4:
 	bx r1
 	.incbin "baserom_eu.gba", 0x1BE2, 0x2
 
-	thumb_func_start sub_08001BE4
-sub_08001BE4:
+	thumb_func_start StrLen
+StrLen:
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0
@@ -3627,8 +3627,8 @@ _08001BEE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08001BFC
-sub_08001BFC:
+	thumb_func_start CharIsLower
+CharIsLower:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -3650,8 +3650,8 @@ _08001C1A:
 	bx r1
 	.incbin "baserom_eu.gba", 0x1C1E, 0x2
 
-	thumb_func_start sub_08001C20
-sub_08001C20:
+	thumb_func_start CharIsUpper
+CharIsUpper:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -3677,8 +3677,8 @@ _08001C46:
 	bx r1
 	.incbin "baserom_eu.gba", 0x1C4A, 0x19E
 
-	thumb_func_start sub_08001DE8
-sub_08001DE8:
+	thumb_func_start MemFill32
+MemFill32:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3729,8 +3729,8 @@ _08001E36:
 _08001E40:
 	.word 0x040000D4
 
-	thumb_func_start sub_08001E44
-sub_08001E44:
+	thumb_func_start MemCopy8
+MemCopy8:
 	push {r4, lr}
 	adds r3, r0, #0
 	subs r2, #1
@@ -3752,17 +3752,17 @@ _08001E62:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08001E68
-sub_08001E68:
+	thumb_func_start ClearAllVram
+ClearAllVram:
 	push {lr}
-	bl sub_08001E78
-	bl sub_08001E98
+	bl ClearBgVram
+	bl ClearObjVram
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x1E76, 0x2
 
-	thumb_func_start sub_08001E78
-sub_08001E78:
+	thumb_func_start ClearBgVram
+ClearBgVram:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3779,8 +3779,8 @@ sub_08001E78:
 _08001E94:
 	.word 0x01004000
 
-	thumb_func_start sub_08001E98
-sub_08001E98:
+	thumb_func_start ClearObjVram
+ClearObjVram:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3801,7 +3801,7 @@ _08001EB4:
 InitSystem:
 	push {lr}
 	bl ClearWorkRam
-	bl sub_08001F04
+	bl ClearVideoMemory
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x1EC6, 0x2
@@ -3839,18 +3839,18 @@ _08001EFC:
 _08001F00:
 	.word 0x85010000
 
-	thumb_func_start sub_08001F04
-sub_08001F04:
+	thumb_func_start ClearVideoMemory
+ClearVideoMemory:
 	push {lr}
-	bl sub_08001E68
-	bl sub_08001F38
-	bl sub_08001F18
+	bl ClearAllVram
+	bl ResetOam
+	bl ClearPaletteRam
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x1F16, 0x2
 
-	thumb_func_start sub_08001F18
-sub_08001F18:
+	thumb_func_start ClearPaletteRam
+ClearPaletteRam:
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3867,8 +3867,8 @@ sub_08001F18:
 _08001F34:
 	.word 0x01000100
 
-	thumb_func_start sub_08001F38
-sub_08001F38:
+	thumb_func_start ResetOam
+ResetOam:
 	push {r4, lr}
 	movs r0, #0xe0
 	lsls r0, r0, #0x13
@@ -4003,16 +4003,16 @@ Divide:
 	bx r1
 	.incbin "baserom_eu.gba", 0x201A, 0x2
 
-	thumb_func_start sub_0800201C
-sub_0800201C:
+	thumb_func_start Modulo
+Modulo:
 	push {lr}
 	bl Bios_DivArmMod
 	pop {r1}
 	bx r1
 	.incbin "baserom_eu.gba", 0x2026, 0x2
 
-	thumb_func_start sub_08002028
-sub_08002028:
+	thumb_func_start Reciprocal16
+Reciprocal16:
 	push {lr}
 	movs r1, #0x80
 	lsls r1, r1, #9
@@ -4025,8 +4025,8 @@ sub_08002028:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08002040
-sub_08002040:
+	thumb_func_start Sin
+Sin:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
@@ -4060,8 +4060,8 @@ sub_08002040:
 _0800207C:
 	.word 0x087099C8
 
-	thumb_func_start sub_08002080
-sub_08002080:
+	thumb_func_start Cos
+Cos:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
@@ -4230,8 +4230,8 @@ _08002218:
 	bx r1
 	.incbin "baserom_eu.gba", 0x221E, 0x2
 
-	thumb_func_start sub_08002220
-sub_08002220:
+	thumb_func_start InitStackGuard
+InitStackGuard:
 	ldr r0, _08002238 @ =0x03007600
 	movs r1, #0x11
 	strb r1, [r0]
@@ -4283,8 +4283,8 @@ _0800226C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08002270
-sub_08002270:
+	thumb_func_start Max
+Max:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -4295,8 +4295,8 @@ _0800227C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08002280
-sub_08002280:
+	thumb_func_start Min
+Min:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -9013,7 +9013,7 @@ _08004F34:
 	movs r0, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl sub_08001DE8
+	bl MemFill32
 _08004F44:
 	ldr r1, _08004F54 @ =0x03000398
 	ldr r0, [r1]
@@ -17021,7 +17021,7 @@ sub_08009188:
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #0x49
-	bl sub_08001DE8
+	bl MemFill32
 	movs r1, #0xff
 	adds r5, r4, #0
 	adds r0, r5, #0
@@ -24413,19 +24413,19 @@ _0800CB12:
 	adds r5, r0, r5
 	adds r6, r4, r6
 	ldr r1, [sp]
-	bl sub_08002280
+	bl Min
 	str r0, [sp]
 	adds r0, r4, #0
 	ldr r1, [sp, #4]
-	bl sub_08002280
+	bl Min
 	str r0, [sp, #4]
 	adds r0, r5, #0
 	ldr r1, [sp, #8]
-	bl sub_08002270
+	bl Max
 	str r0, [sp, #8]
 	adds r0, r6, #0
 	mov r1, sl
-	bl sub_08002270
+	bl Max
 	mov sl, r0
 	adds r7, #4
 	movs r0, #1
@@ -24511,7 +24511,7 @@ sub_0800CBC8:
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #0x38
-	bl sub_08001DE8
+	bl MemFill32
 	movs r0, #0
 	strh r5, [r4, #0x1a]
 	str r0, [r4, #0x2c]
@@ -27559,7 +27559,7 @@ sub_0800E3EC:
 	adds r6, r1, #0
 	mov sb, r2
 	mov sl, r3
-	bl sub_08001BE4
+	bl StrLen
 	adds r4, r0, #0
 	adds r4, #2
 	movs r0, #0x34
@@ -27804,7 +27804,7 @@ sub_0800E574:
 	ldrsh r2, [r0, r1]
 	movs r0, #0
 	adds r1, r4, #0
-	bl sub_08001DE8
+	bl MemFill32
 _0800E602:
 	ldr r0, [r5, #0x2c]
 	ldr r1, [r5, #8]
@@ -28229,11 +28229,11 @@ sub_0800EBAC:
 	adds r6, r1, #0
 	adds r5, r2, #0
 	movs r1, #0
-	bl sub_08001BE4
+	bl StrLen
 	adds r4, r0, #0
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_08001BE4
+	bl StrLen
 	adds r4, r4, r0
 	adds r4, #2
 	adds r0, r4, #0
@@ -28850,7 +28850,7 @@ _0800F00C:
 	lsls r2, r2, #6
 	movs r0, #0
 	adds r1, r5, #0
-	bl sub_08001DE8
+	bl MemFill32
 	ldr r4, [sp, #0xc]
 	b _0800F0D4
 	.incbin "baserom_eu.gba", 0xF03E, 0x2
@@ -29024,7 +29024,7 @@ _0800F160:
 	ldrsh r2, [r1, r3]
 	movs r0, #0
 	adds r1, r4, #0
-	bl sub_08001DE8
+	bl MemFill32
 	movs r0, #0
 	ldrsh r2, [r5, r0]
 	mov r0, r8
@@ -29533,7 +29533,7 @@ _0800F53A:
 	ands r5, r2
 	adds r0, r5, #0
 	ldr r1, [sp, #0xc]
-	bl sub_08001BFC
+	bl CharIsLower
 	cmp r0, #0
 	beq _0800F560
 	movs r3, #8
@@ -29542,7 +29542,7 @@ _0800F53A:
 _0800F560:
 	adds r0, r5, #0
 	ldr r1, [sp, #0xc]
-	bl sub_08001C20
+	bl CharIsUpper
 	cmp r0, #0
 	beq _0800F572
 	movs r1, #0xa
@@ -29697,7 +29697,7 @@ _0800F670:
 	cmp r0, #0
 	bne _0800F698
 	mov r0, r8
-	bl sub_08001C20
+	bl CharIsUpper
 	cmp r0, #0
 	beq _0800F698
 	movs r2, #0xa
@@ -30065,7 +30065,7 @@ sub_0800FAE8:
 	push {r5, r6, r7}
 	sub sp, #0xc
 	adds r5, r0, #0
-	bl sub_08001E78
+	bl ClearBgVram
 	ldr r4, _0800FB64 @ =0x030002DC
 	movs r0, #0xb2
 	lsls r0, r0, #1
