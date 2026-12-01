@@ -18047,7 +18047,7 @@ _08079D08:
 	mov sb, r0
 	adds r0, r4, #0
 	bl sub_08009068
-	bl sub_080A0310
+	bl SaveSlot_Unpack
 	movs r0, #0xe3
 	lsls r0, r0, #1
 	bl sub_08009BE8
@@ -21045,7 +21045,7 @@ _0807B5B8:
 	mov r8, r0
 	adds r0, r6, #0
 	bl sub_08009068
-	bl sub_080A0310
+	bl SaveSlot_Unpack
 	movs r0, #0xe3
 	lsls r0, r0, #1
 	bl sub_08009BE8

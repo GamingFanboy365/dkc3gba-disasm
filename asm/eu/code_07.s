@@ -24225,7 +24225,7 @@ _0807CC8C:
 	mov sb, r0
 	adds r0, r4, #0
 	bl sub_08009358
-	bl sub_080A73A0
+	bl SaveSlot_Unpack
 	movs r0, #0xdc
 	lsls r0, r0, #1
 	bl sub_08009EA0
@@ -27288,7 +27288,7 @@ _0807E5D4:
 	adds r5, r0, #0
 	adds r0, r4, #0
 	bl sub_08009358
-	bl sub_080A73A0
+	bl SaveSlot_Unpack
 	ldr r0, _0807E600 @ =gGameState
 	ldr r0, [r0]
 	cmp r0, #1

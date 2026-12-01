@@ -7896,7 +7896,7 @@ sub_080A3CC0:
 	bl sub_080A3A00
 	adds r0, r4, #0
 	bl sub_0800914C
-	bl sub_080A62B8
+	bl SaveSlot_Unpack
 	ldr r1, _080A3CFC @ =0x03000234
 	movs r0, #0xbd
 	strh r0, [r1]
@@ -12132,8 +12132,8 @@ sub_080A5EEC:
 	movs r0, #1
 	bl sub_08014700
 	bl AdvanceFrame
-	bl sub_080090A4
-	bl sub_080A6434
+	bl InitNewSaveSlot
+	bl SaveSlot_Pack
 	bl WriteCurrentSaveSlot
 	adds r4, r0, #0
 	bl sub_080A5F28
@@ -12155,8 +12155,8 @@ sub_080A5F28:
 	movs r0, #1
 	bl sub_08014700
 	bl AdvanceFrame
-	bl sub_080090E0
-	bl sub_080A5F74
+	bl InitNewGlobalSave
+	bl GlobalSave_Pack
 	bl WriteGlobalSave
 	adds r4, r0, #0
 	movs r0, #0
@@ -12174,20 +12174,20 @@ sub_080A5F60:
 	push {lr}
 	bl LoadSaveSlots
 	bl sub_08009200
-	bl sub_080A6104
+	bl GlobalSave_Unpack
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0xA5F72, 0x2
 
-	thumb_func_start sub_080A5F74
-sub_080A5F74:
+	thumb_func_start GlobalSave_Pack
+GlobalSave_Pack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0x18
-	bl sub_08009210
+	bl GetGlobalSave
 	adds r6, r0, #0
 	ldr r0, _080A60E8 @ =0x0300101C
 	ldrb r0, [r0]
@@ -12382,15 +12382,15 @@ _080A60FC:
 _080A6100:
 	.word 0x03000600
 
-	thumb_func_start sub_080A6104
-sub_080A6104:
+	thumb_func_start GlobalSave_Unpack
+GlobalSave_Unpack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0x18
-	bl sub_08009210
+	bl GetGlobalSave
 	adds r6, r0, #0
 	ldr r1, _080A6298 @ =0x0300101C
 	ldrb r0, [r6, #8]
@@ -12599,14 +12599,14 @@ _080A62B0:
 _080A62B4:
 	.word 0x0000020A
 
-	thumb_func_start sub_080A62B8
-sub_080A62B8:
+	thumb_func_start SaveSlot_Unpack
+SaveSlot_Unpack:
 	push {r4, r5, r6, lr}
-	bl sub_08009218
+	bl GetCurrentSaveSlot
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #9
-	ldr r2, _080A6430 @ =0x0300044C
+	ldr r2, _080A6430 @ =gPlayerName
 	movs r3, #2
 _080A62C8:
 	ldrb r0, [r1]
@@ -12616,7 +12616,7 @@ _080A62C8:
 	subs r3, #1
 	cmp r3, #0
 	bge _080A62C8
-	ldr r5, _080A6430 @ =0x0300044C
+	ldr r5, _080A6430 @ =gPlayerName
 	movs r0, #0
 	strb r0, [r2]
 	adds r6, r5, #0
@@ -12783,14 +12783,14 @@ _080A642A:
 	pop {r0}
 	bx r0
 _080A6430:
-	.word 0x0300044C
+	.word gPlayerName
 
-	thumb_func_start sub_080A6434
-sub_080A6434:
+	thumb_func_start SaveSlot_Pack
+SaveSlot_Pack:
 	push {r4, r5, r6, lr}
-	bl sub_08009218
+	bl GetCurrentSaveSlot
 	adds r5, r0, #0
-	ldr r3, _080A646C @ =0x0300044C
+	ldr r3, _080A646C @ =gPlayerName
 	adds r1, r5, #0
 	adds r1, #9
 	movs r2, #2
@@ -12816,7 +12816,7 @@ _080A6444:
 	b _080A6476
 	.incbin "baserom_us.gba", 0xA646A, 0x2
 _080A646C:
-	.word 0x0300044C
+	.word gPlayerName
 _080A6470:
 	.word gGameState
 _080A6474:

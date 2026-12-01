@@ -16426,7 +16426,7 @@ _08008E94:
 	thumb_func_start sub_08008E98
 sub_08008E98:
 	push {r4, r5, lr}
-	ldr r4, _08008EDC @ =0x03000F50
+	ldr r4, _08008EDC @ =gSaveManager
 	movs r0, #0
 	adds r1, r4, #0
 	movs r2, #0x4f
@@ -16459,13 +16459,13 @@ _08008EAE:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8EDA, 0x2
 _08008EDC:
-	.word 0x03000F50
+	.word gSaveManager
 
 	thumb_func_start AnySaveFileUsed
 AnySaveFileUsed:
 	push {r4, r5, lr}
 	movs r4, #0
-	ldr r0, _08008F00 @ =0x03000F50
+	ldr r0, _08008F00 @ =gSaveManager
 	adds r5, r0, #0
 	adds r5, #0x10
 _08008EEA:
@@ -16481,7 +16481,7 @@ _08008EFA:
 	b _08008F0E
 	.incbin "baserom_e3.gba", 0x8EFE, 0x2
 _08008F00:
-	.word 0x03000F50
+	.word gSaveManager
 _08008F04:
 	adds r5, #4
 	adds r4, #1
@@ -16504,7 +16504,7 @@ LoadSaveSlots:
 	lsls r0, r0, #1
 	movs r1, #0xa
 	bl AllocA
-	ldr r1, _08008F90 @ =0x03000F50
+	ldr r1, _08008F90 @ =gSaveManager
 	str r0, [r1, #0x10]
 	movs r4, #0
 	mov sb, r1
@@ -16554,12 +16554,12 @@ _08008F72:
 	pop {r0}
 	bx r0
 _08008F90:
-	.word 0x03000F50
+	.word gSaveManager
 
 	thumb_func_start sub_08008F94
 sub_08008F94:
 	push {r4, lr}
-	ldr r4, _08008FBC @ =0x03000F50
+	ldr r4, _08008FBC @ =gSaveManager
 	ldr r0, [r4, #0x10]
 	bl sub_08004D88
 	ldr r0, [r4, #0x10]
@@ -16578,7 +16578,7 @@ _08008FAA:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8FBA, 0x2
 _08008FBC:
-	.word 0x03000F50
+	.word gSaveManager
 
 	thumb_func_start sub_08008FC0
 sub_08008FC0:
@@ -16617,7 +16617,7 @@ _08008FF8:
 	thumb_func_start sub_08008FFC
 sub_08008FFC:
 	push {r4, lr}
-	ldr r1, _08009030 @ =0x03000F6C
+	ldr r1, _08009030 @ =gGlobalSave
 	movs r3, #0
 	adds r2, r1, #0
 	ldr r4, _08009034 @ =0x080DD854
@@ -16644,7 +16644,7 @@ _08009018:
 	pop {r0}
 	bx r0
 _08009030:
-	.word 0x03000F6C
+	.word gGlobalSave
 _08009034:
 	.word 0x080DD854
 
@@ -16652,7 +16652,7 @@ _08009034:
 LoadGlobalSave:
 	push {r4, lr}
 	bl SaveIo_Begin
-	ldr r4, _08009064 @ =0x03000F6C
+	ldr r4, _08009064 @ =gGlobalSave
 	adds r0, r4, #0
 	movs r1, #0x78
 	movs r2, #0x3c
@@ -16668,14 +16668,14 @@ LoadGlobalSave:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9062, 0x2
 _08009064:
-	.word 0x03000F6C
+	.word gGlobalSave
 
 	thumb_func_start sub_08009068
 sub_08009068:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080090B8
-	ldr r0, _08009080 @ =0x03000F50
+	ldr r0, _08009080 @ =gSaveManager
 	movs r1, #0x9c
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -16684,25 +16684,25 @@ sub_08009068:
 	pop {r0}
 	bx r0
 _08009080:
-	.word 0x03000F50
+	.word gSaveManager
 
 	thumb_func_start sub_08009084
 sub_08009084:
-	ldr r1, _08009090 @ =0x03000F50
+	ldr r1, _08009090 @ =gSaveManager
 	movs r2, #0x9c
 	lsls r2, r2, #1
 	adds r1, r1, r2
 	str r0, [r1]
 	bx lr
 _08009090:
-	.word 0x03000F50
+	.word gSaveManager
 
 	thumb_func_start sub_08009094
 sub_08009094:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080090DC
-	ldr r2, _080090B4 @ =0x03000F50
+	bl StoreCurrentSlotInManager
+	ldr r2, _080090B4 @ =gSaveManager
 	lsls r0, r4, #2
 	adds r0, r0, r2
 	movs r1, #0
@@ -16715,12 +16715,12 @@ sub_08009094:
 	pop {r0}
 	bx r0
 _080090B4:
-	.word 0x03000F50
+	.word gSaveManager
 
 	thumb_func_start sub_080090B8
 sub_080090B8:
 	push {lr}
-	ldr r2, _080090D8 @ =0x03000F50
+	ldr r2, _080090D8 @ =gSaveManager
 	lsls r0, r0, #2
 	adds r1, r2, #0
 	adds r1, #0x10
@@ -16737,10 +16737,10 @@ _080090CA:
 	pop {r0}
 	bx r0
 _080090D8:
-	.word 0x03000F50
+	.word gSaveManager
 
-	thumb_func_start sub_080090DC
-sub_080090DC:
+	thumb_func_start StoreCurrentSlotInManager
+StoreCurrentSlotInManager:
 	push {lr}
 	ldr r3, _080090FC @ =0x03000FE4
 	lsls r0, r0, #2
@@ -16763,44 +16763,44 @@ _080090FC:
 
 	thumb_func_start GetSaveSlotStatus
 GetSaveSlotStatus:
-	ldr r1, _0800910C @ =0x03000F50
+	ldr r1, _0800910C @ =gSaveManager
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bx lr
 	.incbin "baserom_e3.gba", 0x910A, 0x2
 _0800910C:
-	.word 0x03000F50
+	.word gSaveManager
 
 	thumb_func_start sub_08009110
 sub_08009110:
-	ldr r0, _08009118 @ =0x03000F50
+	ldr r0, _08009118 @ =gSaveManager
 	ldr r0, [r0, #0xc]
 	bx lr
 	.incbin "baserom_e3.gba", 0x9116, 0x2
 _08009118:
-	.word 0x03000F50
+	.word gSaveManager
 
 	thumb_func_start sub_0800911C
 sub_0800911C:
-	ldr r0, _08009128 @ =0x03000F50
+	ldr r0, _08009128 @ =gSaveManager
 	movs r1, #0x9a
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bx lr
 _08009128:
-	.word 0x03000F50
+	.word gSaveManager
 
-	thumb_func_start sub_0800912C
-sub_0800912C:
-	ldr r0, _08009130 @ =0x03000F6C
+	thumb_func_start GetGlobalSave
+GetGlobalSave:
+	ldr r0, _08009130 @ =gGlobalSave
 	bx lr
 _08009130:
-	.word 0x03000F6C
+	.word gGlobalSave
 
-	thumb_func_start sub_08009134
-sub_08009134:
+	thumb_func_start GetCurrentSaveSlot
+GetCurrentSaveSlot:
 	ldr r0, _08009138 @ =0x03000FE4
 	bx lr
 _08009138:
@@ -16824,7 +16824,7 @@ _08009154:
 	beq _080091A4
 	cmp r0, #8
 	bhs _080091A4
-	ldr r4, _08009180 @ =0x03000F6C
+	ldr r4, _08009180 @ =gGlobalSave
 	ldr r1, _08009184 @ =0x080DD854
 	adds r0, r4, #0
 	bl sub_080015B4
@@ -16843,7 +16843,7 @@ _0800916C:
 	b _080091A6
 	.incbin "baserom_e3.gba", 0x917E, 0x2
 _08009180:
-	.word 0x03000F6C
+	.word gGlobalSave
 _08009184:
 	.word 0x080DD854
 _08009188:
@@ -16872,7 +16872,7 @@ _080091A6:
 	thumb_func_start sub_080091AC
 sub_080091AC:
 	push {r4, lr}
-	ldr r2, _080091C8 @ =0x03000F50
+	ldr r2, _080091C8 @ =gSaveManager
 	lsls r1, r0, #2
 	adds r0, r1, r2
 	ldr r0, [r0]
@@ -16886,7 +16886,7 @@ sub_080091AC:
 	beq _08009214
 	b _0800921C
 _080091C8:
-	.word 0x03000F50
+	.word gSaveManager
 _080091CC:
 	cmp r0, #8
 	beq _0800921C
@@ -16957,7 +16957,7 @@ _0800923C:
 	blo _0800925C
 	cmp r0, #3
 	blo _0800925C
-	ldr r0, _08009260 @ =0x03000F50
+	ldr r0, _08009260 @ =gSaveManager
 	movs r1, #0x9a
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -16970,7 +16970,7 @@ _0800925C:
 	pop {r0}
 	bx r0
 _08009260:
-	.word 0x03000F50
+	.word gSaveManager
 
 	thumb_func_start sub_08009264
 sub_08009264:
@@ -17017,7 +17017,7 @@ SaveIo_Begin:
 	ldr r2, _080092CC @ =0x00007FFF
 	adds r0, r2, #0
 	strh r0, [r1]
-	ldr r1, _080092D0 @ =0x030004BC
+	ldr r1, _080092D0 @ =gSaveInProgress
 	movs r0, #1
 	strh r0, [r1]
 	bl WaitForVBlankStart
@@ -17032,14 +17032,14 @@ _080092C8:
 _080092CC:
 	.word 0x00007FFF
 _080092D0:
-	.word 0x030004BC
+	.word gSaveInProgress
 
 	thumb_func_start SaveIo_End
 SaveIo_End:
 	ldr r1, _080092E8 @ =gSoundVBlankDisabled
 	movs r0, #3
 	strh r0, [r1]
-	ldr r1, _080092EC @ =0x030004BC
+	ldr r1, _080092EC @ =gSaveInProgress
 	movs r0, #0
 	strh r0, [r1]
 	ldr r1, _080092F0 @ =0x04000208
@@ -17049,7 +17049,7 @@ SaveIo_End:
 _080092E8:
 	.word gSoundVBlankDisabled
 _080092EC:
-	.word 0x030004BC
+	.word gSaveInProgress
 _080092F0:
 	.word 0x04000208
 
@@ -17057,7 +17057,7 @@ _080092F0:
 WriteGlobalSave:
 	push {r4, lr}
 	bl SaveIo_Begin
-	ldr r4, _08009320 @ =0x03000F6C
+	ldr r4, _08009320 @ =gGlobalSave
 	adds r0, r4, #0
 	bl GlobalSave_Checksum
 	strh r0, [r4, #6]
@@ -17073,7 +17073,7 @@ WriteGlobalSave:
 	pop {r1}
 	bx r1
 _08009320:
-	.word 0x03000F6C
+	.word gGlobalSave
 
 	thumb_func_start sub_08009324
 sub_08009324:
@@ -17161,7 +17161,7 @@ EraseSaveSlot:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl SaveIo_Begin
-	ldr r0, _08009400 @ =0x03000F50
+	ldr r0, _08009400 @ =gSaveManager
 	lsls r1, r5, #2
 	adds r0, #0x10
 	adds r1, r1, r0
@@ -17175,7 +17175,7 @@ _080093CA:
 	bls _080093CA
 	lsls r4, r5, #2
 	adds r2, r4, r5
-	ldr r6, _08009400 @ =0x03000F50
+	ldr r6, _08009400 @ =gSaveManager
 	adds r0, r6, #0
 	adds r0, #0x10
 	adds r0, r4, r0
@@ -17195,7 +17195,7 @@ _080093CA:
 	bx r1
 	.incbin "baserom_e3.gba", 0x93FE, 0x2
 _08009400:
-	.word 0x03000F50
+	.word gSaveManager
 _08009404:
 	.word 0xEEEEEEEE
 
@@ -17203,7 +17203,7 @@ _08009404:
 EraseGlobalSave:
 	push {r4, r5, lr}
 	bl SaveIo_Begin
-	ldr r2, _0800943C @ =0x03000F6C
+	ldr r2, _0800943C @ =gGlobalSave
 	ldr r1, _08009440 @ =0xEEEEEEEE
 	movs r0, #0
 _08009414:
@@ -17211,7 +17211,7 @@ _08009414:
 	adds r0, #1
 	cmp r0, #0x1d
 	bls _08009414
-	ldr r4, _0800943C @ =0x03000F6C
+	ldr r4, _0800943C @ =gGlobalSave
 	adds r0, r4, #0
 	movs r1, #0x78
 	movs r2, #0x3c
@@ -17226,7 +17226,7 @@ _08009414:
 	pop {r1}
 	bx r1
 _0800943C:
-	.word 0x03000F6C
+	.word gGlobalSave
 _08009440:
 	.word 0xEEEEEEEE
 

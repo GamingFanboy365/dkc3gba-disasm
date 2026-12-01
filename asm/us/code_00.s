@@ -16689,8 +16689,8 @@ _0800908E:
 _080090A0:
 	.word gSaveManager
 
-	thumb_func_start sub_080090A4
-sub_080090A4:
+	thumb_func_start InitNewSaveSlot
+InitNewSaveSlot:
 	push {r4, lr}
 	ldr r2, _080090D8 @ =gCurrentSaveSlot
 	movs r3, #0
@@ -16723,8 +16723,8 @@ _080090D8:
 _080090DC:
 	.word 0x080DF570
 
-	thumb_func_start sub_080090E0
-sub_080090E0:
+	thumb_func_start InitNewGlobalSave
+InitNewGlobalSave:
 	push {r4, lr}
 	ldr r2, _08009114 @ =gGlobalSave
 	movs r3, #0
@@ -16810,7 +16810,7 @@ _08009174:
 sub_08009178:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080091C0
+	bl StoreCurrentSlotInManager
 	ldr r2, _08009198 @ =gSaveManager
 	lsls r0, r4, #2
 	adds r0, r0, r2
@@ -16848,8 +16848,8 @@ _080091AE:
 _080091BC:
 	.word gSaveManager
 
-	thumb_func_start sub_080091C0
-sub_080091C0:
+	thumb_func_start StoreCurrentSlotInManager
+StoreCurrentSlotInManager:
 	push {lr}
 	ldr r3, _080091E0 @ =gCurrentSaveSlot
 	lsls r0, r0, #2
@@ -16901,15 +16901,15 @@ sub_08009200:
 _0800920C:
 	.word gSaveManager
 
-	thumb_func_start sub_08009210
-sub_08009210:
+	thumb_func_start GetGlobalSave
+GetGlobalSave:
 	ldr r0, _08009214 @ =gGlobalSave
 	bx lr
 _08009214:
 	.word gGlobalSave
 
-	thumb_func_start sub_08009218
-sub_08009218:
+	thumb_func_start GetCurrentSaveSlot
+GetCurrentSaveSlot:
 	ldr r0, _0800921C @ =gCurrentSaveSlot
 	bx lr
 _0800921C:

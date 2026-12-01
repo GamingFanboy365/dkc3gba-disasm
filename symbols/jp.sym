@@ -13,6 +13,7 @@
 03000344 gActorList                      ; data. head of the active actor list
 03000350 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
 030003A8 gGameMode                       ; data. last mode taken by GameLoop
+030003AC gSaveInProgress                 ; data
 030003B4 gKeysHeld                       ; data
 030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
 03000438 gLoadedAnimBanks                ; data. table of loaded animation banks (8-byte entries, -1 terminated)
@@ -22,6 +23,9 @@
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03000E5C gCollisionList                  ; data. registered collision nodes
+03000EC0 gSaveManager                    ; data. slot status words; +0x10 pointers to the 3 loaded slots
+03000EDC gGlobalSave                     ; data. 0x88-byte global save (in-RAM copy)
+03000F64 gCurrentSaveSlot                ; data. 0x78-byte slot being played (+0x7C = slot index)
 03001184 gVBlankCallback                 ; data
 030012A0 gCurrentSong                    ; data
 03001464 gSongRequest                    ; data
@@ -121,8 +125,13 @@
 08007D48 Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
 08009250 AnySaveFileUsed                 
 08009284 LoadSaveSlots                   ; allocates 360 bytes, reads the 3 slots (0x78 bytes each, blocks 0/15/30)
+08009330 InitNewSaveSlot                 ; fill 0xEE + "D315" signature (template 0x080DF570)
+0800936C InitNewGlobalSave               ; fill 0xEE + "G315" signature (template 0x080DF578)
 080093A8 LoadGlobalSave                  ; 0x88 bytes from block 45 into gGlobalSave
+0800944C StoreCurrentSlotInManager       ; copy gCurrentSaveSlot into loaded slot i
 08009470 GetSaveSlotStatus               
+0800949C GetGlobalSave                   
+080094A4 GetCurrentSaveSlot              
 08009610 SaveIo_Begin                    ; IME=0, sound VBlank off, gSaveInProgress=1, wait VBlank, Snd_HaltDma
 08009644 SaveIo_End                      
 08009664 WriteGlobalSave                 ; checksum -> +6, write 0x88 bytes at block 45
@@ -424,6 +433,8 @@
 080A67F8 Motion_SetTargetVelY            ; +0x2A
 080A67FC Motion_SetAccel                 ; +0x24 / +0x26
 080A6EAC GameLoop                        ; per-frame updates, then dispatch on gNextGameMode (0-13)
+080A77B0 SaveSlot_Unpack                 ; gCurrentSaveSlot -> gGameState (field table in docs/notes.md)
+080A7964 SaveSlot_Pack                   ; gGameState -> gCurrentSaveSlot
 080A806C EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
 080ACE10 EnterGameMode3                  
 080AF0E4 SoundInit                       ; -> Snd_Init

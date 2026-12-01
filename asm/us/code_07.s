@@ -22739,7 +22739,7 @@ _0807C0D8:
 	mov sb, r0
 	adds r0, r4, #0
 	bl sub_0800914C
-	bl sub_080A62B8
+	bl SaveSlot_Unpack
 	movs r0, #0xdc
 	lsls r0, r0, #1
 	bl sub_08009C94
@@ -22837,7 +22837,7 @@ _0807C1A0:
 	bl sub_0800EEE8
 	str r0, [r5, #0xc]
 	movs r2, #0
-	ldr r3, _0807C214 @ =0x0300044C
+	ldr r3, _0807C214 @ =gPlayerName
 _0807C1DE:
 	mov r1, sp
 	adds r0, r1, r2
@@ -22863,7 +22863,7 @@ _0807C1DE:
 _0807C210:
 	.word 0x080E1EE0
 _0807C214:
-	.word 0x0300044C
+	.word gPlayerName
 _0807C218:
 	ldr r0, _0807C278 @ =0x080E1EE4
 	movs r1, #1
@@ -25773,7 +25773,7 @@ _0807D9E4:
 	adds r5, r0, #0
 	adds r0, r4, #0
 	bl sub_0800914C
-	bl sub_080A62B8
+	bl SaveSlot_Unpack
 	ldr r0, _0807DA10 @ =gGameState
 	ldr r0, [r0]
 	cmp r0, #1

@@ -9992,7 +9992,7 @@ sub_080A4D90:
 	bl sub_080A4AE0
 	adds r0, r4, #0
 	bl sub_08009358
-	bl sub_080A73A0
+	bl SaveSlot_Unpack
 	ldr r1, _080A4DDC @ =0x03000234
 	movs r0, #0xbd
 	strh r0, [r1]
@@ -14235,8 +14235,8 @@ sub_080A6FD4:
 	movs r0, #1
 	bl sub_08014908
 	bl AdvanceFrame
-	bl sub_080092B0
-	bl sub_080A7544
+	bl InitNewSaveSlot
+	bl SaveSlot_Pack
 	bl WriteCurrentSaveSlot
 	adds r4, r0, #0
 	bl sub_080A7010
@@ -14258,8 +14258,8 @@ sub_080A7010:
 	movs r0, #1
 	bl sub_08014908
 	bl AdvanceFrame
-	bl sub_080092EC
-	bl sub_080A705C
+	bl InitNewGlobalSave
+	bl GlobalSave_Pack
 	bl WriteGlobalSave
 	adds r4, r0, #0
 	movs r0, #0
@@ -14277,20 +14277,20 @@ sub_080A7048:
 	push {lr}
 	bl LoadSaveSlots
 	bl sub_0800940C
-	bl sub_080A71EC
+	bl GlobalSave_Unpack
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0xA705A, 0x2
 
-	thumb_func_start sub_080A705C
-sub_080A705C:
+	thumb_func_start GlobalSave_Pack
+GlobalSave_Pack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0x18
-	bl sub_0800941C
+	bl GetGlobalSave
 	adds r6, r0, #0
 	ldr r0, _080A71D0 @ =0x0300101C
 	ldrb r0, [r0]
@@ -14485,15 +14485,15 @@ _080A71E4:
 _080A71E8:
 	.word 0x03000600
 
-	thumb_func_start sub_080A71EC
-sub_080A71EC:
+	thumb_func_start GlobalSave_Unpack
+GlobalSave_Unpack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0x18
-	bl sub_0800941C
+	bl GetGlobalSave
 	adds r6, r0, #0
 	ldr r1, _080A7380 @ =0x0300101C
 	ldrb r0, [r6, #8]
@@ -14702,10 +14702,10 @@ _080A7398:
 _080A739C:
 	.word 0x0000020A
 
-	thumb_func_start sub_080A73A0
-sub_080A73A0:
+	thumb_func_start SaveSlot_Unpack
+SaveSlot_Unpack:
 	push {r4, r5, r6, lr}
-	bl sub_08009424
+	bl GetCurrentSaveSlot
 	adds r5, r0, #0
 	adds r1, r5, #0
 	adds r1, #9
@@ -14909,10 +14909,10 @@ _080A753C:
 _080A7540:
 	.word 0x00000A8C
 
-	thumb_func_start sub_080A7544
-sub_080A7544:
+	thumb_func_start SaveSlot_Pack
+SaveSlot_Pack:
 	push {r4, r5, r6, lr}
-	bl sub_08009424
+	bl GetCurrentSaveSlot
 	adds r5, r0, #0
 	ldr r3, _080A757C @ =0x0300044C
 	adds r1, r5, #0

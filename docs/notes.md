@@ -406,7 +406,30 @@ Side findings from running the prototype:
     after the write.
   * The slot being played is in `gCurrentSaveSlot` (`0x03000F64`; its slot number at `+0x7C` is not saved). The global
     data is in `gGlobalSave` (`0x03000EDC`).
-  * Slot field layout: TODO (compare saves before/after known events in the emulator).
+  * **Slot fields.** `SaveSlot_Unpack` / `SaveSlot_Pack` copy between the slot and `gGameState` (`0x03000440`):
+
+    | slot | size | game state | meaning |
+    |------|------|------------|---------|
+    | `+0x00` | 4 | n/a | signature `"D315"` (global block: `"G315"`) |
+    | `+0x06` | 2 | n/a | checksum |
+    | `+0x08` | 1 | `+0x14` | ? (1 on a new game) |
+    | `+0x09` | 3 | `+0x0C` | **player name** (default `"DKC"` [emulator]) |
+    | `+0x0C` | 4 | `+0x08` | ? |
+    | `+0x10` | 1 | `+0x00` | ? |
+    | `+0x11` | s8 | `+0x18` | probably **lives** (5 on a new game) |
+    | `+0x12`, `+0x14` | 2 + 2 | `+0x7A`, `+0x7C` | ? |
+    | `+0x16` | s8 | `+0xE4` | **world-map location** (read by `EnterWorldMap`) |
+    | `+0x17` | s8 | `+0xE8` | ? |
+    | `+0x18`, `+0x1C` | 4 + 4 | `+0xEC`, `+0xF0` | ? |
+    | `+0x20`, `+0x22` | s16 + s16 | `+0xFC`, `+0x100` | **Kong position on the map** (pixels, expanded to 24.8) |
+    | `+0x24`-`+0x2F` | | `+0xCC`-`+0xDC` | ? (vehicle/map state?) |
+    | `+0x30`, `+0x32` | 2 + 2 | `+0x94`, `+0x98` | ? |
+    | `+0x34`-`+0x48` | 21 | `+0xA4`-`+0xB9` | ? (counters/inventory?) |
+    | `+0x4A` | 15 | `+0xBA` | **progress flags** (120 bits, `GetGameFlag`) |
+    | `+0x59` | 14 | `+0x80` | **level status**, 2 bits x 55 levels (`55 55 ... 15` on a new game) [emulator] |
+    | `+0x67`, `+0x70` | 9 + 8 | `+0x164`, `+0x1A4` | ? |
+
+    Next: fill in the `?` rows by comparing `gGameState` before/after known events (collect a Bear Coin, finish a level, ...).
 * **Data symbols:** symbols whose comment starts with `data` (e.g. `gLevelTable`, `gKeysHeld`) are written to
   `asm/<ver>/data_syms.inc` and used by name in literal pools. RAM symbols differ per version.
   `tools/symbols.py port` carries them over by pairing literal pools of functions matched in both versions.

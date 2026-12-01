@@ -48,7 +48,7 @@ sub_080A004C:
 	bl sub_08014638
 	bl AdvanceFrame
 	bl sub_08008FC0
-	bl sub_080A047C
+	bl SaveSlot_Pack
 	bl sub_08009324
 	adds r4, r0, #0
 	bl sub_080A0088
@@ -71,7 +71,7 @@ sub_080A0088:
 	bl sub_08014638
 	bl AdvanceFrame
 	bl sub_08008FFC
-	bl sub_080A00D4
+	bl GlobalSave_Pack
 	bl WriteGlobalSave
 	adds r4, r0, #0
 	movs r0, #0
@@ -89,20 +89,20 @@ sub_080A00C0:
 	push {lr}
 	bl LoadSaveSlots
 	bl sub_0800911C
-	bl sub_080A01EC
+	bl GlobalSave_Unpack
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA00D2, 0x2
 
-	thumb_func_start sub_080A00D4
-sub_080A00D4:
+	thumb_func_start GlobalSave_Pack
+GlobalSave_Pack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #4
-	bl sub_0800912C
+	bl GetGlobalSave
 	adds r6, r0, #0
 	ldr r0, _080A01D8 @ =0x030010C4
 	ldrb r0, [r0]
@@ -237,15 +237,15 @@ _080A01E4:
 _080A01E8:
 	.word 0x03000708
 
-	thumb_func_start sub_080A01EC
-sub_080A01EC:
+	thumb_func_start GlobalSave_Unpack
+GlobalSave_Unpack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #4
-	bl sub_0800912C
+	bl GetGlobalSave
 	adds r6, r0, #0
 	ldr r1, _080A02FC @ =0x030010C4
 	ldrb r0, [r6, #8]
@@ -386,10 +386,10 @@ _080A0308:
 _080A030C:
 	.word 0x03000708
 
-	thumb_func_start sub_080A0310
-sub_080A0310:
+	thumb_func_start SaveSlot_Unpack
+SaveSlot_Unpack:
 	push {r4, r5, lr}
-	bl sub_08009134
+	bl GetCurrentSaveSlot
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #9
@@ -563,10 +563,10 @@ _080A0320:
 _080A0478:
 	.word 0x0300055C
 
-	thumb_func_start sub_080A047C
-sub_080A047C:
+	thumb_func_start SaveSlot_Pack
+SaveSlot_Pack:
 	push {r4, r5, lr}
-	bl sub_08009134
+	bl GetCurrentSaveSlot
 	adds r4, r0, #0
 	ldr r3, _080A04B0 @ =0x0300055C
 	adds r1, r4, #0

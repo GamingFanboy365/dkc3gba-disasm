@@ -28973,7 +28973,7 @@ sub_0809DF34:
 	bl sub_0809DDA0
 	adds r0, r4, #0
 	bl sub_08009068
-	bl sub_080A0310
+	bl SaveSlot_Unpack
 	bl sub_0809DF30
 	pop {r4}
 	pop {r0}

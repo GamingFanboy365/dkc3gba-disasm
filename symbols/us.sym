@@ -18,6 +18,9 @@
 030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
 03000438 gLoadedAnimBanks                ; data. table of loaded animation banks (8-byte entries, -1 terminated)
 03000440 gGameState                      ; data. large game state block (current file/progress; +0xBA flag bits, +0xE4 map position)
+0300044C gPlayerName                     ; data. 3 letters + NUL (gGameState + 0x0C); default "DKC"
+030004C0 gLevelStatus                    ; data. 2 bits per level, 55 levels (gGameState + 0x80)
+030004FA gProgressFlags                  ; data. 15 bytes = 120 flag bits (gGameState + 0xBA, GetGameFlag)
 0300066C gLoadedAnimBankCount            ; data
 030006A0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
@@ -126,8 +129,13 @@
 08007B18 Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
 08008FC4 AnySaveFileUsed
 08008FF8 LoadSaveSlots                   ; allocates 360 bytes, reads the 3 slots (0x78 bytes each, blocks 0/15/30)
+080090A4 InitNewSaveSlot                 ; fill 0xEE + "D315" signature (template 0x080DF570)
+080090E0 InitNewGlobalSave               ; fill 0xEE + "G315" signature (template 0x080DF578)
 0800911C LoadGlobalSave                  ; 0x88 bytes from block 45 into gGlobalSave
+080091C0 StoreCurrentSlotInManager       ; copy gCurrentSaveSlot into loaded slot i
 080091E4 GetSaveSlotStatus
+08009210 GetGlobalSave
+08009218 GetCurrentSaveSlot
 08009384 SaveIo_Begin                    ; IME=0, sound VBlank off, gSaveInProgress=1, wait VBlank, Snd_HaltDma
 080093B8 SaveIo_End
 080093D8 WriteGlobalSave                 ; checksum -> +6, write 0x88 bytes at block 45
@@ -429,6 +437,10 @@
 080A52EC Motion_SetTargetVelY            ; +0x2A
 080A52F0 Motion_SetAccel                 ; +0x24 / +0x26
 080A59A0 GameLoop                        ; per-frame updates, then dispatch on gNextGameMode (0-13)
+080A5F74 GlobalSave_Pack                 ; game state -> gGlobalSave
+080A6104 GlobalSave_Unpack               ; gGlobalSave -> game state
+080A62B8 SaveSlot_Unpack                 ; gCurrentSaveSlot -> gGameState (field table in docs/notes.md)
+080A6434 SaveSlot_Pack                   ; gGameState -> gCurrentSaveSlot
 080A6B18 EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
 080AB804 EnterGameMode3                  ; loads the room in 0x030003BC (shows SPRITE GRID when it is 0) [emulator]
 080ADAAC SoundInit                       ; -> Snd_Init

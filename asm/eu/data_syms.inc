@@ -12,6 +12,7 @@
 	.set gActorList, 0x03000344
 	.set gIrqTable, 0x03000350
 	.set gGameMode, 0x030003A8
+	.set gSaveInProgress, 0x030003AC
 	.set gKeysHeld, 0x030003B4
 	.set gGameMode3Room, 0x030003BC
 	.set gLoadedAnimBanks, 0x03000438
@@ -21,6 +22,9 @@
 	.set gGamePaused, 0x030008A0
 	.set gActorFreeze, 0x030008B0
 	.set gCollisionList, 0x03000E5C
+	.set gSaveManager, 0x03000EC0
+	.set gGlobalSave, 0x03000EDC
+	.set gCurrentSaveSlot, 0x03000F64
 	.set gVBlankCallback, 0x03001184
 	.set gCurrentSong, 0x030012A0
 	.set gSongRequest, 0x03001464

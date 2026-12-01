@@ -10514,7 +10514,7 @@ sub_080A51AC:
 	bl sub_080A4EFC
 	adds r0, r4, #0
 	bl sub_080093D8
-	bl sub_080A77B0
+	bl SaveSlot_Unpack
 	ldr r1, _080A51F8 @ =0x03000234
 	movs r0, #0xbd
 	strh r0, [r1]
@@ -14761,8 +14761,8 @@ sub_080A73F8:
 	movs r0, #1
 	bl sub_0801505C
 	bl AdvanceFrame
-	bl sub_08009330
-	bl sub_080A7964
+	bl InitNewSaveSlot
+	bl SaveSlot_Pack
 	bl WriteCurrentSaveSlot
 	adds r4, r0, #0
 	bl sub_080A7434
@@ -14784,7 +14784,7 @@ sub_080A7434:
 	movs r0, #1
 	bl sub_0801505C
 	bl AdvanceFrame
-	bl sub_0800936C
+	bl InitNewGlobalSave
 	bl sub_080A7480
 	bl WriteGlobalSave
 	adds r4, r0, #0
@@ -14816,7 +14816,7 @@ sub_080A7480:
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0x18
-	bl sub_0800949C
+	bl GetGlobalSave
 	adds r6, r0, #0
 	ldr r3, _080A75F0 @ =0x03000450
 	adds r1, r6, #0
@@ -15015,7 +15015,7 @@ sub_080A7608:
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0x18
-	bl sub_0800949C
+	bl GetGlobalSave
 	adds r6, r0, #0
 	ldr r3, _080A7794 @ =0x03000450
 	adds r1, r6, #0
@@ -15218,10 +15218,10 @@ _080A77A8:
 _080A77AC:
 	.word 0x0000020A
 
-	thumb_func_start sub_080A77B0
-sub_080A77B0:
+	thumb_func_start SaveSlot_Unpack
+SaveSlot_Unpack:
 	push {r4, r5, r6, r7, lr}
-	bl sub_080094A4
+	bl GetCurrentSaveSlot
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #9
@@ -15434,10 +15434,10 @@ _080A795C:
 _080A7960:
 	.word 0x00000A8C
 
-	thumb_func_start sub_080A7964
-sub_080A7964:
+	thumb_func_start SaveSlot_Pack
+SaveSlot_Pack:
 	push {r4, r5, r6, lr}
-	bl sub_080094A4
+	bl GetCurrentSaveSlot
 	adds r5, r0, #0
 	ldr r3, _080A79A8 @ =0x0300044C
 	adds r1, r5, #0
