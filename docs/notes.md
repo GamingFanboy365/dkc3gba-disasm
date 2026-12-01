@@ -413,8 +413,24 @@ Side findings from running the prototype:
     is deferred (`0x1000`) during an update.
   * While `gGamePaused` is set only classes 10-13 update. While `gActorFreeze` is set only classes 1-2, 0x2F, 0x33-0x35
     and 0xAC update (probably the players).
-  * Actor fields so far: `+0x10` flags, `+0x14` placement entry, `+0x18` s16 class, `+0x60`/`+0x64` links.
-    Positions are 24.8 fixed point (`Actor_Draw` shifts by 8).
+  * Actor fields so far:
+
+    | offset | field |
+    |--------|-------|
+    | `+0x00` / `+0x04` | x / y in 24.8 fixed point |
+    | `+0x10` | flags |
+    | `+0x14` | placement entry |
+    | `+0x18` | s16 class |
+    | `+0x1C` | **sprite object** (animation state; `Sprite_SetAnim(sprite, script, speed)`) |
+    | `+0x5C` | current **state routine** (function pointer) |
+    | `+0x60` / `+0x64` | list links |
+    | `+0x68` | **hitbox**, initialised from the class's default box (class record `+0x08` -> `gHitboxDefs`) |
+    | `+0x80` | **collision node**: links actor + hitbox; `CollisionNode_Register(node, group)` puts it on `gCollisionList`, e.g. group `0x1B` for KONG letters |
+
+  * Animation banks are archive type 1. `AnimBank_Load` unpacks compressed banks to RAM once
+    (`gLoadedAnimBanks`); stored banks (`0x00`/`0x40`) are used directly from ROM.
+  * The camera (`gCamera`, `0x030006A0`) is the screen's top-left in 24.8.
+    `GetPositionalVolume` scales sound volume by `ApproxDistance` from the screen centre.
 * **Identified classes.** The single source of truth is **`tools/actor_names.py`** (class -> name, and whether it was
   seen on screen or inferred). `python3 tools/actor_names.py` generates the callback symbols.
   * A callback is only named when every class sharing it has the same identity.

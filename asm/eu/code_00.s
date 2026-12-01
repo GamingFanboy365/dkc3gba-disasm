@@ -4030,7 +4030,7 @@ Sin:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
-	ldr r2, _0800207C @ =0x087099C8
+	ldr r2, _0800207C @ =gSineTable
 	lsrs r0, r3, #0x18
 	lsls r1, r0, #1
 	adds r1, r1, r2
@@ -4058,14 +4058,14 @@ Sin:
 	bx r1
 	.incbin "baserom_eu.gba", 0x207A, 0x2
 _0800207C:
-	.word 0x087099C8
+	.word gSineTable
 
 	thumb_func_start Cos
 Cos:
 	push {r4, lr}
 	adds r3, r0, #0
 	lsls r3, r3, #0x10
-	ldr r2, _080020C0 @ =0x087099C8
+	ldr r2, _080020C0 @ =gSineTable
 	lsrs r0, r3, #0x18
 	adds r1, r0, #0
 	adds r1, #0x40
@@ -4095,7 +4095,7 @@ Cos:
 	pop {r1}
 	bx r1
 _080020C0:
-	.word 0x087099C8
+	.word gSineTable
 	.incbin "baserom_eu.gba", 0x20C4, 0x70
 
 	thumb_func_start InitKeys
@@ -9478,8 +9478,8 @@ sub_08005428:
 	bx r1
 	.incbin "baserom_eu.gba", 0x5432, 0x436
 
-	thumb_func_start sub_08005868
-sub_08005868:
+	thumb_func_start ApproxDistance
+ApproxDistance:
 	push {r4, lr}
 	cmp r0, #0
 	bge _08005870
@@ -9853,7 +9853,7 @@ _08005BC6:
 	movs r3, #4
 	ldrsh r1, [r4, r3]
 	subs r1, r7, r1
-	bl sub_08005868
+	bl ApproxDistance
 	cmp r5, #0
 	beq _08005BE4
 	cmp r0, r6
@@ -12447,8 +12447,8 @@ _08006EF4:
 _08006EF8:
 	.word 0xFFFFF7FF
 
-	thumb_func_start sub_08006EFC
-sub_08006EFC:
+	thumb_func_start Actor_CommitState
+Actor_CommitState:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, [r2, #0x10]
@@ -12962,7 +12962,7 @@ _08007282:
 	ldr r1, [r3]
 	ldr r2, [r3, #4]
 	ldr r3, [r3, #0x10]
-	bl sub_08007800
+	bl Hitbox_UpdateWorld
 _08007294:
 	ldr r4, [r4, #4]
 	cmp r4, #0
@@ -12980,7 +12980,7 @@ _080072A2:
 	ldr r1, [r3]
 	ldr r2, [r3, #4]
 	ldr r3, [r3, #0x10]
-	bl sub_08007800
+	bl Hitbox_UpdateWorld
 _080072B4:
 	ldr r4, [r4, #4]
 	cmp r4, #0
@@ -12998,7 +12998,7 @@ _080072C2:
 	ldr r1, [r3]
 	ldr r2, [r3, #4]
 	ldr r3, [r3, #0x10]
-	bl sub_08007800
+	bl Hitbox_UpdateWorld
 _080072D4:
 	movs r0, #0
 	str r0, [r4, #0x24]
@@ -13198,8 +13198,8 @@ _0800743C:
 _08007440:
 	.word gActorFreeze
 
-	thumb_func_start sub_08007444
-sub_08007444:
+	thumb_func_start List_PushFront
+List_PushFront:
 	push {lr}
 	ldr r2, [r0]
 	cmp r2, #0
@@ -13270,7 +13270,7 @@ sub_08007484:
 	str r3, [r4, #0x14]
 	str r5, [r1, #0x14]
 	ldr r0, _080074D4 @ =0x03000E5C
-	bl sub_08007444
+	bl List_PushFront
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -13285,8 +13285,8 @@ _080074D4:
 	.word 0x03000E5C
 	.incbin "baserom_eu.gba", 0x74D8, 0x74
 
-	thumb_func_start sub_0800754C
-sub_0800754C:
+	thumb_func_start CollisionNode_Init
+CollisionNode_Init:
 	movs r3, #0
 	str r3, [r1, #0x10]
 	str r2, [r1, #0xc]
@@ -13315,8 +13315,8 @@ sub_0800756C:
 	str r2, [r1]
 	bx lr
 
-	thumb_func_start sub_08007570
-sub_08007570:
+	thumb_func_start CollisionNode_Register
+CollisionNode_Register:
 	push {r4, lr}
 	adds r4, r0, #0
 	str r1, [r4, #0x10]
@@ -13327,13 +13327,13 @@ sub_08007570:
 	blt _08007596
 	ldr r0, _0800759C @ =0x03000E5C
 	adds r1, r4, #0
-	bl sub_08007444
+	bl List_PushFront
 	ldr r0, [r4, #0xc]
 	ldr r3, [r4, #8]
 	ldr r1, [r3]
 	ldr r2, [r3, #4]
 	ldr r3, [r3, #0x10]
-	bl sub_08007800
+	bl Hitbox_UpdateWorld
 _08007596:
 	pop {r4}
 	pop {r0}
@@ -13352,13 +13352,13 @@ sub_080075A0:
 	blt _080075C4
 	ldr r0, _080075CC @ =0x03000E64
 	adds r1, r4, #0
-	bl sub_08007444
+	bl List_PushFront
 	ldr r0, [r4, #0xc]
 	ldr r3, [r4, #8]
 	ldr r1, [r3]
 	ldr r2, [r3, #4]
 	ldr r3, [r3, #0x10]
-	bl sub_08007800
+	bl Hitbox_UpdateWorld
 _080075C4:
 	pop {r4}
 	pop {r0}
@@ -13379,13 +13379,13 @@ sub_080075D0:
 	blt _080075F6
 	ldr r0, _080075FC @ =0x03000E50
 	adds r1, r4, #0
-	bl sub_08007444
+	bl List_PushFront
 	ldr r0, [r4, #0x20]
 	ldr r3, [r4, #0x1c]
 	ldr r1, [r3]
 	ldr r2, [r3, #4]
 	ldr r3, [r3, #0x10]
-	bl sub_08007800
+	bl Hitbox_UpdateWorld
 _080075F6:
 	pop {r4}
 	pop {r0}
@@ -13393,8 +13393,8 @@ _080075F6:
 _080075FC:
 	.word 0x03000E50
 
-	thumb_func_start sub_08007600
-sub_08007600:
+	thumb_func_start CollisionNode_Unregister
+CollisionNode_Unregister:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -13497,7 +13497,7 @@ _080076A8:
 	cmp r0, r5
 	bne _080076B6
 	adds r0, r1, #0
-	bl sub_08007600
+	bl CollisionNode_Unregister
 _080076B6:
 	adds r1, r4, #0
 	cmp r1, #0
@@ -13684,8 +13684,8 @@ sub_080077E8:
 	bx lr
 	.incbin "baserom_eu.gba", 0x77F4, 0xC
 
-	thumb_func_start sub_08007800
-sub_08007800:
+	thumb_func_start Hitbox_UpdateWorld
+Hitbox_UpdateWorld:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -14338,8 +14338,8 @@ _08007C94:
 _08007C98:
 	.word 0x03000878
 
-	thumb_func_start sub_08007C9C
-sub_08007C9C:
+	thumb_func_start Actor_InitHitbox
+Actor_InitHitbox:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	movs r1, #0x80
@@ -14354,7 +14354,7 @@ sub_08007C9C:
 	adds r0, r0, r3
 	ldr r2, [r0]
 	adds r0, r4, #0
-	bl sub_08007CC8
+	bl Hitbox_Init
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -14362,8 +14362,8 @@ sub_08007C9C:
 _08007CC4:
 	.word gActorClasses
 
-	thumb_func_start sub_08007CC8
-sub_08007CC8:
+	thumb_func_start Hitbox_Init
+Hitbox_Init:
 	push {lr}
 	lsls r2, r2, #3
 	ldr r3, _08007CD8 @ =0x08711BC0
@@ -18369,8 +18369,8 @@ _08009BC4:
 	bx r0
 	.incbin "baserom_eu.gba", 0x9BCA, 0x2
 
-	thumb_func_start sub_08009BCC
-sub_08009BCC:
+	thumb_func_start GetPositionalVolume
+GetPositionalVolume:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -18387,7 +18387,7 @@ sub_08009BCC:
 	ldr r1, [r1, #4]
 	subs r1, r1, r5
 	asrs r1, r1, #8
-	bl sub_08005868
+	bl ApproxDistance
 	cmp r0, r6
 	bgt _08009C10
 	subs r1, r6, r0
@@ -18425,7 +18425,7 @@ sub_08009C18:
 	ldr r1, [r1, #4]
 	subs r1, r1, r5
 	asrs r1, r1, #8
-	bl sub_08005868
+	bl ApproxDistance
 	cmp r0, r6
 	bge _08009C4C
 	subs r1, r6, r0
@@ -20824,7 +20824,7 @@ _0800AE34:
 	lsrs r3, r0, #0x10
 _0800AE42:
 	lsls r2, r4, #1
-	ldr r7, _0800AEDC @ =0x087099C8
+	ldr r7, _0800AEDC @ =gSineTable
 	adds r2, r2, r7
 	adds r0, r4, #0
 	adds r0, #0x40
@@ -20902,7 +20902,7 @@ _0800AED4:
 _0800AED8:
 	.word 0x080E0730
 _0800AEDC:
-	.word 0x087099C8
+	.word gSineTable
 _0800AEE0:
 	mov r2, r8
 	movs r0, #0
@@ -22892,8 +22892,8 @@ _0800BDA8:
 _0800BDAC:
 	.word 0x0300066C
 
-	thumb_func_start sub_0800BDB0
-sub_0800BDB0:
+	thumb_func_start AnimBank_NeedsLoading
+AnimBank_NeedsLoading:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #1
@@ -22926,8 +22926,8 @@ _0800BDF2:
 	bx r1
 	.incbin "baserom_eu.gba", 0xBDF6, 0x2
 
-	thumb_func_start sub_0800BDF8
-sub_0800BDF8:
+	thumb_func_start AnimBank_IsLoaded
+AnimBank_IsLoaded:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r2, #0
@@ -22966,8 +22966,8 @@ _0800BE32:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0800BE38
-sub_0800BE38:
+	thumb_func_start AnimBank_Load
+AnimBank_Load:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r2, r0, #0
@@ -25211,8 +25211,8 @@ _0800D1CA:
 	bx r0
 	.incbin "baserom_eu.gba", 0xD1DA, 0x2
 
-	thumb_func_start sub_0800D1DC
-sub_0800D1DC:
+	thumb_func_start Sprite_SetAnimKeepTime
+Sprite_SetAnimKeepTime:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -25288,8 +25288,8 @@ _0800D25A:
 	bx r1
 	.incbin "baserom_eu.gba", 0xD266, 0x2
 
-	thumb_func_start sub_0800D268
-sub_0800D268:
+	thumb_func_start Sprite_SetAnim
+Sprite_SetAnim:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	adds r5, r1, #0
@@ -25537,8 +25537,8 @@ _0800D402:
 _0800D410:
 	.word 0x03000440
 
-	thumb_func_start sub_0800D414
-sub_0800D414:
+	thumb_func_start GetGameFlag
+GetGameFlag:
 	adds r3, r0, #0
 	ldr r0, _0800D42C @ =0x03000440
 	lsrs r1, r3, #3
@@ -25614,11 +25614,11 @@ _0800D486:
 	cmp r1, #0
 	bge _0800D486
 	movs r0, #0x74
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0800D4A0
 	movs r0, #0x74
-	bl sub_0800BE38
+	bl AnimBank_Load
 _0800D4A0:
 	pop {r4}
 	pop {r0}
@@ -28687,7 +28687,7 @@ sub_0800EEC0:
 	lsls r2, r1, #0x10
 	cmp r2, #0
 	beq _0800EF1E
-	ldr r6, _0800EF24 @ =0x087099C8
+	ldr r6, _0800EF24 @ =gSineTable
 _0800EEF4:
 	lsls r1, r4, #1
 	adds r1, r1, r6
@@ -28715,7 +28715,7 @@ _0800EF1E:
 	pop {r0}
 	bx r0
 _0800EF24:
-	.word 0x087099C8
+	.word gSineTable
 _0800EF28:
 	.word 0xFFFF0000
 

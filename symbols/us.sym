@@ -15,8 +15,13 @@
 030003A8 gGameMode                       ; data. last mode taken by GameLoop
 030003B4 gKeysHeld                       ; data
 030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
+03000438 gLoadedAnimBanks                ; data. table of loaded animation banks (8-byte entries, -1 terminated)
+03000440 gGameState                      ; data. large game state block (current file/progress; +0xBA flag bits, +0xE4 map position)
+0300066C gLoadedAnimBankCount            ; data
+030006A0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
+03000E5C gCollisionList                  ; data. registered collision nodes
 03001184 gVBlankCallback                 ; data
 030012A0 gCurrentSong                    ; data
 03001464 gSongRequest                    ; data
@@ -79,6 +84,7 @@
 08004B74 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
 08004B84 HeapAlloc
 08004E44 Free
+080056B8 ApproxDistance                  ; octagonal |dx|,|dy| approximation
 080057E0 Room_LoadType7                  ; record +0x0E -> type 7 (world-map data)
 080062B0 CollectGridCellsInBox           ; appends grid cells covered by a box to a list. NO bounds check
 0800634C CellList_Query0                 ; 0x124-byte stack list (72 cells); prototype had 0x104 (64)
@@ -96,6 +102,7 @@
 08006CBC DrawAllActors
 08006CDC DestroyAllActors
 08006CFC Actor_Update                    ; flag 0x800 while class +0x10 (update) runs; deferred destroy (0x1000); returns actor->next
+08006D4C Actor_CommitState               ; if the state routine (+0x5C) changed: +0x58 = new state, flag 0x400 ("state entered")
 08006D7C Actor_Draw                      ; 24.8 fixed-point world position -> screen
 08006DD8 Actor_Spawn                     ; (class, x, y): Actor_Alloc + class +0x0C (init) + Actor_IsValid
 08006E14 Actor_Alloc
@@ -106,8 +113,22 @@
 08006F98 Actor_IsValidWithId             ; (actor, id at +0x0C)
 08006FB8 FindActorByClass
 08006FE0 FindNextActorByClass
+08007294 List_PushFront
+0800739C CollisionNode_Init              ; (actor, node = actor+0x80, hitbox)
+080073C0 CollisionNode_Register          ; (node, group) -> linked into gCollisionList
+08007450 CollisionNode_Unregister
+08007650 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
+08007AEC Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
+08007B18 Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
 08009524 SaveWriteBlocks                 ; (buf, size, first 8-byte block) via EEPROMWrite1_check
 0800959C SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
+080099C0 GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
+0800BBA4 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
+0800BBEC AnimBank_IsLoaded
+0800BC2C AnimBank_Load                   ; load if not already in gLoadedAnimBanks
+0800CFD0 Sprite_SetAnimKeepTime          ; (sprite, anim script, speed): switch animation at the current time position
+0800D05C Sprite_SetAnim                  ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
+0800D208 GetGameFlag                     ; (n): bit n of the progress flag array at gGameState + 0xBA
 0800FD98 LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 080144E4 IsVramAddress
 08014DF4 ResetBlendRegs                  ; BLDCNT/BLDALPHA/BLDY = 0
@@ -384,6 +405,12 @@
 080A1ED0 NpcWrinkly216_Update            ; class 216 [emu]
 080A1EE0 NpcWrinkly216_Destroy           ; class 216 [emu]
 080A2C80 EnterFrontend                   ; game mode 0: title, menus, name entry, pause/inventory, Brothers Bear huts/shops [emulator]
+080A4E18 Motion_Apply                    ; position += velocity (+0x2C/+0x2E) scaled by +0x34 (x/256)
+080A52D8 Motion_SetVelX                  ; current (+0x2C) and target (+0x28) x velocity
+080A52E0 Motion_SetVelY                  ; current (+0x2E) and target (+0x2A) y velocity
+080A52E8 Motion_SetTargetVelX            ; +0x28
+080A52EC Motion_SetTargetVelY            ; +0x2A
+080A52F0 Motion_SetAccel                 ; +0x24 / +0x26
 080A59A0 GameLoop                        ; per-frame updates, then dispatch on gNextGameMode (0-13)
 080A6B18 EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
 080AB804 EnterGameMode3                  ; loads the room in 0x030003BC (shows SPRITE GRID when it is 0) [emulator]
@@ -445,6 +472,7 @@
 086EBD8C gSineTable                      ; data. s16 sine table used by Sin/Cos
 086EF444 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
 086F3F3C gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
+086F3F80 gHitboxDefs                     ; data. 8-byte hitbox definitions
 086F45D4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 086F6EA4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 08700154 gInstrumentTable                ; data. 1658 x 0x44-byte records shared by all songs

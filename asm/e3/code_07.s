@@ -192,7 +192,7 @@ sub_08070144:
 	bl sub_0806FE4C
 	adds r4, #0x80
 	adds r0, r4, #0
-	bl sub_08007420
+	bl CollisionNode_Unregister
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -219,16 +219,16 @@ sub_08070178:
 	adds r6, #0x68
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r5, r4, #0
 	adds r5, #0x80
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r5, #0
 	movs r1, #0x79
-	bl sub_08007390
+	bl CollisionNode_Register
 	adds r0, r4, #0
 	adds r0, #0x1c
 	movs r1, #0x29
@@ -301,16 +301,16 @@ FuelBarrel_Init:
 	adds r6, #0x68
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r5, r4, #0
 	adds r5, #0x80
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r5, #0
 	movs r1, #0x78
-	bl sub_08007390
+	bl CollisionNode_Register
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -396,7 +396,7 @@ _080702E0:
 	thumb_func_start sub_080702E4
 sub_080702E4:
 	push {lr}
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x702EE, 0x6
@@ -418,7 +418,7 @@ _0807030A:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08070328 @ =0x0872AF18
 	movs r2, #0x10
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	adds r0, r4, #0
 	adds r0, #0x6a
 	ldrh r1, [r0]
@@ -484,11 +484,11 @@ _08070380:
 	adds r4, #0x6c
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r5, #0x1c]
 	ldr r1, _080703BC @ =0x0872AF18
 	movs r2, #0x10
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	adds r0, r5, #0
 	adds r0, #0x6a
 	ldrh r1, [r0]
@@ -499,7 +499,7 @@ _08070380:
 	movs r1, #0x80
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	ldr r0, [r5, #0x10]
 	movs r1, #2
 	rsbs r1, r1, #0
@@ -515,7 +515,7 @@ _080703C0:
 	beq _080703DA
 	adds r0, r4, #0
 	movs r1, #0x80
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	ldr r0, [r5, #0x10]
 	movs r1, #1
 	orrs r0, r1
@@ -524,7 +524,7 @@ _080703C0:
 _080703DA:
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	adds r0, r5, #0
 	adds r0, #0x98
 	movs r1, #0
@@ -588,11 +588,11 @@ _0807044C:
 	adds r4, #0x6c
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08070480 @ =0x0872AF18
 	movs r2, #0x10
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	adds r0, r5, #0
 	adds r0, #0x6a
 	ldrh r1, [r0]
@@ -603,7 +603,7 @@ _0807044C:
 	movs r1, #0x80
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	b _0807049C
 	.incbin "baserom_e3.gba", 0x7047E, 0x2
 _08070480:
@@ -611,7 +611,7 @@ _08070480:
 _08070484:
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	adds r0, r5, #0
 	adds r0, #0x9a
 	movs r1, #0
@@ -676,11 +676,11 @@ _080704F8:
 	adds r4, #0x6c
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08070528 @ =0x0872AF18
 	movs r2, #0x10
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	adds r0, r5, #0
 	adds r0, #0x6a
 	ldrh r1, [r0]
@@ -690,14 +690,14 @@ _080704F8:
 	beq _0807052C
 	adds r0, r4, #0
 	movs r1, #0x80
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	b _08070544
 _08070528:
 	.word 0x0872AF18
 _0807052C:
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	adds r0, r5, #0
 	adds r0, #0x9a
 	movs r1, #0
@@ -729,12 +729,12 @@ sub_08070550:
 	str r1, [r0, #0x20]
 	adds r0, r4, #0
 	adds r0, #0x6c
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 _0807056E:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08070588 @ =0x0872B89C
 	movs r2, #0x28
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08070580
 	ldr r0, _0807058C @ =0x08070591
@@ -766,7 +766,7 @@ _080705A6:
 	ldr r0, [r2, #0x1c]
 	ldr r1, _080705B4 @ =0x0872B8AC
 	movs r2, #0x10
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	pop {r0}
 	bx r0
 _080705B4:
@@ -857,7 +857,7 @@ _0807061C:
 	adds r5, #0x68
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r4, r6, #0
 	adds r4, #0x80
 	adds r0, r6, #0
@@ -916,7 +916,7 @@ sub_080706C0:
 	adds r4, r0, #0
 	bl sub_080706E4
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1051,16 +1051,16 @@ _080707D4:
 	adds r5, #0x68
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r4, r6, #0
 	adds r4, #0x80
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r4, #0
 	movs r1, #0x3f
-	bl sub_08007390
+	bl CollisionNode_Register
 	adds r4, #0x18
 	adds r0, r6, #0
 	adds r1, r4, #0
@@ -1152,7 +1152,7 @@ sub_080708B8:
 	adds r4, r0, #0
 	bl sub_08070718
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	adds r0, r4, #0
 	adds r0, #0x98
 	adds r2, r4, #4
@@ -1184,7 +1184,7 @@ _080708F8:
 	ldr r1, _080709A4 @ =0x0872B8C8
 	mov sb, r1
 	movs r2, #0x40
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	adds r5, r7, #4
 	adds r4, r7, #0
 	adds r4, #0xe0
@@ -1200,7 +1200,7 @@ _080708F8:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	adds r0, r7, #0
 	adds r0, #0xe2
 	movs r1, #0
@@ -1211,7 +1211,7 @@ _080708F8:
 	ldr r0, [r7, #0x1c]
 	mov r1, sb
 	movs r2, #0x40
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 _08070942:
 	ldr r5, [r7, #0x10]
 	movs r4, #1
@@ -1283,7 +1283,7 @@ sub_080709AC:
 	ldr r1, [r6, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -1310,7 +1310,7 @@ _080709F4:
 	ldr r0, [r6, #0x1c]
 	ldr r1, _08070A10 @ =0x0872B8B8
 	movs r2, #0x40
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08070A28
 	ldr r0, [r6, #0x10]
@@ -1327,7 +1327,7 @@ _08070A14:
 	ldr r1, _08070A54 @ =0x0872B8B8
 	movs r2, #0x40
 	rsbs r2, r2, #0
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08070A28
 	ldr r0, _08070A58 @ =0x080708DD
@@ -1348,7 +1348,7 @@ _08070A28:
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -1369,7 +1369,7 @@ sub_08070A5C:
 	beq _08070AE6
 	adds r0, r6, #0
 	adds r0, #0x80
-	bl sub_08007420
+	bl CollisionNode_Unregister
 	adds r0, r6, #0
 	adds r0, #0xa8
 	movs r5, #0
@@ -1378,14 +1378,14 @@ sub_08070A5C:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	ldr r1, _08070B28 @ =0xFFFFFD00
 	adds r0, r4, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	adds r0, r4, #0
 	movs r1, #0x28
 	adds r2, r7, #0
-	bl sub_0809F458
+	bl Motion_SetAccel
 	adds r0, r6, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, [r6, #0x1c]
@@ -1394,7 +1394,7 @@ sub_08070A5C:
 	ldr r1, [r6, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -1404,7 +1404,7 @@ sub_08070A5C:
 	ldr r1, [r6, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	lsls r4, r1, #0x10
 	asrs r4, r4, #0x10
@@ -1427,11 +1427,11 @@ _08070AE6:
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r6, #0x1c]
 	ldr r1, _08070B30 @ =0x0872B8D8
 	movs r2, #0x20
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	movs r1, #0x87
 	lsls r1, r1, #1
 	adds r0, r6, r1
@@ -1531,7 +1531,7 @@ Sneek_Update:
 	adds r4, r0, #0
 	bl sub_08070BD8
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	adds r0, r4, #0
 	adds r0, #0x98
 	adds r2, r4, #4
@@ -1597,7 +1597,7 @@ _08070C7C:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -1642,16 +1642,16 @@ _08070CC4:
 	adds r5, #0x68
 	adds r0, r7, #0
 	adds r1, r5, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r4, r7, #0
 	adds r4, #0x80
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r4, #0
 	movs r1, #0x3f
-	bl sub_08007390
+	bl CollisionNode_Register
 	adds r4, #0x18
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
@@ -1717,7 +1717,7 @@ _08070D6E:
 	ldr r0, [r7, #0x1c]
 	ldr r1, _08070E24 @ =0x0872B8F4
 	movs r2, #0x40
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	adds r6, r7, #4
 	adds r5, r7, #0
 	adds r5, #0xe0
@@ -1733,7 +1733,7 @@ _08070D6E:
 	adds r0, r7, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldrh r1, [r4]
 	movs r0, #4
 	ands r0, r1
@@ -1784,7 +1784,7 @@ _08070DEA:
 	ldr r1, [r7, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r4, r0, #0
 	movs r0, #0xf8
 	lsls r0, r0, #8
@@ -1843,7 +1843,7 @@ _08070E68:
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08070E84 @ =0x0872B8E4
 	movs r2, #0x40
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08070E9C
 	ldr r0, [r5, #0x10]
@@ -1860,7 +1860,7 @@ _08070E88:
 	ldr r1, _08070EBC @ =0x0872B8E4
 	movs r2, #0x40
 	rsbs r2, r2, #0
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08070E9C
 	ldr r0, _08070EC0 @ =0x08070D59
@@ -1876,7 +1876,7 @@ _08070E9C:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -1897,7 +1897,7 @@ sub_08070EC4:
 	beq _08070F30
 	adds r0, r6, #0
 	adds r0, #0x80
-	bl sub_08007420
+	bl CollisionNode_Unregister
 	adds r0, r6, #0
 	adds r0, #0xa8
 	movs r5, #0
@@ -1906,14 +1906,14 @@ sub_08070EC4:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	ldr r1, _08070F74 @ =0xFFFFFD00
 	adds r0, r4, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	adds r0, r4, #0
 	movs r1, #0x28
 	adds r2, r7, #0
-	bl sub_0809F458
+	bl Motion_SetAccel
 	adds r0, r6, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, [r6, #0x1c]
@@ -1922,7 +1922,7 @@ sub_08070EC4:
 	ldr r1, [r6, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -1932,7 +1932,7 @@ sub_08070EC4:
 	ldr r1, [r6, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 _08070F30:
 	adds r4, r6, #0
 	adds r4, #0xe0
@@ -1942,11 +1942,11 @@ _08070F30:
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r6, #0x1c]
 	ldr r1, _08070F78 @ =0x0872B900
 	movs r2, #0x18
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	movs r1, #0x87
 	lsls r1, r1, #1
 	adds r0, r6, r1
@@ -2013,22 +2013,22 @@ _08070F96:
 	adds r5, #0x68
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r4, r6, #0
 	adds r4, #0x80
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r4, #0
 	movs r1, #0x66
-	bl sub_08007390
+	bl CollisionNode_Register
 	adds r5, #0x30
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r5, #0
 	movs r2, #0x74
-	bl sub_08007ADC
+	bl Hitbox_Init
 	adds r4, #0x30
 	adds r0, r6, #0
 	adds r1, r4, #0
@@ -2071,7 +2071,7 @@ SneekWheel_Update:
 	adds r4, r0, #0
 	bl sub_08071078
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	adds r4, #0xb0
 	movs r0, #0
 	str r0, [sp]
@@ -2114,7 +2114,7 @@ sub_08071078:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -2158,7 +2158,7 @@ sub_080710D8:
 	ldr r1, [r5, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r4, r0, #0
 	movs r0, #0xf8
 	lsls r0, r0, #8
@@ -2180,7 +2180,7 @@ _08071116:
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08071138 @ =0x0872B8F4
 	movs r2, #0x40
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	ldr r2, [r5, #0x1c]
 	ldr r0, [r2, #0x28]
 	movs r1, #1
@@ -2215,7 +2215,7 @@ sub_0807114C:
 	beq _0807116E
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl sub_08007420
+	bl CollisionNode_Unregister
 	ldr r2, [r4, #0x1c]
 	ldr r0, [r2, #0x28]
 	movs r1, #0x40
@@ -2279,16 +2279,16 @@ _080711CE:
 	adds r5, #0x68
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r4, r6, #0
 	adds r4, #0x80
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r4, #0
 	movs r1, #0x43
-	bl sub_08007390
+	bl CollisionNode_Register
 	adds r4, #0x18
 	adds r0, r6, #0
 	adds r1, r4, #0
@@ -2328,7 +2328,7 @@ sub_08071230:
 	adds r2, #0x94
 	movs r1, #0
 	str r1, [r2]
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x71242, 0x2
@@ -2409,7 +2409,7 @@ sub_080712A4:
 	str r0, [r4, #4]
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl sub_08007420
+	bl CollisionNode_Unregister
 	adds r0, r4, #0
 	adds r0, #0x98
 	bl sub_08007498
@@ -2467,7 +2467,7 @@ _08071324:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xc8
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r0, #0x7a
 	bl sub_0800977C
@@ -2557,7 +2557,7 @@ _080713D4:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xc8
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r0, #0x7a
 	bl sub_0800977C
@@ -2617,7 +2617,7 @@ _08071444:
 	thumb_func_start sub_08071448
 sub_08071448:
 	push {lr}
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x71452, 0x6
@@ -2807,15 +2807,15 @@ KillerBees_Init:
 	adds r5, #0x68
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	subs r4, #0x18
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl sub_08007390
+	bl CollisionNode_Register
 	adds r0, r6, #0
 	adds r0, #0xd0
 	movs r1, #0x80
@@ -2841,7 +2841,7 @@ _080715E8:
 KillerBees_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	adds r0, r4, #0
 	adds r0, #0xd0
 	adds r1, r4, #4
@@ -2867,7 +2867,7 @@ _08071622:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	ldr r0, [r5]
 	bl Sfx_SetVolume
@@ -2937,7 +2937,7 @@ sub_08071684:
 	movs r1, #0x80
 	lsls r1, r1, #2
 	adds r0, r4, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	b _080716C0
 _080716B0:
 	.word 0x030008C4
@@ -2946,7 +2946,7 @@ _080716B4:
 	adds r4, #0x98
 	ldr r1, _08071744 @ =0xFFFFFE00
 	adds r0, r4, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 _080716C0:
 	ldr r0, _08071748 @ =0x030008C4
 	ldr r1, [r0]
@@ -2976,7 +2976,7 @@ _080716EA:
 	bl sub_08006750
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	ldr r6, _0807174C @ =0xFFFFF800
 _080716FC:
 	ldr r1, [r5, #4]
@@ -2985,7 +2985,7 @@ _080716FC:
 	ble _0807170C
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 _0807170C:
 	bl sub_080A2608
 	ldr r1, _08071754 @ =0xFFFFC000
@@ -3009,7 +3009,7 @@ _08071720:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r4, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	b _08071760
 	.incbin "baserom_e3.gba", 0x71742, 0x2
 _08071744:
@@ -3025,12 +3025,12 @@ _08071754:
 _08071758:
 	ldr r1, _08071770 @ =0xFFFFFF00
 	adds r0, r4, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 _08071760:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -3092,16 +3092,16 @@ SwitchBarrel_Init:
 	adds r6, r4, #0
 	adds r6, #0x68
 	adds r1, r6, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r5, r4, #0
 	adds r5, #0x80
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r5, #0
 	movs r1, #0x1b
-	bl sub_08007390
+	bl CollisionNode_Register
 	ldr r0, _08071814 @ =0x0807198D
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
@@ -3129,7 +3129,7 @@ SwitchBarrel_Update:
 	adds r4, r0, #0
 	bl sub_080718B4
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -3232,7 +3232,7 @@ sub_080718B4:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -3436,7 +3436,7 @@ _08071A24:
 	adds r4, #0x68
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r1, r5, #0
 	adds r1, #0x80
 	adds r0, r5, #0
@@ -3463,7 +3463,7 @@ _08071A74:
 sub_08071A78:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	adds r0, r4, #0
 	adds r0, #0xa8
 	adds r2, r4, #4
@@ -3516,16 +3516,16 @@ sub_08071AC4:
 	adds r6, #0x68
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r5, r4, #0
 	adds r5, #0x80
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r5, #0
 	movs r1, #0x58
-	bl sub_08007390
+	bl CollisionNode_Register
 	adds r0, r4, #0
 	movs r1, #0xa
 	bl sub_08006750
@@ -3545,7 +3545,7 @@ sub_08071B1C:
 	adds r4, r0, #0
 	bl sub_08071B7C
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -3632,7 +3632,7 @@ _08071C0C:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -3708,7 +3708,7 @@ _08071C9A:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08071CC8 @ =0x0872B910
 	movs r2, #0x40
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	adds r0, r4, #0
 	adds r0, #0xd0
 	adds r2, r4, #4
@@ -3741,19 +3741,19 @@ sub_08071CCC:
 	beq _08071D08
 	adds r0, r5, #0
 	adds r0, #0x80
-	bl sub_08007420
+	bl CollisionNode_Unregister
 	adds r4, r5, #0
 	adds r4, #0x98
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	ldr r1, _08071D48 @ =0xFFFFFD00
 	adds r0, r4, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	adds r0, r4, #0
 	movs r1, #0x28
 	adds r2, r6, #0
-	bl sub_0809F458
+	bl Motion_SetAccel
 	ldr r1, [r5, #0x1c]
 	movs r0, #0
 	str r0, [r1, #0x20]
@@ -3766,11 +3766,11 @@ _08071D08:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08071D4C @ =0x0872B91C
 	movs r2, #0x40
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	adds r0, r5, #0
 	adds r0, #0xc6
 	movs r1, #0
@@ -3799,7 +3799,7 @@ sub_08071D50:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08071D74 @ =0x0872B910
 	movs r2, #0x40
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	adds r0, r4, #0
 	bl sub_08071C3C
 	cmp r0, #0
@@ -3833,7 +3833,7 @@ _08071D92:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08071DAC @ =0x0872B928
 	movs r2, #0x40
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08071DA4
 	ldr r0, _08071DB0 @ =0x08071DB5
@@ -3870,10 +3870,10 @@ sub_08071DB4:
 	adds r4, #0xf0
 	ldr r1, _08071DEC @ =0xFFFFFF00
 	adds r0, r4, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	ldr r1, _08071DF0 @ =0xFFFFFD00
 	adds r0, r4, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	b _08071E0C
 	.incbin "baserom_e3.gba", 0x71DEA, 0x2
 _08071DEC:
@@ -3886,21 +3886,21 @@ _08071DF4:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r4, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	movs r1, #0xc0
 	lsls r1, r1, #2
 	adds r0, r4, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 _08071E0C:
 	adds r4, r5, #0
 	adds r4, #0xf0
 	movs r1, #0x90
 	lsls r1, r1, #1
 	adds r0, r4, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	adds r0, r4, #0
 	movs r1, #0xc
 	bl sub_0809F438
@@ -3916,11 +3916,11 @@ _08071E3A:
 	adds r2, r5, #0
 	adds r2, #0xf0
 	adds r0, r5, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08071E70 @ =0x0872B934
 	movs r2, #0x40
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldrh r1, [r0]
@@ -3957,7 +3957,7 @@ sub_08071E78:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -4001,7 +4001,7 @@ _08071EE8:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08071EF8 @ =0x0872B940
 	movs r2, #0
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	b _08071F24
 _08071EF4:
 	.word 0x030008C4
@@ -4026,7 +4026,7 @@ _08071F1A:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08071F34 @ =0x0872B974
 	movs r2, #0x80
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 _08071F24:
 	adds r1, r4, #0
 	adds r1, #0x88
@@ -4062,15 +4062,15 @@ sub_08071F38:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r0, r4, #0
 	ldr r1, [sp, #0x18]
-	bl sub_0809F458
+	bl Motion_SetAccel
 	movs r1, #0x8e
 	lsls r1, r1, #1
 	adds r0, r6, r1
@@ -4112,16 +4112,16 @@ sub_08071FAC:
 	adds r5, #0x68
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r4, r6, #0
 	adds r4, #0x80
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r4, #0
 	movs r1, #0x1b
-	bl sub_08007390
+	bl CollisionNode_Register
 	adds r1, r6, #0
 	adds r1, #0x98
 	ldr r2, [r6]
@@ -4160,7 +4160,7 @@ sub_08072024:
 	adds r4, r0, #0
 	bl sub_08072048
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	adds r0, r4, #0
 	adds r0, #0x98
 	adds r2, r4, #4
@@ -4308,47 +4308,47 @@ _0807212C:
 	.word _080721AC
 _0807215C:
 	movs r0, #0x30
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _08072164:
 	movs r0, #0x33
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _0807216C:
 	movs r0, #0x34
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _08072174:
 	movs r0, #0x31
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _0807217C:
 	movs r0, #0x32
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _08072184:
 	movs r0, #0x13
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _0807218C:
 	movs r0, #0x35
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _08072194:
 	movs r0, #0x2f
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _0807219C:
 	movs r0, #0x20
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _080721A4:
 	movs r0, #0x37
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _080721AC:
 	movs r0, #0x36
-	bl sub_0800D154
+	bl GetGameFlag
 	b _080721B6
 _080721B4:
 	movs r0, #0
@@ -4386,15 +4386,15 @@ _080721FC:
 	b _08072278
 _08072204:
 	movs r0, #0x34
-	bl sub_0800D154
+	bl GetGameFlag
 	cmp r0, #0
 	beq _0807222A
 	movs r0, #0x1c
-	bl sub_0800D154
+	bl GetGameFlag
 	cmp r0, #0
 	beq _08072278
 	movs r0, #0x1d
-	bl sub_0800D154
+	bl GetGameFlag
 	cmp r0, #0
 	bne _08072278
 	movs r0, #0x1d
@@ -4476,15 +4476,15 @@ _080722C8:
 	b _08072310
 _080722CC:
 	movs r0, #0x15
-	bl sub_0800D154
+	bl GetGameFlag
 	cmp r0, #0
 	bne _08072320
 	movs r0, #0x1c
-	bl sub_0800D154
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080722EA
 	movs r0, #0x1d
-	bl sub_0800D154
+	bl GetGameFlag
 	cmp r0, #0
 	beq _08072320
 _080722EA:
@@ -4517,7 +4517,7 @@ _0807230A:
 _0807230E:
 	movs r0, #0x25
 _08072310:
-	bl sub_0800D154
+	bl GetGameFlag
 	movs r1, #0
 	cmp r0, #0
 	bne _0807231C
@@ -4566,7 +4566,7 @@ _08072340:
 	asrs r1, r1, #1
 	rsbs r1, r1, #0
 	adds r0, r6, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	movs r0, #0
 	ldrsh r1, [r5, r0]
 	movs r2, #0x8e
@@ -4589,7 +4589,7 @@ _08072386:
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r2, r6, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -4728,16 +4728,16 @@ sub_08072458:
 	adds r6, #0x68
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r5, r4, #0
 	adds r5, #0x80
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r5, #0
 	movs r1, #0x31
-	bl sub_08007390
+	bl CollisionNode_Register
 	adds r0, r4, #0
 	movs r1, #1
 	bl sub_08006750
@@ -4846,7 +4846,7 @@ _08072550:
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0xc1
-	bl sub_08007ADC
+	bl Hitbox_Init
 	b _0807258A
 	.incbin "baserom_e3.gba", 0x7256E, 0x2
 _08072570:
@@ -4861,7 +4861,7 @@ _08072574:
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0xc1
-	bl sub_08007ADC
+	bl Hitbox_Init
 _0807258A:
 	adds r2, r4, #0
 	ldr r1, [r5, #0x1c]
@@ -4892,9 +4892,9 @@ _0807258A:
 	ldr r0, _080725E0 @ =0x08072869
 	str r0, [r5, #0x5c]
 	movs r0, #0xf6
-	bl sub_0800BB78
+	bl AnimBank_Load
 	movs r0, #0xb3
-	bl sub_0800BB78
+	bl AnimBank_Load
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -4917,7 +4917,7 @@ sub_080725E4:
 	str r0, [r4, #0x5c]
 _08072602:
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	adds r0, r4, #0
 	bl sub_08072698
 	adds r0, r4, #0
@@ -4949,7 +4949,7 @@ sub_08072624:
 	adds r0, #0xec
 	ldr r1, [r0]
 	adds r0, r4, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	b _08072686
 _0807264E:
 	movs r0, #0x20
@@ -4966,7 +4966,7 @@ _0807264E:
 	ldr r1, [r0]
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	b _08072686
 _08072672:
 	adds r4, r5, #0
@@ -4976,12 +4976,12 @@ _08072672:
 	bl sub_0809F3E0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 _08072686:
 	adds r2, r4, #0
 	adds r1, r5, #4
 	adds r0, r5, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -5226,7 +5226,7 @@ sub_08072814:
 	bne _08072854
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08072850 @ =0x0872BA18
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	b _0807285C
 	.incbin "baserom_e3.gba", 0x7284E, 0x2
 _08072850:
@@ -5234,7 +5234,7 @@ _08072850:
 _08072854:
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08072864 @ =0x0872B9B8
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 _0807285C:
 	pop {r4, r5}
 	pop {r0}
@@ -5409,7 +5409,7 @@ _0807297A:
 	adds r0, r4, #0
 	adds r0, #0xa8
 	movs r1, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	ldr r0, _080729B8 @ =0x08072A81
 	str r0, [r4, #0x5c]
 _080729A6:
@@ -5431,7 +5431,7 @@ _080729BC:
 	adds r0, r4, #0
 	adds r0, #0xa8
 	movs r1, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	ldr r0, _080729E8 @ =0x08072A81
 	str r0, [r4, #0x5c]
 _080729D2:
@@ -5576,7 +5576,7 @@ _08072AC0:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08072AF4 @ =0x0872B9E0
 	movs r2, #0x20
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	b _08072B02
 	.incbin "baserom_e3.gba", 0x72AE2, 0x2
 _08072AE4:
@@ -5593,7 +5593,7 @@ _08072AF8:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08072B08 @ =0x0872B980
 	movs r2, #0x20
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 _08072B02:
 	pop {r4}
 	pop {r0}
@@ -5726,7 +5726,7 @@ _08072BF0:
 	ldr r1, _08072C08 @ =0x0872B9A8
 _08072BF4:
 	movs r2, #0x48
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08072C02
 	ldr r0, _08072C0C @ =0x08072A81
@@ -5768,7 +5768,7 @@ _08072C2E:
 _08072C3C:
 	ldr r0, [r4, #0x1c]
 	movs r2, #0x18
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08072C78
 	ldr r2, _08072C6C @ =0x03000550
@@ -5862,7 +5862,7 @@ _08072CE8:
 	cmp r5, #0
 	beq _08072D00
 	ldr r0, [r4, #0x1c]
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	b _08072D12
 	.incbin "baserom_e3.gba", 0x72CF6, 0x2
 _08072CF8:
@@ -5871,7 +5871,7 @@ _08072CFC:
 	.word 0x0872BA28
 _08072D00:
 	ldr r0, [r4, #0x1c]
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08072D12
 	movs r0, #1
@@ -6048,12 +6048,12 @@ sub_08072E24:
 	lsls r1, r1, #1
 	adds r0, r5, #0
 	movs r2, #0xc3
-	bl sub_08007ADC
+	bl Hitbox_Init
 	adds r1, r4, #0
 	adds r1, #0x80
 	adds r0, r4, #0
 	adds r2, r5, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -6075,7 +6075,7 @@ sub_08072E60:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	adds r0, r5, #0
 	adds r0, #0xc6
 	movs r2, #0
@@ -6240,22 +6240,22 @@ _08072FAC:
 	adds r4, #0x98
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	ldr r5, _08072FE4 @ =0xFFFFFA8C
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r0, r4, #0
 	movs r1, #0x2c
-	bl sub_0809F458
+	bl Motion_SetAccel
 	b _08073022
 _08072FE4:
 	.word 0xFFFFFA8C
@@ -6268,22 +6268,22 @@ _08072FE8:
 	adds r4, #0x98
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809F450
+	bl Motion_SetTargetVelX
 	ldr r5, _08073028 @ =0xFFFFFC00
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r0, r4, #0
 	movs r1, #0x10
-	bl sub_0809F458
+	bl Motion_SetAccel
 _08073022:
 	pop {r4, r5}
 	pop {r0}
@@ -6319,12 +6319,12 @@ _0807304E:
 	adds r0, r4, #0
 	adds r0, #0x80
 	movs r1, #0x71
-	bl sub_08007390
+	bl CollisionNode_Register
 	b _08073072
 _0807306A:
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl sub_08007420
+	bl CollisionNode_Unregister
 _08073072:
 	pop {r4}
 	pop {r0}
@@ -6411,12 +6411,12 @@ _080730D4:
 	adds r4, #0x68
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r1, r5, #0
 	adds r1, #0x80
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r4, #0x6c
 	movs r2, #0xe
 	ldrsh r0, [r6, r2]
@@ -6484,7 +6484,7 @@ _0807319A:
 _080731A2:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	adds r0, r4, #0
 	adds r0, #0xc2
 	movs r1, #0
@@ -6571,7 +6571,7 @@ sub_08073228:
 	adds r0, r5, #0
 	adds r0, #0x80
 	movs r1, #0x5b
-	bl sub_08007390
+	bl CollisionNode_Register
 _08073242:
 	adds r4, r5, #0
 	adds r4, #0xdc
@@ -6586,7 +6586,7 @@ _08073242:
 	subs r4, #0x44
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	b _0807328A
 _08073264:
 	ldr r0, _08073278 @ =0x000017FF
@@ -6596,7 +6596,7 @@ _08073264:
 	adds r4, #0x98
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	b _0807328A
 _08073278:
 	.word 0x000017FF
@@ -6606,12 +6606,12 @@ _0807327C:
 	movs r1, #0xc0
 	lsls r1, r1, #2
 	adds r0, r4, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 _0807328A:
 	adds r2, r4, #0
 	adds r1, r5, #4
 	adds r0, r5, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r5, #4]
 	ldr r4, [r6]
 	cmp r0, r4
@@ -6647,7 +6647,7 @@ sub_080732A4:
 	str r0, [r1]
 	adds r0, r6, #0
 	adds r0, #0x80
-	bl sub_08007420
+	bl CollisionNode_Unregister
 _080732DA:
 	adds r4, r6, #0
 	adds r4, #0xd8
@@ -6712,20 +6712,20 @@ _0807335C:
 	adds r4, #0x98
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 	b _08073376
 _0807336A:
 	adds r4, r6, #0
 	adds r4, #0x98
 	ldr r1, _080733B8 @ =0xFFFFFD00
 	adds r0, r4, #0
-	bl sub_0809F454
+	bl Motion_SetTargetVelY
 _08073376:
 	adds r2, r4, #0
 _08073378:
 	adds r1, r6, #4
 	adds r0, r6, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r6, #4]
 	ldr r4, [r7]
 	cmp r0, r4
@@ -6832,7 +6832,7 @@ sub_08073420:
 	lsls r2, r2, #8
 	ldr r1, [r6]
 	subs r1, r1, r2
-	bl sub_08005688
+	bl ApproxDistance
 	movs r1, #0xc0
 	lsls r1, r1, #3
 	cmp r0, r1
@@ -6883,13 +6883,13 @@ sub_08073478:
 	bl sub_0809F43C
 	ldr r1, _080734F0 @ =0xFFFFFD00
 	adds r0, r6, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	movs r4, #0xc0
 	lsls r4, r4, #2
 	adds r0, r6, #0
 	movs r1, #0x40
 	adds r2, r4, #0
-	bl sub_0809F458
+	bl Motion_SetAccel
 	mov r0, r8
 	subs r5, r5, r0
 	adds r0, r4, #0
@@ -6903,7 +6903,7 @@ sub_08073478:
 	bl Divide
 	adds r1, r0, #0
 	adds r0, r6, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	movs r0, #4
 	mov r1, sb
 	str r0, [r1]
@@ -6931,7 +6931,7 @@ sub_080734F4:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	ldr r0, [r7, #0x40]
 	cmp r0, #0
 	beq _0807351E
@@ -7258,7 +7258,7 @@ _08073754:
 _08073758:
 	movs r4, #0xe0
 _0807375A:
-	ldr r1, _08073794 @ =0x087286A4
+	ldr r1, _08073794 @ =gSineTable
 	adds r0, r4, #0
 	adds r0, #0x40
 	lsls r0, r0, #0x18
@@ -7287,7 +7287,7 @@ _0807375A:
 	pop {r0}
 	bx r0
 _08073794:
-	.word 0x087286A4
+	.word gSineTable
 
 	thumb_func_start sub_08073798
 sub_08073798:
@@ -7341,7 +7341,7 @@ _080737F4:
 _080737F8:
 	movs r4, #0xe0
 _080737FA:
-	ldr r2, _08073838 @ =0x087286A4
+	ldr r2, _08073838 @ =gSineTable
 	adds r0, r4, #0
 	adds r0, #0x40
 	lsls r0, r0, #0x18
@@ -7372,7 +7372,7 @@ _080737FA:
 	bx r0
 	.incbin "baserom_e3.gba", 0x73836, 0x2
 _08073838:
-	.word 0x087286A4
+	.word gSineTable
 
 	thumb_func_start sub_0807383C
 sub_0807383C:
@@ -7790,16 +7790,16 @@ sub_08073B48:
 	adds r5, #0x68
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r4, r6, #0
 	adds r4, #0x80
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r4, #0
 	movs r1, #0x5b
-	bl sub_08007390
+	bl CollisionNode_Register
 	ldr r5, [r6, #0x14]
 	adds r4, #0x1c
 	movs r1, #0xe
@@ -7838,7 +7838,7 @@ sub_08073BB4:
 	adds r4, r0, #0
 	bl sub_08073BCC
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -7886,7 +7886,7 @@ sub_08073BF8:
 	adds r0, r2, #0
 	adds r0, #0x80
 	movs r1, #0x5b
-	bl sub_08007390
+	bl CollisionNode_Register
 _08073C12:
 	pop {r0}
 	bx r0
@@ -7913,7 +7913,7 @@ sub_08073C18:
 	str r0, [r1]
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl sub_08007420
+	bl CollisionNode_Unregister
 _08073C44:
 	adds r1, r4, #0
 	adds r1, #0x98
@@ -8014,7 +8014,7 @@ _08073CEE:
 	adds r0, r4, #0
 	adds r0, #0x80
 	movs r1, #0x5b
-	bl sub_08007390
+	bl CollisionNode_Register
 _08073D0A:
 	bl sub_080626EC
 	cmp r0, #0
@@ -8141,7 +8141,7 @@ _08073D8E:
 	adds r1, #0xb0
 	adds r0, r6, #0
 	adds r2, r4, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	ldr r0, _08073E30 @ =0x08073E89
 	str r0, [r6, #0x5c]
 	ldr r0, _08073E34 @ =0x0300039C
@@ -8173,7 +8173,7 @@ sub_08073E38:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	adds r0, r4, #0
 	adds r0, #0x88
 	movs r5, #0
@@ -8229,7 +8229,7 @@ sub_08073E88:
 	adds r0, r4, #0
 	adds r0, #0xb0
 	movs r1, #0x60
-	bl sub_08007390
+	bl CollisionNode_Register
 _08073EAE:
 	adds r0, r4, #0
 	adds r0, #0xc4
@@ -8286,7 +8286,7 @@ sub_08073EF8:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -8306,7 +8306,7 @@ _08073F30:
 	bl sub_08007498
 	adds r0, r4, #0
 	adds r0, #0xb0
-	bl sub_08007420
+	bl CollisionNode_Unregister
 	ldr r1, [r4, #0x1c]
 	movs r0, #0
 	strb r0, [r1, #4]
@@ -8602,7 +8602,7 @@ _08074164:
 	thumb_func_start sub_08074168
 sub_08074168:
 	push {lr}
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x74172, 0x6
@@ -8796,7 +8796,7 @@ sub_080742A4:
 	adds r6, #0x68
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r5, r4, #0
 	adds r5, #0x80
 	adds r0, r4, #0
@@ -8842,7 +8842,7 @@ sub_08074330:
 	adds r1, r6, #0
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r0, #0x95
 	bl sub_0800977C
@@ -9297,7 +9297,7 @@ _080746D8:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -9328,7 +9328,7 @@ _0807471C:
 	ldr r1, [r4, #4]
 	movs r2, #0xb4
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #8
@@ -9340,7 +9340,7 @@ _0807473A:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -9371,16 +9371,16 @@ sub_08074760:
 	adds r6, #0x68
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08007AB0
+	bl Actor_InitHitbox
 	adds r5, r4, #0
 	adds r5, #0x80
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0800736C
+	bl CollisionNode_Init
 	adds r0, r5, #0
 	movs r1, #0x48
-	bl sub_08007390
+	bl CollisionNode_Register
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x39
@@ -9719,7 +9719,7 @@ sub_08074A04:
 	bl sub_0800977C
 _08074A2A:
 	adds r0, r4, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -9763,7 +9763,7 @@ _08074A72:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08074A80 @ =0x0872BA5C
 	movs r2, #0x50
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	b _08074AC8
 	.incbin "baserom_e3.gba", 0x74A7E, 0x2
 _08074A80:
@@ -9782,7 +9782,7 @@ _08074A96:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08074AB0 @ =0x0872BA68
 	movs r2, #0x60
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08074AC8
 	ldr r0, [r4, #0x10]
@@ -9798,7 +9798,7 @@ _08074AB4:
 	ldr r1, _08074AD0 @ =0x0872BA68
 	movs r2, #0x60
 	rsbs r2, r2, #0
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _08074AC8
 	movs r0, #0
@@ -9983,19 +9983,19 @@ sub_08074C10:
 	beq _08074C7E
 	adds r0, r5, #0
 	adds r0, #0x80
-	bl sub_08007420
+	bl CollisionNode_Unregister
 	adds r4, r5, #0
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	ldr r1, _08074CC0 @ =0xFFFFFD00
 	adds r0, r4, #0
-	bl sub_0809F448
+	bl Motion_SetVelY
 	adds r0, r4, #0
 	movs r1, #0x28
 	adds r2, r6, #0
-	bl sub_0809F458
+	bl Motion_SetAccel
 	adds r0, r5, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, _08074CC4 @ =0x00000129
@@ -10012,7 +10012,7 @@ _08074C60:
 	ldr r1, [r5, #4]
 	movs r2, #0x8c
 	movs r3, #0xc8
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -10027,14 +10027,14 @@ _08074C7E:
 	adds r4, #0xe0
 	adds r0, r5, #0
 	adds r2, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	adds r0, r4, #0
 	movs r1, #0
 	bl sub_0809F344
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08074CC8 @ =0x0872BA4C
 	movs r2, #0x30
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	movs r1, #0x87
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -10283,26 +10283,26 @@ sub_08074E18:
 	adds r0, r5, #0
 	bl sub_0809D648
 	movs r0, #0xae
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _08074EC6
 	movs r0, #0xae
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _08074EC6
 	movs r0, #0xae
-	bl sub_0800BB78
+	bl AnimBank_Load
 _08074EC6:
 	movs r0, #0xb7
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _08074EE0
 	movs r0, #0xb7
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _08074EE0
 	movs r0, #0xb7
-	bl sub_0800BB78
+	bl AnimBank_Load
 _08074EE0:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -11372,15 +11372,15 @@ sub_0807577C:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x84
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807579A
 	movs r0, #0x84
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807579A
 	movs r0, #0x84
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807579A:
 	movs r0, #0x9a
 	bl sub_08007C60
@@ -12303,28 +12303,28 @@ sub_08075E70:
 	movs r4, #0xbf
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _08075EDE
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _08075EDE
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _08075EDE:
 	movs r4, #0xbe
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _08075EFC
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _08075EFC
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _08075EFC:
 	pop {r4}
 	pop {r0}
@@ -13255,15 +13255,15 @@ sub_0807662C:
 	adds r7, r0, #0
 	bl sub_0809D648
 	movs r0, #0xc8
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _08076660
 	movs r0, #0xc8
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _08076660
 	movs r0, #0xc8
-	bl sub_0800BB78
+	bl AnimBank_Load
 _08076660:
 	movs r0, #0xc8
 	bl sub_080013E8
@@ -13606,7 +13606,7 @@ sub_08076900:
 	ldr r0, [r1, #0x24]
 	cmp r8, r0
 	bge _08076988
-	ldr r3, _080769F0 @ =0x087286A4
+	ldr r3, _080769F0 @ =gSineTable
 	mov sb, r3
 _0807691A:
 	ldr r0, [r1, #0x24]
@@ -13718,7 +13718,7 @@ _080769DA:
 	bx r0
 	.incbin "baserom_e3.gba", 0x769EE, 0x2
 _080769F0:
-	.word 0x087286A4
+	.word gSineTable
 
 	thumb_func_start sub_080769F4
 sub_080769F4:
@@ -14971,9 +14971,9 @@ sub_08078470:
 	movs r6, #0xbc
 	lsls r6, r6, #1
 	adds r0, r6, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 	ldr r0, _08078564 @ =0x00000179
-	bl sub_0800BB78
+	bl AnimBank_Load
 	ldr r0, _08078568 @ =0x00000177
 	mov r8, r0
 	bl sub_0800B880
@@ -15789,9 +15789,9 @@ sub_08078B08:
 	bl sub_0809D648
 	movs r0, #0xe3
 	lsls r0, r0, #1
-	bl sub_0800BB78
+	bl AnimBank_Load
 	ldr r0, _08078BC4 @ =0x000001C7
-	bl sub_0800BB78
+	bl AnimBank_Load
 	ldr r0, _08078BC8 @ =0x00000175
 	bl sub_0800B880
 	ldr r0, _08078BCC @ =0x00000177
@@ -18357,27 +18357,27 @@ sub_08079FB0:
 	movs r4, #0xe3
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _08079FF0
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _08079FF0
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _08079FF0:
 	ldr r4, _0807A094 @ =0x000001C7
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A00C
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807A00C
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807A00C:
 	ldr r0, _0807A098 @ =0x0807AF95
 	bl sub_08009E40
@@ -18619,11 +18619,11 @@ _0807A202:
 	movs r4, #0xe3
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A220
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	beq _0807A220
 	adds r0, r4, #0
@@ -18631,11 +18631,11 @@ _0807A202:
 _0807A220:
 	ldr r4, _0807A244 @ =0x000001C7
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A23C
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	beq _0807A23C
 	adds r0, r4, #0
@@ -18664,27 +18664,27 @@ sub_0807A248:
 	movs r4, #0xe3
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A282
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807A282
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807A282:
 	ldr r4, _0807A330 @ =0x000001C7
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A29E
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807A29E
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807A29E:
 	bl sub_0809CB44
 	str r0, [r5]
@@ -18871,27 +18871,27 @@ sub_0807A404:
 	movs r4, #0xe3
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A442
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807A442
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807A442:
 	ldr r4, _0807A4F0 @ =0x000001C7
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A45E
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807A45E
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807A45E:
 	bl sub_0809CB44
 	str r0, [r5]
@@ -19118,27 +19118,27 @@ sub_0807A614:
 	movs r4, #0xe3
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A654
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807A654
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807A654:
 	ldr r4, _0807A76C @ =0x000001C7
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A670
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807A670
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807A670:
 	movs r0, #0x25
 	movs r1, #0
@@ -19564,27 +19564,27 @@ sub_0807A9A0:
 	movs r4, #0xe3
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A9E2
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807A9E2
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807A9E2:
 	ldr r4, _0807AB18 @ =0x000001C7
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807A9FE
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807A9FE
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807A9FE:
 	movs r0, #0x2c
 	movs r1, #0
@@ -20080,27 +20080,27 @@ sub_0807ADD4:
 	movs r4, #0xe3
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807AE10
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807AE10
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807AE10:
 	ldr r4, _0807AE74 @ =0x000001C7
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807AE2C
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807AE2C
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807AE2C:
 	bl sub_0809D6B4
 	adds r6, r0, #0
@@ -21352,11 +21352,11 @@ sub_0807B84C:
 	bl sub_0809D648
 	ldr r6, _0807B898 @ =0x0000013F
 	adds r0, r6, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807B870
 	adds r0, r6, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807B870:
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -21760,7 +21760,7 @@ sub_0807BD50:
 	movs r6, #0xb6
 	lsls r6, r6, #1
 	adds r0, r6, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 	str r5, [r4, #8]
 	ldr r0, _0807BE28 @ =0x000001A7
 	movs r1, #1
@@ -21978,7 +21978,7 @@ sub_0807BF3C:
 	adds r4, r0, #0
 	movs r0, #0xb4
 	lsls r0, r0, #1
-	bl sub_0800BB78
+	bl AnimBank_Load
 	movs r0, #0
 	str r0, [r4, #0x24]
 	str r0, [r4, #0x28]
@@ -22599,15 +22599,15 @@ sub_0807C438:
 	adds r5, r0, #0
 	ldr r4, _0807C47C @ =0x000001B1
 	adds r0, r4, #0
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _0807C458
 	adds r0, r4, #0
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _0807C458
 	adds r0, r4, #0
-	bl sub_0800BB78
+	bl AnimBank_Load
 _0807C458:
 	ldr r0, _0807C480 @ =0x00000101
 	bl sub_08007C60
@@ -22793,7 +22793,7 @@ _0807C5CC:
 sub_0807C5D0:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08006D1C
+	bl Actor_CommitState
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x20
 	bl sub_0800CC54
@@ -22801,7 +22801,7 @@ sub_0807C5D0:
 	adds r2, r4, #0
 	adds r2, #0x68
 	adds r0, r4, #0
-	bl sub_0809EF80
+	bl Motion_Apply
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -22820,7 +22820,7 @@ sub_0807C5F8:
 	adds r0, r4, #0
 	adds r0, #0x68
 	movs r1, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	movs r0, #0x3c
 	movs r1, #0xf0
 	bl RandomRange
@@ -22989,7 +22989,7 @@ _0807C736:
 	adds r0, r4, #0
 	adds r0, #0x68
 	adds r1, r5, #0
-	bl sub_0809F440
+	bl Motion_SetVelX
 	movs r0, #8
 	rsbs r0, r0, #0
 	ldr r1, _0807C770 @ =0x0300039C
@@ -23033,7 +23033,7 @@ _0807C788:
 	thumb_func_start sub_0807C78C
 sub_0807C78C:
 	push {lr}
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x7C796, 0x2
@@ -23601,7 +23601,7 @@ _0807CBA4:
 	thumb_func_start sub_0807CBA8
 sub_0807CBA8:
 	push {lr}
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x7CBB2, 0x12
@@ -23923,7 +23923,7 @@ _0807CE20:
 	thumb_func_start sub_0807CE24
 sub_0807CE24:
 	push {lr}
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x7CE2E, 0x12
@@ -24276,7 +24276,7 @@ _0807D0B8:
 	thumb_func_start sub_0807D0BC
 sub_0807D0BC:
 	push {lr}
-	bl sub_08006D1C
+	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x7D0C6, 0x6
@@ -24298,7 +24298,7 @@ _0807D0E2:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _0807D0FC @ =0x0872BB80
 	movs r2, #0x28
-	bl sub_0800CFA8
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _0807D0F4
 	ldr r0, _0807D100 @ =0x0807D105
@@ -24330,7 +24330,7 @@ _0807D11A:
 	ldr r0, [r2, #0x1c]
 	ldr r1, _0807D128 @ =0x0872BB90
 	movs r2, #0x10
-	bl sub_0800CF1C
+	bl Sprite_SetAnimKeepTime
 	pop {r0}
 	bx r0
 _0807D128:
@@ -24544,7 +24544,7 @@ _0807D2A8:
 
 	thumb_func_start sub_0807D2AC
 sub_0807D2AC:
-	ldr r2, _0807D2C4 @ =0x087286A4
+	ldr r2, _0807D2C4 @ =gSineTable
 	movs r3, #0x97
 	lsls r3, r3, #2
 	adds r0, r0, r3
@@ -24557,7 +24557,7 @@ sub_0807D2AC:
 	asrs r0, r0, #8
 	bx lr
 _0807D2C4:
-	.word 0x087286A4
+	.word gSineTable
 
 	thumb_func_start sub_0807D2C8
 sub_0807D2C8:
@@ -25206,7 +25206,7 @@ _0807D79A:
 	beq _0807D7E6
 	lsrs r0, r0, #0x18
 	lsls r0, r0, #1
-	ldr r1, _0807D814 @ =0x087286A4
+	ldr r1, _0807D814 @ =gSineTable
 	adds r0, r0, r1
 	movs r2, #0
 	ldrsh r1, [r0, r2]
@@ -25224,7 +25224,7 @@ _0807D79A:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x18
 	lsls r0, r0, #1
-	ldr r3, _0807D814 @ =0x087286A4
+	ldr r3, _0807D814 @ =gSineTable
 	adds r0, r0, r3
 	movs r3, #0
 	ldrsh r1, [r0, r3]
@@ -25264,7 +25264,7 @@ _0807D80C:
 _0807D810:
 	.word 0x00000109
 _0807D814:
-	.word 0x087286A4
+	.word gSineTable
 
 	thumb_func_start sub_0807D818
 sub_0807D818:
@@ -26164,7 +26164,7 @@ _0807DE90:
 	ldrh r0, [r0]
 	lsrs r0, r0, #8
 	lsls r0, r0, #1
-	ldr r2, _0807DF38 @ =0x087286A4
+	ldr r2, _0807DF38 @ =gSineTable
 	adds r0, r0, r2
 	movs r2, #0
 	ldrsh r0, [r0, r2]
@@ -26235,7 +26235,7 @@ _0807DF30:
 _0807DF34:
 	.word 0x0300039C
 _0807DF38:
-	.word 0x087286A4
+	.word gSineTable
 _0807DF3C:
 	.word 0x080E0160
 _0807DF40:
@@ -26248,7 +26248,7 @@ _0807DF44:
 	movs r1, #0x7f
 	ands r0, r1
 	lsls r0, r0, #1
-	ldr r1, _0807DF90 @ =0x087286A4
+	ldr r1, _0807DF90 @ =gSineTable
 	adds r0, r0, r1
 	movs r2, #0
 	ldrsh r0, [r0, r2]
@@ -26280,7 +26280,7 @@ _0807DF76:
 	pop {r0}
 	bx r0
 _0807DF90:
-	.word 0x087286A4
+	.word gSineTable
 
 	thumb_func_start sub_0807DF94
 sub_0807DF94:

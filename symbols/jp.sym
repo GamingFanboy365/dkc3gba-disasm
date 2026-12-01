@@ -78,6 +78,7 @@
 08004DA4 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
 08004DB4 HeapAlloc                       
 08005074 Free                            
+080058E8 ApproxDistance                  ; octagonal |dx|,|dy| approximation
 08005A10 Room_LoadType7                  ; record +0x0E -> type 7 (world-map data)
 080064E0 CollectGridCellsInBox           ; appends grid cells covered by a box to a list. NO bounds check
 0800657C CellList_Query0                 ; 0x124-byte stack list (72 cells); prototype had 0x104 (64)
@@ -95,6 +96,7 @@
 08006EEC DrawAllActors                   
 08006F0C DestroyAllActors                
 08006F2C Actor_Update                    ; flag 0x800 while class +0x10 (update) runs; deferred destroy (0x1000); returns actor->next
+08006F7C Actor_CommitState               ; if the state routine (+0x5C) changed: +0x58 = new state, flag 0x400 ("state entered")
 08006FAC Actor_Draw                      ; 24.8 fixed-point world position -> screen
 08007008 Actor_Spawn                     ; (class, x, y): Actor_Alloc + class +0x0C (init) + Actor_IsValid
 08007044 Actor_Alloc                     
@@ -105,8 +107,22 @@
 080071C8 Actor_IsValidWithId             ; (actor, id at +0x0C)
 080071E8 FindActorByClass                
 08007210 FindNextActorByClass            
+080074C4 List_PushFront                  
+080075CC CollisionNode_Init              ; (actor, node = actor+0x80, hitbox)
+080075F0 CollisionNode_Register          ; (node, group) -> linked into gCollisionList
+08007680 CollisionNode_Unregister        
+08007880 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
+08007D1C Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
+08007D48 Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
 080097B0 SaveWriteBlocks                 ; (buf, size, first 8-byte block) via EEPROMWrite1_check
 08009828 SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
+08009C4C GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
+0800BE30 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
+0800BE78 AnimBank_IsLoaded               
+0800BEB8 AnimBank_Load                   ; load if not already in gLoadedAnimBanks
+0800D25C Sprite_SetAnimKeepTime          ; (sprite, anim script, speed): switch animation at the current time position
+0800D2E8 Sprite_SetAnim                  ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
+0800D494 GetGameFlag                     ; (n): bit n of the progress flag array at gGameState + 0xBA
 080106F0 LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 08014E40 IsVramAddress                   
 08015750 ResetBlendRegs                  ; BLDCNT/BLDALPHA/BLDY = 0
@@ -383,6 +399,12 @@
 080A33BC NpcWrinkly216_Update            ; class 216 [emu]
 080A33CC NpcWrinkly216_Destroy           ; class 216 [emu]
 080A417C EnterFrontend                   ; game mode 0: title, menus, name entry, pause/inventory, Brothers Bear huts/shops [emulator]
+080A6324 Motion_Apply                    ; position += velocity (+0x2C/+0x2E) scaled by +0x34 (x/256)
+080A67E4 Motion_SetVelX                  ; current (+0x2C) and target (+0x28) x velocity
+080A67EC Motion_SetVelY                  ; current (+0x2E) and target (+0x2A) y velocity
+080A67F4 Motion_SetTargetVelX            ; +0x28
+080A67F8 Motion_SetTargetVelY            ; +0x2A
+080A67FC Motion_SetAccel                 ; +0x24 / +0x26
 080A6EAC GameLoop                        ; per-frame updates, then dispatch on gNextGameMode (0-13)
 080A806C EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
 080ACE10 EnterGameMode3                  
@@ -441,6 +463,7 @@
 080E4F28 gEepromType64K                  ; data. EEPROM_V124 descriptor, 8 KiB
 080E5050 gResourceDirectory              ; data. 10 x u32 offsets into the resource archive
 080E5078 gResourceArchive                ; data. archive base (see GetResource)
+086F201C gSineTable                      ; data. s16 sine table used by Sin/Cos
 086F57F8 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
 086FA2F0 gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
 086FA988 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}

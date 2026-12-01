@@ -56,7 +56,7 @@ sub_080A0064:
 	push {r4, lr}
 	movs r4, #0
 	movs r0, #0x21
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A007E
 	movs r0, #9
@@ -101,7 +101,7 @@ _080A00B4:
 	cmp r1, r0
 	bgt _080A00DE
 	movs r0, #0x64
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A00D4
 	movs r0, #3
@@ -116,7 +116,7 @@ _080A00D4:
 	b _080A00EC
 _080A00DE:
 	movs r0, #0x12
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A00EA
 	movs r0, #1
@@ -468,7 +468,7 @@ _080A039A:
 	movs r1, #0
 	str r1, [r0]
 	movs r0, #0x4c
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A03E6
 	movs r0, #0x8d
@@ -497,15 +497,15 @@ _080A039A:
 	bl sub_0801B1A0
 _080A03E6:
 	movs r0, #0x7a
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A0400
 	movs r0, #0x7a
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A0400
 	movs r0, #0x7a
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A0400:
 	adds r4, r5, #0
 	adds r4, #0x4c
@@ -647,7 +647,7 @@ _080A0530:
 	cmp r4, #0
 	beq _080A0550
 	movs r0, #0x2b
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0542
 	movs r0, #0xaf
@@ -668,7 +668,7 @@ _080A0550:
 _080A055C:
 	bl sub_080A9FEC
 	adds r0, #0x5c
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0570
 	movs r0, #2
@@ -734,7 +734,7 @@ _080A05D2:
 	adds r7, r4, #0
 	adds r7, #0x5c
 	adds r0, r7, #0
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A0606
 	movs r6, #2
@@ -771,7 +771,7 @@ _080A061C:
 	cmp r4, #0
 	beq _080A063C
 	movs r0, #0x2c
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A062E
 	movs r0, #0xb4
@@ -851,7 +851,7 @@ _080A06B8:
 	bl sub_080A26D0
 	str r0, [r5, #0x10]
 	movs r0, #0x4c
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A0730
 	movs r0, #8
@@ -892,7 +892,7 @@ _080A0714:
 	cmp r4, #0
 	beq _080A0734
 	movs r0, #0x4c
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0728
 	movs r0, #0xe2
@@ -1169,7 +1169,7 @@ _080A0930:
 	.word 0x03000440
 _080A0934:
 	movs r0, #0
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0940
 	movs r0, #1
@@ -1182,157 +1182,157 @@ _080A0942:
 	bl sub_080A2634
 	str r0, [r5, #0x10]
 	movs r0, #0xa4
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A0968
 	movs r0, #0xa4
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A0968
 	movs r0, #0xa4
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A0968:
 	movs r0, #0x77
-	bl sub_0800BE38
+	bl AnimBank_Load
 	ldr r4, _080A0AEC @ =0x0000018B
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A098A
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A098A
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A098A:
 	movs r4, #0xc6
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A09A8
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A09A8
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A09A8:
 	ldr r4, _080A0AF0 @ =0x0000018D
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A09C4
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A09C4
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A09C4:
 	movs r4, #0xc7
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A09E2
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A09E2
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A09E2:
 	ldr r4, _080A0AF4 @ =0x0000018F
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A09FE
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A09FE
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A09FE:
 	movs r4, #0xc8
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A0A1C
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A0A1C
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A0A1C:
 	ldr r4, _080A0AF8 @ =0x00000191
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A0A38
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A0A38
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A0A38:
 	movs r4, #0xc9
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A0A56
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A0A56
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A0A56:
 	ldr r4, _080A0AFC @ =0x00000193
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A0A72
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A0A72
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A0A72:
 	movs r4, #0xca
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A0A90
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A0A90
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A0A90:
 	ldr r4, _080A0B00 @ =0x00000195
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A0AAC
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A0AAC
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A0AAC:
 	movs r0, #0x49
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A0ADA
 	movs r0, #0x8d
@@ -1499,7 +1499,7 @@ _080A0C28:
 	.word 0x03000440
 _080A0C2C:
 	movs r0, #3
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0C40
 	ldr r4, _080A0C3C @ =0x087115BC
@@ -1509,7 +1509,7 @@ _080A0C3C:
 	.word 0x087115BC
 _080A0C40:
 	movs r0, #1
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0C8A
 	bl sub_0803530C
@@ -1521,7 +1521,7 @@ _080A0C40:
 	b _080A0D4C
 _080A0C5C:
 	movs r0, #7
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0C80
 	ldr r4, _080A0C7C @ =0x087115BC
@@ -1543,11 +1543,11 @@ _080A0C80:
 	b _080A0D4C
 _080A0C8A:
 	movs r0, #0x30
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0CB0
 	movs r0, #4
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A0CB0
 	movs r4, #0x91
@@ -1559,19 +1559,19 @@ _080A0C8A:
 	b _080A0D4C
 _080A0CB0:
 	movs r0, #0x31
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0CF0
 	movs r0, #0x32
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0CF0
 	movs r0, #5
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0CD8
 	movs r0, #6
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A0CF0
 _080A0CD8:
@@ -1587,33 +1587,33 @@ _080A0CD8:
 	b _080A0D4C
 _080A0CF0:
 	movs r0, #0x31
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0D04
 	movs r0, #5
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0D18
 _080A0D04:
 	movs r0, #0x32
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0D3C
 	movs r0, #6
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A0D3C
 _080A0D18:
 	movs r4, #0x92
 	movs r0, #0x31
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0D2A
 	movs r0, #5
 	bl sub_0800D430
 _080A0D2A:
 	movs r0, #0x32
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A0D4C
 	movs r0, #6
@@ -1729,7 +1729,7 @@ _080A0DFA:
 	bl sub_080AAFF8
 _080A0E12:
 	movs r0, #2
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A0E1E
 	b sub_080A131C
@@ -1828,7 +1828,7 @@ _080A0EC8:
 	cmp r0, #0
 	bne _080A0EDE
 	movs r0, #2
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A0EE8
 _080A0EDE:
@@ -2320,7 +2320,7 @@ _080A1284:
 	cmp r0, #0
 	beq _080A1318
 	movs r0, #0x49
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A1318
 	movs r0, #0x19
@@ -2494,7 +2494,7 @@ sub_080A13EC:
 	adds r0, r4, #0
 	bl sub_080A2F58
 	movs r0, #2
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A1418
 	ldr r1, _080A1414 @ =0x08711600
@@ -2516,7 +2516,7 @@ _080A1420:
 	adds r0, r4, #0
 	bl sub_080A3248
 	movs r0, #8
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A1454
 	movs r0, #0xdd
@@ -2541,14 +2541,14 @@ _080A1454:
 	bl sub_0800C438
 _080A1464:
 	movs r0, #2
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A14AC
 	ldr r1, _080A1498 @ =0x0871163C
 	adds r0, r4, #0
 	bl sub_080A3248
 	movs r0, #0xa
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A149C
 	movs r0, #0xdd
@@ -2572,14 +2572,14 @@ _080A149C:
 	bl sub_0800C438
 _080A14AC:
 	movs r0, #1
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A14F4
 	ldr r1, _080A14E0 @ =0x08711650
 	adds r0, r4, #0
 	bl sub_080A3248
 	movs r0, #9
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A14E4
 	movs r0, #0xdd
@@ -2603,14 +2603,14 @@ _080A14E4:
 	bl sub_0800C438
 _080A14F4:
 	movs r0, #3
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A153C
 	ldr r1, _080A1528 @ =0x08711664
 	adds r0, r4, #0
 	bl sub_080A3248
 	movs r0, #0xb
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A152C
 	movs r0, #0xdd
@@ -2736,19 +2736,19 @@ _080A15F0:
 sub_080A15F4:
 	push {lr}
 	movs r0, #8
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A1622
 	movs r0, #9
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A1622
 	movs r0, #0xa
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A1622
 	movs r0, #0xb
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A1622
 	movs r0, #1
@@ -2858,7 +2858,7 @@ _080A16BE:
 _080A16C2:
 	movs r0, #3
 _080A16C4:
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A16D0
 	movs r0, #1
@@ -2983,7 +2983,7 @@ _080A17A6:
 	movs r1, #0
 	str r1, [r0]
 	movs r0, #0x4d
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A17EE
 	movs r0, #0x8d
@@ -3011,15 +3011,15 @@ _080A17A6:
 _080A17EE:
 	ldr r4, _080A1880 @ =0x000001A3
 	adds r0, r4, #0
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A180A
 	adds r0, r4, #0
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A180A
 	adds r0, r4, #0
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A180A:
 	ldr r0, _080A1880 @ =0x000001A3
 	bl sub_08009EA0
@@ -3152,7 +3152,7 @@ _080A192C:
 	b _080A1B3A
 _080A1932:
 	movs r0, #0x2d
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A1954
 	ldr r4, _080A1950 @ =0x08711704
@@ -3282,7 +3282,7 @@ _080A1A2C:
 	cmp r4, #0
 	beq _080A1A4C
 	movs r0, #0x2e
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A1A3E
 	movs r0, #0x40
@@ -3327,7 +3327,7 @@ _080A1A78:
 	bl sub_080A1D2C
 	str r0, [r5, #0x10]
 	movs r0, #0x4d
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A1A9E
 	movs r0, #7
@@ -4100,25 +4100,25 @@ sub_080A2054:
 	b _080A20D8
 _080A206E:
 	movs r0, #1
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A20D8
 	movs r0, #0x31
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A20AC
 	movs r0, #0x32
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A20A2
 	b _080A20AC
 _080A208E:
 	movs r0, #2
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A20D8
 	movs r0, #0x30
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A20AC
 _080A20A2:
@@ -4135,7 +4135,7 @@ _080A20AC:
 	b _080A20D8
 _080A20BA:
 	movs r0, #3
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A20D8
 	bl sub_0803530C
@@ -4175,7 +4175,7 @@ _080A20FE:
 _080A2102:
 	movs r0, #3
 _080A2104:
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A2116
 	ldr r0, [r4, #0x10]
@@ -4230,7 +4230,7 @@ sub_080A2154:
 	bl AllocA
 	adds r6, r0, #0
 	movs r0, #0x69
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A217A
 	bl sub_0801B058
@@ -4250,7 +4250,7 @@ _080A217A:
 _080A2186:
 	adds r0, r5, #0
 	adds r0, #0x3a
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A21CE
 	movs r0, #0xf0
@@ -4318,7 +4318,7 @@ _080A220A:
 	cmp r2, #0
 	beq _080A2252
 	movs r0, #0x2a
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A2230
 	ldr r4, _080A222C @ =0x08711830
@@ -5770,7 +5770,7 @@ _080A2E1C:
 	thumb_func_start NpcSwanky_Update
 NpcSwanky_Update:
 	push {lr}
-	bl sub_08006EFC
+	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0xA2E2A, 0x2
@@ -5797,7 +5797,7 @@ _080A2E46:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _080A2E68 @ =0x087119FC
 	movs r2, #0x28
-	bl sub_0800D268
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _080A2E74
 	movs r0, #0x64
@@ -5842,7 +5842,7 @@ _080A2E96:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _080A2EB8 @ =0x087119C0
 	movs r2, #0x28
-	bl sub_0800D268
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _080A2EC4
 	movs r0, #0x64
@@ -5887,7 +5887,7 @@ _080A2EE6:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _080A2F08 @ =0x0871199C
 	movs r2, #0x28
-	bl sub_0800D268
+	bl Sprite_SetAnim
 	cmp r0, #0
 	beq _080A2F14
 	movs r0, #0x64
@@ -9152,7 +9152,7 @@ sub_080A4748:
 	ldr r7, _080A480C @ =0x00002A8C
 	adds r3, r0, r7
 	movs r4, #0
-	ldr r6, _080A4810 @ =0x087099C8
+	ldr r6, _080A4810 @ =gSineTable
 	lsls r2, r1, #0x18
 	movs r5, #0x80
 	lsls r5, r5, #0x14
@@ -9238,7 +9238,7 @@ _080A4808:
 _080A480C:
 	.word 0x00002A8C
 _080A4810:
-	.word 0x087099C8
+	.word gSineTable
 
 	thumb_func_start sub_080A4814
 sub_080A4814:
@@ -10092,19 +10092,19 @@ _080A4E5C:
 	cmp r5, #0x2d
 	ble _080A4E50
 	movs r0, #2
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A4E6E
 	adds r6, #6
 _080A4E6E:
 	movs r0, #1
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A4E7A
 	adds r6, #6
 _080A4E7A:
 	movs r0, #3
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A4E86
 	adds r6, #6
@@ -10112,13 +10112,13 @@ _080A4E86:
 	bl sub_0801B034
 	adds r6, r6, r0
 	movs r0, #0x4f
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A4E98
 	adds r6, #0xa
 _080A4E98:
 	movs r0, #0x69
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A4EBA
 	ldr r0, _080A4EC4 @ =0x03000440
@@ -12300,8 +12300,8 @@ _080A5F02:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A5F08
-sub_080A5F08:
+	thumb_func_start Motion_Apply
+Motion_Apply:
 	push {r4, r5, r6, lr}
 	adds r4, r2, #0
 	movs r2, #0x2c
@@ -12857,32 +12857,32 @@ sub_080A63C4:
 	strh r1, [r0, #0x32]
 	bx lr
 
-	thumb_func_start sub_080A63C8
-sub_080A63C8:
+	thumb_func_start Motion_SetVelX
+Motion_SetVelX:
 	strh r1, [r0, #0x2c]
 	strh r1, [r0, #0x28]
 	bx lr
 	.incbin "baserom_eu.gba", 0xA63CE, 0x2
 
-	thumb_func_start sub_080A63D0
-sub_080A63D0:
+	thumb_func_start Motion_SetVelY
+Motion_SetVelY:
 	strh r1, [r0, #0x2e]
 	strh r1, [r0, #0x2a]
 	bx lr
 	.incbin "baserom_eu.gba", 0xA63D6, 0x2
 
-	thumb_func_start sub_080A63D8
-sub_080A63D8:
+	thumb_func_start Motion_SetTargetVelX
+Motion_SetTargetVelX:
 	strh r1, [r0, #0x28]
 	bx lr
 
-	thumb_func_start sub_080A63DC
-sub_080A63DC:
+	thumb_func_start Motion_SetTargetVelY
+Motion_SetTargetVelY:
 	strh r1, [r0, #0x2a]
 	bx lr
 
-	thumb_func_start sub_080A63E0
-sub_080A63E0:
+	thumb_func_start Motion_SetAccel
+Motion_SetAccel:
 	strh r1, [r0, #0x24]
 	strh r2, [r0, #0x26]
 	bx lr
@@ -13300,7 +13300,7 @@ _080A6818:
 	ldrsh r0, [r1, r2]
 	cmp r0, r7
 	beq _080A6862
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A6862
 	movs r0, #2
@@ -13311,7 +13311,7 @@ _080A6818:
 	adds r0, r0, r6
 	movs r1, #4
 	ldrsh r0, [r0, r1]
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A6862
 	movs r2, #2
@@ -13322,7 +13322,7 @@ _080A6818:
 	adds r1, r1, r6
 	movs r2, #4
 	ldrsh r0, [r1, r2]
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A6862:
 	adds r0, r4, #0
@@ -13345,15 +13345,15 @@ _080A686E:
 	beq _080A68A8
 _080A688C:
 	movs r0, #0x97
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A68A8
 	movs r0, #0x97
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A68A8
 	movs r0, #0x97
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A68A8:
 	movs r0, #0xa7
@@ -13361,27 +13361,27 @@ _080A68A8:
 	cmp r0, #0
 	beq _080A68EA
 	movs r0, #0x94
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A68CE
 	movs r0, #0x94
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A68CE
 	movs r0, #0x94
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A68CE:
 	movs r0, #0x95
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A68EA
 	movs r0, #0x95
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A68EA
 	movs r0, #0x95
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A68EA:
 	movs r0, #0xb3
@@ -13389,15 +13389,15 @@ _080A68EA:
 	cmp r0, #0
 	beq _080A6910
 	movs r0, #0x79
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A6910
 	movs r0, #0x79
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A6910
 	movs r0, #0x79
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A6910:
 	movs r0, #0x6b
@@ -13405,30 +13405,30 @@ _080A6910:
 	cmp r0, #0
 	beq _080A6934
 	movs r0, #0x83
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A6934
 	movs r0, #0x83
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A6934
 	movs r0, #0x83
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A6934:
 	movs r0, #0xb9
 	bl sub_080A6A64
 	cmp r0, #0
 	beq _080A695A
 	movs r0, #0xf5
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A695A
 	movs r0, #0xf5
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A695A
 	movs r0, #0xf5
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A695A:
 	movs r0, #0xca
@@ -13436,39 +13436,39 @@ _080A695A:
 	cmp r0, #0
 	beq _080A69B8
 	movs r0, #0xe2
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A6980
 	movs r0, #0xe2
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A6980
 	movs r0, #0xe2
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A6980:
 	movs r0, #0xe4
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A699C
 	movs r0, #0xe4
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A699C
 	movs r0, #0xe4
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A699C:
 	movs r0, #0xe3
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A69B8
 	movs r0, #0xe3
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A69B8
 	movs r0, #0xe3
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A69B8:
 	movs r0, #0xf4
@@ -13476,39 +13476,39 @@ _080A69B8:
 	cmp r0, #0
 	beq _080A6A16
 	movs r0, #0xde
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A69DE
 	movs r0, #0xde
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A69DE
 	movs r0, #0xde
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A69DE:
 	movs r0, #0xdf
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A69FA
 	movs r0, #0xdf
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A69FA
 	movs r0, #0xdf
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A69FA:
 	movs r0, #0x89
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A6A16
 	movs r0, #0x89
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A6A16
 	movs r0, #0x89
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A6A16:
 	movs r0, #0xa2
@@ -13516,27 +13516,27 @@ _080A6A16:
 	cmp r0, #0
 	beq _080A6A58
 	movs r0, #0x7f
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A6A3C
 	movs r0, #0x7f
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A6A3C
 	movs r0, #0x7f
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A6A3C:
 	movs r0, #0x92
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A6A58
 	movs r0, #0x92
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A6A58
 	movs r0, #0x92
-	bl sub_0800BE38
+	bl AnimBank_Load
 	adds r5, #1
 _080A6A58:
 	adds r0, r5, #0
@@ -14883,7 +14883,7 @@ _080A7470:
 	ands r0, r1
 	strh r0, [r6, #6]
 	movs r0, #0x72
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A7522
 	ldrh r0, [r6, #6]
@@ -14892,7 +14892,7 @@ _080A7470:
 	strh r0, [r6, #6]
 _080A7522:
 	movs r0, #0x73
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080A7534
 	ldrh r0, [r6, #6]
@@ -18613,15 +18613,15 @@ sub_080A9230:
 	cmp r0, #0
 	beq _080A926C
 	movs r0, #0xd6
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A9286
 	movs r0, #0xd6
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A9286
 	movs r0, #0xd6
-	bl sub_0800BE38
+	bl AnimBank_Load
 	b _080A9286
 	.incbin "baserom_eu.gba", 0xA9262, 0x2
 _080A9264:
@@ -18630,15 +18630,15 @@ _080A9268:
 	.word gCurrentRoom
 _080A926C:
 	movs r0, #0xd7
-	bl sub_0800BDB0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A9286
 	movs r0, #0xd7
-	bl sub_0800BDF8
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A9286
 	movs r0, #0xd7
-	bl sub_0800BE38
+	bl AnimBank_Load
 _080A9286:
 	ldr r0, _080A92A4 @ =gCurrentRoom
 	movs r1, #0
@@ -19678,7 +19678,7 @@ _080A9A60:
 	ldr r1, [r1, #0x3c]
 	movs r2, #0x7f
 	movs r3, #0x8c
-	bl sub_08009BCC
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	ldr r0, [r5]
 	ldr r0, [r0, #0x4c]
@@ -23307,7 +23307,7 @@ _080AB628:
 	adds r1, r4, #0
 	bl sub_0800EDB4
 	movs r0, #3
-	bl sub_0800D414
+	bl GetGameFlag
 	cmp r0, #0
 	beq _080AB666
 	movs r4, #0

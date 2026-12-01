@@ -74,6 +74,7 @@
 08004B44 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
 08004B54 HeapAlloc                       
 08004E14 Free                            
+08005688 ApproxDistance                  ; octagonal |dx|,|dy| approximation
 080057B0 Room_LoadType7                  ; record +0x0E -> type 7 (world-map data)
 08006280 CollectGridCellsInBox           ; appends grid cells covered by a box to a list. NO bounds check
 0800631C CellList_Query0                 ; 0x104-byte stack list = 64 cells: overflows in Poisonous Pipeline
@@ -91,6 +92,7 @@
 08006C8C DrawAllActors                   
 08006CAC DestroyAllActors                
 08006CCC Actor_Update                    ; flag 0x800 while class +0x10 (update) runs; deferred destroy (0x1000); returns actor->next
+08006D1C Actor_CommitState               ; if the state routine (+0x5C) changed: +0x58 = new state, flag 0x400 ("state entered")
 08006D4C Actor_Draw                      ; 24.8 fixed-point world position -> screen
 08006DA8 Actor_Spawn                     ; (class, x, y): Actor_Alloc + class +0x0C (init) + Actor_IsValid
 08006DE4 Actor_Alloc                     
@@ -101,6 +103,22 @@
 08006F68 Actor_IsValidWithId             ; (actor, id at +0x0C)
 08006F88 FindActorByClass                
 08006FB0 FindNextActorByClass            
+08007264 List_PushFront                  
+0800736C CollisionNode_Init              ; (actor, node = actor+0x80, hitbox)
+08007390 CollisionNode_Register          ; (node, group) -> linked into gCollisionList
+08007420 CollisionNode_Unregister        
+08007620 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
+08007AB0 Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
+08007ADC Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
+08009444 SaveWriteBlocks                 ; (buf, size, first 8-byte block) via EEPROMWrite1_check
+080094BC SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
+080098E0 GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
+0800BAF0 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
+0800BB38 AnimBank_IsLoaded               
+0800BB78 AnimBank_Load                   ; load if not already in gLoadedAnimBanks
+0800CF1C Sprite_SetAnimKeepTime          ; (sprite, anim script, speed): switch animation at the current time position
+0800CFA8 Sprite_SetAnim                  ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
+0800D154 GetGameFlag                     ; (n): bit n of the progress flag array at gGameState + 0xBA
 0800FCFC LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 08014428 IsVramAddress                   
 08014D2C ResetBlendRegs                  ; BLDCNT/BLDALPHA/BLDY = 0
@@ -277,6 +295,8 @@
 08074934 Buzz78_Init                     ; class 78 [emu]
 080749A0 Buzz79_Init                     ; class 79 [emu]
 0808A118 EnterWorldMapRoom               ; sets 0x0300031C, LoadBackground, loaders above
+0808A2D0 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
+0808DD0C EnterGameMode6                  ; Cobra Track rooms are redirected here (Funky minigames?); crashes when forced from the map
 08091524 EnterSwankysDash                ; game mode 7 [emulator]
 08092BC0 EnterCrankysDojo                ; game mode 8 [emulator]
 08094140 EnterBananaBirdCave             ; game mode 9: secret cave crystal game [emulator]
@@ -338,7 +358,15 @@
 0809C2F8 NpcWrinkly216_Update            ; class 216 [emu]
 0809C308 NpcWrinkly216_Destroy           ; class 216 [emu]
 0809D088 EnterFrontend                   ; game mode 0: title, menus, name entry, pause/inventory, Brothers Bear huts/shops [emulator]
+0809EF80 Motion_Apply                    ; position += velocity (+0x2C/+0x2E) scaled by +0x34 (x/256)
+0809F440 Motion_SetVelX                  ; current (+0x2C) and target (+0x28) x velocity
+0809F448 Motion_SetVelY                  ; current (+0x2E) and target (+0x2A) y velocity
+0809F450 Motion_SetTargetVelX            ; +0x28
+0809F454 Motion_SetTargetVelY            ; +0x2A
+0809F458 Motion_SetAccel                 ; +0x24 / +0x26
+0809FB08 GameLoop                        ; per-frame updates, then dispatch on gNextGameMode (0-13)
 080A0B48 EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
+080A5490 EnterGameMode3                  ; loads the room in 0x030003BC (shows SPRITE GRID when it is 0) [emulator]
 080A771C SndArm_StartChannel             ; arm. copied to IWRAM 0x03002A20; sets volume(+3), pitch(+0x24), state 0x11
 080A909E Snd_UpdateTimedSfx              ; counts down per-channel timers (state 0x11)
 080A90C8 Snd_AllocSfxChannel             ; channel table 0x03003C60, 0x28 bytes/channel; state 0x10 free, 0x12 reusable
@@ -383,6 +411,7 @@
 080E1AF4 gEepromType64K                  ; data. EEPROM_V124 descriptor, 8 KiB
 080E1E38 gResourceDirectory              ; data. 10 x u32 offsets into the resource archive
 080E1E60 gResourceArchive                ; data. archive base (see GetResource)
+087286A4 gSineTable                      ; data. s16 sine table used by Sin/Cos
 0872BC24 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
 08730568 gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
 08730BE4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}

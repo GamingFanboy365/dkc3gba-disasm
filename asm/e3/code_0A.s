@@ -2735,7 +2735,7 @@ _080A159E:
 sub_080A161C:
 	push {r4, r5, lr}
 	movs r0, #0x65
-	bl sub_0800D154
+	bl GetGameFlag
 	cmp r0, #0
 	bne _080A1650
 	ldr r4, _080A164C @ =0x03000550
@@ -3974,15 +3974,15 @@ sub_080A1F38:
 	cmp r0, #0
 	beq _080A1F74
 	movs r0, #0xdf
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A1F8E
 	movs r0, #0xdf
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A1F8E
 	movs r0, #0xdf
-	bl sub_0800BB78
+	bl AnimBank_Load
 	b _080A1F8E
 	.incbin "baserom_e3.gba", 0xA1F6A, 0x2
 _080A1F6C:
@@ -3991,15 +3991,15 @@ _080A1F70:
 	.word gCurrentRoom
 _080A1F74:
 	movs r0, #0xe1
-	bl sub_0800BAF0
+	bl AnimBank_NeedsLoading
 	cmp r0, #0
 	beq _080A1F8E
 	movs r0, #0xe1
-	bl sub_0800BB38
+	bl AnimBank_IsLoaded
 	cmp r0, #0
 	bne _080A1F8E
 	movs r0, #0xe1
-	bl sub_0800BB78
+	bl AnimBank_Load
 _080A1F8E:
 	ldr r0, _080A1FA4 @ =0x03000544
 	ldr r1, [r0]
@@ -4924,7 +4924,7 @@ _080A2684:
 	ldr r1, [r1, #0x3c]
 	movs r2, #0x7f
 	movs r3, #0x8c
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	ldr r0, [r5]
 	ldr r0, [r0, #0x4c]
@@ -4994,7 +4994,7 @@ sub_080A2780:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -5036,7 +5036,7 @@ sub_080A27D4:
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
 	movs r3, #0xf0
-	bl sub_080098E0
+	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -11011,8 +11011,8 @@ sub_080A5484:
 _080A548C:
 	.word 0x0300134C
 
-	thumb_func_start sub_080A5490
-sub_080A5490:
+	thumb_func_start EnterGameMode3
+EnterGameMode3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
