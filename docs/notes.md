@@ -552,6 +552,37 @@ Side findings from running the prototype:
   * **Corrections from emulator checks:** class 184 is the "No Nibbla" sign, not the friendly Nibbla. The Nid is
     123/124, not 52 (52 is still unidentified).
 
+## Camera
+
+`gCamera` (US/EU/JP `0x030006A0`, prototype `0x030003E0`), positions in 24.8:
+
+| offset | field |
+|--------|-------|
+| `+0x00`/`+0x04` | current top-left (what the BG scroll uses) |
+| `+0x08`/`+0x0C` | previous frame's position |
+| `+0x18`/`+0x1C` | framing target (from the target object at `+0x38`, or `gPlayerData` in style 8) |
+| `+0x20`/`+0x24` | target top-left after centring and clamping to the `gBackground` size (`+0xC`/`+0x10`) |
+| `+0x28`/`+0x2C` | extra offset in pixels (`Camera_SetOffset`) |
+| `+0x30` | mode (`Camera_SetMode`): 0 off, 1-3 follow, 4 scripted |
+| `+0x34` | style (`Camera_SetStyle`): changes the margins and look-ahead. For example, 9/10 widen the dead zone, 0xB shifts by ±0x28 with the facing direction (actor `+0x10` bit 0) |
+| `+0x44` | tracking (`Camera_SetTracking`): 1 = jump to the target, otherwise ease towards it (`sub_08000B80`) |
+
+* The target is placed 120 px from the left and 0x50 px from the top (0x62 in mode 3).
+* `Camera_Init(mode)` snaps once and then switches to easing.
+* Lead Kong pointers: `gPlayerActor` / `gPlayerData` (US `0x03000834` / `0x0300085C`; prototype `0x030008C4` /
+  `0x030008EC`). The player block is 0x428 bytes, allocated by `PlayerKong1_Init`.
+* The prototype's player block layout differs: the camera reads `+0xA4` where retail reads `+0xB0`.
+
+## Hut dialogue
+
+* `Hut_SayText(id)` = `Text_GetWithKongName(id)`, then `Hut_Say`.
+  * `Text_GetWithKongName` replaces the `XXXXX` token (text 423) with "Dixie", "Kiddy" or "Kongs" (424-426).
+  * It uses gGameState `+0x1B` (both Kongs) and `+0x14` (lead Kong; 1 = Dixie).
+  * The prototype has these strings at 419-422.
+* `Hut_Say` finds the hut's NPC actor (`Hut_GetNpcActor`: class from the table at `0x086F3D04`, indexed by the
+  screen data `+0xC`) and its per-class speech anchor (`Hut_GetNpcSpeechPos`). It then opens a `DialogBox_Create`
+  box, which fades in with BLDALPHA. `DialogBox_Update` runs its open / wait-for-keys / close states.
+
 ## Frontend screens (game mode 0)
 
 `EnterFrontend` runs every menu-like screen from one table, `gFrontendScreens` (US `0x080E213C`, EU `0x080E3304`,

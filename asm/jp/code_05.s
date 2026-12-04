@@ -132,7 +132,7 @@ _080500F4:
 _080500F8:
 	.word 0x086F28CC
 _080500FC:
-	ldr r0, _08050130 @ =0x030002DC
+	ldr r0, _08050130 @ =gBackground
 	ldr r0, [r0]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -159,7 +159,7 @@ _0805012C:
 	ldr r2, _0805013C @ =0x0804F27D
 	b _0805022E
 _08050130:
-	.word 0x030002DC
+	.word gBackground
 _08050134:
 	.word 0x01000080
 _08050138:
@@ -216,7 +216,7 @@ _0805018C:
 	bgt _080501A0
 	movs r1, #0
 	ldrsh r0, [r2, r1]
-	bl sub_080004B8
+	bl Camera_SetStyle
 _080501A0:
 	ldrh r1, [r4]
 	movs r2, #1
@@ -1502,7 +1502,7 @@ _08050B28:
 	mov r1, r8
 	bl CallViaR2
 	movs r4, #0
-	ldr r0, _08050B98 @ =0x030002DC
+	ldr r0, _08050B98 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -1513,7 +1513,7 @@ _08050B28:
 	bl sub_08021A4C
 	cmp r0, #0
 	bne _08050B7C
-	ldr r0, _08050B9C @ =0x03000834
+	ldr r0, _08050B9C @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r0]
 	ldr r0, [r5]
@@ -1538,9 +1538,9 @@ _08050B90:
 _08050B94:
 	.word sub_0804EC00+1
 _08050B98:
-	.word 0x030002DC
+	.word gBackground
 _08050B9C:
-	.word 0x03000834
+	.word gPlayerActor
 _08050BA0:
 	cmp r0, #0x12
 	beq _08050BF4
@@ -1818,7 +1818,7 @@ _08050D9A:
 	bgt _08050DAE
 	movs r1, #0
 	ldrsh r0, [r2, r1]
-	bl sub_080004B8
+	bl Camera_SetStyle
 _08050DAE:
 	ldrh r1, [r7]
 	movs r2, #1
@@ -2428,7 +2428,7 @@ _08051246:
 	cmp r1, r0
 	bgt _08051258
 	movs r0, #2
-	bl sub_080004B8
+	bl Camera_SetStyle
 _08051258:
 	adds r0, r5, #0
 	adds r0, #0xec
@@ -2579,13 +2579,13 @@ _0805136C:
 	ands r0, r1
 	cmp r0, #0
 	beq _080513C8
-	ldr r0, _080513AC @ =0x03000834
+	ldr r0, _080513AC @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	movs r2, #0xc0
 	lsls r2, r2, #4
 	adds r0, r0, r2
-	ldr r1, _080513B0 @ =0x0300085C
+	ldr r1, _080513B0 @ =gPlayerData
 	ldr r1, [r1]
 	movs r2, #0xd6
 	lsls r2, r2, #2
@@ -2604,9 +2604,9 @@ _0805136C:
 	b _0805140E
 	.incbin "baserom_jp.gba", 0x513AA, 0x2
 _080513AC:
-	.word 0x03000834
+	.word gPlayerActor
 _080513B0:
-	.word 0x0300085C
+	.word gPlayerData
 _080513B4:
 	.word sub_0804B0D4+1
 _080513B8:
@@ -2685,7 +2685,7 @@ _08051432:
 	movs r0, #0x24
 	str r0, [r1]
 	movs r0, #0xb
-	bl sub_080004B8
+	bl Camera_SetStyle
 	bl sub_080425D0
 	adds r0, r4, #0
 	movs r1, #0x16
@@ -3501,7 +3501,7 @@ sub_08051A58:
 	movs r1, #0x80
 	lsls r1, r1, #4
 	adds r0, r0, r1
-	ldr r1, _08051AA8 @ =0x0300085C
+	ldr r1, _08051AA8 @ =gPlayerData
 	ldr r1, [r1]
 	movs r2, #0xd6
 	lsls r2, r2, #2
@@ -3536,7 +3536,7 @@ _08051AA0:
 	bx r0
 	.incbin "baserom_jp.gba", 0x51AA6, 0x2
 _08051AA8:
-	.word 0x0300085C
+	.word gPlayerData
 _08051AAC:
 	.word 0x0000FFBF
 
@@ -5440,7 +5440,7 @@ _08052894:
 	bgt _080528A8
 	movs r1, #0
 	ldrsh r0, [r2, r1]
-	bl sub_080004B8
+	bl Camera_SetStyle
 _080528A8:
 	ldrh r1, [r6]
 	movs r2, #1
@@ -5650,7 +5650,7 @@ _08052A34:
 	cmp r1, r0
 	bgt _08052A46
 	movs r0, #2
-	bl sub_080004B8
+	bl Camera_SetStyle
 _08052A46:
 	adds r0, r4, #0
 	adds r0, #0xec
@@ -6239,7 +6239,7 @@ _08052EAE:
 	bl sub_08007834
 	movs r0, #0
 	movs r1, #0x10
-	bl sub_08000504
+	bl Camera_SetOffset
 	ldrh r2, [r4]
 	movs r0, #0x20
 	ands r0, r2
@@ -6517,7 +6517,7 @@ _080530AC:
 _080530BE:
 	movs r0, #0
 	movs r1, #0x10
-	bl sub_08000504
+	bl Camera_SetOffset
 	bl sub_0805DF58
 	adds r0, r5, #0
 	movs r1, #0x23
@@ -6628,7 +6628,7 @@ sub_08053178:
 	ldr r0, [r4, #0x68]
 	cmp r0, #0
 	bne _080531BC
-	ldr r0, _080531EC @ =0x0300085C
+	ldr r0, _080531EC @ =gPlayerData
 	ldr r0, [r0]
 	movs r2, #0xd6
 	lsls r2, r2, #1
@@ -6638,7 +6638,7 @@ sub_08053178:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl sub_080632CC
-	ldr r0, _080531F0 @ =0x030002DC
+	ldr r0, _080531F0 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -6675,9 +6675,9 @@ _080531BC:
 	mov pc, r0
 	.incbin "baserom_jp.gba", 0x531EA, 0x2
 _080531EC:
-	.word 0x0300085C
+	.word gPlayerData
 _080531F0:
-	.word 0x030002DC
+	.word gBackground
 _080531F4:
 	.word 0x080531F8
 	.word _0805320C
@@ -7696,7 +7696,7 @@ _0805395C:
 	adds r1, r7, #0
 	bl CallViaR4
 	movs r4, #0
-	ldr r0, _080539C8 @ =0x030002DC
+	ldr r0, _080539C8 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -7707,7 +7707,7 @@ _0805395C:
 	bl sub_08021A4C
 	cmp r0, #0
 	bne _080539A4
-	ldr r0, _080539CC @ =0x03000834
+	ldr r0, _080539CC @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r0]
 	ldr r0, [r5]
@@ -7736,9 +7736,9 @@ _080539C0:
 _080539C4:
 	.word sub_0804A79C+1
 _080539C8:
-	.word 0x030002DC
+	.word gBackground
 _080539CC:
-	.word 0x03000834
+	.word gPlayerActor
 _080539D0:
 	cmp r0, #0x12
 	beq _08053A40
@@ -8482,7 +8482,7 @@ _08053F26:
 	bgt _08053F3A
 	movs r1, #0
 	ldrsh r0, [r2, r1]
-	bl sub_080004B8
+	bl Camera_SetStyle
 _08053F3A:
 	ldrh r1, [r4]
 	movs r2, #1
@@ -9378,7 +9378,7 @@ sub_080545E0:
 	ldr r0, [r4, #0x68]
 	cmp r0, #0
 	bne _0805467E
-	ldr r6, _08054638 @ =0x030002DC
+	ldr r6, _08054638 @ =gBackground
 	ldr r0, [r6]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -9414,7 +9414,7 @@ _08054628:
 	b _0805464A
 	.incbin "baserom_jp.gba", 0x54636, 0x2
 _08054638:
-	.word 0x030002DC
+	.word gBackground
 _0805463C:
 	.word 0xFFFFB000
 _08054640:
@@ -9428,7 +9428,7 @@ _0805464A:
 	ldr r1, [r4, #0x1c]
 	movs r0, #0
 	str r0, [r1, #0x20]
-	ldr r0, _080546A4 @ =0x030002DC
+	ldr r0, _080546A4 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -9469,7 +9469,7 @@ _0805467E:
 _080546A0:
 	.word 0x086F4570
 _080546A4:
-	.word 0x030002DC
+	.word gBackground
 _080546A8:
 	.word 0x030008AC
 _080546AC:
@@ -9638,7 +9638,7 @@ _080547D0:
 _080547E0:
 	.word 0x086F4664
 _080547E4:
-	ldr r0, _0805487C @ =0x030002DC
+	ldr r0, _0805487C @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -9676,7 +9676,7 @@ _0805481E:
 	bl sub_0803E2F8
 _0805482C:
 	movs r0, #3
-	bl sub_080004B8
+	bl Camera_SetStyle
 	movs r1, #0
 	str r1, [r5, #0x30]
 	str r1, [r5, #0x34]
@@ -9717,11 +9717,11 @@ _08054868:
 	b _080548AC
 	.incbin "baserom_jp.gba", 0x5487A, 0x2
 _0805487C:
-	.word 0x030002DC
+	.word gBackground
 _08054880:
 	.word 0x086F4654
 _08054884:
-	ldr r0, _080548A0 @ =0x030002DC
+	ldr r0, _080548A0 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -9734,13 +9734,13 @@ _08054884:
 	bl Sprite_SetAnimKeepTime
 	b _080548AC
 _080548A0:
-	.word 0x030002DC
+	.word gBackground
 _080548A4:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl sub_0804C81C
 _080548AC:
-	ldr r7, _08054930 @ =0x030002DC
+	ldr r7, _08054930 @ =gBackground
 	ldr r0, [r7]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -9803,7 +9803,7 @@ _08054908:
 	b _08054960
 	.incbin "baserom_jp.gba", 0x5492E, 0x2
 _08054930:
-	.word 0x030002DC
+	.word gBackground
 _08054934:
 	cmp r0, #0x1a
 	beq _0805494E
@@ -9995,7 +9995,7 @@ _08054AA8:
 	.word sub_08054C38+1
 _08054AAC:
 	movs r0, #4
-	bl sub_080004B8
+	bl Camera_SetStyle
 _08054AB2:
 	pop {r3, r4}
 	mov r8, r3
@@ -10147,7 +10147,7 @@ _08054BC8:
 	movs r2, #0x34
 	bl sub_080E0AFC
 	ldr r1, [r4]
-	ldr r0, _08054C14 @ =0x03000834
+	ldr r0, _08054C14 @ =gPlayerActor
 	ldr r0, [r0]
 	adds r0, #0xd4
 	ldrb r0, [r0]
@@ -10174,7 +10174,7 @@ _08054BC8:
 _08054C10:
 	.word 0x0300087C
 _08054C14:
-	.word 0x03000834
+	.word gPlayerActor
 _08054C18:
 	.word 0x030008A4
 _08054C1C:
@@ -10183,7 +10183,7 @@ _08054C20:
 	.word sub_0804A79C+1
 _08054C24:
 	movs r0, #4
-	bl sub_080004B8
+	bl Camera_SetStyle
 _08054C2A:
 	pop {r3, r4}
 	mov r8, r3
@@ -10987,7 +10987,7 @@ _080551F4:
 	bne _08055220
 	movs r1, #0
 	ldrsh r0, [r6, r1]
-	bl sub_080004B8
+	bl Camera_SetStyle
 _08055220:
 	adds r3, r4, #0
 	adds r3, #0x50
@@ -11480,7 +11480,7 @@ _0805558A:
 	adds r4, #0xc8
 	ldr r0, [r4]
 	str r7, [r0, #0x18]
-	ldr r0, _08055618 @ =0x0300085C
+	ldr r0, _08055618 @ =gPlayerData
 	ldr r1, [r0]
 	movs r2, #0xf5
 	lsls r2, r2, #2
@@ -11517,7 +11517,7 @@ _08055610:
 _08055614:
 	.word 0x03000894
 _08055618:
-	.word 0x0300085C
+	.word gPlayerData
 _0805561C:
 	ldr r2, _08055634 @ =0x0804A79D
 	str r2, [r5, #0x5c]
@@ -11644,7 +11644,7 @@ _08055704:
 	cmp r1, r0
 	bgt _08055716
 	movs r0, #2
-	bl sub_080004B8
+	bl Camera_SetStyle
 _08055716:
 	adds r0, r4, #0
 	adds r0, #0xec
@@ -11877,7 +11877,7 @@ _080558B0:
 	thumb_func_start sub_080558D0
 sub_080558D0:
 	push {lr}
-	ldr r0, _080558E8 @ =0x03000834
+	ldr r0, _080558E8 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _080558EC @ =0x0804421D
@@ -11890,7 +11890,7 @@ _080558E4:
 	movs r0, #1
 	b _080558F6
 _080558E8:
-	.word 0x03000834
+	.word gPlayerActor
 _080558EC:
 	.word sub_0804421C+1
 _080558F0:
@@ -11904,7 +11904,7 @@ _080558F6:
 
 	thumb_func_start sub_080558FC
 sub_080558FC:
-	ldr r0, _0805590C @ =0x0300085C
+	ldr r0, _0805590C @ =gPlayerData
 	ldr r0, [r0]
 	movs r2, #0xd7
 	lsls r2, r2, #1
@@ -11913,11 +11913,11 @@ sub_080558FC:
 	strb r0, [r1]
 	bx lr
 _0805590C:
-	.word 0x0300085C
+	.word gPlayerData
 
 	thumb_func_start sub_08055910
 sub_08055910:
-	ldr r0, _08055920 @ =0x0300085C
+	ldr r0, _08055920 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r2, _08055924 @ =0x000001AF
 	adds r1, r0, r2
@@ -11926,13 +11926,13 @@ sub_08055910:
 	bx lr
 	.incbin "baserom_jp.gba", 0x5591E, 0x2
 _08055920:
-	.word 0x0300085C
+	.word gPlayerData
 _08055924:
 	.word 0x000001AF
 
 	thumb_func_start sub_08055928
 sub_08055928:
-	ldr r0, _08055938 @ =0x0300085C
+	ldr r0, _08055938 @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0xd8
 	lsls r1, r1, #1
@@ -11941,7 +11941,7 @@ sub_08055928:
 	strb r1, [r0]
 	bx lr
 _08055938:
-	.word 0x0300085C
+	.word gPlayerData
 	.incbin "baserom_jp.gba", 0x5593C, 0x18
 
 	thumb_func_start sub_08055954
@@ -11951,11 +11951,11 @@ sub_08055954:
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _08055994
-	ldr r0, _08055984 @ =0x03000834
+	ldr r0, _08055984 @ =gPlayerActor
 	ldr r1, [r0]
 	movs r0, #1
 	str r0, [r1, #0x68]
-	ldr r0, _08055988 @ =0x0300085C
+	ldr r0, _08055988 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805598C @ =0x086F3EFC
@@ -11969,15 +11969,15 @@ sub_08055954:
 	bl sub_080AC914
 	b _0805599A
 _08055984:
-	.word 0x03000834
+	.word gPlayerActor
 _08055988:
-	.word 0x0300085C
+	.word gPlayerData
 _0805598C:
 	.word 0x086F3EFC
 _08055990:
 	.word 0x086F474C
 _08055994:
-	ldr r0, _080559AC @ =0x03000834
+	ldr r0, _080559AC @ =gPlayerActor
 	ldr r0, [r0]
 	str r1, [r0, #0x68]
 _0805599A:
@@ -11985,24 +11985,24 @@ _0805599A:
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080559B8
-	ldr r0, _080559AC @ =0x03000834
+	ldr r0, _080559AC @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, _080559B4 @ =0x08041019
 	b _080559BE
 	.incbin "baserom_jp.gba", 0x559AA, 0x2
 _080559AC:
-	.word 0x03000834
+	.word gPlayerActor
 _080559B0:
 	.word gGameState
 _080559B4:
 	.word sub_08041018+1
 _080559B8:
-	ldr r0, _080559D4 @ =0x03000834
+	ldr r0, _080559D4 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, _080559D8 @ =0x0804EAA1
 _080559BE:
 	str r0, [r1, #0x5c]
-	ldr r0, _080559DC @ =0x0300085C
+	ldr r0, _080559DC @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0xd0
 	lsls r1, r1, #2
@@ -12013,11 +12013,11 @@ _080559BE:
 	bx r0
 	.incbin "baserom_jp.gba", 0x559D2, 0x2
 _080559D4:
-	.word 0x03000834
+	.word gPlayerActor
 _080559D8:
 	.word sub_0804EAA0+1
 _080559DC:
-	.word 0x0300085C
+	.word gPlayerData
 
 	thumb_func_start sub_080559E0
 sub_080559E0:
@@ -12335,7 +12335,7 @@ _08055C38:
 	adds r0, r5, #0
 	adds r0, #0xac
 	ldr r0, [r0]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _08055C6E
 	movs r0, #2
@@ -12452,7 +12452,7 @@ _08055D28:
 	adds r0, r5, #0
 	adds r0, #0xac
 	ldr r0, [r0]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _08055DB2
 	ldr r0, [r5, #0x1c]
@@ -12644,12 +12644,12 @@ _08055EA8:
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _08055EBC
-	ldr r0, _08055EB8 @ =0x03000834
+	ldr r0, _08055EB8 @ =gPlayerActor
 	b _08055EBE
 _08055EB4:
 	.word gGameState
 _08055EB8:
-	.word 0x03000834
+	.word gPlayerActor
 _08055EBC:
 	ldr r0, _08055EC8 @ =0x0300087C
 _08055EBE:
@@ -12667,12 +12667,12 @@ _08055ED0:
 	ldr r0, [r0, #0x14]
 	cmp r0, #2
 	bne _08055EE4
-	ldr r0, _08055EE0 @ =0x03000834
+	ldr r0, _08055EE0 @ =gPlayerActor
 	b _08055EE6
 _08055EDC:
 	.word gGameState
 _08055EE0:
-	.word 0x03000834
+	.word gPlayerActor
 _08055EE4:
 	ldr r0, _08055F08 @ =0x0300087C
 _08055EE6:
@@ -13153,7 +13153,7 @@ sub_08056270:
 	mov r7, r8
 	push {r7}
 	adds r5, r0, #0
-	ldr r0, _08056294 @ =0x03000834
+	ldr r0, _08056294 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, [r1]
 	asrs r0, r0, #8
@@ -13167,7 +13167,7 @@ sub_08056270:
 	b _080562B4
 	.incbin "baserom_jp.gba", 0x56292, 0x2
 _08056294:
-	.word 0x03000834
+	.word gPlayerActor
 _08056298:
 	ldr r0, [r1, #0x10]
 	movs r1, #1
@@ -13380,7 +13380,7 @@ _0805644C:
 	adds r5, r6, #0
 	adds r5, #0xc4
 	ldr r0, [r5]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0805645C
 	b _0805667A
@@ -13424,7 +13424,7 @@ _080564A4:
 	adds r4, r6, #0
 	adds r4, #0xc4
 	ldr r0, [r4]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _080564B4
 	b _0805667A
@@ -13466,7 +13466,7 @@ _080564F8:
 	adds r0, r6, #0
 	adds r0, #0xc4
 	ldr r0, [r0]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _08056508
 	b _0805667A
@@ -13508,7 +13508,7 @@ _0805653C:
 _0805654C:
 	movs r0, #0xcd
 	lsls r0, r0, #1
-	ldr r1, _08056578 @ =0x03000834
+	ldr r1, _08056578 @ =gPlayerActor
 	ldr r3, [r1]
 	ldr r2, _0805657C @ =gCamera
 	ldr r1, [r3]
@@ -13528,14 +13528,14 @@ _0805654C:
 	b _08056678
 	.incbin "baserom_jp.gba", 0x56576, 0x2
 _08056578:
-	.word 0x03000834
+	.word gPlayerActor
 _0805657C:
 	.word gCamera
 _08056580:
 	adds r0, r6, #0
 	adds r0, #0xc4
 	ldr r0, [r0]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0805667A
 	movs r0, #5
@@ -13546,7 +13546,7 @@ _08056580:
 	bne _080565C0
 	movs r0, #0x90
 	lsls r0, r0, #1
-	ldr r1, _080565B8 @ =0x03000834
+	ldr r1, _080565B8 @ =gPlayerActor
 	ldr r2, [r1]
 	ldr r1, [r2]
 	asrs r1, r1, #8
@@ -13559,12 +13559,12 @@ _08056580:
 _080565B4:
 	.word gGameState
 _080565B8:
-	.word 0x03000834
+	.word gPlayerActor
 _080565BC:
 	.word 0x00000121
 _080565C0:
 	ldr r0, _080565E8 @ =0x00000121
-	ldr r1, _080565EC @ =0x03000834
+	ldr r1, _080565EC @ =gPlayerActor
 	ldr r2, [r1]
 	ldr r1, [r2]
 	asrs r1, r1, #8
@@ -13585,7 +13585,7 @@ _080565D6:
 _080565E8:
 	.word 0x00000121
 _080565EC:
-	.word 0x03000834
+	.word gPlayerActor
 _080565F0:
 	.word 0x0300087C
 _080565F4:
@@ -13707,7 +13707,7 @@ sub_080566C8:
 	cmp r0, #1
 	bne _080566E6
 	ldr r1, [r2, #0x14]
-	ldr r0, _080566F4 @ =0x0300085C
+	ldr r0, _080566F4 @ =gPlayerData
 	ldr r0, [r0]
 	ldrh r1, [r1, #8]
 	ldr r3, _080566F8 @ =0x0000034A
@@ -13722,7 +13722,7 @@ _080566E6:
 	bx r0
 	.incbin "baserom_jp.gba", 0x566F2, 0x2
 _080566F4:
-	.word 0x0300085C
+	.word gPlayerData
 _080566F8:
 	.word 0x0000034A
 	.incbin "baserom_jp.gba", 0x566FC, 0x10
@@ -13883,7 +13883,7 @@ LevelFlagpole_Init:
 	ldr r2, [r6, #4]
 	bl sub_08003990
 	str r0, [r6, #4]
-	ldr r0, _08056864 @ =0x030002DC
+	ldr r0, _08056864 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -13903,7 +13903,7 @@ _0805685C:
 _08056860:
 	.word 0x03000E24
 _08056864:
-	.word 0x030002DC
+	.word gBackground
 _08056868:
 	cmp r0, #0x98
 	beq _0805687A
@@ -13923,7 +13923,7 @@ _0805687E:
 	movs r0, #0x24
 	b _0805688A
 _08056882:
-	ldr r0, _08056894 @ =0x030002DC
+	ldr r0, _08056894 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -13934,7 +13934,7 @@ _0805688A:
 	bx r0
 	.incbin "baserom_jp.gba", 0x56892, 0x2
 _08056894:
-	.word 0x030002DC
+	.word gBackground
 
 	thumb_func_start LevelFlagpole_Update
 LevelFlagpole_Update:
@@ -14054,7 +14054,7 @@ _0805696A:
 	cmp r0, #0
 	beq _080569A4
 _08056980:
-	ldr r0, _080569A0 @ =0x0300085C
+	ldr r0, _080569A0 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
@@ -14070,7 +14070,7 @@ _08056980:
 _0805699C:
 	.word 0x086F4A88
 _080569A0:
-	.word 0x0300085C
+	.word gPlayerData
 _080569A4:
 	adds r0, r4, #0
 	adds r0, #0x7c
@@ -14164,7 +14164,7 @@ _08056A34:
 	ldr r0, [r0]
 	cmp r0, #1
 	bne _08056A5A
-	ldr r0, _08056A7C @ =0x03000834
+	ldr r0, _08056A7C @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r0, #0x1c]
 	ldr r0, [r4, #0x70]
@@ -14190,7 +14190,7 @@ _08056A72:
 _08056A78:
 	.word gObjPalIds
 _08056A7C:
-	.word 0x03000834
+	.word gPlayerActor
 _08056A80:
 	.word 0x0300087C
 
@@ -14252,7 +14252,7 @@ _08056AD2:
 	movs r0, #0xe1
 	strb r0, [r1]
 	ldrh r4, [r3]
-	ldr r0, _08056BB4 @ =0x030002DC
+	ldr r0, _08056BB4 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -14347,7 +14347,7 @@ _08056AFC:
 _08056BB0:
 	.word 0x0000FFF6
 _08056BB4:
-	.word 0x030002DC
+	.word gBackground
 _08056BB8:
 	.word 0xFFFFE000
 _08056BBC:
@@ -14769,7 +14769,7 @@ sub_08056E80:
 	adds r0, r5, #0
 	movs r1, #0x39
 	bl CollisionNode_Register
-	ldr r0, _08056F38 @ =0x030002DC
+	ldr r0, _08056F38 @ =gBackground
 	ldr r0, [r0]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -14791,7 +14791,7 @@ _08056F30:
 _08056F34:
 	.word 0xFFFFFE00
 _08056F38:
-	.word 0x030002DC
+	.word gBackground
 
 	thumb_func_start sub_08056F3C
 sub_08056F3C:
@@ -14941,7 +14941,7 @@ PlayerKong2_Init:
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
 	bne _080570EC
-	ldr r0, _08057094 @ =0x03000834
+	ldr r0, _08057094 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _08057098 @ =0x0803C5FD
@@ -14963,7 +14963,7 @@ _0805708C:
 _08057090:
 	.word gGameState
 _08057094:
-	.word 0x03000834
+	.word gPlayerActor
 _08057098:
 	.word sub_0803C5FC+1
 _0805709C:
@@ -15012,7 +15012,7 @@ _080570E8:
 _080570EC:
 	cmp r0, #2
 	bne _08057154
-	ldr r0, _08057104 @ =0x03000834
+	ldr r0, _08057104 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _08057108 @ =0x0804A44D
@@ -15023,7 +15023,7 @@ _080570EC:
 	b _08057148
 	.incbin "baserom_jp.gba", 0x57102, 0x2
 _08057104:
-	.word 0x03000834
+	.word gPlayerActor
 _08057108:
 	.word sub_0804A44C+1
 _0805710C:
@@ -15171,7 +15171,7 @@ _0805721E:
 	cmp r0, #0
 	beq _08057244
 	bl sub_0805DF58
-	ldr r0, _08057240 @ =0x03000834
+	ldr r0, _08057240 @ =gPlayerActor
 	ldr r0, [r0]
 	movs r1, #0x4d
 	bl Player_RecordAction
@@ -15182,39 +15182,39 @@ _08057238:
 _0805723C:
 	.word gGameState
 _08057240:
-	.word 0x03000834
+	.word gPlayerActor
 _08057244:
 	ldrb r0, [r1, #0x1d]
 	cmp r0, #0
 	beq _08057260
 	bl sub_0805DF58
-	ldr r0, _0805725C @ =0x03000834
+	ldr r0, _0805725C @ =gPlayerActor
 	ldr r0, [r0]
 	movs r1, #0x4e
 	bl Player_RecordAction
 	b _08057290
 	.incbin "baserom_jp.gba", 0x5725A, 0x2
 _0805725C:
-	.word 0x03000834
+	.word gPlayerActor
 _08057260:
 	ldrb r0, [r1, #0x1e]
 	cmp r0, #0
 	beq _0805727C
 	bl sub_0805DF58
-	ldr r0, _08057278 @ =0x03000834
+	ldr r0, _08057278 @ =gPlayerActor
 	ldr r0, [r0]
 	movs r1, #0x4f
 	bl Player_RecordAction
 	b _08057290
 	.incbin "baserom_jp.gba", 0x57276, 0x2
 _08057278:
-	.word 0x03000834
+	.word gPlayerActor
 _0805727C:
 	ldrb r0, [r1, #0x1b]
 	cmp r0, #0
 	bne _08057290
 	bl sub_0805DF58
-	ldr r0, _080572A0 @ =0x03000834
+	ldr r0, _080572A0 @ =gPlayerActor
 	ldr r0, [r0]
 	movs r1, #0x4c
 	bl Player_RecordAction
@@ -15228,7 +15228,7 @@ _08057290:
 	movs r0, #0
 	b _080572B6
 _080572A0:
-	.word 0x03000834
+	.word gPlayerActor
 _080572A4:
 	.word gGameState
 _080572A8:
@@ -15242,7 +15242,7 @@ _080572AC:
 _080572B6:
 	strb r0, [r1]
 _080572B8:
-	ldr r0, _08057350 @ =0x0300085C
+	ldr r0, _08057350 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, _08057354 @ =0x000003AD
 	adds r0, r0, r1
@@ -15294,7 +15294,7 @@ _08057324:
 	bl sub_0805D5F4
 	cmp r0, #0
 	beq _08057370
-	ldr r3, _0805736C @ =0x03000834
+	ldr r3, _0805736C @ =gPlayerActor
 	ldr r1, [r3]
 	ldr r0, [r1, #8]
 	str r0, [r4, #8]
@@ -15313,7 +15313,7 @@ _08057324:
 _0805734C:
 	.word 0x000003F7
 _08057350:
-	.word 0x0300085C
+	.word gPlayerData
 _08057354:
 	.word 0x000003AD
 _08057358:
@@ -15327,7 +15327,7 @@ _08057364:
 _08057368:
 	.word 0xFFFFBFFF
 _0805736C:
-	.word 0x03000834
+	.word gPlayerActor
 _08057370:
 	adds r0, r4, #0
 	bl sub_080AA224
@@ -15465,7 +15465,7 @@ sub_0805745C:
 	sub sp, #0x14
 	adds r5, r0, #0
 	mov r8, r1
-	ldr r0, _08057498 @ =0x03000834
+	ldr r0, _08057498 @ =gPlayerActor
 	ldr r0, [r0]
 	adds r0, #0xc8
 	ldr r2, [r0]
@@ -15489,7 +15489,7 @@ _0805747C:
 	beq _080574C6
 	b _080574D4
 _08057498:
-	.word 0x03000834
+	.word gPlayerActor
 _0805749C:
 	.word 0x000003F6
 _080574A0:
@@ -15644,7 +15644,7 @@ _080575A4:
 	beq _080575D0
 	ldr r3, _080575F4 @ =0xFFFFEE00
 _080575D0:
-	ldr r0, _080575F8 @ =0x03000834
+	ldr r0, _080575F8 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r0]
 	ldr r2, [r0, #4]
@@ -15664,15 +15664,15 @@ _080575F0:
 _080575F4:
 	.word 0xFFFFEE00
 _080575F8:
-	.word 0x03000834
+	.word gPlayerActor
 _080575FC:
-	ldr r0, _08057608 @ =0x03000834
+	ldr r0, _08057608 @ =gPlayerActor
 	ldr r0, [r0]
 	movs r1, #0x3c
 	bl Player_RecordAction
 	b _08057942
 _08057608:
-	.word 0x03000834
+	.word gPlayerActor
 _0805760C:
 	bl sub_0805D78C
 	cmp r0, #0
@@ -15783,7 +15783,7 @@ _080577DA:
 	bl sub_080647C0
 	cmp r0, #0
 	beq _08057838
-	ldr r0, _08057834 @ =0x03000834
+	ldr r0, _08057834 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r0]
 	ldr r2, [r0, #4]
@@ -15800,15 +15800,15 @@ _0805782C:
 _08057830:
 	.word 0x000003F7
 _08057834:
-	.word 0x03000834
+	.word gPlayerActor
 _08057838:
-	ldr r0, _08057844 @ =0x03000834
+	ldr r0, _08057844 @ =gPlayerActor
 	ldr r0, [r0]
 	movs r1, #0x3c
 	bl Player_RecordAction
 	b _08057964
 _08057844:
-	.word 0x03000834
+	.word gPlayerActor
 _08057848:
 	ldr r0, [r4]
 	ldr r0, [r0, #4]
@@ -16047,7 +16047,7 @@ _080579D6:
 	cmp r3, #0
 	beq _080579FC
 	bl sub_0805DF58
-	ldr r0, _080579F8 @ =0x03000834
+	ldr r0, _080579F8 @ =gPlayerActor
 	ldr r0, [r0]
 	movs r1, #0x3c
 	bl Player_RecordAction
@@ -16057,7 +16057,7 @@ _080579F0:
 _080579F4:
 	.word 0x03000874
 _080579F8:
-	.word 0x03000834
+	.word gPlayerActor
 _080579FC:
 	ldr r0, _08057A44 @ =0x000003F7
 	add r0, r8
@@ -16250,7 +16250,7 @@ _08057B56:
 	cmp r3, #0
 	beq _08057B7C
 	bl sub_0805DF58
-	ldr r0, _08057B78 @ =0x03000834
+	ldr r0, _08057B78 @ =gPlayerActor
 	ldr r0, [r0]
 	movs r1, #0x3c
 	bl Player_RecordAction
@@ -16260,7 +16260,7 @@ _08057B70:
 _08057B74:
 	.word 0x03000874
 _08057B78:
-	.word 0x03000834
+	.word gPlayerActor
 _08057B7C:
 	ldr r0, _08057BC8 @ =0x000003F7
 	add r0, r8
@@ -17660,7 +17660,7 @@ _080586AC:
 	lsls r0, r0, #2
 	mov r3, r8
 	adds r2, r3, r0
-	ldr r3, _080586E0 @ =0x0300085C
+	ldr r3, _080586E0 @ =gPlayerData
 	ldr r1, [r3]
 	adds r0, r1, r0
 	ldr r0, [r0]
@@ -17683,13 +17683,13 @@ _080586AC:
 _080586DC:
 	.word sub_0805FE50+1
 _080586E0:
-	.word 0x0300085C
+	.word gPlayerData
 _080586E4:
 	movs r0, #0xd4
 	lsls r0, r0, #2
 	mov r1, r8
 	adds r7, r1, r0
-	ldr r4, _08058718 @ =0x0300085C
+	ldr r4, _08058718 @ =gPlayerData
 	ldr r1, [r4]
 	adds r0, r1, r0
 	ldr r0, [r0]
@@ -17711,7 +17711,7 @@ _080586E4:
 	str r0, [r1]
 	b _08058766
 _08058718:
-	.word 0x0300085C
+	.word gPlayerData
 _0805871C:
 	bl sub_0805DC08
 	cmp r0, #0
@@ -18180,7 +18180,7 @@ _08058B40:
 	adds r0, r5, #0
 	mov r1, r8
 	bl sub_08058CC4
-	ldr r0, _08058B68 @ =0x03000834
+	ldr r0, _08058B68 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, [r1]
 	str r0, [r5]
@@ -18198,7 +18198,7 @@ _08058B58:
 	bl sub_0805DEF0
 	b _08058C94
 _08058B68:
-	.word 0x03000834
+	.word gPlayerActor
 _08058B6C:
 	.word 0x03000874
 _08058B70:
@@ -19202,7 +19202,7 @@ _08059354:
 	bl sub_0805D760
 	cmp r0, #0
 	bne _08059370
-	ldr r0, _08059380 @ =0x0300085C
+	ldr r0, _08059380 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #4
@@ -19222,7 +19222,7 @@ _08059370:
 	b _080594AE
 	.incbin "baserom_jp.gba", 0x5937E, 0x2
 _08059380:
-	.word 0x0300085C
+	.word gPlayerData
 _08059384:
 	.word 0x000003F7
 _08059388:
@@ -19537,7 +19537,7 @@ _080595B0:
 	adds r6, r2, #0
 	cmp r0, #0
 	beq _08059618
-	ldr r0, _08059608 @ =0x03000834
+	ldr r0, _08059608 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0]
 	ldr r1, [r4]
@@ -19573,7 +19573,7 @@ _08059600:
 	b _08059668
 	.incbin "baserom_jp.gba", 0x59606, 0x2
 _08059608:
-	.word 0x03000834
+	.word gPlayerActor
 _0805960C:
 	.word 0x03000E24
 _08059610:
@@ -19586,7 +19586,7 @@ _08059618:
 	ands r0, r1
 	cmp r0, #0
 	beq _0805966C
-	ldr r0, _08059674 @ =0x03000834
+	ldr r0, _08059674 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0]
 	ldr r1, [r4]
@@ -19629,7 +19629,7 @@ _0805966C:
 	bx r0
 	.incbin "baserom_jp.gba", 0x59672, 0x2
 _08059674:
-	.word 0x03000834
+	.word gPlayerActor
 _08059678:
 	.word 0x03000E24
 _0805967C:
@@ -19640,7 +19640,7 @@ sub_08059680:
 	push {r4, r5, lr}
 	ldr r2, _080596AC @ =0x03000874
 	ldr r5, [r2]
-	ldr r0, _080596B0 @ =0x03000834
+	ldr r0, _080596B0 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r4, [r0]
 	ldr r0, _080596B4 @ =0x0300083C
@@ -19664,7 +19664,7 @@ _080596A2:
 _080596AC:
 	.word 0x03000874
 _080596B0:
-	.word 0x03000834
+	.word gPlayerActor
 _080596B4:
 	.word 0x0300083C
 _080596B8:
@@ -20037,7 +20037,7 @@ _08059A3A:
 	bl sub_0805D6DC
 	cmp r0, #0
 	beq _08059A4C
-	ldr r0, _08059A88 @ =0x0300085C
+	ldr r0, _08059A88 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
 	cmp r0, r8
@@ -20075,7 +20075,7 @@ _08059A80:
 _08059A84:
 	.word 0x086F45EC
 _08059A88:
-	.word 0x0300085C
+	.word gPlayerData
 _08059A8C:
 	.word 0x08059A90
 	.word _08059FF4
@@ -20223,7 +20223,7 @@ _08059C9E:
 	adds r0, #0x74
 	adds r1, r5, #0
 	bl sub_08063560
-	ldr r0, _08059CCC @ =0x0300085C
+	ldr r0, _08059CCC @ =gPlayerData
 	ldr r1, [r0]
 	movs r2, #0xf5
 	lsls r2, r2, #2
@@ -20238,7 +20238,7 @@ _08059C9E:
 	b _08059FF4
 	.incbin "baserom_jp.gba", 0x59CCA, 0x2
 _08059CCC:
-	.word 0x0300085C
+	.word gPlayerData
 _08059CD0:
 	bl sub_0805D558
 	cmp r0, #0
@@ -20257,7 +20257,7 @@ _08059CEA:
 	str r0, [r1, #0x14]
 	b _08059FDC
 _08059CEE:
-	ldr r0, _08059D00 @ =0x0300085C
+	ldr r0, _08059D00 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
 	cmp r0, r8
@@ -20267,7 +20267,7 @@ _08059CEE:
 	b _08059D1E
 	.incbin "baserom_jp.gba", 0x59CFE, 0x2
 _08059D00:
-	.word 0x0300085C
+	.word gPlayerData
 _08059D04:
 	bl sub_0805D558
 	cmp r0, #0
@@ -20300,7 +20300,7 @@ _08059D22:
 _08059D38:
 	.word 0x000003F7
 _08059D3C:
-	ldr r0, _08059D5C @ =0x0300085C
+	ldr r0, _08059D5C @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
 	cmp r0, r8
@@ -20317,7 +20317,7 @@ _08059D4A:
 	adds r0, r4, #0
 	b _08059FE0
 _08059D5C:
-	.word 0x0300085C
+	.word gPlayerData
 _08059D60:
 	bl sub_0805D558
 	cmp r0, #0
@@ -20340,7 +20340,7 @@ _08059D7E:
 	mov sl, r0
 	b _08059DEC
 _08059D84:
-	ldr r4, _08059DB4 @ =0x0300085C
+	ldr r4, _08059DB4 @ =gPlayerData
 	ldr r0, [r4]
 	movs r1, #0xdc
 	lsls r1, r1, #1
@@ -20365,7 +20365,7 @@ _08059D98:
 	b _08059E00
 	.incbin "baserom_jp.gba", 0x59DB2, 0x2
 _08059DB4:
-	.word 0x0300085C
+	.word gPlayerData
 _08059DB8:
 	movs r4, #1
 	mov sl, r4
@@ -20374,7 +20374,7 @@ _08059DB8:
 	str r1, [r0, #0x14]
 	b _08059FDC
 _08059DC4:
-	ldr r0, _08059DD8 @ =0x0300085C
+	ldr r0, _08059DD8 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
 	cmp r0, r8
@@ -20385,7 +20385,7 @@ _08059DC4:
 	b _08059FDC
 	.incbin "baserom_jp.gba", 0x59DD6, 0x2
 _08059DD8:
-	.word 0x0300085C
+	.word gPlayerData
 _08059DDC:
 	movs r0, #1
 	mov sl, r0
@@ -20404,7 +20404,7 @@ _08059DEC:
 	adds r0, #0x74
 	adds r1, r5, #0
 	bl sub_08063560
-	ldr r0, _08059E14 @ =0x0300085C
+	ldr r0, _08059E14 @ =gPlayerData
 	ldr r1, [r0]
 _08059E00:
 	ldr r0, [r1, #0x74]
@@ -20419,7 +20419,7 @@ _08059E08:
 	b _08059FF4
 	.incbin "baserom_jp.gba", 0x59E12, 0x2
 _08059E14:
-	.word 0x0300085C
+	.word gPlayerData
 _08059E18:
 	.word 0x0000036E
 _08059E1C:
@@ -20450,7 +20450,7 @@ _08059E3E:
 	adds r0, #0x74
 	adds r1, r5, #0
 	bl sub_08063560
-	ldr r0, _08059E78 @ =0x0300085C
+	ldr r0, _08059E78 @ =gPlayerData
 	ldr r1, [r0]
 	movs r0, #0xf5
 	lsls r0, r0, #2
@@ -20470,7 +20470,7 @@ _08059E3E:
 	b _08059FF4
 	.incbin "baserom_jp.gba", 0x59E76, 0x2
 _08059E78:
-	.word 0x0300085C
+	.word gPlayerData
 _08059E7C:
 	ldr r0, _08059E8C @ =0x0300087C
 	ldr r0, [r0]
@@ -20549,7 +20549,7 @@ _08059F00:
 	bl Sfx_Stop
 	movs r0, #0x90
 	lsls r0, r0, #2
-	ldr r1, _08059F74 @ =0x0300085C
+	ldr r1, _08059F74 @ =gPlayerData
 	ldr r1, [r1]
 	ldr r1, [r1, #0x2c]
 	lsls r1, r1, #8
@@ -20568,7 +20568,7 @@ _08059F2C:
 	bl PlaySfx
 	str r0, [r4]
 _08059F38:
-	ldr r0, _08059F74 @ =0x0300085C
+	ldr r0, _08059F74 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
 	cmp r0, r8
@@ -20599,7 +20599,7 @@ _08059F6A:
 	movs r0, #0x22
 	b _08059FA2
 _08059F74:
-	.word 0x0300085C
+	.word gPlayerData
 _08059F78:
 	cmp r1, r2
 	ble _08059FF4
@@ -20644,7 +20644,7 @@ _08059FC2:
 	str r0, [r1, #0x14]
 	b _08059FDC
 _08059FC6:
-	ldr r0, _08059FE8 @ =0x0300085C
+	ldr r0, _08059FE8 @ =gPlayerData
 	ldr r1, [r0]
 	ldr r0, [r1, #0x74]
 	cmp r0, r8
@@ -20664,7 +20664,7 @@ _08059FE0:
 	bl sub_08063560
 	b _08059FF4
 _08059FE8:
-	.word 0x0300085C
+	.word gPlayerData
 _08059FEC:
 	.word 0x0000036E
 _08059FF0:
@@ -20748,7 +20748,7 @@ sub_0805A078:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _0805A0AC @ =0x0300085C
+	ldr r0, _0805A0AC @ =gPlayerData
 	ldr r1, [r0]
 	movs r2, #0xda
 	lsls r2, r2, #2
@@ -20762,7 +20762,7 @@ sub_0805A078:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r4, #0x10]
-	ldr r0, _0805A0B0 @ =0x03000834
+	ldr r0, _0805A0B0 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r1, #0x40
@@ -20772,9 +20772,9 @@ sub_0805A078:
 	b _0805A0FC
 	.incbin "baserom_jp.gba", 0x5A0AA, 0x2
 _0805A0AC:
-	.word 0x0300085C
+	.word gPlayerData
 _0805A0B0:
-	.word 0x03000834
+	.word gPlayerActor
 _0805A0B4:
 	ldr r0, _0805A0E8 @ =gGameState
 	adds r0, #0x22
@@ -20938,7 +20938,7 @@ sub_0805A1C8:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r5, #0x10]
-	ldr r3, _0805A340 @ =0x03000834
+	ldr r3, _0805A340 @ =gPlayerActor
 	ldr r0, [r3]
 	ldr r0, [r0, #0x10]
 	movs r1, #1
@@ -20946,7 +20946,7 @@ sub_0805A1C8:
 	orrs r2, r0
 	str r2, [r5, #0x10]
 	movs r7, #0
-	ldr r0, _0805A344 @ =0x0300085C
+	ldr r0, _0805A344 @ =gPlayerData
 	ldr r1, [r0]
 	movs r2, #0xd4
 	lsls r2, r2, #2
@@ -20996,7 +20996,7 @@ _0805A216:
 	ldr r1, [r5, #0x1c]
 	movs r0, #0
 	str r0, [r1, #0x20]
-	ldr r0, _0805A344 @ =0x0300085C
+	ldr r0, _0805A344 @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0xda
 	lsls r1, r1, #2
@@ -21045,7 +21045,7 @@ _0805A288:
 	beq _0805A2BC
 	b _0805A3E8
 _0805A2BC:
-	ldr r0, _0805A340 @ =0x03000834
+	ldr r0, _0805A340 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, [r1]
 	str r0, [r5]
@@ -21072,7 +21072,7 @@ _0805A2BC:
 	adds r0, r5, #0
 	bl sub_08007ADC
 	strh r4, [r7]
-	ldr r0, _0805A344 @ =0x0300085C
+	ldr r0, _0805A344 @ =gPlayerData
 	ldr r3, [r0]
 	ldr r1, [r3, #0x14]
 	adds r0, r5, #0
@@ -21112,9 +21112,9 @@ _0805A332:
 _0805A33C:
 	.word 0x0300089C
 _0805A340:
-	.word 0x03000834
+	.word gPlayerActor
 _0805A344:
-	.word 0x0300085C
+	.word gPlayerData
 _0805A348:
 	.word 0xFFFFE000
 _0805A34C:
@@ -21200,7 +21200,7 @@ _0805A3E8:
 	ldr r1, [r6, #0x5c]
 	movs r2, #0x80
 	bl Sprite_SetAnimKeepTime
-	ldr r0, _0805A430 @ =0x0300085C
+	ldr r0, _0805A430 @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0xda
 	lsls r1, r1, #2
@@ -21214,7 +21214,7 @@ _0805A3E8:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r5, #0x10]
-	ldr r0, _0805A434 @ =0x03000834
+	ldr r0, _0805A434 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r1, #0x40
@@ -21234,9 +21234,9 @@ _0805A424:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5A42E, 0x2
 _0805A430:
-	.word 0x0300085C
+	.word gPlayerData
 _0805A434:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805A438
 sub_0805A438:
@@ -21860,7 +21860,7 @@ sub_0805A8BC:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _0805A904 @ =0x0300085C
+	ldr r0, _0805A904 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805A908 @ =0x086F479C
@@ -21895,7 +21895,7 @@ _0805A8F6:
 	b _0805A922
 	.incbin "baserom_jp.gba", 0x5A902, 0x2
 _0805A904:
-	.word 0x0300085C
+	.word gPlayerData
 _0805A908:
 	.word 0x086F479C
 _0805A90C:
@@ -22389,7 +22389,7 @@ _0805AC8C:
 sub_0805AC94:
 	push {r4, lr}
 	adds r3, r0, #0
-	ldr r4, _0805ACA8 @ =0x0300085C
+	ldr r4, _0805ACA8 @ =gPlayerData
 	ldr r0, [r4]
 	ldr r2, [r0, #0x5c]
 	ldr r0, _0805ACAC @ =0x086F46E4
@@ -22398,7 +22398,7 @@ sub_0805AC94:
 	ldr r0, _0805ACB0 @ =0x086F3E84
 	b _0805AD88
 _0805ACA8:
-	.word 0x0300085C
+	.word gPlayerData
 _0805ACAC:
 	.word 0x086F46E4
 _0805ACB0:
@@ -22585,7 +22585,7 @@ sub_0805ADF4:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _0805AE20 @ =0x0300085C
+	ldr r0, _0805AE20 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805AE24 @ =0x086F47B4
@@ -22605,7 +22605,7 @@ _0805AE16:
 	bl sub_0803DC68
 	b _0805AE58
 _0805AE20:
-	.word 0x0300085C
+	.word gPlayerData
 _0805AE24:
 	.word 0x086F47B4
 _0805AE28:
@@ -23264,7 +23264,7 @@ _0805B2DC:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r4, #0x10]
-	ldr r0, _0805B31C @ =0x03000834
+	ldr r0, _0805B31C @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r1, #0x40
@@ -23291,7 +23291,7 @@ _0805B314:
 _0805B318:
 	.word 0x086F3F34
 _0805B31C:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805B320
 sub_0805B320:
@@ -23303,7 +23303,7 @@ sub_0805B320:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805B358
-	ldr r0, _0805B34C @ =0x0300085C
+	ldr r0, _0805B34C @ =gPlayerData
 	ldr r0, [r0]
 	ldr r2, [r0, #0x5c]
 	ldr r0, _0805B350 @ =0x086F4774
@@ -23318,7 +23318,7 @@ _0805B342:
 	movs r0, #1
 	b _0805B35A
 _0805B34C:
-	.word 0x0300085C
+	.word gPlayerData
 _0805B350:
 	.word 0x086F4774
 _0805B354:
@@ -23358,7 +23358,7 @@ _0805B388:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r4, #0x10]
-	ldr r0, _0805B3C8 @ =0x03000834
+	ldr r0, _0805B3C8 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r1, #0x40
@@ -23385,7 +23385,7 @@ _0805B3C0:
 _0805B3C4:
 	.word 0x086F3F34
 _0805B3C8:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805B3CC
 sub_0805B3CC:
@@ -23397,7 +23397,7 @@ sub_0805B3CC:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805B404
-	ldr r0, _0805B3F8 @ =0x0300085C
+	ldr r0, _0805B3F8 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r2, [r0, #0x5c]
 	ldr r0, _0805B3FC @ =0x086F4774
@@ -23412,7 +23412,7 @@ _0805B3EE:
 	movs r0, #1
 	b _0805B406
 _0805B3F8:
-	.word 0x0300085C
+	.word gPlayerData
 _0805B3FC:
 	.word 0x086F4774
 _0805B400:
@@ -23452,7 +23452,7 @@ _0805B434:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r4, #0x10]
-	ldr r0, _0805B474 @ =0x03000834
+	ldr r0, _0805B474 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r1, #0x40
@@ -23479,7 +23479,7 @@ _0805B46C:
 _0805B470:
 	.word 0x086F3F34
 _0805B474:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805B478
 sub_0805B478:
@@ -23491,7 +23491,7 @@ sub_0805B478:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805B4B0
-	ldr r0, _0805B4A4 @ =0x0300085C
+	ldr r0, _0805B4A4 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r2, [r0, #0x5c]
 	ldr r0, _0805B4A8 @ =0x086F4774
@@ -23506,7 +23506,7 @@ _0805B49A:
 	movs r0, #1
 	b _0805B4B2
 _0805B4A4:
-	.word 0x0300085C
+	.word gPlayerData
 _0805B4A8:
 	.word 0x086F4774
 _0805B4AC:
@@ -23527,7 +23527,7 @@ sub_0805B4B8:
 	rsbs r0, r0, #0
 	ands r3, r0
 	str r3, [r4, #0x10]
-	ldr r0, _0805B4E8 @ =0x03000834
+	ldr r0, _0805B4E8 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r2, #0x40
@@ -23544,14 +23544,14 @@ sub_0805B4B8:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5B4E6, 0x2
 _0805B4E8:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805B4EC
 sub_0805B4EC:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _0805B518 @ =0x0300085C
+	ldr r0, _0805B518 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805B51C @ =0x086F461C
@@ -23571,7 +23571,7 @@ _0805B50E:
 	bl sub_0805B55C
 	b _0805B554
 _0805B518:
-	.word 0x0300085C
+	.word gPlayerData
 _0805B51C:
 	.word 0x086F461C
 _0805B520:
@@ -23722,7 +23722,7 @@ sub_0805B680:
 	rsbs r2, r2, #0
 	ands r4, r2
 	str r4, [r0, #0x10]
-	ldr r2, _0805B6A8 @ =0x03000834
+	ldr r2, _0805B6A8 @ =gPlayerActor
 	ldr r5, [r2]
 	ldr r2, [r5, #0x10]
 	movs r3, #0x40
@@ -23736,14 +23736,14 @@ sub_0805B680:
 	pop {r0}
 	bx r0
 _0805B6A8:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805B6AC
 sub_0805B6AC:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _0805B6CC @ =0x0300085C
+	ldr r0, _0805B6CC @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805B6D0 @ =0x086F4754
@@ -23756,7 +23756,7 @@ sub_0805B6AC:
 	bl sub_0805D498
 	b _0805B728
 _0805B6CC:
-	.word 0x0300085C
+	.word gPlayerData
 _0805B6D0:
 	.word 0x086F4754
 _0805B6D4:
@@ -24784,7 +24784,7 @@ sub_0805BE34:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r5, #0x10]
-	ldr r0, _0805BECC @ =0x03000834
+	ldr r0, _0805BECC @ =gPlayerActor
 	ldr r3, [r0]
 	ldr r0, [r3, #0x10]
 	movs r1, #0x40
@@ -24856,7 +24856,7 @@ _0805BEC2:
 	str r0, [r4, #0x5c]
 	b _0805C0EE
 _0805BECC:
-	.word 0x03000834
+	.word gPlayerActor
 _0805BED0:
 	.word sub_08053178+1
 _0805BED4:
@@ -24906,7 +24906,7 @@ _0805BF20:
 	beq _0805BF30
 	b _0805C0EE
 _0805BF30:
-	ldr r3, _0805BF40 @ =0x0300085C
+	ldr r3, _0805BF40 @ =gPlayerData
 	ldr r0, [r3]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805BF44 @ =0x086F475C
@@ -24915,7 +24915,7 @@ _0805BF30:
 	ldr r0, _0805BF48 @ =0x086F3F0C
 	b _0805C07C
 _0805BF40:
-	.word 0x0300085C
+	.word gPlayerData
 _0805BF44:
 	.word 0x086F475C
 _0805BF48:
@@ -25129,7 +25129,7 @@ _0805C0CC:
 _0805C0D0:
 	.word 0x086F3DC0
 _0805C0D4:
-	ldr r0, _0805C0F4 @ =0x03000834
+	ldr r0, _0805C0F4 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
 	ldrb r0, [r0, #4]
@@ -25146,7 +25146,7 @@ _0805C0EE:
 	pop {r0}
 	bx r0
 _0805C0F4:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805C0F8
 sub_0805C0F8:
@@ -25302,7 +25302,7 @@ _0805C200:
 	mov ip, r0
 	ldr r1, _0805C270 @ =0x086F4C37
 	mov r8, r1
-	ldr r0, _0805C274 @ =0x03000834
+	ldr r0, _0805C274 @ =gPlayerActor
 	ldr r3, [r0]
 	ldr r0, [r3, #0x1c]
 	ldrh r0, [r0, #6]
@@ -25335,7 +25335,7 @@ _0805C26C:
 _0805C270:
 	.word 0x086F4C37
 _0805C274:
-	.word 0x03000834
+	.word gPlayerActor
 _0805C278:
 	ldr r2, [r7]
 	mov r1, ip
@@ -25349,7 +25349,7 @@ _0805C282:
 	str r0, [r2]
 	ldr r0, _0805C2A4 @ =0x0300087C
 	ldr r3, [r0]
-	ldr r0, _0805C2A8 @ =0x03000834
+	ldr r0, _0805C2A8 @ =gPlayerActor
 	ldr r2, [r0]
 	mov r1, r8
 	adds r0, r1, r4
@@ -25363,7 +25363,7 @@ _0805C282:
 _0805C2A4:
 	.word 0x0300087C
 _0805C2A8:
-	.word 0x03000834
+	.word gPlayerActor
 _0805C2AC:
 	ldr r0, _0805C344 @ =0x086F3D9C
 	cmp r1, r0
@@ -25418,7 +25418,7 @@ _0805C2FC:
 	beq _0805C330
 	cmp r3, r4
 	beq _0805C36C
-	ldr r0, _0805C364 @ =0x03000834
+	ldr r0, _0805C364 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, [r1]
 	str r0, [r5]
@@ -25462,7 +25462,7 @@ _0805C35C:
 _0805C360:
 	.word 0x086F3DB0
 _0805C364:
-	.word 0x03000834
+	.word gPlayerActor
 _0805C368:
 	.word 0xFFFF7FFF
 _0805C36C:
@@ -25713,7 +25713,7 @@ _0805C526:
 	bl sub_080640E8
 	cmp r0, #0
 	bne _0805C56A
-	ldr r4, _0805C59C @ =0x03000834
+	ldr r4, _0805C59C @ =gPlayerActor
 	ldr r0, [r4]
 	ldr r1, _0805C5A0 @ =0x08055449
 	str r1, [r0, #0x5c]
@@ -25750,7 +25750,7 @@ _0805C594:
 _0805C598:
 	.word 0xFFFFFF00
 _0805C59C:
-	.word 0x03000834
+	.word gPlayerActor
 _0805C5A0:
 	.word sub_08055448+1
 _0805C5A4:
@@ -25935,7 +25935,7 @@ sub_0805C708:
 	movs r0, #0xc0
 	lsls r0, r0, #2
 	str r0, [r1, #0x38]
-	ldr r0, _0805C72C @ =0x0300085C
+	ldr r0, _0805C72C @ =gPlayerData
 	ldr r0, [r0]
 	adds r0, #0x50
 	ldrh r2, [r0]
@@ -25950,7 +25950,7 @@ sub_0805C708:
 	b _0805C732
 	.incbin "baserom_jp.gba", 0x5C72A, 0x2
 _0805C72C:
-	.word 0x0300085C
+	.word gPlayerData
 _0805C730:
 	adds r0, #0x1e
 _0805C732:
@@ -26002,7 +26002,7 @@ sub_0805C764:
 	ldr r0, [r6, #0x1c]
 	str r1, [r0, #0x20]
 _0805C780:
-	ldr r4, _0805C7D0 @ =0x03000834
+	ldr r4, _0805C7D0 @ =gPlayerActor
 	ldr r0, [r4]
 	ldr r1, [r0]
 	mov sl, r1
@@ -26041,7 +26041,7 @@ _0805C79E:
 _0805C7CC:
 	.word 0x086F3EDC
 _0805C7D0:
-	.word 0x03000834
+	.word gPlayerActor
 _0805C7D4:
 	.word 0xFFFFF000
 _0805C7D8:
@@ -26155,7 +26155,7 @@ _0805C890:
 	beq _0805C89A
 	b _0805C9C8
 _0805C89A:
-	ldr r7, _0805C8E8 @ =0x03000834
+	ldr r7, _0805C8E8 @ =gPlayerActor
 	ldr r1, [r7]
 	ldr r0, [r1]
 	str r0, [r6]
@@ -26170,7 +26170,7 @@ _0805C89A:
 	cmp r0, #0
 	beq _0805C910
 _0805C8BA:
-	ldr r0, _0805C8EC @ =0x0300085C
+	ldr r0, _0805C8EC @ =gPlayerData
 	ldr r3, [r0]
 	ldr r4, [r3, #0x70]
 	cmp r4, #0
@@ -26193,9 +26193,9 @@ _0805C8BA:
 	bl Sprite_SetAnimKeepTime
 	b _0805C8FC
 _0805C8E8:
-	.word 0x03000834
+	.word gPlayerActor
 _0805C8EC:
-	.word 0x0300085C
+	.word gPlayerData
 _0805C8F0:
 	.word sub_08054C38+1
 _0805C8F4:
@@ -26204,7 +26204,7 @@ _0805C8F8:
 	ldr r0, _0805C908 @ =0x080550D5
 	str r0, [r2, #0x5c]
 _0805C8FC:
-	ldr r0, _0805C90C @ =0x03000834
+	ldr r0, _0805C90C @ =gPlayerActor
 	ldr r1, [r0]
 	movs r0, #0
 	str r0, [r1, #0x68]
@@ -26213,17 +26213,17 @@ _0805C8FC:
 _0805C908:
 	.word sub_080550D4+1
 _0805C90C:
-	.word 0x03000834
+	.word gPlayerActor
 _0805C910:
 	bl sub_080644BC
 	cmp r0, #0
 	beq _0805C93C
-	ldr r0, _0805C930 @ =0x0300085C
+	ldr r0, _0805C930 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r2, [r0, #0x70]
 	cmp r2, #0
 	bne _0805C93C
-	ldr r0, _0805C934 @ =0x03000834
+	ldr r0, _0805C934 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, _0805C938 @ =0x080550D5
 	str r0, [r1, #0x5c]
@@ -26231,9 +26231,9 @@ _0805C910:
 	b _0805C9A0
 	.incbin "baserom_jp.gba", 0x5C92E, 0x2
 _0805C930:
-	.word 0x0300085C
+	.word gPlayerData
 _0805C934:
-	.word 0x03000834
+	.word gPlayerActor
 _0805C938:
 	.word sub_080550D4+1
 _0805C93C:
@@ -26244,12 +26244,12 @@ _0805C93C:
 	cmp r0, #0
 	beq _0805C980
 _0805C94C:
-	ldr r0, _0805C970 @ =0x0300085C
+	ldr r0, _0805C970 @ =gPlayerData
 	ldr r4, [r0]
 	ldr r3, [r4, #0x70]
 	cmp r3, #0
 	bne _0805C980
-	ldr r0, _0805C974 @ =0x03000834
+	ldr r0, _0805C974 @ =gPlayerActor
 	ldr r2, [r0]
 	ldr r0, _0805C978 @ =0x08054EC9
 	str r0, [r2, #0x5c]
@@ -26262,9 +26262,9 @@ _0805C94C:
 	bl Sprite_SetAnimKeepTime
 	b _0805C9A0
 _0805C970:
-	.word 0x0300085C
+	.word gPlayerData
 _0805C974:
-	.word 0x03000834
+	.word gPlayerActor
 _0805C978:
 	.word sub_08054EC8+1
 _0805C97C:
@@ -26348,7 +26348,7 @@ sub_0805CA00:
 	ldr r0, [r4, #0x1c]
 	strh r2, [r0, #6]
 	str r2, [r5, #0x5c]
-	ldr r0, _0805CA30 @ =0x030002DC
+	ldr r0, _0805CA30 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -26360,7 +26360,7 @@ sub_0805CA00:
 	strb r0, [r1, #0x1b]
 	b _0805CA58
 _0805CA30:
-	.word 0x030002DC
+	.word gBackground
 _0805CA34:
 	.word gGameState
 _0805CA38:
@@ -26371,7 +26371,7 @@ _0805CA38:
 	ldr r1, _0805CA78 @ =0x0300089C
 	movs r0, #1
 	strb r0, [r1]
-	ldr r0, _0805CA7C @ =0x0300085C
+	ldr r0, _0805CA7C @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, _0805CA80 @ =0x000003AE
 	adds r0, r0, r1
@@ -26386,7 +26386,7 @@ _0805CA58:
 	cmp r6, #0
 	beq _0805CA8C
 _0805CA6A:
-	ldr r0, _0805CA84 @ =0x03000834
+	ldr r0, _0805CA84 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, _0805CA88 @ =0x0804A79D
 	str r0, [r1, #0x5c]
@@ -26396,11 +26396,11 @@ _0805CA6A:
 _0805CA78:
 	.word 0x0300089C
 _0805CA7C:
-	.word 0x0300085C
+	.word gPlayerData
 _0805CA80:
 	.word 0x000003AE
 _0805CA84:
-	.word 0x03000834
+	.word gPlayerActor
 _0805CA88:
 	.word sub_0804A79C+1
 _0805CA8C:
@@ -26408,7 +26408,7 @@ _0805CA8C:
 	adds r7, r0, #0
 	cmp r7, #0
 	beq _0805CAAC
-	ldr r0, _0805CAA4 @ =0x03000834
+	ldr r0, _0805CAA4 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, _0805CAA8 @ =0x0804AD19
 	str r0, [r1, #0x5c]
@@ -26416,7 +26416,7 @@ _0805CA8C:
 	b _0805CAC6
 	.incbin "baserom_jp.gba", 0x5CAA2, 0x2
 _0805CAA4:
-	.word 0x03000834
+	.word gPlayerActor
 _0805CAA8:
 	.word sub_0804AD18+1
 _0805CAAC:
@@ -26427,7 +26427,7 @@ _0805CAAC:
 	cmp r0, #0
 	beq _0805CAC6
 _0805CABC:
-	ldr r0, _0805CAFC @ =0x03000834
+	ldr r0, _0805CAFC @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, _0805CB00 @ =0x0804AF1D
 	str r0, [r1, #0x5c]
@@ -26439,7 +26439,7 @@ _0805CAC6:
 	movs r1, #0x7f
 	bl PlaySfx
 _0805CAD2:
-	ldr r0, _0805CB04 @ =0x030002DC
+	ldr r0, _0805CB04 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -26459,11 +26459,11 @@ _0805CAF4:
 	str r0, [r5, #0x30]
 	b _0805CB72
 _0805CAFC:
-	.word 0x03000834
+	.word gPlayerActor
 _0805CB00:
 	.word sub_0804AF1C+1
 _0805CB04:
-	.word 0x030002DC
+	.word gBackground
 _0805CB08:
 	ldr r0, [r4, #0x68]
 	cmp r0, #0x1d
@@ -26623,7 +26623,7 @@ _0805CC2C:
 sub_0805CC30:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, _0805CC50 @ =0x030002DC
+	ldr r0, _0805CC50 @ =gBackground
 	ldr r0, [r0]
 	ldrh r0, [r0, #6]
 	subs r0, #2
@@ -26639,7 +26639,7 @@ _0805CC46:
 	ldr r0, [r0]
 	mov pc, r0
 _0805CC50:
-	.word 0x030002DC
+	.word gBackground
 _0805CC54:
 	.word 0x0805CC58
 	.word _0805CFF0
@@ -26898,7 +26898,7 @@ _0805D000:
 sub_0805D008:
 	push {lr}
 	adds r1, r0, #0
-	ldr r0, _0805D024 @ =0x030002DC
+	ldr r0, _0805D024 @ =gBackground
 	ldr r0, [r0]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -26911,7 +26911,7 @@ sub_0805D008:
 	movs r0, #1
 	b _0805D02E
 _0805D024:
-	.word 0x030002DC
+	.word gBackground
 _0805D028:
 	.word 0x0000FFFF
 _0805D02C:
@@ -27323,7 +27323,7 @@ sub_0805D31C:
 	ands r0, r1
 	cmp r0, #0
 	beq _0805D340
-	ldr r0, _0805D3A0 @ =0x0300085C
+	ldr r0, _0805D3A0 @ =gPlayerData
 	ldr r2, [r0]
 	adds r2, #0x50
 	ldrh r1, [r2]
@@ -27339,7 +27339,7 @@ _0805D340:
 	ands r0, r1
 	cmp r0, #0
 	beq _0805D35C
-	ldr r0, _0805D3A0 @ =0x0300085C
+	ldr r0, _0805D3A0 @ =gPlayerData
 	ldr r1, [r0]
 	adds r1, #0x50
 	ldrh r2, [r1]
@@ -27354,7 +27354,7 @@ _0805D35C:
 	ands r0, r1
 	cmp r0, #0
 	beq _0805D37A
-	ldr r0, _0805D3A0 @ =0x0300085C
+	ldr r0, _0805D3A0 @ =gPlayerData
 	ldr r2, [r0]
 	adds r2, #0x52
 	ldrh r1, [r2]
@@ -27369,7 +27369,7 @@ _0805D37A:
 	ands r0, r1
 	cmp r0, #0
 	beq _0805D394
-	ldr r0, _0805D3A0 @ =0x0300085C
+	ldr r0, _0805D3A0 @ =gPlayerData
 	ldr r1, [r0]
 	adds r1, #0x52
 	ldrh r2, [r1]
@@ -27385,7 +27385,7 @@ _0805D394:
 _0805D39C:
 	.word gKeysHeld
 _0805D3A0:
-	.word 0x0300085C
+	.word gPlayerData
 _0805D3A4:
 	.word 0x0000FFDF
 _0805D3A8:
@@ -27402,7 +27402,7 @@ sub_0805D3B0:
 	ldr r1, _0805D3D0 @ =gGameState
 	movs r0, #0
 	strb r0, [r1, #0x1e]
-	ldr r0, _0805D3D4 @ =0x0300085C
+	ldr r0, _0805D3D4 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, _0805D3D8 @ =0x000003D2
 	adds r0, r0, r1
@@ -27414,20 +27414,20 @@ _0805D3CC:
 _0805D3D0:
 	.word gGameState
 _0805D3D4:
-	.word 0x0300085C
+	.word gPlayerData
 _0805D3D8:
 	.word 0x000003D2
 
 	thumb_func_start sub_0805D3DC
 sub_0805D3DC:
 	push {r4, lr}
-	ldr r0, _0805D414 @ =0x0300085C
+	ldr r0, _0805D414 @ =gPlayerData
 	ldr r1, [r0]
 	movs r2, #0xd4
 	lsls r2, r2, #2
 	adds r0, r1, r2
 	ldr r4, [r0]
-	ldr r0, _0805D418 @ =0x03000834
+	ldr r0, _0805D418 @ =gPlayerActor
 	ldr r0, [r0]
 	bl sub_08041184
 	adds r0, r4, #0
@@ -27446,9 +27446,9 @@ sub_0805D3DC:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5D412, 0x2
 _0805D414:
-	.word 0x0300085C
+	.word gPlayerData
 _0805D418:
-	.word 0x03000834
+	.word gPlayerActor
 _0805D41C:
 	.word gGameState
 
@@ -27492,7 +27492,7 @@ _0805D460:
 sub_0805D464:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
-	ldr r4, _0805D494 @ =0x03000834
+	ldr r4, _0805D494 @ =gPlayerActor
 	ldr r0, [r4]
 	bl sub_08007238
 	adds r5, r0, #0
@@ -27512,18 +27512,18 @@ sub_0805D464:
 	pop {r0}
 	bx r0
 _0805D494:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805D498
 sub_0805D498:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	ldr r0, _0805D4C8 @ =0x0300085C
+	ldr r0, _0805D4C8 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	ldr r1, [r4, #0x5c]
-	ldr r2, _0805D4CC @ =0x03000834
+	ldr r2, _0805D4CC @ =gPlayerActor
 	ldr r2, [r2]
 	ldr r2, [r2, #0x1c]
 	ldr r2, [r2, #0x20]
@@ -27539,20 +27539,20 @@ sub_0805D498:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5D4C6, 0x2
 _0805D4C8:
-	.word 0x0300085C
+	.word gPlayerData
 _0805D4CC:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805D4D0
 sub_0805D4D0:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	ldr r0, _0805D500 @ =0x0300085C
+	ldr r0, _0805D500 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	ldr r1, [r4, #0x5c]
-	ldr r2, _0805D504 @ =0x03000834
+	ldr r2, _0805D504 @ =gPlayerActor
 	ldr r2, [r2]
 	ldr r2, [r2, #0x1c]
 	ldr r2, [r2, #0x20]
@@ -27568,9 +27568,9 @@ sub_0805D4D0:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5D4FE, 0x2
 _0805D500:
-	.word 0x0300085C
+	.word gPlayerData
 _0805D504:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805D508
 sub_0805D508:
@@ -29369,7 +29369,7 @@ sub_0805E1A4:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _0805E1D8 @ =0x0300085C
+	ldr r0, _0805E1D8 @ =gPlayerData
 	ldr r1, [r0]
 	movs r2, #0xda
 	lsls r2, r2, #2
@@ -29383,7 +29383,7 @@ sub_0805E1A4:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r4, #0x10]
-	ldr r0, _0805E1DC @ =0x03000834
+	ldr r0, _0805E1DC @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r1, #0x40
@@ -29393,9 +29393,9 @@ sub_0805E1A4:
 	b _0805E228
 	.incbin "baserom_jp.gba", 0x5E1D6, 0x2
 _0805E1D8:
-	.word 0x0300085C
+	.word gPlayerData
 _0805E1DC:
-	.word 0x03000834
+	.word gPlayerActor
 _0805E1E0:
 	ldr r0, _0805E214 @ =gGameState
 	adds r0, #0x22
@@ -29462,7 +29462,7 @@ sub_0805E238:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r5, #0x10]
-	ldr r3, _0805E3B0 @ =0x03000834
+	ldr r3, _0805E3B0 @ =gPlayerActor
 	ldr r0, [r3]
 	ldr r0, [r0, #0x10]
 	movs r1, #1
@@ -29470,7 +29470,7 @@ sub_0805E238:
 	orrs r2, r0
 	str r2, [r5, #0x10]
 	movs r7, #0
-	ldr r0, _0805E3B4 @ =0x0300085C
+	ldr r0, _0805E3B4 @ =gPlayerData
 	ldr r1, [r0]
 	movs r2, #0xd4
 	lsls r2, r2, #2
@@ -29520,7 +29520,7 @@ _0805E286:
 	ldr r1, [r5, #0x1c]
 	movs r0, #0
 	str r0, [r1, #0x20]
-	ldr r0, _0805E3B4 @ =0x0300085C
+	ldr r0, _0805E3B4 @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0xda
 	lsls r1, r1, #2
@@ -29569,7 +29569,7 @@ _0805E2F8:
 	beq _0805E32C
 	b _0805E458
 _0805E32C:
-	ldr r0, _0805E3B0 @ =0x03000834
+	ldr r0, _0805E3B0 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, [r1]
 	str r0, [r5]
@@ -29596,7 +29596,7 @@ _0805E32C:
 	adds r0, r5, #0
 	bl sub_08007ADC
 	strh r4, [r7]
-	ldr r0, _0805E3B4 @ =0x0300085C
+	ldr r0, _0805E3B4 @ =gPlayerData
 	ldr r3, [r0]
 	ldr r1, [r3, #0x14]
 	adds r0, r5, #0
@@ -29636,9 +29636,9 @@ _0805E3A2:
 _0805E3AC:
 	.word 0x0300089C
 _0805E3B0:
-	.word 0x03000834
+	.word gPlayerActor
 _0805E3B4:
-	.word 0x0300085C
+	.word gPlayerData
 _0805E3B8:
 	.word 0xFFFFE000
 _0805E3BC:
@@ -29724,7 +29724,7 @@ _0805E458:
 	ldr r1, [r6, #0x5c]
 	movs r2, #0x80
 	bl Sprite_SetAnimKeepTime
-	ldr r0, _0805E4A0 @ =0x0300085C
+	ldr r0, _0805E4A0 @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0xda
 	lsls r1, r1, #2
@@ -29738,7 +29738,7 @@ _0805E458:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r5, #0x10]
-	ldr r0, _0805E4A4 @ =0x03000834
+	ldr r0, _0805E4A4 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r1, #0x40
@@ -29758,9 +29758,9 @@ _0805E494:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5E49E, 0x2
 _0805E4A0:
-	.word 0x0300085C
+	.word gPlayerData
 _0805E4A4:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805E4A8
 sub_0805E4A8:
@@ -30331,7 +30331,7 @@ sub_0805E8C4:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _0805E904 @ =0x0300085C
+	ldr r0, _0805E904 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805E908 @ =0x086F3F5C
@@ -30362,7 +30362,7 @@ _0805E8F8:
 	movs r0, #1
 	b _0805E91E
 _0805E904:
-	.word 0x0300085C
+	.word gPlayerData
 _0805E908:
 	.word 0x086F3F5C
 _0805E90C:
@@ -30868,7 +30868,7 @@ sub_0805ECA4:
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r4, _0805ECBC @ =0x0300085C
+	ldr r4, _0805ECBC @ =gPlayerData
 	ldr r0, [r4]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805ECC0 @ =0x086F3E84
@@ -30878,7 +30878,7 @@ sub_0805ECA4:
 	b _0805EDE0
 	.incbin "baserom_jp.gba", 0x5ECBA, 0x2
 _0805ECBC:
-	.word 0x0300085C
+	.word gPlayerData
 _0805ECC0:
 	.word 0x086F3E84
 _0805ECC4:
@@ -31083,7 +31083,7 @@ sub_0805EE28:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _0805EE54 @ =0x0300085C
+	ldr r0, _0805EE54 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805EE58 @ =0x086F3F78
@@ -31103,7 +31103,7 @@ _0805EE4A:
 	bl sub_0804B6C0
 	b _0805EE8C
 _0805EE54:
-	.word 0x0300085C
+	.word gPlayerData
 _0805EE58:
 	.word 0x086F3F78
 _0805EE5C:
@@ -31813,7 +31813,7 @@ sub_0805F374:
 	rsbs r0, r0, #0
 	ands r3, r0
 	str r3, [r4, #0x10]
-	ldr r0, _0805F3A4 @ =0x03000834
+	ldr r0, _0805F3A4 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r2, #0x40
@@ -31830,7 +31830,7 @@ sub_0805F374:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5F3A2, 0x2
 _0805F3A4:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805F3A8
 sub_0805F3A8:
@@ -31842,7 +31842,7 @@ sub_0805F3A8:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805F3F4
-	ldr r0, _0805F3E0 @ =0x0300085C
+	ldr r0, _0805F3E0 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r2, [r0, #0x5c]
 	ldr r0, _0805F3E4 @ =0x086F3F24
@@ -31863,7 +31863,7 @@ _0805F3D6:
 	movs r0, #1
 	b _0805F3F6
 _0805F3E0:
-	.word 0x0300085C
+	.word gPlayerData
 _0805F3E4:
 	.word 0x086F3F24
 _0805F3E8:
@@ -31888,7 +31888,7 @@ sub_0805F3FC:
 	rsbs r0, r0, #0
 	ands r3, r0
 	str r3, [r4, #0x10]
-	ldr r0, _0805F42C @ =0x03000834
+	ldr r0, _0805F42C @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r2, #0x40
@@ -31905,7 +31905,7 @@ sub_0805F3FC:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5F42A, 0x2
 _0805F42C:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805F430
 sub_0805F430:
@@ -31917,7 +31917,7 @@ sub_0805F430:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805F47C
-	ldr r0, _0805F468 @ =0x0300085C
+	ldr r0, _0805F468 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r2, [r0, #0x5c]
 	ldr r0, _0805F46C @ =0x086F3F24
@@ -31938,7 +31938,7 @@ _0805F45E:
 	movs r0, #1
 	b _0805F47E
 _0805F468:
-	.word 0x0300085C
+	.word gPlayerData
 _0805F46C:
 	.word 0x086F3F24
 _0805F470:
@@ -31963,7 +31963,7 @@ sub_0805F484:
 	rsbs r0, r0, #0
 	ands r3, r0
 	str r3, [r4, #0x10]
-	ldr r0, _0805F4B4 @ =0x03000834
+	ldr r0, _0805F4B4 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r2, #0x40
@@ -31980,7 +31980,7 @@ sub_0805F484:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5F4B2, 0x2
 _0805F4B4:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805F4B8
 sub_0805F4B8:
@@ -31992,7 +31992,7 @@ sub_0805F4B8:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805F504
-	ldr r0, _0805F4F0 @ =0x0300085C
+	ldr r0, _0805F4F0 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r2, [r0, #0x5c]
 	ldr r0, _0805F4F4 @ =0x086F3F24
@@ -32013,7 +32013,7 @@ _0805F4E6:
 	movs r0, #1
 	b _0805F506
 _0805F4F0:
-	.word 0x0300085C
+	.word gPlayerData
 _0805F4F4:
 	.word 0x086F3F24
 _0805F4F8:
@@ -32038,7 +32038,7 @@ sub_0805F560:
 	rsbs r0, r0, #0
 	ands r3, r0
 	str r3, [r4, #0x10]
-	ldr r0, _0805F590 @ =0x03000834
+	ldr r0, _0805F590 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x10]
 	movs r2, #0x40
@@ -32055,14 +32055,14 @@ sub_0805F560:
 	bx r0
 	.incbin "baserom_jp.gba", 0x5F58E, 0x2
 _0805F590:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805F594
 sub_0805F594:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _0805F5C0 @ =0x0300085C
+	ldr r0, _0805F5C0 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805F5C4 @ =0x086F3DD0
@@ -32082,7 +32082,7 @@ _0805F5B6:
 	bl sub_0805F604
 	b _0805F5FC
 _0805F5C0:
-	.word 0x0300085C
+	.word gPlayerData
 _0805F5C4:
 	.word 0x086F3DD0
 _0805F5C8:
@@ -32233,7 +32233,7 @@ sub_0805F728:
 	rsbs r2, r2, #0
 	ands r4, r2
 	str r4, [r0, #0x10]
-	ldr r2, _0805F750 @ =0x03000834
+	ldr r2, _0805F750 @ =gPlayerActor
 	ldr r5, [r2]
 	ldr r2, [r5, #0x10]
 	movs r3, #0x40
@@ -32247,14 +32247,14 @@ sub_0805F728:
 	pop {r0}
 	bx r0
 _0805F750:
-	.word 0x03000834
+	.word gPlayerActor
 
 	thumb_func_start sub_0805F754
 sub_0805F754:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _0805F774 @ =0x0300085C
+	ldr r0, _0805F774 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805F778 @ =0x086F3F04
@@ -32267,7 +32267,7 @@ sub_0805F754:
 	bl sub_0805D498
 	b _0805F7D0
 _0805F774:
-	.word 0x0300085C
+	.word gPlayerData
 _0805F778:
 	.word 0x086F3F04
 _0805F77C:
@@ -33273,7 +33273,7 @@ sub_0805FEB0:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r5, #0x10]
-	ldr r6, _0805FF9C @ =0x03000834
+	ldr r6, _0805FF9C @ =gPlayerActor
 	ldr r0, [r6]
 	ldr r0, [r0, #0x10]
 	movs r1, #0x40
@@ -33385,7 +33385,7 @@ _0805FF84:
 	b _080601AA
 	.incbin "baserom_jp.gba", 0x5FF9A, 0x2
 _0805FF9C:
-	.word 0x03000834
+	.word gPlayerActor
 _0805FFA0:
 	.word sub_0803EF00+1
 _0805FFA4:
@@ -33395,7 +33395,7 @@ _0805FFA8:
 _0805FFAC:
 	.word 0x086F47F4
 _0805FFB0:
-	ldr r3, _0805FFC0 @ =0x0300085C
+	ldr r3, _0805FFC0 @ =gPlayerData
 	ldr r0, [r3]
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0805FFC4 @ =0x086F3F0C
@@ -33404,7 +33404,7 @@ _0805FFB0:
 	ldr r0, _0805FFC8 @ =0x086F475C
 	b _08060138
 _0805FFC0:
-	.word 0x0300085C
+	.word gPlayerData
 _0805FFC4:
 	.word 0x086F3F0C
 _0805FFC8:

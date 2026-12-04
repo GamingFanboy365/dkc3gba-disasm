@@ -742,3 +742,26 @@
 03000340 gObjPalWork                     ; data. pointer: 16 slots x 16 colours as 0x00BBGGRR words
 03000394 gObjPalBuffer                   ; data. pointer: OBJ palette buffer (16 x 32 bytes)
 03000E70 gPalFadeExempt                  ; data. bitset by palette id
+080004B8 Camera_SetStyle                 ; (n) gCamera+0x34: per-situation framing (2 player, 8 player data pos, 9/10 wide margins, 0xB...)
+080004C4 Camera_Init                     ; (mode): clears offsets, snaps to the target with one Camera_Update, then switches to smooth
+080004EC Camera_SetMode                  ; (mode) gCamera+0x30: 0 off, 1-3 follow target, 4 scripted
+080004F8 Camera_SetTracking              ; (n) gCamera+0x44: 1 = jump straight to the target, else ease towards it
+08000504 Camera_SetOffset                ; (dx, dy) gCamera+0x28/+0x2C, pixels added to the framing target
+08000510 Camera_Update                   ; target (+0x18/+0x1C) -> clamped to gBackground size -> +0x20/+0x24 -> eased into x/y (+0/+4)
+08002B14 Resource_LoadUnpacked           ; (type, index, heap, u32 *size): GetResource, then unpack into a new AllocA block (stored types return the ROM data)
+0800F8E0 Background_Init                 ; (layer descriptor built by LoadBackground): allocates gBackground (0x164 bytes), loads the layers
+03000834 gPlayerActor                    ; data. lead Kong actor (set by PlayerKong1_Init)
+0300085C gPlayerData                     ; data. lead Kong's 0x428-byte player block (actor +0x114)
+030002DC gBackground                     ; data. pointer: BG state; +6 record, +0xC/+0x10 size in pixels, per-layer 0x54-byte blocks from +0x3C
+0800EA5C Text_CopyToBuffer               ; (buf, text id) -> record flags: GetText + strcpy
+080018B0 String_ReplaceToken             ; (str, token, replacement, flags) -> new string (used for XXXXX -> Kong name)
+0800EAE0 Text_GetReplaced                ; (id, token id, replacement id, u32 *flags) -> AllocA'd text with the token replaced
+080A79A8 Text_GetWithKongName            ; (id, u32 *flags): replaces "XXXXX" (text 423) with Dixie / Kiddy / Kongs (424-426) from gGameState +0x14/+0x1B
+0800E1E0 TextBox_Create                  ; (str, flags, x, y): measures and renders the text into a window
+0800E57C DialogBox_Create                ; (str, flags, x, y, tail) -> 0x34-byte box; +0x20 text box, +0x30 state; sets BLDALPHA
+0800E5E0 DialogBox_Update                ; per-frame state machine (+0x30: 0 open, 1 shown / wait for keys, 2 close)
+080A1610 Hut_GetNpcActor                 ; FindActorByClass(class from 0x086F3D04[screen data +0xC]) or NULL
+080A12F4 Hut_GetNpcSpeechPos             ; (npc actor, out x, y, tail): per-class (0xCC..0x122) speech anchor
+080A167C Hut_Say                         ; (str, flags) -> DialogBox_Create at the hut NPC
+080A16D4 Hut_SayString                   ; wrapper of Hut_Say
+080A16AC Hut_SayText                     ; (text id): Text_GetWithKongName + Hut_Say + Free

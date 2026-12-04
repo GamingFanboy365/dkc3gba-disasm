@@ -8,10 +8,16 @@
 0300025C gCurrentRoom                    ; data. level-table index of the room being entered (US)
 03000260 gSoftResetDisabled              ; data
 030002B0 gVBlankCount                    ; data
+030002C0 gObjPalRefs                     ; data. u8[16] reference count per OBJ palette slot
+030002DC gBackground                     ; data. pointer: BG state; +6 record, +0xC/+0x10 size in pixels, per-layer 0x54-byte blocks from +0x3C
 030002EC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
+03000300 gObjPalIds                      ; data. u16[16] palette id (archive type 0 index) per slot, 0xFFFF = free
 03000328 gKeysNew                        ; data. newly pressed this frame
+03000330 gObjPalFlags                    ; data. u8[16]: bit0 follows tint/fades, bit1 fade-exempt, bit2 dirty
+03000340 gObjPalWork                     ; data. pointer: 16 slots x 16 colours as 0x00BBGGRR words
 03000344 gActorList                      ; data. head of the active actor list
 03000350 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
+03000394 gObjPalBuffer                   ; data. pointer: OBJ palette buffer (16 x 32 bytes)
 030003A8 gGameMode                       ; data. last mode taken by GameLoop
 030003AC gSaveInProgress                 ; data
 030003B4 gKeysHeld                       ; data
@@ -21,6 +27,8 @@
 0300044C gPlayerName                     ; data. 3 letters + NUL (gGameState + 0x0C); default "DKC"
 0300066C gLoadedAnimBankCount            ; data
 030006A0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
+03000834 gPlayerActor                    ; data. lead Kong actor (set by PlayerKong1_Init)
+0300085C gPlayerData                     ; data. lead Kong's 0x428-byte player block (actor +0x114)
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03000DC0 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
@@ -28,6 +36,7 @@
 03000E5C gCollisionList                  ; data. registered collision nodes
 03000E60 gCollisionHitCount              ; data
 03000E64 gCollisionSensors               ; data. sensors: {+4 next, +8 actor, +0xC hitbox, +0x11 group bitmask, +0x24 hit}
+03000E70 gPalFadeExempt                  ; data. bitset by palette id
 03000EC0 gSaveManager                    ; data. slot status words; +0x10 pointers to the 3 loaded slots
 03000EDC gGlobalSave                     ; data. 0x88-byte global save (in-RAM copy)
 03000F64 gCurrentSaveSlot                ; data. 0x78-byte slot being played (+0x7C = slot index)
@@ -56,6 +65,13 @@
 0800046C IrqDma1                         ; IRQ table slot 9 (sound DMA)
 08000470 IrqDummy                        ; default handler for unused slots
 08000474 SetIrqHandler                   ; (slot, fn) with IME off
+080004B8 Camera_SetStyle                 ; (n) gCamera+0x34: per-situation framing (2 player, 8 player data pos, 9/10 wide margins, 0xB...)
+080004C4 Camera_Init                     ; (mode): clears offsets, snaps to the target with one Camera_Update, then switches to smooth
+080004EC Camera_SetMode                  ; (mode) gCamera+0x30: 0 off, 1-3 follow target, 4 scripted
+080004F8 Camera_SetTracking              ; (n) gCamera+0x44: 1 = jump straight to the target, else ease towards it
+08000504 Camera_SetOffset                ; (dx, dy) gCamera+0x28/+0x2C, pixels added to the framing target
+08000510 Camera_Update                   ; target (+0x18/+0x1C) -> clamped to gBackground size -> +0x20/+0x24 -> eased into x/y (+0/+4)
+080019FC String_ReplaceToken             ; (str, token, replacement, flags) -> new string (used for XXXXX -> Kong name)
 08001BE4 StrLen                          
 08001BFC CharIsLower                     ; 'a'-'z' or accented lowercase (> 0xDC)
 08001C20 CharIsUpper                     ; 'A'-'Z' or accented uppercase (0xC0-0xDC)
@@ -91,6 +107,7 @@
 08002A38 GetResource                     ; (type, index) -> ptr into archive (dir 0x080E3A10, base 0x080E3A38)
 08002A58 LoadResource                    ; (dest, type, index, *size) decompress by header method
 08002B48 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
+08002C64 Resource_LoadUnpacked           ; (type, index, heap, u32 *size): GetResource, then unpack into a new AllocA block (stored types return the ROM data)
 08002DA8 TextCache_Reset                 ; marks the gTextCache slots empty (called by GameLoop)
 08002E1C TextCache_LoadGroup             ; loads a string group into one of the cache slots
 08002FE8 GetText                         ; (id): id >= 10000 -> secondary bank (type 8 entry 1, id - 10000)
@@ -206,8 +223,14 @@
 0800D268 Sprite_SetAnim                  ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
 0800D414 GetGameFlag                     ; (n): bit n of the progress flag array at gGameState + 0xBA
 0800D430 SetGameFlag                     ; (bit): sets a progress bit at gGameState+0xBA (see GetGameFlag)
+0800E3EC TextBox_Create                  ; (str, flags, x, y): measures and renders the text into a window
+0800E788 DialogBox_Create                ; (str, flags, x, y, tail) -> 0x34-byte box; +0x20 text box, +0x30 state; sets BLDALPHA
+0800E7EC DialogBox_Update                ; per-frame state machine (+0x30: 0 open, 1 shown / wait for keys, 2 close)
+0800EC68 Text_CopyToBuffer               ; (buf, text id) -> record flags: GetText + strcpy
+0800ECEC Text_GetReplaced                ; (id, token id, replacement id, u32 *flags) -> AllocA'd text with the token replaced
 0800F0F4 TextSprite_Create               ; (str, flags): measures the text, allocates a sprite and renders the glyphs into OBJ VRAM
 0800F310 MeasureText                     ; (str, flags): width -> 0x03001014, height -> 0x03001008, glyph count -> 0x03001020
+0800FAE8 Background_Init                 ; (layer descriptor built by LoadBackground): allocates gBackground (0x164 bytes), loads the layers
 0800FFA0 LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 080146EC IsVramAddress                   
 08014FFC ResetBlendRegs                  ; BLDCNT/BLDALPHA/BLDY = 0
@@ -622,6 +645,11 @@
 080A1F58 NpcFunky223_Update              ; classes 223,224,225 [emu]
 080A1F70 NpcFunky226_Update              ; class 226 [emu]
 080A1F84 NpcFunky223_Destroy             ; classes 223,224,225,226 [emu]
+080A2310 Hut_GetNpcSpeechPos             ; (npc actor, out x, y, tail): per-class (0xCC..0x122) speech anchor
+080A2634 Hut_GetNpcActor                 ; FindActorByClass(class from 0x086F3D04[screen data +0xC]) or NULL
+080A26A0 Hut_Say                         ; (str, flags) -> DialogBox_Create at the hut NPC
+080A26D0 Hut_SayText                     ; (text id): Text_GetWithKongName + Hut_Say + Free
+080A26F8 Hut_SayString                   ; wrapper of Hut_Say
 080A283C HutScreen_Init                  ; frontend screen 20 init
 080A2AAC HutScreen_Update                ; frontend screen 20 update
 080A2BE4 HutScreen_Draw                  ; frontend screen 20 draw
@@ -658,6 +686,7 @@
 080A73A0 SaveSlot_Unpack                 ; gCurrentSaveSlot -> gGameState (field table in docs/notes.md)
 080A7544 SaveSlot_Pack                   ; gGameState -> gCurrentSaveSlot
 080A7C40 EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
+080A8ABC Text_GetWithKongName            ; (id, u32 *flags): replaces "XXXXX" (text 423) with Dixie / Kiddy / Kongs (424-426) from gGameState +0x14/+0x1B
 080AC9BC EnterGameMode3                  
 080AEC64 SoundInit                       ; -> Snd_Init
 080AEC70 SoundVBlank                     ; -> Snd_VBlankSwapBuffers
@@ -725,9 +754,3 @@
 08714AE4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 0871F970 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
 08F4BDE4 gFontTable                      ; data. font descriptors {u16 glyph w, line h, cell h, ..., +0xE tiles/glyph, +0x10 chars resource, +0x12 ?, +0x14 char map}
-030002C0 gObjPalRefs                     ; data. u8[16] reference count per OBJ palette slot
-03000300 gObjPalIds                      ; data. u16[16] palette id (archive type 0 index) per slot, 0xFFFF = free
-03000330 gObjPalFlags                    ; data. u8[16]: bit0 follows tint/fades, bit1 fade-exempt, bit2 dirty
-03000340 gObjPalWork                     ; data. pointer: 16 slots x 16 colours as 0x00BBGGRR words
-03000394 gObjPalBuffer                   ; data. pointer: OBJ palette buffer (16 x 32 bytes)
-03000E70 gPalFadeExempt                  ; data. bitset by palette id

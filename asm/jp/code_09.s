@@ -4506,9 +4506,9 @@ sub_080923D4:
 	str r0, [r1, #0xc]
 	bl sub_080004AC
 	movs r0, #1
-	bl sub_080004B8
+	bl Camera_SetStyle
 	movs r0, #2
-	bl sub_080004C4
+	bl Camera_Init
 	movs r0, #0xa7
 	bl AnimBank_NeedsLoading
 	cmp r0, #0
@@ -5091,7 +5091,7 @@ _0809289E:
 	strh r0, [r1]
 	movs r0, #9
 	bl Palette_SetFadeExempt
-	ldr r0, _08092938 @ =0x030002DC
+	ldr r0, _08092938 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r5, [r0, r1]
@@ -5132,7 +5132,7 @@ _08092930:
 _08092934:
 	.word 0x03001008
 _08092938:
-	.word 0x030002DC
+	.word gBackground
 _0809293C:
 	cmp r3, #0
 	beq _08092984
@@ -5498,7 +5498,7 @@ _08092C06:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08092C44
-	ldr r0, _08092C40 @ =0x030002DC
+	ldr r0, _08092C40 @ =gBackground
 	ldr r0, [r0]
 	movs r2, #6
 	ldrsh r4, [r0, r2]
@@ -5518,7 +5518,7 @@ _08092C06:
 _08092C3C:
 	.word gGameState
 _08092C40:
-	.word 0x030002DC
+	.word gBackground
 _08092C44:
 	movs r0, #0xbb
 	bl sub_080A726C
@@ -5747,7 +5747,7 @@ EnterGameMode6:
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	bl LoadBackground
-	ldr r4, _08092F70 @ =0x030002DC
+	ldr r4, _08092F70 @ =gBackground
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -5837,8 +5837,8 @@ _08092EB8:
 	rsbs r1, r1, #0
 	asrs r1, r1, #0x10
 	adds r0, r5, #0
-	bl sub_08000504
-	bl sub_08000510
+	bl Camera_SetOffset
+	bl Camera_Update
 	bl sub_08092624
 _08092F1A:
 	bl sub_080098E4
@@ -5873,7 +5873,7 @@ _08092F48:
 _08092F6C:
 	.word gCurrentRoom
 _08092F70:
-	.word 0x030002DC
+	.word gBackground
 _08092F74:
 	.word gLevelTable
 _08092F78:
@@ -6531,7 +6531,7 @@ sub_08093410:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	ldr r0, _08093450 @ =0x030002DC
+	ldr r0, _08093450 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -6558,7 +6558,7 @@ sub_08093410:
 	movs r0, #1
 	b _08093456
 _08093450:
-	.word 0x030002DC
+	.word gBackground
 _08093454:
 	movs r0, #0
 _08093456:
@@ -9344,7 +9344,7 @@ _080949B4:
 sub_080949B8:
 	push {lr}
 	movs r1, #0
-	ldr r0, _080949D8 @ =0x030002DC
+	ldr r0, _080949D8 @ =gBackground
 	ldr r0, [r0]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -9359,7 +9359,7 @@ sub_080949B8:
 	b _08094A04
 	.incbin "baserom_jp.gba", 0x949D6, 0x2
 _080949D8:
-	.word 0x030002DC
+	.word gBackground
 _080949DC:
 	cmp r0, #0xea
 	beq _080949F8
@@ -9392,7 +9392,7 @@ _08094A04:
 sub_08094A0C:
 	push {lr}
 	adds r1, r0, #0
-	ldr r0, _08094A2C @ =0x030002DC
+	ldr r0, _08094A2C @ =gBackground
 	ldr r0, [r0]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -9407,7 +9407,7 @@ sub_08094A0C:
 	b _08094A60
 	.incbin "baserom_jp.gba", 0x94A2A, 0x2
 _08094A2C:
-	.word 0x030002DC
+	.word gBackground
 _08094A30:
 	cmp r0, #0xea
 	beq _08094A52
@@ -9441,7 +9441,7 @@ _08094A60:
 sub_08094A64:
 	push {lr}
 	adds r1, r0, #0
-	ldr r0, _08094A84 @ =0x030002DC
+	ldr r0, _08094A84 @ =gBackground
 	ldr r0, [r0]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -9456,7 +9456,7 @@ sub_08094A64:
 	b _08094AB8
 	.incbin "baserom_jp.gba", 0x94A82, 0x2
 _08094A84:
-	.word 0x030002DC
+	.word gBackground
 _08094A88:
 	cmp r0, #0xea
 	beq _08094AAA
@@ -9732,7 +9732,7 @@ _08094C90:
 sub_08094C94:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _08094CB4 @ =0x030002DC
+	ldr r0, _08094CB4 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -9747,7 +9747,7 @@ sub_08094C94:
 	b _08094D9E
 	.incbin "baserom_jp.gba", 0x94CB2, 0x2
 _08094CB4:
-	.word 0x030002DC
+	.word gBackground
 _08094CB8:
 	cmp r0, #0xea
 	beq _08094D5E
@@ -9873,7 +9873,7 @@ _08094DA0:
 sub_08094DA8:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _08094DC8 @ =0x030002DC
+	ldr r0, _08094DC8 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -9888,7 +9888,7 @@ sub_08094DA8:
 	b _08094E92
 	.incbin "baserom_jp.gba", 0x94DC6, 0x2
 _08094DC8:
-	.word 0x030002DC
+	.word gBackground
 _08094DCC:
 	cmp r0, #0xea
 	beq _08094E56
@@ -10002,7 +10002,7 @@ sub_08094E9C:
 	adds r2, r0, #0
 	movs r1, #1
 	rsbs r1, r1, #0
-	ldr r0, _08094EC0 @ =0x030002DC
+	ldr r0, _08094EC0 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
 	ldrsh r0, [r0, r3]
@@ -10017,7 +10017,7 @@ sub_08094E9C:
 	b _08094EE2
 	.incbin "baserom_jp.gba", 0x94EBE, 0x2
 _08094EC0:
-	.word 0x030002DC
+	.word gBackground
 _08094EC4:
 	cmp r0, #0xea
 	beq _08094EDC
@@ -10078,7 +10078,7 @@ _08094F1C:
 	thumb_func_start sub_08094F20
 sub_08094F20:
 	push {lr}
-	ldr r0, _08094F38 @ =0x030002DC
+	ldr r0, _08094F38 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -10090,7 +10090,7 @@ sub_08094F20:
 	b _08094F3E
 	.incbin "baserom_jp.gba", 0x94F36, 0x2
 _08094F38:
-	.word 0x030002DC
+	.word gBackground
 _08094F3C:
 	movs r0, #0
 _08094F3E:
@@ -10915,7 +10915,7 @@ _080955B6:
 	bl sub_0800F170
 	adds r0, r7, #0
 	movs r1, #0x1b
-	bl sub_0800EF58
+	bl Text_CopyToBuffer
 	adds r4, r0, #0
 	ldr r2, [r6, #0x10]
 	mov r0, r8
@@ -11030,7 +11030,7 @@ sub_0809569C:
 sub_080956A0:
 	push {lr}
 	movs r1, #0
-	ldr r0, _080956B8 @ =0x030002DC
+	ldr r0, _080956B8 @ =gBackground
 	ldr r0, [r0]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -11041,7 +11041,7 @@ sub_080956A0:
 	b _080956C6
 	.incbin "baserom_jp.gba", 0x956B6, 0x2
 _080956B8:
-	.word 0x030002DC
+	.word gBackground
 _080956BC:
 	ldr r1, _080956C0 @ =0x086F73B8
 	b _080956C6
@@ -12360,7 +12360,7 @@ _08096124:
 	movs r0, #1
 	str r0, [r5]
 _08096146:
-	ldr r0, _08096168 @ =0x030002DC
+	ldr r0, _08096168 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -12377,7 +12377,7 @@ _08096160:
 _08096164:
 	.word gKeysHeld
 _08096168:
-	.word 0x030002DC
+	.word gBackground
 _0809616C:
 	ldr r1, _080961A8 @ =0x086F7458
 	movs r2, #0x10
@@ -12387,7 +12387,7 @@ _0809616C:
 	ldr r1, [r5, #0x18]
 	adds r0, r4, #0
 	bl sub_08096D90
-	ldr r0, _080961AC @ =0x030002DC
+	ldr r0, _080961AC @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -12410,7 +12410,7 @@ _08096194:
 _080961A8:
 	.word 0x086F7458
 _080961AC:
-	.word 0x030002DC
+	.word gBackground
 _080961B0:
 	.word gKeysHeld
 _080961B4:
@@ -14558,7 +14558,7 @@ _080972C6:
 	movs r0, #9
 	movs r2, #0
 	movs r3, #0
-	bl sub_08002CE4
+	bl Resource_LoadUnpacked
 	ldr r5, _08097348 @ =0x0300121C
 	ldr r1, [r5]
 	adds r1, #0xd4
@@ -14606,7 +14606,7 @@ _080972F8:
 	strh r1, [r0]
 	adds r0, #2
 	strh r2, [r0]
-	ldr r4, _0809735C @ =0x030002DC
+	ldr r4, _0809735C @ =gBackground
 	movs r0, #0xb2
 	lsls r0, r0, #1
 	movs r1, #8
@@ -14626,7 +14626,7 @@ _08097354:
 _08097358:
 	.word 0x04000028
 _0809735C:
-	.word 0x030002DC
+	.word gBackground
 
 	thumb_func_start sub_08097360
 sub_08097360:
@@ -17174,7 +17174,7 @@ EnterCrankysDojo:
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	bl LoadBackground
-	ldr r5, _08098740 @ =0x030002DC
+	ldr r5, _08098740 @ =gBackground
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -17227,7 +17227,7 @@ _080986CE:
 	bl AdvanceFrame
 	bl sub_08098750
 	bl UpdateKeys
-	bl sub_08000510
+	bl Camera_Update
 	bl sub_080069B4
 	bl UpdateAllActors
 	bl sub_0809887C
@@ -17261,7 +17261,7 @@ _0809871A:
 _0809873C:
 	.word gCurrentRoom
 _08098740:
-	.word 0x030002DC
+	.word gBackground
 _08098744:
 	.word gLevelTable
 _08098748:
@@ -17307,12 +17307,12 @@ sub_0809877C:
 	movs r1, #0
 	bl sub_080004A0
 	movs r0, #1
-	bl sub_080004B8
+	bl Camera_SetStyle
 	movs r0, #1
-	bl sub_080004C4
+	bl Camera_Init
 	ldr r0, [r5]
 	adds r0, #0x4c
-	ldr r1, _080987F0 @ =0x030002DC
+	ldr r1, _080987F0 @ =gBackground
 	ldr r1, [r1]
 	movs r2, #6
 	ldrsh r1, [r1, r2]
@@ -17344,7 +17344,7 @@ sub_0809877C:
 _080987EC:
 	.word 0x03001220
 _080987F0:
-	.word 0x030002DC
+	.word gBackground
 _080987F4:
 	.word gGameState
 _080987F8:
@@ -17386,7 +17386,7 @@ _08098834:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08098870
-	ldr r0, _08098864 @ =0x030002DC
+	ldr r0, _08098864 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -17403,7 +17403,7 @@ _0809885C:
 _08098860:
 	.word 0x03001220
 _08098864:
-	.word 0x030002DC
+	.word gBackground
 _08098868:
 	movs r0, #0x29
 	bl sub_080A7250
@@ -20054,7 +20054,7 @@ EnterBananaBirdCave:
 	movs r2, #0
 	ldrsh r0, [r7, r2]
 	bl LoadBackground
-	ldr r5, _08099D84 @ =0x030002DC
+	ldr r5, _08099D84 @ =gBackground
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -20115,7 +20115,7 @@ _08099D08:
 	bl AdvanceFrame
 	bl sub_08099D98
 	bl UpdateKeys
-	bl sub_08000510
+	bl Camera_Update
 	bl sub_080069B4
 	bl UpdateAllActors
 	bl sub_080AAA78
@@ -20153,7 +20153,7 @@ _08099D5A:
 _08099D80:
 	.word gCurrentRoom
 _08099D84:
-	.word 0x030002DC
+	.word gBackground
 _08099D88:
 	.word gLevelTable
 _08099D8C:
@@ -20422,14 +20422,14 @@ sub_08099F70:
 	movs r1, #0
 	bl sub_080004A0
 	movs r0, #1
-	bl sub_080004B8
+	bl Camera_SetStyle
 	movs r0, #1
-	bl sub_080004C4
+	bl Camera_Init
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r1, #0x38]
-	ldr r0, _0809A008 @ =0x030002DC
+	ldr r0, _0809A008 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -20481,7 +20481,7 @@ _08099FE2:
 _0809A004:
 	.word 0x03001224
 _0809A008:
-	.word 0x030002DC
+	.word gBackground
 _0809A00C:
 	.word 0x080E3644
 
@@ -20621,7 +20621,7 @@ _0809A12E:
 	ldr r0, [r5]
 	adds r0, #0x98
 	ldr r0, [r0]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809A13E
 	b _0809A2B0
@@ -21780,9 +21780,9 @@ sub_0809A9D4:
 	movs r1, #0
 	bl sub_080004A0
 	movs r0, #1
-	bl sub_080004B8
+	bl Camera_SetStyle
 	movs r0, #1
-	bl sub_080004C4
+	bl Camera_Init
 	ldr r0, [r5]
 	adds r0, #0xf8
 	movs r4, #0
@@ -21831,7 +21831,7 @@ EnterCredits:
 	movs r2, #0
 	ldrsh r0, [r7, r2]
 	bl LoadBackground
-	ldr r5, _0809AB5C @ =0x030002DC
+	ldr r5, _0809AB5C @ =gBackground
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -21891,7 +21891,7 @@ _0809AAE0:
 	bl AdvanceFrame
 	bl sub_0809AB70
 	bl UpdateKeys
-	bl sub_08000510
+	bl Camera_Update
 	bl sub_080069B4
 	bl UpdateAllActors
 	bl sub_080AAA78
@@ -21929,7 +21929,7 @@ _0809AB32:
 _0809AB58:
 	.word gCurrentRoom
 _0809AB5C:
-	.word 0x030002DC
+	.word gBackground
 _0809AB60:
 	.word gLevelTable
 _0809AB64:
@@ -22453,9 +22453,9 @@ sub_0809AF1C:
 	movs r1, #0
 	bl sub_080004A0
 	movs r0, #1
-	bl sub_080004B8
+	bl Camera_SetStyle
 	movs r0, #1
-	bl sub_080004C4
+	bl Camera_Init
 	ldr r0, [r4]
 	adds r0, #0x58
 	movs r5, #0
@@ -22492,7 +22492,7 @@ EnterAllTimeGreats:
 	movs r2, #0
 	ldrsh r0, [r7, r2]
 	bl LoadBackground
-	ldr r5, _0809B08C @ =0x030002DC
+	ldr r5, _0809B08C @ =gBackground
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -22552,7 +22552,7 @@ _0809B010:
 	bl AdvanceFrame
 	bl sub_0809B0A0
 	bl UpdateKeys
-	bl sub_08000510
+	bl Camera_Update
 	bl sub_080069B4
 	bl UpdateAllActors
 	bl sub_080AAA78
@@ -22590,7 +22590,7 @@ _0809B062:
 _0809B088:
 	.word gCurrentRoom
 _0809B08C:
-	.word 0x030002DC
+	.word gBackground
 _0809B090:
 	.word gLevelTable
 _0809B094:
@@ -23138,7 +23138,7 @@ EnterGameMode11:
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl LoadBackground
-	ldr r4, _0809B600 @ =0x030002DC
+	ldr r4, _0809B600 @ =gBackground
 	ldr r0, [r4]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
@@ -23200,9 +23200,9 @@ _0809B52E:
 	movs r0, #0
 	bl sub_080004A0
 	movs r0, #1
-	bl sub_080004B8
+	bl Camera_SetStyle
 	movs r0, #1
-	bl sub_080004C4
+	bl Camera_Init
 	bl sub_08086124
 	ldr r0, _0809B610 @ =gNextGameMode
 	ldr r0, [r0]
@@ -23214,7 +23214,7 @@ _0809B580:
 	bl AdvanceFrame
 	bl sub_0809B618
 	bl UpdateKeys
-	bl sub_08000510
+	bl Camera_Update
 	bl sub_080069B4
 	bl UpdateAllActors
 	bl sub_08086938
@@ -23253,7 +23253,7 @@ _0809B5D6:
 _0809B5FC:
 	.word gCurrentRoom
 _0809B600:
-	.word 0x030002DC
+	.word gBackground
 _0809B604:
 	.word gLevelTable
 _0809B608:
@@ -23324,9 +23324,9 @@ _0809B684:
 	movs r1, #0
 	bl sub_080004A0
 	movs r0, #1
-	bl sub_080004B8
+	bl Camera_SetStyle
 	movs r0, #1
-	bl sub_080004C4
+	bl Camera_Init
 	ldr r1, [r4]
 	movs r5, #0
 	movs r0, #0x80
@@ -23489,14 +23489,14 @@ sub_0809B7BC:
 	ldr r0, [r0, #0x70]
 	muls r0, r1, r0
 	asrs r0, r0, #8
-	ldr r1, _0809B7E4 @ =0x030002DC
+	ldr r1, _0809B7E4 @ =gBackground
 	ldr r1, [r1]
 	str r0, [r1, #0x54]
 	bx lr
 _0809B7E0:
 	.word gSineTable
 _0809B7E4:
-	.word 0x030002DC
+	.word gBackground
 
 	thumb_func_start sub_0809B7E8
 sub_0809B7E8:
@@ -25768,7 +25768,7 @@ sub_0809C8D0:
 	adds r3, #0xb8
 	movs r1, #0x4a
 	str r1, [r3]
-	ldr r2, _0809C900 @ =0x030002DC
+	ldr r2, _0809C900 @ =gBackground
 	ldr r2, [r2]
 	adds r2, #0xfc
 	lsls r1, r1, #8
@@ -25789,7 +25789,7 @@ _0809C8EC:
 	pop {r0}
 	bx r0
 _0809C900:
-	.word 0x030002DC
+	.word gBackground
 	.incbin "baserom_jp.gba", 0x9C904, 0x4
 
 	thumb_func_start sub_0809C908
@@ -25954,7 +25954,7 @@ _0809CA32:
 	str r0, [r1]
 	str r4, [r5]
 	ldr r0, _0809CA60 @ =0x0000019F
-	bl sub_080A2B48
+	bl Hut_SayText
 	adds r1, r6, #0
 	adds r1, #0xc0
 	str r0, [r1]
@@ -26007,7 +26007,7 @@ _0809CAB2:
 	adds r0, r3, #1
 _0809CAB4:
 	str r0, [r4]
-	ldr r0, _0809CAF8 @ =0x030002DC
+	ldr r0, _0809CAF8 @ =gBackground
 	ldr r1, [r0]
 	adds r1, #0xfc
 	ldr r0, [r4]
@@ -26035,14 +26035,14 @@ _0809CAE4:
 	ldr r0, [r5]
 	cmp r0, #0
 	beq _0809CB00
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809CAFC
 	movs r0, #0
 	str r0, [r5]
 	b _0809CB00
 _0809CAF8:
-	.word 0x030002DC
+	.word gBackground
 _0809CAFC:
 	movs r1, #0
 	mov sb, r1
@@ -26099,11 +26099,11 @@ _0809CB58:
 	bne _0809CB6C
 	movs r0, #0xd0
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r4]
 _0809CB6C:
 	ldr r0, [r4]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809CBDE
 	adds r1, r6, #0
@@ -27229,7 +27229,7 @@ _0809D31E:
 	bne _0809D35C
 	movs r0, #0x8d
 	lsls r0, r0, #1
-	ldr r1, _0809D36C @ =0x030002DC
+	ldr r1, _0809D36C @ =gBackground
 	ldr r3, [r1]
 	ldr r1, [r3, #0xc]
 	lsrs r2, r1, #0x1f
@@ -27259,7 +27259,7 @@ _0809D35C:
 	pop {r1}
 	bx r1
 _0809D36C:
-	.word 0x030002DC
+	.word gBackground
 
 	thumb_func_start sub_0809D370
 sub_0809D370:
@@ -27304,13 +27304,13 @@ _0809D3D0:
 	cmp r4, #0
 	beq _0809D3E2
 	ldr r0, _0809D3F4 @ =0x00000115
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #0x23
 	bl SetGameFlag
 _0809D3E2:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809D3EE
 	b _0809D610
@@ -27323,12 +27323,12 @@ _0809D3F4:
 _0809D3F8:
 	cmp r4, #0
 	beq _0809D41A
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	movs r1, #1
 	rsbs r1, r1, #0
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
-	ldr r0, _0809D420 @ =0x03000834
+	ldr r0, _0809D420 @ =gPlayerActor
 	ldr r4, [r0]
 	ldr r0, [r4]
 	str r0, [sp]
@@ -27340,7 +27340,7 @@ _0809D41A:
 	bl sub_080ACB1C
 	b _0809D584
 _0809D420:
-	.word 0x03000834
+	.word gPlayerActor
 _0809D424:
 	cmp r4, #0
 	bne _0809D42A
@@ -27348,7 +27348,7 @@ _0809D424:
 _0809D42A:
 	movs r0, #0x8c
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	b _0809D57E
 _0809D436:
@@ -27357,7 +27357,7 @@ _0809D436:
 	b _0809D57E
 _0809D43C:
 	ldr r0, _0809D448 @ =0x00000119
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	b _0809D57E
 	.incbin "baserom_jp.gba", 0x9D446, 0x2
@@ -27368,11 +27368,11 @@ _0809D44C:
 	beq _0809D45A
 	movs r0, #0x8d
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809D45A:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809D466
 	b _0809D610
@@ -27386,7 +27386,7 @@ _0809D46C:
 	b _0809D57E
 _0809D472:
 	ldr r0, _0809D47C @ =0x00000117
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	b _0809D57E
 _0809D47C:
@@ -27432,11 +27432,11 @@ _0809D4C2:
 	beq _0809D4D0
 	movs r0, #0x8e
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809D4D0:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809D4DC
 	b _0809D610
@@ -27445,7 +27445,7 @@ _0809D4DC:
 	str r0, [r5]
 	b _0809D610
 _0809D4E2:
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	adds r6, r0, #0
 	cmp r4, #0
 	beq _0809D4F0
@@ -27497,7 +27497,7 @@ _0809D53E:
 	cmp r4, #0
 	bne _0809D610
 	ldr r0, [r5, #0x3c]
-	ldr r1, _0809D560 @ =0x03000834
+	ldr r1, _0809D560 @ =gPlayerActor
 	ldr r1, [r1]
 	ldr r2, [r1]
 	ldr r3, [r1, #4]
@@ -27508,7 +27508,7 @@ _0809D53E:
 	str r0, [r5, #0x38]
 	b _0809D610
 _0809D560:
-	.word 0x03000834
+	.word gPlayerActor
 _0809D564:
 	bl sub_080ACB1C
 	b _0809D584
@@ -27516,7 +27516,7 @@ _0809D56A:
 	cmp r4, #0
 	beq _0809D576
 	ldr r0, _0809D590 @ =0x0000011D
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809D576:
 	bl sub_080ACB1C
@@ -27524,7 +27524,7 @@ _0809D576:
 	beq _0809D610
 _0809D57E:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 _0809D584:
 	cmp r0, #0
 	beq _0809D610
@@ -27539,13 +27539,13 @@ _0809D594:
 	beq _0809D5A2
 	movs r0, #0x8b
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809D5A2:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809D610
 	ldr r0, _0809D5C4 @ =gGameState
@@ -27562,11 +27562,11 @@ _0809D5C8:
 	beq _0809D5D6
 	movs r0, #0x8f
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809D5D6:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809D610
 	movs r0, #0xc
@@ -27576,13 +27576,13 @@ _0809D5E6:
 	cmp r4, #0
 	beq _0809D5F2
 	ldr r0, _0809D618 @ =0x0000011F
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809D5F2:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809D610
 	ldr r0, _0809D61C @ =gGameState
@@ -27742,7 +27742,7 @@ _0809D73A:
 _0809D73C:
 	str r0, [r5, #8]
 	ldr r0, _0809D750 @ =0x00000169
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #0x14
 	bl SetGameFlag
@@ -27789,7 +27789,7 @@ _0809D794:
 	str r0, [r5, #8]
 	ldr r0, _0809D7A8 @ =0x0000016D
 _0809D79E:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	b _0809D810
 	.incbin "baserom_jp.gba", 0x9D7A6, 0x2
@@ -27835,9 +27835,9 @@ _0809D7EC:
 	movs r0, #5
 	str r0, [r5, #8]
 	ldr r0, _0809D820 @ =0x0000016F
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	ldr r2, [r0]
 	asrs r2, r2, #8
 	ldr r3, [r0, #4]
@@ -27847,7 +27847,7 @@ _0809D7EC:
 	bl sub_080AB44C
 _0809D810:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809D898
 	ldr r0, [r5, #8]
@@ -27858,12 +27858,12 @@ _0809D820:
 _0809D824:
 	cmp r2, #0
 	beq _0809D846
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	movs r1, #1
 	rsbs r1, r1, #0
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
-	ldr r0, _0809D860 @ =0x03000834
+	ldr r0, _0809D860 @ =gPlayerActor
 	ldr r4, [r0]
 	ldr r0, [r4]
 	str r0, [sp]
@@ -27883,19 +27883,19 @@ _0809D846:
 	str r0, [r5]
 	b _0809D898
 _0809D860:
-	.word 0x03000834
+	.word gPlayerActor
 _0809D864:
 	cmp r2, #0
 	beq _0809D872
 	movs r0, #0xb8
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809D872:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809D898
 	b _0809D89C
@@ -28257,7 +28257,7 @@ _0809DB4C:
 	adds r4, r0, #0
 	ldr r1, _0809DBBC @ =0x000001A1
 	adds r0, r5, #0
-	bl sub_0800EF58
+	bl Text_CopyToBuffer
 	adds r6, r0, #0
 	bl sub_0801B784
 	movs r1, #0x14
@@ -28277,7 +28277,7 @@ _0809DB4C:
 	bl sub_0800EDC4
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080A2B70
+	bl Hut_SayString
 	str r0, [r7, #0x10]
 	adds r0, r4, #0
 	bl Free
@@ -28297,11 +28297,11 @@ _0809DBC8:
 	movs r0, #0xce
 	lsls r0, r0, #1
 _0809DBD2:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r7, #0x10]
 _0809DBD8:
 	ldr r0, [r7, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809DCB0
 	b _0809DC6C
@@ -28310,13 +28310,13 @@ _0809DBE4:
 	beq _0809DBF2
 	movs r0, #0xd1
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r7, #0x10]
 _0809DBF2:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r7, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809DCB0
 	ldr r0, _0809DC14 @ =gGameState
@@ -28347,11 +28347,11 @@ _0809DC30:
 	beq _0809DC3E
 	movs r0, #0xd0
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r7, #0x10]
 _0809DC3E:
 	ldr r0, [r7, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809DCB0
 	movs r0, #0x38
@@ -28380,11 +28380,11 @@ _0809DC72:
 	beq _0809DC80
 	movs r0, #0xcf
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r7, #0x10]
 _0809DC80:
 	ldr r0, [r7, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809DCB0
 	movs r0, #6
@@ -28448,7 +28448,7 @@ _0809DCFC:
 	bne _0809DD3A
 	movs r0, #0x8d
 	lsls r0, r0, #1
-	ldr r1, _0809DD4C @ =0x030002DC
+	ldr r1, _0809DD4C @ =gBackground
 	ldr r3, [r1]
 	ldr r1, [r3, #0xc]
 	lsrs r2, r1, #0x1f
@@ -28479,7 +28479,7 @@ _0809DD3A:
 	bx r1
 	.incbin "baserom_jp.gba", 0x9DD4A, 0x2
 _0809DD4C:
-	.word 0x030002DC
+	.word gBackground
 
 	thumb_func_start sub_0809DD50
 sub_0809DD50:
@@ -28556,11 +28556,11 @@ _0809DDDC:
 	movs r0, #0x91
 	lsls r0, r0, #1
 _0809DDE8:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r4, #0x10]
 _0809DDEE:
 	ldr r0, [r4, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809DDFA
 	b _0809DF00
@@ -28607,13 +28607,13 @@ _0809DE40:
 	beq _0809DE4C
 	ldr r0, _0809DE6C @ =0x00000125
 _0809DE46:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r4, #0x10]
 _0809DE4C:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r4, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809DF00
 	ldr r0, _0809DE70 @ =gGameState
@@ -28629,7 +28629,7 @@ _0809DE70:
 _0809DE74:
 	cmp r2, #0
 	beq _0809DE96
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	ldr r2, [r0]
 	asrs r2, r2, #8
 	ldr r3, [r0, #4]
@@ -28639,14 +28639,14 @@ _0809DE74:
 	bl sub_080AB44C
 	movs r0, #0x92
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r4, #0x10]
 _0809DE96:
 	bl sub_080ACB1C
 	cmp r0, #0
 	beq _0809DF00
 	ldr r0, [r4, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809DF00
 	movs r0, #0xa
@@ -28656,7 +28656,7 @@ _0809DEAE:
 	cmp r2, #0
 	beq _0809DEC6
 	ldr r0, [r4, #0x38]
-	ldr r1, _0809DEDC @ =0x03000834
+	ldr r1, _0809DEDC @ =gPlayerActor
 	ldr r1, [r1]
 	ldr r2, [r1]
 	ldr r3, [r1, #4]
@@ -28675,7 +28675,7 @@ _0809DEC6:
 	str r0, [r4]
 	b _0809DF00
 _0809DEDC:
-	.word 0x03000834
+	.word gPlayerActor
 _0809DEE0:
 	bl sub_080ACB1C
 	cmp r0, #0
@@ -28898,7 +28898,7 @@ _0809E0B6:
 	str r0, [r5, #8]
 	movs r0, #0x81
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #0x1b
 	bl SetGameFlag
@@ -28915,7 +28915,7 @@ _0809E0D0:
 	adds r0, r0, r4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #2
 	str r0, [r5, #8]
@@ -28943,7 +28943,7 @@ _0809E10C:
 	b _0809E322
 _0809E112:
 	ldr r0, _0809E120 @ =0x00000107
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #4
 	str r0, [r5, #8]
@@ -28989,7 +28989,7 @@ _0809E160:
 _0809E166:
 	cmp r2, #0
 	beq _0809E18A
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	ldr r2, [r0]
 	asrs r2, r2, #8
 	ldr r3, [r0, #4]
@@ -28998,7 +28998,7 @@ _0809E166:
 	movs r1, #0x1c
 	bl sub_080AB44C
 	ldr r0, _0809E198 @ =0x00000109
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #6
 	str r0, [r5, #8]
@@ -29021,7 +29021,7 @@ _0809E19C:
 	lsls r2, r2, #8
 	movs r3, #0xb4
 	lsls r3, r3, #7
-	ldr r0, _0809E1D0 @ =0x03000834
+	ldr r0, _0809E1D0 @ =gPlayerActor
 	ldr r4, [r0]
 	ldr r0, [r4]
 	str r0, [sp]
@@ -29038,7 +29038,7 @@ _0809E1C8:
 	b _0809E328
 	.incbin "baserom_jp.gba", 0x9E1CE, 0x2
 _0809E1D0:
-	.word 0x03000834
+	.word gPlayerActor
 _0809E1D4:
 	cmp r2, #0
 	beq _0809E2BE
@@ -29167,13 +29167,13 @@ _0809E2B2:
 	beq _0809E2BE
 	ldr r0, _0809E2D0 @ =0x00000113
 _0809E2B8:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E2BE:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809E346
 	b _0809E34A
@@ -29190,7 +29190,7 @@ _0809E2DA:
 	lsls r2, r2, #8
 	movs r3, #0xbe
 	lsls r3, r3, #7
-	ldr r0, _0809E30C @ =0x03000834
+	ldr r0, _0809E30C @ =gPlayerActor
 	ldr r4, [r0]
 	ldr r0, [r4]
 	str r0, [sp]
@@ -29203,11 +29203,11 @@ _0809E2DA:
 	movs r0, #0x12
 	str r0, [r5, #8]
 	adds r0, #0xff
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	b _0809E18A
 _0809E30C:
-	.word 0x03000834
+	.word gPlayerActor
 _0809E310:
 	cmp r2, #0
 	beq _0809E322
@@ -29216,11 +29216,11 @@ _0809E310:
 	movs r0, #0x8a
 	lsls r0, r0, #1
 _0809E31C:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E322:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 _0809E328:
 	cmp r0, #0
 	beq _0809E346
@@ -29510,11 +29510,11 @@ _0809E588:
 	ldrsh r4, [r0, r1]
 _0809E598:
 	adds r0, r4, #0
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E5A0:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809E5AC
 	b _0809E9CA
@@ -29586,13 +29586,13 @@ _0809E620:
 	adds r0, r0, r4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E63A:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809E64C
 	b _0809E9CA
@@ -29611,11 +29611,11 @@ _0809E664:
 	cmp r2, #0
 	beq _0809E670
 	movs r0, #0xc9
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E670:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809E67C
 	b _0809E9CA
@@ -29674,7 +29674,7 @@ _0809E6D8:
 	cmp r2, #0
 	beq _0809E708
 	movs r0, #0xcc
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -29682,7 +29682,7 @@ _0809E6D8:
 	lsls r2, r2, #7
 	movs r3, #0xb4
 	lsls r3, r3, #7
-	ldr r0, _0809E714 @ =0x03000834
+	ldr r0, _0809E714 @ =gPlayerActor
 	ldr r4, [r0]
 	ldr r0, [r4]
 	str r0, [sp]
@@ -29701,7 +29701,7 @@ _0809E708:
 _0809E712:
 	b _0809E9BC
 _0809E714:
-	.word 0x03000834
+	.word gPlayerActor
 _0809E718:
 	cmp r2, #0
 	bne _0809E71E
@@ -29713,11 +29713,11 @@ _0809E722:
 	cmp r2, #0
 	beq _0809E72E
 	movs r0, #0xce
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E72E:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809E73A
 	b _0809E9CA
@@ -29777,7 +29777,7 @@ _0809E798:
 	cmp r2, #0
 	beq _0809E708
 	movs r0, #0xd1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -29785,7 +29785,7 @@ _0809E798:
 	lsls r2, r2, #8
 	movs r3, #0xa8
 	lsls r3, r3, #7
-	ldr r0, _0809E7C8 @ =0x03000834
+	ldr r0, _0809E7C8 @ =gPlayerActor
 	ldr r4, [r0]
 	ldr r0, [r4]
 	str r0, [sp]
@@ -29797,7 +29797,7 @@ _0809E798:
 	b _0809E704
 	.incbin "baserom_jp.gba", 0x9E7C6, 0x2
 _0809E7C8:
-	.word 0x03000834
+	.word gPlayerActor
 _0809E7CC:
 	cmp r2, #0
 	bne _0809E7D2
@@ -29809,11 +29809,11 @@ _0809E7D6:
 	cmp r2, #0
 	beq _0809E7E2
 	movs r0, #0xd3
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E7E2:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809E7EE
 	b _0809E9CA
@@ -29880,7 +29880,7 @@ _0809E852:
 	lsls r2, r2, #7
 	movs r3, #0xd4
 	lsls r3, r3, #7
-	ldr r0, _0809E880 @ =0x03000834
+	ldr r0, _0809E880 @ =gPlayerActor
 	ldr r4, [r0]
 	ldr r0, [r4]
 	str r0, [sp]
@@ -29891,11 +29891,11 @@ _0809E852:
 	ldr r0, [r5, #0x40]
 	bl Actor_Destroy
 	movs r0, #0xd6
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	b _0809E708
 _0809E880:
-	.word 0x03000834
+	.word gPlayerActor
 _0809E884:
 	cmp r2, #0
 	bne _0809E88A
@@ -29907,11 +29907,11 @@ _0809E88E:
 	cmp r2, #0
 	beq _0809E89A
 	movs r0, #0xd8
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E89A:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809E8A6
 	b _0809E9CA
@@ -29983,11 +29983,11 @@ _0809E91A:
 	cmp r2, #0
 	beq _0809E926
 	movs r0, #0xdd
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E926:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809E9CA
 	movs r0, #0x14
@@ -30062,11 +30062,11 @@ _0809E9A2:
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 _0809E9B6:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809E9BC:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809E9CA
 	movs r0, #1
@@ -30500,11 +30500,11 @@ _0809ED14:
 	movs r0, #0x19
 	bl SetGameFlag
 	ldr r0, _0809ED38 @ =0x0000013F
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809ED26:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809ED32
 	b _0809EEFE
@@ -30524,11 +30524,11 @@ _0809ED3C:
 	adds r0, r0, r4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809ED56:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809ED62
 	b _0809EEFE
@@ -30557,11 +30557,11 @@ _0809ED88:
 	beq _0809ED96
 	movs r0, #0xa2
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809ED96:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809EDA2
 	b _0809EEFE
@@ -30573,11 +30573,11 @@ _0809EDA6:
 	beq _0809EDB4
 	movs r0, #0xa4
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809EDB4:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809EDC0
 	b _0809EEFE
@@ -30589,13 +30589,13 @@ _0809EDC4:
 	beq _0809EDD0
 	ldr r0, _0809EDF4 @ =0x00000149
 _0809EDCA:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809EDD0:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809EDE2
 	b _0809EEFE
@@ -30678,7 +30678,7 @@ _0809EE70:
 _0809EE74:
 	cmp r2, #0
 	beq _0809EE8C
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	ldr r2, [r0]
 	asrs r2, r2, #8
 	ldr r3, [r0, #4]
@@ -30696,11 +30696,11 @@ _0809EE98:
 	cmp r2, #0
 	beq _0809EEA4
 	ldr r0, _0809EEB4 @ =0x00000147
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809EEA4:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809EEFE
 	movs r0, #2
@@ -30713,11 +30713,11 @@ _0809EEB8:
 	beq _0809EEC6
 	movs r0, #0xa3
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809EEC6:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809EEFE
 	ldr r0, _0809EEE0 @ =gGameState
@@ -30733,11 +30733,11 @@ _0809EEE4:
 	cmp r2, #0
 	beq _0809EEF0
 	ldr r0, _0809EF04 @ =0x00000147
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809EEF0:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809EEFE
 	movs r0, #4
@@ -30889,11 +30889,11 @@ _0809F010:
 	movs r0, #0xac
 	lsls r0, r0, #1
 _0809F01C:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F022:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809F0D0
 	ldr r0, [r5, #8]
@@ -30938,13 +30938,13 @@ _0809F072:
 	beq _0809F080
 	movs r0, #0xad
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F080:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809F0D0
 	ldr r0, _0809F09C @ =gGameState
@@ -30959,13 +30959,13 @@ _0809F0A0:
 	cmp r2, #0
 	beq _0809F0AC
 	ldr r0, _0809F0C0 @ =0x0000015B
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F0AC:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809F0D0
 	b _0809F0D4
@@ -31052,7 +31052,7 @@ sub_0809F150:
 	movs r1, #8
 	bl AllocA
 	adds r4, r0, #0
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	str r0, [r4, #0xc]
 	movs r0, #0x77
 	bl AnimBank_Load
@@ -31170,11 +31170,11 @@ _0809F25C:
 	bl SetGameFlag
 _0809F266:
 	adds r0, r4, #0
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F26E:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809F27A
 	b _0809F528
@@ -31209,11 +31209,11 @@ _0809F2AC:
 	cmp r2, #0
 	beq _0809F2B8
 	ldr r0, _0809F2CC @ =0x0000015F
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F2B8:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809F2C4
 	b _0809F528
@@ -31265,11 +31265,11 @@ _0809F312:
 	beq _0809F31E
 	ldr r0, _0809F330 @ =0x00000161
 _0809F318:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F31E:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809F32A
 	b _0809F528
@@ -31286,7 +31286,7 @@ _0809F334:
 _0809F33A:
 	movs r0, #0xb1
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #0x27
 	bl SetGameFlag
@@ -31375,11 +31375,11 @@ _0809F3E8:
 	beq _0809F3F6
 	movs r0, #0xb2
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F3F6:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809F402
 	b _0809F528
@@ -31473,13 +31473,13 @@ _0809F4A0:
 	beq _0809F4AE
 	movs r0, #0xb3
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F4AE:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809F528
 	ldr r0, _0809F4CC @ =gGameState
@@ -31504,13 +31504,13 @@ _0809F4DC:
 	movs r0, #0xb4
 	lsls r0, r0, #1
 _0809F4E4:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F4EA:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809F528
 	ldr r0, _0809F50C @ =gGameState
@@ -31816,19 +31816,19 @@ _0809F732:
 	movs r0, #8
 	str r0, [r5, #8]
 	ldr r0, _0809F76C @ =0x0000014D
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F742:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809F824
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	movs r1, #1
 	rsbs r1, r1, #0
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
-	ldr r0, _0809F770 @ =0x03000834
+	ldr r0, _0809F770 @ =gPlayerActor
 	ldr r4, [r0]
 	ldr r0, [r4]
 	str r0, [sp]
@@ -31840,7 +31840,7 @@ _0809F742:
 _0809F76C:
 	.word 0x0000014D
 _0809F770:
-	.word 0x03000834
+	.word gPlayerActor
 _0809F774:
 	bl sub_080ACB1C
 	cmp r0, #0
@@ -31870,13 +31870,13 @@ _0809F7A0:
 	movs r0, #0xa8
 	lsls r0, r0, #1
 _0809F7A8:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F7AE:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 _0809F7BA:
 	cmp r0, #0
 	beq _0809F824
@@ -31896,11 +31896,11 @@ _0809F7D4:
 	str r0, [r5, #8]
 	ldr r0, _0809F7F4 @ =0x00000151
 _0809F7DE:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F7E4:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809F824
 _0809F7EE:
@@ -31914,13 +31914,13 @@ _0809F7F8:
 	beq _0809F806
 	movs r0, #0xa9
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F806:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809F824
 	ldr r0, _0809F82C @ =gGameState
@@ -32081,11 +32081,11 @@ _0809F944:
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 _0809F958:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F95E:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809F96A
 	b _0809FAB8
@@ -32105,13 +32105,13 @@ _0809F974:
 	adds r0, r0, r4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F98E:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809F9A0
 	b _0809FAB8
@@ -32130,11 +32130,11 @@ _0809F9B8:
 	cmp r2, #0
 	beq _0809F9C4
 	ldr r0, _0809F9D4 @ =0x00000139
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809F9C4:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809FAB8
 	movs r0, #6
@@ -32145,7 +32145,7 @@ _0809F9D4:
 _0809F9D8:
 	cmp r2, #0
 	beq _0809F9F6
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	ldr r2, [r0]
 	asrs r2, r2, #8
 	ldr r3, [r0, #4]
@@ -32167,11 +32167,11 @@ _0809FA04:
 	beq _0809FA12
 	movs r0, #0x9d
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809FA12:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809FAB8
 	movs r0, #8
@@ -32180,12 +32180,12 @@ _0809FA12:
 _0809FA22:
 	cmp r2, #0
 	beq _0809FA44
-	bl sub_080A2AAC
+	bl Hut_GetNpcActor
 	movs r1, #1
 	rsbs r1, r1, #0
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
-	ldr r0, _0809FA4C @ =0x03000834
+	ldr r0, _0809FA4C @ =gPlayerActor
 	ldr r4, [r0]
 	ldr r0, [r4]
 	str r0, [sp]
@@ -32198,7 +32198,7 @@ _0809FA44:
 	b _0809FA70
 	.incbin "baserom_jp.gba", 0x9FA4A, 0x2
 _0809FA4C:
-	.word 0x03000834
+	.word gPlayerActor
 _0809FA50:
 	cmp r2, #0
 	beq _0809FA6A
@@ -32209,11 +32209,11 @@ _0809FA50:
 	adds r0, r0, r4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809FA6A:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 _0809FA70:
 	cmp r0, #0
 	beq _0809FAB8
@@ -32233,13 +32233,13 @@ _0809FA80:
 	adds r0, r0, r4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809FA9A:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809FAB8
 	ldr r0, _0809FAC4 @ =gGameState
@@ -32341,7 +32341,7 @@ _0809FB6E:
 _0809FB70:
 	str r0, [r5, #8]
 	movs r0, #0xea
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #0xeb
 	str r0, [r5, #0x14]
@@ -32368,7 +32368,7 @@ _0809FB8A:
 _0809FBA8:
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #2
 	b _0809FC32
@@ -32400,7 +32400,7 @@ _0809FBE4:
 	cmp r2, #0
 	beq _0809FC34
 	movs r0, #0xf9
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #4
 	b _0809FC32
@@ -32409,13 +32409,13 @@ _0809FBF4:
 	beq _0809FC00
 	movs r0, #0xfa
 _0809FBFA:
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809FC00:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809FC6E
 	ldr r0, _0809FC20 @ =gGameState
@@ -32430,14 +32430,14 @@ _0809FC24:
 	cmp r2, #0
 	beq _0809FC34
 	movs r0, #0xf7
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 	movs r0, #6
 _0809FC32:
 	str r0, [r5, #8]
 _0809FC34:
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809FC6E
 	ldr r0, [r5, #8]
@@ -32447,13 +32447,13 @@ _0809FC44:
 	cmp r2, #0
 	beq _0809FC50
 	movs r0, #0xf8
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809FC50:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r5, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809FC6E
 	ldr r0, _0809FC74 @ =gGameState
@@ -32611,7 +32611,7 @@ _0809FDA8:
 	cmp r2, #0
 	beq _0809FDBE
 	ldr r0, _0809FDCC @ =0x00000175
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r6, #0x10]
 	movs r0, #1
 	str r0, [r6, #8]
@@ -32619,7 +32619,7 @@ _0809FDA8:
 	bl SetGameFlag
 _0809FDBE:
 	ldr r0, [r6, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809FDCA
 	b _080A00A2
@@ -32632,13 +32632,13 @@ _0809FDD0:
 	beq _0809FDE2
 	movs r0, #0xbc
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r6, #0x10]
 	movs r0, #2
 	str r0, [r6, #8]
 _0809FDE2:
 	ldr r0, [r6, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809FDEE
 	b _080A00A2
@@ -32698,11 +32698,11 @@ _0809FE52:
 	beq _0809FE60
 	movs r0, #0xbd
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r6, #0x10]
 _0809FE60:
 	ldr r0, [r6, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809FE6C
 	b _080A00A2
@@ -32734,13 +32734,13 @@ _0809FE92:
 	adds r0, r0, r4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r6, #0x10]
 _0809FEA6:
 	movs r0, #0
 	bl sub_080A2BB0
 	ldr r0, [r6, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809FEB8
 	b _080A00A2
@@ -32818,11 +32818,11 @@ _0809FF34:
 	lsls r1, r1, #1
 _0809FF46:
 	adds r0, r1, #0
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r6, #0x10]
 _0809FF4E:
 	ldr r0, [r6, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809FF5A
 	b _080A00A2
@@ -32872,11 +32872,11 @@ _0809FFA8:
 	cmp r2, #0
 	beq _0809FFB4
 	ldr r0, _0809FFD0 @ =0x00000183
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r6, #0x10]
 _0809FFB4:
 	ldr r0, [r6, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _080A00A2
 	bl sub_080A00B8
@@ -32894,11 +32894,11 @@ _0809FFD4:
 	beq _0809FFE2
 	movs r0, #0xc2
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r6, #0x10]
 _0809FFE2:
 	ldr r0, [r6, #0x10]
-	bl sub_0800EA04
+	bl DialogBox_Update
 	cmp r0, #0
 	beq _080A00A2
 	movs r0, #1
@@ -32909,5 +32909,5 @@ _0809FFF2:
 	beq _080A0000
 	movs r0, #0xc3
 	lsls r0, r0, #1
-	bl sub_080A2B48
+	bl Hut_SayText
 	str r0, [r6, #0x10]

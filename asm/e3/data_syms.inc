@@ -7,6 +7,7 @@
 	.set gCurrentRoom, 0x0300031C
 	.set gSoftResetDisabled, 0x03000320
 	.set gObjPalRefs, 0x03000380
+	.set gBackground, 0x0300039C
 	.set gNextGameMode, 0x030003AC
 	.set gObjPalIds, 0x030003C0
 	.set gCamera, 0x030003E0
@@ -22,6 +23,8 @@
 	.set gGameState, 0x03000550
 	.set gPlayerName, 0x0300055C
 	.set gLoadedAnimBankCount, 0x03000754
+	.set gPlayerActor, 0x030008C4
+	.set gPlayerData, 0x030008EC
 	.set gGamePaused, 0x03000930
 	.set gActorFreeze, 0x03000940
 	.set gTextCache, 0x03000E50

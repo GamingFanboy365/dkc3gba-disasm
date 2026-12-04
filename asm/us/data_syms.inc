@@ -8,6 +8,7 @@
 	.set gSoftResetDisabled, 0x03000260
 	.set gVBlankCount, 0x030002B0
 	.set gObjPalRefs, 0x030002C0
+	.set gBackground, 0x030002DC
 	.set gNextGameMode, 0x030002EC
 	.set gObjPalIds, 0x03000300
 	.set gKeysNew, 0x03000328
@@ -33,6 +34,8 @@
 	.set gProgressFlags, 0x030004FA
 	.set gLoadedAnimBankCount, 0x0300066C
 	.set gCamera, 0x030006A0
+	.set gPlayerActor, 0x03000834
+	.set gPlayerData, 0x0300085C
 	.set gGamePaused, 0x030008A0
 	.set gActorFreeze, 0x030008B0
 	.set gTextCache, 0x03000DC0
