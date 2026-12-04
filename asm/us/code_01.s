@@ -9130,7 +9130,7 @@ sub_080148C4:
 	adds r0, r5, #0
 	bl sub_0800B934
 	adds r0, r5, #0
-	bl sub_0800BA80
+	bl SharedTiles_Acquire
 	adds r0, r5, #0
 	movs r1, #0
 	bl AnimBank_GetFrameCount
@@ -21367,10 +21367,10 @@ sub_0801AE68:
 	adds r7, r6, #0
 	adds r7, #0xa8
 	adds r0, r7, #0
-	bl sub_080A4CD0
+	bl Motion_Reset
 	adds r0, r7, #0
 	movs r1, #0x20
-	bl sub_080A52D0
+	bl Motion_SetDecelX
 	adds r5, r6, #0
 	adds r5, #0x68
 	adds r0, r6, #0
@@ -22356,7 +22356,7 @@ sub_0801B5E0:
 	ldr r0, [r4, #0x3c]
 	cmp r0, #0
 	beq _0801B610
-	bl sub_0800B5A4
+	bl Sprite_Destroy
 	str r6, [r4, #0x3c]
 _0801B610:
 	ldr r1, [r5, #0x68]
@@ -22431,7 +22431,7 @@ sub_0801B678:
 	ldr r0, [r4, #0x3c]
 	cmp r0, #0
 	beq _0801B6A2
-	bl sub_0800B5A4
+	bl Sprite_Destroy
 	str r5, [r4, #0x3c]
 _0801B6A2:
 	ldr r1, [r6, #0x68]
@@ -22619,7 +22619,7 @@ _0801B820:
 	ldr r0, [r4, #0x3c]
 	cmp r0, #0
 	beq _0801B82C
-	bl sub_0800B5A4
+	bl Sprite_Destroy
 	str r6, [r4, #0x3c]
 _0801B82C:
 	pop {r4, r5, r6}
@@ -22703,7 +22703,7 @@ _0801B8BC:
 	ldr r0, [r4, #0x3c]
 	cmp r0, #0
 	beq _0801B8C8
-	bl sub_0800B5A4
+	bl Sprite_Destroy
 	str r5, [r4, #0x3c]
 _0801B8C8:
 	pop {r4, r5, r6}
@@ -28596,7 +28596,7 @@ _0801E602:
 	ldr r0, [r5]
 	cmp r0, #0
 	beq _0801E620
-	bl sub_0800B5A4
+	bl Sprite_Destroy
 	str r6, [r5]
 _0801E618:
 	ldr r2, [r4, #0x1c]
@@ -28673,7 +28673,7 @@ sub_0801E69C:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0801E6AC
-	bl sub_0800B5A4
+	bl Sprite_Destroy
 _0801E6AC:
 	ldr r0, [r4, #0x68]
 	bl Free

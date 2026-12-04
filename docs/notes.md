@@ -522,6 +522,20 @@ Side findings from running the prototype:
     * `ObjPalette_Flush` (VBlank) copies dirty slots to `0x05000200`.
     * `Sprite_SetPalette` changes a sprite's palette (`+0x12`; the slot is `+0x1C`).
     * Palette ids in `gPalFadeExempt` (`Palette_SetFadeExempt`) are kept at full brightness during fades.
+  * **OBJ tile VRAM.**
+    * Each sprite gets its own run of tiles: `ObjVram_Alloc(bank +4)`. Requests over 0x60 tiles and smaller ones
+      are taken from opposite ends. On failure `ObjVram_Compact` runs and the allocation is retried.
+    * Banks flagged in the per-bank byte table at `0x03000038` share one refcounted copy instead
+      (`SharedTiles_Acquire/Release`, `gSharedTiles`: 10 entries).
+    * `Sprite_Destroy` undoes all of this and returns the sprite to `gFreeSprites`.
+  * **Motion helper** (`Motion_*`, a struct embedded in many actors):
+    * `+0x28/+0x2A` target velocity, `+0x2C/+0x2E` current velocity;
+    * `+0x24` gravity, `+0x26` max fall speed (default 0x600);
+    * `+0x30/+0x32` deceleration (-1 = none);
+    * `+0x34` speed scale (8.8; `+0x36` = its square);
+    * `Motion_CanStopWithinX/Y` test whether v²/2a covers the remaining distance;
+    * `Motion_InitFromPlacement` starts one of 6 movement types from a placement entry (`flags & 7`).
+    * `SineOffset_Init/Apply` adds a sine bob to a coordinate.
   * The camera (`gCamera`, `0x030006A0`) is the screen's top-left in 24.8.
     `GetPositionalVolume` scales sound volume by `ApproxDistance` from the screen centre.
 * **Identified classes.** The single source of truth is **`tools/actor_names.py`** (class -> name, and whether it was

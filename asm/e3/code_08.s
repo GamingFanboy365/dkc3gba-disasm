@@ -7176,7 +7176,7 @@ _08083AA2:
 	bl sub_08008CA8
 	movs r0, #0x14
 	movs r1, #0
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _08083AFC @ =0x030010BC
 	ldrh r0, [r0]
@@ -7223,7 +7223,7 @@ _08083B04:
 	bl sub_08008CA8
 	movs r0, #0x14
 	movs r1, #0
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _08083B3C @ =0x030010BC
 	ldrh r0, [r0]
@@ -7255,7 +7255,7 @@ _08083B48:
 	bl sub_08008CA8
 	movs r0, #0x12
 	movs r1, #0
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _08083B7C @ =0x030010BC
 	ldrh r0, [r0]
@@ -7284,7 +7284,7 @@ _08083B84:
 	bl sub_08008CA8
 	movs r0, #0x13
 	movs r1, #0
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _08083BD4 @ =0x030010BC
 	ldrh r0, [r0]
@@ -7330,7 +7330,7 @@ _08083BE2:
 	bl sub_08008CA8
 	movs r0, #0x12
 	movs r1, #0
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _08083C1C @ =0x030010BC
 	ldrh r0, [r0]
@@ -7375,7 +7375,7 @@ _08083C3C:
 	str r0, [r1]
 	movs r0, #0x15
 	movs r1, #0
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	str r0, [r4, #8]
 	ldr r0, _08083C7C @ =0x030010BC
 	ldrh r0, [r0]
@@ -8119,7 +8119,7 @@ _08084164:
 	movs r2, #0x80
 	lsls r2, r2, #2
 	adds r1, r2, #0
-	bl sub_0809F470
+	bl SineOffset_Init
 	ldr r0, _08084274 @ =0x080845CD
 	str r0, [r6, #0x5c]
 	movs r2, #0x88
@@ -8185,7 +8185,7 @@ sub_08084280:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	adds r1, r4, #4
-	bl sub_0809F47C
+	bl SineOffset_Apply
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r1, r4, #0
@@ -11502,7 +11502,7 @@ _08085B6C:
 	strb r0, [r1]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl sub_0809EE38
+	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #1
 	bl sub_08006750
@@ -12880,7 +12880,7 @@ _080865A4:
 	movs r1, #0xc0
 	lsls r1, r1, #2
 	adds r2, #0x9c
-	bl sub_0809F470
+	bl SineOffset_Init
 	ldr r0, _080866C8 @ =0x08086A11
 	str r0, [r6, #0x5c]
 	movs r4, #0x94
@@ -13473,7 +13473,7 @@ sub_08086AC8:
 	adds r0, r4, r1
 	adds r1, r4, #0
 	adds r1, #8
-	bl sub_0809F47C
+	bl SineOffset_Apply
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -13759,7 +13759,7 @@ _08086C74:
 	movs r2, #0x80
 	lsls r2, r2, #2
 	adds r1, r2, #0
-	bl sub_0809F470
+	bl SineOffset_Init
 	ldr r0, _08086D90 @ =0x08087105
 	str r0, [r6, #0x5c]
 	movs r2, #0x95
@@ -13825,7 +13825,7 @@ sub_08086D9C:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	adds r1, r4, #4
-	bl sub_0809F47C
+	bl SineOffset_Apply
 	adds r0, r4, #0
 	bl Actor_CommitState
 	movs r1, #0xb2
@@ -14714,7 +14714,7 @@ _080873FC:
 	movs r2, #0x80
 	lsls r2, r2, #2
 	adds r1, r2, #0
-	bl sub_0809F470
+	bl SineOffset_Init
 	ldr r0, _08087504 @ =0x0808781D
 	str r0, [r6, #0x5c]
 	movs r2, #0x87
@@ -14780,7 +14780,7 @@ sub_08087510:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	adds r1, r4, #4
-	bl sub_0809F47C
+	bl SineOffset_Apply
 	adds r0, r4, #0
 	bl Actor_CommitState
 	movs r1, #0xb2
@@ -17190,7 +17190,7 @@ sub_0808885C:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r0, #0xf4
-	bl sub_0809EE38
+	bl Motion_Reset
 	ldr r0, _08088878 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #2
@@ -18409,7 +18409,7 @@ _08089162:
 	adds r4, #0xf4
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0809F344
+	bl Motion_ApplyGravity
 	adds r1, r7, #4
 	adds r0, r7, #0
 	adds r2, r4, #0
@@ -18666,10 +18666,10 @@ sub_08089348:
 	adds r4, #0xf4
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_0809F438
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_0809F43C
+	bl Motion_SetDecelY
 	adds r1, r5, #0
 	adds r1, #0xbc
 	ldr r0, _080893D4 @ =0x002000FF
@@ -24247,12 +24247,12 @@ sub_0808C134:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xe7
-	bl sub_08006168
+	bl Placement_FindFirst
 	b _0808C148
 _0808C140:
 	movs r0, #0xe7
 	adds r1, r2, #0
-	bl sub_080061B4
+	bl Placement_FindNext
 _0808C148:
 	adds r2, r0, #0
 	cmp r2, #0
@@ -24279,14 +24279,14 @@ _0808C168:
 sub_0808C170:
 	push {r4, lr}
 	movs r0, #0xe7
-	bl sub_08006168
+	bl Placement_FindFirst
 	adds r1, r0, #0
 	movs r4, #0
 	cmp r1, #0
 	beq _0808C18E
 _0808C180:
 	movs r0, #0xe7
-	bl sub_080061B4
+	bl Placement_FindNext
 	adds r1, r0, #0
 	adds r4, #1
 	cmp r1, #0
@@ -27152,7 +27152,7 @@ _0808D81C:
 	beq _0808D848
 	movs r0, #0x1a
 	movs r1, #1
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	ldr r1, _0808D88C @ =0x03001300
 	ldr r2, [r1]
 	str r0, [r2, #0x78]
@@ -27215,7 +27215,7 @@ _0808D898:
 	bl sub_0808F604
 	movs r0, #0x1b
 	movs r1, #1
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	ldr r1, _0808D918 @ =0x03001300
 	ldr r2, [r1]
 	str r0, [r2, #0x78]
@@ -27302,7 +27302,7 @@ _0808D92A:
 	movs r1, #1
 	str r1, [r0]
 	movs r0, #0x16
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	ldr r2, [r4]
 	str r0, [r2, #0x78]
 	ldr r0, _0808D9C8 @ =0x030010BC
@@ -27417,7 +27417,7 @@ _0808DA1C:
 	bl sub_0808F878
 	movs r0, #0x17
 	movs r1, #1
-	bl sub_0800EFE0
+	bl TextSprite_CreateFromId
 	ldr r2, [r4]
 	str r0, [r2, #0x78]
 	ldr r0, _0808DAAC @ =0x030010BC
@@ -28228,7 +28228,7 @@ sub_0808E0E4:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xde
-	bl sub_08006168
+	bl Placement_FindFirst
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0808E112
@@ -28239,7 +28239,7 @@ sub_0808E0E4:
 _0808E0FC:
 	movs r0, #0xde
 	adds r1, r5, #0
-	bl sub_080061B4
+	bl Placement_FindNext
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0808E112
@@ -28861,7 +28861,7 @@ sub_0808E5C0:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe1
-	bl sub_08006168
+	bl Placement_FindFirst
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0808E5EE
@@ -28872,7 +28872,7 @@ sub_0808E5C0:
 _0808E5D8:
 	movs r0, #0xe1
 	adds r1, r5, #0
-	bl sub_080061B4
+	bl Placement_FindNext
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0808E5EE
@@ -29145,7 +29145,7 @@ sub_0808E7F8:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xde
-	bl sub_08006168
+	bl Placement_FindFirst
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0808E826
@@ -29156,7 +29156,7 @@ sub_0808E7F8:
 _0808E810:
 	movs r0, #0xdf
 	adds r1, r5, #0
-	bl sub_080061B4
+	bl Placement_FindNext
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0808E826
@@ -29571,7 +29571,7 @@ sub_0808EB50:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xde
-	bl sub_08006168
+	bl Placement_FindFirst
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0808EB7E
@@ -29582,7 +29582,7 @@ sub_0808EB50:
 _0808EB68:
 	movs r0, #0xe0
 	adds r1, r5, #0
-	bl sub_080061B4
+	bl Placement_FindNext
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0808EB7E

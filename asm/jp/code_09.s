@@ -1757,12 +1757,12 @@ sub_08090E90:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xee
-	bl sub_080063C8
+	bl Placement_FindFirst
 	b _08090EA4
 _08090E9C:
 	movs r0, #0xee
 	adds r1, r2, #0
-	bl sub_08006414
+	bl Placement_FindNext
 _08090EA4:
 	adds r2, r0, #0
 	cmp r2, #0
@@ -1793,14 +1793,14 @@ _08090ECC:
 sub_08090ED4:
 	push {r4, lr}
 	movs r0, #0xee
-	bl sub_080063C8
+	bl Placement_FindFirst
 	adds r1, r0, #0
 	movs r4, #0
 	cmp r1, #0
 	beq _08090EF2
 _08090EE4:
 	movs r0, #0xee
-	bl sub_08006414
+	bl Placement_FindNext
 	adds r1, r0, #0
 	adds r4, #1
 	cmp r1, #0
@@ -4921,7 +4921,7 @@ _08092776:
 	bl PlaySfx
 	movs r0, #0x1d
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r1, _080927F4 @ =0x03001218
 	ldr r2, [r1]
 	str r0, [r2, #0x78]
@@ -4990,7 +4990,7 @@ _08092800:
 	bl sub_08094BA8
 	movs r0, #0x1e
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r1, _0809288C @ =0x03001218
 	ldr r2, [r1]
 	str r0, [r2, #0x78]
@@ -5072,7 +5072,7 @@ _0809289E:
 	bl sub_08094EE8
 	movs r0, #0x1a
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r2, [r4]
 	str r0, [r2, #0x78]
 	ldr r0, _08092930 @ =0x03001014
@@ -5148,7 +5148,7 @@ _0809293C:
 	bl sub_08094F0C
 	movs r0, #0x1a
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r2, [r4]
 	str r0, [r2, #0x78]
 	ldr r0, _080929CC @ =0x03001014
@@ -5265,7 +5265,7 @@ _08092A1C:
 	movs r1, #1
 	str r1, [r0]
 	movs r0, #0x18
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r2, [r4]
 	str r0, [r2, #0x78]
 	ldr r0, _08092AC8 @ =0x03001014
@@ -5387,7 +5387,7 @@ _08092B1C:
 	bl sub_08094F0C
 	movs r0, #0x19
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r2, [r4]
 	str r0, [r2, #0x78]
 	ldr r0, _08092BAC @ =0x03001014
@@ -6211,7 +6211,7 @@ sub_08093194:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe5
-	bl sub_080063C8
+	bl Placement_FindFirst
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _080931C2
@@ -6222,7 +6222,7 @@ sub_08093194:
 _080931AC:
 	movs r0, #0xe5
 	adds r1, r5, #0
-	bl sub_08006414
+	bl Placement_FindNext
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _080931C2
@@ -6934,7 +6934,7 @@ sub_08093728:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe8
-	bl sub_080063C8
+	bl Placement_FindFirst
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _08093756
@@ -6945,7 +6945,7 @@ sub_08093728:
 _08093740:
 	movs r0, #0xe8
 	adds r1, r5, #0
-	bl sub_08006414
+	bl Placement_FindNext
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _08093756
@@ -7237,7 +7237,7 @@ sub_0809398C:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe5
-	bl sub_080063C8
+	bl Placement_FindFirst
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _080939BA
@@ -7248,7 +7248,7 @@ sub_0809398C:
 _080939A4:
 	movs r0, #0xe6
 	adds r1, r5, #0
-	bl sub_08006414
+	bl Placement_FindNext
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _080939BA
@@ -7855,7 +7855,7 @@ sub_08093E5C:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe5
-	bl sub_080063C8
+	bl Placement_FindFirst
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _08093E8A
@@ -7866,7 +7866,7 @@ sub_08093E5C:
 _08093E74:
 	movs r0, #0xe7
 	adds r1, r5, #0
-	bl sub_08006414
+	bl Placement_FindNext
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _08093E8A
@@ -11242,7 +11242,7 @@ _08095828:
 	adds r2, r2, r0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6814
+	bl SineOffset_Init
 	adds r4, r6, #0
 	adds r4, #0x68
 	adds r0, r6, #0
@@ -11269,7 +11269,7 @@ sub_08095880:
 	adds r0, r4, #0
 	adds r0, #0xd0
 	adds r1, r4, #4
-	bl sub_080A6820
+	bl SineOffset_Apply
 	adds r0, r4, #0
 	bl Actor_CommitState
 	pop {r4}
@@ -14712,7 +14712,7 @@ _080973FC:
 	beq _08097422
 	movs r0, #0x23
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x30]
 	movs r1, #0
 	movs r2, #0
@@ -14764,7 +14764,7 @@ _08097464:
 	beq _0809748C
 	movs r0, #0x24
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x3c]
 	ldr r0, [r4, #0x30]
 	movs r1, #0
@@ -14859,7 +14859,7 @@ _08097518:
 	str r0, [r4, #0x54]
 	movs r0, #6
 	movs r1, #0
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x58]
 	ldr r1, _080975D8 @ =0x03001014
 	movs r2, #0
@@ -14953,7 +14953,7 @@ _080975E8:
 	beq _0809760E
 	movs r0, #0x25
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x48]
 	movs r1, #0
 	movs r2, #0
@@ -17475,7 +17475,7 @@ _080988EC:
 	bne _0809890C
 	movs r0, #0x1f
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r1, [r6]
 	str r0, [r1, #0x1c]
 	ldr r0, _08098944 @ =0x03001014
@@ -17524,7 +17524,7 @@ _0809894C:
 	bne _0809896C
 	movs r0, #0x20
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r1, [r6]
 	str r0, [r1, #0x24]
 	ldr r0, _080989AC @ =0x03001014
@@ -17632,7 +17632,7 @@ _08098A18:
 	str r0, [r1, #0x2c]
 	movs r0, #6
 	movs r1, #0
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r2, [r6]
 	str r0, [r2, #0x30]
 	ldr r1, _08098AE8 @ =0x03001014
@@ -17746,7 +17746,7 @@ _08098AFC:
 	bl PlaySfx
 	movs r0, #0x21
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r2, [r6]
 	str r0, [r2, #0x3c]
 	ldr r0, _08098B54 @ =0x03001014
@@ -17788,7 +17788,7 @@ _08098B5C:
 	bne _08098B8E
 	movs r0, #0x22
 	movs r1, #1
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r2, [r6]
 	str r0, [r2, #0x44]
 	ldr r0, _08098BD0 @ =0x03001014
@@ -18057,7 +18057,7 @@ sub_08098D10:
 	bl sub_0800783C
 	adds r5, #0x18
 	adds r0, r5, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
@@ -18123,7 +18123,7 @@ _08098E04:
 	adds r4, #0x98
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A66E8
+	bl Motion_ApplyGravity
 	adds r5, r6, #4
 	adds r0, r6, #0
 	adds r1, r5, #0
@@ -21456,7 +21456,7 @@ sub_0809A734:
 	adds r5, r4, #0
 	adds r5, #0x68
 	adds r0, r5, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	ldr r0, _0809A7C8 @ =0xFFFFFE00
 	movs r1, #0x80
 	lsls r1, r1, #2
@@ -21476,7 +21476,7 @@ sub_0809A734:
 	bl Motion_SetTargetVelY
 	adds r0, r5, #0
 	movs r1, #0x28
-	bl sub_080A67E0
+	bl Motion_SetDecelY
 	movs r0, #0x30
 	movs r1, #0x90
 	bl RandomRange
@@ -21602,7 +21602,7 @@ sub_0809A87C:
 	adds r5, r4, #0
 	adds r5, #0x68
 	adds r0, r5, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	movs r6, #0xc0
 	rsbs r6, r6, #0
 	adds r0, r5, #0
@@ -21704,7 +21704,7 @@ sub_0809A93C:
 	adds r5, r4, #0
 	adds r5, #0x68
 	adds r0, r5, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	adds r0, r5, #0
 	movs r1, #0xc0
 	bl Motion_SetVelY
@@ -24269,7 +24269,7 @@ sub_0809BDA8:
 	adds r4, r5, #0
 	adds r4, #0x68
 	adds r0, r4, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	movs r1, #0xc0
 	lsls r1, r1, #3
 	adds r0, r4, #0
@@ -24324,7 +24324,7 @@ _0809BE14:
 	bl Motion_SetTargetVelY
 	adds r0, r4, #0
 	movs r1, #0x50
-	bl sub_080A67E0
+	bl Motion_SetDecelY
 _0809BE3A:
 	pop {r4, r5}
 	pop {r0}
@@ -24492,7 +24492,7 @@ sub_0809BF48:
 	bl sub_080069B0
 	adds r4, #0x68
 	adds r0, r4, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r4, #0
@@ -24503,7 +24503,7 @@ sub_0809BF48:
 	bl Motion_SetTargetVelY
 	adds r0, r4, #0
 	movs r1, #0x28
-	bl sub_080A67E0
+	bl Motion_SetDecelY
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -24575,7 +24575,7 @@ sub_0809BFE8:
 	adds r5, r4, #0
 	adds r5, #0x68
 	adds r0, r5, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	movs r1, #0xc0
 	lsls r1, r1, #3
 	adds r0, r5, #0
@@ -24797,7 +24797,7 @@ sub_0809C168:
 	strb r0, [r4]
 	adds r4, #0x38
 	adds r0, r4, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	movs r1, #0xc0
 	lsls r1, r1, #3
 	adds r0, r4, #0
@@ -25086,7 +25086,7 @@ _0809C3BA:
 	adds r4, r5, #0
 	adds r4, #0x68
 	adds r0, r4, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	movs r1, #0xc0
 	lsls r1, r1, #3
 	adds r0, r4, #0
@@ -26790,10 +26790,10 @@ _0809D004:
 	str r0, [r4, #0x6c]
 	adds r4, #0x74
 	adds r0, r4, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_080A67DC
+	bl Motion_SetDecelX
 	pop {r4}
 	pop {r0}
 	bx r0

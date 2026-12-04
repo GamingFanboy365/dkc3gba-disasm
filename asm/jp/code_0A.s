@@ -690,7 +690,7 @@ _080A0528:
 	bl sub_08008F70
 	movs r0, #0x14
 	movs r1, #0
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x44]
 	ldr r0, _080A0560 @ =0x03001014
 	movs r1, #0
@@ -1108,7 +1108,7 @@ _080A083C:
 	bl Sprite_SetOrder
 	movs r0, #0xb9
 	movs r1, #3
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	adds r1, r6, #0
 	adds r1, #0x84
 	str r0, [r1]
@@ -1978,7 +1978,7 @@ _080A0FCE:
 	cmp r0, #0xf
 	bne _080A0FF2
 	movs r0, #0xa
-	bl sub_080A68FC
+	bl Placement_FindClass3ById
 	adds r1, r0, #0
 	movs r2, #4
 	ldrsh r0, [r1, r2]
@@ -1995,7 +1995,7 @@ _080A0FF2:
 	b sub_080A1748
 _080A0FFE:
 	movs r0, #0xa
-	bl sub_080A68FC
+	bl Placement_FindClass3ById
 	adds r1, r0, #0
 	movs r2, #4
 	ldrsh r0, [r1, r2]
@@ -3601,7 +3601,7 @@ _080A1C36:
 	bl Sprite_SetOrder
 	movs r0, #0xb9
 	movs r1, #3
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r6, #0x50]
 	movs r2, #0
 	ldrsh r1, [r4, r2]
@@ -5461,7 +5461,7 @@ sub_080A2B7C:
 	thumb_func_start sub_080A2BB0
 sub_080A2BB0:
 	push {r4, lr}
-	bl sub_080A68FC
+	bl Placement_FindClass3ById
 	adds r4, r0, #0
 	movs r0, #4
 	ldrsh r1, [r4, r0]
@@ -5801,7 +5801,7 @@ _080A2E74:
 	movs r0, #1
 	strb r0, [r7, #0x18]
 	movs r0, #0
-	bl sub_080A68FC
+	bl Placement_FindClass3ById
 	b _080A2EC4
 	.incbin "baserom_jp.gba", 0xA2E8E, 0x2
 _080A2E90:
@@ -5836,7 +5836,7 @@ _080A2EC0:
 _080A2EC4:
 	movs r0, #0
 _080A2EC6:
-	bl sub_080A68FC
+	bl Placement_FindClass3ById
 	adds r6, r0, #0
 _080A2ECC:
 	movs r2, #4
@@ -7049,7 +7049,7 @@ _080A379A:
 	ldr r1, [r5, #0x3c]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r5, #0xc]
 	ldr r0, _080A3884 @ =0x03001014
 	ldrh r0, [r0]
@@ -7063,13 +7063,13 @@ _080A379A:
 	lsls r4, r4, #5
 	orrs r1, r4
 	movs r0, #0x38
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r5, #0x1c]
 	ldr r0, [r5, #0x3c]
 	ldr r1, [r0, #4]
 	orrs r1, r4
 	movs r0, #0x39
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r5, #0x20]
 	movs r0, #0xb8
 	bl Sprite_CreateDefault
@@ -7307,7 +7307,7 @@ _080A39A0:
 _080A39A2:
 	ldr r1, [r0, #4]
 	movs r0, #0xc
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r4, #8]
 	ldr r0, _080A39E8 @ =0x03001014
 	ldrh r0, [r0]
@@ -7414,7 +7414,7 @@ _080A3A62:
 	ldr r1, [r0, #4]
 	movs r0, #0xe
 _080A3A66:
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r4, #8]
 	ldr r0, _080A3AB4 @ =0x03001014
 	ldrh r0, [r0]
@@ -7510,7 +7510,7 @@ _080A3B06:
 	movs r1, #4
 	ldrsh r0, [r3, r1]
 	adds r1, r2, #0
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	b _080A3B2A
 _080A3B1E:
 	movs r5, #4
@@ -7955,7 +7955,7 @@ _080A3E48:
 	cmp r7, #0
 	beq _080A3E52
 	ldr r0, [r5]
-	bl sub_0800B830
+	bl Sprite_Destroy
 _080A3E52:
 	movs r0, #0
 	str r0, [r5]
@@ -8229,7 +8229,7 @@ _080A4028:
 	movs r2, #0x80
 	lsls r2, r2, #5
 	orrs r1, r2
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x18]
 	ldr r1, _080A4080 @ =0x03001014
 	movs r2, #0
@@ -8269,14 +8269,14 @@ _080A4088:
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	beq _080A4096
-	bl sub_0800B830
+	bl Sprite_Destroy
 	movs r0, #0
 	str r0, [r4, #0x18]
 _080A4096:
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0
 	beq _080A4134
-	bl sub_0800B830
+	bl Sprite_Destroy
 	movs r0, #0
 	str r0, [r4, #0x1c]
 	b _080A4134
@@ -12627,8 +12627,8 @@ _080A616A:
 	bx r0
 	.incbin "baserom_jp.gba", 0xA61A6, 0x2
 
-	thumb_func_start sub_080A61A8
-sub_080A61A8:
+	thumb_func_start Motion_InitFromPlacement
+Motion_InitFromPlacement:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r2, #0
@@ -12652,13 +12652,13 @@ _080A61C8:
 	ands r3, r0
 	adds r0, r4, #0
 	adds r2, r5, #0
-	bl sub_080A621C
+	bl Motion_Init
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A61DC
-sub_080A61DC:
+	thumb_func_start Motion_Reset
+Motion_Reset:
 	push {lr}
 	ldr r1, _080A6208 @ =0x0000FFFF
 	strh r1, [r0, #0x30]
@@ -12676,7 +12676,7 @@ sub_080A61DC:
 	strh r1, [r0, #0x26]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_080A6804
+	bl Motion_SetSpeedScale
 	pop {r0}
 	bx r0
 	.incbin "baserom_jp.gba", 0xA6206, 0x2
@@ -12684,8 +12684,8 @@ _080A6208:
 	.word 0x0000FFFF
 	.incbin "baserom_jp.gba", 0xA620C, 0x10
 
-	thumb_func_start sub_080A621C
-sub_080A621C:
+	thumb_func_start Motion_Init
+Motion_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -12696,7 +12696,7 @@ sub_080A621C:
 	ldr r0, _080A6244 @ =0x0000FFFF
 	strh r0, [r5, #4]
 	adds r0, r5, #0
-	bl sub_080A61DC
+	bl Motion_Reset
 	subs r0, r4, #1
 	cmp r0, #5
 	bhi _080A631E
@@ -12931,8 +12931,8 @@ _080A63E0:
 	bx r0
 	.incbin "baserom_jp.gba", 0xA63E6, 0x2
 
-	thumb_func_start sub_080A63E8
-sub_080A63E8:
+	thumb_func_start Motion_StepCounter
+Motion_StepCounter:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldrh r5, [r2, #2]
@@ -13001,7 +13001,7 @@ _080A6450:
 	.word _080A6572
 _080A646C:
 	adds r0, r4, #0
-	bl sub_080A63E8
+	bl Motion_StepCounter
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -13029,7 +13029,7 @@ _080A6498:
 	b _080A64F8
 _080A64A0:
 	adds r0, r4, #0
-	bl sub_080A63E8
+	bl Motion_StepCounter
 	movs r2, #2
 	ldrsh r1, [r4, r2]
 	ldrh r0, [r4, #0x34]
@@ -13049,7 +13049,7 @@ _080A64BE:
 	b _080A6620
 _080A64C6:
 	adds r0, r4, #0
-	bl sub_080A63E8
+	bl Motion_StepCounter
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -13088,7 +13088,7 @@ _080A6506:
 	b _080A6620
 _080A650E:
 	adds r0, r4, #0
-	bl sub_080A63E8
+	bl Motion_StepCounter
 	movs r2, #2
 	ldrsh r1, [r4, r2]
 	ldrh r0, [r4, #0x34]
@@ -13158,7 +13158,7 @@ _080A6572:
 	adds r0, r0, r1
 	str r0, [r7]
 	adds r0, r4, #0
-	bl sub_080A63E8
+	bl Motion_StepCounter
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -13230,8 +13230,8 @@ _080A6620:
 	bx r0
 	.incbin "baserom_jp.gba", 0xA6626, 0xC2
 
-	thumb_func_start sub_080A66E8
-sub_080A66E8:
+	thumb_func_start Motion_ApplyGravity
+Motion_ApplyGravity:
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r0, #1
@@ -13369,13 +13369,13 @@ _080A67D6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A67DC
-sub_080A67DC:
+	thumb_func_start Motion_SetDecelX
+Motion_SetDecelX:
 	strh r1, [r0, #0x30]
 	bx lr
 
-	thumb_func_start sub_080A67E0
-sub_080A67E0:
+	thumb_func_start Motion_SetDecelY
+Motion_SetDecelY:
 	strh r1, [r0, #0x32]
 	bx lr
 
@@ -13410,8 +13410,8 @@ Motion_SetAccel:
 	bx lr
 	.incbin "baserom_jp.gba", 0xA6802, 0x2
 
-	thumb_func_start sub_080A6804
-sub_080A6804:
+	thumb_func_start Motion_SetSpeedScale
+Motion_SetSpeedScale:
 	strh r1, [r0, #0x34]
 	adds r2, r1, #0
 	muls r2, r1, r2
@@ -13421,8 +13421,8 @@ sub_080A6804:
 	bx lr
 	.incbin "baserom_jp.gba", 0xA6812, 0x2
 
-	thumb_func_start sub_080A6814
-sub_080A6814:
+	thumb_func_start SineOffset_Init
+SineOffset_Init:
 	movs r3, #0
 	strh r3, [r0]
 	strh r3, [r0, #4]
@@ -13430,8 +13430,8 @@ sub_080A6814:
 	strh r2, [r0, #6]
 	bx lr
 
-	thumb_func_start sub_080A6820
-sub_080A6820:
+	thumb_func_start SineOffset_Apply
+SineOffset_Apply:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -13463,8 +13463,8 @@ sub_080A6820:
 	bx r0
 	.incbin "baserom_jp.gba", 0xA685C, 0x30
 
-	thumb_func_start sub_080A688C
-sub_080A688C:
+	thumb_func_start Motion_CanStopWithinX
+Motion_CanStopWithinX:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	subs r0, r1, r2
@@ -13493,8 +13493,8 @@ _080A68BE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A68C4
-sub_080A68C4:
+	thumb_func_start Motion_CanStopWithinY
+Motion_CanStopWithinY:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	subs r0, r1, r2
@@ -13523,16 +13523,16 @@ _080A68F6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A68FC
-sub_080A68FC:
+	thumb_func_start Placement_FindClass3ById
+Placement_FindClass3ById:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #3
-	bl sub_080063C8
+	bl Placement_FindFirst
 	b _080A690E
 _080A6908:
 	movs r0, #3
-	bl sub_08006414
+	bl Placement_FindNext
 _080A690E:
 	adds r1, r0, #0
 	cmp r1, #0
@@ -13551,7 +13551,7 @@ _080A691C:
 sub_080A6924:
 	push {lr}
 	movs r0, #0xe
-	bl sub_080063C8
+	bl Placement_FindFirst
 	pop {r1}
 	bx r1
 
@@ -14325,7 +14325,7 @@ sub_080A7028:
 	str r4, [r0]
 	ldr r0, _080A720C @ =gLoadedAnimBanks
 	str r4, [r0]
-	ldr r0, _080A7210 @ =0x03000388
+	ldr r0, _080A7210 @ =gSharedTiles
 	str r4, [r0]
 	ldr r0, _080A7214 @ =0x03000858
 	str r4, [r0]
@@ -14501,7 +14501,7 @@ _080A7208:
 _080A720C:
 	.word gLoadedAnimBanks
 _080A7210:
-	.word 0x03000388
+	.word gSharedTiles
 _080A7214:
 	.word 0x03000858
 _080A7218:
@@ -16093,25 +16093,25 @@ _080A7E6A:
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq _080A7E76
-	bl sub_0800B830
+	bl Sprite_Destroy
 _080A7E76:
 	ldr r0, [r5]
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	beq _080A7E82
-	bl sub_0800B830
+	bl Sprite_Destroy
 _080A7E82:
 	ldr r0, [r5]
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	beq _080A7E8E
-	bl sub_0800B830
+	bl Sprite_Destroy
 _080A7E8E:
 	ldr r0, [r5]
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	beq _080A7E9A
-	bl sub_0800B830
+	bl Sprite_Destroy
 _080A7E9A:
 	ldr r0, [r5]
 	bl Free
@@ -16758,7 +16758,7 @@ _080A83A4:
 	cmp r3, #0
 	beq _080A842C
 	movs r0, #0
-	bl sub_080A68FC
+	bl Placement_FindClass3ById
 	adds r6, r0, #0
 	ldr r2, _080A8404 @ =gGameState
 	ldrh r1, [r2, #6]
@@ -16838,7 +16838,7 @@ _080A8444:
 	ldr r0, _080A84D8 @ =0x030003B8
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A68FC
+	bl Placement_FindClass3ById
 	movs r2, #4
 	ldrsh r6, [r0, r2]
 	movs r3, #6
@@ -18501,7 +18501,7 @@ _080A91A4:
 	blo _080A91BE
 	movs r0, #6
 	movs r1, #0
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r1, [r6]
 	str r0, [r1, #4]
 	ldr r0, _080A91EC @ =0x03001014
@@ -18825,7 +18825,7 @@ _080A9410:
 	str r0, [r1]
 	movs r0, #6
 	movs r1, #0
-	bl sub_0800F780
+	bl TextSprite_CreateFromId
 	ldr r1, [r6]
 	str r0, [r1, #4]
 	ldr r0, _080A9448 @ =0x03001014
@@ -22224,7 +22224,7 @@ _080AAE56:
 	cmp r0, r1
 	bgt _080AAEE8
 	ldr r0, [r3, #0x24]
-	bl sub_0800B830
+	bl Sprite_Destroy
 	str r4, [r7, #0x24]
 	mov r4, r8
 	adds r4, #0x28
@@ -22232,7 +22232,7 @@ _080AAE56:
 	movs r5, #1
 _080AAE92:
 	ldr r0, [r4]
-	bl sub_0800B830
+	bl Sprite_Destroy
 	stm r4!, {r6}
 	subs r5, #1
 	cmp r5, #0
@@ -22692,7 +22692,7 @@ _080AB1E8:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _080AB1FA
-	bl sub_0800B830
+	bl Sprite_Destroy
 _080AB1FA:
 	movs r0, #0
 	str r0, [r4]
@@ -23310,7 +23310,7 @@ _080AB676:
 	cmp r4, r0
 	bne _080AB692
 	ldr r0, [r5]
-	bl sub_0800B830
+	bl Sprite_Destroy
 	str r6, [r5]
 _080AB692:
 	adds r7, #1
@@ -25148,7 +25148,7 @@ _080AC442:
 	bgt _080AC4B8
 	mov r3, sl
 	ldr r0, [r3, #0x38]
-	bl sub_0800B830
+	bl Sprite_Destroy
 	mov r0, sl
 	str r4, [r0, #0x38]
 	mov r4, sl
@@ -25157,7 +25157,7 @@ _080AC442:
 	movs r5, #3
 _080AC48C:
 	ldr r0, [r4]
-	bl sub_0800B830
+	bl Sprite_Destroy
 	stm r4!, {r6}
 	subs r5, #1
 	cmp r5, #0
@@ -25511,7 +25511,7 @@ _080AC742:
 	movs r5, #3
 _080AC74A:
 	ldr r0, [r4]
-	bl sub_0800B830
+	bl Sprite_Destroy
 	stm r4!, {r6}
 	subs r5, #1
 	cmp r5, #0
@@ -25701,7 +25701,7 @@ _080AC896:
 	adds r1, #0x34
 	adds r4, r4, r1
 	ldr r0, [r4]
-	bl sub_0800B830
+	bl Sprite_Destroy
 	str r5, [r4]
 _080AC8B0:
 	ldr r1, _080AC910 @ =0x030003C0
@@ -26522,7 +26522,7 @@ EnterGameMode3:
 	ldrsh r0, [r7, r1]
 	bl sub_080A6C20
 	movs r0, #0
-	bl sub_080A68FC
+	bl Placement_FindClass3ById
 	movs r2, #4
 	ldrsh r6, [r0, r2]
 	movs r3, #6
@@ -27325,7 +27325,7 @@ _080AD52E:
 	movs r6, #0
 	movs r5, #0
 	movs r0, #0x79
-	bl sub_080063C8
+	bl Placement_FindFirst
 	b _080AD576
 _080AD55C:
 	.word gGamePaused
@@ -27339,13 +27339,13 @@ _080AD56C:
 	adds r6, #1
 	movs r0, #0x79
 	adds r1, r4, #0
-	bl sub_08006414
+	bl Placement_FindNext
 _080AD576:
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080AD56C
 	movs r0, #0x7a
-	bl sub_080063C8
+	bl Placement_FindFirst
 	b _080AD59E
 _080AD584:
 	movs r2, #4
@@ -27359,7 +27359,7 @@ _080AD584:
 _080AD596:
 	movs r0, #0x7a
 	adds r1, r4, #0
-	bl sub_08006414
+	bl Placement_FindNext
 _080AD59E:
 	adds r4, r0, #0
 	cmp r4, #0
@@ -27375,7 +27375,7 @@ _080AD5AC:
 	cmp r5, r6
 	bge _080AD5D6
 	movs r0, #0x79
-	bl sub_080063C8
+	bl Placement_FindFirst
 	adds r4, r0, #0
 	cmp r5, #0
 	beq _080AD620
@@ -27383,7 +27383,7 @@ _080AD5C4:
 	subs r5, #1
 	movs r0, #0x79
 	adds r1, r4, #0
-	bl sub_08006414
+	bl Placement_FindNext
 	adds r4, r0, #0
 	cmp r5, #0
 	bne _080AD5C4
@@ -27391,7 +27391,7 @@ _080AD5C4:
 _080AD5D6:
 	subs r5, r5, r6
 	movs r0, #0x7a
-	bl sub_080063C8
+	bl Placement_FindFirst
 	adds r4, r0, #0
 	cmp r5, #0
 	beq _080AD610
@@ -27407,7 +27407,7 @@ _080AD5E4:
 _080AD5F6:
 	movs r0, #0x7a
 	adds r1, r4, #0
-	bl sub_08006414
+	bl Placement_FindNext
 	adds r4, r0, #0
 	cmp r5, #0
 	bne _080AD5E4
@@ -27415,7 +27415,7 @@ _080AD5F6:
 _080AD606:
 	movs r0, #0x7a
 	adds r1, r4, #0
-	bl sub_08006414
+	bl Placement_FindNext
 	adds r4, r0, #0
 _080AD610:
 	movs r1, #4
@@ -29644,7 +29644,7 @@ _080AE888:
 	bl sub_0800BBC0
 	adds r0, r5, #0
 	bl sub_080AE8A8
-	bl sub_0800BD0C
+	bl SharedTiles_Acquire
 	pop {r4, r5}
 	pop {r0}
 	bx r0

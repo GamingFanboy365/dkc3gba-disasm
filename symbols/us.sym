@@ -765,3 +765,31 @@
 080A167C Hut_Say                         ; (str, flags) -> DialogBox_Create at the hut NPC
 080A16D4 Hut_SayString                   ; wrapper of Hut_Say
 080A16AC Hut_SayText                     ; (text id): Text_GetWithKongName + Hut_Say + Free
+08006198 Placement_FindFirst             ; (class) -> first entry of that class in gPlacementList, or NULL
+080061E4 Placement_FindNext              ; (class, entry) -> next entry of that class after entry, or NULL
+080A53F0 Placement_FindClass3ById        ; (id) -> class-3 placement entry whose +8 == id (path/target markers?) [tentative]
+080A4C9C Motion_InitFromPlacement        ; (motion, placement entry, arg): skips the optional entry fields (flags 0x20/0x80), type = flags & 7
+080A4D10 Motion_Init                     ; (motion, params, arg, type 1-6): Motion_Reset, then per-type setup (+0x10 = type)
+080A4CD0 Motion_Reset                    ; clears velocities, +0x24 = 0, +0x26 = 0x600 (max fall), decel = -1, speed scale 1.0
+080A4EDC Motion_StepCounter              ; +2 moves towards +0 by +4 * speed scale (+4 = -1: jump) [tentative]
+080A51DC Motion_ApplyGravity             ; (motion, flags): target y velocity += +0x24 * scale, capped at +0x26; flag 1 zeroes y velocity first
+080A52D0 Motion_SetDecelX                ; +0x30
+080A52D4 Motion_SetDecelY                ; +0x32
+080A52F8 Motion_SetSpeedScale            ; (motion, s 8.8): +0x34 = s, +0x36 = s*s
+080A5308 SineOffset_Init                 ; (w, amplitude, phase step): {s16 current, amplitude, phase, step}
+080A5314 SineOffset_Apply                ; (w, s32 *pos): removes last offset, advances phase, adds amplitude*Sin(phase)>>8 (bobbing)
+080A5380 Motion_CanStopWithinX           ; (motion, pos, target): v^2 / (2*decel) >= |pos - target|
+080A53B8 Motion_CanStopWithinY           ; same for y
+03000E40 gPlacementList                  ; data. current room's placement list: +4 first entry, +8 end
+0800B5A4 Sprite_Destroy                  ; frees VRAM tiles / shared tiles, palette slot, owned anim copy; unlinks and returns to the pool
+08009C04 Sprite_ReturnToPool             ; pushes onto gFreeSprites
+0800A068 SpriteList_Remove               ; unlink from gSpriteList (+0x2C prev / +0x30 next)
+0800C00C ObjVram_Alloc                   ; (tiles) -> first tile or -1; blocks over 0x60 tiles and small ones come from different ends
+0800C020 ObjVram_Free                    ; (first tile, tiles)
+0800C02C ObjVram_Compact                 ; called when ObjVram_Alloc fails, then the allocation is retried [tentative]
+0800B8E8 SharedTiles_Find                ; (anim bank) -> index in gSharedTiles (10 x 8 bytes) or -1
+0800BA80 SharedTiles_Acquire             ; (anim bank): one VRAM copy per bank flagged in 0x03000038, refcounted (+6)
+0800BAE8 SharedTiles_Release             ; (anim bank): refcount--, frees the tiles at 0
+0800F064 TextSprite_CreateFromId         ; (text id, extra flags) = TextSprite_Create(GetText(id), flags | extra)
+030002E8 gSpriteCount                    ; data. live sprite count
+03000388 gSharedTiles                    ; data. pointer: 10 x {s16 bank, s16 first tile, s16 tiles, u8 refs, u8}

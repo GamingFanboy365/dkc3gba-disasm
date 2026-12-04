@@ -11094,7 +11094,7 @@ sub_08055290:
 	adds r5, r4, #0
 	adds r5, #0x68
 	adds r0, r5, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	movs r1, #0xa0
 	rsbs r1, r1, #0
 	adds r0, r5, #0
@@ -11107,7 +11107,7 @@ sub_08055290:
 	bl Motion_SetTargetVelY
 	adds r0, r5, #0
 	movs r1, #0x14
-	bl sub_080A63C4
+	bl Motion_SetDecelY
 	ldr r0, _0805532C @ =0x08055359
 	str r0, [r4, #0x5c]
 	pop {r4, r5, r6}
@@ -11257,11 +11257,11 @@ sub_080553E4:
 	lsls r1, r1, #2
 	movs r2, #0x80
 	lsls r2, r2, #5
-	bl sub_080A63F8
+	bl SineOffset_Init
 	adds r4, r6, #0
 	adds r4, #0x68
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	adds r0, r4, #0
@@ -11327,7 +11327,7 @@ _08055498:
 	adds r0, r5, #0
 	adds r0, #0xa0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	ldr r0, _080554E0 @ =gCamera
 	ldr r0, [r0]
 	movs r1, #0xf0
@@ -11439,7 +11439,7 @@ _08055580:
 	adds r0, r5, #0
 	adds r0, #0xa0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	ldr r0, _080555B0 @ =gCamera
 	ldr r0, [r0]
 	movs r1, #0xf0
@@ -11577,11 +11577,11 @@ sub_0805566C:
 	lsls r1, r1, #2
 	movs r2, #0x80
 	lsls r2, r2, #5
-	bl sub_080A63F8
+	bl SineOffset_Init
 	adds r4, r6, #0
 	adds r4, #0x68
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	adds r0, r4, #0
@@ -11990,7 +11990,7 @@ _0805598E:
 	adds r0, r5, #0
 	adds r0, #0xa0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	ldr r0, [r5, #0x1c]
 	ldr r1, _080559EC @ =0x0870C2BC
 	movs r2, #3
@@ -12114,14 +12114,14 @@ _08055A74:
 	adds r4, r6, #0
 	adds r4, #0x68
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	movs r1, #0xc0
 	lsls r1, r1, #3
 	adds r0, r4, #0
 	bl Motion_SetVelY
 	adds r0, r4, #0
 	movs r1, #0xf
-	bl sub_080A63C4
+	bl Motion_SetDecelY
 	ldr r0, _08055AE4 @ =0x03000E24
 	ldr r0, [r0]
 	ldr r1, [r6]

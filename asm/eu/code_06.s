@@ -5198,7 +5198,7 @@ _08063166:
 	bne _08063180
 	movs r0, #5
 	movs r1, #0
-	bl sub_0800F270
+	bl TextSprite_CreateFromId
 	str r0, [r4]
 _08063180:
 	ldr r0, _080631B8 @ =0x03001014
@@ -10602,7 +10602,7 @@ _08065B5C:
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r1, r2, #0
-	bl sub_080A63F8
+	bl SineOffset_Init
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -10624,7 +10624,7 @@ GleaminBream_Init:
 	bl sub_08065B44
 	adds r0, r4, #0
 	adds r0, #0x98
-	bl sub_080A5DC0
+	bl Motion_Reset
 	ldr r0, _08065BC4 @ =0x08065CF9
 	str r0, [r4, #0x5c]
 	pop {r4}
@@ -10654,7 +10654,7 @@ GleaminBream2_Init:
 	ldr r1, [r5, #0x14]
 	adds r0, r4, #0
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	movs r1, #0x20
 	bl sub_080A6368
@@ -10789,7 +10789,7 @@ _08065D18:
 	adds r0, r4, #0
 	adds r0, #0xd0
 	adds r1, r4, #4
-	bl sub_080A6404
+	bl SineOffset_Apply
 	ldr r0, _08065D6C @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r4]
@@ -10856,7 +10856,7 @@ _08065D94:
 	adds r0, r5, #0
 	adds r0, #0xd0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	ldr r0, [r5, #0x1c]
 	ldr r1, _08065E04 @ =0x0870AF5C
 	movs r2, #0x40
@@ -10981,7 +10981,7 @@ _08065E80:
 	adds r0, r5, #0
 	adds r0, #0xd0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -11026,7 +11026,7 @@ _08065EE4:
 	adds r4, #0x98
 	adds r0, r4, #0
 	movs r1, #0x10
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	movs r1, #0
 	bl Motion_SetTargetVelX
@@ -11044,7 +11044,7 @@ _08065EF8:
 	adds r0, r5, #0
 	adds r0, #0xd0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	adds r0, r5, #0
 	adds r0, #0xc4
 	movs r1, #0
@@ -11164,7 +11164,7 @@ _08065FEC:
 	adds r0, r3, #0
 	adds r0, #0xd0
 	adds r1, r3, #4
-	bl sub_080A6404
+	bl SineOffset_Apply
 _08065FF6:
 	pop {r4, r5}
 	pop {r0}
@@ -12047,7 +12047,7 @@ sub_08066664:
 	lsls r1, r1, #1
 	movs r2, #0x80
 	lsls r2, r2, #4
-	bl sub_080A63F8
+	bl SineOffset_Init
 	ldr r0, _08066694 @ =0x08066825
 	str r0, [r4, #0x5c]
 	pop {r4}
@@ -12107,10 +12107,10 @@ Karbine_Init:
 	adds r4, r5, #0
 	adds r4, #0x68
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #0x20
-	bl sub_080A63C4
+	bl Motion_SetDecelY
 	adds r1, r5, #0
 	adds r1, #0xbc
 	ldr r0, [r5]
@@ -12307,7 +12307,7 @@ _08066856:
 	adds r0, r4, #0
 	adds r0, #0xa0
 	adds r1, r5, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	ldr r0, [r4, #0x1c]
 	ldr r1, _0806688C @ =0x0870C730
 	movs r2, #0x40
@@ -12412,7 +12412,7 @@ _08066918:
 	adds r0, r4, #0
 	adds r0, #0xa0
 	adds r1, r5, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	adds r5, r4, #0
 	adds r5, #0xa8
 	ldr r6, [r5]
@@ -12609,7 +12609,7 @@ sub_08066A68:
 	bl sub_08007A5C
 	adds r4, #0x78
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	movs r1, #0x18
 	ldrsh r0, [r5, r1]
 	cmp r0, #0xa5
@@ -12718,7 +12718,7 @@ _08066B6A:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -12816,7 +12816,7 @@ _08066C2C:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -12956,7 +12956,7 @@ _08066D4A:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -13567,7 +13567,7 @@ sub_080671DC:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r5, r4, #0
 	adds r5, #0x68
 	adds r0, r4, #0
@@ -13620,7 +13620,7 @@ sub_08067240:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r5, r6, #4
 	adds r0, r6, #0
 	adds r1, r5, #0
@@ -13964,7 +13964,7 @@ Klasp96_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x98
-	bl sub_080A5DC0
+	bl Motion_Reset
 	ldr r3, [r4, #0x14]
 	adds r2, r4, #0
 	adds r2, #0xb4
@@ -13997,7 +13997,7 @@ Klasp97_Init:
 	adds r0, #0x98
 	ldr r1, [r4, #0x14]
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_08067504
 	ldr r0, _080675B8 @ =0x080676BD
@@ -15066,7 +15066,7 @@ _08067E64:
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r1, r2, #0
-	bl sub_080A63F8
+	bl SineOffset_Init
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -15079,7 +15079,7 @@ KnikKnak137_Init:
 	bl sub_08067E4C
 	adds r0, r4, #0
 	adds r0, #0xc0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	ldr r0, _08067ED4 @ =0x08068229
 	str r0, [r4, #0x5c]
 	pop {r4}
@@ -15099,7 +15099,7 @@ KnikKnak138_Init:
 	ldr r1, [r4, #0x14]
 	adds r0, r5, #0
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r5, #0
 	movs r1, #0x10
 	bl sub_080A6368
@@ -15134,7 +15134,7 @@ KnikKnakYellow_Init:
 	ldr r1, [r5, #0x14]
 	adds r0, r4, #0
 	movs r2, #2
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	movs r2, #0xc0
 	lsls r2, r2, #3
 	adds r0, r4, #0
@@ -15192,7 +15192,7 @@ sub_08067F80:
 	ldr r1, [r5, #0x14]
 	adds r0, r4, #0
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	movs r1, #0x20
 	bl sub_080A6368
@@ -15237,7 +15237,7 @@ KnikKnak139_Init:
 	bl sub_08067E4C
 	adds r0, r4, #0
 	adds r0, #0xc0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r1, r4, #0
 	adds r1, #0xe4
 	movs r0, #0x20
@@ -15327,7 +15327,7 @@ _080680B6:
 	adds r0, r5, r3
 	ldrh r1, [r0]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -15423,7 +15423,7 @@ _08068168:
 	adds r0, r5, #0
 	adds r0, #0xf8
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	ldr r0, [r5, #0x10]
 	movs r1, #1
 	ands r0, r1
@@ -15490,7 +15490,7 @@ _080681E6:
 	adds r0, r5, #0
 	adds r0, #0xf8
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	adds r0, r5, #0
 	adds r0, #0xc6
 	ldrh r1, [r0]
@@ -15530,7 +15530,7 @@ _0806823E:
 	adds r0, r4, #0
 	adds r0, #0xf8
 	adds r1, r4, #4
-	bl sub_080A6404
+	bl SineOffset_Apply
 	ldr r0, _08068290 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r4]
@@ -15644,7 +15644,7 @@ _08068310:
 	adds r0, r5, #0
 	adds r0, #0xf8
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -15682,7 +15682,7 @@ _0806834A:
 	adds r7, r6, r0
 	ldrh r1, [r7]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
@@ -15811,7 +15811,7 @@ _08068450:
 	adds r0, r6, r1
 	ldrh r1, [r0]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
@@ -15906,7 +15906,7 @@ _0806852E:
 	adds r4, #0xc0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r2, r4, #0
@@ -16216,7 +16216,7 @@ _08068778:
 	bl Motion_SetTargetVelX
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl Motion_SetVelY
@@ -16253,7 +16253,7 @@ _080687C8:
 	bl Motion_SetTargetVelX
 	adds r0, r4, #0
 	movs r1, #0x32
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl Motion_SetVelY
@@ -16343,7 +16343,7 @@ _08068886:
 	bne _080688A4
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	b _080688A8
 _0806889C:
 	.word 0x0870C7EC
@@ -16402,7 +16402,7 @@ _08068902:
 	adds r4, #0xc0
 	adds r0, r4, #0
 	movs r1, #5
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	movs r1, #0
 	bl Motion_SetVelY
@@ -16443,7 +16443,7 @@ _08068958:
 	adds r4, #0xc0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -16545,10 +16545,10 @@ sub_08068A54:
 	lsls r0, r0, #1
 	adds r4, r6, r0
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #0x20
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r6, #0
 	adds r0, #0x1c
 	movs r2, #0xa0
@@ -17225,7 +17225,7 @@ _08069098:
 	bl Motion_SetTargetVelX
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	adds r1, r7, #0
 	bl Motion_SetVelY
@@ -17268,7 +17268,7 @@ _080690F4:
 	bl Motion_SetTargetVelX
 	adds r0, r4, #0
 	movs r1, #0x32
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	adds r1, r7, #0
 	bl Motion_SetVelY
@@ -17324,7 +17324,7 @@ _08069168:
 	bl Motion_SetAccel
 	adds r0, r4, #0
 	movs r1, #5
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	movs r1, #0
 	bl Motion_SetVelY
@@ -17501,7 +17501,7 @@ _080692C8:
 	adds r0, #0xcc
 	ldrh r1, [r0]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -17648,7 +17648,7 @@ _080693E4:
 	lsls r3, r3, #1
 	adds r0, r4, r3
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	b _08069408
 	.incbin "baserom_eu.gba", 0x693FE, 0x2
 _08069400:
@@ -17739,7 +17739,7 @@ _0806948A:
 	adds r0, #0xcc
 	ldrh r1, [r0]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -17803,7 +17803,7 @@ _08069526:
 	adds r4, r5, r0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -17921,7 +17921,7 @@ _08069610:
 	adds r4, r5, r0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -18004,7 +18004,7 @@ _080696A2:
 	adds r5, #0xcc
 	ldrh r1, [r5]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r2, r4, #0
@@ -18233,7 +18233,7 @@ _08069892:
 	adds r0, #0xcc
 	ldrh r1, [r0]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -18310,7 +18310,7 @@ _08069920:
 	adds r4, r5, r0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -18488,7 +18488,7 @@ sub_08069ACC:
 	adds r0, #0xe0
 	ldr r1, [r4, #0x14]
 	movs r2, #2
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_08069A28
 	pop {r4}
@@ -18503,7 +18503,7 @@ sub_08069AE8:
 	adds r0, #0xe0
 	ldr r1, [r4, #0x14]
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_08069A28
 	pop {r4}
@@ -18566,7 +18566,7 @@ _08069B3E:
 	adds r6, #0xa4
 	ldrh r1, [r6]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
@@ -18685,7 +18685,7 @@ _08069C4C:
 	adds r0, #0xa4
 	ldrh r1, [r0]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -18765,7 +18765,7 @@ _08069D00:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r2, r4, #0
@@ -18836,7 +18836,7 @@ Koin_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, #0xd8
-	bl sub_080A5DC0
+	bl Motion_Reset
 	ldr r0, [r6, #0x1c]
 	movs r7, #1
 	strb r7, [r0, #4]
@@ -19520,7 +19520,7 @@ _0806A294:
 	adds r4, #0xd8
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -19605,7 +19605,7 @@ sub_0806A334:
 	push {r7}
 	adds r7, r0, #0
 	adds r0, #0xd8
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r1, r7, #0
 	adds r1, #0xfc
 	movs r0, #0
@@ -20164,7 +20164,7 @@ _0806A774:
 	adds r4, #0xd8
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -20278,7 +20278,7 @@ _0806A842:
 	adds r0, r5, r1
 	ldrh r1, [r0]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -20481,7 +20481,7 @@ _0806A9EC:
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r1, r2, #0
-	bl sub_080A63F8
+	bl SineOffset_Init
 	ldr r0, _0806AA3C @ =0x0000FFFF
 	bl RandomBelow
 	adds r1, r6, #0
@@ -20501,7 +20501,7 @@ sub_0806AA40:
 	bl sub_0806A9D4
 	adds r0, r4, #0
 	adds r0, #0x98
-	bl sub_080A5DC0
+	bl Motion_Reset
 	ldr r1, [r4, #0x1c]
 	movs r0, #0xb6
 	strh r0, [r1, #0x1c]
@@ -20524,7 +20524,7 @@ sub_0806AA64:
 	adds r0, r6, #0
 	adds r1, r5, #0
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	movs r0, #0xe
 	ldrsh r1, [r5, r0]
 	asrs r1, r1, #4
@@ -20548,7 +20548,7 @@ KocoGreen_Init:
 	adds r5, r6, #0
 	adds r5, #0x98
 	adds r0, r5, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	ldrh r1, [r4]
 	movs r0, #1
 	ands r0, r1
@@ -20637,7 +20637,7 @@ _0806AB42:
 	adds r0, r5, #0
 	adds r0, #0xd0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	adds r0, r5, #0
 	adds r0, #0x9e
 	ldrh r1, [r0]
@@ -20683,7 +20683,7 @@ _0806AB9A:
 	adds r0, r5, #0
 	adds r0, #0xd0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -20712,7 +20712,7 @@ _0806ABDE:
 	adds r0, r4, #0
 	adds r0, #0xd0
 	adds r1, r4, #4
-	bl sub_080A6404
+	bl SineOffset_Apply
 	ldr r0, _0806AC30 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r1, [r4]
@@ -20805,7 +20805,7 @@ _0806AC8A:
 	adds r0, r5, #0
 	adds r0, #0xd0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -20873,7 +20873,7 @@ _0806AD2A:
 	adds r4, #0x98
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -21815,7 +21815,7 @@ sub_0806B46C:
 	adds r0, r6, #0
 	adds r1, r5, #0
 	movs r2, #3
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	movs r0, #0xe
 	ldrsh r1, [r5, r0]
 	asrs r1, r1, #5
@@ -21838,7 +21838,7 @@ sub_0806B4A0:
 	adds r0, #0xc8
 	ldr r1, [r4, #0x14]
 	movs r2, #4
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_0806B3C8
 	ldr r0, _0806B4C0 @ =0x0806B569
@@ -21858,7 +21858,7 @@ sub_0806B4C4:
 	adds r4, r6, #0
 	adds r4, #0xc8
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	ldrh r1, [r5]
 	movs r0, #1
 	ands r0, r1
@@ -22250,13 +22250,13 @@ _0806B7A0:
 	adds r4, r5, #0
 	adds r4, #0x68
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #0x30
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	movs r1, #0x30
-	bl sub_080A63C4
+	bl Motion_SetDecelY
 	ldr r0, [r5, #0x14]
 	movs r1, #8
 	ldrsh r0, [r0, r1]
@@ -22313,7 +22313,7 @@ sub_0806B810:
 	adds r4, r6, #0
 	adds r4, #0x68
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	ldr r1, _0806B86C @ =0xFFFFFE80
 	adds r0, r4, #0
 	bl Motion_SetVelY
@@ -22609,7 +22609,7 @@ sub_0806BA50:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0xaf
-	bl sub_08006348
+	bl Placement_FindFirst
 	adds r4, r0, #0
 	movs r6, #0
 	movs r7, #0
@@ -22644,7 +22644,7 @@ _0806BA92:
 _0806BA96:
 	movs r0, #0xaf
 	adds r1, r4, #0
-	bl sub_08006394
+	bl Placement_FindNext
 	adds r4, r0, #0
 _0806BAA0:
 	cmp r4, #0
@@ -23058,7 +23058,7 @@ sub_0806BDA4:
 	bl Motion_SetTargetVelX
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r5, #0
 	adds r0, #0xb8
 	bl CollisionNode_Unregister
@@ -23091,7 +23091,7 @@ _0806BE00:
 	adds r4, #0x68
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -23825,7 +23825,7 @@ sub_0806C3CC:
 	adds r0, #0xe0
 	ldr r1, [r4, #0x14]
 	movs r2, #2
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_0806C328
 	pop {r4}
@@ -23840,7 +23840,7 @@ sub_0806C3E8:
 	adds r0, #0xe0
 	ldr r1, [r4, #0x14]
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_0806C328
 	pop {r4}
@@ -23900,7 +23900,7 @@ _0806C44E:
 	adds r6, #0xa4
 	ldrh r1, [r6]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
@@ -24043,7 +24043,7 @@ _0806C57C:
 	adds r0, #0xa4
 	ldrh r1, [r0]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -24118,7 +24118,7 @@ _0806C624:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r2, r4, #0
@@ -24303,7 +24303,7 @@ sub_0806C7C8:
 	adds r0, #0xe0
 	ldr r1, [r4, #0x14]
 	movs r2, #2
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_0806C71C
 	pop {r4}
@@ -24318,7 +24318,7 @@ Krumple_Init:
 	adds r0, #0xe0
 	ldr r1, [r4, #0x14]
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_0806C71C
 	pop {r4}
@@ -24378,7 +24378,7 @@ _0806C84A:
 	adds r6, #0xa4
 	ldrh r1, [r6]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
@@ -24487,7 +24487,7 @@ _0806C930:
 	adds r0, #0xa4
 	ldrh r1, [r0]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -24583,7 +24583,7 @@ _0806CA0A:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r7, #4
 	adds r0, r7, #0
 	adds r2, r4, #0
@@ -24657,7 +24657,7 @@ _0806CAA4:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -24797,7 +24797,7 @@ sub_0806CBB4:
 	adds r0, #0xe0
 	ldr r1, [r4, #0x14]
 	movs r2, #2
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_0806CAF8
 	ldr r0, [r4, #0x10]
@@ -24830,7 +24830,7 @@ sub_0806CBF4:
 	adds r0, #0xe0
 	ldr r1, [r4, #0x14]
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_0806CAF8
 	adds r2, r4, #0
@@ -24871,7 +24871,7 @@ KuffNKlout154_Init:
 	adds r0, #0xe0
 	ldr r1, [r7, #0x14]
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	ldr r0, [r7, #0x14]
 	movs r2, #0x10
 	ldrsh r1, [r0, r2]
@@ -25033,7 +25033,7 @@ sub_0806CD90:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r4, #0
 	bl sub_0806CB24
 	ldr r0, _0806CDAC @ =0x0806D915
@@ -25050,7 +25050,7 @@ sub_0806CDB0:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r4, #0
 	bl sub_0806CB24
 	ldr r0, _0806CDCC @ =0x0806D421
@@ -25067,7 +25067,7 @@ sub_0806CDD0:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r4, #0
 	bl sub_0806CB24
 	ldr r0, _0806CE10 @ =0x03000E24
@@ -25899,7 +25899,7 @@ _0806D43C:
 	adds r6, #0xa4
 	ldrh r1, [r6]
 	adds r0, r4, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
@@ -26164,7 +26164,7 @@ _0806D660:
 	adds r0, #0xa4
 	ldrh r1, [r0]
 	adds r0, r5, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r2, r5, #0
@@ -26212,7 +26212,7 @@ _0806D6C6:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r2, r4, #0
@@ -26343,7 +26343,7 @@ _0806D7C6:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r6, r5, #4
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -26441,7 +26441,7 @@ _0806D88A:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -26847,7 +26847,7 @@ sub_0806DB74:
 	adds r5, r4, #0
 	adds r5, #0x98
 	adds r0, r5, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r5, #0
 	movs r1, #0
 	bl Motion_SetVelX
@@ -26856,7 +26856,7 @@ sub_0806DB74:
 	bl Motion_SetTargetVelX
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	ldr r1, _0806DC08 @ =0xFFFFFD00
 	adds r0, r5, #0
 	bl Motion_SetVelY
@@ -27103,7 +27103,7 @@ _0806DDA0:
 	ble _0806DDCA
 	adds r0, r5, #0
 	movs r1, #0x18
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r1, r4, #0
 	adds r1, #0x90
 	movs r0, #0x57
@@ -27111,7 +27111,7 @@ _0806DDA0:
 _0806DDCA:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r2, r5, #0
@@ -27172,7 +27172,7 @@ sub_0806DE34:
 	adds r5, #0x98
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r2, r5, #0
@@ -27230,7 +27230,7 @@ _0806DEBE:
 	adds r4, #0x98
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r2, r4, #0
@@ -27348,7 +27348,7 @@ sub_0806DFAC:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xc0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r4, #0
 	bl sub_0806DF4C
 	ldr r0, _0806DFE0 @ =gBackground
@@ -27390,7 +27390,7 @@ sub_0806DFF8:
 	adds r0, #0xc0
 	ldr r1, [r4, #0x14]
 	movs r2, #3
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl sub_0806DF4C
 	ldr r0, _0806E018 @ =0x0806E201
@@ -27720,7 +27720,7 @@ _0806E2C2:
 	adds r4, #0xc0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -27806,7 +27806,7 @@ sub_0806E340:
 	bl Motion_SetTargetVelX
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl Motion_SetVelY
@@ -27816,7 +27816,7 @@ sub_0806E340:
 	bl Motion_SetTargetVelY
 	adds r0, r4, #0
 	movs r1, #0x10
-	bl sub_080A63C4
+	bl Motion_SetDecelY
 	ldr r1, [r6, #0x1c]
 	movs r0, #0
 	strh r0, [r1, #8]
@@ -28057,7 +28057,7 @@ sub_0806E554:
 	adds r4, r5, #0
 	adds r4, #0xe0
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	movs r1, #0xa0
 	rsbs r1, r1, #0
 	adds r0, r4, #0
@@ -28342,7 +28342,7 @@ sub_0806E76C:
 	adds r5, #0xe0
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r2, r5, #0
@@ -28395,7 +28395,7 @@ _0806E7DC:
 	adds r4, #0xe0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -28485,7 +28485,7 @@ _0806E86C:
 	bl CollisionNode_Init
 	adds r4, #0x50
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r7, #0
 	adds r0, #0xc0
 	movs r5, #0xc0
@@ -28493,19 +28493,19 @@ _0806E86C:
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r1, r5, #0
-	bl sub_080A63F8
+	bl SineOffset_Init
 	adds r0, r7, #0
 	adds r0, #0xc8
 	movs r2, #0xa0
 	lsls r2, r2, #3
 	adds r1, r5, #0
-	bl sub_080A63F8
+	bl SineOffset_Init
 	adds r0, r4, #0
 	movs r1, #0x20
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	movs r1, #0x20
-	bl sub_080A63C4
+	bl Motion_SetDecelY
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r7, r1
@@ -28601,11 +28601,11 @@ _0806E982:
 	adds r0, r4, #0
 	adds r0, #0xc0
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	adds r0, r4, #0
 	adds r0, #0xc8
 	adds r1, r4, #4
-	bl sub_080A6404
+	bl SineOffset_Apply
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -28659,7 +28659,7 @@ sub_0806E9BC:
 	bl CollisionNode_Register
 	adds r5, #0x40
 	adds r0, r5, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r7, #0
 	adds r0, #0x98
 	movs r4, #0xc0
@@ -28667,13 +28667,13 @@ sub_0806E9BC:
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r1, r4, #0
-	bl sub_080A63F8
+	bl SineOffset_Init
 	adds r0, r7, #0
 	adds r0, #0xa0
 	movs r2, #0xa0
 	lsls r2, r2, #3
 	adds r1, r4, #0
-	bl sub_080A63F8
+	bl SineOffset_Init
 	ldr r2, [r7, #0x14]
 	movs r0, #0xe0
 	adds r0, r0, r7
@@ -28700,7 +28700,7 @@ sub_0806E9BC:
 	bl Motion_SetVelX
 	adds r0, r5, #0
 	movs r1, #0x20
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	adds r1, r7, #0
 	adds r1, #0xe8
 	str r6, [r1]
@@ -28739,12 +28739,12 @@ sub_0806EA94:
 	adds r0, r4, #0
 	adds r0, #0x98
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	adds r0, r4, #0
 	adds r0, #0xa0
 	adds r4, #4
 	adds r1, r4, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -29373,7 +29373,7 @@ sub_0806EF1C:
 	adds r6, #0xa8
 	adds r0, r6, #0
 	movs r1, #0x20
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	ldr r7, _0806EFF8 @ =gPlayerActor
 	ldr r4, [r7]
 	bl sub_080A99E4
@@ -29387,7 +29387,7 @@ sub_0806EF1C:
 	mov sb, r3
 	adds r0, r6, #0
 	movs r1, #0x30
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 _0806EF5C:
 	ldr r0, [r7]
 	ldr r4, [r0]
@@ -30168,7 +30168,7 @@ sub_0806F544:
 	movs r1, #0x84
 	lsls r1, r1, #1
 	adds r0, r7, r1
-	bl sub_080A5DC0
+	bl Motion_Reset
 	ldr r0, [r7, #0x1c]
 	movs r1, #0
 	strb r1, [r0, #4]
@@ -30620,7 +30620,7 @@ _0806F89A:
 	adds r4, r5, r0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A62CC
+	bl Motion_ApplyGravity
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r2, r4, #0
@@ -30823,7 +30823,7 @@ _0806FA1A:
 	lsls r1, r1, #3
 	movs r2, #0x80
 	lsls r2, r2, #4
-	bl sub_080A63F8
+	bl SineOffset_Init
 	ldr r0, _0806FA60 @ =0x0806FE85
 	str r0, [r6, #0x5c]
 	pop {r4, r5, r6, r7}
@@ -30839,7 +30839,7 @@ Platform127_Init:
 	bl sub_0806F97C
 	adds r4, #0xc0
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -30855,7 +30855,7 @@ Platform128_Init:
 	ldr r1, [r4, #0x14]
 	adds r0, r5, #0
 	movs r2, #1
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r5, #0
 	movs r1, #0x10
 	bl sub_080A6368
@@ -30873,7 +30873,7 @@ Platform129_Init:
 	ldr r1, [r4, #0x14]
 	adds r0, r5, #0
 	movs r2, #3
-	bl sub_080A5D8C
+	bl Motion_InitFromPlacement
 	adds r0, r5, #0
 	movs r1, #0x10
 	bl sub_080A6368
@@ -30889,10 +30889,10 @@ Platform130_Init:
 	adds r4, r5, #0
 	adds r4, #0xc0
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #0x20
-	bl sub_080A63C4
+	bl Motion_SetDecelY
 	ldr r2, [r5, #0x14]
 	movs r0, #0x82
 	lsls r0, r0, #1
@@ -30958,10 +30958,10 @@ Platform131_Init:
 	adds r4, r5, #0
 	adds r4, #0xc0
 	adds r0, r4, #0
-	bl sub_080A5DC0
+	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #0x20
-	bl sub_080A63C0
+	bl Motion_SetDecelX
 	ldr r2, [r5, #0x14]
 	movs r0, #0x82
 	lsls r0, r0, #1
@@ -31159,7 +31159,7 @@ sub_0806FCA0:
 	adds r5, #0xf8
 	adds r1, r4, #4
 	adds r0, r5, #0
-	bl sub_080A6404
+	bl SineOffset_Apply
 	movs r1, #0
 	ldrsh r0, [r7, r1]
 	cmp r0, #0

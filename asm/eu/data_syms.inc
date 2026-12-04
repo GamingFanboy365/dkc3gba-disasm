@@ -9,6 +9,7 @@
 	.set gVBlankCount, 0x030002B0
 	.set gObjPalRefs, 0x030002C0
 	.set gBackground, 0x030002DC
+	.set gSpriteCount, 0x030002E8
 	.set gNextGameMode, 0x030002EC
 	.set gObjPalIds, 0x03000300
 	.set gKeysNew, 0x03000328
@@ -16,6 +17,7 @@
 	.set gObjPalWork, 0x03000340
 	.set gActorList, 0x03000344
 	.set gIrqTable, 0x03000350
+	.set gSharedTiles, 0x03000388
 	.set gObjPalBuffer, 0x03000394
 	.set gGameMode, 0x030003A8
 	.set gSaveInProgress, 0x030003AC
@@ -31,6 +33,7 @@
 	.set gGamePaused, 0x030008A0
 	.set gActorFreeze, 0x030008B0
 	.set gTextCache, 0x03000DC0
+	.set gPlacementList, 0x03000E40
 	.set gCollisionHits, 0x03000E54
 	.set gCollisionList, 0x03000E5C
 	.set gCollisionHitCount, 0x03000E60

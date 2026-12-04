@@ -32,6 +32,7 @@
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03000DC0 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
+03000E40 gPlacementList                  ; data. current room's placement list: +4 first entry, +8 end
 03000E54 gCollisionHits                  ; data. hit records filled by Collision_TestAll
 03000E5C gCollisionList                  ; data. registered collision nodes
 03000E60 gCollisionHitCount              ; data
@@ -119,6 +120,8 @@
 08005074 Free                            
 080058E8 ApproxDistance                  ; octagonal |dx|,|dy| approximation
 08005A10 Room_LoadType7                  ; record +0x0E -> type 7 (world-map data)
+080063C8 Placement_FindFirst             ; (class) -> first entry of that class in gPlacementList, or NULL
+08006414 Placement_FindNext              ; (class, entry) -> next entry of that class after entry, or NULL
 080064E0 CollectGridCellsInBox           ; appends grid cells covered by a box to a list. NO bounds check
 0800657C CellList_Query0                 ; 0x124-byte stack list (72 cells); prototype had 0x104 (64)
 08006590 CellList_Query1                 ; same
@@ -193,6 +196,7 @@
 08009828 SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
 08009C4C GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
 08009CD4 GetAnimBank                     ; (bank) -> animation bank (archive type 1), unpacked through the cache if compressed
+08009E90 Sprite_ReturnToPool             ; pushes onto gFreeSprites
 08009EC0 Sprite_AllocFromPool            ; pops gFreeSprites (linked through +0x30)
 08009EE0 ObjPalette_ResetAll             ; all 16 slots free
 08009F20 Sprite_CreateDefault            ; (bank) = Sprite_Create(bank, -1)
@@ -201,14 +205,22 @@
 0800A200 AnimBank_GetAnimCount           ; (bank) -> byte +2
 0800A20C Sprite_SetPosition              ; (sprite, x, y, draw flags byte 0/4/0x40/0x80): flags change sets dirty bit 0x4000
 0800A254 SpriteList_InsertSorted         ; inserts into gSpriteList ordered by byte +0x20
+0800A2F4 SpriteList_Remove               ; unlink from gSpriteList (+0x2C prev / +0x30 next)
 0800A414 Sprite_BuildOam                 ; (sprite, anim, frame record): one OBJ per piece, positions accumulate the pieces' s8 dx/dy (flip subtracts dx)
 0800A7B8 Sprite_BuildOamAffine           ; same with an affine matrix, used when the scale (+0x18/+0x1A, 8.8) is <= 1.0
 0800ACF4 Sprite_BuildOamAffineBig        ; affine variant used when scaled above 1.0 or +0x1E is set [tentative: double-size OBJs]
 0800B294 Sprite_UpdatePalette            ; moves the sprite to a slot for its requested palette (+0x12) after Sprite_SetPalette
 0800B41C Sprite_Draw                     ; frame = (+0x16 >> 8); picks Sprite_BuildOam / Affine / AffineBig from the scale
+0800B830 Sprite_Destroy                  ; frees VRAM tiles / shared tiles, palette slot, owned anim copy; unlinks and returns to the pool
+0800BB74 SharedTiles_Find                ; (anim bank) -> index in gSharedTiles (10 x 8 bytes) or -1
+0800BD0C SharedTiles_Acquire             ; (anim bank): one VRAM copy per bank flagged in 0x03000038, refcounted (+6)
+0800BD74 SharedTiles_Release             ; (anim bank): refcount--, frees the tiles at 0
 0800BE30 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
 0800BE78 AnimBank_IsLoaded               
 0800BEB8 AnimBank_Load                   ; load if not already in gLoadedAnimBanks
+0800C298 ObjVram_Alloc                   ; (tiles) -> first tile or -1; blocks over 0x60 tiles and small ones come from different ends
+0800C2AC ObjVram_Free                    ; (first tile, tiles)
+0800C2B8 ObjVram_Compact                 ; called when ObjVram_Alloc fails, then the allocation is retried [tentative]
 0800C4B8 Sprite_SetOrder                 ; (sprite, order +0x20, +0x21): re-sorts gSpriteList when the order changes
 0800C540 Sprite_SetPalette               ; (sprite, palette id): stores +0x12, sets flag 0x4000 if the slot must change
 0800CC2C AnimFrame_GetPieceCount         ; (frame record) -> u16 +4
@@ -228,6 +240,7 @@
 0800EF58 Text_CopyToBuffer               ; (buf, text id) -> record flags: GetText + strcpy
 0800F074 Text_GetReplaced                ; (id, token id, replacement id, u32 *flags) -> AllocA'd text with the token replaced
 0800F56C TextSprite_Create               ; (str, flags): measures the text, allocates a sprite and renders the glyphs into OBJ VRAM
+0800F780 TextSprite_CreateFromId         ; (text id, extra flags) = TextSprite_Create(GetText(id), flags | extra)
 0800F854 MeasureText                     ; (str, flags): 8-bit or, with flag 0x2000, 16-bit text (0xFFFF = new line)
 0800F9A4 DrawGlyph                       ; (code, flags, x, y): low byte = glyph, high byte 0x0E/0x0F = dakuten/handakuten overlay
 08010238 Background_Init                 ; (layer descriptor built by LoadBackground): allocates gBackground (0x164 bytes), loads the layers
@@ -674,12 +687,25 @@
 080A46E0 Frontend_SetNextRoom            ; sets gFrontend->+0x2C (room for the next game mode)
 080A4748 Frontend_GetScreenData          ; gFrontend->+0x24: the active screen's private data (freed on exit)
 080A5084 GlobalState_SetDefaults         ; language 0, volumes 0x100 (new global save)
+080A61A8 Motion_InitFromPlacement        ; (motion, placement entry, arg): skips the optional entry fields (flags 0x20/0x80), type = flags & 7
+080A61DC Motion_Reset                    ; clears velocities, +0x24 = 0, +0x26 = 0x600 (max fall), decel = -1, speed scale 1.0
+080A621C Motion_Init                     ; (motion, params, arg, type 1-6): Motion_Reset, then per-type setup (+0x10 = type)
 080A6324 Motion_Apply                    ; position += velocity (+0x2C/+0x2E) scaled by +0x34 (x/256)
+080A63E8 Motion_StepCounter              ; +2 moves towards +0 by +4 * speed scale (+4 = -1: jump) [tentative]
+080A66E8 Motion_ApplyGravity             ; (motion, flags): target y velocity += +0x24 * scale, capped at +0x26; flag 1 zeroes y velocity first
+080A67DC Motion_SetDecelX                ; +0x30
+080A67E0 Motion_SetDecelY                ; +0x32
 080A67E4 Motion_SetVelX                  ; current (+0x2C) and target (+0x28) x velocity
 080A67EC Motion_SetVelY                  ; current (+0x2E) and target (+0x2A) y velocity
 080A67F4 Motion_SetTargetVelX            ; +0x28
 080A67F8 Motion_SetTargetVelY            ; +0x2A
 080A67FC Motion_SetAccel                 ; +0x24 / +0x26
+080A6804 Motion_SetSpeedScale            ; (motion, s 8.8): +0x34 = s, +0x36 = s*s
+080A6814 SineOffset_Init                 ; (w, amplitude, phase step): {s16 current, amplitude, phase, step}
+080A6820 SineOffset_Apply                ; (w, s32 *pos): removes last offset, advances phase, adds amplitude*Sin(phase)>>8 (bobbing)
+080A688C Motion_CanStopWithinX           ; (motion, pos, target): v^2 / (2*decel) >= |pos - target|
+080A68C4 Motion_CanStopWithinY           ; same for y
+080A68FC Placement_FindClass3ById        ; (id) -> class-3 placement entry whose +8 == id (path/target markers?) [tentative]
 080A6EAC GameLoop                        ; per-frame updates, then dispatch on gNextGameMode (0-13)
 080A77B0 SaveSlot_Unpack                 ; gCurrentSaveSlot -> gGameState (field table in docs/notes.md)
 080A7964 SaveSlot_Pack                   ; gGameState -> gCurrentSaveSlot
@@ -752,3 +778,5 @@
 086FD258 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 08707E74 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
 08F34318 gFontTable                      ; data. 6 font descriptors (US/EU: 4); 4 and 5 are the Japanese fonts
+030002E8 gSpriteCount                    ; data. live sprite count
+03000388 gSharedTiles                    ; data. pointer: 10 x {s16 bank, s16 first tile, s16 tiles, u8 refs, u8}

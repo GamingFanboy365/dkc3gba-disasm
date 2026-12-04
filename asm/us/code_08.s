@@ -1410,7 +1410,7 @@ sub_08080A4C:
 	movs r1, #0xc0
 	lsls r1, r1, #2
 	movs r2, #0x40
-	bl sub_080A5308
+	bl SineOffset_Init
 	ldr r0, _08080AB0 @ =0xFFFFFE80
 	str r0, [r5, #0x20]
 	ldr r0, _08080AB4 @ =0x030011D8
@@ -1420,7 +1420,7 @@ sub_08080A4C:
 	bl sub_08080BB0
 	movs r4, #0
 	movs r0, #0xbf
-	bl sub_08006198
+	bl Placement_FindFirst
 	b _08080ADA
 	.incbin "baserom_us.gba", 0x80AA6, 0x2
 _08080AA8:
@@ -1448,7 +1448,7 @@ _08080AB8:
 _08080AD2:
 	movs r0, #0xbf
 	adds r1, r2, #0
-	bl sub_080061E4
+	bl Placement_FindNext
 _08080ADA:
 	adds r2, r0, #0
 	cmp r2, #0
@@ -2160,7 +2160,7 @@ sub_08081020:
 	adds r0, #0x18
 	adds r1, r4, #0
 	adds r1, #0x20
-	bl sub_080A5314
+	bl SineOffset_Apply
 	ldr r0, _08081044 @ =gBackground
 	ldr r1, [r0]
 	adds r1, #0xf8
@@ -12969,7 +12969,7 @@ _080866E6:
 	bl sub_08008CE4
 	movs r0, #0x16
 	movs r1, #0
-	bl sub_0800F064
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _08086740 @ =0x03001014
 	ldrh r0, [r0]
@@ -13016,7 +13016,7 @@ _08086748:
 	bl sub_08008CE4
 	movs r0, #0x16
 	movs r1, #0
-	bl sub_0800F064
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _08086780 @ =0x03001014
 	ldrh r0, [r0]
@@ -13048,7 +13048,7 @@ _0808678C:
 	bl sub_08008CE4
 	movs r0, #0x14
 	movs r1, #0
-	bl sub_0800F064
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _080867C0 @ =0x03001014
 	ldrh r0, [r0]
@@ -13077,7 +13077,7 @@ _080867C8:
 	bl sub_08008CE4
 	movs r0, #0x15
 	movs r1, #0
-	bl sub_0800F064
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _08086818 @ =0x03001014
 	ldrh r0, [r0]
@@ -13123,7 +13123,7 @@ _08086826:
 	bl sub_08008CE4
 	movs r0, #0x14
 	movs r1, #0
-	bl sub_0800F064
+	bl TextSprite_CreateFromId
 	str r0, [r4, #0x10]
 	ldr r0, _08086860 @ =0x03001014
 	ldrh r0, [r0]
@@ -13168,7 +13168,7 @@ _08086880:
 	str r0, [r1]
 	movs r0, #0x17
 	movs r1, #0
-	bl sub_0800F064
+	bl TextSprite_CreateFromId
 	str r0, [r4, #8]
 	ldr r0, _080868C0 @ =0x03001014
 	ldrh r0, [r0]
@@ -13956,7 +13956,7 @@ _08087294:
 	movs r2, #0x80
 	lsls r2, r2, #2
 	adds r1, r2, #0
-	bl sub_080A5308
+	bl SineOffset_Init
 	ldr r0, _080873A4 @ =0x08087719
 	str r0, [r6, #0x5c]
 	movs r2, #0x8f
@@ -14023,7 +14023,7 @@ sub_080873B0:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	adds r1, r4, #4
-	bl sub_080A5314
+	bl SineOffset_Apply
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r1, r4, #0
@@ -17550,7 +17550,7 @@ _08088E52:
 	strb r0, [r1]
 	adds r0, r4, #0
 	adds r0, #0xb0
-	bl sub_080A4CD0
+	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #1
 	bl sub_08006780
@@ -18978,7 +18978,7 @@ _080898E8:
 	movs r1, #0xc0
 	lsls r1, r1, #2
 	adds r2, r6, #0
-	bl sub_080A5308
+	bl SineOffset_Init
 	ldr r0, _08089A10 @ =0x08089ED5
 	str r0, [r7, #0x5c]
 	movs r4, #0x9b
@@ -19773,7 +19773,7 @@ sub_08089F8C:
 	adds r0, r4, r1
 	adds r1, r4, #0
 	adds r1, #8
-	bl sub_080A5314
+	bl SineOffset_Apply
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -20072,7 +20072,7 @@ _0808A154:
 	movs r2, #0x80
 	lsls r2, r2, #2
 	adds r1, r2, #0
-	bl sub_080A5308
+	bl SineOffset_Init
 	ldr r0, _0808A270 @ =0x0808A601
 	str r0, [r6, #0x5c]
 	movs r2, #0x9c
@@ -20138,7 +20138,7 @@ sub_0808A27C:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	adds r1, r4, #4
-	bl sub_080A5314
+	bl SineOffset_Apply
 	adds r0, r4, #0
 	bl Actor_CommitState
 	movs r5, #0xc0
@@ -21060,7 +21060,7 @@ _0808A91C:
 	movs r2, #0x80
 	lsls r2, r2, #2
 	adds r1, r2, #0
-	bl sub_080A5308
+	bl SineOffset_Init
 	ldr r0, _0808AA24 @ =0x0808AD99
 	str r0, [r6, #0x5c]
 	movs r2, #0x8e
@@ -21127,7 +21127,7 @@ sub_0808AA30:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	adds r1, r4, #4
-	bl sub_080A5314
+	bl SineOffset_Apply
 	adds r0, r4, #0
 	bl Actor_CommitState
 	movs r0, #0xc0
@@ -23569,7 +23569,7 @@ sub_0808BDEC:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r0, #0xfc
-	bl sub_080A4CD0
+	bl Motion_Reset
 	ldr r0, _0808BE04 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #2
@@ -24865,7 +24865,7 @@ _0808C784:
 	adds r4, #0xfc
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A51DC
+	bl Motion_ApplyGravity
 	adds r1, r7, #4
 	adds r0, r7, #0
 	adds r2, r4, #0
@@ -25121,10 +25121,10 @@ sub_0808C968:
 	adds r4, #0xfc
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_080A52D0
+	bl Motion_SetDecelX
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_080A52D4
+	bl Motion_SetDecelY
 	adds r1, r5, #0
 	adds r1, #0xc0
 	ldr r0, _0808CA14 @ =0x002000FF
@@ -31465,12 +31465,12 @@ sub_0808FD30:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xee
-	bl sub_08006198
+	bl Placement_FindFirst
 	b _0808FD44
 _0808FD3C:
 	movs r0, #0xee
 	adds r1, r2, #0
-	bl sub_080061E4
+	bl Placement_FindNext
 _0808FD44:
 	adds r2, r0, #0
 	cmp r2, #0
@@ -31497,14 +31497,14 @@ _0808FD64:
 sub_0808FD6C:
 	push {r4, lr}
 	movs r0, #0xee
-	bl sub_08006198
+	bl Placement_FindFirst
 	adds r1, r0, #0
 	movs r4, #0
 	cmp r1, #0
 	beq _0808FD8A
 _0808FD7C:
 	movs r0, #0xee
-	bl sub_080061E4
+	bl Placement_FindNext
 	adds r1, r0, #0
 	adds r4, #1
 	cmp r1, #0
