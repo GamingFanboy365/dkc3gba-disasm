@@ -311,7 +311,7 @@ _0806024A:
 	rsbs r0, r0, #0
 	ands r2, r0
 	str r2, [r4, #0x10]
-	ldr r0, _08060280 @ =0x03000874
+	ldr r0, _08060280 @ =gPlayerHistoryRead
 	ldr r0, [r0]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x40
@@ -332,7 +332,7 @@ _0806024A:
 	pop {r0}
 	bx r0
 _08060280:
-	.word 0x03000874
+	.word gPlayerHistoryRead
 
 	thumb_func_start sub_08060284
 sub_08060284:
@@ -964,7 +964,7 @@ _0806071E:
 _08060738:
 	.word 0x7FFFFFFF
 _0806073C:
-	ldr r0, _080607EC @ =0x03000E24
+	ldr r0, _080607EC @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
@@ -1050,7 +1050,7 @@ _08060782:
 	b _08060AC8
 	.incbin "baserom_jp.gba", 0x607EA, 0x2
 _080607EC:
-	.word 0x03000E24
+	.word gTerrain
 _080607F0:
 	.word 0x03000434
 _080607F4:
@@ -1088,7 +1088,7 @@ _08060830:
 _08060834:
 	.word 0x7FFFFFFF
 _08060838:
-	ldr r0, _08060884 @ =0x03000E24
+	ldr r0, _08060884 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
@@ -1127,7 +1127,7 @@ _0806087C:
 	bl sub_080A9FB0
 	b _08060AC8
 _08060884:
-	.word 0x03000E24
+	.word gTerrain
 _08060888:
 	.word 0x03000434
 _0806088C:
@@ -2333,7 +2333,7 @@ _0806119E:
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	movs r0, #0xff
 	str r0, [r7, #0x7c]
 	pop {r3}
@@ -2410,7 +2410,7 @@ _08061222:
 	adds r0, #0x6c
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	ldrh r0, [r6]
 	movs r6, #0xa
 	ands r6, r0
@@ -2764,7 +2764,7 @@ _080615B6:
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	movs r0, #0xff
 	str r0, [r7, #0x7c]
 	pop {r3}
@@ -2846,7 +2846,7 @@ _08061640:
 	adds r0, #0x6c
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	ldrh r1, [r6]
 	movs r0, #8
 	ands r0, r1
@@ -3611,7 +3611,7 @@ _08061CD0:
 	ldr r2, [r0]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r7, #0
 	adds r1, #0xbc
 	movs r0, #0xff
@@ -3709,7 +3709,7 @@ _08061D7E:
 	adds r0, #0xac
 	adds r2, r5, #4
 	adds r1, r5, #0
-	bl sub_08007B00
+	bl Mover_Move
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r4, #0xc]
 	movs r2, #0x40
@@ -4488,7 +4488,7 @@ _08062CA0:
 	bl sub_080004AC
 	movs r0, #3
 	bl Camera_Init
-	bl sub_0805DCB8
+	bl PlayerHistory_Init
 	pop {r3, r4, r5}
 	mov r8, r3
 	mov sb, r4
@@ -4744,7 +4744,7 @@ _08062E0C:
 	add r0, sb
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	ldr r0, [r5]
 	ldr r3, [sp, #0xb8]
 	subs r2, r0, r3
@@ -4768,7 +4768,7 @@ _08062EAC:
 	ldr r3, [r7, #4]
 	adds r3, r3, r5
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	b _080630A6
 _08062EC4:
 	cmp r0, #0x16
@@ -4858,7 +4858,7 @@ _08062ED4:
 	add r0, sb
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	movs r0, #0x88
 	lsls r0, r0, #1
 	add r0, sb
@@ -4879,13 +4879,13 @@ _08062ED4:
 	adds r3, r3, r0
 	adds r0, r7, #0
 	mov r1, sp
-	bl sub_08007ADC
+	bl Mover_Init
 	movs r0, #0xe9
 	str r0, [sp, #0x10]
 	mov r0, sp
 	adds r1, r5, #0
 	mov r2, r8
-	bl sub_08007B00
+	bl Mover_Move
 	mov r0, sp
 	ldrh r1, [r0, #0xc]
 	movs r0, #2
@@ -4915,7 +4915,7 @@ _08062FDE:
 	ldr r3, [r6]
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	movs r0, #0xe9
 	str r0, [r4, #0x10]
 	ldr r0, [r7]
@@ -4927,7 +4927,7 @@ _08062FDE:
 	add r2, sp, #0xb4
 	str r0, [r2]
 	adds r0, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	ldrh r1, [r4, #0xc]
 	movs r0, #1
 	ands r0, r1
@@ -5005,7 +5005,7 @@ _08063096:
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 _080630A6:
 	add sp, #0xc4
 	pop {r3, r4, r5}
@@ -5279,7 +5279,7 @@ _0806328A:
 	adds r2, r4, #4
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 _08063294:
 	pop {r4, r5}
 	pop {r0}
@@ -9436,7 +9436,7 @@ _08065324:
 _08065326:
 	str r0, [r1, #0x30]
 _08065328:
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	ldr r0, _0806534C @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0xd1
@@ -13581,7 +13581,7 @@ sub_080671B8:
 	ldr r2, [r5]
 	ldr r3, [r5, #4]
 	adds r0, r5, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r4, #0x78
 	adds r0, r4, #0
 	bl Motion_Reset
@@ -13638,7 +13638,7 @@ sub_08067250:
 	adds r0, #0x98
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -13796,7 +13796,7 @@ _0806737C:
 	adds r0, r5, #0
 	adds r2, r4, #0
 	bl Motion_Apply
-	ldr r0, _080673E0 @ =0x03000E24
+	ldr r0, _080673E0 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
@@ -13832,7 +13832,7 @@ _080673D8:
 _080673DC:
 	.word 0x086F4E78
 _080673E0:
-	.word 0x03000E24
+	.word gTerrain
 _080673E4:
 	.word 0x00000BFF
 _080673E8:
@@ -14049,7 +14049,7 @@ sub_080674DC:
 	rsbs r0, r0, #0
 	str r0, [r3]
 _0806759A:
-	ldr r0, _080675C0 @ =0x03000E24
+	ldr r0, _080675C0 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
@@ -14068,7 +14068,7 @@ _080675B8:
 _080675BC:
 	.word 0xFFFFD800
 _080675C0:
-	.word 0x03000E24
+	.word gTerrain
 _080675C4:
 	.word sub_0806789C+1
 
@@ -14558,7 +14558,7 @@ sub_0806792C:
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r4, #0
 	adds r1, #0xa8
 	movs r0, #0xff
@@ -14605,7 +14605,7 @@ sub_08067990:
 	adds r0, #0x98
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_08007B00
+	bl Mover_Move
 	adds r0, r6, #0
 	adds r0, #0xa4
 	ldrh r1, [r0]
@@ -16035,7 +16035,7 @@ _080685B4:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r0, r6, #0
 	adds r0, #0xf8
 	movs r2, #0x80
@@ -16120,7 +16120,7 @@ KnikKnakYellow_Init:
 	adds r1, r5, r0
 	movs r0, #0xff
 	str r0, [r1]
-	ldr r0, _080686C8 @ =0x03000E24
+	ldr r0, _080686C8 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
@@ -16140,7 +16140,7 @@ _080686C0:
 _080686C4:
 	.word 0x080E3220
 _080686C8:
-	.word 0x03000E24
+	.word gTerrain
 _080686CC:
 	.word sub_08068A84+1
 
@@ -16181,7 +16181,7 @@ sub_080686D0:
 	adds r1, r5, r0
 	movs r0, #0xff
 	str r0, [r1]
-	ldr r0, _0806874C @ =0x03000E24
+	ldr r0, _0806874C @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
@@ -16201,7 +16201,7 @@ _08068744:
 _08068748:
 	.word 0x080E3220
 _0806874C:
-	.word 0x03000E24
+	.word gTerrain
 _08068750:
 	.word sub_08068A84+1
 
@@ -16221,7 +16221,7 @@ KnikKnak139_Init:
 	adds r1, r4, r0
 	movs r0, #0xff
 	str r0, [r1]
-	ldr r0, _0806878C @ =0x03000E24
+	ldr r0, _0806878C @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -16233,7 +16233,7 @@ KnikKnak139_Init:
 	pop {r0}
 	bx r0
 _0806878C:
-	.word 0x03000E24
+	.word gTerrain
 _08068790:
 	.word sub_080687D0+1
 
@@ -16261,7 +16261,7 @@ _080687B2:
 	adds r0, r4, r1
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -17584,8 +17584,8 @@ sub_080691A4:
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_08007ADC
-	ldr r0, _08069284 @ =0x03000E24
+	bl Mover_Init
+	ldr r0, _08069284 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
@@ -17615,7 +17615,7 @@ _0806927C:
 _08069280:
 	.word 0x080E3220
 _08069284:
-	.word 0x03000E24
+	.word gTerrain
 _08069288:
 	.word 0x086F298C
 _0806928C:
@@ -17681,7 +17681,7 @@ _080692EA:
 	adds r0, #0xc0
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 _08069304:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -19417,12 +19417,12 @@ _0806A190:
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r6, #0
 	adds r1, #0xa8
 	movs r0, #0xff
 	str r0, [r1]
-	ldr r0, _0806A20C @ =0x03000E24
+	ldr r0, _0806A20C @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
@@ -19448,7 +19448,7 @@ _0806A190:
 	pop {r0}
 	bx r0
 _0806A20C:
-	.word 0x03000E24
+	.word gTerrain
 _0806A210:
 	.word 0x086F298C
 _0806A214:
@@ -19497,7 +19497,7 @@ sub_0806A254:
 	adds r0, #0x98
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -19873,7 +19873,7 @@ _0806A528:
 	adds r0, r6, #0
 	adds r2, r4, #0
 	bl sub_080075E0
-	ldr r0, _0806A598 @ =0x03000E24
+	ldr r0, _0806A598 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
@@ -19899,7 +19899,7 @@ _0806A588:
 _0806A594:
 	.word gBackground
 _0806A598:
-	.word 0x03000E24
+	.word gTerrain
 _0806A59C:
 	.word sub_0806A7E0+1
 _0806A5A0:
@@ -20642,13 +20642,13 @@ sub_0806AA84:
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	movs r4, #0x90
 	lsls r4, r4, #1
 	adds r1, r7, r4
 	movs r0, #0xff
 	str r0, [r1]
-	ldr r0, _0806AB64 @ =0x03000E24
+	ldr r0, _0806AB64 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
@@ -20680,7 +20680,7 @@ _0806AB52:
 	bx r0
 	.incbin "baserom_jp.gba", 0x6AB62, 0x2
 _0806AB64:
-	.word 0x03000E24
+	.word gTerrain
 _0806AB68:
 	.word sub_0806AD30+1
 _0806AB6C:
@@ -20699,7 +20699,7 @@ sub_0806AB70:
 	adds r0, r4, r1
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	adds r0, r4, #0
 	adds r0, #0xb0
 	movs r1, #0
@@ -23085,7 +23085,7 @@ NoKrocSign_Init:
 	ldr r1, [r4, #0x1c]
 	movs r0, #0xfc
 	strb r0, [r1]
-	ldr r0, _0806BE14 @ =0x03000E24
+	ldr r0, _0806BE14 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -23096,7 +23096,7 @@ NoKrocSign_Init:
 	bx r0
 	.incbin "baserom_jp.gba", 0x6BE12, 0x2
 _0806BE14:
-	.word 0x03000E24
+	.word gTerrain
 
 	thumb_func_start NoKrocSign_Update
 NoKrocSign_Update:
@@ -23137,7 +23137,7 @@ WarningSign_Init:
 	ldr r1, [r4, #0x1c]
 	movs r0, #0xfc
 	strb r0, [r1]
-	ldr r5, _0806BE78 @ =0x03000E24
+	ldr r5, _0806BE78 @ =gTerrain
 	ldr r0, [r5]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -23153,7 +23153,7 @@ WarningSign_Init:
 	bx r0
 	.incbin "baserom_jp.gba", 0x6BE76, 0x2
 _0806BE78:
-	.word 0x03000E24
+	.word gTerrain
 
 	thumb_func_start WarningSign_Update
 WarningSign_Update:
@@ -23930,7 +23930,7 @@ _0806C434:
 sub_0806C438:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, _0806C4DC @ =0x03000E24
+	ldr r0, _0806C4DC @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -24004,7 +24004,7 @@ _0806C4C2:
 	bx r0
 	.incbin "baserom_jp.gba", 0x6C4DA, 0x2
 _0806C4DC:
-	.word 0x03000E24
+	.word gTerrain
 _0806C4E0:
 	.word 0xFFFFF800
 _0806C4E4:
@@ -24763,12 +24763,12 @@ _0806CA90:
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r6, #0
 	adds r1, #0xa8
 	movs r0, #0xff
 	str r0, [r1]
-	ldr r0, _0806CB14 @ =0x03000E24
+	ldr r0, _0806CB14 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
@@ -24789,7 +24789,7 @@ _0806CB0C:
 _0806CB10:
 	.word 0x080E1008
 _0806CB14:
-	.word 0x03000E24
+	.word gTerrain
 _0806CB18:
 	.word sub_0806CB88+1
 
@@ -24840,7 +24840,7 @@ sub_0806CB54:
 	adds r2, r4, #4
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -25238,12 +25238,12 @@ _0806CE84:
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r6, #0
 	adds r1, #0xa8
 	movs r0, #0xff
 	str r0, [r1]
-	ldr r0, _0806CF10 @ =0x03000E24
+	ldr r0, _0806CF10 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
@@ -25267,7 +25267,7 @@ _0806CF08:
 _0806CF0C:
 	.word 0x080E1008
 _0806CF10:
-	.word 0x03000E24
+	.word gTerrain
 _0806CF14:
 	.word sub_0806CF84+1
 
@@ -25318,7 +25318,7 @@ sub_0806CF50:
 	adds r2, r4, #4
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -25737,7 +25737,7 @@ sub_0806D28C:
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r4, #0
 	adds r1, #0xa8
 	movs r0, #0xff
@@ -25906,7 +25906,7 @@ KuffNKlout154_Init:
 	str r3, [r0]
 	adds r0, r7, #0
 	bl sub_0806D248
-	ldr r0, _0806D450 @ =0x03000E24
+	ldr r0, _0806D450 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
@@ -25926,7 +25926,7 @@ KuffNKlout154_Init:
 	bl sub_0806D6BC
 	b _0806D462
 _0806D450:
-	.word 0x03000E24
+	.word gTerrain
 _0806D454:
 	.word 0xFFFFF000
 _0806D458:
@@ -26045,7 +26045,7 @@ sub_0806D520:
 	bl Motion_Reset
 	adds r0, r4, #0
 	bl sub_0806D274
-	ldr r0, _0806D560 @ =0x03000E24
+	ldr r0, _0806D560 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -26069,7 +26069,7 @@ _0806D558:
 	bx r0
 	.incbin "baserom_jp.gba", 0x6D55E, 0x2
 _0806D560:
-	.word 0x03000E24
+	.word gTerrain
 _0806D564:
 	.word 0xFFFFE000
 _0806D568:
@@ -26094,7 +26094,7 @@ sub_0806D578:
 	adds r0, #0x98
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	adds r0, r4, #0
 	bl sub_0806D600
 	cmp r0, #0
@@ -27861,8 +27861,8 @@ sub_0806E2C4:
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
-	bl sub_08007ADC
-	ldr r0, _0806E35C @ =0x03000E24
+	bl Mover_Init
+	ldr r0, _0806E35C @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -27882,7 +27882,7 @@ _0806E354:
 _0806E358:
 	.word 0xFFFFFD00
 _0806E35C:
-	.word 0x03000E24
+	.word gTerrain
 _0806E360:
 	.word sub_0806E4C0+1
 
@@ -27898,7 +27898,7 @@ sub_0806E364:
 	adds r0, #0xd0
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldrh r1, [r0]
@@ -29063,7 +29063,7 @@ sub_0806ECA4:
 	ldr r2, [r5]
 	ldr r3, [r5, #4]
 	adds r0, r5, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r5, #0
 	adds r1, #0xa8
 	movs r0, #0xff
@@ -29095,7 +29095,7 @@ sub_0806ED1C:
 	adds r0, #0x98
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -31180,12 +31180,12 @@ sub_0806FC94:
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r7, #0
 	adds r1, #0xd0
 	movs r0, #0xff
 	str r0, [r1]
-	ldr r0, _0806FD18 @ =0x03000E24
+	ldr r0, _0806FD18 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
@@ -31197,7 +31197,7 @@ sub_0806FC94:
 	pop {r0}
 	bx r0
 _0806FD18:
-	.word 0x03000E24
+	.word gTerrain
 _0806FD1C:
 	.word sub_0806FF28+1
 
@@ -31344,7 +31344,7 @@ Nid_Update:
 	adds r0, #0xc0
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	adds r0, r4, #0
 	adds r0, #0x80
 	ldr r1, [r4]

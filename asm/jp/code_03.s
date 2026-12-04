@@ -3038,7 +3038,7 @@ sub_080316D8:
 	movs r0, #0x66
 	movs r1, #1
 	bl sub_080099A0
-	ldr r0, _0803178C @ =0x03000E24
+	ldr r0, _0803178C @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
@@ -3107,7 +3107,7 @@ _0803172A:
 	bl Motion_SetTargetVelY
 	b _0803179E
 _0803178C:
-	.word 0x03000E24
+	.word gTerrain
 _08031790:
 	movs r0, #0
 	str r0, [r7]
@@ -7172,12 +7172,12 @@ _0803364C:
 	ldr r3, [r5, #4]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r5, #0
 	adds r1, #0xa8
 	movs r0, #0xff
 	str r0, [r1]
-	ldr r0, _080336C4 @ =0x03000E24
+	ldr r0, _080336C4 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
@@ -7200,7 +7200,7 @@ _080336BC:
 _080336C0:
 	.word 0x080E1008
 _080336C4:
-	.word 0x03000E24
+	.word gTerrain
 
 	thumb_func_start Bristles74_Init
 Bristles74_Init:
@@ -7299,7 +7299,7 @@ Bristles_Update:
 	adds r2, r4, #4
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -7709,7 +7709,7 @@ sub_08033A84:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r0, [r6, #0x10]
 	movs r1, #0x80
 	lsls r1, r1, #2
@@ -7790,7 +7790,7 @@ _08033B60:
 	adds r0, r6, #0
 	adds r0, #0x98
 	adds r1, r6, #0
-	bl sub_08007B00
+	bl Mover_Move
 _08033B6A:
 	ldr r0, [r6, #0x10]
 	movs r1, #0x41
@@ -8820,7 +8820,7 @@ sub_080342E8:
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r7, #0
 	adds r1, #0xd0
 	movs r0, #0xff
@@ -9282,7 +9282,7 @@ _080347AC:
 	movs r0, #4
 	ands r0, r1
 	strh r0, [r5, #0xc]
-	ldr r0, _080347E0 @ =0x03000E24
+	ldr r0, _080347E0 @ =gTerrain
 	ldr r0, [r0]
 	adds r1, r5, #0
 	adds r1, #0x14
@@ -9291,7 +9291,7 @@ _080347AC:
 	str r4, [sp]
 	ldrb r4, [r5, #8]
 	str r4, [sp, #4]
-	bl sub_08003480
+	bl Terrain_Sweep
 	ldrh r1, [r5, #0xc]
 	orrs r0, r1
 	strh r0, [r5, #0xc]
@@ -9300,7 +9300,7 @@ _080347AC:
 _080347DC:
 	.word gBackground
 _080347E0:
-	.word 0x03000E24
+	.word gTerrain
 _080347E4:
 	ldr r0, [r6]
 	str r0, [r5, #0x14]
@@ -9374,7 +9374,7 @@ sub_08034864:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
-	ldr r0, _08034898 @ =0x03000E24
+	ldr r0, _08034898 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -9398,7 +9398,7 @@ _08034894:
 	movs r0, #1
 	b _080348AA
 _08034898:
-	.word 0x03000E24
+	.word gTerrain
 _0803489C:
 	.word 0xFFFFF000
 _080348A0:
@@ -9417,7 +9417,7 @@ sub_080348B0:
 	adds r6, r0, #0
 	adds r7, r1, #0
 	adds r5, r2, #0
-	ldr r0, _0803494C @ =0x03000E24
+	ldr r0, _0803494C @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
@@ -9490,7 +9490,7 @@ _080348FE:
 	bx r1
 	.incbin "baserom_jp.gba", 0x3494A, 0x2
 _0803494C:
-	.word 0x03000E24
+	.word gTerrain
 _08034950:
 	.word 0x086F37B8
 _08034954:
@@ -9588,7 +9588,7 @@ sub_08034A2C:
 	ands r0, r1
 	cmp r0, #0
 	beq _08034A4A
-	ldr r0, _08034A98 @ =0x03000E24
+	ldr r0, _08034A98 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -9633,7 +9633,7 @@ _08034A92:
 	pop {r0}
 	bx r0
 _08034A98:
-	.word 0x03000E24
+	.word gTerrain
 _08034A9C:
 	.word gPlayerData
 _08034AA0:
@@ -10056,7 +10056,7 @@ _08034DD0:
 	adds r2, r4, #0
 	bl Motion_Apply
 _08034DE8:
-	ldr r0, _08034E5C @ =0x03000E24
+	ldr r0, _08034E5C @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
@@ -10114,7 +10114,7 @@ _08034E52:
 	bx r0
 	.incbin "baserom_jp.gba", 0x34E5A, 0x2
 _08034E5C:
-	.word 0x03000E24
+	.word gTerrain
 _08034E60:
 	.word gPlayerData
 _08034E64:
@@ -10514,7 +10514,7 @@ sub_08035158:
 	ldr r2, [r5]
 	ldr r3, [r5, #4]
 	adds r0, r5, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r0, [r5, #0x14]
 	cmp r0, #0
 	bne _080351D0
@@ -10567,7 +10567,7 @@ sub_080351E4:
 	adds r0, #0x98
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -11077,7 +11077,7 @@ _080355E2:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r0, _080355FC @ =0x08035661
 	str r0, [r6, #0x5c]
 	pop {r4, r5, r6}
@@ -11101,7 +11101,7 @@ BearCoin_Update:
 	adds r0, #0x98
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -11351,7 +11351,7 @@ sub_080357AC:
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r0, _08035804 @ =0x0803588D
 	str r0, [r4, #0x5c]
 	pop {r4, r5, r6}
@@ -11375,7 +11375,7 @@ sub_08035808:
 	adds r0, #0x98
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_08007B00
+	bl Mover_Move
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -12188,14 +12188,14 @@ PlayerKong1_Init:
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	movs r1, #0x82
 	lsls r1, r1, #1
 	add r1, r8
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r0, r7, #0
 	adds r0, #0xd8
 	ldrh r0, [r0]
@@ -13685,7 +13685,7 @@ _08036A1C:
 	beq _08036A5E
 	movs r0, #0
 	strb r0, [r1]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	ldr r0, [r7, #4]
 	ldr r1, _08036A9C @ =0xFFFFEA00
 	adds r0, r0, r1
@@ -15381,7 +15381,7 @@ _08037790:
 	cmp r0, #0
 	bne _08037814
 	movs r6, #0
-	ldr r0, _080377F0 @ =0x03000E24
+	ldr r0, _080377F0 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -15420,7 +15420,7 @@ _080377D8:
 _080377EC:
 	.word gGameState
 _080377F0:
-	.word 0x03000E24
+	.word gTerrain
 _080377F4:
 	.word sub_08047D10+1
 _080377F8:
@@ -15508,7 +15508,7 @@ _0803787E:
 	b _080379D8
 _0803788C:
 	movs r7, #0
-	ldr r0, _08037938 @ =0x03000E24
+	ldr r0, _08037938 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -15590,7 +15590,7 @@ _08037930:
 _08037934:
 	.word gGameState
 _08037938:
-	.word 0x03000E24
+	.word gTerrain
 _0803793C:
 	.word 0x0300087C
 _08037940:
@@ -23651,9 +23651,9 @@ _0803BC68:
 	ldr r1, [r1, #0x5c]
 	movs r2, #0
 	bl Sprite_SetAnimKeepTime
-	ldr r2, _0803BD14 @ =0x03000874
+	ldr r2, _0803BD14 @ =gPlayerHistoryRead
 	ldr r4, [r2]
-	ldr r1, _0803BD18 @ =0x0300083C
+	ldr r1, _0803BD18 @ =gPlayerHistoryWrite
 	ldr r0, [r1]
 	cmp r4, r0
 	beq _0803BD38
@@ -23679,9 +23679,9 @@ _0803BD0C:
 _0803BD10:
 	.word gGameState
 _0803BD14:
-	.word 0x03000874
+	.word gPlayerHistoryRead
 _0803BD18:
-	.word 0x0300083C
+	.word gPlayerHistoryWrite
 _0803BD1C:
 	ldr r0, _0803BD84 @ =0x086F3E18
 	cmp r2, r0
@@ -23693,13 +23693,13 @@ _0803BD26:
 	bl sub_0805DEF0
 	cmp r0, #0
 	bne _0803BD38
-	ldr r2, _0803BD8C @ =0x03000874
+	ldr r2, _0803BD8C @ =gPlayerHistoryRead
 	ldr r1, [r2]
 	ldr r0, [r5]
 	cmp r1, r0
 	bne _0803BCEE
 _0803BD38:
-	ldr r0, _0803BD8C @ =0x03000874
+	ldr r0, _0803BD8C @ =gPlayerHistoryRead
 	str r4, [r0]
 	ldr r0, [r7, #0x68]
 _0803BD3E:
@@ -23739,7 +23739,7 @@ _0803BD84:
 _0803BD88:
 	.word 0x086F466C
 _0803BD8C:
-	.word 0x03000874
+	.word gPlayerHistoryRead
 _0803BD90:
 	.word 0x030008A4
 _0803BD94:
@@ -24454,13 +24454,13 @@ _0803C3A2:
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r0, [r5]
 	adds r1, r0, #0
 	adds r1, #0xcc
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r4, _0803C49C @ =gGameState
 	movs r0, #2
 	str r0, [r4, #0x14]
@@ -24628,7 +24628,7 @@ _0803C530:
 	adds r0, r7, #0
 	adds r0, #0xdc
 	str r4, [r0]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	adds r0, r7, #0
 	movs r1, #0x4b
 	bl Player_RecordAction
@@ -25007,7 +25007,7 @@ _0803C81C:
 	subs r0, #2
 	cmp r0, #1
 	bhi _0803C82E
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 _0803C82E:
 	adds r0, r7, #0
 	movs r1, #0x3a
@@ -25822,7 +25822,7 @@ _0803CE08:
 	movs r3, #0xa
 	rsbs r3, r3, #0
 _0803CE0C:
-	ldr r4, _0803CE2C @ =0x03000E24
+	ldr r4, _0803CE2C @ =gTerrain
 	ldr r0, [r4]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
@@ -25838,7 +25838,7 @@ _0803CE0C:
 	asrs r4, r0, #8
 	b _0803CE60
 _0803CE2C:
-	.word 0x03000E24
+	.word gTerrain
 _0803CE30:
 	.word 0xFFFFFE00
 _0803CE34:
@@ -28847,7 +28847,7 @@ _0803E41A:
 	mov r0, ip
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
-	bl sub_08007ADC
+	bl Mover_Init
 	mov r1, r8
 	str r1, [r5]
 	str r6, [r4]
@@ -28878,7 +28878,7 @@ _0803E44C:
 	adds r1, #0xf0
 	ldr r2, [r0]
 	ldr r3, [r0, #4]
-	bl sub_08007ADC
+	bl Mover_Init
 _0803E458:
 	pop {r0}
 	bx r0
@@ -30643,7 +30643,7 @@ _0803F182:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803F1EC
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	movs r1, #0xd6
 	lsls r1, r1, #2
 	adds r0, r6, r1
@@ -30907,7 +30907,7 @@ _0803F38A:
 _0803F38E:
 	str r0, [r4, #0x30]
 _0803F390:
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	ldr r2, _0803F3AC @ =0x0803FEE9
 	mov r0, sb
 	str r2, [r0, #0x5c]
@@ -30984,7 +30984,7 @@ _0803F424:
 	adds r0, r0, r1
 	movs r1, #0
 	strb r1, [r0]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	mov r0, sb
 	movs r1, #0x27
 	bl Player_RecordAction
@@ -31140,7 +31140,7 @@ _0803F548:
 	adds r2, #4
 	adds r0, r5, r2
 	strb r1, [r0]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	ldr r2, _0803F574 @ =0x0803FEE9
 	str r2, [r7, #0x5c]
 	str r4, [r7, #0x68]
@@ -31215,7 +31215,7 @@ _0803F5EA:
 	adds r0, r0, r1
 	movs r1, #0
 	strb r1, [r0]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	adds r0, r7, #0
 	movs r1, #0x29
 	bl Player_RecordAction
@@ -31549,7 +31549,7 @@ _0803F87A:
 _0803F87E:
 	str r0, [r5, #0x30]
 _0803F880:
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	ldr r2, _0803F898 @ =0x0803FEE9
 	mov r6, r8
 	str r2, [r6, #0x5c]
@@ -31607,7 +31607,7 @@ _0803F8EE:
 	adds r0, r0, r1
 	movs r1, #0
 	strb r1, [r0]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	mov r0, r8
 	movs r1, #0x2b
 	bl Player_RecordAction
@@ -31788,7 +31788,7 @@ _0803FA50:
 	ldr r1, _0803FA8C @ =0x000003F5
 	adds r0, r0, r1
 	strb r4, [r0]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	adds r0, r5, #0
 	movs r1, #0x2c
 	bl Player_RecordAction
@@ -31840,7 +31840,7 @@ _0803FACA:
 	ldr r1, _0803FAEC @ =0x000003F5
 	adds r0, r0, r1
 	strb r2, [r0]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	adds r0, r5, #0
 	movs r1, #0x28
 	bl Player_RecordAction
@@ -32051,7 +32051,7 @@ _0803FC52:
 _0803FC56:
 	str r0, [r4, #0x30]
 _0803FC58:
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	ldr r2, _0803FC70 @ =0x0803FEE9
 	str r2, [r7, #0x5c]
 	movs r0, #0
@@ -32127,7 +32127,7 @@ _0803FCEA:
 	adds r0, r0, r1
 	movs r1, #0
 	strb r1, [r0]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	adds r0, r7, #0
 	movs r1, #0x26
 	bl Player_RecordAction
@@ -32297,7 +32297,7 @@ _0803FE2A:
 _0803FE2E:
 	str r0, [r4, #0x30]
 _0803FE30:
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	ldr r2, _0803FE48 @ =0x0803FEE9
 	str r2, [r7, #0x5c]
 	movs r0, #0
@@ -32371,7 +32371,7 @@ _0803FEB2:
 	adds r0, r0, r1
 	movs r1, #0
 	strb r1, [r0]
-	bl sub_0805DF58
+	bl PlayerHistory_Resync
 	adds r0, r7, #0
 	movs r1, #0x2a
 	bl Player_RecordAction

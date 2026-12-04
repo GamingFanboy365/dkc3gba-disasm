@@ -6674,7 +6674,7 @@ sub_08093290:
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0800787C
+	bl Mover_Init
 	adds r1, r4, #0
 	adds r1, #0xe0
 	movs r0, #0xff
@@ -6689,7 +6689,7 @@ sub_08093290:
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0800787C
+	bl Mover_Init
 	adds r0, r5, #0
 	movs r1, #0
 	bl Motion_SetVelX
@@ -6762,7 +6762,7 @@ _08093384:
 	adds r0, #0xd0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_080078A0
+	bl Mover_Move
 	movs r2, #0x8e
 	lsls r2, r2, #1
 	adds r0, r6, r2
@@ -32628,11 +32628,11 @@ sub_0809FC7C:
 	ldr r0, _0809FE3C @ =0x03000760
 	str r4, [r0]
 	bl sub_080065FC
-	ldr r0, _0809FE40 @ =0x03000900
+	ldr r0, _0809FE40 @ =gPlayerHistory
 	str r4, [r0]
-	ldr r0, _0809FE44 @ =0x03000904
+	ldr r0, _0809FE44 @ =gPlayerHistoryRead
 	str r4, [r0]
-	ldr r0, _0809FE48 @ =0x030008CC
+	ldr r0, _0809FE48 @ =gPlayerHistoryWrite
 	str r4, [r0]
 	ldr r0, _0809FE4C @ =0x030008BC
 	str r4, [r0]
@@ -32805,11 +32805,11 @@ _0809FE38:
 _0809FE3C:
 	.word 0x03000760
 _0809FE40:
-	.word 0x03000900
+	.word gPlayerHistory
 _0809FE44:
-	.word 0x03000904
+	.word gPlayerHistoryRead
 _0809FE48:
-	.word 0x030008CC
+	.word gPlayerHistoryWrite
 _0809FE4C:
 	.word 0x030008BC
 _0809FE50:

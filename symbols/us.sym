@@ -698,7 +698,7 @@
 03000FFC gFreeSprites                    ; data. free sprite pool (next at +0x30)
 080A324C Frontend_GetScreenData          ; gFrontend->+0x24: the active screen's private data (freed on exit)
 0805CED8 Player_RecordAction             ; (player, action) at the player's position, see Player_RecordActionAt
-0805CEF8 Player_RecordActionAt           ; (player, x, y, action, mask): 0x3C-byte snapshot into a 50-entry history ring (partner follows?) [tentative]
+0805CEF8 Player_RecordActionAt           ; (player, x, y, action, mask): 0x3C-byte snapshot into a 50-entry history ring that the partner Kong replays
 0805CFBC PlayerHistory_Advance           ; next 0x3C-byte slot in the 0xBB8-byte ring
 080072A8 List_Remove                     ; (head, node): singly linked through +4; clears node +0/+4
 08007058 Collision_Reset                 ; clears gCollisionList, gCollisionSensors and the hit table (gCollisionHits)
@@ -851,3 +851,13 @@
 08006984 Actors_DespawnOutOfRange        ; actors with a placement leave when their shape test fails; group members (flag 0x20, group id +8) leave together
 0800692C Actor_DespawnGroup              ; despawns the actor and the following members of its placement group
 0800696C Actor_Despawn                   ; clears placement flag 0x10 (may respawn later) and destroys the actor
+0805CE3C PlayerHistory_Init              ; 0xBB8-byte ring = 50 x 0x3C-byte snapshots, all marked empty; both cursors at the start
+0805D0DC PlayerHistory_Resync            ; read cursor = write cursor (the partner Kong stops replaying old moves)
+03000870 gPlayerHistory                  ; data. pointer: 50 x 0x3C snapshots of the lead Kong (position, action, anim...) replayed by the partner
+0300083C gPlayerHistoryWrite             ; data. pointer: next snapshot to write (PlayerHistory_Advance)
+03000874 gPlayerHistoryRead              ; data. pointer: snapshot the partner Kong is replaying
+08003278 Terrain_Sweep                   ; (terrain, mover state, new x, new y, flags, mask): moves against the solid segments in the grid cells crossed, returns contact bits [tentative]
+08002F58 Terrain_GatherCells             ; (terrain, out list): grid cells touched by the sweep [tentative]
+080078AC Mover_Init                      ; (owner, mover, a, b): +4 owner, +0x14/+0x18 = a/b, clears contact state
+080078D0 Mover_Move                      ; (mover, s32 *x, s32 *y): optional clamp to the level edges (10 px), Terrain_Sweep, contact bits -> +0xC
+03000E24 gTerrain                        ; data. pointer: terrain collision world used by Terrain_Sweep

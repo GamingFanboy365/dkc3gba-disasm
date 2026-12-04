@@ -4315,7 +4315,7 @@ _080A21F8:
 	rsbs r0, r0, #0
 	cmp r5, r0
 	bne _080A2212
-	ldr r0, _080A2234 @ =0x03000EB4
+	ldr r0, _080A2234 @ =gTerrain
 	ldr r0, [r0]
 	lsls r1, r4, #8
 	ldr r2, _080A2238 @ =gPlayerActor
@@ -4340,7 +4340,7 @@ _080A2212:
 _080A2230:
 	.word gCamera
 _080A2234:
-	.word 0x03000EB4
+	.word gTerrain
 _080A2238:
 	.word gPlayerActor
 _080A223C:
@@ -5163,7 +5163,7 @@ sub_080A28F4:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _080A291C @ =0x03000EB4
+	ldr r0, _080A291C @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -5179,7 +5179,7 @@ sub_080A28F4:
 	b _080A2928
 	.incbin "baserom_e3.gba", 0xA291A, 0x2
 _080A291C:
-	.word 0x03000EB4
+	.word gTerrain
 _080A2920:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -5221,7 +5221,7 @@ _080A2964:
 _080A2968:
 	.word 0xFFFF7FFF
 _080A296C:
-	ldr r0, _080A29D4 @ =0x03000EB4
+	ldr r0, _080A29D4 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -5252,7 +5252,7 @@ _080A2988:
 	ands r0, r1
 	cmp r0, #0
 	bne _080A29E6
-	ldr r0, _080A29D4 @ =0x03000EB4
+	ldr r0, _080A29D4 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -5275,7 +5275,7 @@ _080A29C8:
 	str r0, [r4, #0x10]
 	b _080A29E6
 _080A29D4:
-	.word 0x03000EB4
+	.word gTerrain
 _080A29D8:
 	ldr r0, [r4, #0x10]
 	movs r1, #0x80

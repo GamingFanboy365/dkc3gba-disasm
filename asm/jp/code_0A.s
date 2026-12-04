@@ -14331,11 +14331,11 @@ sub_080A7028:
 	ldr r0, _080A71E8 @ =0x03000678
 	str r4, [r0]
 	bl sub_0800685C
-	ldr r0, _080A71EC @ =0x03000870
+	ldr r0, _080A71EC @ =gPlayerHistory
 	str r4, [r0]
-	ldr r0, _080A71F0 @ =0x03000874
+	ldr r0, _080A71F0 @ =gPlayerHistoryRead
 	str r4, [r0]
-	ldr r0, _080A71F4 @ =0x0300083C
+	ldr r0, _080A71F4 @ =gPlayerHistoryWrite
 	str r4, [r0]
 	ldr r0, _080A71F8 @ =0x0300082C
 	str r4, [r0]
@@ -14507,11 +14507,11 @@ _080A71E4:
 _080A71E8:
 	.word 0x03000678
 _080A71EC:
-	.word 0x03000870
+	.word gPlayerHistory
 _080A71F0:
-	.word 0x03000874
+	.word gPlayerHistoryRead
 _080A71F4:
-	.word 0x0300083C
+	.word gPlayerHistoryWrite
 _080A71F8:
 	.word 0x0300082C
 _080A71FC:
@@ -19598,7 +19598,7 @@ _080A99D8:
 	lsls r2, r2, #1
 	adds r4, r0, r2
 _080A99E4:
-	ldr r0, _080A99FC @ =0x03000E24
+	ldr r0, _080A99FC @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, _080A9A00 @ =gBackground
 	ldr r2, [r1]
@@ -19611,7 +19611,7 @@ _080A99E4:
 _080A99F8:
 	.word gCamera
 _080A99FC:
-	.word 0x03000E24
+	.word gTerrain
 _080A9A00:
 	.word gBackground
 _080A9A04:
@@ -19637,7 +19637,7 @@ _080A9A24:
 	rsbs r0, r0, #0
 	cmp r5, r0
 	bne _080A9A3E
-	ldr r0, _080A9A60 @ =0x03000E24
+	ldr r0, _080A9A60 @ =gTerrain
 	ldr r0, [r0]
 	lsls r1, r4, #8
 	ldr r2, _080A9A64 @ =gPlayerActor
@@ -19663,7 +19663,7 @@ _080A9A3E:
 _080A9A5C:
 	.word gCamera
 _080A9A60:
-	.word 0x03000E24
+	.word gTerrain
 _080A9A64:
 	.word gPlayerActor
 _080A9A68:
@@ -20479,7 +20479,7 @@ sub_080AA10C:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _080AA134 @ =0x03000E24
+	ldr r0, _080AA134 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -20495,7 +20495,7 @@ sub_080AA10C:
 	b _080AA140
 	.incbin "baserom_jp.gba", 0xAA132, 0x2
 _080AA134:
-	.word 0x03000E24
+	.word gTerrain
 _080AA138:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -20537,7 +20537,7 @@ _080AA17C:
 _080AA180:
 	.word 0xFFFF7FFF
 _080AA184:
-	ldr r0, _080AA1EC @ =0x03000E24
+	ldr r0, _080AA1EC @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -20568,7 +20568,7 @@ _080AA1A0:
 	ands r0, r1
 	cmp r0, #0
 	bne _080AA1FE
-	ldr r0, _080AA1EC @ =0x03000E24
+	ldr r0, _080AA1EC @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -20591,7 +20591,7 @@ _080AA1E0:
 	str r0, [r4, #0x10]
 	b _080AA1FE
 _080AA1EC:
-	.word 0x03000E24
+	.word gTerrain
 _080AA1F0:
 	ldr r0, [r4, #0x10]
 	movs r1, #0x80

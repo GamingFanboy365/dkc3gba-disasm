@@ -5095,8 +5095,8 @@ _080030D8:
 _080030DC:
 	.word gObjectTypeSizes
 
-	thumb_func_start sub_080030E0
-sub_080030E0:
+	thumb_func_start Terrain_GatherCells
+Terrain_GatherCells:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5296,7 +5296,7 @@ sub_08003260:
 	sub sp, #0x124
 	adds r2, r1, #0
 	mov r1, sp
-	bl sub_080030E0
+	bl Terrain_GatherCells
 	ldr r0, [sp]
 	add sp, #0x124
 	pop {r1}
@@ -5311,7 +5311,7 @@ sub_0800333C:
 	adds r5, r1, #0
 	mov r1, sp
 	adds r2, r5, #0
-	bl sub_080030E0
+	bl Terrain_GatherCells
 	movs r4, #0
 	ldr r0, [sp]
 	cmp r4, r0
@@ -5415,8 +5415,8 @@ _080033F8:
 	bx r1
 	.incbin "baserom_eu.gba", 0x33FE, 0x2
 
-	thumb_func_start sub_08003400
-sub_08003400:
+	thumb_func_start Terrain_Sweep
+Terrain_Sweep:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5460,7 +5460,7 @@ _08003448:
 	str r0, [r2, #0x10]
 	ldr r0, [sp, #0x138]
 	mov r1, sp
-	bl sub_080030E0
+	bl Terrain_GatherCells
 	movs r2, #0
 	str r2, [sp, #0x144]
 	ldr r0, [sp]
@@ -5988,7 +5988,7 @@ _080037FA:
 	str r0, [r2, #0x10]
 	adds r0, r4, #0
 	mov r1, sp
-	bl sub_080030E0
+	bl Terrain_GatherCells
 	movs r6, #0
 	b _080038BE
 _0800381C:
@@ -7562,7 +7562,7 @@ _080043F6:
 	ldr r0, [sp, #0x138]
 	mov r1, sp
 	ldr r2, [sp, #0x150]
-	bl sub_080030E0
+	bl Terrain_GatherCells
 	movs r3, #0
 	b _080044F0
 _0800440A:
@@ -7848,7 +7848,7 @@ _08004604:
 	ldr r0, [sp, #0x148]
 	ldr r1, [sp, #0x16c]
 	mov r2, sp
-	bl sub_080030E0
+	bl Terrain_GatherCells
 	movs r2, #0
 	str r2, [sp, #0x154]
 	ldr r0, [sp, #0x24]
@@ -14033,8 +14033,8 @@ _08007A54:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7A5A, 0x2
 
-	thumb_func_start sub_08007A5C
-sub_08007A5C:
+	thumb_func_start Mover_Init
+Mover_Init:
 	push {r4, lr}
 	str r0, [r1, #4]
 	movs r4, #0
@@ -14054,8 +14054,8 @@ sub_08007A5C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7A7E, 0x2
 
-	thumb_func_start sub_08007A80
-sub_08007A80:
+	thumb_func_start Mover_Move
+Mover_Move:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -14128,7 +14128,7 @@ _08007AE8:
 	orrs r0, r1
 	strh r0, [r5, #0xc]
 _08007B0A:
-	ldr r0, _08007B38 @ =0x03000E24
+	ldr r0, _08007B38 @ =gTerrain
 	ldr r0, [r0]
 	adds r1, r5, #0
 	adds r1, #0x14
@@ -14138,7 +14138,7 @@ _08007B0A:
 	str r4, [sp]
 	ldrb r4, [r5, #8]
 	str r4, [sp, #4]
-	bl sub_08003400
+	bl Terrain_Sweep
 	ldrh r1, [r5, #0xc]
 	orrs r0, r1
 	strh r0, [r5, #0xc]
@@ -14151,7 +14151,7 @@ _08007B30:
 _08007B34:
 	.word 0x0000FFFF
 _08007B38:
-	.word 0x03000E24
+	.word gTerrain
 _08007B3C:
 	ldr r0, [r6]
 	str r0, [r5, #0x14]

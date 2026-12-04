@@ -10653,7 +10653,7 @@ sub_0808507C:
 	str r1, [r0]
 	ldr r0, _080850A0 @ =0x03000E18
 	str r1, [r0]
-	ldr r0, _080850A4 @ =0x03000E24
+	ldr r0, _080850A4 @ =gTerrain
 	str r1, [r0]
 	ldr r0, _080850A8 @ =0x03000E14
 	str r1, [r0]
@@ -10669,7 +10669,7 @@ _0808509C:
 _080850A0:
 	.word 0x03000E18
 _080850A4:
-	.word 0x03000E24
+	.word gTerrain
 _080850A8:
 	.word 0x03000E14
 _080850AC:
@@ -10971,7 +10971,7 @@ sub_080852B8:
 	str r0, [sp, #4]
 	adds r0, r1, #0
 	bl sub_08016630
-	ldr r2, _0808535C @ =0x03000E24
+	ldr r2, _0808535C @ =gTerrain
 	str r0, [r2]
 	ldr r0, _08085360 @ =0x03000E20
 	ldr r4, [r0]
@@ -10995,7 +10995,7 @@ _08085302:
 	cmp r5, r0
 	blt _08085302
 _08085318:
-	ldr r7, _0808535C @ =0x03000E24
+	ldr r7, _0808535C @ =gTerrain
 	ldr r0, [r7]
 	adds r1, r6, #0
 	bl sub_080166A8
@@ -11030,7 +11030,7 @@ _08085354:
 _08085358:
 	.word gBackground
 _0808535C:
-	.word 0x03000E24
+	.word gTerrain
 _08085360:
 	.word 0x03000E20
 _08085364:
@@ -11044,7 +11044,7 @@ sub_08085368:
 	cmp r0, #0
 	beq _08085382
 	bl Free
-	ldr r0, _0808538C @ =0x03000E24
+	ldr r0, _0808538C @ =gTerrain
 	ldr r0, [r0]
 	bl sub_080166DC
 	bl sub_0808507C
@@ -11055,7 +11055,7 @@ _08085382:
 _08085388:
 	.word 0x03000E20
 _0808538C:
-	.word 0x03000E24
+	.word gTerrain
 	.incbin "baserom_jp.gba", 0x85390, 0x60
 
 	thumb_func_start sub_080853F0
@@ -14650,7 +14650,7 @@ _08087324:
 sub_08087328:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, _08087374 @ =0x03000E24
+	ldr r0, _08087374 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5, #0xc]
 	lsls r1, r1, #8
@@ -14686,7 +14686,7 @@ _0808736E:
 	pop {r0}
 	bx r0
 _08087374:
-	.word 0x03000E24
+	.word gTerrain
 _08087378:
 	.word gPlayerData
 _0808737C:
@@ -16028,7 +16028,7 @@ _08088252:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r0, r6, #0
 	pop {r4, r5, r6, r7}
 	pop {r1}
@@ -16215,7 +16215,7 @@ _08088350:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r0, _0808845C @ =0x002000FF
 	str r0, [r6, #0x78]
 	adds r0, r6, #0
@@ -19834,7 +19834,7 @@ _08089F0A:
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r0, _08089F48 @ =0x0808A42D
 	str r0, [r4, #0x5c]
 	pop {r4}
@@ -21230,7 +21230,7 @@ _0808A9A0:
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	movs r0, #0xc0
 	lsls r0, r0, #0xd
 	str r0, [r7, #0x78]
@@ -22135,7 +22135,7 @@ _0808B10A:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r0, r6, #0
 	pop {r4, r5, r6, r7}
 	pop {r1}
@@ -22330,7 +22330,7 @@ _0808B20C:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r0, _0808B324 @ =0x002000FF
 	str r0, [r6, #0x78]
 	adds r0, r6, #0
@@ -23137,7 +23137,7 @@ _0808B8DE:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r0, r6, #0
 	pop {r4, r5, r6, r7}
 	pop {r1}
@@ -23319,7 +23319,7 @@ _0808B9D4:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	ldr r0, _0808BAD8 @ =0x002000FF
 	str r0, [r6, #0x78]
 	adds r0, r6, #0
@@ -25892,7 +25892,7 @@ _0808CEC2:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r0, r6, #0
 	movs r1, #1
 	bl Actor_SetBoxShape
@@ -26533,7 +26533,7 @@ sub_0808D368:
 	adds r1, #0xb4
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -26629,7 +26629,7 @@ _0808D44E:
 	ldr r2, [r5]
 	ldr r3, [r5, #4]
 	adds r0, r5, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0

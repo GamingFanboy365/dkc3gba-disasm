@@ -37,10 +37,14 @@
 	.set gLoadedAnimBankCount, 0x0300066C
 	.set gCamera, 0x030006A0
 	.set gPlayerActor, 0x03000834
+	.set gPlayerHistoryWrite, 0x0300083C
 	.set gPlayerData, 0x0300085C
+	.set gPlayerHistory, 0x03000870
+	.set gPlayerHistoryRead, 0x03000874
 	.set gGamePaused, 0x030008A0
 	.set gActorFreeze, 0x030008B0
 	.set gTextCache, 0x03000DC0
+	.set gTerrain, 0x03000E24
 	.set gPlacementList, 0x03000E40
 	.set gCollisionHits, 0x03000E54
 	.set gCollisionList, 0x03000E5C

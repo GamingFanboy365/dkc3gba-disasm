@@ -30,7 +30,10 @@
 0300066C gLoadedAnimBankCount            ; data
 030006A0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
 03000834 gPlayerActor                    ; data. lead Kong actor (set by PlayerKong1_Init)
+0300083C gPlayerHistoryWrite             ; data. pointer: next snapshot to write (PlayerHistory_Advance)
 0300085C gPlayerData                     ; data. lead Kong's 0x428-byte player block (actor +0x114)
+03000870 gPlayerHistory                  ; data. pointer: 50 x 0x3C snapshots of the lead Kong (position, action, anim...) replayed by the partner
+03000874 gPlayerHistoryRead              ; data. pointer: snapshot the partner Kong is replaying
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03000DC0 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
@@ -115,6 +118,8 @@
 08002E1C TextCache_LoadGroup             ; loads a string group into one of the cache slots
 08002FE8 GetText                         ; (id): id >= 10000 -> secondary bank (type 8 entry 1, id - 10000)
 0800307C Room_LoadObjectList             ; record +0x0A -> type 5 list
+080030E0 Terrain_GatherCells             ; (terrain, out list): grid cells touched by the sweep [tentative]
+08003400 Terrain_Sweep                   ; (terrain, mover state, new x, new y, flags, mask): moves against the solid segments in the grid cells crossed, returns contact bits [tentative]
 08004C5C InitHeap                        ; EWRAM heap at 0x02000000
 08004CCC nullsub_08004B1C                
 08004D14 AllocA                          ; malloc wrapper -> 0x08004B84
@@ -172,6 +177,8 @@
 08007654 Sensor_Unregister               ; clears +0x24 (hit result) and unlinks
 0800769C Collision_RemoveActor           ; unregisters every node and sensor owned by an actor
 08007800 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
+08007A5C Mover_Init                      ; (owner, mover, a, b): +4 owner, +0x14/+0x18 = a/b, clears contact state
+08007A80 Mover_Move                      ; (mover, s32 *x, s32 *y): optional clamp to the level edges (10 px), Terrain_Sweep, contact bits -> +0xC
 08007C9C Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
 08007CC8 Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
 08007E84 Palette_IsFadeExempt            ; (palette id) -> bit set in gPalFadeExempt
@@ -367,9 +374,11 @@
 080568B0 PlayerKong2_Init                ; class 2 [emu]
 08056A78 PlayerKong2_Update              ; class 2 [emu]
 08056C2C PlayerKong2_Destroy             ; class 2 [emu]
+0805D568 PlayerHistory_Init              ; 0xBB8-byte ring = 50 x 0x3C-byte snapshots, all marked empty; both cursors at the start
 0805D604 Player_RecordAction             ; (player, action) at the player's position, see Player_RecordActionAt
 0805D624 Player_RecordActionAt           ; (player, x, y, action, mask): 0x3C-byte snapshot into a 50-entry history ring (partner follows?) [tentative]
 0805D6E8 PlayerHistory_Advance           ; next 0x3C-byte slot in the 0xBB8-byte ring
+0805D808 PlayerHistory_Resync            ; read cursor = write cursor (the partner Kong stops replaying old moves)
 08065828 GhostBarrel_Init                ; class 180 [emu]
 08065880 GhostBarrel_Update              ; class 180 [emu]
 08065894 GhostBarrel_Destroy             ; class 180 [emu]
@@ -840,3 +849,4 @@
 08714AE4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 0871F970 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
 08F4BDE4 gFontTable                      ; data. font descriptors {u16 glyph w, line h, cell h, ..., +0xE tiles/glyph, +0x10 chars resource, +0x12 ?, +0x14 char map}
+03000E24 gTerrain                        ; data. pointer: terrain collision world used by Terrain_Sweep

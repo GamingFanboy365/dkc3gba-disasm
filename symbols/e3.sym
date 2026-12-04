@@ -27,7 +27,10 @@
 0300055C gPlayerName                     ; data. 3 letters + NUL (gGameState + 0x0C); default "DKC"
 03000754 gLoadedAnimBankCount            ; data
 030008C4 gPlayerActor                    ; data. lead Kong actor (set by PlayerKong1_Init)
+030008CC gPlayerHistoryWrite             ; data. pointer: next snapshot to write (PlayerHistory_Advance)
 030008EC gPlayerData                     ; data. lead Kong's 0x428-byte player block (actor +0x114)
+03000900 gPlayerHistory                  ; data. pointer: 50 x 0x3C snapshots of the lead Kong (position, action, anim...) replayed by the partner
+03000904 gPlayerHistoryRead              ; data. pointer: snapshot the partner Kong is replaying
 03000930 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 03000940 gActorFreeze                    ; data. only a few classes (players?) update
 03000E50 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
@@ -111,6 +114,8 @@
 08002C64 TextCache_LoadGroup             ; loads a string group into one of the cache slots
 08002E30 GetText                         ; (id): id >= 10000 -> secondary bank (type 8 entry 1, id - 10000)
 08002EC4 Room_LoadObjectList             ; record +0x0A -> type 5 list
+08002F28 Terrain_GatherCells             ; (terrain, out list): grid cells touched by the sweep [tentative]
+08003248 Terrain_Sweep                   ; (terrain, mover state, new x, new y, flags, mask): moves against the solid segments in the grid cells crossed, returns contact bits [tentative]
 08004A7C InitHeap                        ; EWRAM heap at 0x02000000
 08004AEC nullsub_08004B1C                
 08004B34 AllocA                          ; malloc wrapper -> 0x08004B84
@@ -168,6 +173,8 @@
 08007474 Sensor_Unregister               ; clears +0x24 (hit result) and unlinks
 080074BC Collision_RemoveActor           ; unregisters every node and sensor owned by an actor
 08007620 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
+0800787C Mover_Init                      ; (owner, mover, a, b): +4 owner, +0x14/+0x18 = a/b, clears contact state
+080078A0 Mover_Move                      ; (mover, s32 *x, s32 *y): optional clamp to the level edges (10 px), Terrain_Sweep, contact bits -> +0xC
 08007AB0 Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
 08007ADC Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
 08007C3C Palette_IsFadeExempt            ; (palette id) -> bit set in gPalFadeExempt
@@ -342,9 +349,11 @@
 08035EC0 PlayerKong1_Update              ; class 1 [emu]
 080363A8 PlayerKong1_Destroy             ; class 1 [emu]
 08055CAC PlayerKong2_Destroy             ; class 2 [emu]
+0805BF28 PlayerHistory_Init              ; 0xBB8-byte ring = 50 x 0x3C-byte snapshots, all marked empty; both cursors at the start
 0805BFC4 Player_RecordAction             ; (player, action) at the player's position, see Player_RecordActionAt
 0805BFE4 Player_RecordActionAt           ; (player, x, y, action, mask): 0x3C-byte snapshot into a 50-entry history ring (partner follows?) [tentative]
 0805C0A8 PlayerHistory_Advance           ; next 0x3C-byte slot in the 0xBB8-byte ring
+0805C1C8 PlayerHistory_Resync            ; read cursor = write cursor (the partner Kong stops replaying old moves)
 08063A78 GhostBarrel_Init                ; class 180 [emu]
 08063AD0 GhostBarrel_Update              ; class 180 [emu]
 08063AE4 GhostBarrel_Destroy             ; class 180 [emu]
@@ -766,3 +775,4 @@
 08730BE4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 087333D4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 08F53568 gFontTable                      ; data. font descriptors {u16 glyph w, line h, cell h, ..., +0xE tiles/glyph, +0x10 chars resource, +0x12 ?, +0x14 char map}
+03000EB4 gTerrain                        ; data. pointer: terrain collision world used by Terrain_Sweep

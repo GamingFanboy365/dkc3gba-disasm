@@ -1957,7 +1957,7 @@ sub_08090EFC:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r6, #0
 	adds r1, #0xd0
 	ldr r0, _08091064 @ =0x002000FF
@@ -2777,7 +2777,7 @@ sub_0809158C:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r6, #0
 	adds r1, #0xd0
 	ldr r0, _080916C0 @ =0x002000FF
@@ -3325,7 +3325,7 @@ _08091A04:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r6, #0
 	adds r1, #0xd0
 	ldr r0, _08091B18 @ =0x002000FF
@@ -6409,7 +6409,7 @@ _080932CE:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r6, #0
 	adds r1, #0xd0
 	ldr r0, _08093370 @ =0x002000FF
@@ -7104,7 +7104,7 @@ sub_08093788:
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r7, #0
 	adds r1, #0xd0
 	movs r0, #0xc0
@@ -7427,7 +7427,7 @@ _08093AC6:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r6, #0
 	adds r1, #0xd0
 	ldr r0, _08093B5C @ =0x002008FF
@@ -8056,7 +8056,7 @@ _08093FA6:
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r6, #0
 	adds r1, #0xd0
 	ldr r0, _08094044 @ =0x002000FF
@@ -18047,7 +18047,7 @@ sub_08098D10:
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r1, r4, #0
 	adds r1, #0xe0
 	movs r0, #0xff
@@ -18062,7 +18062,7 @@ sub_08098D10:
 	ldr r3, [r4, #4]
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08007ADC
+	bl Mover_Init
 	adds r0, r5, #0
 	movs r1, #0
 	bl Motion_SetVelX
@@ -18135,7 +18135,7 @@ _08098E04:
 	adds r0, #0xd0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_08007B00
+	bl Mover_Move
 	movs r2, #0x8e
 	lsls r2, r2, #1
 	adds r0, r6, r2

@@ -87,12 +87,12 @@
 08002E9C thumb TextCache_LoadGroup
 08003068 thumb GetText
 080030FC thumb Room_LoadObjectList
-08003160 thumb sub_08003160
+08003160 thumb Terrain_GatherCells
 080032E0 thumb sub_080032E0
 080033BC thumb sub_080033BC
 080033F0 thumb sub_080033F0
 08003458 thumb sub_08003458
-08003480 thumb sub_08003480
+08003480 thumb Terrain_Sweep
 0800385C thumb sub_0800385C
 08003958 thumb sub_08003958
 08003990 thumb sub_08003990
@@ -252,8 +252,8 @@
 08007A70 thumb sub_08007A70
 08007A90 thumb sub_08007A90
 08007ABC thumb sub_08007ABC
-08007ADC thumb sub_08007ADC
-08007B00 thumb sub_08007B00
+08007ADC thumb Mover_Init
+08007B00 thumb Mover_Move
 08007BF8 thumb sub_08007BF8
 08007D1C thumb Actor_InitHitbox
 08007D48 thumb Hitbox_Init
@@ -2190,7 +2190,7 @@
 0805DC34 thumb sub_0805DC34
 0805DC60 thumb sub_0805DC60
 0805DC8C thumb sub_0805DC8C
-0805DCB8 thumb sub_0805DCB8
+0805DCB8 thumb PlayerHistory_Init
 0805DD08 thumb sub_0805DD08
 0805DD20 thumb sub_0805DD20
 0805DD3C thumb sub_0805DD3C
@@ -2200,7 +2200,7 @@
 0805DEB0 thumb sub_0805DEB0
 0805DEF0 thumb sub_0805DEF0
 0805DF30 thumb sub_0805DF30
-0805DF58 thumb sub_0805DF58
+0805DF58 thumb PlayerHistory_Resync
 0805DF6C thumb sub_0805DF6C
 0805E02C thumb sub_0805E02C
 0805E0E8 thumb sub_0805E0E8

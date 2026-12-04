@@ -551,6 +551,14 @@ Side findings from running the prototype:
     * `SineOffset_Init/Apply` adds a sine bob to a coordinate.
   * The camera (`gCamera`, `0x030006A0`) is the screen's top-left in 24.8.
     `GetPositionalVolume` scales sound volume by `ApproxDistance` from the screen centre.
+* **Partner Kong.** The lead Kong records a 0x3C-byte snapshot every frame (`Player_RecordActionAt`: position,
+  action, animation, state routine, flags). They go into a ring of 50 (`gPlayerHistory`, 0xBB8 bytes).
+  The partner replays them from `gPlayerHistoryRead`. When the writer catches up with the reader
+  (`PlayerHistory_Advance`), or after a warp, `PlayerHistory_Resync` sets read = write.
+  Prototype RAM: `0x03000900` / `0x030008CC` / `0x03000904`.
+* **Terrain movement.** Actors move through a "mover" (`Mover_Init` / `Mover_Move`): the new position is swept
+  against the terrain segments in `gTerrain`'s grid cells (`Terrain_Sweep`). Contact bits end up in mover `+0xC`.
+  An optional flag clamps x to 10 px inside the level edges.
 * **Identified classes.** The single source of truth is **`tools/actor_names.py`** (class -> name, and whether it was
   seen on screen or inferred). `python3 tools/actor_names.py` generates the callback symbols.
   * A callback is only named when every class sharing it has the same identity.
