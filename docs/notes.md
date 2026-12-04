@@ -495,6 +495,20 @@ Side findings from running the prototype:
 
   * Animation banks are archive type 1. `AnimBank_Load` unpacks compressed banks to RAM once
     (`gLoadedAnimBanks`); stored banks (`0x00`/`0x40`) are used directly from ROM.
+    Bank format (`tools/anims.py` parses all banks in all four versions and renders assembled frames):
+    * bank: `+2` u8 animation count, `+8` u32 offset of each animation;
+    * animation: `+0` u8 frame count, `+1` u8 ?, `+2` u16 total tiles; from `+4`, one 8-byte record per frame plus
+      one closing record: `{u16 graphics offset, u16 piece list offset, u16 piece count, u16 tile bytes}`
+      (offsets from the animation start; the closing record gives the end offsets). A frame's graphics may be an
+      archive blob (e.g. `0x30` RLE) when its span is shorter than "tile bytes".
+    * piece (= one hardware OBJ): `{s8 dx, s8 dy, u8 tile count, u8 shape << 2 | size}`. **dx/dy accumulate**:
+      each piece is placed relative to the previous one, the first relative to the sprite origin. A horizontally
+      flipped sprite subtracts dx. Tiles are consecutive in the frame graphics (4bpp, 1D mapping).
+    * No frame durations are stored in the bank. The sprite keeps its frame position as 8.8 at `+0x16`.
+    * `Sprite_Draw` (US `0x0800B190`) selects the OAM builder from the sprite's 8.8 scale at `+0x18`/`+0x1A`:
+      * scale 1.0×1.0 (`0x01000100`) -> `Sprite_BuildOam` (plain OBJs);
+      * both scales ≤ 1.0 -> `Sprite_BuildOamAffine`;
+      * scaled above 1.0, or `+0x1E` set -> `Sprite_BuildOamAffineBig`.
   * The camera (`gCamera`, `0x030006A0`) is the screen's top-left in 24.8.
     `GetPositionalVolume` scales sound volume by `ApproxDistance` from the screen centre.
 * **Identified classes.** The single source of truth is **`tools/actor_names.py`** (class -> name, and whether it was

@@ -173,10 +173,16 @@
 0800A200 AnimBank_GetAnimCount           ; (bank) -> byte +2
 0800A20C Sprite_SetPosition              ; (sprite, x, y, draw flags byte 0/4/0x40/0x80): flags change sets dirty bit 0x4000
 0800A254 SpriteList_InsertSorted         ; inserts into gSpriteList ordered by byte +0x20
+0800A414 Sprite_BuildOam                 ; (sprite, anim, frame record): one OBJ per piece, positions accumulate the pieces' s8 dx/dy (flip subtracts dx)
+0800A7B8 Sprite_BuildOamAffine           ; same with an affine matrix, used when the scale (+0x18/+0x1A, 8.8) is <= 1.0
+0800ACF4 Sprite_BuildOamAffineBig        ; affine variant used when scaled above 1.0 or +0x1E is set [tentative: double-size OBJs]
+0800B41C Sprite_Draw                     ; frame = (+0x16 >> 8); picks Sprite_BuildOam / Affine / AffineBig from the scale
 0800BE30 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
 0800BE78 AnimBank_IsLoaded               
 0800BEB8 AnimBank_Load                   ; load if not already in gLoadedAnimBanks
 0800C4B8 Sprite_SetOrder                 ; (sprite, order +0x20, +0x21): re-sorts gSpriteList when the order changes
+0800CC2C AnimFrame_GetPieceCount         ; (frame record) -> u16 +4
+0800CC40 AnimFrame_GetPieces             ; (anim, frame record) -> anim + u16 +2
 0800CCCC AnimChannel_New                 ; (list, anim, flags): allocates a 0x38-byte animation channel and appends it [tentative]
 0800CD08 AnimChannel_InitAppend          ; init + append to a list linked through +0x30 next / +0x34 prev
 0800CD38 AnimChannel_Remove              ; unlink (+0x30/+0x34)

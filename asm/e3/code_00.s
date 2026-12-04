@@ -233,7 +233,7 @@ _08000360:
 _08000364:
 	.word 0x080DD7DC
 _08000368:
-	bl sub_0800B0E4
+	bl Sprite_Draw
 	bl sub_0800B578
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -18847,8 +18847,8 @@ sub_0800A098:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA0DA, 0x2
 
-	thumb_func_start sub_0800A0DC
-sub_0800A0DC:
+	thumb_func_start Sprite_BuildOam
+Sprite_BuildOam:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -18866,10 +18866,10 @@ sub_0800A0DC:
 	lsrs r1, r1, #0x10
 	mov r8, r1
 	adds r1, r4, #0
-	bl sub_0800C900
+	bl AnimFrame_GetPieces
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_0800C8EC
+	bl AnimFrame_GetPieceCount
 	mov ip, r0
 	ldr r2, _0800A1A4 @ =0x030003BC
 	lsls r1, r0, #3
@@ -19335,8 +19335,8 @@ _0800A478:
 _0800A47C:
 	.word 0x030003BC
 
-	thumb_func_start sub_0800A480
-sub_0800A480:
+	thumb_func_start Sprite_BuildOamAffine
+Sprite_BuildOamAffine:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -19354,10 +19354,10 @@ sub_0800A480:
 	lsrs r1, r1, #0x10
 	mov sl, r1
 	adds r1, r4, #0
-	bl sub_0800C900
+	bl AnimFrame_GetPieces
 	adds r6, r0, #0
 	adds r0, r4, #0
-	bl sub_0800C8EC
+	bl AnimFrame_GetPieceCount
 	str r0, [sp, #8]
 	ldr r2, _0800A548 @ =0x030003BC
 	lsls r1, r0, #3
@@ -20028,8 +20028,8 @@ _0800A9B4:
 _0800A9B8:
 	.word 0x000001FF
 
-	thumb_func_start sub_0800A9BC
-sub_0800A9BC:
+	thumb_func_start Sprite_BuildOamAffineBig
+Sprite_BuildOamAffineBig:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20047,10 +20047,10 @@ sub_0800A9BC:
 	lsrs r1, r1, #0x10
 	mov sb, r1
 	adds r1, r4, #0
-	bl sub_0800C900
+	bl AnimFrame_GetPieces
 	mov r8, r0
 	adds r0, r4, #0
-	bl sub_0800C8EC
+	bl AnimFrame_GetPieceCount
 	mov sl, r0
 	ldr r2, _0800AA80 @ =0x030003BC
 	lsls r1, r0, #3
@@ -20977,8 +20977,8 @@ _0800B0D2:
 	bx r0
 	.incbin "baserom_e3.gba", 0xB0E2, 0x2
 
-	thumb_func_start sub_0800B0E4
-sub_0800B0E4:
+	thumb_func_start Sprite_Draw
+Sprite_Draw:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -21371,7 +21371,7 @@ _0800B39E:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0800A0DC
+	bl Sprite_BuildOam
 	b _0800B426
 	.incbin "baserom_e3.gba", 0xB3D2, 0x2
 _0800B3D4:
@@ -21400,7 +21400,7 @@ _0800B3DC:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0800A480
+	bl Sprite_BuildOamAffine
 	b _0800B426
 _0800B40C:
 	.word 0xFFF7FFFF
@@ -21414,7 +21414,7 @@ _0800B410:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0800A9BC
+	bl Sprite_BuildOamAffineBig
 _0800B426:
 	ldr r0, [r4, #0xc]
 	movs r1, #0x8c
@@ -23921,8 +23921,8 @@ sub_0800C8E4:
 	adds r0, r0, r1
 	bx lr
 
-	thumb_func_start sub_0800C8EC
-sub_0800C8EC:
+	thumb_func_start AnimFrame_GetPieceCount
+AnimFrame_GetPieceCount:
 	ldrh r0, [r0, #4]
 	bx lr
 
@@ -23938,8 +23938,8 @@ _0800C8FA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0800C900
-sub_0800C900:
+	thumb_func_start AnimFrame_GetPieces
+AnimFrame_GetPieces:
 	ldrh r1, [r1, #2]
 	adds r0, r0, r1
 	bx lr
@@ -28295,7 +28295,7 @@ sub_0800ECF8:
 	bl sub_0800C8E4
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl sub_0800C900
+	bl AnimFrame_GetPieces
 	mov sl, r0
 	adds r0, r6, #0
 	bl sub_08009BF8

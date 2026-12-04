@@ -717,3 +717,9 @@
 0800CAAC AnimChannel_Remove              ; unlink (+0x30/+0x34)
 0800CC44 AnimChannel_Advance             ; time +6 (8.8) += speed * +0x10 >> 8 [tentative]
 0800CD08 AnimChannel_AdvanceLooped       ; same, wrapping at the animation length [tentative]
+0800A188 Sprite_BuildOam                 ; (sprite, anim, frame record): one OBJ per piece, positions accumulate the pieces' s8 dx/dy (flip subtracts dx)
+0800A52C Sprite_BuildOamAffine           ; same with an affine matrix, used when the scale (+0x18/+0x1A, 8.8) is <= 1.0
+0800AA68 Sprite_BuildOamAffineBig        ; affine variant used when scaled above 1.0 or +0x1E is set [tentative: double-size OBJs]
+0800B190 Sprite_Draw                     ; frame = (+0x16 >> 8); picks Sprite_BuildOam / Affine / AffineBig from the scale
+0800C9A0 AnimFrame_GetPieceCount         ; (frame record) -> u16 +4
+0800C9B4 AnimFrame_GetPieces             ; (anim, frame record) -> anim + u16 +2

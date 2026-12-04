@@ -29201,7 +29201,7 @@ _0808E80C:
 	bl DrawAllActors
 	bl sub_080010A8
 	bl sub_0801470C
-	bl sub_0800B39C
+	bl Sprite_Draw
 	bl sub_0800B838
 	bl sub_08009864
 	bl sub_080A869C
@@ -29339,7 +29339,7 @@ _0808E970:
 	bl DrawAllActors
 	bl sub_080010A8
 	bl sub_0801470C
-	bl sub_0800B39C
+	bl Sprite_Draw
 	bl sub_0800B838
 	bl sub_08009864
 	bl sub_080A869C

@@ -8223,7 +8223,7 @@ _080A4042:
 	bl DrawAllActors
 	bl sub_080010A8
 	bl sub_0800D4AC
-	bl sub_0800B39C
+	bl Sprite_Draw
 	bl sub_08014E54
 	bl sub_0800B838
 	bl sub_08009864
@@ -16479,7 +16479,7 @@ _080A818C:
 	bl sub_080AD718
 	bl sub_080AE614
 	bl sub_0801470C
-	bl sub_0800B39C
+	bl Sprite_Draw
 	bl sub_0800B838
 	bl sub_08009864
 	bl sub_080A869C
@@ -26097,7 +26097,7 @@ _080ACB78:
 	bl sub_080AE614
 _080ACB98:
 	bl sub_0801470C
-	bl sub_0800B39C
+	bl Sprite_Draw
 	bl sub_0800B838
 	bl sub_08009864
 	bl sub_080A869C
@@ -27236,7 +27236,7 @@ _080AD4C2:
 	bl sub_08000510
 	bl DrawAllActors
 	bl sub_080010A8
-	bl sub_0800B39C
+	bl Sprite_Draw
 	bl sub_0800B838
 	ldr r4, _080AD500 @ =0x03001280
 	ldr r0, [r4]
