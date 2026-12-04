@@ -767,7 +767,7 @@ sub_0807057C:
 	adds r4, #0x68
 	adds r1, r4, #0
 	movs r2, #0x76
-	bl sub_0800CA7C
+	bl AnimChannel_InitAppend
 	strb r5, [r4]
 	adds r1, r7, #0
 	adds r1, #0x74
@@ -855,13 +855,13 @@ _08070626:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080073A8
+	bl Sensor_Init
 	ldr r1, _080706DC @ =0x086EEF70
 	adds r0, r4, #0
 	movs r2, #2
 	bl sub_080075CC
 	adds r0, r4, #0
-	bl sub_080073F0
+	bl Sensor_Register
 	ldr r0, _080706E0 @ =0x030002DC
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -1111,7 +1111,7 @@ sub_08070860:
 	adds r1, r0, #0
 	adds r0, #0x1c
 	adds r1, #0x68
-	bl sub_0800CAAC
+	bl AnimChannel_Remove
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x70870, 0xC
@@ -1385,13 +1385,13 @@ _08070A66:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080073A8
+	bl Sensor_Init
 	ldr r1, _08070CD8 @ =0x086EEF98
 	adds r0, r4, #0
 	movs r2, #6
 	bl sub_080075CC
 	adds r0, r4, #0
-	bl sub_080073F0
+	bl Sensor_Register
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	adds r4, r7, r1
@@ -1427,7 +1427,7 @@ _08070A66:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080073A8
+	bl Sensor_Init
 	ldr r6, _08070CE0 @ =0x086EEFB0
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -1445,7 +1445,7 @@ _08070A66:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080073A8
+	bl Sensor_Init
 	adds r0, r4, #0
 	adds r1, r6, #0
 	movs r2, #1
@@ -1463,7 +1463,7 @@ _08070A66:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080073A8
+	bl Sensor_Init
 	adds r0, r4, #0
 	adds r1, r6, #0
 	movs r2, #1
@@ -1475,7 +1475,7 @@ _08070A66:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	movs r1, #0x83
 	lsls r1, r1, #2
 	adds r2, r7, r1
@@ -1494,7 +1494,7 @@ _08070A66:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	movs r3, #0x85
 	lsls r3, r3, #2
 	adds r2, r7, r3
@@ -1542,7 +1542,7 @@ _08070BE4:
 	mov r0, sb
 	movs r1, #0xf5
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	movs r3, #0xb6
 	lsls r3, r3, #2
 	adds r2, r7, r3
@@ -1575,7 +1575,7 @@ _08070BE4:
 	mov r0, sb
 	adds r1, r6, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	movs r3, #0xbb
 	lsls r3, r3, #2
 	adds r2, r7, r3
@@ -1600,7 +1600,7 @@ _08070BE4:
 	mov r0, sb
 	adds r1, r6, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	movs r3, #0xc0
 	lsls r3, r3, #2
 	adds r2, r7, r3
@@ -1705,12 +1705,12 @@ _08070D34:
 	beq _08070D50
 	adds r0, r4, #0
 	adds r0, #0xd8
-	bl sub_080073F0
+	bl Sensor_Register
 	b _08070D58
 _08070D50:
 	adds r0, r4, #0
 	adds r0, #0xd8
-	bl sub_080074A4
+	bl Sensor_Unregister
 _08070D58:
 	movs r2, #0xbc
 	lsls r2, r2, #2
@@ -1721,13 +1721,13 @@ _08070D58:
 	movs r1, #0x8c
 	lsls r1, r1, #1
 	adds r0, r4, r1
-	bl sub_080073F0
+	bl Sensor_Register
 	b _08070D7A
 _08070D70:
 	movs r2, #0x8c
 	lsls r2, r2, #1
 	adds r0, r4, r2
-	bl sub_080074A4
+	bl Sensor_Unregister
 _08070D7A:
 	movs r1, #0xb2
 	lsls r1, r1, #2
@@ -1738,13 +1738,13 @@ _08070D7A:
 	movs r2, #0xac
 	lsls r2, r2, #1
 	adds r0, r4, r2
-	bl sub_080073F0
+	bl Sensor_Register
 	b _08070D9C
 _08070D92:
 	movs r1, #0xac
 	lsls r1, r1, #1
 	adds r0, r4, r1
-	bl sub_080074A4
+	bl Sensor_Unregister
 _08070D9C:
 	adds r0, r4, #0
 	bl sub_08071DD8
@@ -1856,7 +1856,7 @@ sub_08070E60:
 	adds r5, r4, r0
 	ldr r0, [r5]
 	movs r1, #0x20
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _08070EA0
 	movs r0, #0
@@ -2198,7 +2198,7 @@ _080710FC:
 	ldr r0, [r0]
 	movs r1, #0x10
 	rsbs r1, r1, #0
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807111C
 	bl sub_08054B70
@@ -2677,7 +2677,7 @@ _0807145E:
 	strh r0, [r4, #0xe]
 	ldr r0, [r5, #0x10]
 	movs r1, #0x30
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -3744,32 +3744,32 @@ _08071C3A:
 	cmp r0, #0
 	bne _08071CCA
 	movs r0, #0xd
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	movs r3, #0x87
 	lsls r3, r3, #2
 	adds r6, r7, r3
 	str r0, [r6]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0xd
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	movs r4, #0x88
 	lsls r4, r4, #2
 	adds r5, r7, r4
 	str r0, [r5]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0xd
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	movs r1, #0x89
 	lsls r1, r1, #2
 	adds r4, r7, r1
 	str r0, [r4]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r6]
 	movs r1, #0
 	movs r2, #0
@@ -3801,7 +3801,7 @@ _08071CCA:
 	movs r1, #0xdc
 	movs r2, #0x82
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	movs r1, #0x89
 	lsls r1, r1, #2
 	adds r0, r7, r1
@@ -3809,7 +3809,7 @@ _08071CCA:
 	movs r1, #0xdc
 	movs r2, #0x82
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	movs r5, #0x80
 	lsls r5, r5, #1
 	adds r0, r5, #0
@@ -3825,7 +3825,7 @@ _08071CCA:
 	movs r1, #0xdc
 	movs r2, #0x82
 	movs r3, #0x44
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _08071D30
 _08071D14:
 	movs r3, #0x88
@@ -3839,7 +3839,7 @@ _08071D14:
 	movs r1, #0xdc
 	movs r2, #0x82
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _08071D30:
 	movs r4, #0x8a
 	lsls r4, r4, #2
@@ -4056,7 +4056,7 @@ sub_08071E80:
 	adds r0, #0x1c
 	movs r1, #0x2a
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	movs r1, #0
 	mov r2, r8
 	strh r2, [r0, #6]
@@ -4660,7 +4660,7 @@ _08072324:
 	adds r1, #0xe0
 	movs r2, #0x8c
 	lsls r2, r2, #1
-	bl sub_0800CA7C
+	bl AnimChannel_InitAppend
 	ldr r1, [r6, #0x1c]
 	movs r2, #0
 	movs r0, #0x80
@@ -4686,9 +4686,9 @@ _08072324:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080073A8
+	bl Sensor_Init
 	adds r0, r4, #0
-	bl sub_080073F0
+	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x41
 	bl sub_0800759C
@@ -4750,7 +4750,7 @@ sub_080723DC:
 	adds r1, r0, #0
 	adds r0, #0x1c
 	adds r1, #0xe0
-	bl sub_0800CAAC
+	bl AnimChannel_Remove
 	pop {r0}
 	bx r0
 
@@ -5899,7 +5899,7 @@ _08072D26:
 	adds r1, r6, #0
 	adds r1, #0xe0
 	ldr r2, _08072DC4 @ =0x0000011B
-	bl sub_0800CA7C
+	bl AnimChannel_InitAppend
 	ldr r0, [r6, #0x1c]
 	ldr r1, [r0, #0x30]
 	ldrb r0, [r0, #1]
@@ -5995,7 +5995,7 @@ SneekWheel_Destroy:
 	adds r1, r0, #0
 	adds r0, #0x1c
 	adds r1, #0xe0
-	bl sub_0800CAAC
+	bl AnimChannel_Remove
 	pop {r0}
 	bx r0
 
@@ -6092,7 +6092,7 @@ _08072EAA:
 	beq _08072ED0
 	ldr r0, [r2, #0x30]
 	movs r1, #0x30
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	b _08072EDA
 _08072ECC:
 	.word 0x086EF03C
@@ -6100,7 +6100,7 @@ _08072ED0:
 	ldr r0, [r2, #0x30]
 	movs r1, #0x30
 	rsbs r1, r1, #0
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 _08072EDA:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -6134,14 +6134,14 @@ _08072F02:
 	ldr r0, [r2, #0x30]
 	adds r4, #0xd8
 	ldr r1, [r4]
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	b _08072F26
 _08072F1A:
 	ldr r0, [r2, #0x30]
 	adds r4, #0xd8
 	ldr r1, [r4]
 	rsbs r1, r1, #0
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 _08072F26:
 	ldr r0, [r4]
 	cmp r0, #0
@@ -6755,7 +6755,7 @@ KillerBees_Update:
 	bl sub_080A5314
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x60
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	adds r5, r4, #0
 	adds r5, #0xd8
 	ldr r1, [r5]
@@ -7021,7 +7021,7 @@ SwitchBarrel_Init:
 	adds r4, #0xa0
 	adds r1, r4, #0
 	movs r2, #0x36
-	bl sub_0800CA7C
+	bl AnimChannel_InitAppend
 	movs r0, #0x4c
 	strb r0, [r4]
 	pop {r4, r5, r6}
@@ -7047,7 +7047,7 @@ SwitchBarrel_Destroy:
 	adds r1, r0, #0
 	adds r0, #0x1c
 	adds r1, #0xa0
-	bl sub_0800CAAC
+	bl AnimChannel_Remove
 	pop {r0}
 	bx r0
 
@@ -8342,7 +8342,7 @@ _08073FD0:
 	.word _0807407A
 _08074004:
 	movs r0, #0x33
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _0807400C:
 	movs r0, #0x34
@@ -8358,47 +8358,47 @@ _0807400C:
 	cmp r0, #0
 	bne _08074080
 	movs r0, #0x1d
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _08074032:
 	movs r0, #0x34
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _0807403A:
 	movs r0, #0x30
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _08074042:
 	movs r0, #0x31
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _0807404A:
 	movs r0, #0x32
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _08074052:
 	movs r0, #0x13
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _0807405A:
 	movs r0, #0x35
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _08074062:
 	movs r0, #0x2f
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _0807406A:
 	movs r0, #0x20
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _08074072:
 	movs r0, #0x37
-	bl sub_0800D224
+	bl SetGameFlag
 	b _08074080
 _0807407A:
 	movs r0, #0x36
-	bl sub_0800D224
+	bl SetGameFlag
 _08074080:
 	pop {r0}
 	bx r0
@@ -8710,7 +8710,7 @@ sub_080742BC:
 	adds r0, #0x1c
 	movs r1, #0x2b
 	movs r2, #8
-	bl sub_0800CA40
+	bl AnimChannel_New
 	ldr r1, [r4, #0x1c]
 	movs r2, #0
 	movs r0, #3
@@ -8799,7 +8799,7 @@ sub_0807436C:
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r0, #0x30]
 	ldrh r0, [r0, #6]
@@ -8874,7 +8874,7 @@ _080743EE:
 	adds r4, #0x80
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080073A8
+	bl Sensor_Init
 	adds r0, r4, #0
 	bl sub_08007584
 	adds r0, r4, #0
@@ -9281,7 +9281,7 @@ sub_080746F4:
 	str r1, [r4, #0x10]
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl sub_080074A4
+	bl Sensor_Unregister
 _0807471C:
 	adds r0, r4, #0
 	bl sub_08074C6C
@@ -9333,7 +9333,7 @@ sub_0807474C:
 	str r1, [r0, #0x20]
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl sub_080073F0
+	bl Sensor_Register
 _0807477A:
 	ldr r0, [r4, #0x14]
 	movs r1, #4
@@ -9407,7 +9407,7 @@ sub_080747D8:
 	str r1, [r0, #0x20]
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl sub_080073F0
+	bl Sensor_Register
 _08074806:
 	ldr r0, [r4, #0x14]
 	movs r1, #4
@@ -10411,7 +10411,7 @@ _08074F70:
 	adds r1, r5, #0
 	adds r1, #0xe4
 	movs r2, #0xf5
-	bl sub_0800CA7C
+	bl AnimChannel_InitAppend
 	ldr r1, [r5, #0x1c]
 	movs r0, #0x80
 	strb r0, [r1]
@@ -10542,7 +10542,7 @@ _08075078:
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x40
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -10553,7 +10553,7 @@ RocketBarrel_Destroy:
 	adds r1, r0, #0
 	adds r0, #0x1c
 	adds r1, #0xe4
-	bl sub_0800CAAC
+	bl AnimChannel_Remove
 	pop {r0}
 	bx r0
 
@@ -11524,7 +11524,7 @@ _080757C6:
 _080757C8:
 	adds r0, r4, #0
 	movs r1, #0x20
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	b _080759E0
 _080757D2:
 	ldr r0, [r5, #0x34]
@@ -11604,7 +11604,7 @@ _08075860:
 _08075862:
 	adds r0, r4, #0
 	movs r1, #0x4f
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _08075876
 	movs r1, #0
@@ -11788,7 +11788,7 @@ _080759C0:
 _080759C2:
 	adds r0, r4, #0
 	movs r1, #0x4f
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _080759E0
 	movs r1, #0
@@ -12106,7 +12106,7 @@ sub_08075BF8:
 	adds r0, #0x1c
 	movs r1, #0x4a
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	ldr r0, [r6, #0x1c]
 	ldr r1, [r0, #0x30]
 	movs r0, #0xfb
@@ -12338,7 +12338,7 @@ _08075DC8:
 _08075DDE:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x40
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _08075DEE
 	ldr r0, _08075DF4 @ =0x08075DF9
@@ -12357,7 +12357,7 @@ sub_08075DF8:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x20
 	rsbs r1, r1, #0
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _08075E0E
 	ldr r0, _08075E14 @ =0x08075D21
@@ -12400,7 +12400,7 @@ sub_08075E44:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x1b
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x75E52, 0x6
@@ -12802,7 +12802,7 @@ sub_08076140:
 	lsls r2, r2, #1
 	adds r1, r4, r2
 	movs r2, #0x99
-	bl sub_0800CA7C
+	bl AnimChannel_InitAppend
 	ldr r1, [r4, #0x1c]
 	movs r0, #0x80
 	strb r0, [r1]
@@ -12892,11 +12892,11 @@ sub_080761E4:
 	str r0, [r4, #4]
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x40
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x40
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	adds r0, r4, #0
 	adds r0, #0xc0
 	adds r2, r4, #4
@@ -12965,7 +12965,7 @@ sub_08076294:
 	movs r2, #0x88
 	lsls r2, r2, #1
 	adds r1, r4, r2
-	bl sub_0800CAAC
+	bl AnimChannel_Remove
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -14126,7 +14126,7 @@ SaveResult_Init:
 	thumb_func_start SaveResult_Update
 SaveResult_Update:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	movs r2, #0
 	ldr r1, [r4]
@@ -14183,7 +14183,7 @@ _08076C12:
 	movs r2, #0x50
 	subs r2, r2, r3
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	movs r0, #1
 	str r0, [r4]
 	b _08076CE8
@@ -14243,7 +14243,7 @@ _08076C86:
 	movs r2, #0x50
 	subs r2, r2, r3
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, _08076CC8 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #0xb
@@ -14283,7 +14283,7 @@ _08076CE8:
 	thumb_func_start SaveResult_Draw
 SaveResult_Draw:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x76CFA, 0x2
@@ -14299,7 +14299,7 @@ SaveResult_VBlank:
 	thumb_func_start SaveResult_Exit
 SaveResult_Exit:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl Free
 	pop {r0}
 	bx r0
@@ -14371,7 +14371,7 @@ _08076D98:
 FunkyNameEntry_Update:
 	push {r4, r5, lr}
 	sub sp, #4
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r0, #8
 	bl sub_0807920C
@@ -14430,7 +14430,7 @@ _08076E14:
 	thumb_func_start FunkyNameEntry_Draw
 FunkyNameEntry_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r0, #8
 	bl sub_08079440
@@ -14443,7 +14443,7 @@ FunkyNameEntry_Draw:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4]
 	bl sub_0800ECB4
 	pop {r4}
@@ -14461,7 +14461,7 @@ FunkyNameEntry_VBlank:
 	thumb_func_start FunkyNameEntry_Exit
 FunkyNameEntry_Exit:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r0, #8
 	bl sub_08079184
 	pop {r0}
@@ -14580,7 +14580,7 @@ _08076F60:
 	thumb_func_start FunkyChallengeSelect_Update
 FunkyChallengeSelect_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, [r0, #8]
 	bl sub_080A27EC
 	pop {r0}
@@ -14589,7 +14589,7 @@ FunkyChallengeSelect_Update:
 	thumb_func_start FunkyChallengeSelect_Draw
 FunkyChallengeSelect_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
 	bl sub_080A27CC
@@ -14602,7 +14602,7 @@ FunkyChallengeSelect_Draw:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4]
 	bl sub_0800ECB4
 	adds r0, r4, #0
@@ -14623,7 +14623,7 @@ FunkyChallengeSelect_VBlank:
 	thumb_func_start FunkyChallengeSelect_Exit
 FunkyChallengeSelect_Exit:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
 	cmp r0, #0
@@ -14704,12 +14704,12 @@ sub_08077014:
 	str r1, [r4, #0x14]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
@@ -14839,7 +14839,7 @@ _08077158:
 	ldr r2, [r4, #0xc]
 	subs r2, r2, r3
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r5, #8]
 	cmp r4, r0
 	bne _08077186
@@ -14917,7 +14917,7 @@ _080771D4:
 	str r1, [r5, #0x54]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5, #0xc]
 	cmp r0, #1
 	beq _08077256
@@ -14940,13 +14940,13 @@ _0807722C:
 	b _080772AA
 _08077236:
 	movs r0, #0xa5
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	adds r4, r5, #0
 	adds r4, #0x88
 	str r0, [r4]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4]
 	movs r1, #0xc0
 	lsls r1, r1, #2
@@ -14954,20 +14954,20 @@ _08077236:
 	b _08077276
 _08077256:
 	movs r0, #0xa9
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	adds r1, r5, #0
 	adds r1, #0x90
 	b _0807726C
 _08077262:
 	movs r0, #0xae
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	adds r1, r5, #0
 	adds r1, #0x8c
 _0807726C:
 	str r0, [r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _08077276:
 	add r4, sp, #0xc
 	adds r0, r4, #0
@@ -14979,7 +14979,7 @@ _08077276:
 	str r0, [r5, #0x48]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	b _080772AA
 _08077294:
 	adds r0, r5, #0
@@ -15002,7 +15002,7 @@ _080772AA:
 	adds r0, r2, #0
 	movs r2, #0x82
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r5, #0xc]
 	cmp r0, #1
 	beq _080772EC
@@ -15040,12 +15040,12 @@ _080772F0:
 	movs r2, #0x92
 _080772FE:
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r5, #0x48]
 	movs r1, #0x96
 	movs r2, #0x82
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807732E
 _08077312:
 	movs r0, #3
@@ -15132,7 +15132,7 @@ _080773B8:
 DojoNameEntry_Update:
 	push {r4, r5, lr}
 	sub sp, #4
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r0, #8
 	bl sub_0807920C
@@ -15191,7 +15191,7 @@ _08077434:
 	thumb_func_start DojoNameEntry_Draw
 DojoNameEntry_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r0, #8
 	bl sub_08079440
@@ -15204,7 +15204,7 @@ DojoNameEntry_Draw:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4]
 	bl sub_0800ECB4
 	pop {r4}
@@ -15222,7 +15222,7 @@ DojoNameEntry_VBlank:
 	thumb_func_start DojoNameEntry_Exit
 DojoNameEntry_Exit:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r0, #8
 	bl sub_08079184
 	pop {r0}
@@ -15353,7 +15353,7 @@ _08077594:
 	thumb_func_start DojoCourseSelect_Update
 DojoCourseSelect_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, [r0, #8]
 	bl sub_080A27EC
 	pop {r0}
@@ -15362,7 +15362,7 @@ DojoCourseSelect_Update:
 	thumb_func_start DojoCourseSelect_Draw
 DojoCourseSelect_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
 	bl sub_080A27CC
@@ -15375,7 +15375,7 @@ DojoCourseSelect_Draw:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4]
 	bl sub_0800ECB4
 	adds r0, r4, #0
@@ -15396,7 +15396,7 @@ DojoCourseSelect_VBlank:
 	thumb_func_start DojoCourseSelect_Exit
 DojoCourseSelect_Exit:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
 	cmp r0, #0
@@ -15485,12 +15485,12 @@ sub_08077660:
 	str r1, [r4, #0x14]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
@@ -15620,7 +15620,7 @@ _080777A4:
 	ldr r2, [r4, #0xc]
 	subs r2, r2, r3
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r5, #8]
 	cmp r4, r0
 	bne _080777D2
@@ -15725,7 +15725,7 @@ _08077868:
 	str r1, [r5, #0x4c]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r1, [r5, #0xc]
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -15748,7 +15748,7 @@ _08077868:
 	str r1, [r5, #0x54]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _080778D2:
 	adds r0, r6, #0
 	bl Free
@@ -15765,7 +15765,7 @@ _080778D8:
 	adds r0, r2, #0
 	movs r2, #0x82
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _080778F4:
 	ldr r2, [r5, #0x50]
 	cmp r2, #0
@@ -15779,7 +15779,7 @@ _080778F4:
 	adds r0, r2, #0
 	movs r2, #0x82
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _08077910:
 	adds r4, r5, #0
 	adds r4, #0x10
@@ -15832,7 +15832,7 @@ ExtrasMenu_Init:
 	str r0, [r4]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, _080779CC @ =0x08077A9D
 	bl sub_080A2A54
 	str r0, [r4, #4]
@@ -15920,7 +15920,7 @@ _08077A24:
 	thumb_func_start ExtrasMenu_Update
 ExtrasMenu_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, [r0, #4]
 	bl sub_080A2AC4
 	pop {r0}
@@ -15929,14 +15929,14 @@ ExtrasMenu_Update:
 	thumb_func_start ExtrasMenu_Draw
 ExtrasMenu_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl sub_080A3574
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #4]
 	bl sub_080A2AB8
 	pop {r4}
@@ -15946,7 +15946,7 @@ ExtrasMenu_Draw:
 	thumb_func_start sub_08077A5C
 sub_08077A5C:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl sub_080A3590
 	pop {r0}
 	bx r0
@@ -15963,7 +15963,7 @@ ExtrasMenu_VBlank:
 	thumb_func_start ExtrasMenu_Exit
 ExtrasMenu_Exit:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -16126,7 +16126,7 @@ _08077BC4:
 	thumb_func_start GameOverScreen_Update
 GameOverScreen_Update:
 	push {r4, r5, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	movs r2, #0
 	ldr r1, [r4]
@@ -16177,7 +16177,7 @@ _08077C2C:
 	thumb_func_start GameOverScreen_Draw
 GameOverScreen_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl sub_08077E0C
 	adds r0, r4, #0
@@ -16231,24 +16231,24 @@ sub_08077C88:
 	adds r4, r0, #0
 	movs r0, #0xb1
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #8]
 	ldr r0, _08077D10 @ =0x00000163
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x18]
 	movs r0, #0xb2
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x28]
 	ldr r0, _08077D14 @ =0x00000165
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x38]
 	movs r0, #0xb3
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x48]
 	ldr r0, _08077D18 @ =0x00000167
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x58]
 	movs r0, #0x1e
 	str r0, [r4, #0xc]
@@ -16277,7 +16277,7 @@ _08077CDC:
 	ldr r0, [r0]
 	movs r1, #0x1e
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r5, #1
 	cmp r5, #5
 	ble _08077CDC
@@ -16446,7 +16446,7 @@ _08077E12:
 	asrs r2, r2, #8
 	adds r0, r3, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _08077E3A:
 	adds r5, #1
 	cmp r5, #5
@@ -16471,7 +16471,7 @@ PlayerModeMenu_Init:
 	str r0, [r4]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, _08077EB8 @ =0x08077F51
 	bl sub_080A2A54
 	str r0, [r4, #4]
@@ -16528,7 +16528,7 @@ _08077ED0:
 	thumb_func_start PlayerModeMenu_Update
 PlayerModeMenu_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, [r0, #4]
 	bl sub_080A2AC4
 	pop {r0}
@@ -16537,14 +16537,14 @@ PlayerModeMenu_Update:
 	thumb_func_start PlayerModeMenu_Draw
 PlayerModeMenu_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl sub_080A3574
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #4]
 	bl sub_080A2AB8
 	pop {r4}
@@ -16554,7 +16554,7 @@ PlayerModeMenu_Draw:
 	thumb_func_start sub_08077F10
 sub_08077F10:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl sub_080A3590
 	pop {r0}
 	bx r0
@@ -16571,7 +16571,7 @@ PlayerModeMenu_VBlank:
 	thumb_func_start PlayerModeMenu_Exit
 PlayerModeMenu_Exit:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -16653,7 +16653,7 @@ WarningScreen_Init:
 	thumb_func_start WarningScreen_Update
 WarningScreen_Update:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	movs r2, #0
 	ldr r1, [r4]
@@ -16787,7 +16787,7 @@ LogoIntro_Init:
 	str r0, [r4, #0xc]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r0, r4, #0
 	bl sub_080783A0
 	adds r0, r4, #0
@@ -16880,7 +16880,7 @@ _08078188:
 	thumb_func_start LogoIntro_Update
 LogoIntro_Update:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	movs r2, #0
 	ldr r1, [r4]
@@ -17087,14 +17087,14 @@ _08078318:
 	thumb_func_start LogoIntro_Draw
 LogoIntro_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl sub_080A3574
 	ldr r0, [r4, #0xc]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -17104,7 +17104,7 @@ LogoIntro_Draw:
 sub_08078358:
 	push {r4, lr}
 	sub sp, #4
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl sub_080A3590
 	bl sub_0800B6B0
@@ -17124,7 +17124,7 @@ sub_08078358:
 	thumb_func_start LogoIntro_VBlank
 LogoIntro_VBlank:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl sub_08078668
 	bl sub_08014670
 	bl IrqVBlank
@@ -17637,7 +17637,7 @@ MainMenu_Init:
 	str r0, [r4]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, _080787C0 @ =0x08078859
 	bl sub_080A2A54
 	str r0, [r4, #4]
@@ -17692,7 +17692,7 @@ _080787D8:
 	thumb_func_start MainMenu_Update
 MainMenu_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, [r0, #4]
 	bl sub_080A2AC4
 	pop {r0}
@@ -17701,14 +17701,14 @@ MainMenu_Update:
 	thumb_func_start MainMenu_Draw
 MainMenu_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl sub_080A3574
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #4]
 	bl sub_080A2AB8
 	pop {r4}
@@ -17718,7 +17718,7 @@ MainMenu_Draw:
 	thumb_func_start sub_08078818
 sub_08078818:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl sub_080A3590
 	pop {r0}
 	bx r0
@@ -17735,7 +17735,7 @@ MainMenu_VBlank:
 	thumb_func_start MainMenu_Exit
 MainMenu_Exit:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -17813,10 +17813,10 @@ MusicPlayer_Init:
 	bl AnimBank_Load
 _080788E0:
 	movs r0, #0xbf
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r7]
 	movs r0, #0xbf
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r7, #4]
 	ldr r0, [r7]
 	movs r1, #1
@@ -17830,11 +17830,11 @@ _080788E0:
 	ldr r4, _080789F4 @ =0x03000320
 	ldr r2, [r4]
 	movs r1, #0xfc
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r7, #4]
 	ldr r2, [r4]
 	movs r1, #0xfc
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0x12
 	movs r1, #1
 	bl sub_0800F064
@@ -17886,7 +17886,7 @@ _08078944:
 _0807897C:
 	ldr r0, [r6]
 	str r3, [sp, #8]
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	mov r2, sl
 	adds r1, r2, r4
 	ldr r2, [r1]
@@ -17895,7 +17895,7 @@ _0807897C:
 	str r0, [r1]
 	movs r1, #0x32
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r5, #1
 	mov r1, r8
 	ldr r0, [r1]
@@ -17954,7 +17954,7 @@ _08078A04:
 	thumb_func_start MusicPlayer_Update
 MusicPlayer_Update:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, _08078ABC @ =gKeysNew
 	ldrh r1, [r0]
@@ -18046,7 +18046,7 @@ _08078AC0:
 	thumb_func_start MusicPlayer_Draw
 MusicPlayer_Draw:
 	push {r4, r5, r6, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r6, r0, #0
 	ldr r0, [r6, #0x10]
 	cmp r0, #0
@@ -18076,7 +18076,7 @@ _08078AF0:
 	subs r1, r4, r1
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r6, #0x10]
 	bl sub_0800ECB4
 	ldr r0, [r6, #0x10]
@@ -18089,7 +18089,7 @@ _08078AF0:
 	adds r1, r4, #0
 	movs r2, #0x44
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, _08078B58 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0xf
@@ -18100,12 +18100,12 @@ _08078AF0:
 	movs r1, #0x78
 	movs r2, #0x3c
 	movs r3, #0x42
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r6, #4]
 	movs r1, #0x78
 	movs r2, #0x6c
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _08078B74
 _08078B4C:
 	.word 0x086EF23C
@@ -18120,12 +18120,12 @@ _08078B5C:
 	movs r1, #0x78
 	movs r2, #0x3c
 	movs r3, #2
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r6, #4]
 	movs r1, #0x78
 	movs r2, #0x6c
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _08078B74:
 	movs r5, #0
 	adds r4, r6, #0
@@ -18203,7 +18203,7 @@ _08078BAA:
 	adds r1, r6, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	movs r3, #1
 	add r8, r3
 	ldr r1, [r7, #0xc]
@@ -18329,32 +18329,32 @@ _08078CCC:
 	strh r0, [r7, #0x18]
 	movs r0, #0xb9
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r7, #0x14]
 	ldr r4, _08078D54 @ =0x03000320
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r5, #0xb8
 	lsls r5, r5, #1
 	adds r0, r5, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	movs r2, #0xd6
 	lsls r2, r2, #1
 	adds r1, r7, r2
 	str r0, [r1]
 	ldr r2, [r4]
 	movs r1, #7
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r0, r5, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	movs r2, #0xd8
 	lsls r2, r2, #1
 	adds r1, r7, r2
 	str r0, [r1]
 	ldr r2, [r4]
 	movs r1, #7
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	strb r6, [r7, #4]
 	movs r0, #0x20
 	strb r0, [r7, #5]
@@ -18393,32 +18393,32 @@ _08078D58:
 	strb r6, [r7, #2]
 	movs r0, #0xb9
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r7, #0x14]
 	ldr r4, _08078DF0 @ =0x03000320
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r5, #0xb8
 	lsls r5, r5, #1
 	adds r0, r5, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	movs r2, #0xd6
 	lsls r2, r2, #1
 	adds r1, r7, r2
 	str r0, [r1]
 	ldr r2, [r4]
 	movs r1, #7
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r0, r5, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	movs r2, #0xd8
 	lsls r2, r2, #1
 	adds r1, r7, r2
 	str r0, [r1]
 	ldr r2, [r4]
 	movs r1, #7
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	strb r6, [r7, #3]
 _08078DC2:
 	ldr r0, _08078DF4 @ =0x080790C5
@@ -18429,7 +18429,7 @@ _08078DC2:
 	str r0, [r1]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -18450,7 +18450,7 @@ _08078DF4:
 	thumb_func_start TextEntry_Update
 TextEntry_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl sub_0807920C
 	cmp r0, #1
 	beq _08078E10
@@ -18472,7 +18472,7 @@ _08078E1A:
 	thumb_func_start TextEntry_Draw
 TextEntry_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl sub_08079440
 	bl sub_080A3574
@@ -18483,7 +18483,7 @@ TextEntry_Draw:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -18499,7 +18499,7 @@ TextEntry_VBlank:
 	thumb_func_start TextEntry_Exit
 TextEntry_Exit:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl sub_08079184
 	pop {r0}
 	bx r0
@@ -18576,7 +18576,7 @@ _08078ECC:
 	thumb_func_start sub_08078ED8
 sub_08078ED8:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x89
@@ -18610,7 +18610,7 @@ _08078F12:
 	thumb_func_start sub_08078F18
 sub_08078F18:
 	push {r4, r5, r6, r7, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r3, r4, #0
 	ldr r6, _08078F38 @ =gGameState
@@ -18869,7 +18869,7 @@ _0807910C:
 	ldr r0, [r0]
 	movs r1, #6
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	lsls r0, r7, #1
 	movs r2, #0x94
 	lsls r2, r2, #1
@@ -19310,7 +19310,7 @@ _0807946A:
 	adds r0, r2, #0
 	movs r2, #4
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _08079482:
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
@@ -19318,7 +19318,7 @@ _08079482:
 	movs r1, #0x78
 	movs r2, #0x14
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _08079492:
 	ldr r5, _080794CC @ =0x080E1C0C
 	movs r6, #0
@@ -19337,7 +19337,7 @@ _08079496:
 	ldrsh r2, [r5, r3]
 	adds r2, #0x10
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _080794B6:
 	ldrb r0, [r4, #3]
 	cmp r0, #0
@@ -19376,7 +19376,7 @@ _080794E0:
 	ldrsh r2, [r5, r3]
 	adds r2, #0x10
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _08079500:
 	ldrb r0, [r4, #3]
 	cmp r0, #0
@@ -19420,7 +19420,7 @@ _0807953C:
 	movs r3, #0x16
 	ldrsh r2, [r5, r3]
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _08079584
 _08079556:
 	lsls r1, r6, #2
@@ -19444,7 +19444,7 @@ _08079556:
 	movs r7, #0x16
 	ldrsh r2, [r5, r7]
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _08079584:
 	adds r5, #0x18
 	adds r6, #1
@@ -19459,7 +19459,7 @@ _08079584:
 	str r0, [r4, #0x1c]
 	movs r1, #6
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, _08079638 @ =0x03001014
 	ldrh r0, [r0]
 	strh r0, [r4, #0x20]
@@ -19480,7 +19480,7 @@ _080795BE:
 	subs r1, r1, r2
 	movs r2, #0x6c
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _080795D0:
 	ldrh r0, [r4, #0xe]
 	subs r0, #0x1c
@@ -19492,11 +19492,11 @@ _080795D0:
 	cmp r0, #0
 	bne _080795F8
 	ldr r0, _0807963C @ =0x00000175
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x24]
 	movs r1, #5
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4, #0x24]
 	cmp r0, #0
 	beq _08079630
@@ -19527,7 +19527,7 @@ _080795F8:
 	ldrsh r2, [r2, r3]
 	adds r2, #0x10
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _08079630:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -19687,17 +19687,17 @@ OptionsMenu_Init:
 	mov sl, r1
 	strh r0, [r4, #0x20]
 	mov r0, r8
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x14]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r0, r6, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x28]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r5, [r4, #0x28]
 	bl sub_0807ADB8
 	adds r1, r0, #0
@@ -19712,17 +19712,17 @@ OptionsMenu_Init:
 	ldrh r0, [r1]
 	strh r0, [r4, #0x22]
 	mov r0, r8
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x18]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r0, r6, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x2c]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r5, [r4, #0x2c]
 	bl sub_0807AD64
 	adds r1, r0, #0
@@ -19734,11 +19734,11 @@ OptionsMenu_Init:
 	bl sub_0800F064
 	str r0, [r4, #0x10]
 	mov r0, r8
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x1c]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	mov r1, sb
 	ldrh r0, [r1]
 	strh r0, [r4, #0x24]
@@ -19750,7 +19750,7 @@ OptionsMenu_Init:
 	str r0, [r4, #0x44]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	mov r0, sl
 	str r0, [r4, #0x48]
 	pop {r3, r4, r5}
@@ -19772,7 +19772,7 @@ _0807A920:
 	thumb_func_start OptionsMenu_Update
 OptionsMenu_Update:
 	push {r4, r5, r6, r7, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r5, r0, #0
 	movs r4, #0
 	ldr r0, [r5]
@@ -19802,19 +19802,19 @@ _0807A94E:
 	movs r4, #0xba
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #0x3c]
 	adds r0, r4, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #0x40]
 	ldr r0, [r5, #0x3c]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5, #0x40]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807A980:
 	ldr r4, _0807AA34 @ =gKeysNew
 	ldrh r1, [r4]
@@ -19898,7 +19898,7 @@ _0807AA14:
 	movs r1, #0x50
 	movs r2, #0x36
 	movs r3, #5
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807AA48
 	.incbin "baserom_us.gba", 0x7AA32, 0x2
 _0807AA34:
@@ -19910,7 +19910,7 @@ _0807AA3C:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807AA48:
 	cmp r6, #9
 	ble _0807AA4E
@@ -19938,19 +19938,19 @@ _0807AA68:
 	movs r4, #0xba
 	lsls r4, r4, #1
 	adds r0, r4, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #0x3c]
 	adds r0, r4, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #0x40]
 	ldr r0, [r5, #0x3c]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5, #0x40]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807AA9A:
 	ldr r4, _0807AB4C @ =gKeysNew
 	ldrh r1, [r4]
@@ -20033,7 +20033,7 @@ _0807AB2C:
 	movs r1, #0x50
 	movs r2, #0x66
 	movs r3, #5
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807AB60
 	.incbin "baserom_us.gba", 0x7AB4A, 0x2
 _0807AB4C:
@@ -20045,7 +20045,7 @@ _0807AB54:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807AB60:
 	cmp r6, #9
 	bgt _0807AB84
@@ -20060,7 +20060,7 @@ _0807AB60:
 	movs r2, #0x66
 _0807AB76:
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807AC02
 	.incbin "baserom_us.gba", 0x7AB7E, 0x2
 _0807AB80:
@@ -20070,7 +20070,7 @@ _0807AB84:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807AC02
 _0807AB92:
 	ldr r0, [r5, #0x10]
@@ -20169,7 +20169,7 @@ _0807AC52:
 	thumb_func_start OptionsMenu_Draw
 OptionsMenu_Draw:
 	push {r4, r5, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
 	movs r2, #0x20
@@ -20186,12 +20186,12 @@ OptionsMenu_Draw:
 	movs r1, #0x78
 	movs r2, #0x20
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0x28]
 	movs r1, #0x5c
 	movs r2, #0x36
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0xc]
 	movs r2, #0x22
 	ldrsh r1, [r4, r2]
@@ -20206,12 +20206,12 @@ OptionsMenu_Draw:
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0x2c]
 	movs r1, #0x5c
 	movs r2, #0x66
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0x10]
 	movs r2, #0x24
 	ldrsh r1, [r4, r2]
@@ -20227,13 +20227,13 @@ OptionsMenu_Draw:
 	movs r1, #0x78
 	movs r2, #0x80
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	bl sub_080A3574
 	ldr r0, [r4, #0x44]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -20251,7 +20251,7 @@ OptionsMenu_Exit:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r7, r0, #0
 	adds r6, r7, #0
 	adds r6, #0x28
@@ -20408,7 +20408,7 @@ GameOverSave_Init:
 	thumb_func_start GameOverSave_Update
 GameOverSave_Update:
 	push {r4, r5, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	movs r2, #0
 	ldr r1, [r4]
@@ -20484,7 +20484,7 @@ _0807AEBC:
 	thumb_func_start GameOverSave_Draw
 GameOverSave_Draw:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x7AECE, 0x2
@@ -20500,7 +20500,7 @@ GameOverSave_VBlank:
 	thumb_func_start GameOverSave_Exit
 GameOverSave_Exit:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl Free
 	pop {r0}
 	bx r0
@@ -20527,24 +20527,24 @@ SaveSlotSelect_Init:
 	bl sub_0800B934
 	bl sub_0807C2CC
 	movs r0, #0x75
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r6]
 	movs r0, #0x75
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r6, #4]
 	ldr r0, [r6]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r6, #4]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r0, r6, #0
 	adds r0, #0x28
 	movs r1, #0xf
 	movs r2, #8
-	bl sub_0800CA40
+	bl AnimChannel_New
 	str r0, [r6, #0x28]
 	ldr r1, [r0, #0x28]
 	movs r2, #0x40
@@ -20585,7 +20585,7 @@ _0807AF76:
 	str r0, [r1]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -20602,7 +20602,7 @@ SaveSlotSelect_Update:
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #8
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r7, r0, #0
 	adds r4, r7, #0
 	adds r4, #0xae
@@ -21235,16 +21235,16 @@ _0807B42C:
 	ldr r0, [r5]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r6]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	mov r1, r8
 	ldr r0, [r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0xb8
 	bl sub_08001444
 	mov r2, sb
@@ -21381,7 +21381,7 @@ _0807B5C4:
 	movs r2, #0x42
 	subs r2, r2, r3
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r6]
 	mov r1, sb
 	ldr r2, [r1]
@@ -21392,7 +21392,7 @@ _0807B5C4:
 	asrs r2, r2, #8
 	subs r2, #0xc
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	mov r2, r8
 	ldr r0, [r2]
 	mov r3, sl
@@ -21459,15 +21459,15 @@ _0807B61A:
 	ldr r0, [r6]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0xb8
 	bl sub_08001444
 	mov r4, sb
@@ -21607,7 +21607,7 @@ _0807B7B4:
 	subs r1, r1, r2
 	movs r2, #0x30
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	adds r0, r7, #0
 	adds r0, #0x8c
 	ldr r0, [r0]
@@ -21620,7 +21620,7 @@ _0807B7B4:
 	asrs r2, r2, #8
 	subs r2, #0xc
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	adds r0, r7, #0
 	adds r0, #0x90
 	ldr r0, [r0]
@@ -21674,7 +21674,7 @@ _0807B808:
 	ldr r0, [r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807B86A:
 	ldr r0, _0807B8A4 @ =gKeysNew
 	ldrh r1, [r0]
@@ -21753,7 +21753,7 @@ _0807B8B8:
 	ldr r0, [r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807B91A:
 	ldr r0, _0807B930 @ =gKeysNew
 	ldrh r1, [r0]
@@ -22218,7 +22218,7 @@ _0807BC82:
 	movs r2, #0x4c
 _0807BC8E:
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b sub_0807BD44
 _0807BC96:
 	adds r0, r7, #0
@@ -22304,7 +22304,7 @@ _0807BD24:
 	subs r1, r1, r2
 	movs r2, #0x4c
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 
 	thumb_func_start sub_0807BD44
 sub_0807BD44:
@@ -22325,7 +22325,7 @@ SaveSlotSelect_Draw:
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r5, r0, #0
 	ldr r0, [r5, #8]
 	movs r2, #0x30
@@ -22344,7 +22344,7 @@ SaveSlotSelect_Draw:
 	movs r1, #0x78
 	movs r2, #0x14
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807BD8C:
 	ldr r0, [r5, #0xc]
 	movs r3, #0x32
@@ -22355,14 +22355,14 @@ _0807BD8C:
 	subs r1, r4, r1
 	movs r2, #0x7e
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r5, #0x1c]
 	cmp r0, #0
 	beq _0807BDB2
 	movs r1, #0x78
 	movs r2, #0x8e
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807BDB2:
 	ldr r0, [r5, #0x10]
 	movs r1, #0x34
@@ -22374,14 +22374,14 @@ _0807BDB2:
 	subs r1, r1, r2
 	movs r2, #0x7e
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r5, #0x20]
 	cmp r0, #0
 	beq _0807BDDA
 	movs r1, #0x28
 	movs r2, #0x8e
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807BDDA:
 	ldr r0, [r5, #0x14]
 	movs r3, #0x36
@@ -22393,18 +22393,18 @@ _0807BDDA:
 	subs r1, r1, r2
 	movs r2, #0x7e
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r5, #0x24]
 	cmp r0, #0
 	beq _0807BE02
 	movs r1, #0xc8
 	movs r2, #0x8e
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807BE02:
 	ldr r0, [r5, #0x28]
 	movs r1, #0x30
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r5, #0x28]
 	movs r2, #0x2c
 	ldrsh r1, [r5, r2]
@@ -22420,14 +22420,14 @@ _0807BE02:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807BE3E
 _0807BE32:
 	ldr r0, [r5, #4]
 	movs r1, #0x28
 	movs r2, #0x8e
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807BE3E:
 	bl sub_0807C044
 	cmp r0, #0
@@ -22436,14 +22436,14 @@ _0807BE3E:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807BE60
 _0807BE54:
 	ldr r0, [r5]
 	movs r1, #0x78
 	movs r2, #0x8e
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807BE60:
 	adds r4, r5, #0
 	adds r4, #0x3c
@@ -22462,17 +22462,17 @@ _0807BE78:
 	movs r1, #0x4e
 	adds r2, r6, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0xc]
 	movs r1, #0x8a
 	adds r2, r6, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0x10]
 	movs r1, #0xb6
 	adds r2, r6, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
 	beq _0807BEAE
@@ -22480,7 +22480,7 @@ _0807BE78:
 	adds r2, #0x10
 	movs r1, #0x86
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807BEAE:
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -22489,13 +22489,13 @@ _0807BEAE:
 	movs r1, #0x32
 	adds r2, r7, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #4]
 	adds r2, r6, #0
 	adds r2, #0x17
 	movs r1, #0x42
 	movs r3, #5
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807BEE0
 _0807BED0:
 	ldr r0, [r4]
@@ -22504,7 +22504,7 @@ _0807BED0:
 	movs r1, #0x3a
 	adds r2, r7, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807BEE0:
 	adds r4, #0x18
 	adds r7, #0x1e
@@ -22576,7 +22576,7 @@ _0807BF6C:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	pop {r3, r4, r5}
 	mov r8, r3
 	mov sb, r4
@@ -22596,7 +22596,7 @@ SaveSlotSelect_VBlank:
 	thumb_func_start SaveSlotSelect_Exit
 SaveSlotSelect_Exit:
 	push {r4, r5, r6, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r5, r0, #0
 	bl sub_0800B58C
 	adds r0, r5, #4
@@ -22767,22 +22767,22 @@ _0807C0D8:
 	bl SaveSlot_Unpack
 	movs r0, #0xdc
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5]
 	ldr r4, _0807C160 @ =0x03000320
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r7, _0807C164 @ =gGameState
 	ldr r0, [r7]
 	cmp r0, #1
 	bne _0807C12C
 	ldr r0, _0807C168 @ =0x000001B9
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #4]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807C12C:
 	ldr r1, [r7, #8]
 	movs r0, #0x3c
@@ -22908,22 +22908,22 @@ _0807C238:
 	ldr r4, _0807C280 @ =0x03000320
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5, #0xc]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5, #0x10]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0xb9
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #0x14]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	add sp, #4
 	pop {r3, r4}
 	mov r8, r3
@@ -22977,7 +22977,7 @@ _0807C2B8:
 	thumb_func_start sub_0807C2CC
 sub_0807C2CC:
 	push {r4, r5, r6, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r6, _0807C364 @ =0x00001001
 	movs r0, #0x34
@@ -23007,35 +23007,35 @@ sub_0807C2CC:
 	strh r0, [r4, #0x32]
 	movs r0, #0xb9
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x18]
 	movs r5, #0xb8
 	lsls r5, r5, #1
 	adds r0, r5, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x1c]
 	adds r0, r5, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x20]
 	adds r0, r5, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x24]
 	ldr r0, [r4, #0x18]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4, #0x1c]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4, #0x20]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4, #0x24]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -23099,7 +23099,7 @@ _0807C3D8:
 	str r0, [r5, #0x14]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5]
 	ldr r4, _0807C460 @ =0x0807D379
 	str r4, [sp]
@@ -23184,11 +23184,11 @@ _0807C492:
 	bl sub_080A2904
 _0807C49A:
 	movs r0, #0xf
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #0x10]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0x31
 	movs r1, #1
 	bl sub_0800F064
@@ -23199,14 +23199,14 @@ _0807C49A:
 	str r1, [r5, #0xc]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0xb9
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #8]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r0, r5, #0
 	bl sub_080A3240
 	add sp, #4
@@ -23219,7 +23219,7 @@ _0807C4E4:
 	thumb_func_start SaveSlotSelect2_Update
 SaveSlotSelect2_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, [r0]
 	bl sub_080A27EC
 	ldr r0, _0807C510 @ =gKeysHeld
@@ -23242,7 +23242,7 @@ _0807C510:
 	thumb_func_start SaveSlotSelect2_Draw
 SaveSlotSelect2_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
 	ldr r2, [r4, #0xc]
@@ -23258,7 +23258,7 @@ SaveSlotSelect2_Draw:
 	movs r1, #0x78
 	movs r2, #0x14
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0x10]
 	movs r1, #0x30
 	bl sub_0800C3EC
@@ -23270,7 +23270,7 @@ SaveSlotSelect2_Draw:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807C582
 _0807C55C:
 	ldr r0, [r1]
@@ -23283,14 +23283,14 @@ _0807C55C:
 	adds r2, #0x14
 	movs r1, #0x16
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807C582
 _0807C576:
 	ldr r0, [r4, #0x10]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807C582:
 	ldr r0, [r4]
 	bl sub_080A27CC
@@ -23299,7 +23299,7 @@ _0807C582:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -23316,7 +23316,7 @@ SaveSlotSelect2_VBlank:
 	thumb_func_start SaveSlotSelect2_Exit
 SaveSlotSelect2_Exit:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #0
@@ -23404,7 +23404,7 @@ _0807C662:
 	str r0, [r5, #0x14]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5]
 	ldr r4, _0807C6F0 @ =0x0807D545
 	str r4, [sp]
@@ -23425,11 +23425,11 @@ _0807C662:
 	movs r3, #0x68
 	bl sub_080A2768
 	movs r0, #0xf
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #0x10]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0x27
 	movs r1, #1
 	bl sub_0800F064
@@ -23440,14 +23440,14 @@ _0807C662:
 	str r1, [r5, #0xc]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0xb9
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #8]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r0, r5, #0
 	bl sub_080A3240
 	b _0807C6FE
@@ -23477,7 +23477,7 @@ _0807C6FE:
 	thumb_func_start EraseSlotSelect_Update
 EraseSlotSelect_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, [r0]
 	bl sub_080A27EC
 	pop {r0}
@@ -23486,7 +23486,7 @@ EraseSlotSelect_Update:
 	thumb_func_start EraseSlotSelect_Draw
 EraseSlotSelect_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
 	ldr r2, [r4, #0xc]
@@ -23502,7 +23502,7 @@ EraseSlotSelect_Draw:
 	movs r1, #0x78
 	movs r2, #0x14
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0x10]
 	movs r1, #0x30
 	bl sub_0800C3EC
@@ -23514,7 +23514,7 @@ EraseSlotSelect_Draw:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807C792
 _0807C76C:
 	ldr r0, [r1]
@@ -23527,14 +23527,14 @@ _0807C76C:
 	adds r2, #0x14
 	movs r1, #0x16
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807C792
 _0807C786:
 	ldr r0, [r4, #0x10]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807C792:
 	ldr r0, [r4]
 	bl sub_080A27CC
@@ -23543,7 +23543,7 @@ _0807C792:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -23560,7 +23560,7 @@ EraseSlotSelect_VBlank:
 	thumb_func_start EraseSlotSelect_Exit
 EraseSlotSelect_Exit:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #0
@@ -23621,7 +23621,7 @@ _0807C836:
 	str r0, [r5, #0x14]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5]
 	ldr r4, _0807C8C4 @ =0x0807D61D
 	str r4, [sp]
@@ -23649,17 +23649,17 @@ _0807C836:
 	adds r0, r4, #0
 	bl sub_0800B934
 	movs r0, #0xf
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #0x10]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	adds r0, r4, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #8]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0x86
 	lsls r0, r0, #1
 	adds r1, r5, r0
@@ -23693,7 +23693,7 @@ _0807C8CE:
 	thumb_func_start CopySlotSelect_Update
 CopySlotSelect_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, [r0]
 	bl sub_080A27EC
 	pop {r0}
@@ -23702,7 +23702,7 @@ CopySlotSelect_Update:
 	thumb_func_start CopySlotSelect_Draw
 CopySlotSelect_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -23723,7 +23723,7 @@ CopySlotSelect_Draw:
 	str r1, [r4, #0xc]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	b _0807C94A
 	.incbin "baserom_us.gba", 0x7C92A, 0x2
 _0807C92C:
@@ -23739,7 +23739,7 @@ _0807C930:
 	str r1, [r4, #0xc]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807C94A:
 	ldr r0, [r4, #4]
 	ldr r2, [r4, #0xc]
@@ -23755,7 +23755,7 @@ _0807C94A:
 	movs r1, #0x78
 	movs r2, #0x14
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4, #0x10]
 	movs r1, #0x30
 	bl sub_0800C3EC
@@ -23767,7 +23767,7 @@ _0807C94A:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807C9B6
 	.incbin "baserom_us.gba", 0x7C98A, 0x2
 _0807C98C:
@@ -23783,14 +23783,14 @@ _0807C990:
 	adds r2, #0x14
 	movs r1, #0x16
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807C9B6
 _0807C9AA:
 	ldr r0, [r4, #0x10]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807C9B6:
 	ldr r0, [r4]
 	bl sub_080A27CC
@@ -23799,7 +23799,7 @@ _0807C9B6:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -23816,7 +23816,7 @@ CopySlotSelect_VBlank:
 	thumb_func_start CopySlotSelect_Exit
 CopySlotSelect_Exit:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #0
@@ -23904,15 +23904,15 @@ _0807CA5C:
 	ldr r0, [r6]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #8
 	bl sub_08007C9C
 	movs r0, #9
@@ -24003,7 +24003,7 @@ _0807CB66:
 	thumb_func_start EraseConfirm_Update
 EraseConfirm_Update:
 	push {r4, r5, r6, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r6, r0, #0
 	movs r0, #0x86
 	lsls r0, r0, #1
@@ -24090,7 +24090,7 @@ _0807CBFC:
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807CC24:
 	ldr r0, _0807CC3C @ =gKeysNew
 	ldrh r1, [r0]
@@ -24124,7 +24124,7 @@ _0807CC40:
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807CC68:
 	ldr r0, _0807CC84 @ =gKeysNew
 	ldrh r1, [r0]
@@ -24146,7 +24146,7 @@ _0807CC84:
 	thumb_func_start EraseConfirm_Draw
 EraseConfirm_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r0, #0xb4
 	ldr r3, [r0]
@@ -24171,7 +24171,7 @@ EraseConfirm_Draw:
 	subs r2, r2, r0
 	adds r0, r3, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807CCC2:
 	adds r0, r4, #0
 	adds r0, #0xbc
@@ -24188,7 +24188,7 @@ _0807CCC2:
 	subs r2, #0xc
 	adds r0, r3, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807CCE4:
 	adds r0, r4, #0
 	adds r0, #0xc0
@@ -24205,7 +24205,7 @@ _0807CCE4:
 	subs r2, #0xc
 	adds r0, r3, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807CD06:
 	adds r0, r4, #0
 	adds r0, #0xc4
@@ -24223,7 +24223,7 @@ _0807CD06:
 	adds r0, r2, #0
 	movs r2, #0x38
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807CD2A:
 	adds r0, r4, #0
 	adds r0, #0x24
@@ -24243,7 +24243,7 @@ EraseConfirm_VBlank:
 	thumb_func_start EraseConfirm_Exit
 EraseConfirm_Exit:
 	push {r4, r5, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r5, r4, #0
 	adds r5, #0xcc
@@ -24350,15 +24350,15 @@ _0807CDE6:
 	ldr r0, [r6]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r5]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #8
 	bl sub_08007C9C
 	movs r0, #9
@@ -24454,7 +24454,7 @@ EraseAllConfirm_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	mov r8, r0
 	movs r4, #0x86
 	lsls r4, r4, #1
@@ -24570,7 +24570,7 @@ _0807CFDC:
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807D004:
 	ldr r0, _0807D01C @ =gKeysNew
 	ldrh r1, [r0]
@@ -24604,7 +24604,7 @@ _0807D020:
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807D048:
 	ldr r0, _0807D068 @ =gKeysNew
 	ldrh r1, [r0]
@@ -24628,7 +24628,7 @@ _0807D068:
 	thumb_func_start EraseAllConfirm_Draw
 EraseAllConfirm_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r0, #0xb4
 	ldr r3, [r0]
@@ -24653,7 +24653,7 @@ EraseAllConfirm_Draw:
 	subs r2, r2, r0
 	adds r0, r3, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807D0A6:
 	adds r0, r4, #0
 	adds r0, #0xbc
@@ -24670,7 +24670,7 @@ _0807D0A6:
 	subs r2, #0xc
 	adds r0, r3, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807D0C8:
 	adds r0, r4, #0
 	adds r0, #0xc0
@@ -24687,7 +24687,7 @@ _0807D0C8:
 	subs r2, #0xc
 	adds r0, r3, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807D0EA:
 	adds r0, r4, #0
 	adds r0, #0xc4
@@ -24705,7 +24705,7 @@ _0807D0EA:
 	adds r0, r2, #0
 	movs r2, #0x24
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807D10E:
 	adds r0, r4, #0
 	adds r0, #0x24
@@ -24731,7 +24731,7 @@ EraseAllConfirm_VBlank:
 	thumb_func_start EraseAllConfirm_Exit
 EraseAllConfirm_Exit:
 	push {r4, r5, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r5, r4, #0
 	adds r5, #0xcc
@@ -24886,7 +24886,7 @@ _0807D266:
 	ldr r0, [r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #8
 	bl sub_08007C9C
 	movs r0, #9
@@ -24928,7 +24928,7 @@ _0807D2D6:
 	thumb_func_start CopyResult_Update
 CopyResult_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, _0807D304 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #0xb
@@ -24951,7 +24951,7 @@ _0807D304:
 	thumb_func_start CopyResult_Draw
 CopyResult_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r0, #0xd4
 	ldr r3, [r0]
@@ -24976,7 +24976,7 @@ CopyResult_Draw:
 	subs r2, r2, r0
 	adds r0, r3, #0
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807D342:
 	adds r0, r4, #0
 	adds r0, #0xdc
@@ -24996,7 +24996,7 @@ CopyResult_VBlank:
 	thumb_func_start CopyResult_Exit
 CopyResult_Exit:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl sub_08007D00
 	pop {r0}
 	bx r0
@@ -25321,7 +25321,7 @@ sub_0807D61C:
 	adds r4, r0, #0
 	adds r7, r1, #0
 	adds r6, r2, #0
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r5, r0, #0
 	cmp r6, #0xb
 	bls _0807D630
@@ -25537,24 +25537,24 @@ _0807D7CE:
 	str r0, [r5, #4]
 	movs r0, #0xb8
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4]
 	movs r7, #0x10
 	str r7, [r4, #0xc]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	bl sub_0807DB4C
 	cmp r0, #0
 	bne _0807D81C
 	movs r0, #0x75
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	mov r1, sl
 	str r0, [r1]
 	str r7, [r1, #0xc]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807D81C:
 	adds r0, r6, #0
 	movs r1, #4
@@ -25634,24 +25634,24 @@ _0807D892:
 	str r0, [r5, #4]
 	movs r0, #0xb8
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4]
 	movs r7, #0x10
 	str r7, [r4, #0xc]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	bl sub_0807DB78
 	cmp r0, #0
 	bne _0807D8E0
 	movs r0, #0x75
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	mov r1, sl
 	str r0, [r1]
 	str r7, [r1, #0xc]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807D8E0:
 	adds r0, r6, #0
 	movs r1, #4
@@ -25726,14 +25726,14 @@ _0807D94C:
 	str r0, [r4, #4]
 	movs r0, #0xb8
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	mov r2, r8
 	str r0, [r2]
 	movs r1, #0x10
 	str r1, [r2, #0xc]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807D980:
 	adds r0, r5, #0
 	movs r1, #4
@@ -25814,13 +25814,13 @@ _0807DA18:
 	movs r0, #0xdc
 	lsls r0, r0, #1
 _0807DA1C:
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r6]
 	ldr r0, [r6]
 	ldr r1, _0807DA90 @ =0x03000320
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r4, _0807DA94 @ =gGameState
 	ldr r0, [r4, #8]
 	movs r1, #0
@@ -25891,25 +25891,25 @@ _0807DAC0:
 	ldr r4, _0807DB48 @ =0x03000320
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	mov r1, r8
 	ldr r0, [r1]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	mov r2, sb
 	ldr r0, [r2]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0xb9
 	lsls r0, r0, #1
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	ldr r1, [sp, #4]
 	str r0, [r1]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #0x2a
 	rsbs r0, r0, #0
 	str r0, [r7, #8]
@@ -26059,7 +26059,7 @@ SpriteGrid_Update:
 	mov r7, sb
 	mov r6, r8
 	push {r6, r7}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r5, r0, #0
 	movs r1, #0x9d
 	lsls r1, r1, #2
@@ -26323,7 +26323,7 @@ _0807DE1C:
 	thumb_func_start SpriteGrid_Draw
 SpriteGrid_Draw:
 	push {r4, r5, r6, r7, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	movs r1, #0x9c
 	lsls r1, r1, #2
@@ -26407,7 +26407,7 @@ SpriteGrid_VBlank:
 	thumb_func_start SpriteGrid_Exit
 SpriteGrid_Exit:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	bl Free
 	pop {r0}
 	bx r0
@@ -26474,11 +26474,11 @@ TitleScreen_Init:
 	ldrh r0, [r1]
 	strh r0, [r4, #0xc]
 	adds r0, r5, #0
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x10]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	str r6, [r4, #0x18]
 	movs r0, #0xd6
 	lsls r0, r0, #1
@@ -26493,11 +26493,11 @@ TitleScreen_Init:
 	strh r0, [r4, #0x1c]
 	str r6, [r4, #0x20]
 	ldr r0, _0807DFC8 @ =0x000001B5
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x20]
 	movs r1, #0xfc
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r2, _0807DFCC @ =0x04000010
 	movs r0, #1
 	str r0, [sp]
@@ -26550,7 +26550,7 @@ _0807DFD0:
 	thumb_func_start TitleScreen_Update
 TitleScreen_Update:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r1, [r4]
 	ldr r0, [r4, #4]
@@ -26587,7 +26587,7 @@ _0807E018:
 	thumb_func_start TitleScreen_Draw
 TitleScreen_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r3, [r4, #8]
 	cmp r3, #0
@@ -26616,7 +26616,7 @@ _0807E04E:
 	movs r1, #0x44
 	movs r2, #0x34
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807E05E:
 	ldr r3, [r4, #0x18]
 	cmp r3, #0
@@ -26637,7 +26637,7 @@ _0807E05E:
 	subs r2, r2, r0
 	adds r0, r3, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807E088:
 	ldr r0, [r4, #0x20]
 	cmp r0, #0
@@ -26648,7 +26648,7 @@ _0807E088:
 	movs r1, #0x35
 	movs r2, #0x4b
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807E0A0:
 	adds r0, r4, #0
 	adds r0, #0x2c
@@ -26802,7 +26802,7 @@ _0807E1B4:
 SwankyNameEntry_Update:
 	push {r4, r5, lr}
 	sub sp, #4
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r0, #8
 	bl sub_0807920C
@@ -26861,7 +26861,7 @@ _0807E230:
 	thumb_func_start SwankyNameEntry_Draw
 SwankyNameEntry_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	adds r0, #8
 	bl sub_08079440
@@ -26874,7 +26874,7 @@ SwankyNameEntry_Draw:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4]
 	bl sub_0800ECB4
 	pop {r4}
@@ -26892,7 +26892,7 @@ SwankyNameEntry_VBlank:
 	thumb_func_start SwankyNameEntry_Exit
 SwankyNameEntry_Exit:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r0, #8
 	bl sub_08079184
 	pop {r0}
@@ -27018,7 +27018,7 @@ _0807E384:
 	thumb_func_start SwankyWorldSelect_Update
 SwankyWorldSelect_Update:
 	push {lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	ldr r0, [r0, #8]
 	bl sub_080A27EC
 	pop {r0}
@@ -27027,7 +27027,7 @@ SwankyWorldSelect_Update:
 	thumb_func_start SwankyWorldSelect_Draw
 SwankyWorldSelect_Draw:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
 	bl sub_080A27CC
@@ -27040,7 +27040,7 @@ SwankyWorldSelect_Draw:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r4]
 	bl sub_0800ECB4
 	adds r0, r4, #0
@@ -27061,7 +27061,7 @@ SwankyWorldSelect_VBlank:
 	thumb_func_start SwankyWorldSelect_Exit
 SwankyWorldSelect_Exit:
 	push {r4, lr}
-	bl sub_080A324C
+	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
 	cmp r0, #0
@@ -27150,12 +27150,12 @@ sub_0807E450:
 	str r1, [r4, #0x14]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
@@ -27285,7 +27285,7 @@ _0807E594:
 	ldr r2, [r4, #0xc]
 	subs r2, r2, r3
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	ldr r0, [r5, #8]
 	cmp r4, r0
 	bne _0807E5C2
@@ -27320,11 +27320,11 @@ _0807E5F0:
 	ldr r0, _0807E618 @ =0x0000010D
 	bl sub_08007C9C
 	ldr r0, _0807E614 @ =0x000001A3
-	bl sub_08009C94
+	bl Sprite_CreateDefault
 	str r0, [r5, #0x10]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r5, #0xc]
@@ -27391,7 +27391,7 @@ _0807E65C:
 	str r1, [r5, #0x18]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r1, [r5, #0xc]
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -27414,7 +27414,7 @@ _0807E65C:
 	str r1, [r5, #0x20]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 _0807E6C6:
 	adds r0, r6, #0
 	bl Free
@@ -27431,7 +27431,7 @@ _0807E6CC:
 	adds r0, r2, #0
 	movs r2, #0x82
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807E6E8:
 	ldr r2, [r5, #0x1c]
 	cmp r2, #0
@@ -27445,7 +27445,7 @@ _0807E6E8:
 	adds r0, r2, #0
 	movs r2, #0x82
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807E704:
 	ldr r0, [r5, #0x10]
 	movs r1, #0x30
@@ -27457,7 +27457,7 @@ _0807E704:
 	movs r1, #0x78
 	movs r2, #0x8c
 	movs r3, #4
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	b _0807E738
 _0807E720:
 	.word 0x080E1F00
@@ -27470,7 +27470,7 @@ _0807E72C:
 	movs r1, #0x78
 	movs r2, #0x8c
 	movs r3, #0x44
-	bl sub_08009F80
+	bl Sprite_SetPosition
 _0807E738:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -27504,7 +27504,7 @@ sub_0807E768:
 	bl Actor_CommitState
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x20
-	bl sub_0800CD08
+	bl AnimChannel_AdvanceLooped
 	adds r1, r4, #4
 	adds r2, r4, #0
 	adds r2, #0x68
@@ -28144,23 +28144,23 @@ sub_0807EBD0:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	str r0, [r7, #0x6c]
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	str r0, [r7, #0x70]
 	adds r4, #2
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	str r0, [r7, #0x74]
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	str r0, [r7, #0x78]
 	ldr r0, [r7, #0x68]
 	mov r1, r8
@@ -28391,7 +28391,7 @@ _0807EDAA:
 	str r0, [r3, #0x28]
 	adds r0, r3, #0
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807EDFA
 	ldr r0, [r4, #0x7c]
@@ -28439,7 +28439,7 @@ _0807EE2E:
 	ands r1, r2
 	str r1, [r0, #0x28]
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807EE54
 	ldr r0, [r4, #0x7c]
@@ -28458,7 +28458,7 @@ _0807EE54:
 	ands r1, r2
 	str r1, [r0, #0x28]
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807EE7A
 	ldr r0, [r4, #0x7c]
@@ -28477,7 +28477,7 @@ _0807EE7A:
 	ands r1, r2
 	str r1, [r0, #0x28]
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807EEA0
 	ldr r0, [r4, #0x7c]
@@ -28507,7 +28507,7 @@ _0807EEB4:
 	ands r1, r2
 	str r1, [r0, #0x28]
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807EEDA
 	ldr r0, [r4, #0x7c]
@@ -28549,22 +28549,22 @@ sub_0807EEF0:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	str r0, [r7, #0x6c]
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	str r0, [r7, #0x70]
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	str r0, [r7, #0x74]
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0
-	bl sub_0800CA40
+	bl AnimChannel_New
 	str r0, [r7, #0x78]
 	ldr r0, [r7, #0x68]
 	mov r1, r8
@@ -28701,7 +28701,7 @@ _0807F012:
 	str r0, [r3, #0x28]
 	adds r0, r3, #0
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807F062
 	ldr r0, [r4, #0x7c]
@@ -28720,7 +28720,7 @@ _0807F062:
 	ands r1, r2
 	str r1, [r0, #0x28]
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807F088
 	ldr r0, [r4, #0x7c]
@@ -28739,7 +28739,7 @@ _0807F088:
 	ands r1, r2
 	str r1, [r0, #0x28]
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807F0AE
 	ldr r0, [r4, #0x7c]
@@ -28758,7 +28758,7 @@ _0807F0AE:
 	ands r1, r2
 	str r1, [r0, #0x28]
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807F0D4
 	ldr r0, [r4, #0x7c]
@@ -28777,7 +28777,7 @@ _0807F0D4:
 	ands r1, r2
 	str r1, [r0, #0x28]
 	movs r1, #0x80
-	bl sub_0800CC44
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0807F10A
 	ldr r0, [r4, #0x7c]
@@ -29170,7 +29170,7 @@ sub_0807F364:
 	str r0, [r1]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800C22C
+	bl Sprite_SetOrder
 	ldr r0, _0807F3E0 @ =0x030011D8
 	ldr r0, [r0]
 	str r5, [r0]
@@ -29223,7 +29223,7 @@ sub_0807F3E4:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08009F80
+	bl Sprite_SetPosition
 	pop {r4}
 	pop {r0}
 	bx r0

@@ -23,10 +23,15 @@
 	.set gGamePaused, 0x030008A0
 	.set gActorFreeze, 0x030008B0
 	.set gTextCache, 0x03000DC0
+	.set gCollisionHits, 0x03000E54
 	.set gCollisionList, 0x03000E5C
+	.set gCollisionHitCount, 0x03000E60
+	.set gCollisionSensors, 0x03000E64
 	.set gSaveManager, 0x03000EC0
 	.set gGlobalSave, 0x03000EDC
 	.set gCurrentSaveSlot, 0x03000F64
+	.set gFreeSprites, 0x03000FFC
+	.set gSpriteList, 0x03001004
 	.set gLanguage, 0x0300101C
 	.set gVBlankCallback, 0x03001184
 	.set gFrontend, 0x03001234

@@ -24,10 +24,15 @@
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03000DC0 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
+03000E54 gCollisionHits                  ; data. hit records filled by Collision_TestAll
 03000E5C gCollisionList                  ; data. registered collision nodes
+03000E60 gCollisionHitCount              ; data
+03000E64 gCollisionSensors               ; data. sensors: {+4 next, +8 actor, +0xC hitbox, +0x11 group bitmask, +0x24 hit}
 03000EC0 gSaveManager                    ; data. slot status words; +0x10 pointers to the 3 loaded slots
 03000EDC gGlobalSave                     ; data. 0x88-byte global save (in-RAM copy)
 03000F64 gCurrentSaveSlot                ; data. 0x78-byte slot being played (+0x7C = slot index)
+03000FFC gFreeSprites                    ; data. free sprite pool (next at +0x30)
+03001004 gSpriteList                     ; data. sorted display list of sprite objects
 0300101C gLanguage                       ; data. text bank index (EU 0-4: English, French, Spanish, Italian, German); saved in the global block +8
 03001184 gVBlankCallback                 ; data
 03001234 gFrontend                       ; data. pointer to the frontend state
@@ -124,10 +129,18 @@
 080071C8 Actor_IsValidWithId             ; (actor, id at +0x0C)
 080071E8 FindActorByClass                
 08007210 FindNextActorByClass            
+08007288 Collision_Reset                 ; clears gCollisionList, gCollisionSensors and the hit table (gCollisionHits)
+080072F8 Collision_UpdateAll             ; refreshes the world boxes of all nodes and sensors, then Collision_TestAll
+08007374 Collision_TestAll               ; every node in gCollisionList vs every sensor whose group mask (+0x11 bits) has the node's group
 080074C4 List_PushFront                  
+080074D8 List_Remove                     ; (head, node): singly linked through +4; clears node +0/+4
 080075CC CollisionNode_Init              ; (actor, node = actor+0x80, hitbox)
+080075D8 Sensor_Init                     ; (actor, sensor, hitbox): +8 actor, +0xC hitbox
 080075F0 CollisionNode_Register          ; (node, group) -> linked into gCollisionList
+08007620 Sensor_Register                 ; links into gCollisionSensors and updates its box
 08007680 CollisionNode_Unregister        
+080076D4 Sensor_Unregister               ; clears +0x24 (hit result) and unlinks
+0800771C Collision_RemoveActor           ; unregisters every node and sensor owned by an actor
 08007880 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
 08007D1C Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
 08007D48 Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
@@ -153,14 +166,26 @@
 08009828 SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
 08009C4C GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
 08009CD4 GetAnimBank                     ; (bank) -> animation bank (archive type 1), unpacked through the cache if compressed
+08009EC0 Sprite_AllocFromPool            ; pops gFreeSprites (linked through +0x30)
+08009F20 Sprite_CreateDefault            ; (bank) = Sprite_Create(bank, -1)
+08009FFC Sprite_Create                   ; (anim bank, ?) -> sprite object; flags at +0x0C
 0800A1E4 AnimBank_GetFrameCount          ; (bank, anim) -> first byte of the animation
 0800A200 AnimBank_GetAnimCount           ; (bank) -> byte +2
+0800A20C Sprite_SetPosition              ; (sprite, x, y, draw flags byte 0/4/0x40/0x80): flags change sets dirty bit 0x4000
+0800A254 SpriteList_InsertSorted         ; inserts into gSpriteList ordered by byte +0x20
 0800BE30 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
 0800BE78 AnimBank_IsLoaded               
 0800BEB8 AnimBank_Load                   ; load if not already in gLoadedAnimBanks
+0800C4B8 Sprite_SetOrder                 ; (sprite, order +0x20, +0x21): re-sorts gSpriteList when the order changes
+0800CCCC AnimChannel_New                 ; (list, anim, flags): allocates a 0x38-byte animation channel and appends it [tentative]
+0800CD08 AnimChannel_InitAppend          ; init + append to a list linked through +0x30 next / +0x34 prev
+0800CD38 AnimChannel_Remove              ; unlink (+0x30/+0x34)
+0800CED0 AnimChannel_Advance             ; time +6 (8.8) += speed * +0x10 >> 8 [tentative]
+0800CF94 AnimChannel_AdvanceLooped       ; same, wrapping at the animation length [tentative]
 0800D25C Sprite_SetAnimKeepTime          ; (sprite, anim script, speed): switch animation at the current time position
 0800D2E8 Sprite_SetAnim                  ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
 0800D494 GetGameFlag                     ; (n): bit n of the progress flag array at gGameState + 0xBA
+0800D4B0 SetGameFlag                     ; (bit): sets a progress bit at gGameState+0xBA (see GetGameFlag)
 0800F56C TextSprite_Create               ; (str, flags): measures the text, allocates a sprite and renders the glyphs into OBJ VRAM
 0800F854 MeasureText                     ; (str, flags): 8-bit or, with flag 0x2000, 16-bit text (0xFFFF = new line)
 0800F9A4 DrawGlyph                       ; (code, flags, x, y): low byte = glyph, high byte 0x0E/0x0F = dakuten/handakuten overlay
@@ -278,6 +303,9 @@
 08057000 PlayerKong2_Init                ; class 2 [emu]
 080571C8 PlayerKong2_Update              ; class 2 [emu]
 0805737C PlayerKong2_Destroy             ; class 2 [emu]
+0805DD54 Player_RecordAction             ; (player, action) at the player's position, see Player_RecordActionAt
+0805DD74 Player_RecordActionAt           ; (player, x, y, action, mask): 0x3C-byte snapshot into a 50-entry history ring (partner follows?) [tentative]
+0805DE38 PlayerHistory_Advance           ; next 0x3C-byte slot in the 0xBB8-byte ring
 08065F78 GhostBarrel_Init                ; class 180 [emu]
 08065FD0 GhostBarrel_Update              ; class 180 [emu]
 08065FE4 GhostBarrel_Destroy             ; class 180 [emu]
@@ -597,6 +625,7 @@
 080A4690 FindFrontendScreenByRoom        ; (room) -> screen index or -1
 080A46B8 IsFrontendRoom                  ; (room) -> 1 if a frontend screen uses the room
 080A46E0 Frontend_SetNextRoom            ; sets gFrontend->+0x2C (room for the next game mode)
+080A4748 Frontend_GetScreenData          ; gFrontend->+0x24: the active screen's private data (freed on exit)
 080A5084 GlobalState_SetDefaults         ; language 0, volumes 0x100 (new global save)
 080A6324 Motion_Apply                    ; position += velocity (+0x2C/+0x2E) scaled by +0x34 (x/256)
 080A67E4 Motion_SetVelX                  ; current (+0x2C) and target (+0x28) x velocity

@@ -688,3 +688,32 @@
 08F2DF34 gFontTable                      ; data. font descriptors {u16 glyph w, line h, cell h, ..., +0xE tiles/glyph, +0x10 chars resource, +0x12 ?, +0x14 char map}
 08091DAC FunkyChallenge_GetRoom          ; (0-3) -> Cobra Track room 0xB7/0xB9/0xB8/0xEA (prototype: 5 challenges, 4 -> 0xEB)
 08091DE0 FunkyRoom_GetChallenge          ; inverse of FunkyChallenge_GetRoom
+08009C34 Sprite_AllocFromPool            ; pops gFreeSprites (linked through +0x30)
+08009C94 Sprite_CreateDefault            ; (bank) = Sprite_Create(bank, -1)
+08009D70 Sprite_Create                   ; (anim bank, ?) -> sprite object; flags at +0x0C
+08009F80 Sprite_SetPosition              ; (sprite, x, y, draw flags byte 0/4/0x40/0x80): flags change sets dirty bit 0x4000
+08009FC8 SpriteList_InsertSorted         ; inserts into gSpriteList ordered by byte +0x20
+0800C22C Sprite_SetOrder                 ; (sprite, order +0x20, +0x21): re-sorts gSpriteList when the order changes
+03001004 gSpriteList                     ; data. sorted display list of sprite objects
+03000FFC gFreeSprites                    ; data. free sprite pool (next at +0x30)
+080A324C Frontend_GetScreenData          ; gFrontend->+0x24: the active screen's private data (freed on exit)
+0805CED8 Player_RecordAction             ; (player, action) at the player's position, see Player_RecordActionAt
+0805CEF8 Player_RecordActionAt           ; (player, x, y, action, mask): 0x3C-byte snapshot into a 50-entry history ring (partner follows?) [tentative]
+0805CFBC PlayerHistory_Advance           ; next 0x3C-byte slot in the 0xBB8-byte ring
+080072A8 List_Remove                     ; (head, node): singly linked through +4; clears node +0/+4
+08007058 Collision_Reset                 ; clears gCollisionList, gCollisionSensors and the hit table (gCollisionHits)
+080070C8 Collision_UpdateAll             ; refreshes the world boxes of all nodes and sensors, then Collision_TestAll
+08007144 Collision_TestAll               ; every node in gCollisionList vs every sensor whose group mask (+0x11 bits) has the node's group
+080073A8 Sensor_Init                     ; (actor, sensor, hitbox): +8 actor, +0xC hitbox
+080073F0 Sensor_Register                 ; links into gCollisionSensors and updates its box
+080074A4 Sensor_Unregister               ; clears +0x24 (hit result) and unlinks
+080074EC Collision_RemoveActor           ; unregisters every node and sensor owned by an actor
+03000E64 gCollisionSensors               ; data. sensors: {+4 next, +8 actor, +0xC hitbox, +0x11 group bitmask, +0x24 hit}
+03000E54 gCollisionHits                  ; data. hit records filled by Collision_TestAll
+03000E60 gCollisionHitCount              ; data
+0800D224 SetGameFlag                     ; (bit): sets a progress bit at gGameState+0xBA (see GetGameFlag)
+0800CA40 AnimChannel_New                 ; (list, anim, flags): allocates a 0x38-byte animation channel and appends it [tentative]
+0800CA7C AnimChannel_InitAppend          ; init + append to a list linked through +0x30 next / +0x34 prev
+0800CAAC AnimChannel_Remove              ; unlink (+0x30/+0x34)
+0800CC44 AnimChannel_Advance             ; time +6 (8.8) += speed * +0x10 >> 8 [tentative]
+0800CD08 AnimChannel_AdvanceLooped       ; same, wrapping at the animation length [tentative]

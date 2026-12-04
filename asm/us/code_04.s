@@ -50,7 +50,7 @@ _08040032:
 	str r1, [r5, #4]
 	adds r0, r5, #0
 	movs r1, #0x53
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08040070:
 	pop {r4, r5}
 	pop {r0}
@@ -127,7 +127,7 @@ sub_080400CC:
 	str r0, [r6]
 	adds r0, r6, #0
 	movs r1, #0x24
-	bl sub_0805CED8
+	bl Player_RecordAction
 	str r5, [r4, #0x2c]
 	str r5, [r4, #0x30]
 _08040100:
@@ -408,7 +408,7 @@ _080402EE:
 	str r0, [r1]
 	adds r0, r6, #0
 	movs r1, #0x25
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08040310:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -503,7 +503,7 @@ _080403C4:
 _080403D0:
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r4, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -516,7 +516,7 @@ _080403D0:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #0x3d
-	bl sub_0805CED8
+	bl Player_RecordAction
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -574,7 +574,7 @@ _08040456:
 	strb r1, [r0]
 	adds r0, r4, #0
 	movs r1, #0x3e
-	bl sub_0805CED8
+	bl Player_RecordAction
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -706,7 +706,7 @@ _0804054E:
 	bl Hitbox_Init
 	mov r0, sb
 	adds r0, #0x88
-	bl sub_080073F0
+	bl Sensor_Register
 	mov r0, sb
 	adds r0, #0xb0
 	movs r1, #0x23
@@ -902,7 +902,7 @@ _080406D0:
 	str r1, [r4, #0x68]
 	adds r0, r4, #0
 	movs r1, #0x3b
-	bl sub_0805CED8
+	bl Player_RecordAction
 	mov r2, sl
 	cmp r2, #0
 	beq _0804075A
@@ -918,7 +918,7 @@ _080406F8:
 	str r1, [r4, #0x68]
 	adds r0, r4, #0
 	movs r1, #0x3b
-	bl sub_0805CED8
+	bl Player_RecordAction
 	mov r0, sl
 	cmp r0, #0
 	beq _0804075A
@@ -1590,7 +1590,7 @@ _08040C60:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08040C8A:
 	pop {r3}
 	mov r8, r3
@@ -2055,7 +2055,7 @@ _08040FDC:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08040FFE:
 	pop {r3}
 	mov r8, r3
@@ -2635,7 +2635,7 @@ _08041424:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804144E:
 	add sp, #8
 	pop {r3, r4, r5}
@@ -3128,7 +3128,7 @@ _080417D0:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08041802:
 	pop {r3, r4}
 	mov r8, r3
@@ -3626,7 +3626,7 @@ _08041B82:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x18
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08041BAC:
 	pop {r3}
 	mov r8, r3
@@ -3906,7 +3906,7 @@ _08041DA6:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x19
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08041DD0:
 	pop {r3}
 	mov r8, r3
@@ -4568,7 +4568,7 @@ _08042262:
 	bl sub_0805D0DC
 	adds r0, r6, #0
 	movs r1, #0x17
-	bl sub_0805CED8
+	bl Player_RecordAction
 _080422A2:
 	pop {r3}
 	mov r8, r3
@@ -4776,7 +4776,7 @@ _0804249C:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _080424B0:
 	pop {r3, r4}
 	mov r8, r3
@@ -5238,7 +5238,7 @@ _08042802:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08042816:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -5492,7 +5492,7 @@ _080429E2:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _080429FE:
 	pop {r3, r4}
 	mov r8, r3
@@ -5827,7 +5827,7 @@ _08042C70:
 	bl sub_0805D0DC
 	adds r0, r6, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08042C84:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -6145,7 +6145,7 @@ _08042EB6:
 	bl sub_0805D0DC
 	adds r0, r6, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08042EF2:
 	add sp, #4
 	pop {r3, r4, r5}
@@ -6351,7 +6351,7 @@ _0804306E:
 	bl sub_0805D0DC
 	adds r0, r6, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804307C:
 	pop {r3}
 	mov r8, r3
@@ -6574,7 +6574,7 @@ _08043206:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08043230:
 	pop {r3}
 	mov r8, r3
@@ -6774,7 +6774,7 @@ _08043386:
 	str r0, [r1]
 	adds r0, r5, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _080433AA:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -6952,7 +6952,7 @@ _080434DE:
 	bl sub_080418C8
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804350E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -7130,7 +7130,7 @@ _08043658:
 _0804365C:
 	adds r0, r7, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08043664:
 	pop {r3}
 	mov r8, r3
@@ -7461,7 +7461,7 @@ _080438CA:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x1a
-	bl sub_0805CED8
+	bl Player_RecordAction
 _080438D6:
 	pop {r3}
 	mov r8, r3
@@ -7996,7 +7996,7 @@ _08043CA8:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x1b
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08043CB4:
 	pop {r3, r4}
 	mov r8, r3
@@ -8279,7 +8279,7 @@ _08043EBA:
 	bl sub_0805D0DC
 	adds r0, r5, #0
 	movs r1, #0x1c
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08043EC6:
 	pop {r3}
 	mov r8, r3
@@ -8480,7 +8480,7 @@ _0804403C:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x1d
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08044048:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -8668,7 +8668,7 @@ _080441A2:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x1e
-	bl sub_0805CED8
+	bl Player_RecordAction
 _080441AE:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -9125,7 +9125,7 @@ _080444EC:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x1f
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08044500:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -9407,7 +9407,7 @@ _08044704:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x21
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08044718:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -9667,7 +9667,7 @@ _080448F8:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x22
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804490C:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -10191,7 +10191,7 @@ _08044CC8:
 	bl sub_0805D0DC
 	adds r0, r5, #0
 	movs r1, #0x20
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08044CDC:
 	pop {r3}
 	mov r8, r3
@@ -10324,7 +10324,7 @@ _08044DBA:
 	str r0, [r1]
 	adds r0, r4, #0
 	movs r1, #0x1f
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08044DDE:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -10879,7 +10879,7 @@ _080451FE:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x23
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804520A:
 	add sp, #4
 	pop {r3, r4, r5}
@@ -11111,7 +11111,7 @@ _080453AE:
 	bl sub_0805D0DC
 	adds r0, r5, #0
 	movs r1, #0x23
-	bl sub_0805CED8
+	bl Player_RecordAction
 _080453C2:
 	pop {r3}
 	mov r8, r3
@@ -11732,22 +11732,22 @@ _080457F0:
 _08045808:
 	adds r0, r5, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08045850
 _08045812:
 	adds r0, r5, #0
 	movs r1, #0x1a
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08045850
 _0804581C:
 	adds r0, r5, #0
 	movs r1, #0x1f
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08045850
 _08045826:
 	adds r0, r5, #0
 	movs r1, #0x23
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08045850
 _08045830:
 	adds r0, r4, #0
@@ -11757,7 +11757,7 @@ _08045830:
 	beq _08045844
 	adds r0, r5, #0
 	movs r1, #0x3a
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08045850
 _08045844:
 	ldr r0, _08045860 @ =0x03000894
@@ -14362,7 +14362,7 @@ _08046B56:
 	bge _08046B86
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r4, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -14455,27 +14455,27 @@ _08046C14:
 _08046C2C:
 	adds r0, r4, #0
 	movs r1, #0x19
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08046C5C
 _08046C36:
 	adds r0, r4, #0
 	movs r1, #0x1b
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08046C5C
 _08046C40:
 	adds r0, r4, #0
 	movs r1, #0x22
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08046C5C
 _08046C4A:
 	adds r0, r4, #0
 	movs r1, #0x23
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08046C5C
 _08046C54:
 	adds r0, r4, #0
 	movs r1, #0x38
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08046C5C:
 	pop {r3}
 	mov r8, r3
@@ -14613,7 +14613,7 @@ _08046D52:
 _08046D60:
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r4, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -14639,7 +14639,7 @@ _08046D60:
 _08046D98:
 	adds r0, r4, #0
 	movs r1, #0x5a
-	bl sub_0805CED8
+	bl Player_RecordAction
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}
@@ -14675,7 +14675,7 @@ _08046DCC:
 	adds r0, r4, #0
 	movs r1, #0x56
 	str r2, [sp]
-	bl sub_0805CED8
+	bl Player_RecordAction
 	adds r1, r5, #0
 	adds r1, #0xb0
 	ldr r0, [r4, #4]
@@ -14871,7 +14871,7 @@ _08046F28:
 _08046F52:
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r4, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -14884,7 +14884,7 @@ _08046F62:
 	beq _08046F84
 	adds r0, r6, #0
 	adds r0, #0x88
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r6, #0
 	adds r0, #0xb0
 	bl CollisionNode_Unregister
@@ -14920,22 +14920,22 @@ _08046FB0:
 _08046FB6:
 	adds r0, r4, #0
 	movs r1, #0x19
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08046FDC
 _08046FC0:
 	adds r0, r4, #0
 	movs r1, #0x1b
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08046FDC
 _08046FCA:
 	adds r0, r4, #0
 	movs r1, #0x22
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _08046FDC
 _08046FD4:
 	adds r0, r4, #0
 	movs r1, #0x57
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08046FDC:
 	add sp, #4
 	pop {r3}
@@ -16654,7 +16654,7 @@ _08047CB0:
 	str r0, [r1]
 	adds r0, r6, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r6, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -16912,7 +16912,7 @@ _08047E9A:
 	str r0, [r6, #0x10]
 	adds r0, r6, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r6, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -16930,7 +16930,7 @@ _08047E9A:
 	bl sub_0805D0DC
 	adds r0, r6, #0
 	movs r1, #0x2d
-	bl sub_0805CED8
+	bl Player_RecordAction
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -16954,7 +16954,7 @@ sub_08047EF4:
 	bne _08047F08
 	adds r0, r4, #0
 	movs r1, #0x58
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08047F08:
 	movs r0, #0
 	str r0, [r5, #0x2c]
@@ -16966,7 +16966,7 @@ _08047F08:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #0x59
-	bl sub_0805CED8
+	bl Player_RecordAction
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -17286,7 +17286,7 @@ _08048190:
 	bl sub_0805C5A4
 	adds r0, r5, #0
 	adds r0, #0xa4
-	bl sub_080073F0
+	bl Sensor_Register
 	adds r0, r5, #0
 	adds r0, #0x8c
 	movs r1, #0xc
@@ -17499,7 +17499,7 @@ _0804834A:
 	bl sub_0805C5A4
 	adds r0, r5, #0
 	adds r0, #0xa4
-	bl sub_080073F0
+	bl Sensor_Register
 	adds r0, r5, #0
 	adds r0, #0x8c
 	movs r1, #8
@@ -18090,7 +18090,7 @@ _080487F6:
 	str r4, [r6, #0x34]
 	adds r0, r5, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -18274,7 +18274,7 @@ _08048962:
 	str r4, [r6, #0x34]
 	adds r0, r5, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -18352,7 +18352,7 @@ _08048A08:
 	str r4, [r5, #0x34]
 	adds r0, r6, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r6, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -18738,7 +18738,7 @@ _08048D14:
 	bl sub_080004B8
 	adds r0, r7, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -18750,7 +18750,7 @@ _08048D14:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x4b
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08048D4A:
 	add sp, #8
 	pop {r3, r4, r5}
@@ -19129,7 +19129,7 @@ _08049024:
 	bl sub_080004B8
 	adds r0, r5, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -19289,7 +19289,7 @@ _0804916C:
 	bl sub_080004B8
 	adds r0, r7, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -19411,7 +19411,7 @@ _0804925A:
 	bl sub_080004B8
 	adds r0, r7, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -19606,7 +19606,7 @@ _080493E8:
 	bl sub_080004B8
 	adds r0, r7, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -19944,7 +19944,7 @@ _08049690:
 	bl sub_080004B8
 	adds r0, r7, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -19997,7 +19997,7 @@ _080496F6:
 _08049704:
 	adds r0, r7, #0
 	movs r1, #0x39
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804970C:
 	adds r2, r6, #0
 	adds r2, #0x52
@@ -20256,7 +20256,7 @@ _080498EC:
 _080498FE:
 	adds r0, r7, #0
 	movs r1, #0x3a
-	bl sub_0805CED8
+	bl Player_RecordAction
 _08049906:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -21499,7 +21499,7 @@ sub_0804A1A4:
 	str r3, [r4, #0x68]
 	adds r0, r4, #0
 	movs r1, #0xb
-	bl sub_0805CED8
+	bl Player_RecordAction
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl CallViaR5
@@ -21536,7 +21536,7 @@ sub_0804A1EC:
 	str r3, [r4, #0x68]
 	adds r0, r4, #0
 	movs r1, #0xc
-	bl sub_0805CED8
+	bl Player_RecordAction
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl CallViaR5
@@ -21789,7 +21789,7 @@ _0804A3E2:
 	str r0, [r4, #0x5c]
 	adds r0, r6, #0
 	movs r1, #9
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A4B0
 	.incbin "baserom_us.gba", 0x4A3EE, 0x2
 _0804A3F0:
@@ -21804,7 +21804,7 @@ _0804A3FC:
 	bne _0804A410
 	adds r0, r6, #0
 	movs r1, #2
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A4B0
 _0804A40C:
 	.word 0x086EE3CC
@@ -21814,7 +21814,7 @@ _0804A410:
 	bne _0804A424
 	adds r0, r6, #0
 	movs r1, #3
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A4B0
 _0804A420:
 	.word 0x086EE33C
@@ -21824,7 +21824,7 @@ _0804A424:
 	bne _0804A438
 	adds r0, r6, #0
 	movs r1, #4
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A4B0
 _0804A434:
 	.word 0x086EE344
@@ -21838,7 +21838,7 @@ _0804A438:
 _0804A444:
 	adds r0, r6, #0
 	movs r1, #6
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A4B0
 	.incbin "baserom_us.gba", 0x4A44E, 0x2
 _0804A450:
@@ -21855,7 +21855,7 @@ _0804A458:
 _0804A464:
 	adds r0, r6, #0
 	movs r1, #8
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A4B0
 	.incbin "baserom_us.gba", 0x4A46E, 0x2
 _0804A470:
@@ -21869,7 +21869,7 @@ _0804A478:
 	bne _0804A490
 	adds r0, r6, #0
 	movs r1, #5
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A4B0
 	.incbin "baserom_us.gba", 0x4A48A, 0x2
 _0804A48C:
@@ -21880,7 +21880,7 @@ _0804A490:
 	bne _0804A4A4
 	adds r0, r6, #0
 	movs r1, #7
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A4B0
 _0804A4A0:
 	.word 0x086EE274
@@ -21889,7 +21889,7 @@ _0804A4A4:
 	str r0, [r4, #0x5c]
 	adds r0, r6, #0
 	movs r1, #9
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804A4B0:
 	ldr r0, [r6, #0x1c]
 	movs r2, #0
@@ -22227,7 +22227,7 @@ _0804A702:
 	bge _0804A73A
 	adds r0, r6, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	bl CollisionNode_Unregister
 _0804A73A:
@@ -22249,14 +22249,14 @@ _0804A73A:
 	bl Hitbox_Init
 	ldr r0, [r4]
 	adds r0, #0xa4
-	bl sub_080073F0
+	bl Sensor_Register
 	ldr r0, [r4]
 	adds r0, #0x8c
 	movs r1, #0xa
 	bl CollisionNode_Register
 	adds r0, r6, #0
 	movs r1, #0xa
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804A77A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -22311,7 +22311,7 @@ _0804A7CE:
 	str r0, [r6, #0x5c]
 	adds r0, r7, #0
 	movs r1, #9
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A878
 	.incbin "baserom_us.gba", 0x4A7DA, 0x2
 _0804A7DC:
@@ -22326,7 +22326,7 @@ _0804A7E8:
 	bne _0804A7FC
 	adds r0, r7, #0
 	movs r1, #2
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A878
 _0804A7F8:
 	.word 0x086EE3CC
@@ -22336,7 +22336,7 @@ _0804A7FC:
 	bne _0804A810
 	adds r0, r7, #0
 	movs r1, #3
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A878
 _0804A80C:
 	.word 0x086EE33C
@@ -22346,7 +22346,7 @@ _0804A810:
 	bne _0804A824
 	adds r0, r7, #0
 	movs r1, #4
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A878
 _0804A820:
 	.word 0x086EE344
@@ -22360,7 +22360,7 @@ _0804A824:
 _0804A830:
 	adds r0, r7, #0
 	movs r1, #6
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A878
 	.incbin "baserom_us.gba", 0x4A83A, 0x2
 _0804A83C:
@@ -22373,7 +22373,7 @@ _0804A844:
 	bne _0804A858
 	adds r0, r7, #0
 	movs r1, #5
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A878
 _0804A854:
 	.word 0x086EE34C
@@ -22383,7 +22383,7 @@ _0804A858:
 	bne _0804A86C
 	adds r0, r7, #0
 	movs r1, #7
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804A878
 _0804A868:
 	.word 0x086EE274
@@ -22392,7 +22392,7 @@ _0804A86C:
 	str r0, [r6, #0x5c]
 	adds r0, r7, #0
 	movs r1, #9
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804A878:
 	ldr r0, [r7, #0x1c]
 	movs r1, #0
@@ -22488,7 +22488,7 @@ _0804A930:
 	str r0, [r1]
 	adds r0, r7, #0
 	movs r1, #0xa
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804A93C:
 	pop {r3}
 	mov r8, r3
@@ -22959,7 +22959,7 @@ sub_0804AC80:
 	strh r2, [r0]
 	adds r0, r4, #0
 	movs r1, #0x14
-	bl sub_0805CED8
+	bl Player_RecordAction
 	adds r1, r5, #0
 	adds r1, #0xac
 	movs r0, #1
@@ -23093,7 +23093,7 @@ _0804ADA4:
 _0804ADA8:
 	adds r0, r4, #0
 	movs r1, #0x15
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804ADB0:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -23116,7 +23116,7 @@ sub_0804ADBC:
 	str r4, [r0, #0x20]
 	adds r0, r6, #0
 	movs r1, #0x12
-	bl sub_0805CED8
+	bl Player_RecordAction
 	adds r1, r5, #0
 	adds r1, #0xb0
 	ldr r0, [r6, #4]
@@ -23299,7 +23299,7 @@ _0804AF24:
 	bl Hitbox_Init
 	ldr r0, [r4]
 	adds r0, #0xa4
-	bl sub_080073F0
+	bl Sensor_Register
 	ldr r0, [r4]
 	adds r0, #0x8c
 	movs r1, #0xb
@@ -23309,7 +23309,7 @@ _0804AF24:
 	bl sub_08062674
 	adds r0, r6, #0
 	movs r1, #0x13
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804AF5E:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -23461,7 +23461,7 @@ _0804B04E:
 _0804B064:
 	adds r0, r6, #0
 	movs r1, #0xd
-	bl sub_0805CED8
+	bl Player_RecordAction
 	ldr r0, [r5, #0x2c]
 	movs r1, #0xc0
 	lsls r1, r1, #1
@@ -24042,7 +24042,7 @@ _0804B4A4:
 	str r0, [r1]
 	adds r0, r6, #0
 	movs r1, #0xe
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804B4B4:
 	pop {r3, r4}
 	mov r8, r3
@@ -24074,7 +24074,7 @@ sub_0804B4C0:
 _0804B4E6:
 	adds r0, r5, #0
 	movs r1, #0x10
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804B4EE:
 	adds r0, r4, #0
 	adds r0, #0x52
@@ -24185,7 +24185,7 @@ _0804B5B0:
 	bl Hitbox_Init
 	adds r0, r5, #0
 	movs r1, #0x11
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804B5C6:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -24376,7 +24376,7 @@ _0804B720:
 _0804B730:
 	adds r0, r7, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -24800,7 +24800,7 @@ _0804BA66:
 _0804BA6E:
 	adds r0, r5, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -24922,7 +24922,7 @@ _0804BB48:
 _0804BB62:
 	adds r0, r5, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -24941,7 +24941,7 @@ _0804BB62:
 _0804BB8A:
 	adds r0, r5, #0
 	movs r1, #0x40
-	bl sub_0805CED8
+	bl Player_RecordAction
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -24985,7 +24985,7 @@ _0804BBBC:
 _0804BBDC:
 	adds r0, r5, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -25004,7 +25004,7 @@ _0804BBDC:
 _0804BC04:
 	adds r0, r5, #0
 	movs r1, #0x40
-	bl sub_0805CED8
+	bl Player_RecordAction
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -25031,7 +25031,7 @@ _0804BC2E:
 	bne _0804BD10
 	adds r0, r4, #0
 	movs r1, #0x49
-	bl sub_0805CED8
+	bl Player_RecordAction
 	adds r1, r6, #0
 	adds r1, #0xb0
 	ldr r0, [r4, #4]
@@ -25190,7 +25190,7 @@ _0804BD6C:
 	bl sub_0804BAA4
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r4, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -25202,7 +25202,7 @@ _0804BD6C:
 	beq _0804BDA6
 	adds r0, r5, #0
 	adds r0, #0x88
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0xb0
 	bl CollisionNode_Unregister
@@ -25240,27 +25240,27 @@ _0804BDD0:
 _0804BDE8:
 	adds r0, r4, #0
 	movs r1, #0x19
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804BE18
 _0804BDF2:
 	adds r0, r4, #0
 	movs r1, #0x1b
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804BE18
 _0804BDFC:
 	adds r0, r4, #0
 	movs r1, #0x22
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804BE18
 _0804BE06:
 	adds r0, r4, #0
 	movs r1, #0x23
-	bl sub_0805CED8
+	bl Player_RecordAction
 	b _0804BE18
 _0804BE10:
 	adds r0, r4, #0
 	movs r1, #0x4a
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804BE18:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -25499,7 +25499,7 @@ _0804BFD4:
 	add r2, sb
 	mov r8, r2
 	mov r0, r8
-	bl sub_080074A4
+	bl Sensor_Unregister
 	mov r7, sb
 	adds r7, #0x8c
 	adds r0, r7, #0
@@ -25514,7 +25514,7 @@ _0804BFD4:
 	cmp r0, #0
 	beq _0804C008
 	mov r0, r8
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	bl CollisionNode_Unregister
 _0804C008:
@@ -25560,7 +25560,7 @@ _0804C048:
 	bl sub_0805D0DC
 	mov r0, sb
 	movs r1, #0x27
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804C060:
 	add sp, #8
 	pop {r3, r4, r5}
@@ -25730,7 +25730,7 @@ _0804C19C:
 	movs r0, #0xa4
 	adds r0, r0, r7
 	mov sb, r0
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r6, r7, #0
 	adds r6, #0x8c
 	adds r0, r6, #0
@@ -25745,7 +25745,7 @@ _0804C19C:
 	cmp r0, #0
 	beq _0804C1CE
 	mov r0, sb
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r6, #0
 	bl CollisionNode_Unregister
 _0804C1CE:
@@ -25791,7 +25791,7 @@ _0804C20E:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x29
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804C226:
 	add sp, #4
 	pop {r3, r4, r5}
@@ -26138,7 +26138,7 @@ _0804C4C0:
 	mov r7, r8
 	adds r7, #0xa4
 	adds r0, r7, #0
-	bl sub_080074A4
+	bl Sensor_Unregister
 	mov r6, r8
 	adds r6, #0x8c
 	adds r0, r6, #0
@@ -26156,7 +26156,7 @@ _0804C4C0:
 	cmp r0, #0
 	beq _0804C4F8
 	adds r0, r7, #0
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r6, #0
 	bl CollisionNode_Unregister
 _0804C4F8:
@@ -26183,7 +26183,7 @@ _0804C512:
 	bl sub_0805D0DC
 	mov r0, r8
 	movs r1, #0x2b
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804C52A:
 	pop {r3, r4}
 	mov r8, r3
@@ -26348,7 +26348,7 @@ _0804C670:
 _0804C674:
 	adds r0, r5, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -26364,7 +26364,7 @@ _0804C674:
 	bl sub_0805D0DC
 	adds r0, r5, #0
 	movs r1, #0x2c
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804C6A2:
 	pop {r3}
 	mov r8, r3
@@ -26416,7 +26416,7 @@ _0804C6EE:
 	bl sub_0805D0DC
 	adds r0, r5, #0
 	movs r1, #0x28
-	bl sub_0805CED8
+	bl Player_RecordAction
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -26639,7 +26639,7 @@ _0804C894:
 _0804C898:
 	adds r0, r7, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -26657,7 +26657,7 @@ _0804C898:
 	beq _0804C8D0
 	mov r0, r8
 	adds r0, #0x88
-	bl sub_080074A4
+	bl Sensor_Unregister
 	mov r0, r8
 	adds r0, #0xb0
 	bl CollisionNode_Unregister
@@ -26703,7 +26703,7 @@ _0804C90E:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x26
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804C926:
 	add sp, #4
 	pop {r3}
@@ -26897,7 +26897,7 @@ _0804CA70:
 	beq _0804CA98
 	adds r0, r7, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r7, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -26947,7 +26947,7 @@ _0804CAD6:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x2a
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804CAF6:
 	add sp, #4
 	pop {r3}
@@ -27022,7 +27022,7 @@ _0804CB78:
 	str r0, [r1, #0x20]
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080073F0
+	bl Sensor_Register
 	adds r0, r4, #0
 	adds r0, #0x8c
 	movs r1, #0x24
@@ -27039,13 +27039,13 @@ _0804CB9C:
 	str r0, [r1, #0x20]
 	adds r0, r6, #0
 	adds r0, #0x88
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r6, #0
 	adds r0, #0xb0
 	bl CollisionNode_Unregister
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080073F0
+	bl Sensor_Register
 	adds r0, r4, #0
 	adds r0, #0x8c
 	movs r1, #0x25
@@ -27062,7 +27062,7 @@ _0804CBD0:
 	str r0, [r1, #0x20]
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080073F0
+	bl Sensor_Register
 	adds r0, r4, #0
 	adds r0, #0x8c
 	movs r1, #0x27
@@ -27083,7 +27083,7 @@ _0804CBF4:
 	str r1, [r0, #0x20]
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080073F0
+	bl Sensor_Register
 	adds r0, r4, #0
 	adds r0, #0x8c
 	movs r1, #0x28
@@ -27102,7 +27102,7 @@ _0804CC24:
 _0804CC2C:
 	adds r0, r4, #0
 	movs r1, #0x2e
-	bl sub_0805CED8
+	bl Player_RecordAction
 	ldr r0, [r4, #0x10]
 	movs r1, #0x41
 	rsbs r1, r1, #0
@@ -27492,7 +27492,7 @@ _0804CF52:
 	adds r7, r4, #0
 	adds r7, #0xa4
 	adds r0, r7, #0
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r6, r4, #0
 	adds r6, #0x8c
 	adds r0, r6, #0
@@ -27510,7 +27510,7 @@ _0804CF52:
 	cmp r0, #0
 	beq _0804CF8A
 	adds r0, r7, #0
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r6, #0
 	bl CollisionNode_Unregister
 _0804CF8A:
@@ -27591,7 +27591,7 @@ _0804D01C:
 _0804D022:
 	adds r0, r4, #0
 	movs r1, #0x2f
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804D02A:
 	pop {r3}
 	mov r8, r3
@@ -27668,7 +27668,7 @@ sub_0804D09C:
 	str r1, [r0, #0x20]
 	adds r0, r5, #0
 	movs r1, #0x50
-	bl sub_0805CED8
+	bl Player_RecordAction
 	adds r2, r6, #0
 	adds r2, #0x50
 	ldrh r1, [r2]
@@ -28203,7 +28203,7 @@ _0804D486:
 	bl sub_08000504
 	adds r0, r5, #0
 	movs r1, #0x51
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804D4BE:
 	pop {r3}
 	mov r8, r3
@@ -28294,7 +28294,7 @@ sub_0804D538:
 	str r1, [r0, #0x20]
 	adds r0, r6, #0
 	movs r1, #0x54
-	bl sub_0805CED8
+	bl Player_RecordAction
 	movs r1, #0xc1
 	lsls r1, r1, #2
 	adds r0, r5, r1
@@ -28641,7 +28641,7 @@ _0804D7CE:
 	strh r0, [r1, #0xe]
 	adds r0, r6, #0
 	movs r1, #0x55
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804D806:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -28837,7 +28837,7 @@ sub_0804D938:
 	str r1, [r0, #0x20]
 	adds r0, r6, #0
 	movs r1, #0x52
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804D954:
 	ldr r0, [r6, #0x68]
 	cmp r0, #0
@@ -28950,7 +28950,7 @@ _0804D9FC:
 	str r1, [r6, #4]
 	adds r0, r6, #0
 	movs r1, #0x53
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804DA42:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -29058,7 +29058,7 @@ sub_0804DACC:
 	str r0, [r6]
 	adds r0, r6, #0
 	movs r1, #0x24
-	bl sub_0805CED8
+	bl Player_RecordAction
 	str r5, [r4, #0x2c]
 	str r5, [r4, #0x30]
 _0804DB00:
@@ -29339,7 +29339,7 @@ _0804DCEE:
 	str r0, [r1]
 	adds r0, r6, #0
 	movs r1, #0x25
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804DD10:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -29434,7 +29434,7 @@ _0804DDC4:
 _0804DDD0:
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl sub_080074A4
+	bl Sensor_Unregister
 	adds r0, r4, #0
 	adds r0, #0x8c
 	bl CollisionNode_Unregister
@@ -29447,7 +29447,7 @@ _0804DDD0:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #0x3d
-	bl sub_0805CED8
+	bl Player_RecordAction
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -29500,7 +29500,7 @@ _0804DE48:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #0x3e
-	bl sub_0805CED8
+	bl Player_RecordAction
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -29951,7 +29951,7 @@ _0804E1A4:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804E1CE:
 	pop {r3}
 	mov r8, r3
@@ -30372,7 +30372,7 @@ _0804E4C0:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804E4E2:
 	pop {r3}
 	mov r8, r3
@@ -30952,7 +30952,7 @@ _0804E908:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804E932:
 	add sp, #8
 	pop {r3, r4, r5}
@@ -31445,7 +31445,7 @@ _0804ECB4:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804ECE6:
 	pop {r3, r4}
 	mov r8, r3
@@ -31750,7 +31750,7 @@ _0804EF0A:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x18
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804EF34:
 	pop {r3}
 	mov r8, r3
@@ -32030,7 +32030,7 @@ _0804F12E:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x19
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804F158:
 	pop {r3}
 	mov r8, r3
@@ -32558,7 +32558,7 @@ _0804F4FA:
 	bl sub_0805D0DC
 	adds r0, r6, #0
 	movs r1, #0x17
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804F53A:
 	pop {r3}
 	mov r8, r3
@@ -32765,7 +32765,7 @@ _0804F6B8:
 	bl sub_0805D0DC
 	adds r0, r7, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804F6CC:
 	pop {r3, r4}
 	mov r8, r3
@@ -33202,7 +33202,7 @@ _0804F9F6:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804FA0A:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -33456,7 +33456,7 @@ _0804FBD6:
 	bl sub_0805D0DC
 	adds r0, r4, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804FBF2:
 	pop {r3, r4}
 	mov r8, r3
@@ -33817,7 +33817,7 @@ _0804FE94:
 	bl sub_0805D0DC
 	adds r0, r6, #0
 	movs r1, #0x16
-	bl sub_0805CED8
+	bl Player_RecordAction
 _0804FEA8:
 	pop {r3, r4, r5}
 	mov r8, r3

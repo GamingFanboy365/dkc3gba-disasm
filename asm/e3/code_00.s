@@ -252,17 +252,17 @@ _08000378:
 	movs r1, #0x2c
 	movs r2, #0x36
 	movs r3, #0
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	adds r0, r5, #0
 	movs r1, #0x50
 	movs r2, #0x4a
 	movs r3, #0
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	adds r0, r4, #0
 	movs r1, #0x5c
 	movs r2, #0x54
 	movs r3, #0
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	ldr r0, _080003DC @ =gKeysNew
 	ldrh r0, [r0]
 	cmp r0, #0
@@ -2154,14 +2154,14 @@ _08001134:
 	bne _08001150
 	movs r1, #0x20
 	ldrsh r0, [r5, r1]
-	bl sub_08009BE8
+	bl Sprite_CreateDefault
 	b _0800115C
 _08001150:
 	movs r2, #0x20
 	ldrsh r0, [r5, r2]
 	movs r3, #0x1a
 	ldrsh r1, [r5, r3]
-	bl sub_08009CC4
+	bl Sprite_Create
 _0800115C:
 	str r0, [r5, #0x1c]
 	ldr r0, [r5, #0x1c]
@@ -2181,7 +2181,7 @@ _08001164:
 	ldr r0, [r5, #0x1c]
 	ldrb r1, [r5]
 	ldrb r2, [r5, #1]
-	bl sub_0800C178
+	bl Sprite_SetOrder
 	ldr r0, [r5, #0x1c]
 	ldrb r1, [r5, #2]
 	movs r6, #0x22
@@ -2191,7 +2191,7 @@ _08001164:
 	ldrb r3, [r5, #0x14]
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	b _080011B4
 _080011A0:
 	movs r0, #0
@@ -12013,7 +12013,7 @@ ActorSystem_Reset:
 	str r1, [r0]
 	ldr r0, _08006BC0 @ =0x030004A0
 	strh r1, [r0]
-	bl sub_08007028
+	bl Collision_Reset
 	pop {r0}
 	bx r0
 _08006BB8:
@@ -12104,7 +12104,7 @@ _08006C4E:
 	cmp r4, #0
 	bne _08006C3C
 _08006C54:
-	bl sub_08007098
+	bl Collision_UpdateAll
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -12341,7 +12341,7 @@ _08006E0E:
 	adds r2, r2, r4
 	movs r3, #4
 	ldrsh r2, [r2, r3]
-	bl sub_0800C9C8
+	bl AnimChannel_InitAppend
 	movs r0, #1
 	str r0, [r5, #8]
 	movs r0, #0xff
@@ -12430,7 +12430,7 @@ _08006EC2:
 	ldr r0, _08006EF8 @ =0x0000FFFF
 	strh r0, [r1, #0x1a]
 	adds r0, r4, #0
-	bl sub_080074BC
+	bl Collision_RemoveActor
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r4, #0xc]
@@ -12636,19 +12636,19 @@ _08007010:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08007028
-sub_08007028:
+	thumb_func_start Collision_Reset
+Collision_Reset:
 	push {r4, lr}
 	ldr r0, _0800707C @ =0x03000EE0
 	movs r1, #0
 	str r1, [r0]
 	ldr r0, _08007080 @ =gCollisionList
 	str r1, [r0]
-	ldr r0, _08007084 @ =0x03000EF4
+	ldr r0, _08007084 @ =gCollisionSensors
 	str r1, [r0]
 	ldr r0, _08007088 @ =0x03000EE8
 	str r1, [r0]
-	ldr r0, _0800708C @ =0x03000EF0
+	ldr r0, _0800708C @ =gCollisionHitCount
 	str r1, [r0]
 	movs r4, #0xa8
 	lsls r4, r4, #1
@@ -12657,7 +12657,7 @@ sub_08007028:
 	movs r1, #0xc
 	bl AllocA
 	adds r1, r0, #0
-	ldr r0, _08007090 @ =0x03000EE4
+	ldr r0, _08007090 @ =gCollisionHits
 	str r1, [r0]
 	ldr r0, _08007094 @ =0x03000EF8
 	adds r4, r1, r4
@@ -12685,18 +12685,18 @@ _0800707C:
 _08007080:
 	.word gCollisionList
 _08007084:
-	.word 0x03000EF4
+	.word gCollisionSensors
 _08007088:
 	.word 0x03000EE8
 _0800708C:
-	.word 0x03000EF0
+	.word gCollisionHitCount
 _08007090:
-	.word 0x03000EE4
+	.word gCollisionHits
 _08007094:
 	.word 0x03000EF8
 
-	thumb_func_start sub_08007098
-sub_08007098:
+	thumb_func_start Collision_UpdateAll
+Collision_UpdateAll:
 	push {r4, lr}
 	ldr r0, _08007108 @ =gCollisionList
 	ldr r4, [r0]
@@ -12734,7 +12734,7 @@ _080070D4:
 	cmp r4, #0
 	bne _080070C2
 _080070DA:
-	ldr r0, _08007110 @ =0x03000EF4
+	ldr r0, _08007110 @ =gCollisionSensors
 	ldr r4, [r0]
 	cmp r4, #0
 	beq _080070FE
@@ -12754,7 +12754,7 @@ _080070F4:
 	cmp r4, #0
 	bne _080070E2
 _080070FE:
-	bl sub_08007114
+	bl Collision_TestAll
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -12763,14 +12763,14 @@ _08007108:
 _0800710C:
 	.word 0x03000EE0
 _08007110:
-	.word 0x03000EF4
+	.word gCollisionSensors
 
-	thumb_func_start sub_08007114
-sub_08007114:
+	thumb_func_start Collision_TestAll
+Collision_TestAll:
 	push {r4, r5, r6, lr}
-	ldr r0, _080071B8 @ =0x03000EE4
+	ldr r0, _080071B8 @ =gCollisionHits
 	ldr r6, [r0]
-	ldr r1, _080071BC @ =0x03000EF0
+	ldr r1, _080071BC @ =gCollisionHitCount
 	movs r0, #0
 	str r0, [r1]
 	str r0, [r6, #0x18]
@@ -12779,7 +12779,7 @@ sub_08007114:
 	cmp r5, #0
 	beq _080071B2
 _0800712A:
-	ldr r0, _080071C4 @ =0x03000EF4
+	ldr r0, _080071C4 @ =gCollisionSensors
 	ldr r4, [r0]
 	cmp r4, #0
 	beq _08007194
@@ -12823,7 +12823,7 @@ _08007154:
 	bl sub_0800771C
 	cmp r0, #0
 	beq _0800718E
-	ldr r0, _080071BC @ =0x03000EF0
+	ldr r0, _080071BC @ =gCollisionHitCount
 	ldr r1, [r0]
 	adds r1, #1
 	str r1, [r0]
@@ -12841,7 +12841,7 @@ _08007194:
 	bne _080071AC
 	ldr r0, _080071C0 @ =gCollisionList
 	adds r1, r5, #0
-	bl sub_08007278
+	bl List_Remove
 	ldr r1, _080071C8 @ =0x03000EE8
 	ldr r0, [r1]
 	subs r0, #1
@@ -12855,13 +12855,13 @@ _080071B2:
 	pop {r0}
 	bx r0
 _080071B8:
-	.word 0x03000EE4
+	.word gCollisionHits
 _080071BC:
-	.word 0x03000EF0
+	.word gCollisionHitCount
 _080071C0:
 	.word gCollisionList
 _080071C4:
-	.word 0x03000EF4
+	.word gCollisionSensors
 _080071C8:
 	.word 0x03000EE8
 
@@ -12960,8 +12960,8 @@ _0800726E:
 	bx r0
 	.incbin "baserom_e3.gba", 0x7276, 0x2
 
-	thumb_func_start sub_08007278
-sub_08007278:
+	thumb_func_start List_Remove
+List_Remove:
 	push {lr}
 	ldr r2, [r0]
 	cmp r2, r1
@@ -13042,8 +13042,8 @@ CollisionNode_Init:
 	bx lr
 	.incbin "baserom_e3.gba", 0x7376, 0x2
 
-	thumb_func_start sub_08007378
-sub_08007378:
+	thumb_func_start Sensor_Init
+Sensor_Init:
 	str r2, [r1, #0xc]
 	str r0, [r1, #8]
 	bx lr
@@ -13089,8 +13089,8 @@ _080073B6:
 _080073BC:
 	.word gCollisionList
 
-	thumb_func_start sub_080073C0
-sub_080073C0:
+	thumb_func_start Sensor_Register
+Sensor_Register:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -13098,7 +13098,7 @@ sub_080073C0:
 	orrs r0, r1
 	cmp r0, #0
 	blt _080073E4
-	ldr r0, _080073EC @ =0x03000EF4
+	ldr r0, _080073EC @ =gCollisionSensors
 	adds r1, r4, #0
 	bl List_PushFront
 	ldr r0, [r4, #0xc]
@@ -13113,7 +13113,7 @@ _080073E4:
 	bx r0
 	.incbin "baserom_e3.gba", 0x73EA, 0x2
 _080073EC:
-	.word 0x03000EF4
+	.word gCollisionSensors
 
 	thumb_func_start sub_080073F0
 sub_080073F0:
@@ -13152,10 +13152,10 @@ CollisionNode_Unregister:
 	orrs r0, r1
 	cmp r0, #0
 	bge _08007462
-	ldr r0, _08007468 @ =0x03000EE4
+	ldr r0, _08007468 @ =gCollisionHits
 	ldr r1, [r0]
 	movs r2, #0
-	ldr r5, _0800746C @ =0x03000EF0
+	ldr r5, _0800746C @ =gCollisionHitCount
 	ldr r0, [r5]
 	ldr r6, _08007470 @ =gCollisionList
 	cmp r2, r0
@@ -13177,20 +13177,20 @@ _08007450:
 _0800745A:
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_08007278
+	bl List_Remove
 _08007462:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 _08007468:
-	.word 0x03000EE4
+	.word gCollisionHits
 _0800746C:
-	.word 0x03000EF0
+	.word gCollisionHitCount
 _08007470:
 	.word gCollisionList
 
-	thumb_func_start sub_08007474
-sub_08007474:
+	thumb_func_start Sensor_Unregister
+Sensor_Unregister:
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0
@@ -13200,15 +13200,15 @@ sub_08007474:
 	orrs r0, r1
 	cmp r0, #0
 	bge _0800748E
-	ldr r0, _08007494 @ =0x03000EF4
+	ldr r0, _08007494 @ =gCollisionSensors
 	adds r1, r2, #0
-	bl sub_08007278
+	bl List_Remove
 _0800748E:
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x7492, 0x2
 _08007494:
-	.word 0x03000EF4
+	.word gCollisionSensors
 
 	thumb_func_start sub_08007498
 sub_08007498:
@@ -13223,7 +13223,7 @@ sub_08007498:
 	bge _080074B2
 	ldr r0, _080074B8 @ =0x03000EE0
 	adds r1, r2, #0
-	bl sub_08007278
+	bl List_Remove
 _080074B2:
 	pop {r0}
 	bx r0
@@ -13231,8 +13231,8 @@ _080074B2:
 _080074B8:
 	.word 0x03000EE0
 
-	thumb_func_start sub_080074BC
-sub_080074BC:
+	thumb_func_start Collision_RemoveActor
+Collision_RemoveActor:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _08007540 @ =gCollisionList
@@ -13267,7 +13267,7 @@ _080074F2:
 	cmp r1, #0
 	bne _080074E4
 _080074F8:
-	ldr r0, _08007548 @ =0x03000EF4
+	ldr r0, _08007548 @ =gCollisionSensors
 	ldr r1, [r0]
 	cmp r1, #0
 	beq _08007514
@@ -13277,16 +13277,16 @@ _08007500:
 	cmp r0, r5
 	bne _0800750E
 	adds r0, r1, #0
-	bl sub_08007474
+	bl Sensor_Unregister
 _0800750E:
 	adds r1, r4, #0
 	cmp r1, #0
 	bne _08007500
 _08007514:
-	ldr r0, _0800754C @ =0x03000EE4
+	ldr r0, _0800754C @ =gCollisionHits
 	ldr r1, [r0]
 	movs r2, #0
-	ldr r4, _08007550 @ =0x03000EF0
+	ldr r4, _08007550 @ =gCollisionHitCount
 	ldr r0, [r4]
 	cmp r2, r0
 	bge _0800753A
@@ -13313,11 +13313,11 @@ _08007540:
 _08007544:
 	.word 0x03000EE0
 _08007548:
-	.word 0x03000EF4
+	.word gCollisionSensors
 _0800754C:
-	.word 0x03000EE4
+	.word gCollisionHits
 _08007550:
-	.word 0x03000EF0
+	.word gCollisionHitCount
 
 	thumb_func_start sub_08007554
 sub_08007554:
@@ -13593,7 +13593,7 @@ sub_0800771C:
 	ldr r0, [r4, #0x10]
 	cmp r1, r0
 	blt _0800774E
-	ldr r0, _08007754 @ =0x03000EF0
+	ldr r0, _08007754 @ =gCollisionHitCount
 	ldr r0, [r0]
 	cmp r0, #0xb
 	ble _08007758
@@ -13602,7 +13602,7 @@ _0800774E:
 	b _080077EA
 	.incbin "baserom_e3.gba", 0x7752, 0x2
 _08007754:
-	.word 0x03000EF0
+	.word gCollisionHitCount
 _08007758:
 	ldr r0, [r5, #0x10]
 	str r0, [r2, #0x14]
@@ -16050,7 +16050,7 @@ sub_08008B8C:
 	bgt _08008BD2
 _08008BA6:
 	adds r0, r6, #0
-	bl sub_08009BE8
+	bl Sprite_CreateDefault
 	lsls r1, r4, #2
 	adds r2, r5, #0
 	adds r2, #8
@@ -16065,7 +16065,7 @@ _08008BA6:
 	ldr r0, [r2]
 	ldr r1, [sp, #0x18]
 	adds r2, r7, #0
-	bl sub_0800C178
+	bl Sprite_SetOrder
 	adds r4, #1
 	cmp r4, #4
 	ble _08008BA6
@@ -16131,14 +16131,14 @@ _08008C2A:
 	adds r1, r6, #0
 	mov r2, r8
 	mov r3, sl
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	b _08008C54
 _08008C48:
 	ldr r0, [r4]
 	adds r1, r6, #0
 	mov r2, r8
 	movs r3, #0x40
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 _08008C54:
 	ldrb r0, [r7, #6]
 	adds r6, r6, r0
@@ -16215,7 +16215,7 @@ _08008CF8:
 	bge _08008D30
 _08008D06:
 	mov r0, r8
-	bl sub_08009BE8
+	bl Sprite_CreateDefault
 	lsls r1, r5, #2
 	adds r4, r7, #0
 	adds r4, #0xc
@@ -16223,12 +16223,12 @@ _08008D06:
 	str r0, [r4]
 	mov r1, sl
 	mov r2, sb
-	bl sub_0800C178
+	bl Sprite_SetOrder
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	adds r5, #1
 	cmp r5, r6
 	blt _08008D06
@@ -16395,7 +16395,7 @@ _08008E52:
 	ldr r1, [sp, #0x24]
 	ldr r2, [sp, #0x28]
 	ldr r3, [sp, #0x4c]
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	mov r2, r8
 	movs r3, #8
 	ldrsh r0, [r2, r3]
@@ -17944,7 +17944,7 @@ sub_08009A04:
 	movs r1, #4
 	bl AllocA
 	str r0, [r4]
-	ldr r1, _08009AE0 @ =0x030010AC
+	ldr r1, _08009AE0 @ =gSpriteList
 	movs r0, #0
 	str r0, [r1]
 	movs r2, #0
@@ -18036,7 +18036,7 @@ _08009AD8:
 _08009ADC:
 	.word 0x0300042C
 _08009AE0:
-	.word 0x030010AC
+	.word gSpriteList
 _08009AE4:
 	.word 0x03000018
 _08009AE8:
@@ -18067,7 +18067,7 @@ _08009B14:
 	thumb_func_start sub_08009B18
 sub_08009B18:
 	push {r4, r5, r6, lr}
-	ldr r1, _08009B4C @ =0x030010A4
+	ldr r1, _08009B4C @ =gFreeSprites
 	movs r0, #0
 	str r0, [r1]
 	ldr r0, _08009B50 @ =0x0300042C
@@ -18094,7 +18094,7 @@ _08009B44:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9B4A, 0x2
 _08009B4C:
-	.word 0x030010A4
+	.word gFreeSprites
 _08009B50:
 	.word 0x0300042C
 _08009B54:
@@ -18102,20 +18102,20 @@ _08009B54:
 
 	thumb_func_start sub_08009B58
 sub_08009B58:
-	ldr r2, _08009B64 @ =0x030010A4
+	ldr r2, _08009B64 @ =gFreeSprites
 	ldr r1, [r2]
 	str r1, [r0, #0x30]
 	str r0, [r2]
 	bx lr
 	.incbin "baserom_e3.gba", 0x9B62, 0x2
 _08009B64:
-	.word 0x030010A4
+	.word gFreeSprites
 	.incbin "baserom_e3.gba", 0x9B68, 0x20
 
-	thumb_func_start sub_08009B88
-sub_08009B88:
+	thumb_func_start Sprite_AllocFromPool
+Sprite_AllocFromPool:
 	push {lr}
-	ldr r2, _08009B98 @ =0x030010A4
+	ldr r2, _08009B98 @ =gFreeSprites
 	ldr r1, [r2]
 	cmp r1, #0
 	bne _08009B9C
@@ -18123,7 +18123,7 @@ sub_08009B88:
 	b _08009BA2
 	.incbin "baserom_e3.gba", 0x9B96, 0x2
 _08009B98:
-	.word 0x030010A4
+	.word gFreeSprites
 _08009B9C:
 	ldr r0, [r1, #0x30]
 	str r0, [r2]
@@ -18168,12 +18168,12 @@ _08009BE0:
 _08009BE4:
 	.word 0x03000380
 
-	thumb_func_start sub_08009BE8
-sub_08009BE8:
+	thumb_func_start Sprite_CreateDefault
+Sprite_CreateDefault:
 	push {lr}
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_08009CC4
+	bl Sprite_Create
 	pop {r1}
 	bx r1
 	.incbin "baserom_e3.gba", 0x9BF6, 0x2
@@ -18185,7 +18185,7 @@ sub_08009BF8:
 	push {r7}
 	sub sp, #4
 	adds r5, r0, #0
-	bl sub_08009B88
+	bl Sprite_AllocFromPool
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08009CB4
@@ -18282,8 +18282,8 @@ _08009CB6:
 	bx r1
 	.incbin "baserom_e3.gba", 0x9CC2, 0x2
 
-	thumb_func_start sub_08009CC4
-sub_08009CC4:
+	thumb_func_start Sprite_Create
+Sprite_Create:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -18291,7 +18291,7 @@ sub_08009CC4:
 	adds r6, r1, #0
 	bl GetAnimBank
 	adds r5, r0, #0
-	bl sub_08009B88
+	bl Sprite_AllocFromPool
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08009CE2
@@ -18480,7 +18480,7 @@ _08009E3C:
 sub_08009E40:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08009B88
+	bl Sprite_AllocFromPool
 	adds r3, r0, #0
 	cmp r3, #0
 	beq _08009EA4
@@ -18558,8 +18558,8 @@ AnimBank_GetAnimCount:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08009ED4
-sub_08009ED4:
+	thumb_func_start Sprite_SetPosition
+Sprite_SetPosition:
 	push {r4, lr}
 	adds r4, r0, #0
 	str r1, [r4, #4]
@@ -18599,13 +18599,13 @@ _08009F14:
 _08009F18:
 	.word 0xFFFFFF00
 
-	thumb_func_start sub_08009F1C
-sub_08009F1C:
+	thumb_func_start SpriteList_InsertSorted
+SpriteList_InsertSorted:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	lsls r1, r1, #0x10
 	lsrs r3, r1, #0x10
-	ldr r0, _08009F34 @ =0x030010AC
+	ldr r0, _08009F34 @ =gSpriteList
 	ldr r2, [r0]
 	cmp r2, #0
 	bne _08009F38
@@ -18614,7 +18614,7 @@ sub_08009F1C:
 	str r4, [r0]
 	b _08009FB6
 _08009F34:
-	.word 0x030010AC
+	.word gSpriteList
 _08009F38:
 	ldr r1, [r4, #0x2c]
 	cmp r1, #0
@@ -18697,7 +18697,7 @@ _08009FCA:
 	ldr r0, [r1, #0x2c]
 	str r0, [r2, #0x2c]
 _08009FD4:
-	ldr r2, _08009FEC @ =0x030010AC
+	ldr r2, _08009FEC @ =gSpriteList
 	ldr r0, [r2]
 	cmp r0, r1
 	bne _08009FE0
@@ -18711,7 +18711,7 @@ _08009FE0:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9FEA, 0x2
 _08009FEC:
-	.word 0x030010AC
+	.word gSpriteList
 
 	thumb_func_start sub_08009FF0
 sub_08009FF0:
@@ -18751,7 +18751,7 @@ sub_0800A024:
 	adds r3, r0, #0
 	adds r0, #0x20
 	ldrb r4, [r0]
-	ldr r5, _0800A040 @ =0x030010AC
+	ldr r5, _0800A040 @ =gSpriteList
 _0800A02E:
 	ldr r2, [r1, #0x2c]
 	cmp r2, #0
@@ -18763,7 +18763,7 @@ _0800A02E:
 	b _0800A05C
 	.incbin "baserom_e3.gba", 0xA03E, 0x2
 _0800A040:
-	.word 0x030010AC
+	.word gSpriteList
 _0800A044:
 	adds r1, r2, #0
 	adds r0, r2, #0
@@ -20993,7 +20993,7 @@ sub_0800B0E4:
 	adds r1, r3, #0
 	orrs r0, r1
 	strh r0, [r2]
-	ldr r0, _0800B1AC @ =0x030010AC
+	ldr r0, _0800B1AC @ =gSpriteList
 	ldr r4, [r0]
 	cmp r4, #0
 	bne _0800B10A
@@ -21087,7 +21087,7 @@ _0800B198:
 	bl sub_0800B4F0
 	b _0800B440
 _0800B1AC:
-	.word 0x030010AC
+	.word gSpriteList
 _0800B1B0:
 	.word 0x01000100
 _0800B1B4:
@@ -23162,8 +23162,8 @@ _0800C164:
 _0800C174:
 	.word 0x0300075C
 
-	thumb_func_start sub_0800C178
-sub_0800C178:
+	thumb_func_start Sprite_SetOrder
+Sprite_SetOrder:
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -23188,7 +23188,7 @@ _0800C198:
 	beq _0800C1AA
 	strb r4, [r0]
 	adds r0, r3, #0
-	bl sub_08009F1C
+	bl SpriteList_InsertSorted
 _0800C1AA:
 	pop {r4}
 	pop {r0}
@@ -24017,8 +24017,8 @@ _0800C986:
 	bx r1
 	.incbin "baserom_e3.gba", 0xC98A, 0x2
 
-	thumb_func_start sub_0800C98C
-sub_0800C98C:
+	thumb_func_start AnimChannel_New
+AnimChannel_New:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -24032,7 +24032,7 @@ sub_0800C98C:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl sub_0800C9C8
+	bl AnimChannel_InitAppend
 	adds r0, r4, #0
 	pop {r4, r5, r6}
 	pop {r1}
@@ -24042,15 +24042,15 @@ sub_0800C98C:
 sub_0800C9B4:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_0800C9F8
+	bl AnimChannel_Remove
 	adds r0, r4, #0
 	bl Free
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0800C9C8
-sub_0800C9C8:
+	thumb_func_start AnimChannel_InitAppend
+AnimChannel_InitAppend:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -24079,8 +24079,8 @@ _0800C9F2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0800C9F8
-sub_0800C9F8:
+	thumb_func_start AnimChannel_Remove
+AnimChannel_Remove:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -24233,7 +24233,7 @@ _0800CB1E:
 	ldrsh r0, [r5, r1]
 	movs r2, #0x1c
 	ldrsh r1, [r5, r2]
-	bl sub_08009CC4
+	bl Sprite_Create
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _0800CB6E
@@ -24250,7 +24250,7 @@ _0800CB36:
 	ldrb r1, [r5]
 	ldrb r2, [r5, #1]
 	adds r0, r4, #0
-	bl sub_0800C178
+	bl Sprite_SetOrder
 	ldrb r1, [r5, #4]
 	movs r0, #6
 	ldrsh r2, [r5, r0]
@@ -24260,7 +24260,7 @@ _0800CB36:
 	adds r1, r6, #0
 	adds r2, r7, #0
 	mov r3, r8
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 _0800CB6E:
 	str r4, [r5, #0x2c]
 _0800CB70:
@@ -24283,8 +24283,8 @@ sub_0800CB7C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0800CB90
-sub_0800CB90:
+	thumb_func_start AnimChannel_Advance
+AnimChannel_Advance:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -24333,8 +24333,8 @@ _0800CBDE:
 	bx r1
 	.incbin "baserom_e3.gba", 0xCBE6, 0x6E
 
-	thumb_func_start sub_0800CC54
-sub_0800CC54:
+	thumb_func_start AnimChannel_AdvanceLooped
+AnimChannel_AdvanceLooped:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -24997,8 +24997,8 @@ GetGameFlag:
 _0800D16C:
 	.word gGameState
 
-	thumb_func_start sub_0800D170
-sub_0800D170:
+	thumb_func_start SetGameFlag
+SetGameFlag:
 	ldr r1, _0800D188 @ =gGameState
 	lsrs r2, r0, #3
 	adds r1, #0xba
@@ -25098,7 +25098,7 @@ _0800D214:
 	bne _0800D2A4
 	movs r1, #0
 	ldrsh r0, [r2, r1]
-	bl sub_08009BE8
+	bl Sprite_CreateDefault
 	adds r2, r0, #0
 	str r2, [r5]
 	cmp r2, #0
@@ -25150,7 +25150,7 @@ _0800D276:
 	subs r1, #1
 	adds r2, #0x21
 	ldrb r2, [r2]
-	bl sub_0800C178
+	bl Sprite_SetOrder
 	ldr r0, [r5]
 	ldr r4, [r5, #0x14]
 	movs r3, #0xc
@@ -25162,7 +25162,7 @@ _0800D276:
 	ldr r2, [r4, #8]
 	adds r2, r2, r3
 	ldrb r3, [r4, #0xc]
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 _0800D2A4:
 	adds r5, #0x18
 	subs r6, #1
@@ -27268,7 +27268,7 @@ sub_0800E308:
 	ldrsh r0, [r0, r1]
 	movs r2, #0x12
 	ldrsh r1, [r7, r2]
-	bl sub_08009CC4
+	bl Sprite_Create
 	str r0, [r5, #0x2c]
 	ldr r1, [r0, #0xc]
 	movs r2, #0x80
@@ -27277,7 +27277,7 @@ sub_0800E308:
 	str r1, [r0, #0xc]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C178
+	bl Sprite_SetOrder
 	ldr r0, [r5, #0x2c]
 	bl sub_0800C56C
 	adds r4, r0, #0
@@ -27295,7 +27295,7 @@ _0800E396:
 	ldr r1, [r5, #8]
 	ldr r2, [r5, #0xc]
 	movs r3, #0
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	ldrb r0, [r5, #1]
 	cmp r0, #0
 	beq _0800E3CC
@@ -28317,7 +28317,7 @@ _0800ED98:
 	mov r0, sb
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C178
+	bl Sprite_SetOrder
 	mov r1, sb
 	movs r2, #0x14
 	ldrsh r0, [r1, r2]
@@ -28470,7 +28470,7 @@ _0800EEA4:
 	mov r2, sl
 	movs r3, #0x12
 	ldrsh r1, [r2, r3]
-	bl sub_08009CC4
+	bl Sprite_Create
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
 	movs r1, #0x80
@@ -28480,7 +28480,7 @@ _0800EEA4:
 	adds r0, r6, #0
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800C178
+	bl Sprite_SetOrder
 	adds r0, r6, #0
 	bl sub_0800C56C
 	adds r4, r0, #0

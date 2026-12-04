@@ -4,14 +4,14 @@
 GetFont:
 	movs r1, #0xff
 	ands r1, r0
-	ldr r0, _080D73C8 @ =0x08F53568
+	ldr r0, _080D73C8 @ =gFontTable
 	lsls r1, r1, #2
 	adds r1, r1, r0
 	ldr r0, [r1]
 	bx lr
 	.incbin "baserom_e3.gba", 0xD73C6, 0x2
 _080D73C8:
-	.word 0x08F53568
+	.word gFontTable
 
 	thumb_func_start sub_080D73CC
 sub_080D73CC:

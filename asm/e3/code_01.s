@@ -12549,7 +12549,7 @@ _08017CD0:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl sub_0800C9C8
+	bl AnimChannel_InitAppend
 	movs r0, #0x27
 	strb r0, [r4]
 	ldr r0, [r7, #0x1c]
@@ -12564,7 +12564,7 @@ _08017CD0:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl sub_0800C9C8
+	bl AnimChannel_InitAppend
 	movs r0, #0x25
 	strb r0, [r4]
 	ldr r0, [r7, #0x1c]
@@ -12888,7 +12888,7 @@ _08017F74:
 	mov r1, sb
 	ldr r0, [r1]
 	add r0, r8
-	bl sub_080073C0
+	bl Sensor_Register
 	movs r2, #0x28
 	add r8, r2
 	adds r7, #0x18
@@ -12918,7 +12918,7 @@ _08017FBA:
 	bl sub_08007BCC
 	ldr r0, [r4]
 	adds r0, #0xa4
-	bl sub_080073C0
+	bl Sensor_Register
 	b _0801800C
 	.incbin "baserom_e3.gba", 0x17FE2, 0x2
 _08017FE4:
@@ -12937,7 +12937,7 @@ _08017FF4:
 _08017FFC:
 	ldr r0, [r7]
 	adds r0, r0, r5
-	bl sub_08007474
+	bl Sensor_Unregister
 	adds r5, #0x28
 	subs r4, #1
 	cmp r4, #0
@@ -13058,11 +13058,11 @@ sub_080180D8:
 	adds r1, r5, #0
 	adds r1, #0x68
 	adds r0, r4, #0
-	bl sub_0800C9F8
+	bl AnimChannel_Remove
 	adds r1, r5, #0
 	adds r1, #0xa0
 	adds r0, r4, #0
-	bl sub_0800C9F8
+	bl AnimChannel_Remove
 _080180FE:
 	pop {r4, r5}
 	pop {r0}
@@ -15741,14 +15741,14 @@ _08019568:
 	movs r1, #0x44
 _0801956A:
 	adds r0, r1, #0
-	bl sub_08009BE8
+	bl Sprite_CreateDefault
 	str r0, [r4]
 	ldr r1, [r6, #0x1c]
 	ldrb r1, [r1]
 	subs r1, #1
 	ldr r2, _080195A4 @ =0x03000428
 	ldr r2, [r2]
-	bl sub_0800C178
+	bl Sprite_SetOrder
 	movs r3, #8
 	ldrsh r0, [r7, r3]
 	cmp r0, #3
@@ -15765,7 +15765,7 @@ _0801958E:
 	ldr r3, _080195A8 @ =0xFFFFF400
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	b _080195B4
 _080195A4:
 	.word 0x03000428
@@ -15914,7 +15914,7 @@ NoAnimalSign_Init:
 	adds r1, r4, #0
 	adds r1, #0x6c
 	movs r2, #0x3e
-	bl sub_0800C9C8
+	bl AnimChannel_InitAppend
 	ldr r1, [r4, #0x1c]
 	movs r0, #0xd4
 	strb r0, [r1]
@@ -16086,7 +16086,7 @@ NoAnimalSign_Destroy:
 	adds r1, r0, #0
 	adds r0, #0x1c
 	adds r1, #0x6c
-	bl sub_0800C9F8
+	bl AnimChannel_Remove
 	pop {r0}
 	bx r0
 
@@ -16445,7 +16445,7 @@ sub_08019A88:
 	adds r0, #0x1c
 	adds r1, r4, #0
 	adds r1, #0xb8
-	bl sub_0800C9F8
+	bl AnimChannel_Remove
 _08019AA2:
 	ldr r0, [r4, #0x68]
 	bl Free
@@ -16647,7 +16647,7 @@ _08019C0E:
 	adds r1, #0xe8
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
-	bl sub_0800C9C8
+	bl AnimChannel_InitAppend
 	ldr r0, [r6, #0x1c]
 	ldr r1, [r0, #0x30]
 	ldrb r0, [r0]
@@ -16723,7 +16723,7 @@ EllieCrate_Destroy:
 	adds r0, r1, #0
 	adds r0, #0x1c
 	adds r1, #0xe8
-	bl sub_0800C9F8
+	bl AnimChannel_Remove
 _08019CD2:
 	pop {r0}
 	bx r0
@@ -16838,7 +16838,7 @@ _08019D6C:
 	adds r0, r6, #0
 	adds r0, #0x1c
 	adds r1, #4
-	bl sub_0800C9F8
+	bl AnimChannel_Remove
 	movs r1, #8
 	ldrsh r0, [r4, r1]
 	bl sub_08019D14
@@ -17020,9 +17020,9 @@ sub_08019EB8:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_08007378
+	bl Sensor_Init
 	adds r0, r5, #0
-	bl sub_080073C0
+	bl Sensor_Register
 	ldr r1, _08019F30 @ =0x0872AD14
 	ldr r0, _08019F34 @ =0x080DFE30
 	ldr r2, [r0]
@@ -17274,7 +17274,7 @@ sub_0801A190:
 	strb r1, [r0]
 	adds r0, r5, #0
 	adds r0, #0x88
-	bl sub_08007474
+	bl Sensor_Unregister
 	ldr r0, _0801A20C @ =0x0300039C
 	ldr r0, [r0]
 	movs r1, #6
@@ -17974,7 +17974,7 @@ sub_0801A910:
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08007378
+	bl Sensor_Init
 	ldr r1, _0801A9B4 @ =0x0872AD14
 	ldr r0, _0801A9B8 @ =0x080DFE30
 	ldr r2, [r0]
@@ -18038,7 +18038,7 @@ sub_0801A9BC:
 	bl CollisionNode_Register
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r1, r4, #0
 	adds r1, #0xd8
 	movs r0, #0xff
@@ -18387,7 +18387,7 @@ sub_0801ACF0:
 	bl CollisionNode_Register
 	adds r0, r6, #0
 	adds r0, #0x88
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r4, r6, #0
 	adds r4, #0xc8
 	adds r0, r4, #0
@@ -18513,7 +18513,7 @@ _0801AE10:
 	bl CollisionNode_Unregister
 	adds r0, r5, #0
 	adds r0, #0x88
-	bl sub_08007474
+	bl Sensor_Unregister
 _0801AE20:
 	adds r1, r5, #0
 	adds r1, #0xd8
@@ -18873,7 +18873,7 @@ sub_0801B038:
 	adds r0, r7, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl sub_08007378
+	bl Sensor_Init
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
@@ -18956,7 +18956,7 @@ sub_0801B13C:
 	bl CollisionNode_Register
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r1, r4, #0
 	adds r1, #0xd8
 	movs r0, #0xff
@@ -19150,7 +19150,7 @@ _0801B2D2:
 	bl CollisionNode_Register
 	adds r0, r6, #0
 	adds r0, #0x88
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r4, r6, #0
 	adds r4, #0xc8
 	adds r0, r4, #0
@@ -19290,7 +19290,7 @@ _0801B3E2:
 	bl CollisionNode_Unregister
 	adds r0, r5, #0
 	adds r0, #0x88
-	bl sub_08007474
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0xd8
 	str r4, [r0]
@@ -19717,7 +19717,7 @@ sub_0801B6AC:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08007378
+	bl Sensor_Init
 	adds r0, r7, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
@@ -19794,7 +19794,7 @@ sub_0801B784:
 	bl CollisionNode_Register
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r1, r4, #0
 	adds r1, #0xd8
 	movs r0, #0xff
@@ -19899,7 +19899,7 @@ sub_0801B854:
 _0801B86E:
 	adds r0, r5, #0
 	adds r0, #0x88
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r0, r5, #0
 	adds r0, #0xb0
 	movs r1, #0x23
@@ -19956,7 +19956,7 @@ _0801B8DA:
 	bl CollisionNode_Unregister
 	adds r0, r5, #0
 	adds r0, #0x88
-	bl sub_08007474
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0xd8
 	str r4, [r0]
@@ -20228,7 +20228,7 @@ _0801BAC6:
 	adds r0, r7, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl sub_08007378
+	bl Sensor_Init
 	adds r5, r7, #0
 	adds r5, #0xc8
 	adds r0, r7, #0
@@ -20299,7 +20299,7 @@ sub_0801BB54:
 	bl CollisionNode_Register
 	adds r0, r6, #0
 	adds r0, #0x88
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r1, r6, #0
 	adds r1, #0xd8
 	movs r0, #0xff
@@ -20444,7 +20444,7 @@ sub_0801BC68:
 _0801BC82:
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r0, r4, #0
 	adds r0, #0xb0
 	movs r1, #0x23
@@ -20513,7 +20513,7 @@ _0801BD00:
 	bl CollisionNode_Unregister
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl sub_08007474
+	bl Sensor_Unregister
 	adds r1, r4, #0
 	adds r1, #0xd8
 	movs r0, #0
@@ -20578,7 +20578,7 @@ _0801BD84:
 	bl CollisionNode_Unregister
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl sub_08007474
+	bl Sensor_Unregister
 	adds r1, r4, #0
 	adds r1, #0xd8
 	movs r0, #0
@@ -20840,7 +20840,7 @@ sub_0801BF50:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x1BF5E, 0x16
@@ -21210,7 +21210,7 @@ sub_0801C2CC:
 	bl sub_0801C2F8
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x40
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 	ldr r1, [r4, #0x5c]
 	adds r0, r4, #0
 	bl CallViaR1
@@ -21496,9 +21496,9 @@ sub_0801C4A4:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08007378
+	bl Sensor_Init
 	adds r0, r4, #0
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x68
 	bl sub_0800756C
@@ -21574,7 +21574,7 @@ sub_0801C59C:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
-	bl sub_08007474
+	bl Sensor_Unregister
 	adds r1, r4, #0
 	adds r1, #0xfc
 	movs r0, #1
@@ -22458,7 +22458,7 @@ _0801CBF8:
 	adds r1, r1, r0
 	lsls r1, r1, #6
 	adds r0, r2, #0
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 	b _0801CC3E
 _0801CC3A:
 	subs r0, r1, #1
@@ -22587,7 +22587,7 @@ _0801CD3E:
 	beq _0801CD4E
 	ldr r0, [r6, #0x1c]
 	movs r1, #0x40
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 _0801CD4E:
 	movs r0, #0x20
 	ands r5, r0
@@ -22596,7 +22596,7 @@ _0801CD4E:
 	ldr r0, [r6, #0x1c]
 	movs r1, #0x40
 	rsbs r1, r1, #0
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 _0801CD60:
 	ldr r0, _0801CD88 @ =0x030008EC
 	ldr r0, [r0]
@@ -22665,14 +22665,14 @@ sub_0801CDC4:
 	cmp r0, #0
 	bne _0801CDEE
 	movs r0, #0x36
-	bl sub_08009BE8
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x3c]
 	ldr r1, [r5, #0x1c]
 	ldrb r1, [r1]
 	subs r1, #1
 	ldr r2, _0801CE00 @ =0x03000428
 	ldr r2, [r2]
-	bl sub_0800C178
+	bl Sprite_SetOrder
 _0801CDEE:
 	ldr r0, [r4, #0x3c]
 	ldr r1, [r5]
@@ -22680,7 +22680,7 @@ _0801CDEE:
 	ldr r3, _0801CE04 @ =0xFFFFF400
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	b _0801CE14
 _0801CE00:
 	.word 0x03000428
@@ -22711,14 +22711,14 @@ sub_0801CE1C:
 	cmp r0, #0
 	bne _0801CE46
 	movs r0, #0x42
-	bl sub_08009BE8
+	bl Sprite_CreateDefault
 	str r0, [r4, #0x3c]
 	ldr r1, [r6, #0x1c]
 	ldrb r1, [r1]
 	subs r1, #1
 	ldr r2, _0801CE5C @ =0x03000428
 	ldr r2, [r2]
-	bl sub_0800C178
+	bl Sprite_SetOrder
 _0801CE46:
 	movs r2, #1
 	rsbs r2, r2, #0
@@ -22765,7 +22765,7 @@ _0801CE82:
 	ldr r3, _0801CEA0 @ =0xFFFFF400
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 	b _0801CEB0
 	.incbin "baserom_e3.gba", 0x1CE9E, 0x2
 _0801CEA0:
@@ -23110,12 +23110,12 @@ Barrel20_Init:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08007378
+	bl Sensor_Init
 	adds r0, r6, #0
 	movs r1, #0x1a
 	bl CollisionNode_Register
 	adds r0, r4, #0
-	bl sub_080073C0
+	bl Sensor_Register
 	ldr r1, _0801D1B0 @ =0x08729C54
 	ldr r0, _0801D1B4 @ =0x080DFE24
 	ldr r2, [r0]
@@ -23803,7 +23803,7 @@ _0801D71A:
 	str r0, [r6, #0x10]
 	adds r0, r6, #0
 	adds r0, #0x88
-	bl sub_08007474
+	bl Sensor_Unregister
 	adds r5, r6, #0
 	adds r5, #0x70
 	movs r1, #0x80
@@ -23840,7 +23840,7 @@ _0801D76C:
 	bne _0801D78E
 	movs r1, #0x40
 	rsbs r1, r1, #0
-	bl sub_0800CB90
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0801D78E
 	ldr r0, [r6, #0x1c]
@@ -24950,7 +24950,7 @@ _0801E02C:
 _0801E03A:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x80
-	bl sub_0800CB90
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0801E04C
 	adds r0, r4, #0
@@ -24999,7 +24999,7 @@ sub_0801E058:
 	adds r1, r6, #0
 	adds r1, #0xa0
 	movs r2, #0x2c
-	bl sub_0800C9C8
+	bl AnimChannel_InitAppend
 	ldr r0, [r4]
 	adds r0, #0x2a
 	strb r5, [r0]
@@ -25015,7 +25015,7 @@ _0801E0B8:
 	adds r1, r6, #0
 	adds r1, #0xa0
 	movs r2, #0x2b
-	bl sub_0800C9C8
+	bl AnimChannel_InitAppend
 _0801E0C6:
 	ldr r0, [r6, #0x1c]
 	ldr r1, [r0, #0x30]
@@ -25131,7 +25131,7 @@ sub_0801E1A0:
 	adds r0, #0x1c
 	adds r1, r4, #0
 	adds r1, #0xa0
-	bl sub_0800C9F8
+	bl AnimChannel_Remove
 	ldr r0, [r4, #0x68]
 	bl Free
 	pop {r4}
@@ -26137,7 +26137,7 @@ _0801E912:
 	movs r3, #0x20
 	ldrsh r1, [r4, r3]
 	adds r0, r2, #0
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 _0801E91C:
 	movs r0, #0x3a
 	ldrsh r1, [r4, r0]
@@ -26166,7 +26166,7 @@ _0801E938:
 	ldrsh r1, [r4, r0]
 	rsbs r1, r1, #0
 	adds r0, r2, #0
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 	b _0801E9F2
 _0801E956:
 	ldr r0, [r4, #0x1c]
@@ -26212,7 +26212,7 @@ _0801E9A0:
 	movs r3, #0x20
 	ldrsh r1, [r4, r3]
 	adds r0, r2, #0
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 _0801E9AA:
 	movs r0, #0x3a
 	ldrsh r1, [r4, r0]
@@ -26251,7 +26251,7 @@ _0801E9D8:
 	movs r0, #0x20
 	ldrsh r1, [r4, r0]
 	adds r0, r2, #0
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 _0801E9F2:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -27074,7 +27074,7 @@ sub_0801EFA8:
 	ldrsh r1, [r4, r0]
 	rsbs r1, r1, #0
 	adds r0, r2, #0
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 	b _0801F048
 _0801EFF4:
 	.word 0x030008EC
@@ -27099,7 +27099,7 @@ _0801EFFE:
 	movs r0, #0x3a
 	ldrsh r1, [r4, r0]
 	adds r0, r2, #0
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 _0801F022:
 	movs r2, #0x28
 	ldrsh r1, [r4, r2]
@@ -27729,7 +27729,7 @@ _0801F4BA:
 	strh r0, [r1, #0xc]
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x80
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r5, #0x6c]
 	cmp r0, #0x59
 	bgt _0801F4D4
@@ -27975,7 +27975,7 @@ sub_0801F69C:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x80
-	bl sub_0800CC54
+	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x1F6AA, 0x2
@@ -28075,7 +28075,7 @@ _0801F75C:
 _0801F760:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x40
-	bl sub_0800CB90
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0801F774
 	ldr r0, [r4, #0x10]
@@ -28407,7 +28407,7 @@ BonusBarrel_Update:
 	bne _0801FA22
 	adds r0, r1, #0
 	movs r1, #0x40
-	bl sub_0800CB90
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0801FA22
 	ldr r0, [r4, #0x1c]
@@ -28431,7 +28431,7 @@ BonusBarrel_Destroy:
 	adds r0, #0x1c
 	adds r1, r4, #0
 	adds r1, #0xa0
-	bl sub_0800C9F8
+	bl AnimChannel_Remove
 	ldr r0, [r4, #0x68]
 	bl Free
 	pop {r4}
@@ -28503,7 +28503,7 @@ sub_0801FAC0:
 	adds r4, r0, #0
 	adds r0, #0x1c
 	movs r2, #0x2b
-	bl sub_0800C9C8
+	bl AnimChannel_InitAppend
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r0, #0x30]
 	ldrb r0, [r0]
@@ -28617,14 +28617,14 @@ _0801FBA0:
 	cmp r0, #0
 	beq _0801FBBC
 	movs r0, #0x2c
-	bl sub_08009BE8
+	bl Sprite_CreateDefault
 	str r0, [r5]
 	ldr r1, [r4, #0x1c]
 	ldrb r1, [r1]
 	subs r1, #1
 	ldr r2, _0801FC14 @ =0x03000428
 	ldr r2, [r2]
-	bl sub_0800C178
+	bl Sprite_SetOrder
 _0801FBBC:
 	ldr r1, [r5]
 	cmp r1, #0
@@ -28642,7 +28642,7 @@ _0801FBC2:
 	ldr r3, _0801FC18 @ =0xFFFFF500
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08009ED4
+	bl Sprite_SetPosition
 _0801FBE0:
 	ldr r0, [r4, #0x6c]
 	adds r0, #1
@@ -28767,12 +28767,12 @@ SteelBarrel_Init:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08007378
+	bl Sensor_Init
 	adds r0, r6, #0
 	movs r1, #0x1a
 	bl CollisionNode_Register
 	adds r0, r5, #0
-	bl sub_080073C0
+	bl Sensor_Register
 	adds r5, #0x68
 	adds r0, r7, #0
 	adds r1, r5, #0

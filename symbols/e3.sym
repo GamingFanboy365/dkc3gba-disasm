@@ -21,10 +21,15 @@
 03000930 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 03000940 gActorFreeze                    ; data. only a few classes (players?) update
 03000E50 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
+03000EE4 gCollisionHits                  ; data. hit records filled by Collision_TestAll
 03000EEC gCollisionList                  ; data. registered collision nodes
+03000EF0 gCollisionHitCount              ; data
+03000EF4 gCollisionSensors               ; data. sensors: {+4 next, +8 actor, +0xC hitbox, +0x11 group bitmask, +0x24 hit}
 03000F50 gSaveManager                    ; data. slot status words; +0x10 pointers to the 3 loaded slots
 03000F6C gGlobalSave                     ; data. 0x88-byte global save (in-RAM copy)
 03000FE4 gCurrentSaveSlot                ; data. 0x78-byte slot being played (+0x7C = slot index)
+030010A4 gFreeSprites                    ; data. free sprite pool (next at +0x30)
+030010AC gSpriteList                     ; data. sorted display list of sprite objects
 030010C4 gLanguage                       ; data. text bank index (EU 0-4: English, French, Spanish, Italian, German); saved in the global block +8
 03001274 gVBlankCallback                 ; data
 0300131C gFrontend                       ; data. pointer to the frontend state
@@ -121,10 +126,18 @@
 08006F68 Actor_IsValidWithId             ; (actor, id at +0x0C)
 08006F88 FindActorByClass                
 08006FB0 FindNextActorByClass            
+08007028 Collision_Reset                 ; clears gCollisionList, gCollisionSensors and the hit table (gCollisionHits)
+08007098 Collision_UpdateAll             ; refreshes the world boxes of all nodes and sensors, then Collision_TestAll
+08007114 Collision_TestAll               ; every node in gCollisionList vs every sensor whose group mask (+0x11 bits) has the node's group
 08007264 List_PushFront                  
+08007278 List_Remove                     ; (head, node): singly linked through +4; clears node +0/+4
 0800736C CollisionNode_Init              ; (actor, node = actor+0x80, hitbox)
+08007378 Sensor_Init                     ; (actor, sensor, hitbox): +8 actor, +0xC hitbox
 08007390 CollisionNode_Register          ; (node, group) -> linked into gCollisionList
+080073C0 Sensor_Register                 ; links into gCollisionSensors and updates its box
 08007420 CollisionNode_Unregister        
+08007474 Sensor_Unregister               ; clears +0x24 (hit result) and unlinks
+080074BC Collision_RemoveActor           ; unregisters every node and sensor owned by an actor
 08007620 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
 08007AB0 Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
 08007ADC Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
@@ -148,14 +161,26 @@
 080094BC SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
 080098E0 GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
 0800999C GetAnimBank                     ; (bank) -> animation bank (archive type 1), unpacked through the cache if compressed
+08009B88 Sprite_AllocFromPool            ; pops gFreeSprites (linked through +0x30)
+08009BE8 Sprite_CreateDefault            ; (bank) = Sprite_Create(bank, -1)
+08009CC4 Sprite_Create                   ; (anim bank, ?) -> sprite object; flags at +0x0C
 08009EAC AnimBank_GetFrameCount          ; (bank, anim) -> first byte of the animation
 08009EC8 AnimBank_GetAnimCount           ; (bank) -> byte +2
+08009ED4 Sprite_SetPosition              ; (sprite, x, y, draw flags byte 0/4/0x40/0x80): flags change sets dirty bit 0x4000
+08009F1C SpriteList_InsertSorted         ; inserts into gSpriteList ordered by byte +0x20
 0800BAF0 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
 0800BB38 AnimBank_IsLoaded               
 0800BB78 AnimBank_Load                   ; load if not already in gLoadedAnimBanks
+0800C178 Sprite_SetOrder                 ; (sprite, order +0x20, +0x21): re-sorts gSpriteList when the order changes
+0800C98C AnimChannel_New                 ; (list, anim, flags): allocates a 0x38-byte animation channel and appends it [tentative]
+0800C9C8 AnimChannel_InitAppend          ; init + append to a list linked through +0x30 next / +0x34 prev
+0800C9F8 AnimChannel_Remove              ; unlink (+0x30/+0x34)
+0800CB90 AnimChannel_Advance             ; time +6 (8.8) += speed * +0x10 >> 8 [tentative]
+0800CC54 AnimChannel_AdvanceLooped       ; same, wrapping at the animation length [tentative]
 0800CF1C Sprite_SetAnimKeepTime          ; (sprite, anim script, speed): switch animation at the current time position
 0800CFA8 Sprite_SetAnim                  ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
 0800D154 GetGameFlag                     ; (n): bit n of the progress flag array at gGameState + 0xBA
+0800D170 SetGameFlag                     ; (bit): sets a progress bit at gGameState+0xBA (see GetGameFlag)
 0800EE80 TextSprite_Create               ; (str, flags): measures the text, allocates a sprite and renders the glyphs into OBJ VRAM
 0800F080 MeasureText                     ; (str, flags): width -> 0x03001014, height -> 0x03001008, glyph count -> 0x03001020
 0800FCFC LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
@@ -252,6 +277,9 @@
 08035EC0 PlayerKong1_Update              ; class 1 [emu]
 080363A8 PlayerKong1_Destroy             ; class 1 [emu]
 08055CAC PlayerKong2_Destroy             ; class 2 [emu]
+0805BFC4 Player_RecordAction             ; (player, action) at the player's position, see Player_RecordActionAt
+0805BFE4 Player_RecordActionAt           ; (player, x, y, action, mask): 0x3C-byte snapshot into a 50-entry history ring (partner follows?) [tentative]
+0805C0A8 PlayerHistory_Advance           ; next 0x3C-byte slot in the 0xBB8-byte ring
 08063A78 GhostBarrel_Init                ; class 180 [emu]
 08063AD0 GhostBarrel_Update              ; class 180 [emu]
 08063AE4 GhostBarrel_Destroy             ; class 180 [emu]
@@ -458,6 +486,8 @@
 0808A118 EnterWorldMapRoom               ; sets 0x0300031C, LoadBackground, loaders above
 0808A2D0 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
 0808DD0C EnterGameMode6                  ; Cobra Track rooms are redirected here (Funky minigames?); crashes when forced from the map
+0808DF10 FunkyChallenge_GetRoom          ; (0-4) -> room 0xB7/0xB9/0xB8/0xEA/0xEB; challenge 4 is the cut "Slalom" (Cobra Track 4)
+0808DF54 FunkyRoom_GetChallenge          ; inverse, includes 0xEB -> 4
 08091524 EnterSwankysDash                ; game mode 7 [emulator]
 08092BC0 EnterCrankysDojo                ; game mode 8 [emulator]
 08094140 EnterBananaBirdCave             ; game mode 9: secret cave crystal game [emulator]
@@ -534,6 +564,7 @@
 0809D59C FindFrontendScreenByRoom        ; (room) -> screen index or -1
 0809D5C4 IsFrontendRoom                  ; (room) -> 1 if a frontend screen uses the room
 0809D5EC Frontend_SetNextRoom            ; sets gFrontend->+0x2C (room for the next game mode)
+0809D654 Frontend_GetScreenData          ; gFrontend->+0x24: the active screen's private data (freed on exit)
 0809EF80 Motion_Apply                    ; position += velocity (+0x2C/+0x2E) scaled by +0x34 (x/256)
 0809F440 Motion_SetVelX                  ; current (+0x2C) and target (+0x28) x velocity
 0809F448 Motion_SetVelY                  ; current (+0x2E) and target (+0x2A) y velocity
@@ -602,5 +633,4 @@
 087305A8 gHitboxDefs                     ; data. 8-byte hitbox definitions
 08730BE4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 087333D4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
-0808DF10 FunkyChallenge_GetRoom          ; (0-4) -> room 0xB7/0xB9/0xB8/0xEA/0xEB; challenge 4 is the cut "Slalom" (Cobra Track 4)
-0808DF54 FunkyRoom_GetChallenge          ; inverse, includes 0xEB -> 4
+08F53568 gFontTable                      ; data. font descriptors {u16 glyph w, line h, cell h, ..., +0xE tiles/glyph, +0x10 chars resource, +0x12 ?, +0x14 char map}

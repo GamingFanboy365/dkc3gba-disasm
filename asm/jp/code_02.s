@@ -110,12 +110,12 @@ TntBarrel_Init:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r6, #0
 	movs r1, #0x1a
 	bl CollisionNode_Register
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	ldr r1, _0802016C @ =0x086F3738
 	ldr r0, _08020170 @ =0x080E3220
 	ldr r2, [r0]
@@ -659,7 +659,7 @@ _080205D2:
 	str r0, [r5, #0x10]
 	adds r0, r5, #0
 	adds r0, #0x88
-	bl sub_080076D4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	adds r0, #0x70
 	movs r1, #0x80
@@ -694,7 +694,7 @@ _0802061E:
 	bne _08020640
 	movs r1, #0x40
 	rsbs r1, r1, #0
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _08020640
 	ldr r0, [r5, #0x1c]
@@ -1259,7 +1259,7 @@ _08020A78:
 _08020A86:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x80
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _08020A98
 	adds r0, r5, #0
@@ -1288,7 +1288,7 @@ sub_08020AA0:
 	adds r0, #0x1c
 	movs r1, #0x2b
 	movs r2, #8
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r1, [r7, #0x1c]
 	movs r0, #3
 	strb r0, [r1, #4]
@@ -1313,12 +1313,12 @@ sub_08020AA0:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r6, #0
 	movs r1, #0x1a
 	bl CollisionNode_Register
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	ldr r1, _08020B88 @ =0x086F3738
 	ldr r0, _08020B8C @ =0x080E3220
 	ldr r2, [r0]
@@ -1828,7 +1828,7 @@ _08020EE8:
 	bne _08020F02
 	ldr r0, [r6, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r6, #0x1c]
 	ldr r1, [r0, #0x30]
 	ldrh r0, [r0, #6]
@@ -2597,7 +2597,7 @@ sub_08021570:
 	adds r1, r7, #0
 	adds r1, #0xc8
 	movs r2, #0x2b
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	ldr r1, [r7, #0x1c]
 	movs r2, #0
 	movs r0, #3
@@ -2627,12 +2627,12 @@ sub_08021570:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r6, #0
 	movs r1, #0x32
 	bl CollisionNode_Register
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x69
 	bl sub_080077CC
@@ -2753,7 +2753,7 @@ _080216C8:
 	adds r0, #0x1c
 	adds r1, r4, #0
 	adds r1, #0xc8
-	bl sub_0800CD38
+	bl AnimChannel_Remove
 	ldr r0, [r4, #0x68]
 	bl Free
 	pop {r4}
@@ -2927,7 +2927,7 @@ _08021808:
 	adds r4, r0, #0
 	ldr r0, [r5, #0x1c]
 	adds r1, r4, #0
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	ldr r0, _08021838 @ =0x0300085C
 	ldr r1, [r0]
 	ldr r0, [r1, #0x74]
@@ -3449,7 +3449,7 @@ sub_08021BE8:
 	bne _08021C0C
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl sub_080076D4
+	bl Sensor_Unregister
 	adds r0, r4, #0
 	adds r0, #0xb0
 	bl CollisionNode_Unregister
@@ -4696,12 +4696,12 @@ sub_0802254C:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r5, #0
 	movs r1, #0x51
 	bl sub_080077CC
 	adds r0, r5, #0
-	bl sub_08007620
+	bl Sensor_Register
 	adds r1, r4, #0
 	adds r1, #0xc0
 	ldr r2, [r4]
@@ -4738,7 +4738,7 @@ sub_080225C8:
 _080225E8:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	adds r4, r5, #4
 	movs r0, #0x84
 	lsls r0, r0, #1
@@ -4920,13 +4920,13 @@ sub_0802273C:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r4, #0
 	movs r1, #0x40
 	bl sub_080077CC
@@ -4977,7 +4977,7 @@ sub_080227D8:
 _080227F8:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	adds r4, r5, #4
 	movs r0, #0x84
 	lsls r0, r0, #1
@@ -5220,7 +5220,7 @@ sub_080229BC:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r4, #0
 	movs r1, #0x51
 	bl sub_080077CC
@@ -5228,7 +5228,7 @@ sub_080229BC:
 	movs r1, #0x49
 	bl sub_080077CC
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	adds r1, r6, #0
 	adds r1, #0xc0
 	ldr r2, [r6]
@@ -5269,7 +5269,7 @@ sub_08022A58:
 	bl Actor_CommitState
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	adds r4, r5, #4
 	movs r0, #0x84
 	lsls r0, r0, #1
@@ -5454,7 +5454,7 @@ sub_08022BAC:
 	bl CollisionNode_Unregister
 	adds r0, r5, #0
 	adds r0, #0x98
-	bl sub_080076D4
+	bl Sensor_Unregister
 	adds r0, r5, #0
 	movs r1, #2
 	bl sub_080069B0
@@ -7850,7 +7850,7 @@ Arich_Init:
 	adds r0, r2, #0
 	adds r1, r4, #0
 	movs r2, #0xe2
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	movs r1, #0x92
 	lsls r1, r1, #2
 	adds r0, r7, r1
@@ -7869,7 +7869,7 @@ Arich_Init:
 	ldr r0, [sp]
 	adds r1, r4, #0
 	movs r2, #0xe3
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	movs r1, #0xa0
 	lsls r1, r1, #2
 	adds r0, r7, r1
@@ -7883,7 +7883,7 @@ Arich_Init:
 	ldr r0, [sp]
 	adds r1, r4, #0
 	movs r2, #0xe3
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	movs r1, #0xae
 	lsls r1, r1, #2
 	adds r0, r7, r1
@@ -7896,7 +7896,7 @@ Arich_Init:
 	ldr r0, [sp]
 	adds r1, r4, #0
 	movs r2, #0xe1
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	movs r1, #0xbc
 	lsls r1, r1, #2
 	adds r0, r7, r1
@@ -7919,7 +7919,7 @@ Arich_Init:
 	ldr r0, [sp]
 	adds r1, r4, #0
 	movs r2, #0xe4
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	movs r1, #0xd8
 	lsls r1, r1, #2
 	adds r0, r7, r1
@@ -7963,7 +7963,7 @@ Arich_Init:
 	ldr r0, [sp]
 	adds r1, r4, #0
 	movs r2, #0xe4
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	movs r1, #0xca
 	lsls r1, r1, #2
 	adds r0, r7, r1
@@ -8274,32 +8274,32 @@ Arich_Destroy:
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	adds r0, r4, #0
-	bl sub_0800CD38
+	bl AnimChannel_Remove
 	movs r0, #0x9f
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	adds r0, r4, #0
-	bl sub_0800CD38
+	bl AnimChannel_Remove
 	movs r0, #0xad
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	adds r0, r4, #0
-	bl sub_0800CD38
+	bl AnimChannel_Remove
 	movs r0, #0xbb
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	adds r0, r4, #0
-	bl sub_0800CD38
+	bl AnimChannel_Remove
 	movs r0, #0xd7
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	adds r0, r4, #0
-	bl sub_0800CD38
+	bl AnimChannel_Remove
 	movs r0, #0xc9
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	adds r0, r4, #0
-	bl sub_0800CD38
+	bl AnimChannel_Remove
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -8330,7 +8330,7 @@ _08024418:
 	adds r0, #0x1c
 	movs r1, #0x79
 	movs r2, #8
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	adds r2, r0, #0
 	movs r0, #0xfc
 	strb r0, [r2]
@@ -8846,7 +8846,7 @@ _080247B8:
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x80
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -8855,7 +8855,7 @@ _080247B8:
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x80
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	b _08024872
 _080247FC:
 	.word 0x086F305C
@@ -9245,7 +9245,7 @@ _08024AD8:
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x80
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -9254,19 +9254,19 @@ _08024AD8:
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x80
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x30
 	rsbs r1, r1, #0
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r1, _08024B4C @ =0x086F3074
@@ -9304,14 +9304,14 @@ _08024B6C:
 	ldr r0, [r3, #0x30]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x30
 	rsbs r1, r1, #0
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -13111,7 +13111,7 @@ sub_0802687C:
 	movs r1, #0x86
 	lsls r1, r1, #1
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
 	strh r5, [r0, #0x16]
@@ -13765,7 +13765,7 @@ _08026D7E:
 	str r6, [r0, #0x14]
 	adds r0, r5, #0
 	adds r0, #0x98
-	bl sub_080076D4
+	bl Sensor_Unregister
 	ldr r0, _08026DA0 @ =0x08027079
 	str r0, [r5, #0x5c]
 _08026D94:
@@ -14118,9 +14118,9 @@ sub_08027000:
 	adds r2, #0x68
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x65
 	bl sub_080077CC
@@ -14375,7 +14375,7 @@ Belcha_Init:
 	mov sl, r0
 	movs r1, #0xde
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r7, #0x1c]
 	ldr r0, [r0, #0x30]
 	strh r4, [r0, #0x12]
@@ -14420,7 +14420,7 @@ Belcha_Init:
 	mov r0, sl
 	movs r1, #0xdc
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r7, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -14585,7 +14585,7 @@ _08027400:
 	adds r0, #0x1c
 	adds r1, r5, #0
 	movs r2, #0xdf
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	ldr r2, [r7, #0x1c]
 	ldr r1, _080274B0 @ =0x080E1354
 	lsls r0, r6, #2
@@ -14708,7 +14708,7 @@ _08027500:
 	adds r0, r5, #0
 	adds r0, #0x1c
 	adds r1, r4, #0
-	bl sub_0800CD38
+	bl AnimChannel_Remove
 	adds r4, #0x44
 	subs r6, #1
 	cmp r6, #0
@@ -16183,9 +16183,9 @@ sub_08027FF4:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x41
 	bl sub_080077CC
@@ -16316,7 +16316,7 @@ _08028160:
 _08028172:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x40
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	adds r0, r5, #0
 	adds r0, #0x94
 	ldr r0, [r0]
@@ -16434,9 +16434,9 @@ sub_08028208:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x44
 	bl sub_080077CC
@@ -17572,7 +17572,7 @@ sub_08028B48:
 	bl sub_08009AE8
 	ldr r0, [r4, #0x1c]
 	movs r1, #0xff
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -17686,7 +17686,7 @@ sub_08028C00:
 	str r0, [r1]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800C4B8
+	bl Sprite_SetOrder
 	ldr r0, _08028C68 @ =0x08029839
 	str r0, [r5, #0x5c]
 	bl sub_08028CBC
@@ -17726,7 +17726,7 @@ sub_08028C6C:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_0800A20C
+	bl Sprite_SetPosition
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -18138,7 +18138,7 @@ _08028F64:
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	movs r2, #0xb8
 	lsls r2, r2, #1
 	adds r0, r6, r2
@@ -18146,11 +18146,11 @@ _08028F64:
 	cmp r0, #0
 	beq _08028FC0
 	adds r0, r5, #0
-	bl sub_08007620
+	bl Sensor_Register
 	b _08028FC6
 _08028FC0:
 	adds r0, r5, #0
-	bl sub_080076D4
+	bl Sensor_Unregister
 _08028FC6:
 	movs r1, #0x1c
 	rsbs r1, r1, #0
@@ -18191,9 +18191,9 @@ _08028FC6:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -20510,7 +20510,7 @@ _0802A13A:
 	str r0, [r4, #4]
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -20549,7 +20549,7 @@ sub_0802A170:
 	lsls r1, r1, #1
 	mov sb, r1
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
 	mov r1, sl
@@ -20579,7 +20579,7 @@ sub_0802A170:
 	mov r0, r8
 	mov r1, sb
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -21279,7 +21279,7 @@ _0802A71E:
 	movs r1, #0x7e
 	strb r1, [r0]
 	movs r0, #0x68
-	bl sub_0800D4B0
+	bl SetGameFlag
 	adds r0, r6, #0
 	bl sub_0802A300
 	ldr r0, _0802A820 @ =0x0802A825
@@ -21426,7 +21426,7 @@ sub_0802A84C:
 	adds r0, #0x1c
 	movs r1, #0xf5
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
 	mov r1, sb
@@ -21628,7 +21628,7 @@ sub_0802A9F0:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x30
 	rsbs r1, r1, #0
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0802AA32
 	ldr r0, [r4, #0x10]
@@ -21641,7 +21641,7 @@ sub_0802A9F0:
 _0802AA20:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0802AA32
 	adds r0, r4, #0
@@ -21894,7 +21894,7 @@ _0802AC04:
 	ble _0802AC20
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0802AC20
 	adds r0, r5, #0
@@ -22016,7 +22016,7 @@ _0802AD00:
 	bge _0802AD16
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x18
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	b _0802AD6E
 _0802AD16:
 	ldr r0, [r4, #4]
@@ -22025,7 +22025,7 @@ _0802AD16:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x18
 	rsbs r1, r1, #0
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	ldr r1, [r4, #4]
 	movs r0, #0xa0
 	lsls r0, r0, #8
@@ -22370,7 +22370,7 @@ _0802AFB2:
 	adds r0, r4, #0
 	movs r1, #0xef
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r7, #0x1c]
 	ldr r0, [r0, #0x30]
 	strb r5, [r0, #4]
@@ -22397,7 +22397,7 @@ _0802AFB2:
 	adds r0, r4, #0
 	movs r1, #0xee
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r7, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -22423,7 +22423,7 @@ _0802AFB2:
 	adds r0, r4, #0
 	movs r1, #0xf8
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r7, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -22457,7 +22457,7 @@ _0802AFB2:
 	adds r0, r4, #0
 	movs r1, #0xf8
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r7, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -22646,14 +22646,14 @@ Kaos_Update:
 	lsls r1, r1, #1
 	adds r4, r5, r1
 	ldr r1, [r4]
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	ldr r1, [r4]
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r5, #0x5c]
 	ldr r4, _0802B2A8 @ =0x0802C16D
 	cmp r0, r4
@@ -24355,7 +24355,7 @@ _0802BEBE:
 	adds r0, #0x1c
 	movs r1, #0xf5
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -24481,7 +24481,7 @@ _0802BFC0:
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -25166,7 +25166,7 @@ _0802C4FC:
 	adds r0, #0x1c
 	movs r1, #0xfa
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r7, #0x1c]
 	ldr r0, [r0, #0x30]
 	strb r4, [r0, #4]
@@ -26801,7 +26801,7 @@ _0802D194:
 	adds r0, #0x1c
 	movs r1, #0xfd
 	movs r2, #0
-	bl sub_0800CCCC
+	bl AnimChannel_New
 	ldr r0, [r5, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -27568,7 +27568,7 @@ _0802D7D0:
 	adds r0, r6, r1
 	bl sub_080A61DC
 	movs r0, #0x67
-	bl sub_0800D4B0
+	bl SetGameFlag
 	movs r2, #0xd8
 	lsls r2, r2, #1
 	adds r0, r6, r2
@@ -28825,7 +28825,7 @@ sub_0802E144:
 	adds r0, r5, #0
 	bl sub_0802CBBC
 	movs r0, #0x69
-	bl sub_0800D4B0
+	bl SetGameFlag
 	movs r1, #0xda
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -30533,9 +30533,9 @@ _0802EE1E:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x53
 	bl sub_080077CC
@@ -30718,7 +30718,7 @@ sub_0802EFC8:
 	movs r2, #0x83
 	lsls r2, r2, #1
 	adds r1, r4, #0
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	adds r0, r7, #0
 	adds r0, #0xc4
 	strb r6, [r0]
@@ -30764,9 +30764,9 @@ sub_0802EFC8:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080075D8
+	bl Sensor_Init
 	adds r0, r4, #0
-	bl sub_08007620
+	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x1a
 	bl sub_080077CC
@@ -30818,7 +30818,7 @@ _0802F0AE:
 _0802F0BA:
 	adds r0, r4, #0
 	adds r0, #0x98
-	bl sub_080076D4
+	bl Sensor_Unregister
 	adds r0, r4, #0
 	adds r0, #0xf8
 	str r5, [r0]
@@ -30859,7 +30859,7 @@ sub_0802F0F8:
 	adds r0, r4, #0
 	adds r0, #0xc0
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	adds r0, r4, #0
 	bl sub_0802F154
 	pop {r4}
@@ -30872,7 +30872,7 @@ sub_0802F11C:
 	adds r1, r0, #0
 	adds r0, #0x1c
 	adds r1, #0xc0
-	bl sub_0800CD38
+	bl AnimChannel_Remove
 	movs r0, #0xf0
 	movs r1, #0xf1
 	bl sub_0802E900
@@ -31009,7 +31009,7 @@ _0802F204:
 _0802F212:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -31093,7 +31093,7 @@ _0802F284:
 _0802F2B4:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CF94
+	bl AnimChannel_AdvanceLooped
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -32186,7 +32186,7 @@ sub_0802FAB4:
 _0802FAD0:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x90
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0802FAE2
 	adds r0, r4, #0
@@ -32245,7 +32245,7 @@ _0802FB34:
 _0802FB3A:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CED0
+	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0802FB60
 	ldr r0, [r4, #0x1c]
@@ -32645,7 +32645,7 @@ _0802FE0C:
 	adds r1, #8
 	movs r2, #0x89
 	lsls r2, r2, #1
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	ldr r0, [r5, #0x1c]
 	ldrb r0, [r0, #1]
 	strb r0, [r4, #9]
@@ -32697,7 +32697,7 @@ Kroctopus_Init:
 	adds r4, #0x68
 	ldr r2, _0802FF9C @ =0x00000111
 	adds r1, r4, #0
-	bl sub_0800CD08
+	bl AnimChannel_InitAppend
 	ldr r0, [r7, #0x1c]
 	ldrb r0, [r0, #1]
 	adds r1, r7, #0
