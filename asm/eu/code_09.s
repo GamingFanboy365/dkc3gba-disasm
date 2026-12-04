@@ -5431,8 +5431,8 @@ _08092B78:
 _08092B7C:
 	.word 0x03001218
 
-	thumb_func_start sub_08092B80
-sub_08092B80:
+	thumb_func_start FunkyChallenge_GetRoom
+FunkyChallenge_GetRoom:
 	push {lr}
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -5466,8 +5466,8 @@ _08092BAC:
 	bx r1
 	.incbin "baserom_eu.gba", 0x92BB2, 0x2
 
-	thumb_func_start sub_08092BB4
-sub_08092BB4:
+	thumb_func_start FunkyRoom_GetChallenge
+FunkyRoom_GetChallenge:
 	push {lr}
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -5540,7 +5540,7 @@ _08092C20:
 sub_08092C24:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_08092BB4
+	bl FunkyRoom_GetChallenge
 	adds r2, r0, #0
 	ldr r0, _08092C48 @ =gGameState
 	lsls r1, r2, #2
@@ -5590,7 +5590,7 @@ sub_08092C78:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
-	bl sub_08092BB4
+	bl FunkyRoom_GetChallenge
 	adds r3, r0, #0
 	ldr r0, _08092CBC @ =gGameState
 	lsls r1, r3, #2
@@ -5629,7 +5629,7 @@ _08092CC0:
 	thumb_func_start sub_08092CC4
 sub_08092CC4:
 	push {lr}
-	bl sub_08092BB4
+	bl FunkyRoom_GetChallenge
 	ldr r1, _08092CDC @ =gGameState
 	lsls r0, r0, #2
 	movs r2, #0xe6

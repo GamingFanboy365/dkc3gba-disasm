@@ -3952,8 +3952,8 @@
 08091D68 thumb sub_08091D68
 08091D74 thumb sub_08091D74
 08091D94 thumb sub_08091D94
-08091DAC thumb sub_08091DAC
-08091DE0 thumb sub_08091DE0
+08091DAC thumb FunkyChallenge_GetRoom
+08091DE0 thumb FunkyRoom_GetChallenge
 08091E14 thumb sub_08091E14
 08091E50 thumb sub_08091E50
 08091EA4 thumb sub_08091EA4

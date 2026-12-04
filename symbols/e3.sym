@@ -602,3 +602,5 @@
 087305A8 gHitboxDefs                     ; data. 8-byte hitbox definitions
 08730BE4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 087333D4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
+0808DF10 FunkyChallenge_GetRoom          ; (0-4) -> room 0xB7/0xB9/0xB8/0xEA/0xEB; challenge 4 is the cut "Slalom" (Cobra Track 4)
+0808DF54 FunkyRoom_GetChallenge          ; inverse, includes 0xEB -> 4

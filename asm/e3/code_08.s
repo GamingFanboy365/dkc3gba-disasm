@@ -28006,8 +28006,8 @@ _0808DF08:
 _0808DF0C:
 	.word 0x03001300
 
-	thumb_func_start sub_0808DF10
-sub_0808DF10:
+	thumb_func_start FunkyChallenge_GetRoom
+FunkyChallenge_GetRoom:
 	push {lr}
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -28044,8 +28044,8 @@ _0808DF4E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808DF54
-sub_0808DF54:
+	thumb_func_start FunkyRoom_GetChallenge
+FunkyRoom_GetChallenge:
 	push {lr}
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -28142,7 +28142,7 @@ _0808DFE8:
 	thumb_func_start sub_0808DFEC
 sub_0808DFEC:
 	push {lr}
-	bl sub_0808DF54
+	bl FunkyRoom_GetChallenge
 	ldr r1, _0808E00C @ =gGameState
 	lsls r0, r0, #2
 	movs r2, #0xe4
@@ -28170,7 +28170,7 @@ sub_0808E018:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
-	bl sub_0808DF54
+	bl FunkyRoom_GetChallenge
 	ldr r3, _0808E04C @ =gGameState
 	lsls r1, r0, #2
 	movs r6, #0xe4
@@ -28198,7 +28198,7 @@ _0808E04C:
 	thumb_func_start sub_0808E09C
 sub_0808E09C:
 	push {lr}
-	bl sub_0808DF54
+	bl FunkyRoom_GetChallenge
 	ldr r1, _0808E0B4 @ =gGameState
 	lsls r0, r0, #2
 	movs r2, #0xe4

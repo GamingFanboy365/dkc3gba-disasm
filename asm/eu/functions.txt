@@ -3969,8 +3969,8 @@
 08092B3C thumb sub_08092B3C
 08092B48 thumb sub_08092B48
 08092B68 thumb sub_08092B68
-08092B80 thumb sub_08092B80
-08092BB4 thumb sub_08092BB4
+08092B80 thumb FunkyChallenge_GetRoom
+08092BB4 thumb FunkyRoom_GetChallenge
 08092BE8 thumb sub_08092BE8
 08092C24 thumb sub_08092C24
 08092C78 thumb sub_08092C78

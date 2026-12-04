@@ -510,6 +510,8 @@
 0808E6CC EnterWorldMap                   ; game mode 4 (prototype: 0x0808A118)
 0808E8D0 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
 08092970 EnterGameMode6                  
+08092B80 FunkyChallenge_GetRoom          ; (0-3) -> Cobra Track room 0xB7/0xB9/0xB8/0xEA (prototype: 5 challenges, 4 -> 0xEB)
+08092BB4 FunkyRoom_GetChallenge          ; inverse of FunkyChallenge_GetRoom
 08096AFC EnterSwankysDash                ; game mode 7 [emulator]
 080981A8 EnterCrankysDojo                ; game mode 8 [emulator]
 080997C8 EnterBananaBirdCave             ; game mode 9: secret cave crystal game [emulator]
@@ -674,3 +676,4 @@
 08712214 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 08714AE4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 0871F970 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
+08F4BDE4 gFontTable                      ; data. font descriptors {u16 glyph w, line h, cell h, ..., +0xE tiles/glyph, +0x10 chars resource, +0x12 ?, +0x14 char map}

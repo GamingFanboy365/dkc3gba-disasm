@@ -3884,8 +3884,8 @@
 0808DECC thumb sub_0808DECC
 0808DED8 thumb sub_0808DED8
 0808DEF8 thumb sub_0808DEF8
-0808DF10 thumb sub_0808DF10
-0808DF54 thumb sub_0808DF54
+0808DF10 thumb FunkyChallenge_GetRoom
+0808DF54 thumb FunkyRoom_GetChallenge
 0808DF90 thumb sub_0808DF90
 0808DFC8 thumb sub_0808DFC8
 0808DFEC thumb sub_0808DFEC

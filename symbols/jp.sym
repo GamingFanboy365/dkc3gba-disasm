@@ -510,6 +510,8 @@
 0808EB70 EnterWorldMap                   ; game mode 4 (prototype: 0x0808A118)
 0808ED74 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
 08092E14 EnterGameMode6                  
+08093024 FunkyChallenge_GetRoom          ; (0-3) -> Cobra Track room 0xB7/0xB9/0xB8/0xEA (prototype: 5 challenges, 4 -> 0xEB)
+08093058 FunkyRoom_GetChallenge          ; inverse of FunkyChallenge_GetRoom
 08096F9C EnterSwankysDash                ; game mode 7 [emulator]
 08098648 EnterCrankysDojo                ; game mode 8 [emulator]
 08099C68 EnterBananaBirdCave             ; game mode 9: secret cave crystal game [emulator]

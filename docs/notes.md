@@ -774,7 +774,13 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
   * "Trev" is presumably programmer Trevor Attwood.
 * **Cut Funky challenge 5, "Slalom"** [ROM, prototype text]: the prototype lists five Funky challenges, the fifth a
   timed target course ("hit the red ones going forward, blue ones in reverse"). Retail removed it from the menu and
-  replaced its briefing with "NOT USED". It is very likely the unused Cobra Track 4 below.
+  replaced its briefing with "NOT USED".
+  * Proof that it is Cobra Track 4: the prototype's `FunkyChallenge_GetRoom` (`0x0808DF10`) has five cases, the fifth
+    returning room 0xEB (Cobra Track 4), and `FunkyRoom_GetChallenge` maps 0xEB back to 4. Retail
+    (`FunkyChallenge_GetRoom`, US `0x08091DAC`) has only four cases.
+  * The prototype menu still draws only four lines. Forcing challenge 4 in the emulator (break on `0x0808DF10`, set
+    r0 = 4) loads an empty grass field with a 4:00:00 timer and the health bar. It shows "MISSION COMPLETE!" almost at
+    once and goes to the record name entry. The course had no content yet in May 2005.
 * **Unused Funky minigame = Cobra Track 4 (record 235)** [ROM]:
   * Funky's minigame selection uses four level-record bytes: US `0x91DCA/0x91DCE/0x91DD2/0x91DD6` (`movs r1, #imm`);
     EU `0x92B9E/0x92BA2/0x92BA6/0x92BAA`; JP `0x93042/0x93046/0x9304A/0x9304E`.

@@ -10388,7 +10388,7 @@ sub_08074F70:
 	thumb_func_start sub_08074F74
 sub_08074F74:
 	push {r4, lr}
-	bl sub_0808DF10
+	bl FunkyChallenge_GetRoom
 	adds r4, r0, #0
 	bl Frontend_SetNextRoom
 	ldr r1, _08074FA0 @ =gGameState
@@ -10624,7 +10624,7 @@ _08075150:
 	cmp r2, #0
 	beq _0807524C
 	ldr r0, [r5, #0xc]
-	bl sub_0808DF10
+	bl FunkyChallenge_GetRoom
 	bl sub_0808E09C
 	adds r6, r0, #0
 	movs r0, #1
@@ -10787,7 +10787,7 @@ _080752AA:
 	b _080752DA
 _080752BE:
 	ldr r0, [r5, #0xc]
-	bl sub_0808DF10
+	bl FunkyChallenge_GetRoom
 	bl sub_0808E09C
 	adds r1, r0, #0
 	adds r0, r5, #0

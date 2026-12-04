@@ -48,3 +48,4 @@
 	.set gActorClasses, 0x08712214
 	.set gLevelTable, 0x08714AE4
 	.set gSongHeaderPtrs, 0x0871F970
+	.set gFontTable, 0x08F4BDE4

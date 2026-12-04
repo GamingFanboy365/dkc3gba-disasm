@@ -3971,8 +3971,8 @@
 08092FE0 thumb sub_08092FE0
 08092FEC thumb sub_08092FEC
 0809300C thumb sub_0809300C
-08093024 thumb sub_08093024
-08093058 thumb sub_08093058
+08093024 thumb FunkyChallenge_GetRoom
+08093058 thumb FunkyRoom_GetChallenge
 0809308C thumb sub_0809308C
 080930C8 thumb sub_080930C8
 0809311C thumb sub_0809311C
