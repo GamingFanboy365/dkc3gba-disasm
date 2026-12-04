@@ -642,6 +642,36 @@ four versions (prototype screen 48).
     カオスのかくれが, クレマトアとう.
   * The Music Player track names stay in English in JP.
 
+### Text differences between versions
+
+Compared with `tools/text.py` (bank 0, English).
+
+* **US vs EU English**: only four differences.
+  * EU adds "Language" and "English / Français / Deutsche / Español / Italiano" (Options), so EU ids from 53 up are
+    shifted by 1, and by 2 from 56 up.
+  * Music Player: song 10 "Banana Queen" (US) vs "Jungle Ambience" (EU).
+  * Cranky on finding Krematoa: "I bet you cheeky monkeys used the Nintendo Power guide!" (US) vs "...used the Nintendo
+    Official Magazine UK!" (EU).
+  * "RATING: " vs "RATING : " on the All-Time Greats screen.
+* **Prototype vs US** (beyond the many punctuation and grammar fixes):
+  * no Music Player strings; "SELECT to quit" (retail "Press SELECT to quit."); "Saving game, do not turn off.";
+    "Lap: " (retail "L ", plus a new "MISSION END").
+  * Funky's challenge list has a **fifth entry, "Challenge 5 - Slalom"**, with its briefing: "Okay then, this is my
+    final challenge! Fly through all the targets in the quickest possible time. Hit the red ones going forward, blue
+    ones in reverse. The better the time, the greater the prize. Beat XXXX to complete the challenge!" Retail keeps
+    the slot but the text is "NOT USED" (JP "・・・"). This fits the unused Cobra Track 4 room (see Unused).
+  * The Race briefing asks you to "beat my time of XX.XX"; retail just says to complete three laps.
+  * Funky's results are generic ("Challenge complete." / "Challenge failed." / "All challenges complete."); retail
+    has a line per challenge, and the last one gives the Banana Bird.
+  * Cranky's Dojo and Swanky's Dash world list: 8 worlds, Razor Ridge before Pacifica, no Krematoa (retail: 9 worlds,
+    Pacifica before Razor Ridge, Krematoa last).
+  * The All-Time Greats ranks are listed best first (retail: worst first).
+  * Lines that later use the player's name (`XXXXX`) say "my friends" or "hombres" in the prototype.
+  * Banana Queen's ending speech is one string (retail splits it in two); "00 of my children" (retail "XX").
+  * Bachelor: "I would have pulled for sure." (retail "I would have found a girl for sure.").
+  * Blue: "I get lots of post" (retail and EU: "mail").
+  * "Brash's Cabin" (retail "Brash's Stadium"); "Funky's Challenge" (retail "Funky's Rentals").
+
 ### Credits differences (secondary bank, string 10000)
 
 | | prototype | US/JP | EU |
@@ -742,6 +772,9 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
     Left/Right the frame, Start plays the sequence (see "Frontend screens").
   * Trev's Test Level: enter a bonus game first; when it ends, you land in a test map that shows only a broken background.
   * "Trev" is presumably programmer Trevor Attwood.
+* **Cut Funky challenge 5, "Slalom"** [ROM, prototype text]: the prototype lists five Funky challenges, the fifth a
+  timed target course ("hit the red ones going forward, blue ones in reverse"). Retail removed it from the menu and
+  replaced its briefing with "NOT USED". It is very likely the unused Cobra Track 4 below.
 * **Unused Funky minigame = Cobra Track 4 (record 235)** [ROM]:
   * Funky's minigame selection uses four level-record bytes: US `0x91DCA/0x91DCE/0x91DD2/0x91DD6` (`movs r1, #imm`);
     EU `0x92B9E/0x92BA2/0x92BA6/0x92BAA`; JP `0x93042/0x93046/0x9304A/0x9304E`.
