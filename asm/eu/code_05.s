@@ -11082,7 +11082,7 @@ sub_08055290:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, _08055324 @ =0x03000E24
 	ldr r0, [r0]
 	ldr r1, [r4]
@@ -11250,7 +11250,7 @@ sub_080553E4:
 	str r0, [r6, #0x10]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r6, #0
 	adds r0, #0xa0
 	movs r1, #0x80
@@ -11570,7 +11570,7 @@ sub_0805566C:
 	strb r0, [r1]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r6, #0
 	adds r0, #0xa0
 	movs r1, #0x80
@@ -11654,7 +11654,7 @@ sub_08055714:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	movs r0, #0x18
 	ldrsh r1, [r4, r0]
 	movs r0, #0x90
@@ -12110,7 +12110,7 @@ _08055A74:
 	strb r0, [r1]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r4, r6, #0
 	adds r4, #0x68
 	adds r0, r4, #0

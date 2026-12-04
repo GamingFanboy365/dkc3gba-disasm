@@ -1721,7 +1721,7 @@ _08030CDA:
 	strb r0, [r1]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	adds r5, r7, #0
 	adds r5, #0x68
 	adds r0, r7, #0
@@ -2840,7 +2840,7 @@ sub_0803151C:
 	bl CollisionNode_Register
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	movs r0, #0x1f
 	bl sub_080013E8
 	ldr r1, [r0, #0x14]
@@ -3110,7 +3110,7 @@ sub_08031754:
 	bl sub_08032028
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	bl sub_08031A48
 	movs r2, #0x90
@@ -5245,7 +5245,7 @@ sub_0803275C:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	ldr r0, _080327AC @ =0x080328E9
 	str r0, [r4, #0x5c]
 	add sp, #4
@@ -5310,7 +5310,7 @@ sub_080327D8:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	ldr r0, _08032828 @ =0x0803292D
 	str r0, [r4, #0x5c]
 	add sp, #4
@@ -5380,7 +5380,7 @@ sub_08032854:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	ldr r0, _080328B4 @ =0x08032965
 	str r0, [r4, #0x5c]
 	add sp, #4
@@ -7469,7 +7469,7 @@ sub_0803387C:
 	bne _080338D6
 	adds r0, r6, #0
 	movs r1, #2
-	bl sub_08006750
+	bl Actor_SetBoxShape
 _080338D6:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -7814,7 +7814,7 @@ sub_08033B34:
 	bl CollisionNode_Register
 	adds r0, r6, #0
 	movs r1, #2
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	movs r0, #0x18
 	ldrsh r1, [r6, r0]
 	movs r0, #0xa9
@@ -10227,7 +10227,7 @@ sub_08034F00:
 	str r7, [r0]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	cmp r6, #0
 	bne _08034F58
 	cmp r7, #0
@@ -10302,7 +10302,7 @@ _08034FD6:
 	str r0, [r5, #0x5c]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 _08034FE0:
 	pop {r4, r5}
 	pop {r0}
@@ -10544,7 +10544,7 @@ sub_08035194:
 	beq _080351C0
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	adds r0, #0x80
 	movs r1, #0x1b
@@ -10608,7 +10608,7 @@ sub_0803521C:
 	beq _0803524E
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	adds r0, #0x80
 	movs r1, #0x1b
@@ -10738,7 +10738,7 @@ sub_080352EC:
 	str r7, [r0]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	cmp r6, #0
 	bne _08035344
 	cmp r7, #0
@@ -11040,7 +11040,7 @@ sub_08035534:
 	str r7, [r0]
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	cmp r6, #0
 	bne _0803558C
 	cmp r7, #0
@@ -11673,7 +11673,7 @@ NpcCranky_Init:
 _08035A7E:
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	pop {r4}
 	pop {r0}
 	bx r0

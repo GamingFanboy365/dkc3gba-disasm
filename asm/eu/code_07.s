@@ -1696,7 +1696,7 @@ _08070CE0:
 	cmp r0, #0
 	bne _08070D04
 	adds r0, r4, #0
-	bl sub_08006B1C
+	bl Actor_Despawn
 	b _08070D1C
 _08070D04:
 	adds r1, r4, #0
@@ -1750,7 +1750,7 @@ _08070D48:
 	cmp r0, #0
 	bne _08070D70
 	adds r0, r6, #0
-	bl sub_08006B1C
+	bl Actor_Despawn
 	b _08070E14
 _08070D70:
 	adds r0, r6, #0
@@ -1993,7 +1993,7 @@ _08070ECA:
 	str r0, [r1]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	movs r0, #0x9c
 	lsls r0, r0, #1
 	adds r1, r6, r0
@@ -5297,7 +5297,7 @@ sub_08072844:
 	orrs r0, r1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	adds r0, #0x6c
 	bl Motion_Reset
@@ -6416,7 +6416,7 @@ Sneek87_Init:
 	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	b _0807313C
 _08073132:
 	adds r0, r4, #0
@@ -7928,7 +7928,7 @@ sub_08073CC8:
 	ldr r6, [r0, #4]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, [r4]
 	ldr r1, [r5]
 	ldr r0, [r0]
@@ -7975,7 +7975,7 @@ _08073D1C:
 _08073D2E:
 	adds r0, r5, #0
 	movs r1, #9
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	movs r1, #0
 	bl Motion_SetTargetVelX
@@ -8530,7 +8530,7 @@ sub_08074108:
 	bl CollisionNode_Register
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, _0807415C @ =0x080742D5
 	str r0, [r4, #0x5c]
 	pop {r4, r5, r6}
@@ -9106,7 +9106,7 @@ _080745F4:
 _080745F8:
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r6, #0
 	pop {r4, r5, r6, r7}
 	pop {r1}
@@ -9835,7 +9835,7 @@ sub_08074B60:
 	bl CollisionNode_Register
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -9980,7 +9980,7 @@ _08074C92:
 	bl sub_0800774C
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r5, #0
 	adds r0, #0xa8
 	bl Motion_Reset
@@ -11161,7 +11161,7 @@ sub_08075564:
 	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #0xd
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r5, r4, #0
 	adds r5, #0x68
 	movs r1, #0x80
@@ -13967,7 +13967,7 @@ sub_08076A08:
 	str r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl sub_080A9CA4
@@ -14567,7 +14567,7 @@ sub_08076EFC:
 	bne _08076F5E
 	adds r0, r6, #0
 	movs r1, #0xa
-	bl sub_08006930
+	bl Actor_SetBoxShape
 _08076F5E:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -29010,7 +29010,7 @@ sub_0807F344:
 	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	bl sub_0807F434
 	ldr r0, _0807F368 @ =0x0807F395
@@ -29441,7 +29441,7 @@ sub_0807F64C:
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -29480,7 +29480,7 @@ sub_0807F690:
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -30500,7 +30500,7 @@ sub_0807FE38:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, _0807FE5C @ =0x0807FE71
 	str r0, [r4, #0x5c]
 	pop {r4}

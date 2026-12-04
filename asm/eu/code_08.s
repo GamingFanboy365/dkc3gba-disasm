@@ -14156,7 +14156,7 @@ sub_08086F2C:
 	str r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
 	movs r2, #0x7f
@@ -15591,7 +15591,7 @@ _08087EAC:
 	str r0, [r6, #0x78]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	bl sub_080882B0
 	movs r1, #0xc4
 	lsls r1, r1, #1
@@ -17238,7 +17238,7 @@ _08088BE6:
 	thumb_func_start sub_08088C04
 sub_08088C04:
 	push {lr}
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl sub_0808BCB0
 	bl sub_08088C24
 	movs r0, #1
@@ -17301,7 +17301,7 @@ sub_08088C78:
 	thumb_func_start sub_08088C84
 sub_08088C84:
 	push {lr}
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl sub_08088CA0
 	movs r0, #1
 	bl Camera_SetStyle
@@ -17362,7 +17362,7 @@ sub_08088CEC:
 	thumb_func_start sub_08088CF8
 sub_08088CF8:
 	push {lr}
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl sub_08088D18
 	movs r0, #1
 	bl Camera_SetStyle
@@ -19195,7 +19195,7 @@ _08089A66:
 	bl Motion_Reset
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #5
@@ -20613,7 +20613,7 @@ _0808A4FC:
 	strh r0, [r2]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	movs r2, #0xc0
 	lsls r2, r2, #1
 	adds r0, r7, r2
@@ -21706,7 +21706,7 @@ _0808AD68:
 	str r0, [r6, #0x78]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	bl sub_0808B1A4
 	movs r1, #0xc2
 	lsls r1, r1, #1
@@ -22695,7 +22695,7 @@ _0808B530:
 	str r0, [r6, #0x78]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	movs r1, #0xc2
 	lsls r1, r1, #1
 	adds r0, r6, r1
@@ -25266,7 +25266,7 @@ _0808CA1E:
 	bl sub_08007A5C
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	bl sub_0808CE54
 	ldr r0, _0808CA90 @ =0x0808D0B9
 	str r0, [r6, #0x5c]
@@ -29191,7 +29191,7 @@ _0808E80C:
 	bl AdvanceFrame
 	bl sub_0808EA84
 	bl UpdateKeys
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	bl sub_0808EEB4
 	bl sub_080A8470
@@ -29329,7 +29329,7 @@ _0808E970:
 	bl AdvanceFrame
 	bl sub_0808EA84
 	bl UpdateKeys
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl sub_0808EFE8
 	bl UpdateAllActors
 	bl sub_080A8470

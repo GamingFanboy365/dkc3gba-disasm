@@ -1411,7 +1411,7 @@ sub_08090A58:
 	str r0, [r1]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, _08090BC4 @ =0x08090DF9
 	str r0, [r6, #0x5c]
 	ldr r0, [r6]
@@ -2541,7 +2541,7 @@ sub_08091458:
 	beq _080914E6
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	movs r1, #0x9e
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -2809,7 +2809,7 @@ _0809168E:
 	str r4, [r0]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, _080916A8 @ =0x08091821
 	str r0, [r6, #0x5c]
 _080916A2:
@@ -3845,7 +3845,7 @@ sub_08091E4C:
 	str r0, [r4, #8]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -5236,7 +5236,7 @@ _080929DC:
 	ldrsh r0, [r0, r1]
 	bl sub_080A6804
 	bl sub_08091F30
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl sub_08009810
 	bl ResetBlendRegs
 	movs r0, #1
@@ -5258,7 +5258,7 @@ _08092A14:
 	bl sub_08092AE0
 	bl UpdateKeys
 	bl sub_080A8B74
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	ldr r0, _08092AD8 @ =gGamePaused
 	ldrb r0, [r0]
@@ -5863,7 +5863,7 @@ _08092E2A:
 	str r0, [r1]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r6, r1
@@ -6577,7 +6577,7 @@ sub_080932E4:
 	bl sub_08095EA8
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	add sp, #8
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -6894,7 +6894,7 @@ _08093622:
 	bl sub_08095EA8
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, _080936BC @ =0x08093839
 	str r0, [r6, #0x5c]
 	add sp, #8
@@ -7524,7 +7524,7 @@ _08093B02:
 	bl sub_08095EA8
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, _08093BA4 @ =0x08093E29
 	str r0, [r6, #0x5c]
 	add sp, #8
@@ -8596,7 +8596,7 @@ _080943C4:
 	.word gGameState
 _080943C8:
 	adds r0, r4, #0
-	bl sub_08006B1C
+	bl Actor_Despawn
 _080943CE:
 	bl sub_08094EA8
 	pop {r4}
@@ -14746,7 +14746,7 @@ sub_080973A4:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl sub_08097508
@@ -15001,7 +15001,7 @@ sub_08097594:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r6, r4, #0
 	adds r6, #0x78
 	ldr r2, _080975E8 @ =0x0870ECF8
@@ -15524,7 +15524,7 @@ sub_08097970:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	pop {r0}
 	bx r0
 _08097994:
@@ -15633,7 +15633,7 @@ sub_08097A3C:
 	strb r0, [r1]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, [r5, #0x10]
 	movs r1, #0x80
 	lsls r1, r1, #1
@@ -16666,7 +16666,7 @@ _08098214:
 	ldrsh r0, [r0, r1]
 	bl sub_080A6804
 	bl sub_080982DC
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	ldr r0, _080982A8 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r4
@@ -16678,7 +16678,7 @@ _0809822E:
 	bl sub_080982B0
 	bl UpdateKeys
 	bl Camera_Update
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	bl sub_080983DC
 	bl DrawAllActors
@@ -17475,7 +17475,7 @@ sub_08098870:
 	strh r1, [r0, #0xa]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r6, r4, #0
 	adds r6, #0x68
 	movs r1, #0x80
@@ -18212,7 +18212,7 @@ sub_08098E40:
 	strb r0, [r1]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r4, r7, #0
 	adds r4, #0x74
 	movs r6, #0x80
@@ -19550,7 +19550,7 @@ _08099844:
 	ldrsh r0, [r0, r1]
 	bl sub_080A6804
 	bl sub_08099AD0
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl sub_08099924
 	ldr r1, _080998EC @ =0x03000234
 	ldrh r0, [r7]
@@ -19566,7 +19566,7 @@ _08099868:
 	bl sub_080998F8
 	bl UpdateKeys
 	bl Camera_Update
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	bl sub_080AA624
 	bl sub_08099B70
@@ -20823,7 +20823,7 @@ sub_0809A208:
 	ldr r1, [r0, #0x1c]
 	strb r3, [r1, #4]
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	pop {r0}
 	bx r0
 _0809A238:
@@ -20859,7 +20859,7 @@ sub_0809A24C:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, [r4, #0x10]
 	movs r1, #0x44
 	orrs r0, r1
@@ -20902,7 +20902,7 @@ sub_0809A294:
 	strb r0, [r1, #2]
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r5, r4, #0
 	adds r5, #0x68
 	adds r0, r5, #0
@@ -20985,7 +20985,7 @@ sub_0809A358:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	adds r0, #0xa0
 	str r5, [r0]
@@ -21327,7 +21327,7 @@ _0809A620:
 	ldrsh r0, [r0, r1]
 	bl sub_080A6804
 	bl sub_0809A534
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	ldr r1, _0809A6C4 @ =0x03000234
 	ldrh r0, [r7]
 	strh r0, [r1]
@@ -21342,7 +21342,7 @@ _0809A640:
 	bl sub_0809A6D0
 	bl UpdateKeys
 	bl Camera_Update
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	bl sub_080AA624
 	bl sub_0809A6FC
@@ -21988,7 +21988,7 @@ _0809AB50:
 	ldrsh r0, [r0, r1]
 	bl sub_080A6804
 	bl sub_0809AA7C
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	ldr r1, _0809ABF4 @ =0x03000234
 	ldrh r0, [r7]
 	strh r0, [r1]
@@ -22003,7 +22003,7 @@ _0809AB70:
 	bl sub_0809AC00
 	bl UpdateKeys
 	bl Camera_Update
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	bl sub_080AA624
 	bl sub_0809AC2C
@@ -22675,7 +22675,7 @@ _0809B0DE:
 	bl sub_080A6804
 	bl sub_0809B1F8
 	bl sub_080A7C00
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	ldr r1, _0809B1B8 @ =0x03000234
 	mov r2, r8
 	ldrh r0, [r2]
@@ -22708,7 +22708,7 @@ _0809B130:
 	bl sub_0809B1C8
 	bl UpdateKeys
 	bl Camera_Update
-	bl sub_08006934
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	bl sub_08086494
 	bl sub_08016168
@@ -22946,7 +22946,7 @@ sub_0809B318:
 	strb r2, [r0, #4]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, _0809B358 @ =0x0809B3B5
 	str r0, [r4, #0x5c]
 	pop {r4}
@@ -23185,7 +23185,7 @@ sub_0809B494:
 	strh r0, [r1]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r1, r7, #0
 	adds r1, #0xd8
 	movs r0, #0xb4
@@ -23495,7 +23495,7 @@ _0809B726:
 	strh r0, [r1]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r1, r5, #0
 	adds r1, #0xa0
 	movs r0, #0xb4
@@ -23603,7 +23603,7 @@ sub_0809B7C8:
 	strh r5, [r0]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r7, #0
 	adds r0, #0xe0
 	str r6, [r0]
@@ -23982,7 +23982,7 @@ sub_0809BAF8:
 	strb r2, [r0, #4]
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r4, #0x68
 	adds r0, r4, #0
 	bl Motion_Reset
@@ -24064,7 +24064,7 @@ sub_0809BB98:
 	strb r3, [r0, #4]
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r5, r4, #0
 	adds r5, #0x68
 	adds r0, r5, #0
@@ -24270,7 +24270,7 @@ sub_0809BD18:
 	strb r3, [r0, #4]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r0, r5, #0
 	adds r0, #0x1c
 	adds r4, r5, #0
@@ -24575,7 +24575,7 @@ _0809BF6A:
 	strb r3, [r0, #4]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	adds r4, r5, #0
 	adds r4, #0x68
 	adds r0, r4, #0
@@ -24787,7 +24787,7 @@ _0809C110:
 	strb r3, [r0, #4]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	ldr r0, _0809C150 @ =0x0809C1AD
 	str r0, [r4, #0x5c]
 	pop {r4, r5}
@@ -25040,7 +25040,7 @@ sub_0809C2D4:
 	movs r1, #0xfc
 	strb r1, [r2]
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	pop {r0}
 	bx r0
 _0809C300:
@@ -25089,7 +25089,7 @@ sub_0809C33C:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	str r5, [r4, #0x68]
 	ldr r0, _0809C364 @ =0x0809C379
 	str r0, [r4, #0x5c]
@@ -25693,7 +25693,7 @@ _0809C7BE:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -30588,7 +30588,7 @@ _0809ED62:
 _0809ED64:
 	ldr r0, [r4, #0xc]
 	movs r1, #1
-	bl sub_08006930
+	bl Actor_SetBoxShape
 	movs r0, #0x28
 	bl GetGameFlag
 	cmp r0, #0

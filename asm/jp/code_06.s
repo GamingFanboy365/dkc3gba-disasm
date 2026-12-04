@@ -2259,7 +2259,7 @@ sub_080610AC:
 	bl Sensor_Register
 	adds r0, r7, #0
 	movs r1, #2
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	ldr r0, _08061158 @ =0x086F4D94
 	str r0, [r6, #0xc]
 	ldr r0, [r7, #0x1c]
@@ -2681,7 +2681,7 @@ sub_080614A4:
 	bl sub_080077FC
 	adds r0, r7, #0
 	movs r1, #2
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	ldr r0, _08061564 @ =0x08061765
 	str r0, [r7, #0x5c]
 	ldr r0, _08061568 @ =0x086F4E18
@@ -3153,7 +3153,7 @@ sub_08061864:
 	ldrb r1, [r1, #1]
 	strb r1, [r2, #1]
 	movs r1, #2
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -3568,7 +3568,7 @@ sub_08061C20:
 	bl sub_080077FC
 	adds r0, r7, #0
 	movs r1, #2
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	ldr r0, _08061CC0 @ =0x086F4E6C
 	str r0, [r6, #0xc]
 	ldr r0, [r7, #0x1c]
@@ -12179,12 +12179,12 @@ sub_08066754:
 	bne _08066798
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	b _080667A0
 _08066798:
 	adds r0, r6, #0
 	movs r1, #6
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 _080667A0:
 	adds r1, r6, #0
 	adds r1, #0x9c
@@ -12520,7 +12520,7 @@ sub_080669F4:
 _08066A1E:
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 _08066A26:
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
@@ -12597,7 +12597,7 @@ sub_08066AA4:
 	beq _08066ABC
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 _08066ABC:
 	adds r0, r4, #0
 	adds r0, #0xc0
@@ -13617,7 +13617,7 @@ _08067220:
 _08067234:
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	ldr r0, _0806724C @ =0x08067271
 	str r0, [r5, #0x5c]
 	pop {r4, r5}
@@ -14568,7 +14568,7 @@ sub_0806792C:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	ldr r0, _0806797C @ =0x08067991
 	str r0, [r4, #0x5c]
 	pop {r4, r5}
@@ -21948,7 +21948,7 @@ KongLetterK_Init:
 	bne _0806B5B0
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	b _0806B5CA
 	.incbin "baserom_jp.gba", 0x6B5AA, 0x2
 _0806B5AC:
@@ -22006,7 +22006,7 @@ KongLetterO_Init:
 	bne _0806B624
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	b _0806B63E
 _0806B620:
 	.word sub_0806B778+1
@@ -22063,7 +22063,7 @@ KongLetterN_Init:
 	bne _0806B698
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	b _0806B6B2
 _0806B694:
 	.word sub_0806B778+1
@@ -22120,7 +22120,7 @@ KongLetterG_Init:
 	bne _0806B70C
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	b _0806B726
 _0806B708:
 	.word sub_0806B778+1
@@ -23376,7 +23376,7 @@ _0806BFDA:
 	bl sub_080077FC
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	ldr r0, _0806C040 @ =0x0806C369
 	str r0, [r6, #0x5c]
 	pop {r4, r5, r6}
@@ -23650,7 +23650,7 @@ sub_0806C210:
 	beq _0806C23E
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	adds r1, r5, #0
 	adds r1, #0xa0
 	movs r0, #0x96
@@ -24045,7 +24045,7 @@ sub_0806C4F4:
 	strb r0, [r1]
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 _0806C536:
 	ldr r1, [r5, #0x1c]
 	ldrh r0, [r1, #8]
@@ -24347,7 +24347,7 @@ sub_0806C708:
 	strh r0, [r1, #6]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	adds r5, #0x4c
 	adds r0, r7, #0
 	adds r1, r5, #0
@@ -25690,7 +25690,7 @@ _0806D260:
 	bl sub_0806D28C
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -25702,7 +25702,7 @@ sub_0806D274:
 	bl sub_0806D28C
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -26104,7 +26104,7 @@ sub_0806D578:
 	cmp r0, #0x96
 	beq _0806D5AE
 	ldr r0, [r4, #0x14]
-	bl sub_080A5F40
+	bl BoxShape14_PlacementInRange
 	cmp r0, #0
 	bne _0806D5F6
 _0806D5AE:
@@ -26116,14 +26116,14 @@ _0806D5AE:
 	lsls r0, r0, #1
 	adds r5, r4, r0
 	ldr r0, [r5]
-	bl sub_080A5888
+	bl BoxShape2_ActorInRange
 	cmp r0, #0
 	bne _0806D5F6
 	ldr r0, [r5]
 	bl Actor_Destroy
 _0806D5CE:
 	adds r0, r4, #0
-	bl sub_08006B9C
+	bl Actor_Despawn
 	b _0806D5F6
 _0806D5D6:
 	adds r0, r4, #0
@@ -26134,7 +26134,7 @@ _0806D5D6:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	ldr r0, [r0]
-	bl sub_080A5888
+	bl BoxShape2_ActorInRange
 	cmp r0, #0
 	bne _0806D5F6
 	adds r0, r4, #0
@@ -27872,7 +27872,7 @@ sub_0806E2C4:
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -28340,7 +28340,7 @@ sub_0806E6FC:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	ldr r0, _0806E734 @ =0x0806EA91
 	b _0806E73A
 _0806E730:
@@ -29070,7 +29070,7 @@ sub_0806ECA4:
 	str r0, [r1]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 	ldr r0, _0806ED18 @ =0x0806EEBD
 	str r0, [r5, #0x5c]
 	pop {r4, r5, r6}
@@ -29505,7 +29505,7 @@ _0806EFBC:
 	str r0, [r7, #0x5c]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 _0806F05E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -29780,7 +29780,7 @@ _0806F272:
 	str r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080069B0
+	bl Actor_SetBoxShape
 _0806F292:
 	pop {r4, r5}
 	pop {r0}

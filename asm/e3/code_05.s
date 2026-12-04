@@ -9390,7 +9390,7 @@ sub_080545AC:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	ldr r0, _08054640 @ =0x03000EB4
 	ldr r0, [r0]
 	ldr r1, [r4]
@@ -9558,7 +9558,7 @@ sub_08054700:
 	str r0, [r6, #0x10]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	adds r0, r6, #0
 	adds r0, #0xa0
 	movs r1, #0x80
@@ -9876,7 +9876,7 @@ sub_08054984:
 	strb r0, [r1]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	adds r0, r6, #0
 	adds r0, #0xa0
 	movs r1, #0x80
@@ -9960,7 +9960,7 @@ sub_08054A2C:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	movs r0, #0x18
 	ldrsh r1, [r4, r0]
 	movs r0, #0x8f
@@ -10416,7 +10416,7 @@ _08054D8C:
 	strb r0, [r1]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	adds r4, r6, #0
 	adds r4, #0x68
 	adds r0, r4, #0
@@ -31784,7 +31784,7 @@ sub_0805F130:
 	bl Sensor_Register
 	adds r0, r7, #0
 	movs r1, #2
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	ldr r0, _0805F1DC @ =0x0872B298
 	str r0, [r6, #0xc]
 	ldr r0, [r7, #0x1c]
@@ -32100,7 +32100,7 @@ sub_0805F37C:
 	bl sub_0800759C
 	adds r0, r7, #0
 	movs r1, #2
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	ldr r0, _0805F43C @ =0x0805F625
 	str r0, [r7, #0x5c]
 	ldr r0, _0805F440 @ =0x0872B31C
@@ -32544,7 +32544,7 @@ sub_0805F710:
 	movs r1, #0x1f
 	strb r1, [r2]
 	movs r1, #2
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -32864,7 +32864,7 @@ sub_0805F930:
 	bl sub_0800759C
 	adds r0, r7, #0
 	movs r1, #2
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	ldr r0, _0805F9D0 @ =0x0872B370
 	str r0, [r6, #0xc]
 	ldr r0, [r7, #0x1c]

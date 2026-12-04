@@ -2037,7 +2037,7 @@ _080A0FEC:
 	ldrh r0, [r0]
 	strh r0, [r1]
 	bl sub_080A61A0
-	bl sub_08006754
+	bl Actors_UpdateStreaming
 	ldr r0, _080A1028 @ =gBackground
 	ldr r0, [r0]
 	movs r4, #6
@@ -2067,7 +2067,7 @@ _080A102C:
 	bl UpdateKeys
 	bl sub_080A1E2C
 	bl sub_080A19D4
-	bl sub_08006754
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	ldr r0, _080A106C @ =gGamePaused
 	ldrb r0, [r0]
@@ -4352,7 +4352,7 @@ _080A2240:
 	bl Actor_Spawn
 _080A224A:
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 _080A2250:
 	ldr r0, _080A2268 @ =gBackground
 	ldr r0, [r0]
@@ -11144,7 +11144,7 @@ _080A55BA:
 	ldrh r0, [r7]
 	strh r0, [r1]
 	bl sub_080A57C0
-	bl sub_08006754
+	bl Actors_UpdateStreaming
 	bl sub_08017738
 	bl sub_0808270C
 	ldr r0, _080A563C @ =gNextGameMode
@@ -11159,7 +11159,7 @@ _080A55D8:
 	bl UpdateKeys
 	bl sub_080A19D4
 	bl sub_080A1E2C
-	bl sub_08006754
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	ldr r0, _080A5640 @ =gGamePaused
 	ldrb r0, [r0]

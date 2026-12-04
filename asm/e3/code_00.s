@@ -11405,22 +11405,22 @@ _08006744:
 _0800674C:
 	.word gActorClasses
 
-	thumb_func_start sub_08006750
-sub_08006750:
+	thumb_func_start Actor_SetBoxShape
+Actor_SetBoxShape:
 	strb r1, [r0, #0x1a]
 	bx lr
 
-	thumb_func_start sub_08006754
-sub_08006754:
+	thumb_func_start Actors_UpdateStreaming
+Actors_UpdateStreaming:
 	push {lr}
-	bl sub_08006848
-	bl sub_08006954
+	bl Placements_SpawnInRange
+	bl Actors_DespawnOutOfRange
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x6762, 0x2
 
-	thumb_func_start sub_08006764
-sub_08006764:
+	thumb_func_start Placement_Spawn
+Placement_Spawn:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Actor_SpawnFromPlacement
@@ -11458,7 +11458,7 @@ sub_08006794:
 	cmp r5, r0
 	bne _080067AC
 	adds r0, r4, #0
-	bl sub_08006764
+	bl Placement_Spawn
 	b _0800683A
 _080067AC:
 	ldr r2, _080067BC @ =gPlacementList
@@ -11512,7 +11512,7 @@ _08006800:
 	cmp r0, #0
 	bne _0800680E
 	adds r0, r4, #0
-	bl sub_08006764
+	bl Placement_Spawn
 _0800680E:
 	movs r0, #2
 	ldrsh r1, [r4, r0]
@@ -11546,8 +11546,8 @@ _08006840:
 _08006844:
 	.word gPlacementList
 
-	thumb_func_start sub_08006848
-sub_08006848:
+	thumb_func_start Placements_SpawnInRange
+Placements_SpawnInRange:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -11623,7 +11623,7 @@ _080068D8:
 	.word 0x087304E8
 _080068DC:
 	adds r0, r4, #0
-	bl sub_08006764
+	bl Placement_Spawn
 _080068E2:
 	ldr r5, [r5, #4]
 	cmp r5, #0
@@ -11642,8 +11642,8 @@ _080068F0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080068FC
-sub_080068FC:
+	thumb_func_start Actor_DespawnGroup
+Actor_DespawnGroup:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, [r5, #0x14]
@@ -11667,18 +11667,18 @@ _08006904:
 	cmp r1, r0
 	bne _08006930
 	adds r0, r3, #0
-	bl sub_0800693C
+	bl Actor_Despawn
 	adds r3, r4, #0
 	b _08006904
 _08006930:
 	adds r0, r5, #0
-	bl sub_0800693C
+	bl Actor_Despawn
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0800693C
-sub_0800693C:
+	thumb_func_start Actor_Despawn
+Actor_Despawn:
 	push {lr}
 	ldr r3, [r0, #0x14]
 	ldrh r2, [r3]
@@ -11691,8 +11691,8 @@ sub_0800693C:
 _08006950:
 	.word 0x0000FFEF
 
-	thumb_func_start sub_08006954
-sub_08006954:
+	thumb_func_start Actors_DespawnOutOfRange
+Actors_DespawnOutOfRange:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -11777,7 +11777,7 @@ _080069F0:
 	.word 0x087304E8
 _080069F4:
 	adds r0, r6, #0
-	bl sub_080068FC
+	bl Actor_DespawnGroup
 _080069FA:
 	cmp r5, #0
 	beq _08006A8E
@@ -11835,7 +11835,7 @@ _08006A3E:
 	cmp r0, #0
 	bne _08006A8E
 	adds r0, r6, #0
-	bl sub_0800693C
+	bl Actor_Despawn
 	b _08006A8E
 _08006A70:
 	.word 0x087304E8

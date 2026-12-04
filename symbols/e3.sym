@@ -9,6 +9,7 @@
 03000320 gSoftResetDisabled              ; data
 03000380 gObjPalRefs                     ; data. u8[16] reference count per OBJ palette slot
 0300039C gBackground                     ; data. pointer: BG state; +6 record, +0xC/+0x10 size in pixels, per-layer 0x54-byte blocks from +0x3C
+030003A8 gSpriteCount                    ; data. live sprite count
 030003AC gNextGameMode                   ; data. request read by GameLoop (-1 = none)
 030003C0 gObjPalIds                      ; data. u16[16] palette id (archive type 0 index) per slot, 0xFFFF = free
 030003E0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
@@ -17,6 +18,7 @@
 03000450 gObjPalWork                     ; data. pointer: 16 slots x 16 colours as 0x00BBGGRR words
 03000454 gActorList                      ; data. head of the active actor list
 03000460 gIrqTable                       ; data. IRQ handler table used by IrqDispatcher
+03000498 gSharedTiles                    ; data. pointer: 10 x {s16 bank, s16 first tile, s16 tiles, u8 refs, u8}
 030004A4 gObjPalBuffer                   ; data. pointer: OBJ palette buffer (16 x 32 bytes)
 030004BC gSaveInProgress                 ; data
 030004C0 gKeysHeld                       ; data
@@ -126,6 +128,13 @@
 08006398 Room_BuildCellLists             
 08006624 Room_LoadType6                  ; record +0x0C -> type 6 region list
 08006708 Actor_SpawnFromPlacement        ; (placement entry: +2 class, +4 x, +6 y) -> actor (+0x14 = entry) or NULL
+08006750 Actor_SetBoxShape               ; (actor, shape) +0x1A: which BoxShapeN_ActorInRange test keeps it alive (-1 = take it from the placement)
+08006754 Actors_UpdateStreaming          ; Placements_SpawnInRange, then Actors_DespawnOutOfRange
+08006764 Placement_Spawn                 ; Actor_SpawnFromPlacement; shape from placement flags >> 11 unless set; flags |= 0x10 (spawned)
+08006848 Placements_SpawnInRange         ; grid cells around the screen: entries without flags 0x18 whose BoxShapeN_PlacementInRange passes
+080068FC Actor_DespawnGroup              ; despawns the actor and the following members of its placement group
+0800693C Actor_Despawn                   ; clears placement flag 0x10 (may respawn later) and destroys the actor
+08006954 Actors_DespawnOutOfRange        ; actors with a placement leave when their shape test fails; group members (flag 0x20, group id +8) leave together
 08006AFC ActorPool_Alloc                 ; size from gActorClasses[class] +0x1A
 08006B38 ActorList_RemoveAndFree         
 08006B4C ActorList_Append                
@@ -276,6 +285,7 @@
 08019DEC ParryCrate_Init                 ; class 38 [emu]
 08019E54 ParryCrate_Update               ; class 38 [emu]
 08019E60 ParryCrate_Destroy              ; class 38 [emu]
+0801BE60 BoxShape16_ActorInRange         ; (actor) -> 1 while the actor stays in its active area
 0801C924 NpcWrinkly283_Init              ; class 283 [emu]
 0801C978 NpcWrinkly283_Update            ; class 283 [emu]
 0801C97C NpcWrinkly283_Destroy           ; class 283 [emu]
@@ -625,6 +635,54 @@
 0809D5C4 IsFrontendRoom                  ; (room) -> 1 if a frontend screen uses the room
 0809D5EC Frontend_SetNextRoom            ; sets gFrontend->+0x2C (room for the next game mode)
 0809D654 Frontend_GetScreenData          ; gFrontend->+0x24: the active screen's private data (freed on exit)
+0809E220 BoxShape0_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E224 BoxShape0_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809E228 BoxShape0_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E240 BoxShape1_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E244 BoxShape1_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809E248 BoxShape1_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E27C BoxShape8_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E2F0 BoxShape8_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809E364 BoxShape8_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E3DC BoxShape11_PlacementInRange     ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E434 BoxShape11_ActorInRange         ; (actor) -> 1 while the actor stays in its active area
+0809E48C BoxShape11_GetBounds            ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E4D8 BoxShape12_PlacementInRange     ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E514 BoxShape12_ActorInRange         ; (actor) -> 1 while the actor stays in its active area
+0809E550 BoxShape12_GetBounds            ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E580 BoxShape2_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E5B8 BoxShape2_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809E654 BoxShape2_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E688 BoxShape3_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E6C4 BoxShape3_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809E700 BoxShape3_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E734 BoxShape6_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E764 BoxShape6_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809E7BC BoxShape6_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E7F0 BoxShape7_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E828 BoxShape7_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809E888 BoxShape7_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E8B0 BoxShape13_PlacementInRange     ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E8D0 BoxShape13_ActorInRange         ; (actor) -> 1 while the actor stays in its active area
+0809E90C BoxShape13_GetBounds            ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E910 BoxShape5_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809E954 BoxShape5_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809E998 BoxShape5_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809E9D8 BoxShape4_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809EA14 BoxShape4_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809EA50 BoxShape4_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809EA84 BoxShape10_PlacementInRange     ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809EAAC BoxShape10_ActorInRange         ; (actor) -> 1 while the actor stays in its active area
+0809EAD4 BoxShape10_GetBounds            ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809EB10 BoxShape9_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809EB38 BoxShape9_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+0809EB60 BoxShape9_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809EB9C BoxShape14_PlacementInRange     ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809EC00 BoxShape14_ActorInRange         ; (actor) -> 1 while the actor stays in its active area
+0809EC64 BoxShape14_GetBounds            ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
+0809ECD4 BoxShape15_PlacementInRange     ; (placement entry) -> 1 if its spawn box overlaps the active area
+0809ED34 BoxShape15_ActorInRange         ; (actor) -> 1 while the actor stays in its active area
+0809ED94 BoxShape15_GetBounds            ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
 0809EE04 Motion_InitFromPlacement        ; (motion, placement entry, arg): skips the optional entry fields (flags 0x20/0x80), type = flags & 7
 0809EE38 Motion_Reset                    ; clears velocities, +0x24 = 0, +0x26 = 0x600 (max fall), decel = -1, speed scale 1.0
 0809EE78 Motion_Init                     ; (motion, params, arg, type 1-6): Motion_Reset, then per-type setup (+0x10 = type)
@@ -708,5 +766,3 @@
 08730BE4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 087333D4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 08F53568 gFontTable                      ; data. font descriptors {u16 glyph w, line h, cell h, ..., +0xE tiles/glyph, +0x10 chars resource, +0x12 ?, +0x14 char map}
-030003A8 gSpriteCount                    ; data. live sprite count
-03000498 gSharedTiles                    ; data. pointer: 10 x {s16 bank, s16 first tile, s16 tiles, u8 refs, u8}

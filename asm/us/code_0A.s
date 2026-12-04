@@ -3248,7 +3248,7 @@ _080A19E0:
 	movs r0, #0
 	movs r1, #0
 	bl sub_08064058
-	bl sub_08006784
+	bl Actors_UpdateStreaming
 	ldr r1, _080A1A2C @ =0x086F3C20
 	ldr r0, [r6, #0xc]
 	lsls r0, r0, #2
@@ -6111,7 +6111,7 @@ _080A2F42:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _080A2F62
-	bl sub_08006784
+	bl Actors_UpdateStreaming
 _080A2F62:
 	bl UpdateAllActors
 	bl Frontend_Update
@@ -8172,10 +8172,20 @@ _080A3EC8:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0xA3ED6, 0x122
+	.incbin "baserom_us.gba", 0xA3ED6, 0x11A
 
-	thumb_func_start sub_080A3FF8
-sub_080A3FF8:
+	thumb_func_start BoxShape0_PlacementInRange
+BoxShape0_PlacementInRange:
+	movs r0, #0
+	bx lr
+
+	thumb_func_start BoxShape0_ActorInRange
+BoxShape0_ActorInRange:
+	movs r0, #0
+	bx lr
+
+	thumb_func_start BoxShape0_GetBounds
+BoxShape0_GetBounds:
 	push {r4, lr}
 	ldr r4, [sp, #8]
 	ldr r0, _080A400C @ =0xFFFF8001
@@ -8188,10 +8198,19 @@ sub_080A3FF8:
 	bx r0
 _080A400C:
 	.word 0xFFFF8001
-	.incbin "baserom_us.gba", 0xA4010, 0x8
 
-	thumb_func_start sub_080A4018
-sub_080A4018:
+	thumb_func_start BoxShape1_PlacementInRange
+BoxShape1_PlacementInRange:
+	movs r0, #1
+	bx lr
+
+	thumb_func_start BoxShape1_ActorInRange
+BoxShape1_ActorInRange:
+	movs r0, #1
+	bx lr
+
+	thumb_func_start BoxShape1_GetBounds
+BoxShape1_GetBounds:
 	push {r4, r5, r6, lr}
 	ldr r6, [sp, #0x10]
 	ldr r5, _080A4040 @ =0xFFFF8001
@@ -8219,8 +8238,8 @@ _080A4044:
 _080A4048:
 	.word 0x00008001
 
-	thumb_func_start sub_080A404C
-sub_080A404C:
+	thumb_func_start BoxShape8_PlacementInRange
+BoxShape8_PlacementInRange:
 	push {r4, r5, r6, lr}
 	mov ip, r0
 	mov r3, ip
@@ -8285,8 +8304,8 @@ _080A40BA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A40C0
-sub_080A40C0:
+	thumb_func_start BoxShape8_ActorInRange
+BoxShape8_ActorInRange:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x14]
@@ -8351,8 +8370,8 @@ _080A412E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A4134
-sub_080A4134:
+	thumb_func_start BoxShape8_GetBounds
+BoxShape8_GetBounds:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8416,8 +8435,8 @@ _080A415C:
 	bx r0
 	.incbin "baserom_us.gba", 0xA41AA, 0x2
 
-	thumb_func_start sub_080A41AC
-sub_080A41AC:
+	thumb_func_start BoxShape11_PlacementInRange
+BoxShape11_PlacementInRange:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r0, #4
@@ -8468,8 +8487,8 @@ _080A41FE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A4204
-sub_080A4204:
+	thumb_func_start BoxShape11_ActorInRange
+BoxShape11_ActorInRange:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -8520,8 +8539,8 @@ _080A4256:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A425C
-sub_080A425C:
+	thumb_func_start BoxShape11_GetBounds
+BoxShape11_GetBounds:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8563,8 +8582,8 @@ _080A4276:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A42A8
-sub_080A42A8:
+	thumb_func_start BoxShape12_PlacementInRange
+BoxShape12_PlacementInRange:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #4
@@ -8598,8 +8617,8 @@ _080A42DE:
 	bx r1
 	.incbin "baserom_us.gba", 0xA42E2, 0x2
 
-	thumb_func_start sub_080A42E4
-sub_080A42E4:
+	thumb_func_start BoxShape12_ActorInRange
+BoxShape12_ActorInRange:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -8633,8 +8652,8 @@ _080A431A:
 	bx r1
 	.incbin "baserom_us.gba", 0xA431E, 0x2
 
-	thumb_func_start sub_080A4320
-sub_080A4320:
+	thumb_func_start BoxShape12_GetBounds
+BoxShape12_GetBounds:
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	movs r6, #4
@@ -8660,8 +8679,8 @@ sub_080A4320:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A4350
-sub_080A4350:
+	thumb_func_start BoxShape2_PlacementInRange
+BoxShape2_PlacementInRange:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r1, #4
@@ -8693,8 +8712,8 @@ _080A4382:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A4388
-sub_080A4388:
+	thumb_func_start BoxShape2_ActorInRange
+BoxShape2_ActorInRange:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -8786,8 +8805,8 @@ _080A441E:
 	bx r1
 	.incbin "baserom_us.gba", 0xA4422, 0x2
 
-	thumb_func_start sub_080A4424
-sub_080A4424:
+	thumb_func_start BoxShape2_GetBounds
+BoxShape2_GetBounds:
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	movs r6, #4
@@ -8815,8 +8834,8 @@ sub_080A4424:
 	bx r0
 	.incbin "baserom_us.gba", 0xA4456, 0x2
 
-	thumb_func_start sub_080A4458
-sub_080A4458:
+	thumb_func_start BoxShape3_PlacementInRange
+BoxShape3_PlacementInRange:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #4
@@ -8850,8 +8869,8 @@ _080A448E:
 	bx r1
 	.incbin "baserom_us.gba", 0xA4492, 0x2
 
-	thumb_func_start sub_080A4494
-sub_080A4494:
+	thumb_func_start BoxShape3_ActorInRange
+BoxShape3_ActorInRange:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -8885,8 +8904,8 @@ _080A44CA:
 	bx r1
 	.incbin "baserom_us.gba", 0xA44CE, 0x2
 
-	thumb_func_start sub_080A44D0
-sub_080A44D0:
+	thumb_func_start BoxShape3_GetBounds
+BoxShape3_GetBounds:
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	movs r6, #4
@@ -8914,8 +8933,8 @@ sub_080A44D0:
 	bx r0
 	.incbin "baserom_us.gba", 0xA4502, 0x2
 
-	thumb_func_start sub_080A4504
-sub_080A4504:
+	thumb_func_start BoxShape6_PlacementInRange
+BoxShape6_PlacementInRange:
 	push {lr}
 	adds r3, r0, #0
 	movs r1, #4
@@ -8945,8 +8964,8 @@ _080A4532:
 	bx r1
 	.incbin "baserom_us.gba", 0xA4536, 0x2
 
-	thumb_func_start sub_080A4538
-sub_080A4538:
+	thumb_func_start BoxShape6_ActorInRange
+BoxShape6_ActorInRange:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -9003,8 +9022,8 @@ _080A4592:
 	bx r1
 	.incbin "baserom_us.gba", 0xA4596, 0x2
 
-	thumb_func_start sub_080A4598
-sub_080A4598:
+	thumb_func_start BoxShape6_GetBounds
+BoxShape6_GetBounds:
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	movs r6, #4
@@ -9032,8 +9051,8 @@ sub_080A4598:
 	bx r0
 	.incbin "baserom_us.gba", 0xA45CA, 0x2
 
-	thumb_func_start sub_080A45CC
-sub_080A45CC:
+	thumb_func_start BoxShape7_PlacementInRange
+BoxShape7_PlacementInRange:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #4
@@ -9066,8 +9085,8 @@ _080A45FE:
 	bx r1
 	.incbin "baserom_us.gba", 0xA4602, 0x2
 
-	thumb_func_start sub_080A4604
-sub_080A4604:
+	thumb_func_start BoxShape7_ActorInRange
+BoxShape7_ActorInRange:
 	push {lr}
 	ldr r1, [r0]
 	asrs r1, r1, #8
@@ -9098,8 +9117,8 @@ _080A4632:
 	bx r1
 	.incbin "baserom_us.gba", 0xA4636, 0x2E
 
-	thumb_func_start sub_080A4664
-sub_080A4664:
+	thumb_func_start BoxShape7_GetBounds
+BoxShape7_GetBounds:
 	push {r4, r5, lr}
 	ldr r5, [sp, #0xc]
 	movs r4, #0
@@ -9121,8 +9140,8 @@ sub_080A4664:
 _080A4688:
 	.word gBackground
 
-	thumb_func_start sub_080A468C
-sub_080A468C:
+	thumb_func_start BoxShape13_PlacementInRange
+BoxShape13_PlacementInRange:
 	push {lr}
 	movs r2, #6
 	ldrsh r1, [r0, r2]
@@ -9142,8 +9161,8 @@ _080A46A6:
 	bx r1
 	.incbin "baserom_us.gba", 0xA46AA, 0x2
 
-	thumb_func_start sub_080A46AC
-sub_080A46AC:
+	thumb_func_start BoxShape13_ActorInRange
+BoxShape13_ActorInRange:
 	push {lr}
 	ldr r1, [r0, #4]
 	asrs r1, r1, #8
@@ -9161,10 +9180,15 @@ _080A46C4:
 _080A46C6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0xA46CA, 0x22
+	.incbin "baserom_us.gba", 0xA46CA, 0x1E
 
-	thumb_func_start sub_080A46EC
-sub_080A46EC:
+	thumb_func_start BoxShape13_GetBounds
+BoxShape13_GetBounds:
+	bx lr
+	.incbin "baserom_us.gba", 0xA46EA, 0x2
+
+	thumb_func_start BoxShape5_PlacementInRange
+BoxShape5_PlacementInRange:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #4
@@ -9202,8 +9226,8 @@ _080A472A:
 	bx r1
 	.incbin "baserom_us.gba", 0xA472E, 0x2
 
-	thumb_func_start sub_080A4730
-sub_080A4730:
+	thumb_func_start BoxShape5_ActorInRange
+BoxShape5_ActorInRange:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -9241,8 +9265,8 @@ _080A476E:
 	bx r1
 	.incbin "baserom_us.gba", 0xA4772, 0x2
 
-	thumb_func_start sub_080A4774
-sub_080A4774:
+	thumb_func_start BoxShape5_GetBounds
+BoxShape5_GetBounds:
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	movs r6, #4
@@ -9276,8 +9300,8 @@ sub_080A4774:
 _080A47B0:
 	.word 0xFFFFFED4
 
-	thumb_func_start sub_080A47B4
-sub_080A47B4:
+	thumb_func_start BoxShape16_PlacementInRange
+BoxShape16_PlacementInRange:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #4
@@ -9313,8 +9337,8 @@ _080A47EE:
 	bx r1
 	.incbin "baserom_us.gba", 0xA47F2, 0x2
 
-	thumb_func_start sub_080A47F4
-sub_080A47F4:
+	thumb_func_start BoxShape16_ActorInRange
+BoxShape16_ActorInRange:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -9350,8 +9374,8 @@ _080A482E:
 	bx r1
 	.incbin "baserom_us.gba", 0xA4832, 0x2
 
-	thumb_func_start sub_080A4834
-sub_080A4834:
+	thumb_func_start BoxShape16_GetBounds
+BoxShape16_GetBounds:
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	movs r6, #4
@@ -9383,8 +9407,8 @@ sub_080A4834:
 _080A486C:
 	.word 0xFFFFFE98
 
-	thumb_func_start sub_080A4870
-sub_080A4870:
+	thumb_func_start BoxShape4_PlacementInRange
+BoxShape4_PlacementInRange:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #4
@@ -9418,8 +9442,8 @@ _080A48A6:
 	bx r1
 	.incbin "baserom_us.gba", 0xA48AA, 0x2
 
-	thumb_func_start sub_080A48AC
-sub_080A48AC:
+	thumb_func_start BoxShape4_ActorInRange
+BoxShape4_ActorInRange:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -9453,8 +9477,8 @@ _080A48E2:
 	bx r1
 	.incbin "baserom_us.gba", 0xA48E6, 0x2
 
-	thumb_func_start sub_080A48E8
-sub_080A48E8:
+	thumb_func_start BoxShape4_GetBounds
+BoxShape4_GetBounds:
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	movs r6, #4
@@ -9482,8 +9506,8 @@ sub_080A48E8:
 	bx r0
 	.incbin "baserom_us.gba", 0xA491A, 0x2
 
-	thumb_func_start sub_080A491C
-sub_080A491C:
+	thumb_func_start BoxShape10_PlacementInRange
+BoxShape10_PlacementInRange:
 	push {lr}
 	movs r2, #6
 	ldrsh r1, [r0, r2]
@@ -9507,8 +9531,8 @@ _080A493E:
 	bx r1
 	.incbin "baserom_us.gba", 0xA4942, 0x2
 
-	thumb_func_start sub_080A4944
-sub_080A4944:
+	thumb_func_start BoxShape10_ActorInRange
+BoxShape10_ActorInRange:
 	push {lr}
 	ldr r0, [r0, #4]
 	asrs r0, r0, #8
@@ -9532,8 +9556,8 @@ _080A4966:
 	bx r1
 	.incbin "baserom_us.gba", 0xA496A, 0x2
 
-	thumb_func_start sub_080A496C
-sub_080A496C:
+	thumb_func_start BoxShape10_GetBounds
+BoxShape10_GetBounds:
 	push {r4, r5, lr}
 	ldr r5, [sp, #0xc]
 	ldr r4, _080A499C @ =0xFFFF8001
@@ -9565,8 +9589,8 @@ _080A49A0:
 _080A49A4:
 	.word 0x00008001
 
-	thumb_func_start sub_080A49A8
-sub_080A49A8:
+	thumb_func_start BoxShape9_PlacementInRange
+BoxShape9_PlacementInRange:
 	push {lr}
 	movs r2, #4
 	ldrsh r1, [r0, r2]
@@ -9590,8 +9614,8 @@ _080A49CA:
 	bx r1
 	.incbin "baserom_us.gba", 0xA49CE, 0x2
 
-	thumb_func_start sub_080A49D0
-sub_080A49D0:
+	thumb_func_start BoxShape9_ActorInRange
+BoxShape9_ActorInRange:
 	push {lr}
 	ldr r0, [r0]
 	asrs r0, r0, #8
@@ -9615,8 +9639,8 @@ _080A49F2:
 	bx r1
 	.incbin "baserom_us.gba", 0xA49F6, 0x2
 
-	thumb_func_start sub_080A49F8
-sub_080A49F8:
+	thumb_func_start BoxShape9_GetBounds
+BoxShape9_GetBounds:
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	movs r6, #4
@@ -9648,8 +9672,8 @@ _080A4A2C:
 _080A4A30:
 	.word 0x00008001
 
-	thumb_func_start sub_080A4A34
-sub_080A4A34:
+	thumb_func_start BoxShape14_PlacementInRange
+BoxShape14_PlacementInRange:
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r0, #6
@@ -9706,8 +9730,8 @@ _080A4A92:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A4A98
-sub_080A4A98:
+	thumb_func_start BoxShape14_ActorInRange
+BoxShape14_ActorInRange:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r3, [r2, #0x14]
@@ -9764,8 +9788,8 @@ _080A4AF6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A4AFC
-sub_080A4AFC:
+	thumb_func_start BoxShape14_GetBounds
+BoxShape14_GetBounds:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -9825,8 +9849,8 @@ _080A4B2E:
 	bx r0
 	.incbin "baserom_us.gba", 0xA4B6A, 0x2
 
-	thumb_func_start sub_080A4B6C
-sub_080A4B6C:
+	thumb_func_start BoxShape15_PlacementInRange
+BoxShape15_PlacementInRange:
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r0, #4
@@ -9881,8 +9905,8 @@ _080A4BC6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A4BCC
-sub_080A4BCC:
+	thumb_func_start BoxShape15_ActorInRange
+BoxShape15_ActorInRange:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r3, [r2, #0x14]
@@ -9937,8 +9961,8 @@ _080A4C26:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A4C2C
-sub_080A4C2C:
+	thumb_func_start BoxShape15_GetBounds
+BoxShape15_GetBounds:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -14296,7 +14320,7 @@ _080A6FEC:
 	ldrh r0, [r0]
 	strh r0, [r1]
 	bl sub_080AC550
-	bl sub_08006784
+	bl Actors_UpdateStreaming
 	ldr r0, _080A7028 @ =gBackground
 	ldr r0, [r0]
 	movs r4, #6
@@ -14326,7 +14350,7 @@ _080A702C:
 	bl UpdateKeys
 	bl sub_080A7F50
 	bl sub_080A7A60
-	bl sub_08006784
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	ldr r0, _080A706C @ =gGamePaused
 	ldrb r0, [r0]
@@ -16930,7 +16954,7 @@ _080A8464:
 	bl Actor_Spawn
 _080A846E:
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 _080A8474:
 	ldr r0, _080A848C @ =gBackground
 	ldr r0, [r0]
@@ -23856,7 +23880,7 @@ _080AB92E:
 	ldrh r0, [r7]
 	strh r0, [r1]
 	bl sub_080ABB20
-	bl sub_08006784
+	bl Actors_UpdateStreaming
 	bl sub_08015F38
 	bl sub_08085070
 	ldr r0, _080AB9B0 @ =gNextGameMode
@@ -23871,7 +23895,7 @@ _080AB94C:
 	bl UpdateKeys
 	bl sub_080A7A60
 	bl sub_080A7F50
-	bl sub_08006784
+	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	ldr r0, _080AB9B4 @ =gGamePaused
 	ldrb r0, [r0]

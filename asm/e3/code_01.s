@@ -18697,7 +18697,7 @@ _0801AF52:
 	str r0, [r4, #8]
 _0801AF78:
 	adds r0, r5, #0
-	bl sub_0801BE60
+	bl BoxShape16_ActorInRange
 	cmp r0, #0
 	bne _0801AF88
 	adds r0, r5, #0
@@ -19485,7 +19485,7 @@ _0801B55A:
 	str r0, [r6]
 _0801B566:
 	adds r0, r5, #0
-	bl sub_0801BE60
+	bl BoxShape16_ActorInRange
 	cmp r0, #0
 	bne _0801B576
 	adds r0, r5, #0
@@ -20080,7 +20080,7 @@ _0801B9CA:
 	str r0, [r6]
 _0801B9D6:
 	adds r0, r5, #0
-	bl sub_0801BE60
+	bl BoxShape16_ActorInRange
 	cmp r0, #0
 	bne _0801B9E6
 	adds r0, r5, #0
@@ -20692,8 +20692,8 @@ _0801BE5A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801BE60
-sub_0801BE60:
+	thumb_func_start BoxShape16_ActorInRange
+BoxShape16_ActorInRange:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3]
@@ -21027,7 +21027,7 @@ sub_0801C11C:
 	str r0, [r6, #0x10]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	b _0801C190
 	.incbin "baserom_e3.gba", 0x1C17A, 0x2
 _0801C17C:
@@ -21100,7 +21100,7 @@ sub_0801C1AC:
 	str r0, [r6, #0x10]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	b _0801C220
 	.incbin "baserom_e3.gba", 0x1C20A, 0x2
 _0801C20C:
@@ -21173,7 +21173,7 @@ sub_0801C23C:
 	str r0, [r6, #0x10]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	b _0801C2B0
 	.incbin "baserom_e3.gba", 0x1C29A, 0x2
 _0801C29C:
@@ -21478,7 +21478,7 @@ sub_0801C4A4:
 	strb r0, [r1, #4]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	adds r7, r6, #0
 	adds r7, #0xa8
 	adds r0, r7, #0
@@ -22064,7 +22064,7 @@ NpcWrinkly283_Init:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	adds r6, r4, #0
 	adds r6, #0x68
 	adds r0, r4, #0
@@ -23204,7 +23204,7 @@ Barrel20_Update:
 	bne _0801D1EC
 	adds r0, r4, #0
 	movs r1, #4
-	bl sub_08006750
+	bl Actor_SetBoxShape
 _0801D1EC:
 	movs r1, #0x9c
 	lsls r1, r1, #1
@@ -23830,7 +23830,7 @@ _0801D71A:
 	bl sub_080A2780
 	adds r0, r6, #0
 	movs r1, #4
-	bl sub_08006750
+	bl Actor_SetBoxShape
 _0801D76C:
 	ldr r0, [r6, #0x1c]
 	ldrb r1, [r0, #4]
@@ -24847,7 +24847,7 @@ sub_0801DF1C:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006750
+	bl Actor_SetBoxShape
 	movs r2, #0xf0
 	lsls r2, r2, #8
 	movs r0, #0xa
@@ -28860,7 +28860,7 @@ SteelBarrel_Update:
 	bne _0801FD98
 	adds r0, r4, #0
 	movs r1, #4
-	bl sub_08006750
+	bl Actor_SetBoxShape
 _0801FD98:
 	movs r0, #0x9c
 	lsls r0, r0, #1

@@ -470,6 +470,19 @@ Side findings from running the prototype:
   * `flags >> 11` picks a box shape (`gBoxShapeTable`). `Room_BuildCellLists` registers each box in the grid cells
     it covers (this is where the prototype overflowed in Poisonous Pipeline: seven class-233 entries covering 72 cells).
   * Flag `0x0008` is set by `Actor_MarkPlacementDone` so that an actor doesn't respawn.
+  * **Streaming (spawn/despawn).** `Actors_UpdateStreaming` runs every frame:
+    * `Placements_SpawnInRange` queries the grid cells around the screen. It spawns each entry whose flags have neither
+      0x08 (done) nor 0x10 (already spawned) and whose `BoxShapeN_PlacementInRange` test passes.
+    * `Actors_DespawnOutOfRange` destroys actors whose `BoxShapeN_ActorInRange` test fails. The shape is actor
+      `+0x1A`, copied from `flags >> 11`. Clearing 0x10 lets the actor respawn later. Entries with flag 0x20 form a
+      group (id at `+8`) that leaves together.
+    * Each of the 17 shapes has three functions: placement test, actor test, bounds for the grid cells (tables at
+      US `0x086F3EB4`, `0x086F3EF8`, `gBoxShapeTable`).
+    * Shapes: 0 never active, 1 always active, 2 the screen ±40 px horizontally / ±80 px vertically (4156 of the
+      5440 US entries), 6 the screen ±8 px, 16 the screen ±360 / ±240 px...
+    * **The prototype has only 16 shapes.** Shape 16 is new in retail and used only by class 43, the "No Animal"
+      sign (34 entries), probably so that signs stay loaded further away. Shape 6 also differs slightly. The
+      prototype lists use no shape 6 or 16 entries and 60 more shape-1 (always active) entries.
   * `tools/actors.py <ver> [--by-class]` lists the classes per room, or the rooms per class (`docs/actor_classes_us.txt`).
 * **Runtime:**
   * Actors are in a doubly linked list `gActorList` (`+0x60` next, `+0x64` prev).
@@ -885,6 +898,7 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
 
 Reported for the 2005-05-06 build (cartridge labelled v0.6). Items marked [ROM] are confirmed here.
 
+* Actor streaming: 16 box shapes instead of 17. Retail added shape 16 (a wide range) for the "No Animal" signs [ROM].
 * Boot and title:
   * No health/safety screen [ROM: record 206 is "NOT USED" and the frontend screen table has no warning screen].
   * Title opens with an iris instead of a fade.

@@ -242,7 +242,7 @@ sub_08020148:
 	str r0, [r7, #0x10]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 _08020214:
 	ldr r0, _08020244 @ =0x080207F5
 	str r0, [r7, #0x5c]
@@ -1425,7 +1425,7 @@ sub_08020B48:
 	str r0, [r7, #0x10]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	b _08020BEC
 _08020BDC:
 	movs r1, #8
@@ -2337,7 +2337,7 @@ sub_08021260:
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -3491,7 +3491,7 @@ sub_08021B20:
 	str r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -3722,7 +3722,7 @@ sub_08021D10:
 	str r0, [r1]
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -3996,7 +3996,7 @@ sub_08021F68:
 	str r0, [r1]
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	ldr r0, _08021FF0 @ =0x08022031
 	str r0, [r4, #0x5c]
 	pop {r4, r5, r6}
@@ -4189,7 +4189,7 @@ sub_0802212C:
 	bl Sensor_Unregister
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r1, r5, #0
 	adds r1, #0xd0
 	movs r0, #0
@@ -4484,7 +4484,7 @@ sub_08022358:
 	bl CollisionNode_Register
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	ldr r0, _080223A4 @ =0x0802259D
 	str r0, [r4, #0x5c]
 	pop {r4, r5, r6}
@@ -9648,7 +9648,7 @@ sub_08024D44:
 	bl sub_080078AC
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0xa3
@@ -10055,7 +10055,7 @@ _0802507E:
 	strh r0, [r1, #0xe]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r5, r7, #0
 	adds r5, #0x68
 	adds r0, r7, #0
@@ -11864,7 +11864,7 @@ sub_08025DF0:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	ldr r0, _08025E8C @ =0x08025EE5
 	str r0, [r4, #0x5c]
 	pop {r3}
@@ -12211,7 +12211,7 @@ sub_0802609C:
 	bl CollisionNode_Register
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r1, r6, #0
 	adds r1, #0xc4
 	ldr r0, [r6, #4]
@@ -12373,7 +12373,7 @@ sub_080261F0:
 	bl CollisionNode_Unregister
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08006780
+	bl Actor_SetBoxShape
 _08026222:
 	ldr r0, [r4, #0x1c]
 	ldrb r1, [r0, #3]
@@ -12430,7 +12430,7 @@ sub_0802623C:
 	bl CollisionNode_Register
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r0, r7, #0
 	adds r0, #0xc0
 	bl Motion_Reset
@@ -12854,7 +12854,7 @@ sub_08026574:
 	strh r0, [r1, #0x1c]
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	adds r0, r5, #0
@@ -12974,7 +12974,7 @@ sub_0802666C:
 	bl CollisionNode_Register
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r4, #0x98
 	adds r0, r4, #0
 	bl Motion_Reset
@@ -13052,7 +13052,7 @@ sub_08026720:
 	bl sub_08007420
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -13207,7 +13207,7 @@ Belcha_Init:
 	str r1, [r0]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	movs r2, #0xac
 	lsls r2, r2, #1
 	adds r4, r7, r2
@@ -14916,7 +14916,7 @@ sub_08027568:
 	bl sub_0800759C
 	adds r0, r6, #0
 	movs r1, #0xa
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	movs r0, #0x84
 	lsls r0, r0, #1
 	adds r4, r6, r0
@@ -15167,7 +15167,7 @@ sub_0802777C:
 	bl sub_0800759C
 	adds r0, r7, #0
 	movs r1, #0xa
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	movs r1, #0x84
 	lsls r1, r1, #1
 	adds r0, r7, r1
@@ -16270,7 +16270,7 @@ _08028062:
 	bl CollisionNode_Register
 	adds r0, r6, #0
 	movs r1, #0xa
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x6e
@@ -16347,7 +16347,7 @@ _08028112:
 	str r0, [r2, #0x28]
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r0, r4, #0
 	adds r0, #0x68
 	bl Motion_Reset
@@ -18798,7 +18798,7 @@ sub_08029354:
 	bl Motion_Reset
 	adds r0, r5, #0
 	movs r1, #0xd
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	ldr r0, _080293B8 @ =0x0802954D
 	str r0, [r5, #0x5c]
 	adds r4, r5, #0
@@ -18869,7 +18869,7 @@ sub_080293EC:
 	bl Motion_Reset
 	adds r0, r6, #0
 	movs r1, #0xd
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	ldr r0, _08029450 @ =0x0802954D
 	str r0, [r6, #0x5c]
 	adds r4, r6, #0
@@ -19090,7 +19090,7 @@ _080295A2:
 	bl Motion_SetAccel
 	adds r0, r5, #0
 	movs r1, #6
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r0, r5, #0
 	adds r0, #0x80
 	bl CollisionNode_Unregister
@@ -19143,7 +19143,7 @@ sub_080295F4:
 	str r2, [r0, #0x20]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r6, r4, #0
 	adds r6, #0x68
 	adds r0, r4, #0
@@ -19339,7 +19339,7 @@ sub_080296E4:
 	strh r5, [r0, #0xe]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	ldr r0, _080297C4 @ =0x08029915
 	str r0, [r4, #0x5c]
 	pop {r3, r4, r5}
@@ -20174,7 +20174,7 @@ sub_08029DC0:
 	str r0, [r1, #0x28]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r6, r4, #0
 	adds r6, #0x68
 	adds r0, r4, #0
@@ -20318,7 +20318,7 @@ _08029F28:
 	str r0, [r1]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r4, r5, #0
 	adds r4, #0x68
 	adds r0, r5, #0
@@ -20473,7 +20473,7 @@ sub_0802A044:
 	str r2, [r0, #0x20]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r6, r4, #0
 	adds r6, #0x68
 	adds r0, r4, #0
@@ -20558,7 +20558,7 @@ sub_0802A0E8:
 	str r6, [r0, #0x20]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r5, r4, #0
 	adds r5, #0x68
 	adds r0, r4, #0
@@ -20653,7 +20653,7 @@ sub_0802A1A0:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r6, r4, #0
 	adds r6, #0x68
 	adds r0, r4, #0
@@ -20830,7 +20830,7 @@ _0802A30E:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	movs r2, #0xf8
 	lsls r2, r2, #8
 	movs r0, #0x7a
@@ -21220,7 +21220,7 @@ _0802A526:
 	strh r0, [r1, #0xc]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r5, r7, #0
 	adds r5, #0x68
 	adds r0, r7, #0
@@ -23912,7 +23912,7 @@ _0802BA5C:
 	strh r6, [r0, #0xe]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	ldr r0, [r7, #0x10]
 	movs r1, #1
 	orrs r0, r1
@@ -28559,7 +28559,7 @@ _0802DE92:
 	str r2, [r0, #0x20]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r5, r6, #0
 	adds r5, #0x68
 	adds r0, r6, #0
@@ -28859,7 +28859,7 @@ _0802E0C2:
 	str r2, [r0, #0x20]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r5, r6, #0
 	adds r5, #0x68
 	adds r0, r6, #0
@@ -29139,7 +29139,7 @@ _0802E2C0:
 	bl CollisionNode_Register
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -29230,7 +29230,7 @@ _0802E37E:
 	strh r1, [r0, #0xa]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r5, r7, #0
 	adds r5, #0x68
 	adds r0, r7, #0
@@ -29462,7 +29462,7 @@ sub_0802E528:
 	str r0, [r7, #0x10]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r5, r7, #0
 	adds r5, #0x68
 	adds r0, r7, #0
@@ -29846,7 +29846,7 @@ _0802E846:
 	str r4, [r0, #0x20]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r0, r5, #0
 	adds r0, #0x84
 	str r4, [r0]
@@ -30421,7 +30421,7 @@ _0802EC62:
 	str r6, [r0, #0x20]
 	adds r0, r7, #0
 	movs r1, #0xa
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r5, r7, #0
 	adds r5, #0x68
 	adds r0, r7, #0
@@ -30622,7 +30622,7 @@ _0802EE06:
 	bl CollisionNode_Init
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -30773,7 +30773,7 @@ _0802EF1E:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -30812,7 +30812,7 @@ _0802EF6A:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -30854,7 +30854,7 @@ sub_0802EFC0:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	ldr r0, _0802EFF0 @ =0x0802F011
 	str r0, [r4, #0x5c]
 	pop {r4}
@@ -30928,7 +30928,7 @@ sub_0802F048:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	str r5, [r4, #0x68]
 	pop {r4, r5}
 	pop {r0}
@@ -31019,7 +31019,7 @@ _0802F102:
 _0802F108:
 	adds r0, r2, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r0}
 	bx r0
 
@@ -31065,7 +31065,7 @@ sub_0802F148:
 	movs r1, #0xfc
 	strb r1, [r2]
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r0}
 	bx r0
 _0802F168:
@@ -31088,7 +31088,7 @@ sub_0802F174:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	ldr r0, [r4]
 	str r0, [r4, #0x68]
 	str r0, [r4, #0x6c]
@@ -31177,7 +31177,7 @@ _0802F22A:
 _0802F22C:
 	adds r0, r2, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x2F238, 0x8
@@ -31406,7 +31406,7 @@ Kroctopus_Init:
 	strb r0, [r1]
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006780
+	bl Actor_SetBoxShape
 	adds r0, r7, #0
 	adds r0, #0x1c
 	adds r4, r7, #0
