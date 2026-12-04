@@ -161,6 +161,9 @@
 0800D25C Sprite_SetAnimKeepTime          ; (sprite, anim script, speed): switch animation at the current time position
 0800D2E8 Sprite_SetAnim                  ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
 0800D494 GetGameFlag                     ; (n): bit n of the progress flag array at gGameState + 0xBA
+0800F56C TextSprite_Create               ; (str, flags): measures the text, allocates a sprite and renders the glyphs into OBJ VRAM
+0800F854 MeasureText                     ; (str, flags): 8-bit or, with flag 0x2000, 16-bit text (0xFFFF = new line)
+0800F9A4 DrawGlyph                       ; (code, flags, x, y): low byte = glyph, high byte 0x0E/0x0F = dakuten/handakuten overlay
 080106F0 LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 08014E40 IsVramAddress                   
 08015750 ResetBlendRegs                  ; BLDCNT/BLDALPHA/BLDY = 0
@@ -630,6 +633,7 @@
 080B0B58 Snd_ResetSfxChannels            
 080B0B70 Snd_ResetTrackVolumes           ; 16 x 0x7F
 080B0B7E Snd_ResetTrackPans              ; 16 x 0x80 (centre)
+080DEE58 GetFont                         ; (flags) -> descriptor; flag 0x2000 (JP text) picks font 4 (8x8) or 5 (8x16)
 080DEF50 Bios_ArcTan2                    ; swi 0x0A
 080DEF54 Bios_CpuFastSet                 ; swi 0x0C
 080DEF58 Bios_CpuSet                     ; swi 0x0B
@@ -668,3 +672,4 @@
 086FA988 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 086FD258 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 08707E74 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
+08F34318 gFontTable                      ; data. 6 font descriptors (US/EU: 4); 4 and 5 are the Japanese fonts

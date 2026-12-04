@@ -1083,7 +1083,7 @@ _080A0816:
 	bl sub_080018D4
 	adds r0, r5, #0
 	movs r1, #3
-	bl sub_0800EEE8
+	bl TextSprite_Create
 	str r0, [r6, #0x58]
 	ldr r4, _080A08B0 @ =0x03001014
 	movs r2, #0
@@ -24778,7 +24778,7 @@ _080AC07C:
 	bl sub_0800E9A0
 	ldr r1, _080AC0D4 @ =0x00001001
 	adds r0, r4, #0
-	bl sub_0800EEE8
+	bl TextSprite_Create
 	ldr r1, _080AC0D8 @ =0x03001280
 	ldr r1, [r1]
 	str r0, [r1, #8]
@@ -24823,7 +24823,7 @@ _080AC0DC:
 	bl sub_0800E9A0
 	ldr r1, _080AC13C @ =0x00001001
 	adds r0, r4, #0
-	bl sub_0800EEE8
+	bl TextSprite_Create
 	ldr r1, _080AC140 @ =0x03001280
 	ldr r1, [r1]
 	str r0, [r1, #8]

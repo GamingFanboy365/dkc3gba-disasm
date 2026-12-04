@@ -156,6 +156,8 @@
 0800CF1C Sprite_SetAnimKeepTime          ; (sprite, anim script, speed): switch animation at the current time position
 0800CFA8 Sprite_SetAnim                  ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
 0800D154 GetGameFlag                     ; (n): bit n of the progress flag array at gGameState + 0xBA
+0800EE80 TextSprite_Create               ; (str, flags): measures the text, allocates a sprite and renders the glyphs into OBJ VRAM
+0800F080 MeasureText                     ; (str, flags): width -> 0x03001014, height -> 0x03001008, glyph count -> 0x03001020
 0800FCFC LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
 08014428 IsVramAddress                   
 08014D2C ResetBlendRegs                  ; BLDCNT/BLDALPHA/BLDY = 0
@@ -562,6 +564,7 @@
 080A9464 WaitForVBlankStart              ; busy-waits on VCOUNT == 160
 080A9554 Snd_ResetSfxChannels            ; prototype: 0x30 bytes/channel (retail 0x28)
 080A956C Snd_ResetTrackVolumes           ; 16 x 0x7F
+080D73B8 GetFont                         ; (flags) -> font descriptor gFontTable[flags & 0xFF]
 080D7494 Bios_ArcTan2                    ; swi 0x0A
 080D7498 Bios_CpuFastSet                 ; swi 0x0C
 080D749C Bios_CpuSet                     ; swi 0x0B

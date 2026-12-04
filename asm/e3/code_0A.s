@@ -12038,7 +12038,7 @@ _080A5CCC:
 	bl sub_0800E944
 	ldr r1, _080A5D24 @ =0x00001001
 	adds r0, r4, #0
-	bl sub_0800EE80
+	bl TextSprite_Create
 	ldr r1, _080A5D28 @ =0x03001368
 	ldr r1, [r1]
 	str r0, [r1, #8]
@@ -12083,7 +12083,7 @@ _080A5D2C:
 	bl sub_0800E944
 	ldr r1, _080A5D8C @ =0x00001001
 	adds r0, r4, #0
-	bl sub_0800EE80
+	bl TextSprite_Create
 	ldr r1, _080A5D90 @ =0x03001368
 	ldr r1, [r1]
 	str r0, [r1, #8]

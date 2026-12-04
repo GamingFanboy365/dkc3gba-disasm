@@ -17065,7 +17065,7 @@ sub_08088728:
 	bl sub_08008CA8
 	ldr r0, _080887CC @ =gPlayerName
 	movs r1, #1
-	bl sub_0800EE80
+	bl TextSprite_Create
 	movs r2, #0xaa
 	lsls r2, r2, #1
 	adds r1, r6, r2
@@ -17093,7 +17093,7 @@ sub_08088728:
 	bl sub_0800152C
 	ldr r1, _080887D8 @ =0x00001001
 	adds r0, r4, #0
-	bl sub_0800EE80
+	bl TextSprite_Create
 	movs r2, #0xa6
 	lsls r2, r2, #1
 	adds r1, r6, r2
@@ -31450,7 +31450,7 @@ _0808F950:
 	bl sub_0800EB40
 	mov r0, sp
 	movs r1, #0
-	bl sub_0800EE80
+	bl TextSprite_Create
 	str r0, [r4, #0xc]
 	cmp r0, #0
 	beq _0808F974
@@ -31795,7 +31795,7 @@ _0808FC1E:
 	bl sub_0800EB40
 	mov r0, sp
 	movs r1, #0
-	bl sub_0800EE80
+	bl TextSprite_Create
 	str r0, [r4, #0x14]
 	cmp r0, #0
 	beq _0808FC46
@@ -31974,7 +31974,7 @@ _0808FD8A:
 	bl sub_0800EB40
 	mov r0, sp
 	movs r1, #0
-	bl sub_0800EE80
+	bl TextSprite_Create
 	str r0, [r4, #0xc]
 	cmp r0, #0
 	beq _0808FDB2
@@ -32150,7 +32150,7 @@ _0808FEBA:
 	bl sub_0800152C
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_0800EE80
+	bl TextSprite_Create
 	adds r1, r0, #0
 	str r1, [r4, #8]
 	ldr r0, _0808FF88 @ =0x030010BC

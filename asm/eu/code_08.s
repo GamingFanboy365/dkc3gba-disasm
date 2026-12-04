@@ -25086,7 +25086,7 @@ sub_0808C8C8:
 	bl sub_08008EF0
 	ldr r0, _0808C968 @ =gPlayerName
 	movs r1, #1
-	bl sub_0800F0F4
+	bl TextSprite_Create
 	movs r2, #0xaa
 	lsls r2, r2, #1
 	adds r1, r6, r2
@@ -25114,7 +25114,7 @@ sub_0808C8C8:
 	bl sub_080016D4
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0800F0F4
+	bl TextSprite_Create
 	movs r2, #0xa6
 	lsls r2, r2, #1
 	adds r1, r6, r2

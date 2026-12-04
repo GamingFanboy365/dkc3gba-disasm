@@ -17008,7 +17008,7 @@ _08009160:
 	bl Free
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl sub_0800F0F4
+	bl TextSprite_Create
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
@@ -26202,7 +26202,7 @@ sub_0800D92C:
 	adds r6, r2, #0
 	mov sl, r3
 	ldr r1, [sp, #0x2c]
-	bl sub_0800F310
+	bl MeasureText
 	ldr r0, [sp]
 	ldr r7, [r0]
 	ldr r1, [r6]
@@ -27520,7 +27520,7 @@ sub_0800E388:
 	orrs r1, r6
 	str r1, [r4, #0x20]
 	str r0, [r4, #0x28]
-	bl sub_0800F310
+	bl MeasureText
 	ldr r0, _0800E3E4 @ =0x03001014
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -27575,7 +27575,7 @@ sub_0800E3EC:
 	bl sub_0800176C
 	ldr r0, [r5, #0x24]
 	adds r1, r6, #0
-	bl sub_0800F310
+	bl MeasureText
 	ldr r0, _0800E45C @ =0x03001014
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -27714,7 +27714,7 @@ sub_0800E524:
 	adds r0, #1
 	str r0, [r4, #0x28]
 	ldr r1, [r4, #0x20]
-	bl sub_0800F310
+	bl MeasureText
 	ldr r0, _0800E55C @ =0x03001014
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -27754,14 +27754,14 @@ sub_0800E574:
 	mov r8, r1
 	mov r6, r8
 	ldr r0, [r5, #0x20]
-	bl sub_080DE9D8
+	bl GetFont
 	adds r7, r0, #0
 	ldr r4, [r5, #0x2c]
 	cmp r4, #0
 	bne _0800E602
 	ldr r0, [r5, #0x28]
 	ldr r1, [r5, #0x20]
-	bl sub_0800F310
+	bl MeasureText
 	ldr r0, _0800E62C @ =0x03001014
 	movs r1, #0
 	ldrsh r2, [r0, r1]
@@ -28767,11 +28767,11 @@ sub_0800EF6C:
 	str r0, [sp, #0xc]
 	str r1, [sp, #0x10]
 	adds r0, r1, #0
-	bl sub_080DE9D8
+	bl GetFont
 	mov r8, r0
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #0x10]
-	bl sub_0800F310
+	bl MeasureText
 	movs r0, #0
 	str r0, [sp, #0x1c]
 	movs r7, #0
@@ -28951,8 +28951,8 @@ _0800F0E2:
 	bx r1
 	.incbin "baserom_eu.gba", 0xF0F2, 0x2
 
-	thumb_func_start sub_0800F0F4
-sub_0800F0F4:
+	thumb_func_start TextSprite_Create
+TextSprite_Create:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -28974,11 +28974,11 @@ _0800F118:
 	movs r0, #0
 	mov sb, r0
 	adds r0, r7, #0
-	bl sub_080DE9D8
+	bl GetFont
 	mov sl, r0
 	mov r0, r8
 	adds r1, r7, #0
-	bl sub_0800F310
+	bl MeasureText
 	ldr r5, _0800F158 @ =0x03001014
 	movs r1, #0
 	ldrsh r0, [r5, r1]
@@ -29128,7 +29128,7 @@ sub_0800F224:
 	bl sub_0800EC94
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0800F0F4
+	bl TextSprite_Create
 	adds r4, r0, #0
 	adds r0, r5, #0
 	bl Free
@@ -29149,7 +29149,7 @@ sub_0800F270:
 	bl GetText
 	ldr r1, [sp]
 	orrs r1, r4
-	bl sub_0800F0F4
+	bl TextSprite_Create
 	add sp, #4
 	pop {r4}
 	pop {r1}
@@ -29194,7 +29194,7 @@ sub_0800F2C8:
 	adds r4, r0, #0
 	adds r0, r1, #0
 	movs r5, #0
-	bl sub_080DE9D8
+	bl GetFont
 	adds r6, r0, #0
 	b _0800F2F8
 _0800F2D8:
@@ -29230,13 +29230,13 @@ _0800F308:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0800F310
-sub_0800F310:
+	thumb_func_start MeasureText
+MeasureText:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl sub_080DE9D8
+	bl GetFont
 	adds r7, r0, #0
 	movs r5, #0
 	movs r6, #0
@@ -29372,7 +29372,7 @@ sub_0800F3FC:
 	str r0, [sp, #8]
 	movs r0, #0xff
 	ands r0, r1
-	bl sub_080DE9D8
+	bl GetFont
 	adds r6, r0, #0
 	ldr r0, [sp, #8]
 	cmp r0, #0x20
@@ -29630,7 +29630,7 @@ sub_0800F5EC:
 	movs r4, #0xff
 	mov r0, sb
 	ands r0, r4
-	bl sub_080DE9D8
+	bl GetFont
 	adds r6, r0, #0
 	ldr r1, [r6, #0x14]
 	mov r2, r8

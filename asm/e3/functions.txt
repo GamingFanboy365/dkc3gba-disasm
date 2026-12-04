@@ -472,12 +472,12 @@
 0800EC4C thumb sub_0800EC4C
 0800ECB8 thumb sub_0800ECB8
 0800ECF8 thumb sub_0800ECF8
-0800EE80 thumb sub_0800EE80
+0800EE80 thumb TextSprite_Create
 0800EFA4 thumb sub_0800EFA4
 0800EFE0 thumb sub_0800EFE0
 0800EFFC thumb sub_0800EFFC
 0800F038 thumb sub_0800F038
-0800F080 thumb sub_0800F080
+0800F080 thumb MeasureText
 0800F128 thumb sub_0800F128
 0800F16C thumb sub_0800F16C
 0800F348 thumb sub_0800F348
@@ -4878,7 +4878,7 @@
 080A956C thumb Snd_ResetTrackVolumes
 080A957A thumb sub_080A957A
 080A96C0 thumb sub_080A96C0
-080D73B8 thumb sub_080D73B8
+080D73B8 thumb GetFont
 080D73CC thumb sub_080D73CC
 080D7494 thumb Bios_ArcTan2
 080D7498 thumb Bios_CpuFastSet

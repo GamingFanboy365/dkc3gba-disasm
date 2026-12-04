@@ -56,10 +56,10 @@ Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in
 <!-- progress:start -->
 | Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |
 |---------|-----------------------|-------------------|-----------------|------------------|
-| USA (BDQE) | yes | 74.3% | 622 / 5048 | 12.32% |
-| Europe (BDQP) | yes | 68.8% | 622 / 5065 | 12.28% |
-| Japan (BDQJ) | yes | 74.5% | 619 / 5072 | 12.20% |
-| Prototype 2005-05-06 (A5NE) | yes | 73.5% | 555 / 5021 | 11.05% |
+| USA (BDQE) | yes | 74.3% | 625 / 5048 | 12.38% |
+| Europe (BDQP) | yes | 68.8% | 625 / 5065 | 12.34% |
+| Japan (BDQJ) | yes | 74.5% | 623 / 5072 | 12.28% |
+| Prototype 2005-05-06 (A5NE) | yes | 73.5% | 558 / 5021 | 11.11% |
 <!-- progress:end -->
 
 ## Tools
@@ -71,7 +71,7 @@ Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in
 | `tools/funcmatch.py <a> <b> [--csv f]` | Find Thumb functions and match them between two versions |
 | `tools/songs.py <ver>` | List the music song headers |
 | `tools/decompress.py <ver> --test` / `<ver> <type> <index> -o f` | Resource archive reader; every compression method (LZ77, RLE, static + adaptive Huffman) |
-| `tools/text.py <ver> [bank]` | Dump all game text (every language bank, credits); JP needs a font map, not yet done |
+| `tools/text.py <ver> [bank]` | Dump all game text: every language bank including Japanese (16-bit kana encoding), and the credits |
 | `tools/render_bg.py <ver> <record\|name\|--all> [-o dir]` | Render level/screen backgrounds (each layer + composite) to PNG (needs Pillow) |
 | `tools/symbols.py port us <ver>` / `progress` | Port symbols between versions; print the progress table |
 | `tools/mgba_harness/` | Headless mGBA harness (breakpoints, stepping, save states, screenshots) for dynamic analysis |

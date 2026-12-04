@@ -16868,7 +16868,7 @@ _080091E0:
 	bl Free
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl sub_0800F56C
+	bl TextSprite_Create
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
@@ -26105,7 +26105,7 @@ sub_0800D9AC:
 	adds r6, r2, #0
 	mov sl, r3
 	ldr r1, [sp, #0x2c]
-	bl sub_0800F854
+	bl MeasureText
 	ldr r0, [sp]
 	ldr r7, [r0]
 	ldr r1, [r6]
@@ -27423,7 +27423,7 @@ sub_0800E408:
 	orrs r1, r6
 	str r1, [r4, #0x20]
 	str r0, [r4, #0x28]
-	bl sub_0800F854
+	bl MeasureText
 	ldr r0, _0800E464 @ =0x03001014
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -27490,7 +27490,7 @@ _0800E49C:
 	bl sub_08001794
 	ldr r0, [r4, #0x24]
 	adds r1, r6, #0
-	bl sub_0800F854
+	bl MeasureText
 	ldr r0, _0800E4F0 @ =0x03001014
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -27625,7 +27625,7 @@ _0800E5AA:
 	str r4, [sp]
 	ldr r4, [r5, #0x30]
 	str r4, [sp, #4]
-	bl sub_0800F9A4
+	bl DrawGlyph
 _0800E5BE:
 	ldr r1, [r5, #0x10]
 	adds r1, r1, r0
@@ -27683,7 +27683,7 @@ _0800E618:
 	str r4, [sp]
 	ldr r4, [r5, #0x30]
 	str r4, [sp, #4]
-	bl sub_0800F9A4
+	bl DrawGlyph
 _0800E62C:
 	ldr r1, [r5, #0x10]
 	adds r1, r1, r0
@@ -27743,7 +27743,7 @@ _0800E6DA:
 _0800E6DE:
 	str r0, [r4, #0x28]
 	ldr r0, [r4, #0x28]
-	bl sub_0800F854
+	bl MeasureText
 	ldr r0, _0800E700 @ =0x03001014
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -27777,14 +27777,14 @@ sub_0800E708:
 	mov r8, r1
 	mov r6, r8
 	ldr r0, [r5, #0x20]
-	bl sub_080DEE58
+	bl GetFont
 	adds r7, r0, #0
 	ldr r4, [r5, #0x2c]
 	cmp r4, #0
 	bne _0800E796
 	ldr r0, [r5, #0x28]
 	ldr r1, [r5, #0x20]
-	bl sub_0800F854
+	bl MeasureText
 	ldr r0, _0800E7C4 @ =0x03001014
 	movs r1, #0
 	ldrsh r2, [r0, r1]
@@ -27954,7 +27954,7 @@ _0800E87C:
 	ldr r1, [r5, #0x30]
 	str r1, [sp, #4]
 	adds r1, r4, #0
-	bl sub_0800F9A4
+	bl DrawGlyph
 _0800E890:
 	ldr r1, [r5, #0x10]
 	adds r1, r1, r0
@@ -28005,7 +28005,7 @@ _0800E8DE:
 	ldr r1, [r5, #0x30]
 	str r1, [sp, #4]
 	adds r1, r4, #0
-	bl sub_0800F9A4
+	bl DrawGlyph
 _0800E8F2:
 	ldr r1, [r5, #0x10]
 	adds r1, r1, r0
@@ -29095,11 +29095,11 @@ sub_0800F328:
 	str r0, [sp, #0xc]
 	mov sl, r1
 	mov r0, sl
-	bl sub_080DEE58
+	bl GetFont
 	mov sb, r0
 	ldr r0, [sp, #0xc]
 	mov r1, sl
-	bl sub_0800F854
+	bl MeasureText
 	movs r0, #0
 	str r0, [sp, #0x1c]
 	movs r5, #0
@@ -29378,8 +29378,8 @@ _0800F55C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0800F56C
-sub_0800F56C:
+	thumb_func_start TextSprite_Create
+TextSprite_Create:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -29401,11 +29401,11 @@ _0800F590:
 	movs r0, #0
 	mov sb, r0
 	adds r0, r7, #0
-	bl sub_080DEE58
+	bl GetFont
 	mov sl, r0
 	mov r0, r8
 	adds r1, r7, #0
-	bl sub_0800F854
+	bl MeasureText
 	ldr r5, _0800F5D0 @ =0x03001014
 	movs r1, #0
 	ldrsh r0, [r5, r1]
@@ -29526,7 +29526,7 @@ _0800F68E:
 	adds r1, r7, #0
 	adds r2, r5, #0
 	mov r3, sb
-	bl sub_0800F9A4
+	bl DrawGlyph
 _0800F6A0:
 	adds r5, r5, r0
 	adds r0, r4, #2
@@ -29584,7 +29584,7 @@ _0800F6FC:
 	adds r1, r7, #0
 	adds r2, r5, #0
 	mov r3, sb
-	bl sub_0800F9A4
+	bl DrawGlyph
 _0800F70E:
 	adds r5, r5, r0
 	adds r0, r4, #1
@@ -29634,7 +29634,7 @@ sub_0800F734:
 	bl sub_0800EFC0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0800F56C
+	bl TextSprite_Create
 	adds r4, r0, #0
 	adds r0, r5, #0
 	bl Free
@@ -29655,7 +29655,7 @@ sub_0800F780:
 	bl GetText
 	ldr r1, [sp]
 	orrs r1, r4
-	bl sub_0800F56C
+	bl TextSprite_Create
 	add sp, #4
 	pop {r4}
 	pop {r1}
@@ -29701,7 +29701,7 @@ sub_0800F7D8:
 	adds r4, r1, #0
 	movs r5, #0
 	adds r0, r4, #0
-	bl sub_080DEE58
+	bl GetFont
 	adds r7, r0, #0
 	movs r0, #0x80
 	lsls r0, r0, #6
@@ -29764,8 +29764,8 @@ _0800F84C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0800F854
-sub_0800F854:
+	thumb_func_start MeasureText
+MeasureText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -29773,7 +29773,7 @@ sub_0800F854:
 	mov r8, r0
 	adds r4, r1, #0
 	adds r0, r4, #0
-	bl sub_080DEE58
+	bl GetFont
 	adds r5, r0, #0
 	movs r7, #0
 	movs r3, #0
@@ -29945,8 +29945,8 @@ _0800F98E:
 _0800F9A0:
 	.word 0x086F232C
 
-	thumb_func_start sub_0800F9A4
-sub_0800F9A4:
+	thumb_func_start DrawGlyph
+DrawGlyph:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -29999,7 +29999,7 @@ _0800F9FA:
 	cmp r0, #0
 	beq _0800FA50
 	adds r0, r5, #0
-	bl sub_080DEE58
+	bl GetFont
 	adds r6, r0, #0
 	movs r1, #0
 	ldrsh r0, [r6, r1]
@@ -30039,7 +30039,7 @@ _0800FA32:
 	b _0800FA92
 _0800FA50:
 	adds r0, r5, #0
-	bl sub_080DEE58
+	bl GetFont
 	adds r6, r0, #0
 	cmp r4, #0x20
 	bne _0800FA66
@@ -30317,7 +30317,7 @@ _0800FC56:
 	cmp r0, #0
 	beq _0800FCAA
 	adds r0, r7, #0
-	bl sub_080DEE58
+	bl GetFont
 	adds r5, r0, #0
 	movs r1, #0
 	ldrsh r0, [r5, r1]
@@ -30355,7 +30355,7 @@ _0800FC8E:
 	b _0800FCD0
 _0800FCAA:
 	adds r0, r7, #0
-	bl sub_080DEE58
+	bl GetFont
 	adds r5, r0, #0
 	ldr r0, [r5, #0x14]
 	mov r2, r8

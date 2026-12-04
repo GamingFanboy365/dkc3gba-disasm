@@ -619,7 +619,28 @@ four versions (prototype screen 48).
 * US bank 0: 454 strings in groups 0-4, 5-23, 24-30, 31-37, 38, 39-453. EU banks have 456 each.
   The prototype's bank 0 has 446; its secondary bank splits the credits into two strings (10000, 10001).
 * String 19 is the Music Player track list; it gives the official song names (see below).
-* JP text decodes structurally but uses a 16-bit encoding that still needs the font's character map.
+* **Fonts.** `GetFont(flags)` returns a descriptor from `gFontTable` (US `0x08F2DF34`, 4 fonts; JP `0x08F34318`,
+  6 fonts). Each descriptor holds the glyph cell size, tiles per glyph (`+0x0E`), the chars resource (type 4) with the
+  glyph graphics (`+0x10`) and a char map pointer (`+0x14`). The char map has one 4-byte entry per code from 0x20:
+  `{u8 glyph, u8 accent glyph, u8 width, 0}`. Accented Latin letters are drawn as a base glyph plus an accent glyph
+  (0x70-0x75), which is how EU fits French/German/Spanish/Italian into one font.
+  Text is rendered into a sprite: `TextSprite_Create` measures the string (`MeasureText`), allocates an OBJ and draws
+  each glyph into OBJ VRAM.
+* **Japanese text (JP only, record flag 0x2000)** is 16-bit, decoded by `tools/text.py`:
+  * JP `GetFont` switches to font 4 (8x8, chars entry 5) or font 5 (8x16, chars entry 6) when flag 0x2000 is set.
+  * Low byte = glyph. 0x80-0xF6 are kana and punctuation in the order あいうえお...わをん, アイウエオ...ワンヲ, small
+    kana, then ・…～？！。、「」゛゜. The large font stores them at glyph code - 0x80.
+  * High byte 0x0E / 0x0F draws a dakuten / handakuten over the glyph (`DrawGlyph`).
+  * Codes below 0x80 are the small font's Latin glyphs: ASCII 0x20 onward, 13 per 16-glyph row (`0x13` = "0",
+    `0x34` = "K"). The dash `0x10` is used as the long-vowel mark. `0x0000` is a space.
+  * `0xFFFF` = new line, `0xFFFD`/`0xFFFE` end the string. `0xFE10`, `0xFE11`, `0xFE12` insert a number, the
+    player's name and a second number (`XX`, `XXXXX`, `YY` in the English text).
+  * There is no kanji. The font also lacks katakana ヘ and リ, so the hiragana へ/り are used in katakana words
+    (e.g. "カミソりけいこく", Razor Ridge).
+  * Japanese world names (string 0): クレミスとう (Northern Kremisphere), オランガタンガこ, クレムウッドのもり,
+    コットントップのいりえ, メカノスこうじょうのしま, ゆきやまK3, パシフィカのたきつぼ, カミソりけいこく,
+    カオスのかくれが, クレマトアとう.
+  * The Music Player track names stay in English in JP.
 
 ### Credits differences (secondary bank, string 10000)
 
@@ -639,7 +660,7 @@ The EU music credit reads "MUSIC SCORE & SE" where US has "& SOUND".
 ## Music track names
 
 Official names come from the Music Player list (text string 19, retail only). The index is the song number used by
-the level record `+0x38`. EU English names song 10 "Jungle Ambience" instead of "Banana Queen".
+the level record `+0x38`. EU English and JP name song 10 "Jungle Ambience"; only US says "Banana Queen".
 
 | # | name | used by (record names) |
 |---|------|------------------------|
@@ -653,7 +674,7 @@ the level record `+0x38`. EU English names song 10 "Jungle Ambience" instead of 
 | 7 | Bonus Lose | (code: failed bonus) |
 | 8 | Boss Boogie | Belcha, Squirt, KAOS, Bleak, Barbos, Kastle Kaos, Knautilus |
 | 9 | Brothers Bear | all bear huts, Funky hut, Wrinkly, Swanky |
-| 10 | Banana Queen (EU: Jungle Ambience) | Stampede Sprint (start) |
+| 10 | Banana Queen (EU, JP: Jungle Ambience) | Stampede Sprint (start) |
 | 11 | Treetop Tumble | Barrel Shield Bust-Up, Springin' Spiders, Ripsaw Rage, Sunken Spruce, Swoopy Salvo |
 | 12 | Enchanted River | Riverside Race, Bobbing Barrel Brawl, Lightning Lookout |
 | 13 | Water World | Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish |
@@ -692,7 +713,8 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
     the first toboggan by throwing Dixie over it.
   * Tidal Trouble: a Knocka can be led to the breakable floor near the end and then floats in mid-air (US only).
   * The first time you touch a level's end flag, you can pause and exit as if the level were already cleared (US only).
-* Sound test [ROM]: the Stampede Sprint opening song is named "Banana Queen" in US and "Jungle Ambience" in EU English.
+* Sound test [ROM]: the Stampede Sprint opening song is named "Banana Queen" in US and "Jungle Ambience" in EU English
+  and in JP (whose Music Player list is in English).
   The EU French/German/Spanish/Italian names still mean "Banana Queen" (e.g. "Reine des bananes" is in the EU ROM).
 * Sound test, Enchanted Riverbank [reported]: US plays the land and underwater versions at the same time; EU/JP play
   only the underwater one.

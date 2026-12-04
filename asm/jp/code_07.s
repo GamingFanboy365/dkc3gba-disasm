@@ -17042,7 +17042,7 @@ _0807821C:
 	strb r0, [r1, #3]
 	adds r0, r1, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0x50]
 	ldr r1, _08078270 @ =0x03001014
 	movs r2, #0
@@ -17108,7 +17108,7 @@ _080782BE:
 	bl sub_0800F170
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0x48]
 	movs r1, #0
 	movs r2, #0
@@ -17847,7 +17847,7 @@ _080788B0:
 	bl sub_08001A78
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0x48]
 	ldr r4, _08078980 @ =0x03001014
 	movs r2, #0
@@ -17871,7 +17871,7 @@ _080788B0:
 	strb r0, [r6, #3]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0x50]
 	movs r2, #0
 	ldrsh r1, [r4, r2]
@@ -20989,7 +20989,7 @@ _0807A12C:
 _0807A130:
 	adds r0, r6, #0
 	ldr r1, _0807A1A4 @ =0x00001001
-	bl sub_0800F56C
+	bl TextSprite_Create
 _0807A138:
 	str r0, [r5]
 	adds r0, r4, #0
@@ -21584,7 +21584,7 @@ _0807A5B0:
 	bne _0807A5EA
 	adds r0, r4, #4
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r4, #0x1c]
 	movs r1, #6
 	movs r2, #1
@@ -25015,7 +25015,7 @@ _0807D214:
 	bl sub_080016D4
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #8]
 	bl sub_080A523C
 	adds r1, r0, #0
@@ -25029,7 +25029,7 @@ _0807D214:
 	bl sub_080016D4
 	mov r0, sb
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0xc]
 	movs r2, #0
 	ldr r3, _0807D288 @ =gPlayerName
@@ -25046,7 +25046,7 @@ _0807D252:
 	movs r1, #0
 	strb r1, [r0, #3]
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0x10]
 	adds r0, r6, #0
 	bl Free
@@ -25062,16 +25062,16 @@ _0807D288:
 _0807D28C:
 	ldr r0, _0807D2EC @ =0x080E3534
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #8]
 	ldr r4, _0807D2F0 @ =0x080E353C
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0xc]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0x10]
 _0807D2AC:
 	ldr r0, [r5, #8]
@@ -28022,7 +28022,7 @@ _0807EAB0:
 	bl sub_080016D4
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	mov r1, r8
 	str r0, [r1]
 	movs r2, #0
@@ -28040,7 +28040,7 @@ _0807EAFA:
 	movs r1, #0
 	strb r1, [r0, #3]
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	mov r2, sb
 	str r0, [r2]
 	adds r0, r5, #0
@@ -28056,17 +28056,17 @@ _0807EB2C:
 _0807EB30:
 	ldr r0, _0807EBD4 @ =0x080E3544
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r7]
 	ldr r4, _0807EBD8 @ =0x080E354C
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	mov r1, r8
 	str r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	mov r2, sb
 	str r0, [r2]
 _0807EB54:
@@ -29573,7 +29573,7 @@ _0807F704:
 	bl sub_08001A78
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0x14]
 	ldr r4, _0807F7CC @ =0x03001014
 	movs r2, #0
@@ -29597,7 +29597,7 @@ _0807F704:
 	strb r0, [r6, #3]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_0800F56C
+	bl TextSprite_Create
 	str r0, [r5, #0x1c]
 	movs r2, #0
 	ldrsh r1, [r4, r2]
