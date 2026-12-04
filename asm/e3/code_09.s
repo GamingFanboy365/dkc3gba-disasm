@@ -2824,7 +2824,7 @@ EnterSwankysDash:
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	bl sub_080917A8
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009A04
 	ldr r0, _08091648 @ =0x03000428
@@ -2916,7 +2916,7 @@ _08091618:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_08091664
 	ldr r1, _08091660 @ =0x08000489
@@ -2947,8 +2947,8 @@ _08091660:
 	thumb_func_start sub_08091664
 sub_08091664:
 	push {lr}
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_0800B654
 	pop {r0}
 	bx r0
@@ -3032,9 +3032,9 @@ _0809170C:
 	lsls r0, r0, #1
 	bl sub_0800B880
 	movs r0, #0x6b
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6}
@@ -5803,7 +5803,7 @@ EnterCrankysDojo:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -5875,7 +5875,7 @@ _08092C92:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_08092CC8
 	pop {r4, r5, r6, r7}
@@ -5896,8 +5896,8 @@ _08092CC4:
 	thumb_func_start sub_08092CC8
 sub_08092CC8:
 	push {lr}
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A0A58
 	bl sub_08010550
 	ldr r0, _08092CE8 @ =0x03000394
@@ -8641,7 +8641,7 @@ EnterBananaBirdCave:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -8723,7 +8723,7 @@ _08094232:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_08094270
 	pop {r3}
@@ -8748,8 +8748,8 @@ _0809426C:
 	thumb_func_start sub_08094270
 sub_08094270:
 	push {lr}
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A0A58
 	bl sub_08010550
 	ldr r0, _08094290 @ =0x03000394
@@ -10470,7 +10470,7 @@ EnterCredits:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -10551,7 +10551,7 @@ _0809507A:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_080950B8
 	pop {r3}
@@ -10576,8 +10576,8 @@ _080950B4:
 	thumb_func_start sub_080950B8
 sub_080950B8:
 	push {lr}
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A0A58
 	bl sub_08010550
 	ldr r0, _080950D8 @ =0x03000394
@@ -10900,7 +10900,7 @@ sub_08095300:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -10981,7 +10981,7 @@ _080953EE:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_0809542C
 	pop {r3}
@@ -11006,8 +11006,8 @@ _08095428:
 	thumb_func_start sub_0809542C
 sub_0809542C:
 	push {lr}
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A0A58
 	bl sub_08010550
 	ldr r0, _0809544C @ =0x03000394
@@ -11120,7 +11120,7 @@ EnterAllTimeGreats:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -11218,7 +11218,7 @@ _080955FE:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_08095640
 	pop {r3}
@@ -11245,8 +11245,8 @@ _0809563C:
 	thumb_func_start sub_08095640
 sub_08095640:
 	push {lr}
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A0A58
 	bl sub_08010550
 	ldr r0, _08095660 @ =0x03000394
@@ -27112,7 +27112,7 @@ _0809D0CC:
 	bl sub_0809D718
 	cmp r0, #0
 	beq _0809D1D6
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	mov r2, sb
 	movs r3, #0
 	ldrsh r0, [r2, r3]
@@ -27356,8 +27356,8 @@ _0809D2FC:
 _0809D300:
 	bl sub_0809DA38
 	bl sub_080A0A58
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_08010550
 	bl sub_08017790
 	pop {r0}

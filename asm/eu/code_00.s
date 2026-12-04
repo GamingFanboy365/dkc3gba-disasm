@@ -2417,7 +2417,7 @@ _08001310:
 _08001318:
 	movs r3, #0x1a
 	ldrsh r1, [r5, r3]
-	bl sub_0800C4C0
+	bl Sprite_SetPalette
 	ldr r0, [r5, #0x1c]
 	movs r6, #0xe
 	ldrsh r1, [r5, r6]
@@ -14599,12 +14599,12 @@ sub_08007E28:
 	movs r1, #0xa
 	bl AllocA
 	str r0, [r4]
-	ldr r4, _08007E78 @ =0x03000340
+	ldr r4, _08007E78 @ =gObjPalWork
 	adds r0, r6, #0
 	movs r1, #0xa
 	bl AllocA
 	str r0, [r4]
-	ldr r4, _08007E7C @ =0x03000394
+	ldr r4, _08007E7C @ =gObjPalBuffer
 	adds r0, r5, #0
 	movs r1, #0xa
 	bl AllocA
@@ -14621,16 +14621,16 @@ _08007E70:
 _08007E74:
 	.word 0x03000694
 _08007E78:
-	.word 0x03000340
+	.word gObjPalWork
 _08007E7C:
-	.word 0x03000394
+	.word gObjPalBuffer
 _08007E80:
 	.word 0x03000EBC
 
-	thumb_func_start sub_08007E84
-sub_08007E84:
+	thumb_func_start Palette_IsFadeExempt
+Palette_IsFadeExempt:
 	push {lr}
-	ldr r1, _08007EA4 @ =0x03000E70
+	ldr r1, _08007EA4 @ =gPalFadeExempt
 	adds r2, r0, #0
 	cmp r0, #0
 	bge _08007E90
@@ -14647,13 +14647,13 @@ _08007E90:
 	pop {r1}
 	bx r1
 _08007EA4:
-	.word 0x03000E70
+	.word gPalFadeExempt
 
-	thumb_func_start sub_08007EA8
-sub_08007EA8:
+	thumb_func_start Palette_SetFadeExempt
+Palette_SetFadeExempt:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
-	ldr r0, _08007EFC @ =0x03000E70
+	ldr r0, _08007EFC @ =gPalFadeExempt
 	adds r2, r3, #0
 	cmp r3, #0
 	bge _08007EB6
@@ -14669,9 +14669,9 @@ _08007EB6:
 	orrs r0, r1
 	strb r0, [r2]
 	movs r2, #0
-	ldr r7, _08007F00 @ =0x030002C0
-	ldr r4, _08007F04 @ =0x03000300
-	ldr r6, _08007F08 @ =0x03000330
+	ldr r7, _08007F00 @ =gObjPalRefs
+	ldr r4, _08007F04 @ =gObjPalIds
+	ldr r6, _08007F08 @ =gObjPalFlags
 	movs r5, #3
 _08007ED2:
 	adds r0, r2, r7
@@ -14697,18 +14697,18 @@ _08007EEE:
 	pop {r0}
 	bx r0
 _08007EFC:
-	.word 0x03000E70
+	.word gPalFadeExempt
 _08007F00:
-	.word 0x030002C0
+	.word gObjPalRefs
 _08007F04:
-	.word 0x03000300
+	.word gObjPalIds
 _08007F08:
-	.word 0x03000330
+	.word gObjPalFlags
 
 	thumb_func_start sub_08007F0C
 sub_08007F0C:
 	push {r4, r5, lr}
-	ldr r1, _08007F3C @ =0x03000E70
+	ldr r1, _08007F3C @ =gPalFadeExempt
 	movs r2, #0
 	adds r0, r1, #0
 	adds r0, #0x3c
@@ -14718,7 +14718,7 @@ _08007F16:
 	cmp r0, r1
 	bge _08007F16
 	movs r3, #0
-	ldr r4, _08007F40 @ =0x03000330
+	ldr r4, _08007F40 @ =gObjPalFlags
 	movs r5, #0xfd
 _08007F24:
 	adds r2, r3, r4
@@ -14734,9 +14734,9 @@ _08007F24:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F3A, 0x2
 _08007F3C:
-	.word 0x03000E70
+	.word gPalFadeExempt
 _08007F40:
-	.word 0x03000330
+	.word gObjPalFlags
 
 	thumb_func_start sub_08007F44
 sub_08007F44:
@@ -15308,14 +15308,14 @@ sub_08008360:
 	lsls r3, r5, #4
 	adds r4, r3, r4
 	adds r3, r3, r2
-	ldr r0, _08008394 @ =0x03000340
+	ldr r0, _08008394 @ =gObjPalWork
 	ldr r0, [r0]
-	ldr r1, _08008398 @ =0x03000394
+	ldr r1, _08008398 @ =gObjPalBuffer
 	ldr r1, [r1]
 	str r6, [sp]
 	adds r2, r4, #0
 	bl sub_0800828C
-	ldr r0, _0800839C @ =0x03000330
+	ldr r0, _0800839C @ =gObjPalFlags
 	adds r5, r5, r0
 	ldrb r1, [r5]
 	movs r0, #4
@@ -15326,18 +15326,18 @@ sub_08008360:
 	pop {r0}
 	bx r0
 _08008394:
-	.word 0x03000340
+	.word gObjPalWork
 _08008398:
-	.word 0x03000394
+	.word gObjPalBuffer
 _0800839C:
-	.word 0x03000330
+	.word gObjPalFlags
 
 	thumb_func_start sub_080083A0
 sub_080083A0:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r1, #0
-	ldr r2, _080083B4 @ =0x03000300
+	ldr r2, _080083B4 @ =gObjPalIds
 _080083A8:
 	movs r4, #0
 	ldrsh r0, [r2, r4]
@@ -15346,7 +15346,7 @@ _080083A8:
 	adds r0, r1, #0
 	b _080083C4
 _080083B4:
-	.word 0x03000300
+	.word gObjPalIds
 _080083B8:
 	adds r2, #2
 	adds r1, #1
@@ -15466,7 +15466,7 @@ sub_08008478:
 	bne _080084E4
 	b _08008592
 _080084B8:
-	ldr r1, _08008580 @ =0x03000300
+	ldr r1, _08008580 @ =gObjPalIds
 	movs r2, #0
 	ldrsh r0, [r6, r2]
 	lsls r0, r0, #1
@@ -15502,14 +15502,14 @@ _080084E4:
 	adds r5, #0x10
 	adds r4, r6, #0
 	adds r4, #0x50
-	ldr r0, _08008584 @ =0x03000394
+	ldr r0, _08008584 @ =gObjPalBuffer
 	movs r2, #0
 	ldrsh r1, [r6, r2]
 	lsls r1, r1, #5
 	ldr r0, [r0]
 	adds r0, r0, r1
 	mov sl, r0
-	ldr r7, _08008588 @ =0x03000330
+	ldr r7, _08008588 @ =gObjPalFlags
 	mov sb, r7
 	movs r0, #0xf
 	mov ip, r0
@@ -15569,11 +15569,11 @@ _0800857A:
 	b _08008594
 	.incbin "baserom_eu.gba", 0x857E, 0x2
 _08008580:
-	.word 0x03000300
+	.word gObjPalIds
 _08008584:
-	.word 0x03000394
+	.word gObjPalBuffer
 _08008588:
-	.word 0x03000330
+	.word gObjPalFlags
 _0800858C:
 	adds r0, r6, #0
 	bl sub_080085A4
@@ -15603,7 +15603,7 @@ sub_080085A4:
 	beq _080085CC
 	adds r0, r4, #0
 	adds r0, #0x50
-	ldr r1, _080085D4 @ =0x03000340
+	ldr r1, _080085D4 @ =gObjPalWork
 	lsls r2, r2, #6
 	ldr r1, [r1]
 	adds r1, r1, r2
@@ -15615,7 +15615,7 @@ _080085CC:
 	bx r0
 	.incbin "baserom_eu.gba", 0x85D2, 0x2
 _080085D4:
-	.word 0x03000340
+	.word gObjPalWork
 
 	thumb_func_start sub_080085D8
 sub_080085D8:
@@ -15638,8 +15638,8 @@ sub_080085D8:
 sub_080085F4:
 	push {r4, r5, r6, lr}
 	movs r3, #0
-	ldr r6, _08008628 @ =0x030002C0
-	ldr r4, _0800862C @ =0x03000330
+	ldr r6, _08008628 @ =gObjPalRefs
+	ldr r4, _0800862C @ =gObjPalFlags
 	movs r5, #2
 _080085FE:
 	adds r0, r3, r6
@@ -15665,13 +15665,13 @@ _0800861C:
 	pop {r0}
 	bx r0
 _08008628:
-	.word 0x030002C0
+	.word gObjPalRefs
 _0800862C:
-	.word 0x03000330
+	.word gObjPalFlags
 	.incbin "baserom_eu.gba", 0x8630, 0x30
 
-	thumb_func_start sub_08008660
-sub_08008660:
+	thumb_func_start ObjPalettes_SetTint
+ObjPalettes_SetTint:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15681,7 +15681,7 @@ sub_08008660:
 	mov r8, r1
 	adds r7, r2, #0
 	movs r5, #0
-	ldr r3, _08008694 @ =0x03000330
+	ldr r3, _08008694 @ =gObjPalFlags
 	movs r6, #4
 _08008676:
 	adds r4, r5, r3
@@ -15700,18 +15700,18 @@ _08008676:
 	adds r1, r2, #0
 	b _0800869E
 _08008694:
-	.word 0x03000330
+	.word gObjPalFlags
 _08008698:
 	mov r0, sb
 	mov r1, r8
 	adds r2, r7, #0
 _0800869E:
 	adds r3, r5, #0
-	bl sub_08008734
+	bl ObjPalette_ApplyTint
 	ldrb r0, [r4]
 	orrs r0, r6
 	strb r0, [r4]
-	ldr r3, _080086CC @ =0x03000330
+	ldr r3, _080086CC @ =gObjPalFlags
 	adds r2, r5, r3
 	ldrb r1, [r2]
 	movs r0, #0xfe
@@ -15730,16 +15730,16 @@ _080086B6:
 	bx r0
 	.incbin "baserom_eu.gba", 0x86CA, 0x2
 _080086CC:
-	.word 0x03000330
+	.word gObjPalFlags
 
-	thumb_func_start sub_080086D0
-sub_080086D0:
+	thumb_func_start ObjPalettes_SetBrightness
+ObjPalettes_SetBrightness:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	adds r6, r0, #0
 	movs r5, #0
-	ldr r3, _080086FC @ =0x03000330
+	ldr r3, _080086FC @ =gObjPalFlags
 	movs r7, #4
 _080086DE:
 	adds r4, r5, r3
@@ -15758,18 +15758,18 @@ _080086DE:
 	adds r1, r2, #0
 	b _08008706
 _080086FC:
-	.word 0x03000330
+	.word gObjPalFlags
 _08008700:
 	adds r0, r6, #0
 	adds r1, r6, #0
 	adds r2, r6, #0
 _08008706:
 	adds r3, r5, #0
-	bl sub_08008734
+	bl ObjPalette_ApplyTint
 	ldrb r0, [r4]
 	orrs r0, r7
 	strb r0, [r4]
-	ldr r3, _08008730 @ =0x03000330
+	ldr r3, _08008730 @ =gObjPalFlags
 	adds r2, r5, r3
 	ldrb r1, [r2]
 	movs r0, #0xfe
@@ -15786,10 +15786,10 @@ _0800871E:
 	bx r0
 	.incbin "baserom_eu.gba", 0x872E, 0x2
 _08008730:
-	.word 0x03000330
+	.word gObjPalFlags
 
-	thumb_func_start sub_08008734
-sub_08008734:
+	thumb_func_start ObjPalette_ApplyTint
+ObjPalette_ApplyTint:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -15797,11 +15797,11 @@ sub_08008734:
 	mov sb, r0
 	mov r8, r1
 	mov ip, r2
-	ldr r0, _08008794 @ =0x03000340
+	ldr r0, _08008794 @ =gObjPalWork
 	lsls r1, r3, #6
 	ldr r0, [r0]
 	adds r7, r0, r1
-	ldr r0, _08008798 @ =0x03000394
+	ldr r0, _08008798 @ =gObjPalBuffer
 	lsls r3, r3, #5
 	ldr r0, [r0]
 	adds r4, r0, r3
@@ -15840,9 +15840,9 @@ _08008756:
 	pop {r0}
 	bx r0
 _08008794:
-	.word 0x03000340
+	.word gObjPalWork
 _08008798:
-	.word 0x03000394
+	.word gObjPalBuffer
 
 	thumb_func_start sub_0800879C
 sub_0800879C:
@@ -15985,14 +15985,14 @@ _08008930:
 	.word 0x03000698
 	.incbin "baserom_eu.gba", 0x8934, 0x3C
 
-	thumb_func_start sub_08008970
-sub_08008970:
+	thumb_func_start ObjPalette_LoadSlot
+ObjPalette_LoadSlot:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0
 	bl GetResource
 	adds r3, r0, #0
-	ldr r0, _080089AC @ =0x03000340
+	ldr r0, _080089AC @ =gObjPalWork
 	lsls r4, r4, #6
 	ldr r0, [r0]
 	adds r6, r0, r4
@@ -16018,10 +16018,10 @@ _08008988:
 	pop {r0}
 	bx r0
 _080089AC:
-	.word 0x03000340
+	.word gObjPalWork
 
-	thumb_func_start sub_080089B0
-sub_080089B0:
+	thumb_func_start BgPalette_Flush
+BgPalette_Flush:
 	push {lr}
 	ldr r0, _080089DC @ =0x03000680
 	movs r1, #0
@@ -16073,15 +16073,15 @@ _08008A08:
 _08008A0C:
 	.word 0x03000680
 
-	thumb_func_start sub_08008A10
-sub_08008A10:
+	thumb_func_start ObjPalette_Flush
+ObjPalette_Flush:
 	push {r4, r5, r6, r7, lr}
-	ldr r0, _08008A4C @ =0x03000394
+	ldr r0, _08008A4C @ =gObjPalBuffer
 	ldr r6, [r0]
 	ldr r7, _08008A50 @ =0x05000200
 	movs r5, #0
 _08008A1A:
-	ldr r0, _08008A54 @ =0x03000330
+	ldr r0, _08008A54 @ =gObjPalFlags
 	adds r4, r5, r0
 	ldrb r1, [r4]
 	movs r0, #4
@@ -16107,20 +16107,20 @@ _08008A3A:
 	bx r0
 	.incbin "baserom_eu.gba", 0x8A4A, 0x2
 _08008A4C:
-	.word 0x03000394
+	.word gObjPalBuffer
 _08008A50:
 	.word 0x05000200
 _08008A54:
-	.word 0x03000330
+	.word gObjPalFlags
 
-	thumb_func_start sub_08008A58
-sub_08008A58:
+	thumb_func_start ObjPalette_Acquire
+ObjPalette_Acquire:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r5, #1
 	rsbs r5, r5, #0
 	movs r2, #0
-	ldr r4, _08008A8C @ =0x03000300
+	ldr r4, _08008A8C @ =gObjPalIds
 	adds r3, r5, #0
 	adds r1, r4, #0
 _08008A68:
@@ -16144,9 +16144,9 @@ _08008A7A:
 	bne _08008AA4
 	b _08008AD4
 _08008A8C:
-	.word 0x03000300
+	.word gObjPalIds
 _08008A90:
-	ldr r1, _08008AA0 @ =0x030002C0
+	ldr r1, _08008AA0 @ =gObjPalRefs
 	adds r1, r2, r1
 	ldrb r0, [r1]
 	adds r0, #1
@@ -16155,20 +16155,20 @@ _08008A90:
 	b _08008AD6
 	.incbin "baserom_eu.gba", 0x8A9E, 0x2
 _08008AA0:
-	.word 0x030002C0
+	.word gObjPalRefs
 _08008AA4:
 	lsls r0, r5, #1
 	adds r0, r0, r4
 	strh r6, [r0]
-	ldr r0, _08008ADC @ =0x030002C0
+	ldr r0, _08008ADC @ =gObjPalRefs
 	adds r0, r5, r0
 	movs r1, #1
 	strb r1, [r0]
-	ldr r0, _08008AE0 @ =0x03000330
+	ldr r0, _08008AE0 @ =gObjPalFlags
 	adds r4, r5, r0
 	strb r1, [r4]
 	adds r0, r6, #0
-	bl sub_08007E84
+	bl Palette_IsFadeExempt
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _08008ACC
@@ -16179,7 +16179,7 @@ _08008AA4:
 _08008ACC:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_08008970
+	bl ObjPalette_LoadSlot
 _08008AD4:
 	adds r0, r5, #0
 _08008AD6:
@@ -16187,16 +16187,16 @@ _08008AD6:
 	pop {r1}
 	bx r1
 _08008ADC:
-	.word 0x030002C0
+	.word gObjPalRefs
 _08008AE0:
-	.word 0x03000330
+	.word gObjPalFlags
 	.incbin "baserom_eu.gba", 0x8AE4, 0x2C
 
-	thumb_func_start sub_08008B10
-sub_08008B10:
+	thumb_func_start ObjPalette_Release
+ObjPalette_Release:
 	push {lr}
 	adds r2, r0, #0
-	ldr r1, _08008B34 @ =0x030002C0
+	ldr r1, _08008B34 @ =gObjPalRefs
 	adds r1, r2, r1
 	ldrb r0, [r1]
 	subs r0, #1
@@ -16204,7 +16204,7 @@ sub_08008B10:
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _08008B2E
-	ldr r0, _08008B38 @ =0x03000300
+	ldr r0, _08008B38 @ =gObjPalIds
 	lsls r1, r2, #1
 	adds r1, r1, r0
 	ldr r0, _08008B3C @ =0x0000FFFF
@@ -16214,9 +16214,9 @@ _08008B2E:
 	bx r0
 	.incbin "baserom_eu.gba", 0x8B32, 0x2
 _08008B34:
-	.word 0x030002C0
+	.word gObjPalRefs
 _08008B38:
-	.word 0x03000300
+	.word gObjPalIds
 _08008B3C:
 	.word 0x0000FFFF
 
@@ -16326,7 +16326,7 @@ _08008BF8:
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r5, #0
-	bl sub_08008660
+	bl ObjPalettes_SetTint
 _08008C0C:
 	ldr r1, _08008C18 @ =0x03000EBC
 	movs r0, #0
@@ -18685,16 +18685,16 @@ _08009E5A:
 	bx r1
 	.incbin "baserom_eu.gba", 0x9E5E, 0x2
 
-	thumb_func_start sub_08009E60
-sub_08009E60:
+	thumb_func_start ObjPalette_ResetAll
+ObjPalette_ResetAll:
 	push {r4, r5, r6, lr}
 	movs r2, #0
 	ldr r0, _08009E90 @ =0x0000FFFF
 	adds r6, r0, #0
-	ldr r5, _08009E94 @ =0x03000330
+	ldr r5, _08009E94 @ =gObjPalFlags
 	movs r3, #0
-	ldr r1, _08009E98 @ =0x03000300
-	ldr r4, _08009E9C @ =0x030002C0
+	ldr r1, _08009E98 @ =gObjPalIds
+	ldr r4, _08009E9C @ =gObjPalRefs
 _08009E70:
 	ldrh r0, [r1]
 	orrs r0, r6
@@ -18714,11 +18714,11 @@ _08009E70:
 _08009E90:
 	.word 0x0000FFFF
 _08009E94:
-	.word 0x03000330
+	.word gObjPalFlags
 _08009E98:
-	.word 0x03000300
+	.word gObjPalIds
 _08009E9C:
-	.word 0x030002C0
+	.word gObjPalRefs
 
 	thumb_func_start Sprite_CreateDefault
 Sprite_CreateDefault:
@@ -18759,7 +18759,7 @@ sub_08009EB0:
 	strh r0, [r4, #0x14]
 	ldrh r0, [r5]
 	str r2, [sp]
-	bl sub_08008A58
+	bl ObjPalette_Acquire
 	strb r0, [r4, #0x1c]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -18902,7 +18902,7 @@ _08009FEA:
 	ldrh r6, [r5]
 _08009FFA:
 	adds r0, r6, #0
-	bl sub_08008A58
+	bl ObjPalette_Acquire
 	strb r0, [r4, #0x1c]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -18938,7 +18938,7 @@ _0800A030:
 	ldrh r6, [r5]
 _0800A044:
 	adds r0, r6, #0
-	bl sub_08008A58
+	bl ObjPalette_Acquire
 	strb r0, [r4, #0x1c]
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
@@ -21319,11 +21319,11 @@ _0800B20C:
 _0800B210:
 	.word 0x030002FC
 
-	thumb_func_start sub_0800B214
-sub_0800B214:
+	thumb_func_start Sprite_UpdatePalette
+Sprite_UpdatePalette:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
-	ldr r1, _0800B254 @ =0x03000300
+	ldr r1, _0800B254 @ =gObjPalIds
 	movs r3, #0x1c
 	ldrsb r3, [r4, r3]
 	lsls r0, r3, #1
@@ -21337,21 +21337,21 @@ sub_0800B214:
 	beq _0800B264
 	adds r5, r0, #0
 	adds r0, r3, #0
-	bl sub_08008B10
+	bl ObjPalette_Release
 	movs r1, #0x12
 	ldrsh r0, [r4, r1]
-	bl sub_08008A58
+	bl ObjPalette_Acquire
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	bne _0800B258
 	adds r0, r5, #0
-	bl sub_08008A58
+	bl ObjPalette_Acquire
 	b _0800B26C
 	.incbin "baserom_eu.gba", 0xB252, 0x2
 _0800B254:
-	.word 0x03000300
+	.word gObjPalIds
 _0800B258:
 	strb r1, [r4, #0x1c]
 	ldr r0, _0800B260 @ =0x0000FFFF
@@ -21865,7 +21865,7 @@ _0800B604:
 	cmp r0, r3
 	beq _0800B616
 	adds r0, r4, #0
-	bl sub_0800B214
+	bl Sprite_UpdatePalette
 _0800B616:
 	ldr r3, [r4, #0xc]
 	movs r0, #0x1c
@@ -22077,7 +22077,7 @@ sub_0800B7B0:
 _0800B7DA:
 	movs r0, #0x1c
 	ldrsb r0, [r4, r0]
-	bl sub_08008B10
+	bl ObjPalette_Release
 	movs r0, #0x14
 	ldrsh r1, [r4, r0]
 	movs r0, #1
@@ -23800,8 +23800,8 @@ _0800C4B8:
 	bx r0
 	.incbin "baserom_eu.gba", 0xC4BE, 0x2
 
-	thumb_func_start sub_0800C4C0
-sub_0800C4C0:
+	thumb_func_start Sprite_SetPalette
+Sprite_SetPalette:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -23813,7 +23813,7 @@ sub_0800C4C0:
 	ldrsb r0, [r2, r0]
 	cmp r0, r1
 	beq _0800C4E8
-	ldr r0, _0800C4FC @ =0x03000300
+	ldr r0, _0800C4FC @ =gObjPalIds
 	movs r1, #0x1c
 	ldrsb r1, [r2, r1]
 	lsls r1, r1, #1
@@ -23835,7 +23835,7 @@ _0800C4F4:
 	bx r0
 	.incbin "baserom_eu.gba", 0xC4FA, 0x2
 _0800C4FC:
-	.word 0x03000300
+	.word gObjPalIds
 	.incbin "baserom_eu.gba", 0xC500, 0xC
 
 	thumb_func_start sub_0800C50C
@@ -24798,7 +24798,7 @@ _0800CDF6:
 	movs r0, #0x1c
 	ldrsh r1, [r5, r0]
 	adds r0, r4, #0
-	bl sub_0800C4C0
+	bl Sprite_SetPalette
 	ldrh r1, [r5, #8]
 	ldrh r2, [r5, #0xa]
 	ldrb r3, [r5, #3]

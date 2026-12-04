@@ -144,6 +144,16 @@
 08007880 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
 08007D1C Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
 08007D48 Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
+08007F04 Palette_IsFadeExempt            ; (palette id) -> bit set in gPalFadeExempt
+08007F28 Palette_SetFadeExempt           ; (palette id): sets the bit and flags matching OBJ slots exempt (+dirty)
+080086E0 ObjPalettes_SetTint             ; (r, g, b 8.8): re-tints every slot flagged for update (exempt slots stay 1.0)
+08008750 ObjPalettes_SetBrightness       ; (level 8.8) = SetTint(level, level, level)
+080087B4 ObjPalette_ApplyTint            ; (r, g, b, slot): scales the slot's work colours into the OBJ palette buffer
+080089F0 ObjPalette_LoadSlot             ; (slot, palette id): GetResource(0, id) -> 16 colours, expanded to 0x00BBGGRR words in the work buffer
+08008A30 BgPalette_Flush                 ; copies the BG palette buffer to 0x05000000 when dirty (DMA or CpuFastSet)
+08008A90 ObjPalette_Flush                ; copies each dirty OBJ slot (flag bit 2) to 0x05000200 + 32*slot
+08008AD8 ObjPalette_Acquire              ; (palette id) -> slot: reuses a slot holding the id (refcount++) or loads a free one; -1 if full
+08008B90 ObjPalette_Release              ; (slot): refcount--, frees the slot (id 0xFFFF) at 0
 08009250 AnySaveFileUsed                 
 08009284 LoadSaveSlots                   ; allocates 360 bytes, reads the 3 slots (0x78 bytes each, blocks 0/15/30)
 08009330 InitNewSaveSlot                 ; fill 0xEE + "D315" signature (template 0x080DF570)
@@ -167,6 +177,7 @@
 08009C4C GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
 08009CD4 GetAnimBank                     ; (bank) -> animation bank (archive type 1), unpacked through the cache if compressed
 08009EC0 Sprite_AllocFromPool            ; pops gFreeSprites (linked through +0x30)
+08009EE0 ObjPalette_ResetAll             ; all 16 slots free
 08009F20 Sprite_CreateDefault            ; (bank) = Sprite_Create(bank, -1)
 08009FFC Sprite_Create                   ; (anim bank, ?) -> sprite object; flags at +0x0C
 0800A1E4 AnimBank_GetFrameCount          ; (bank, anim) -> first byte of the animation
@@ -176,11 +187,13 @@
 0800A414 Sprite_BuildOam                 ; (sprite, anim, frame record): one OBJ per piece, positions accumulate the pieces' s8 dx/dy (flip subtracts dx)
 0800A7B8 Sprite_BuildOamAffine           ; same with an affine matrix, used when the scale (+0x18/+0x1A, 8.8) is <= 1.0
 0800ACF4 Sprite_BuildOamAffineBig        ; affine variant used when scaled above 1.0 or +0x1E is set [tentative: double-size OBJs]
+0800B294 Sprite_UpdatePalette            ; moves the sprite to a slot for its requested palette (+0x12) after Sprite_SetPalette
 0800B41C Sprite_Draw                     ; frame = (+0x16 >> 8); picks Sprite_BuildOam / Affine / AffineBig from the scale
 0800BE30 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
 0800BE78 AnimBank_IsLoaded               
 0800BEB8 AnimBank_Load                   ; load if not already in gLoadedAnimBanks
 0800C4B8 Sprite_SetOrder                 ; (sprite, order +0x20, +0x21): re-sorts gSpriteList when the order changes
+0800C540 Sprite_SetPalette               ; (sprite, palette id): stores +0x12, sets flag 0x4000 if the slot must change
 0800CC2C AnimFrame_GetPieceCount         ; (frame record) -> u16 +4
 0800CC40 AnimFrame_GetPieces             ; (anim, frame record) -> anim + u16 +2
 0800CCCC AnimChannel_New                 ; (list, anim, flags): allocates a 0x38-byte animation channel and appends it [tentative]
@@ -710,3 +723,9 @@
 086FD258 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 08707E74 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
 08F34318 gFontTable                      ; data. 6 font descriptors (US/EU: 4); 4 and 5 are the Japanese fonts
+030002C0 gObjPalRefs                     ; data. u8[16] reference count per OBJ palette slot
+03000300 gObjPalIds                      ; data. u16[16] palette id (archive type 0 index) per slot, 0xFFFF = free
+03000330 gObjPalFlags                    ; data. u8[16]: bit0 follows tint/fades, bit1 fade-exempt, bit2 dirty
+03000340 gObjPalWork                     ; data. pointer: 16 slots x 16 colours as 0x00BBGGRR words
+03000394 gObjPalBuffer                   ; data. pointer: OBJ palette buffer (16 x 32 bytes)
+03000E70 gPalFadeExempt                  ; data. bitset by palette id

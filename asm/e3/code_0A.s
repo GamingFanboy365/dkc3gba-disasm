@@ -1652,7 +1652,7 @@ _080A0CCC:
 	ldrsh r0, [r0, r3]
 	bl Room_LoadObjectList
 	bl sub_08009524
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x30
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -2122,7 +2122,7 @@ _080A10C8:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_080A117C
 	ldr r2, _080A112C @ =gGameState
@@ -2202,8 +2202,8 @@ _080A1178:
 sub_080A117C:
 	push {lr}
 	bl sub_080A0A58
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_08010550
 	ldr r0, _080A119C @ =0x03000394
 	ldrb r0, [r0]
@@ -9340,7 +9340,7 @@ sub_080A4828:
 	ldr r1, [r4]
 	str r0, [r1, #0x68]
 	movs r1, #0x2e
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	ldr r0, [r4]
 	ldr r0, [r0, #0x68]
 	movs r1, #3
@@ -9542,7 +9542,7 @@ _080A499C:
 	bl Sprite_SetOrder
 	ldr r0, [r4, #0x14]
 	movs r1, #0x2e
-	bl sub_0800C200
+	bl Sprite_SetPalette
 _080A49B8:
 	adds r0, r4, #0
 	bl sub_080A3998
@@ -10803,7 +10803,7 @@ _080A530A:
 	cmp r0, #0
 	beq _080A5364
 	movs r1, #0x1f
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	b _080A5346
 _080A531E:
 	movs r0, #0x16
@@ -10812,7 +10812,7 @@ _080A531E:
 	cmp r0, #0
 	beq _080A5364
 	movs r1, #0x1e
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	b _080A5346
 _080A5332:
 	movs r0, #0x74
@@ -11032,7 +11032,7 @@ EnterGameMode3:
 	ldrsh r0, [r7, r2]
 	bl Room_LoadObjectList
 	bl sub_08009524
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x30
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -11242,7 +11242,7 @@ _080A56B2:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_080A5784
 	ldr r0, _080A5708 @ =gNextGameMode
@@ -11343,8 +11343,8 @@ _080A5780:
 sub_080A5784:
 	push {lr}
 	bl sub_080A0A58
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_08010550
 	ldr r0, _080A57A4 @ =0x03000394
 	ldrb r0, [r0]
@@ -12269,7 +12269,7 @@ sub_080A5EBC:
 	bl sub_08083154
 	bl sub_08083180
 	bl sub_080A9268
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x30
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -12292,8 +12292,8 @@ _080A5F10:
 	bl nullsub_080020F0
 	bl AdvanceFrame
 	bl sub_080A0A58
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_08010550
 	ldr r0, _080A5F44 @ =0x03000394
 	ldrb r0, [r0]
@@ -12330,8 +12330,8 @@ _080A5F5A:
 	cmp r5, #0
 	bne _080A5F10
 	bl AdvanceFrame
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	ldr r0, [r4]
 	bl Free
 _080A5F92:

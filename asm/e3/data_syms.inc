@@ -6,11 +6,16 @@
 	.set gVBlankFlag, 0x03000308
 	.set gCurrentRoom, 0x0300031C
 	.set gSoftResetDisabled, 0x03000320
+	.set gObjPalRefs, 0x03000380
 	.set gNextGameMode, 0x030003AC
+	.set gObjPalIds, 0x030003C0
 	.set gCamera, 0x030003E0
 	.set gKeysNew, 0x03000430
+	.set gObjPalFlags, 0x03000440
+	.set gObjPalWork, 0x03000450
 	.set gActorList, 0x03000454
 	.set gIrqTable, 0x03000460
+	.set gObjPalBuffer, 0x030004A4
 	.set gSaveInProgress, 0x030004BC
 	.set gKeysHeld, 0x030004C0
 	.set gLoadedAnimBanks, 0x03000548
@@ -24,6 +29,7 @@
 	.set gCollisionList, 0x03000EEC
 	.set gCollisionHitCount, 0x03000EF0
 	.set gCollisionSensors, 0x03000EF4
+	.set gPalFadeExempt, 0x03000F00
 	.set gSaveManager, 0x03000F50
 	.set gGlobalSave, 0x03000F6C
 	.set gCurrentSaveSlot, 0x03000FE4

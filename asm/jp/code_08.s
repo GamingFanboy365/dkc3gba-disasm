@@ -12750,9 +12750,9 @@ sub_08086124:
 	push {r4, lr}
 	sub sp, #4
 	movs r0, #0x6e
-	bl sub_08007F28
+	bl Palette_SetFadeExempt
 	movs r0, #8
-	bl sub_08007F28
+	bl Palette_SetFadeExempt
 	ldr r0, _08086154 @ =0x030002DC
 	ldr r0, [r0]
 	ldrh r0, [r0, #6]
@@ -29696,7 +29696,7 @@ EnterWorldMap:
 	movs r0, #9
 	str r0, [r4]
 _0808EB9C:
-	bl sub_08009EE0
+	bl ObjPalette_ResetAll
 	movs r0, #0x38
 	bl sub_08009D3C
 	bl sub_08001028
@@ -29850,7 +29850,7 @@ _0808ED06:
 	bl sub_08008834
 	bl sub_08008674
 	movs r0, #0
-	bl sub_08008750
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_08016914
 	bl sub_0808EF28
@@ -29889,7 +29889,7 @@ _0808ED70:
 	thumb_func_start ReturnToWorldMap
 ReturnToWorldMap:
 	push {r4, r5, r6, lr}
-	bl sub_08009EE0
+	bl ObjPalette_ResetAll
 	movs r0, #0x38
 	bl sub_08009D3C
 	bl sub_08001028
@@ -29988,7 +29988,7 @@ _0808EE66:
 	bl sub_08008834
 	bl sub_08008674
 	movs r0, #0
-	bl sub_08008750
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_08016914
 	bl sub_0808EF28
@@ -30077,8 +30077,8 @@ _0808EF24:
 sub_0808EF28:
 	push {lr}
 	bl sub_080A7F7C
-	bl sub_08008A30
-	bl sub_08008A90
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_08010F68
 	ldr r0, _0808EF48 @ =0x030002D4
 	ldrb r0, [r0]

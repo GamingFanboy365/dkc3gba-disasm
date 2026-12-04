@@ -56,10 +56,10 @@ Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in
 <!-- progress:start -->
 | Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |
 |---------|-----------------------|-------------------|-----------------|------------------|
-| USA (BDQE) | yes | 74.3% | 657 / 5048 | 13.02% |
-| Europe (BDQP) | yes | 68.8% | 657 / 5065 | 12.97% |
-| Japan (BDQJ) | yes | 74.5% | 655 / 5072 | 12.91% |
-| Prototype 2005-05-06 (A5NE) | yes | 73.5% | 590 / 5021 | 11.75% |
+| USA (BDQE) | yes | 74.3% | 670 / 5048 | 13.27% |
+| Europe (BDQP) | yes | 68.8% | 670 / 5065 | 13.23% |
+| Japan (BDQJ) | yes | 74.5% | 668 / 5072 | 13.17% |
+| Prototype 2005-05-06 (A5NE) | yes | 73.5% | 603 / 5021 | 12.01% |
 <!-- progress:end -->
 
 ## Tools
@@ -72,7 +72,7 @@ Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in
 | `tools/songs.py <ver>` | List the music song headers |
 | `tools/decompress.py <ver> --test` / `<ver> <type> <index> -o f` | Resource archive reader; every compression method (LZ77, RLE, static + adaptive Huffman) |
 | `tools/text.py <ver> [bank]` | Dump all game text: every language bank including Japanese (16-bit kana encoding), and the credits |
-| `tools/anims.py <ver> list\|show <bank>\|render <bank> [-o dir]` | Animation banks (archive type 1): list, dump frames/pieces, render assembled metasprite frames to PNG sheets (greyscale for now) |
+| `tools/anims.py <ver> list\|show <bank>\|render <bank> [-o dir]` | Animation banks (archive type 1): list, dump frames/pieces, render assembled metasprite frames to PNG sheets in each bank's own palette |
 | `tools/render_bg.py <ver> <record\|name\|--all> [-o dir]` | Render level/screen backgrounds (each layer + composite) to PNG (needs Pillow) |
 | `tools/symbols.py port us <ver>` / `progress` | Port symbols between versions; print the progress table |
 | `tools/mgba_harness/` | Headless mGBA harness (breakpoints, stepping, save states, screenshots) for dynamic analysis |

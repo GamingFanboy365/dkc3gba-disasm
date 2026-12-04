@@ -2,7 +2,8 @@
 """Animation banks (archive type 1): list them and render frames as assembled metasprites.
 
 Bank (unpacked, see decompress.py):
-  +0  u8 ?, u8 ?, u8 animation count, u8 pad; +4 u16 ?, u16 pad
+  +0  u16 default palette (archive type 0 index; Sprite_Create uses it when given palette -1)
+  +2  u8 animation count, u8 ?; +4 u16 OBJ VRAM tiles to reserve (passed to the tile allocator), u16 pad
   +8  u32 offset[count]                 offset of each animation inside the bank
 Animation (frame pointer used by the draw code, US 0x0800A188 etc. = animation +4 + 8*frame):
   +0  u8 frame count, u8 ?, u16 total tiles (all frames)
@@ -18,7 +19,8 @@ Animation (frame pointer used by the draw code, US 0x0800A188 etc. = animation +
 Usage:
   anims.py <ver> list                      banks with animation and frame counts
   anims.py <ver> show <bank>               animations and frames of one bank
-  anims.py <ver> render <bank> [-o dir]    one PNG sheet per animation (needs Pillow), greyscale
+  anims.py <ver> render <bank> [-o dir] [--pal N] [--grey]
+                                           one PNG sheet per animation (needs Pillow), in the bank's default palette
 """
 import argparse
 import os
@@ -56,6 +58,13 @@ def bank(ver, index):
     d = load(ver)
     ar = Archive(d)
     return parse_bank(decompress(d, ar.types[1][index]))
+
+
+def palette(d, ar, index):
+    """Archive type 0 entry -> 16 RGBA colours (colour 0 transparent). Entries are plain BGR555 colours or
+    references into a packed palette set (see render_bg.PaletteBank)."""
+    from render_bg import PaletteBank
+    return [(0, 0, 0, 0)] + [c + (255,) for c in PaletteBank(d, ar).bg_palette(index)[1:16]]
 
 
 def frame_image(frame, palette=None):
@@ -100,14 +109,17 @@ def main():
     ap.add_argument("cmd", choices=["list", "show", "render"])
     ap.add_argument("bank", nargs="?", type=lambda s: int(s, 0))
     ap.add_argument("-o", default="anim_out")
+    ap.add_argument("--pal", type=lambda s: int(s, 0), help="palette (archive type 0 index) instead of the bank's")
+    ap.add_argument("--grey", action="store_true")
     a = ap.parse_args()
     d = load(a.ver)
     ar = Archive(d)
     if a.cmd == "list":
         for i, off in enumerate(ar.types[1]):
             try:
-                anims = parse_bank(decompress(d, off))
-                print("%3d  %3d anims  %4d frames" % (i, len(anims), sum(len(x) for x in anims)))
+                raw = decompress(d, off)
+                anims = parse_bank(raw)
+                print("%3d  pal %3d  %3d anims  %4d frames" % (i, u16(raw, 0), len(anims), sum(len(x) for x in anims)))
             except Exception as e:
                 print("%3d  error: %s" % (i, e))
         return
@@ -120,8 +132,11 @@ def main():
         return
     from PIL import Image
     os.makedirs(a.o, exist_ok=True)
+    pal = None
+    if not a.grey:
+        pal = palette(d, ar, a.pal if a.pal is not None else u16(decompress(d, ar.types[1][a.bank]), 0))
     for i, frames in enumerate(anims):
-        ims = [frame_image(f) for f in frames]
+        ims = [frame_image(f, pal) for f in frames]
         if not ims:
             continue
         left = max(o[0] for _, o in ims)

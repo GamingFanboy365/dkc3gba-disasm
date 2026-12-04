@@ -10077,11 +10077,11 @@ FunkyNameEntry_Init:
 	ldrsh r0, [r0, r1]
 	str r0, [r4, #4]
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0x68
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	adds r0, r4, #0
 	adds r0, #8
 	bl sub_08076D3C
@@ -10265,19 +10265,19 @@ FunkyChallengeSelect_Init:
 	ldrsh r0, [r0, r1]
 	str r0, [r5, #4]
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0xc
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	ldr r0, _08074EFC @ =0x0000012D
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0x92
 	lsls r0, r0, #1
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0x99
 	lsls r0, r0, #1
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	adds r0, r5, #0
 	bl sub_08075130
 	adds r0, r5, #0
@@ -10822,11 +10822,11 @@ DojoNameEntry_Init:
 	ldrsh r0, [r0, r1]
 	str r0, [r4, #4]
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0x68
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	adds r0, r4, #0
 	adds r0, #8
 	bl sub_08076D3C
@@ -11055,13 +11055,13 @@ _080754DC:
 	mov r1, r8
 	str r0, [r1, #4]
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0xc
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0x9a
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	mov r0, r8
 	bl sub_0807577C
 	mov r0, r8
@@ -11383,7 +11383,7 @@ sub_0807577C:
 	bl AnimBank_Load
 _0807579A:
 	movs r0, #0x9a
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	adds r0, r4, #0
 	adds r0, #0x10
 	movs r1, #0x84
@@ -16639,7 +16639,7 @@ _080791B2:
 	beq _080791F4
 	ldr r0, [r7, #0x10]
 	movs r1, #9
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x5d
@@ -16873,7 +16873,7 @@ _080793AA:
 	beq _080793E4
 	ldr r0, [r7, #0x10]
 	movs r1, #9
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x5d
@@ -16983,7 +16983,7 @@ _0807949A:
 	beq _080794D8
 	ldr r0, [r7, #0x10]
 	movs r1, #9
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x5d
@@ -17392,7 +17392,7 @@ _080797C2:
 	ldr r0, [r7, #0xc]
 _080797C4:
 	movs r1, #9
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x89
@@ -17466,7 +17466,7 @@ _0807984E:
 	beq _080798A4
 	ldr r0, [r7, #0xc]
 	movs r1, #9
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x5d
@@ -17561,7 +17561,7 @@ _08079908:
 	ldr r0, [r7, #0xc]
 _08079918:
 	movs r1, #9
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x5d
@@ -17847,7 +17847,7 @@ _08079B6C:
 _08079B70:
 	ldr r0, [r5, #0x10]
 	movs r1, #9
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	b _08079B9C
 _08079B7A:
 	ldr r0, _08079B90 @ =gFrameCount
@@ -17859,14 +17859,14 @@ _08079B7A:
 	ldr r0, [r5, #0xc]
 _08079B88:
 	movs r1, #0xa
-	bl sub_0800C200
+	bl Sprite_SetPalette
 	b _08079B9C
 _08079B90:
 	.word gFrameCount
 _08079B94:
 	ldr r0, [r5, #0xc]
 	movs r1, #9
-	bl sub_0800C200
+	bl Sprite_SetPalette
 _08079B9C:
 	bl sub_0809D970
 	mov r2, sl
@@ -19198,14 +19198,14 @@ _0807A670:
 	movs r2, #0
 	bl Sprite_SetOrder
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0x68
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0xa3
 	lsls r0, r0, #1
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0xc1
 	bl sub_080013E8
 	adds r4, #0xc
@@ -19646,14 +19646,14 @@ _0807A9FE:
 	movs r2, #0
 	bl Sprite_SetOrder
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0x68
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0xa3
 	lsls r0, r0, #1
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0xc1
 	bl sub_080013E8
 	adds r4, #0xc
@@ -20173,12 +20173,12 @@ _0807AE7A:
 	movs r2, #0
 	bl Sprite_SetOrder
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0xa3
 	lsls r0, r0, #1
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	adds r1, r5, #0
 	adds r1, #0xe4
 	movs r0, #0x6e
@@ -22091,11 +22091,11 @@ SwankyNameEntry_Init:
 	ldrsh r0, [r0, r1]
 	str r0, [r4, #4]
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0x68
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	adds r0, r4, #0
 	adds r0, #8
 	bl sub_08076D3C
@@ -22324,14 +22324,14 @@ _0807C194:
 	mov r1, r8
 	str r0, [r1, #4]
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0xc
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #0x81
 	lsls r0, r0, #1
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	mov r0, r8
 	bl sub_0807C438
 	mov r0, r8
@@ -22655,7 +22655,7 @@ sub_0807C438:
 	bl AnimBank_Load
 _0807C458:
 	ldr r0, _0807C480 @ =0x00000101
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	ldr r0, _0807C47C @ =0x000001B1
 	bl Sprite_CreateDefault
 	str r0, [r5, #0x10]

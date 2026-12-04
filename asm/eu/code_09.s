@@ -4537,7 +4537,7 @@ _080923FA:
 	lsls r0, r0, #1
 	strh r0, [r1]
 	movs r0, #9
-	bl sub_08007EA8
+	bl Palette_SetFadeExempt
 	ldr r0, _08092494 @ =0x030002DC
 	ldr r0, [r0]
 	movs r1, #6
@@ -4613,7 +4613,7 @@ _08092498:
 	lsls r0, r0, #1
 	strh r0, [r1]
 	movs r0, #9
-	bl sub_08007EA8
+	bl Palette_SetFadeExempt
 _080924E0:
 	ldr r0, _08092524 @ =0x03001218
 	ldr r3, [r0]
@@ -4730,7 +4730,7 @@ _08092578:
 	lsls r0, r0, #1
 	strh r0, [r1]
 	movs r0, #9
-	bl sub_08007EA8
+	bl Palette_SetFadeExempt
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x9c
@@ -4852,7 +4852,7 @@ _08092678:
 	lsls r0, r0, #1
 	strh r0, [r1]
 	movs r0, #9
-	bl sub_08007EA8
+	bl Palette_SetFadeExempt
 _080926C0:
 	ldr r0, _08092704 @ =0x03001218
 	ldr r3, [r0]
@@ -5199,7 +5199,7 @@ EnterGameMode6:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009E60
+	bl ObjPalette_ResetAll
 	movs r0, #0x80
 	bl sub_08009CBC
 	bl sub_08001028
@@ -5310,7 +5310,7 @@ _08092AA4:
 	bl sub_080087B4
 	bl sub_080085F4
 	movs r0, #0
-	bl sub_080086D0
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_08092AE0
 	bl DestroyAllActors
@@ -5333,8 +5333,8 @@ _08092ADC:
 	thumb_func_start sub_08092AE0
 sub_08092AE0:
 	push {lr}
-	bl sub_080089B0
-	bl sub_08008A10
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_08010814
 	ldr r0, _08092AFC @ =0x030002D4
 	ldrb r0, [r0]
@@ -13643,7 +13643,7 @@ EnterSwankysDash:
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	bl sub_08096D9C
-	bl sub_08009E60
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009CBC
 	ldr r0, _08096C20 @ =0x03000320
@@ -13735,7 +13735,7 @@ _08096BF0:
 	bl sub_080087B4
 	bl sub_080085F4
 	movs r0, #0
-	bl sub_080086D0
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_08096C3C
 	ldr r1, _08096C38 @ =0x08000359
@@ -13766,8 +13766,8 @@ _08096C38:
 	thumb_func_start sub_08096C3C
 sub_08096C3C:
 	push {lr}
-	bl sub_080089B0
-	bl sub_08008A10
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_0800B914
 	pop {r0}
 	bx r0
@@ -13862,9 +13862,9 @@ _08096CFE:
 	lsls r0, r0, #1
 	bl sub_0800BB40
 	movs r0, #0x6e
-	bl sub_08007EA8
+	bl Palette_SetFadeExempt
 	movs r0, #8
-	bl sub_08007EA8
+	bl Palette_SetFadeExempt
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6}
@@ -16629,7 +16629,7 @@ EnterCrankysDojo:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009E60
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009CBC
 	bl sub_08001028
@@ -16701,7 +16701,7 @@ _0809827A:
 	bl sub_080087B4
 	bl sub_080085F4
 	movs r0, #0
-	bl sub_080086D0
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_080982B0
 	pop {r4, r5, r6, r7}
@@ -16722,8 +16722,8 @@ _080982AC:
 	thumb_func_start sub_080982B0
 sub_080982B0:
 	push {lr}
-	bl sub_080089B0
-	bl sub_08008A10
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A7B50
 	bl sub_08010814
 	ldr r0, _080982D0 @ =0x030002D4
@@ -19509,7 +19509,7 @@ EnterBananaBirdCave:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009E60
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009CBC
 	bl sub_08001028
@@ -19591,7 +19591,7 @@ _080998BA:
 	bl sub_080087B4
 	bl sub_080085F4
 	movs r0, #0
-	bl sub_080086D0
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_080998F8
 	pop {r3}
@@ -19616,8 +19616,8 @@ _080998F4:
 	thumb_func_start sub_080998F8
 sub_080998F8:
 	push {lr}
-	bl sub_080089B0
-	bl sub_08008A10
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A7B50
 	bl sub_08010814
 	ldr r0, _08099918 @ =0x030002D4
@@ -21286,7 +21286,7 @@ EnterCredits:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009E60
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009CBC
 	bl sub_08001028
@@ -21367,7 +21367,7 @@ _0809A692:
 	bl sub_080087B4
 	bl sub_080085F4
 	movs r0, #0
-	bl sub_080086D0
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_0809A6D0
 	pop {r3}
@@ -21392,8 +21392,8 @@ _0809A6CC:
 	thumb_func_start sub_0809A6D0
 sub_0809A6D0:
 	push {lr}
-	bl sub_080089B0
-	bl sub_08008A10
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A7B50
 	bl sub_08010814
 	ldr r0, _0809A6F0 @ =0x030002D4
@@ -21947,7 +21947,7 @@ EnterAllTimeGreats:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009E60
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009CBC
 	bl sub_08001028
@@ -22028,7 +22028,7 @@ _0809ABC2:
 	bl sub_080087B4
 	bl sub_080085F4
 	movs r0, #0
-	bl sub_080086D0
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_0809AC00
 	pop {r3}
@@ -22053,8 +22053,8 @@ _0809ABFC:
 	thumb_func_start sub_0809AC00
 sub_0809AC00:
 	push {lr}
-	bl sub_080089B0
-	bl sub_08008A10
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A7B50
 	bl sub_08010814
 	ldr r0, _0809AC20 @ =0x030002D4
@@ -22636,7 +22636,7 @@ EnterGameMode11:
 	movs r2, #6
 	ldrsh r0, [r0, r2]
 	bl Room_LoadObjectList
-	bl sub_08009E60
+	bl ObjPalette_ResetAll
 	movs r0, #0x48
 	bl sub_08009CBC
 	bl sub_08001028
@@ -22734,7 +22734,7 @@ _0809B186:
 	bl sub_080087B4
 	bl sub_080085F4
 	movs r0, #0
-	bl sub_080086D0
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_0809B1C8
 	pop {r3}
@@ -22761,8 +22761,8 @@ _0809B1C4:
 	thumb_func_start sub_0809B1C8
 sub_0809B1C8:
 	push {lr}
-	bl sub_080089B0
-	bl sub_08008A10
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_080A7B50
 	bl sub_08010814
 	ldr r0, _0809B1E8 @ =0x030002D4

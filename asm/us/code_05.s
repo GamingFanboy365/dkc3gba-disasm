@@ -12277,7 +12277,7 @@ _08055C14:
 _08055C18:
 	movs r3, #0x37
 _08055C1A:
-	ldr r1, _08055C80 @ =0x03000300
+	ldr r1, _08055C80 @ =gObjPalIds
 	adds r0, r4, #0
 	adds r0, #0xb0
 	ldr r0, [r0]
@@ -12292,7 +12292,7 @@ _08055C1A:
 	beq _08055C3C
 	adds r0, r2, #0
 	adds r1, r3, #0
-	bl sub_0800C2B4
+	bl Sprite_SetPalette
 _08055C3C:
 	adds r0, r4, #0
 	adds r0, #0xb0
@@ -12330,7 +12330,7 @@ _08055C7A:
 	pop {r0}
 	bx r0
 _08055C80:
-	.word 0x03000300
+	.word gObjPalIds
 _08055C84:
 	.word 0x03000834
 _08055C88:

@@ -11425,7 +11425,7 @@ _0805558A:
 _0805558E:
 	movs r3, #0x36
 _08055590:
-	ldr r1, _080555F8 @ =0x030003C0
+	ldr r1, _080555F8 @ =gObjPalIds
 	adds r0, r4, #0
 	adds r0, #0xac
 	ldr r0, [r0]
@@ -11440,7 +11440,7 @@ _08055590:
 	beq _080555B2
 	adds r0, r2, #0
 	adds r1, r3, #0
-	bl sub_0800C200
+	bl Sprite_SetPalette
 _080555B2:
 	adds r0, r4, #0
 	adds r0, #0xac
@@ -11479,7 +11479,7 @@ _080555F0:
 	bx r0
 	.incbin "baserom_e3.gba", 0x555F6, 0x2
 _080555F8:
-	.word 0x030003C0
+	.word gObjPalIds
 _080555FC:
 	.word 0x030008C4
 _08055600:

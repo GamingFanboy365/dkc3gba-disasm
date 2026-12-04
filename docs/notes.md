@@ -509,6 +509,19 @@ Side findings from running the prototype:
       * scale 1.0×1.0 (`0x01000100`) -> `Sprite_BuildOam` (plain OBJs);
       * both scales ≤ 1.0 -> `Sprite_BuildOamAffine`;
       * scaled above 1.0, or `+0x1E` set -> `Sprite_BuildOamAffineBig`.
+    * Bank header: `+0` u16 **default palette** (an archive type 0 index), `+4` u16 OBJ VRAM tiles to reserve.
+  * **OBJ palettes.** There are 16 hardware slots, each refcounted by palette id:
+    * tables: `gObjPalIds` (u16 id per slot, 0xFFFF = free), `gObjPalRefs`, `gObjPalFlags`;
+    * flag bits: 0 = follows fades/tints, 1 = fade-exempt, 2 = dirty;
+    * RAM addresses: US/EU/JP `0x03000300`, `0x030002C0`, `0x03000330`; prototype `0x030003C0`, `0x03000380`,
+      `0x03000440`.
+    * `Sprite_Create(bank, palette)` with palette -1 uses the bank's default palette.
+    * `ObjPalette_Acquire(id)` shares a slot already holding the id, or loads `GetResource(0, id)` into a free one.
+      `ObjPalette_LoadSlot` keeps an expanded copy (`0x00BBGGRR` per colour) for fades.
+    * `ObjPalettes_SetTint(r, g, b)` / `SetBrightness` rescale every slot that follows fades.
+    * `ObjPalette_Flush` (VBlank) copies dirty slots to `0x05000200`.
+    * `Sprite_SetPalette` changes a sprite's palette (`+0x12`; the slot is `+0x1C`).
+    * Palette ids in `gPalFadeExempt` (`Palette_SetFadeExempt`) are kept at full brightness during fades.
   * The camera (`gCamera`, `0x030006A0`) is the screen's top-left in 24.8.
     `GetPositionalVolume` scales sound volume by `ApproxDistance` from the screen centre.
 * **Identified classes.** The single source of truth is **`tools/actor_names.py`** (class -> name, and whether it was

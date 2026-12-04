@@ -18805,12 +18805,12 @@ sub_0802939C:
 	lsls r1, r1, #5
 	orrs r3, r1
 	orrs r3, r2
-	ldr r0, _08029454 @ =0x030004A4
+	ldr r0, _08029454 @ =gObjPalBuffer
 	ldr r1, [r0]
 	lsls r0, r6, #5
 	adds r0, r0, r1
 	strh r3, [r0, #0xa]
-	ldr r1, _08029458 @ =0x03000440
+	ldr r1, _08029458 @ =gObjPalFlags
 	adds r1, r6, r1
 	ldrb r2, [r1]
 	movs r0, #4
@@ -18837,9 +18837,9 @@ _0802944C:
 _08029450:
 	.word gSineTable
 _08029454:
-	.word 0x030004A4
+	.word gObjPalBuffer
 _08029458:
-	.word 0x03000440
+	.word gObjPalFlags
 
 	thumb_func_start sub_0802945C
 sub_0802945C:

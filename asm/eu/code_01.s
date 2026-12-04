@@ -9425,7 +9425,7 @@ sub_08014ACC:
 	ldrh r7, [r0]
 _08014B36:
 	adds r0, r7, #0
-	bl sub_08008A58
+	bl ObjPalette_Acquire
 	strh r0, [r6, #0x1a]
 	movs r0, #0
 	strh r0, [r6, #0x38]
@@ -9968,7 +9968,7 @@ sub_08014F4C:
 	adds r4, r0, #0
 	movs r1, #0x1a
 	ldrsh r0, [r4, r1]
-	bl sub_08008B10
+	bl ObjPalette_Release
 	ldr r0, [r4, #0x2c]
 	bl Free
 	ldr r0, _08014F9C @ =0x0000FFFF

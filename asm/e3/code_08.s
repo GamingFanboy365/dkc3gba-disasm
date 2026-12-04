@@ -5051,9 +5051,9 @@ sub_0808270C:
 	push {r4, lr}
 	sub sp, #4
 	movs r0, #0x6b
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	movs r0, #8
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 	ldr r0, _08082738 @ =0x0300039C
 	ldr r0, [r0]
 	ldrh r0, [r0, #6]
@@ -20514,7 +20514,7 @@ EnterWorldMapRoom:
 	movs r0, #9
 	str r0, [r4]
 _0808A148:
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x30
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -20630,7 +20630,7 @@ _0808A262:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_080177BC
 	bl sub_0808A468
@@ -20669,7 +20669,7 @@ _0808A2CC:
 	thumb_func_start ReturnToWorldMap
 ReturnToWorldMap:
 	push {r4, r5, r6, lr}
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x30
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -20756,7 +20756,7 @@ _0808A3A6:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_080177BC
 	bl sub_0808A468
@@ -20845,8 +20845,8 @@ _0808A464:
 sub_0808A468:
 	push {lr}
 	bl sub_080A0A58
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_08010550
 	ldr r0, _0808A488 @ =0x03000394
 	ldrb r0, [r0]
@@ -27320,7 +27320,7 @@ _0808D92A:
 	lsls r0, r0, #1
 	strh r0, [r1]
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 _0808D97C:
 	ldr r0, _0808D9C0 @ =0x03001300
 	ldr r3, [r0]
@@ -27435,7 +27435,7 @@ _0808DA1C:
 	lsls r0, r0, #1
 	strh r0, [r1]
 	movs r0, #9
-	bl sub_08007C60
+	bl Palette_SetFadeExempt
 _0808DA64:
 	ldr r0, _0808DAA8 @ =0x03001300
 	ldr r3, [r0]
@@ -27777,7 +27777,7 @@ EnterGameMode6:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_08009BA8
+	bl ObjPalette_ResetAll
 	movs r0, #0x80
 	bl sub_08009A04
 	bl sub_08000FBC
@@ -27886,7 +27886,7 @@ _0808DE38:
 	bl sub_0800856C
 	bl sub_080083AC
 	movs r0, #0
-	bl sub_08008488
+	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
 	bl sub_0808DE70
 	pop {r4, r5, r6, r7}
@@ -27908,8 +27908,8 @@ _0808DE6C:
 	thumb_func_start sub_0808DE70
 sub_0808DE70:
 	push {lr}
-	bl sub_08008768
-	bl sub_080087C8
+	bl BgPalette_Flush
+	bl ObjPalette_Flush
 	bl sub_08010550
 	ldr r0, _0808DE8C @ =0x03000394
 	ldrb r0, [r0]

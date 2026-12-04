@@ -723,3 +723,22 @@
 0800B190 Sprite_Draw                     ; frame = (+0x16 >> 8); picks Sprite_BuildOam / Affine / AffineBig from the scale
 0800C9A0 AnimFrame_GetPieceCount         ; (frame record) -> u16 +4
 0800C9B4 AnimFrame_GetPieces             ; (anim, frame record) -> anim + u16 +2
+08007C78 Palette_IsFadeExempt            ; (palette id) -> bit set in gPalFadeExempt
+08007C9C Palette_SetFadeExempt           ; (palette id): sets the bit and flags matching OBJ slots exempt (+dirty)
+08008454 ObjPalettes_SetTint             ; (r, g, b 8.8): re-tints every slot flagged for update (exempt slots stay 1.0)
+080084C4 ObjPalettes_SetBrightness       ; (level 8.8) = SetTint(level, level, level)
+08008528 ObjPalette_ApplyTint            ; (r, g, b, slot): scales the slot's work colours into the OBJ palette buffer
+08008764 ObjPalette_LoadSlot             ; (slot, palette id): GetResource(0, id) -> 16 colours, expanded to 0x00BBGGRR words in the work buffer
+080087A4 BgPalette_Flush                 ; copies the BG palette buffer to 0x05000000 when dirty (DMA or CpuFastSet)
+08008804 ObjPalette_Flush                ; copies each dirty OBJ slot (flag bit 2) to 0x05000200 + 32*slot
+0800884C ObjPalette_Acquire              ; (palette id) -> slot: reuses a slot holding the id (refcount++) or loads a free one; -1 if full
+08008904 ObjPalette_Release              ; (slot): refcount--, frees the slot (id 0xFFFF) at 0
+08009C54 ObjPalette_ResetAll             ; all 16 slots free
+0800B008 Sprite_UpdatePalette            ; moves the sprite to a slot for its requested palette (+0x12) after Sprite_SetPalette
+0800C2B4 Sprite_SetPalette               ; (sprite, palette id): stores +0x12, sets flag 0x4000 if the slot must change
+030002C0 gObjPalRefs                     ; data. u8[16] reference count per OBJ palette slot
+03000300 gObjPalIds                      ; data. u16[16] palette id (archive type 0 index) per slot, 0xFFFF = free
+03000330 gObjPalFlags                    ; data. u8[16]: bit0 follows tint/fades, bit1 fade-exempt, bit2 dirty
+03000340 gObjPalWork                     ; data. pointer: 16 slots x 16 colours as 0x00BBGGRR words
+03000394 gObjPalBuffer                   ; data. pointer: OBJ palette buffer (16 x 32 bytes)
+03000E70 gPalFadeExempt                  ; data. bitset by palette id
