@@ -1,0 +1,74 @@
+{{Infobox level
+| name = Tyrant Twin Tussle
+| image = Tyrant_Twin_Tussle.png
+| world = [[Krematoa]]
+| number = 3 of 5
+| type = cave
+| music = [[Soundtrack|Cavern Caprice]] (song 20)
+| animal = [[Squitter]]
+| bonus = 3
+| previous = [[Criss Kross Cliffs]]
+| next = [[Swoopy Salvo]]
+| internal = Tyrant Twin Tussle
+| record = 53
+}}
+
+'''Tyrant Twin Tussle''' is the third level of [[Krematoa]]. It is a cave level built around [[Kuff 'n' Klout]], the Kremling pairs that leapfrog or charge together, with 14 of them placed. [[Squitter]]'s webs are one way to beat them. It plays ''Cavern Caprice''. As in every normal [[Krematoa]] level, [[Boomer Bear]] first has to blow up the boulder in front of it, which costs [[Bonus Coin]]s, and the level is one of the five places where a [[Cog]] for his machine is found.
+
+== Layout ==
+An animal barrel turns the Kongs into Squitter, and Squitter's No Animal sign gives a [[Bear Coin]]. Besides the Kuff 'n' Klouts, four [[Krimp]]s, six [[Buzz]]es and a [[Bazuka]] are placed; this is the last level for Kuff 'n' Klout, Krimp, Bazuka and Squitter. A [[Booty Bird]] carries a Bear Coin. A [[TNT Barrel]] and two manually fired [[Barrel Cannon]]s are also placed.
+
+It is one of the three levels with three bonus rooms. The barrel to the third starts hidden, and that room's record name, <code>BR 3 Tyrant Twin Tussle </code>, has an extra space after "BR" and a trailing space. The first bonus room keeps Squitter with the Kongs.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;6 <small>(classes 77, 81)</small>
+* [[Booty Bird]] &times;1 <small>(class 125)</small>
+* [[Krimp]] &times;4 <small>(class 73)</small>
+* [[Kuff 'n' Klout]] &times;14 <small>(classes 152, 154, 156)</small>
+* [[Bazuka]] &times;1 <small>(class 98)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 2 manual (class 32).
+* 3 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* 1 [[TNT Barrel]] (class 15).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115).
+* [[Bear Coin]]s: 3 placed (plus one carried by a [[Booty Bird]], one from the No Animal sign for Squitter).
+* [[Banana]]s: 66 in the room's [[Banana layouts|banana layout]].
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 3 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Tyrant Twin Tussle</code> || 144 || collect the stars || 20 s || 40 || 79 || barrel (return marker 1) || 40 stars in the banana layout; [[Kuff 'n' Klout]] &times;1; keeps the animal friend
+|-
+| <code>BR2 Tyrant Twin Tussle</code> || 145 || find the coin || 35 s || &ndash; || 80 || barrel (return marker 2) || 12 bananas; [[Kuff 'n' Klout]] &times;1
+|-
+| <code>BR 3 Tyrant Twin Tussle </code> || 146 || collect the green bananas || 50 s || 15 || 81 || barrel (return marker 3, starts hidden) || [[Kuff 'n' Klout]] &times;1; green-banana spawn point &times;2
+|}
+
+== Version differences ==
+* '''US, EU and JP''': no placement differences were found.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': one more arrow barrel is placed, at (2028,&nbsp;266).
+* '''Names (EU)''': the European ROM names the level ''Jumeaux tyranniques'' in French, ''Zwillings-Zerwürfnis'' in German, ''Pelea doble de tiranos'' in Spanish and ''Siamesi Disastrosi'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 53 (US <code>0x086F8EF0</code>), internal name <code>Tyrant Twin Tussle</code>.
+* Record flags <code>0x4</code>: level. Level-status slot (+0x1C) 51; DK Coin bit (+0x28) 43; Bonus Coin bit (+0x2C) -1.
+* Song 20 (Cavern Caprice); background palette id 415; default sprite priority 0.
+* Placement list (type-6 resource 16): 54 entries. Object list (type-5 resource 15): 48 entries (15 terrain, 33 zone).
+* <code>Cog_GetIndexForRoom</code> (<code>0x08034F30</code>) gives this level cog index 2.
+
+== See also ==
+* [[Kuff 'n' Klout]]
+* [[Squitter]]
+* [[Krematoa]]
+
+[[Category:Krematoa]] [[Category:Prototype]]

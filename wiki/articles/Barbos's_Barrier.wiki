@@ -1,0 +1,46 @@
+{{Infobox level
+| name = Barbos's Barrier
+| image = Barbos's_Barrier.png
+| world = [[Pacifica]]
+| number = 7 of 7 (boss)
+| type = coral (boss)
+| music = [[Soundtrack|Boss Boogie]] (song 8)
+| animal = [[Enguarde]]
+| bonus = none
+| previous = [[Surf's Up]]
+| next = &ndash;
+| internal = Barbos Barrier
+| record = 38
+}}
+
+'''Barbos's Barrier''' is the boss level of [[Pacifica]], where the Kongs, as [[Enguarde]], fight [[Barbos]]. On the SNES this fight closed [[Razor Ridge]]; the Game Boy Advance version moved it to the new world. It plays ''Boss Boogie''. The record's internal name is <code>Barbos Barrier</code>, without the possessive.
+
+== The fight ==
+The Kongs enter through an animal barrel that turns them into Enguarde. Barbos hides in her shell, and the fight brings in [[Lurchin]]s. Enguarde must spear a Lurchin into her shell, and then strike her exposed body. Barbos fights back with homing missile shells, which can be lured into the wall or into a Lurchin, and with fans of spikes.
+
+The barrier of the title is made of invisible solid blocks (class 272), and each time the fight opens the barrier it removes the highest block that is left. Beating Barbos gives the [[Bonus Coin]] for this record (bit 62), or a [[Bear Coin]] if that coin is already collected.
+
+== Version differences ==
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** the level is named "Barbos' Barrier" in the game text, against "Barbos's Barrier" in retail;
+** the invisible barrier blocks (class 272) are not placed;
+** it has been reported that the prototype's world map marks the level with banana peels;
+** all seven Pacifica records already exist in the prototype (2005-05-06), with the same record numbers, world-map nodes and names as retail, and each of its levels already has its rooms and placements.
+* '''Names (EU)''': the European ROM names the level ''Barrière de Barbos'' in French, ''Barbos Barriere'' in German, ''La barrera de Barbos'' in Spanish and ''Barriera di Barbos'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 38 (US <code>0x086F85CC</code>), internal name <code>Barbos Barrier</code>.
+* Record flags <code>0xE</code>: boss, level, water. Level-status slot (+0x1C) 36; DK Coin bit (+0x28) -1; Bonus Coin bit (+0x2C) 62.
+* Song 8 (Boss Boogie); background palette id 406; default sprite priority 1.
+* Placement list (type-6 resource 50): 7 entries. Object list (type-5 resource 49): 6 entries (3 terrain, 3 zone).
+* Placements: an animal barrel (Enguarde), a DK barrel, a water-level trigger, Barbos (class 267) and two invisible solids (class 272).
+* <code>Barbos_Init</code> <code>0x08024FD0</code> spawns two eyes (class 268) and solids (classes 273/274). The fight also uses the Lurchin class 269, the homing shell 270 and a five-spine fan 271. <code>Barbos_OpRemoveBarrier</code> removes the highest class-272 block. The fight script is at <code>0x080DF9BC</code>.
+* Room effect: <code>RoomFxBarbos_Init</code> <code>0x0807F364</code>.
+
+== See also ==
+* [[Barbos]]
+* [[Enguarde]]
+* [[Pacifica]]
+* [[Razor Ridge]]
+
+[[Category:Pacifica]] [[Category:Bosses]] [[Category:Prototype]]

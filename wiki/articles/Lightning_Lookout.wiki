@@ -1,0 +1,72 @@
+{{Infobox level
+| name = Lightning Lookout
+| image = Lightning_Lookout.png
+| world = [[Kaos Kore]]
+| number = 3 of 6
+| type = riverbank
+| music = [[Soundtrack|Enchanted River]] (song 12)
+| animal = none
+| bonus = 2
+| previous = [[Creepy Caverns]]
+| next = [[Koindozer Klamber]]
+| internal = Lightning Lookout
+| record = 47
+}}
+
+'''Lightning Lookout''' is the third level of [[Kaos Kore]]. It is a riverbank level in a thunderstorm, where bolts of lightning strike at intervals and the Kongs must find shelter. It plays ''Enchanted River'', the riverbank theme shared with [[Riverside Race]] and [[Bobbing Barrel Brawl]].
+
+== Lightning ==
+The lightning is run by the room effect (<code>RoomFxLightning_Update</code> <code>0x08085E3C</code>). For each strike it spawns an invisible hit area (class 178) that lasts five frames and sends a hit message to everything it touches, and the screen flashes. Four safe zones (class 196) are placed: while the player is inside one, the lightning sequence waits.
+
+The enemies are [[Buzz]]es (31) and yellow [[Knik-Knak]]s (11). Two [[Booty Bird]]s carry barrels: one drops a [[Barrel]] and the other a [[Steel Barrel]]. Eleven barrel spawners (class 186) keep supplying barrels. Four water-level triggers are also placed. The level is short on bananas, with only 19 in its layout.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;31 <small>(classes 77, 78, 79)</small>
+* [[Knik-Knak]] (yellow) &times;11 <small>(classes 140, 141)</small>
+* [[Booty Bird]] &times;2 <small>(classes 125, 126)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 11 [[Barrel]] spawners (class 186).
+* 3 loose [[Barrel]]s (class 20).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115).
+* [[Bear Coin]]s: 1 placed.
+* [[Banana]]s: 19 in the room's [[Banana layouts|banana layout]].
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR2 Lightning Lookout</code> || 133 || collect the green bananas || 30 s || 15 || 67 || barrel (return marker 2) || green-banana spawn point &times;6; water-level trigger &times;1; water
+|-
+| <code>BR1 Lightning Lookout</code> || 134 || bash the baddies || 15 s || 6 || 68 || barrel (return marker 1) || [[Knik-Knak]] &times;6; [[Nibbla]] (follows the Kongs) &times;1; water-level trigger &times;1; water
+|}
+
+As in [[Dingy Drain-Pipe]], the record numbers are swapped: the first barrel leads to record 134, named <code>BR1</code>, which is a bash-the-baddies room with six Knik-Knaks and a [[Nibbla]]; record 133, named <code>BR2</code>, is the green-banana room.
+
+== Version differences ==
+* '''EU and JP vs US''': the object list differs.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the placements are identical. It has been reported that the second bonus room shows a still lightning sprite on a red background and that the stage is glitched afterwards.
+* '''Names (EU)''': the European ROM names the level ''Tous aux abris'' in French, ''Hitzeblitzwitz'' in German, ''Alerta de rayos'' in Spanish and ''Lampi da Tropici'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 47 (US <code>0x086F8B48</code>), internal name <code>Lightning Lookout</code>.
+* Record flags <code>0xC</code>: level, water. Level-status slot (+0x1C) 45; DK Coin bit (+0x28) 32; Bonus Coin bit (+0x2C) -1.
+* Song 12 (Enchanted River); background palette id 409; default sprite priority 1.
+* Placement list (type-6 resource 92): 84 entries. Object list (type-5 resource 91): 65 entries (16 terrain, 49 zone).
+* The room effect is a variant of the Riverside Race effect (<code>RoomFxLightning_Init</code> <code>0x080804AC</code>) with its own lightning logic.
+
+== See also ==
+* [[Kaos Kore]]
+* [[Riverside Race]]
+* [[Knik-Knak]]
+
+[[Category:Kaos Kore]] [[Category:Regional differences]] [[Category:Prototype]]

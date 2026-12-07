@@ -1,0 +1,74 @@
+{{Infobox level
+| name = Tearaway Toboggan
+| image = Tearaway_Toboggan.png
+| world = [[K3]]
+| number = 2 of 6
+| type = snow (toboggan)
+| music = [[Soundtrack|Jangle Bells]] (song 21)
+| animal = none
+| bonus = 2
+| previous = [[Krevice Kreepers]]
+| next = [[Barrel Drop Bounce]]
+| internal = Tearaway Toboggan
+| record = 27
+}}
+
+'''Tearaway Toboggan''' is the second level of [[K3]]. It is a snow level in which the Kongs ride toboggans down the mountain. Its record sets the icy-ground, toboggan-room and snow-spray flags. The level plays ''Jangle Bells'', a track that is new in the Game Boy Advance version and is also used in [[Surf's Up]] and [[Rocket Rush]].
+
+== Toboggans ==
+Three toboggans (actor class 55) are placed in the main room, and a fourth waits in the second bonus room. A toboggan rides along the top edge of the slide terrain it is placed on (<code>Toboggan_Init</code> <code>0x0801649C</code>). The room also has seven pit zones and six snow-effect triggers (class 191) that send commands to the room's snow effect (<code>RoomFxSnow_HandleTrigger</code>), which this level shares with [[Skidda's Row]] and [[Lemguin Lunge]].
+
+[[Buzz]]es are the main danger: 18 are placed, and one at the very start is a red Buzz, which only a [[TNT Barrel]] or invincibility can beat. Twelve [[Skidda]]s slide on the ice, and five [[Knik-Knak]]s and a [[Booty Bird]] are also placed. The Booty Bird drops a [[Banana Bunch]] when hit.
+
+It has been reported that when Kiddy falls in a toboggan level, the game plays Diddy's falling scream from ''Donkey Kong 64''.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;18 <small>(class 77)</small>
+* [[Skidda]] &times;12 <small>(class 86)</small>
+* [[Knik-Knak]] &times;5 <small>(class 137)</small>
+* [[Booty Bird]] &times;1 <small>(class 125)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 1 auto-fire (class 33), 1 arrow (class 34), 1 manual (class 32).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 5 placed.
+* [[Extra Life Balloon]]s: 1 red, 1 green.
+* [[Banana]]s: 102 in the room's [[Banana layouts|banana layout]]; 1 [[Banana Bunch]] (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Tearaway Toboggan</code> || 99 || bash the baddies || 15 s || 3 || 43 || barrel (return marker 1) || [[Knik-Knak]] &times;3; DK barrel &times;1
+|-
+| <code>BR2 Tearaway Toboggan</code> || 100 || collect the stars || 10 s || 50 || 44 || barrel (return marker 2) || 50 stars in the banana layout; toboggan &times;1
+|}
+
+== Version differences ==
+* '''EU and JP vs US''': the object lists differ. The main room has 26 terrain polygons in EU/JP against 22 in US, and the second bonus room has 21 objects against 19. The actor placements are the same.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the placements match retail.
+* '''Names (EU)''': the European ROM names the level ''Luge infernale'' in French, ''Jodel-Rodel'' in German, ''Tobogán alboroto'' in Spanish and ''Toboga in Pista'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 27 (US <code>0x086F7F18</code>), internal name <code>Tearaway Toboggan</code>.
+* Record flags <code>0x200C4</code>: level, icy ground, toboggan room, snow spray. Level-status slot (+0x1C) 25; DK Coin bit (+0x28) 21; Bonus Coin bit (+0x2C) -1.
+* Song 21 (Jangle Bells); background palette id 394; default sprite priority 1.
+* Placement list (type-6 resource 100): 74 entries. Object list (type-5 resource 99): 70 entries (22 terrain, 48 zone).
+* Snow effect: <code>RoomFxSnow_Init</code> <code>0x08080A4C</code> (shared with Skidda's Row and Lemguin Lunge).
+
+== See also ==
+* [[K3]]
+* [[Skidda]]
+* [[Bonus Room]]
+
+[[Category:K3]] [[Category:Regional differences]]

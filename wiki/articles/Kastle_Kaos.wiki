@@ -1,0 +1,44 @@
+{{Infobox level
+| name = Kastle Kaos
+| image = Kastle_Kaos.png
+| world = [[Kaos Kore]]
+| number = 6 of 6 (boss)
+| type = castle (boss)
+| music = [[Soundtrack|Boss Boogie]] (song 8)
+| animal = none
+| bonus = none
+| previous = [[Poisonous Pipeline]]
+| next = &ndash;
+| internal = Kastle Kaos
+| record = 50
+}}
+
+'''Kastle Kaos''' is the boss level of [[Kaos Kore]]. The Kongs fight a rebuilt [[KAOS]] and then [[Baron K. Roolenstein]], the villain who had been controlling the robot. It plays ''Boss Boogie''. The room was redesigned for the Game Boy Advance version.
+
+== The fight ==
+KAOS returns with a new head carrying a bomb launcher and takes one hit per phase. When it is beaten, the Baron himself appears. He flies on a jetpack and uses electricity: caged electric orbs on the walls are switched on and off as a group. To hurt him, the Kongs pull a handle lowered from the ceiling, which drops a [[Barrel]], and throw it at his jetpack.
+
+The room also places scenery that only this fight uses: a stone arch around the exit door, bars that are shown when the fight starts, a red curtain in the arch that rises once KAOS is beaten, electric sparks and a glowing orb.
+
+== Ending ==
+At the end, a capsule (class 284) falls to the ground and frees [[Donkey Kong]] and [[Diddy Kong]] (class 285). An ending conversation follows, and Cranky Kong walks in (class 286). After his last line, an iris wipe leads to the CREDITS record (232). Beating the level also gives the [[Bonus Coin]] for this record (bit 73), or a [[Bear Coin]] if it is already collected. Retail sets game flag 0x68 when KAOS's head is beaten; with flag 0x67 set, KAOS goes straight to breaking apart.
+
+== Version differences ==
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the room has the same placements as retail (under the prototype's own class numbers). Retail sets game flag 0x68 when KAOS's head is defeated; the prototype does not.
+* '''Names (EU)''': the European ROM names the level ''Château de Kaos'' in French, ''Schloss Kaos'' in German, ''Kastillo de Kaos'' in Spanish and ''Kastello Kaos'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 50 (US <code>0x086F8D1C</code>), internal name <code>Kastle Kaos</code>.
+* Record flags <code>0x6</code>: boss, level. Level-status slot (+0x1C) 48; DK Coin bit (+0x28) -1; Bonus Coin bit (+0x2C) 73.
+* Song 8 (Boss Boogie); background palette id 412; default sprite priority 1.
+* Placement list (type-6 resource 162): 11 entries. Object list (type-5 resource 162): 7 entries (6 terrain, 1 zone).
+* Placements: KAOS (class 249), K. Roolenstein (258), two caged electric orbs (263), arch (303), bars (304), curtain (305, <code>KastleKaosCurtain_Open</code> <code>0x0802F004</code>), spark (309), orb (310) and a DK barrel.
+* KAOS script: 12-byte steps at <code>0x080E07FC</code> (dialog 397), ending in the K. Roolenstein intro. K. Roolenstein script: 16-byte steps at <code>0x080E0A18</code> (dialog 399/401). Ending dialogue: texts 406-411.
+
+== See also ==
+* [[KAOS]]
+* [[Baron K. Roolenstein]]
+* [[Kaos Kore]]
+* [[Knautilus]]
+
+[[Category:Kaos Kore]] [[Category:Bosses]] [[Category:Prototype]]

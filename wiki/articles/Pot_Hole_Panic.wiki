@@ -1,0 +1,78 @@
+{{Infobox level
+| name = Pot Hole Panic
+| image = Pot_Hole_Panic.png
+| world = [[Razor Ridge]]
+| number = 4 of 6
+| type = cave
+| music = [[Soundtrack|Cavern Caprice]] (song 20)
+| animal = [[Squawks]], [[Enguarde]], [[Ellie]], [[Squitter]]
+| bonus = 2
+| previous = [[Floodlit Fish]]
+| next = [[Ropey Rumpus]]
+| internal = Pot Hole Panic
+| record = 42
+}}
+
+'''Pot Hole Panic''' is the fourth level of [[Razor Ridge]]. It is a cave level that changes animal friend several times: four animal crates are placed along it, for [[Squawks]], [[Enguarde]], [[Ellie]] and [[Squitter]], in that order. It plays ''Cavern Caprice''.
+
+== Animals and enemies ==
+The crates stand at x 100 (Squawks), 1771 (Enguarde), 3411 (Ellie) and 4951 (Squitter). The last stretch, as Squitter, ends at a No Animal sign that gives a [[Banana Bunch]].
+
+This is the only level with [[Kuchuka]], which throws bombs and cannot be beaten. Five are placed. [[Kopter]]s (10, eight of them following paths), [[Booty Bird]]s (5, one carrying the K [[KONG letters|KONG letter]]), [[Koco]]s, [[Lurchin]]s and a [[Buzz]] complete the cast. The room has 92 map-data entries, mostly path points.
+
+The first bonus room keeps the animal friend. The second is a green-banana room with a Kuchuka.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;1 <small>(class 77)</small>
+* [[Booty Bird]] &times;5 <small>(classes 125, 126)</small>
+* [[Koco]] &times;2 <small>(class 132)</small>
+* [[Koco]] (red) &times;7 <small>(class 143)</small>
+* [[Lurchin]] &times;10 <small>(classes 146, 147)</small>
+* [[Kopter]] &times;10 <small>(classes 90, 91)</small>
+* [[Kuchuka]] &times;5 <small>(class 167)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 1 auto-fire (class 33).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: O, N, G are placed directly; the K is carried by a [[Booty Bird]] and dropped when it is hit.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 9 placed.
+* [[Banana]]s: 88 in the room's [[Banana layouts|banana layout]]; 6 [[Banana Bunch]]es (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Pot Hole Panic</code> || 125 || collect the stars || 15 s || 20 || 58 || barrel (return marker 1) || 20 stars in the banana layout; water-level trigger &times;1; keeps the animal friend, water
+|-
+| <code>BR2 Pot Hole Panic</code> || 126 || collect the green bananas || 45 s || 10 || 59 || barrel (return marker 2) || [[Kuchuka]] &times;1; green-banana spawn point &times;4; water
+|}
+
+== Version differences ==
+* '''US, EU and JP''': no placement differences.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the No Animal sign and one Booty Bird are in different places, and the room has 65 terrain polygons against 42 in retail.
+* '''Names (EU)''': the European ROM names the level ''Cuvette pas cool'' in French, ''Höhlen-Humbug'' in German, ''Pánico en la gruta'' in Spanish and ''Panico nel Canyon'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 42 (US <code>0x086F883C</code>), internal name <code>Pot Hole Panic</code>.
+* Record flags <code>0xC</code>: level, water. Level-status slot (+0x1C) 40; DK Coin bit (+0x28) 28; Bonus Coin bit (+0x2C) -1.
+* Song 20 (Cavern Caprice); background palette id 404; default sprite priority 1.
+* Placement list (type-6 resource 14): 81 entries. Object list (type-5 resource 13): 92 entries (65 terrain, 27 zone).
+* Room effect: <code>RoomFxPotHole_Init</code> <code>0x08084ACC</code>.
+* Kuchuka: <code>0x080664E4</code> (the identification of this class with Kuchuka is tentative).
+* The exit rooms of Floodlit Fish and Ripcurl Reef reuse this level's tile set.
+
+== See also ==
+* [[Razor Ridge]]
+* [[Kuchuka]]
+* [[Animal Barrel]]
+
+[[Category:Razor Ridge]] [[Category:Prototype]]

@@ -1,0 +1,73 @@
+{{Infobox level
+| name = Criss Kross Cliffs
+| image = Criss_Kross_Cliffs.png
+| world = [[Krematoa]]
+| number = 2 of 5
+| type = cliff
+| music = [[Soundtrack|Rockface Rumble]] (song 22)
+| animal = none
+| bonus = 2
+| previous = [[Stampede Sprint]]
+| next = [[Tyrant Twin Tussle]]
+| internal = Criss Kross Cliffs
+| record = 52
+}}
+
+'''Criss Kross Cliffs''' is the second level of [[Krematoa]]. It is a cliff level of ropes and barrels that change what the [[Bazuka]]s fire. It plays ''Rockface Rumble''. As in every normal [[Krematoa]] level, [[Boomer Bear]] first has to blow up the boulder in front of it, which costs [[Bonus Coin]]s, and the level is one of the five places where a [[Cog]] for his machine is found.
+
+== Switching barrels ==
+Nine barrels of the switching kind (class 103, <code>0x08073568</code>) are placed. Switch barrels change what the Bazukas fire, and only three levels in the game have them. The level's Bazuka fires straight upward. The room has 11 horizontal ropes and five auto-fire [[Barrel Cannon]]s.
+
+[[Re-Koil]]s (11) and [[Buzz]]es (11) are the main enemies, with five [[Klasp]]s and two [[Kuff 'n' Klout]] pairs. This is the last level with Re-Koils, Klasps and [[Knik-Knak]]s; the Knik-Knaks appear in the second bonus room, where the Kongs must beat five of them. The first bonus room also has a Bazuka.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;11 <small>(classes 77, 81)</small>
+* [[Klasp]] &times;5 <small>(class 96)</small>
+* [[Re-Koil]] &times;11 <small>(classes 112, 113)</small>
+* [[Kuff 'n' Klout]] &times;2 <small>(class 154)</small>
+* [[Bazuka]] (firing upward) &times;1 <small>(class 99)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 5 auto-fire (class 33).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 7 placed.
+* [[Extra Life Balloon]]s: 1 red, 1 green.
+* [[Banana]]s: 62 in the room's [[Banana layouts|banana layout]]; 1 [[Banana Bunch]] (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Criss Kross Cliffs</code> || 142 || collect the green bananas || 25 s || 15 || 77 || barrel (return marker 1) || [[Bazuka]] &times;1; green-banana spawn point &times;3
+|-
+| <code>BR2 Criss Kross Cliffs</code> || 143 || bash the baddies || 25 s || 5 || 78 || barrel (return marker 2) || [[Knik-Knak]] &times;5; [[Bazuka]] (firing upward) &times;1
+|}
+
+== Version differences ==
+* '''EU and JP vs US''': five Buzzes are realigned to x 288.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the Kuff 'n' Klout pairs stand 120-130 pixels further left.
+* '''Names (EU)''': the European ROM names the level ''Monts mélangés'' in French, ''Klippen-Klamotte'' in German, ''Colinas zigzag'' in Spanish and ''Razzi e Guizzi'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 52 (US <code>0x086F8E54</code>), internal name <code>Criss Kross Cliffs</code>.
+* Record flags <code>0x104</code>: level, rope grabbing. Level-status slot (+0x1C) 50; DK Coin bit (+0x28) 42; Bonus Coin bit (+0x2C) -1.
+* Song 22 (Rockface Rumble); background palette id 414; default sprite priority 1.
+* Placement list (type-6 resource 34): 72 entries. Object list (type-5 resource 33): 82 entries (30 zone, 52 terrain).
+* <code>Cog_GetIndexForRoom</code> (<code>0x08034F30</code>) gives this level cog index 1.
+
+== See also ==
+* [[Krematoa]]
+* [[Bazuka]]
+* [[Klasp]]
+
+[[Category:Krematoa]] [[Category:Regional differences]] [[Category:Prototype]]

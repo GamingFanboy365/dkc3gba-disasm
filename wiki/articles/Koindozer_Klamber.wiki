@@ -1,0 +1,69 @@
+{{Infobox level
+| name = Koindozer Klamber
+| image = Koindozer_Klamber.png
+| world = [[Kaos Kore]]
+| number = 4 of 6
+| type = jungle
+| music = [[Soundtrack|Jungle Jitter]] (song 23)
+| animal = none
+| bonus = 2
+| previous = [[Lightning Lookout]]
+| next = [[Poisonous Pipeline]]
+| internal = Koindozer Klamber
+| record = 48
+}}
+
+'''Koindozer Klamber''' is the fourth level of [[Kaos Kore]]. It is a jungle level full of [[Koindozer]]s, shielded enemies that chase the Kongs. It is the only level with them. It plays ''Jungle Jitter''.
+
+== Koindozers ==
+Twenty-five Koindozers are placed (<code>Koindozer_Init</code> <code>0x08069AB4</code>). Each one guards a stretch of ground set in its placement. When the Kongs are above it, it raises its shield, which then works as a platform that carries them.
+
+The level also uses the moving ropes of [[Konveyor Rope Klash]] (three conveyor-rope controllers) and has 20 pit zones. Other enemies are five [[Krimp]]s, two [[Bazuka]]s and a [[Re-Koil]]. One of the few barrels in the game that switch what a Bazuka fires is also placed here (class 103).
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Krimp]] &times;5 <small>(class 73)</small>
+* [[Re-Koil]] &times;1 <small>(class 113)</small>
+* [[Koindozer]] &times;25 <small>(class 116)</small>
+* [[Bazuka]] &times;2 <small>(class 98)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115).
+* [[Bear Coin]]s: 2 placed.
+* [[Banana]]s: 50 in the room's [[Banana layouts|banana layout]]; 1 [[Banana Bunch]] (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Koindozer Klamber</code> || 135 || collect the stars || 15 s || 30 || 69 || barrel (return marker 1) || 30 stars in the banana layout; [[Koindozer]] &times;3
+|-
+| <code>BR2 Koindozer Klamber</code> || 136 || collect the green bananas || 40 s || 15 || 70 || barrel (return marker 2) || [[Koindozer]] &times;2; green-banana spawn point &times;3
+|}
+
+== Version differences ==
+* '''US, EU and JP''': no placement differences were found.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the conveyor-rope controllers are missing, several Koindozers are in other places, and the first bonus room has 31 stars in its layout.
+* '''Names (EU)''': the European ROM names the level ''Karnage de Koin'' in French, ''Koindozer-Kollision'' in German, ''Subida de monedas'' in Spanish and ''Sentiero di Monete'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 48 (US <code>0x086F8BE4</code>), internal name <code>Koindozer Klamber</code>.
+* Record flags <code>0x4104</code>: level, rope grabbing, rope-grid rounding (0x4000). Level-status slot (+0x1C) 46; DK Coin bit (+0x28) 33; Bonus Coin bit (+0x2C) -1.
+* Song 23 (Jungle Jitter); background palette id 410; default sprite priority 1.
+* Placement list (type-6 resource 71): 57 entries. Object list (type-5 resource 70): 94 entries (37 terrain, 57 zone).
+* Koindozer: class 116. It uses the [[Koin]] art with palette 0xBB, and its shield is a solid platform.
+
+== See also ==
+* [[Kaos Kore]]
+* [[Koindozer]]
+* [[Konveyor Rope Klash]]
+
+[[Category:Kaos Kore]] [[Category:Prototype]]

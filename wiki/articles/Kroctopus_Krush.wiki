@@ -1,0 +1,47 @@
+{{Infobox level
+| name = Kroctopus Krush
+| image = Kroctopus_Krush.png
+| world = [[Razor Ridge]]
+| number = 6 of 6 (boss)
+| type = falls (boss)
+| music = [[Soundtrack|Arich Boss]] (song 14)
+| animal = none
+| bonus = none
+| previous = [[Ropey Rumpus]]
+| next = &ndash;
+| internal = Kroctopus Krush
+| record = 44
+}}
+
+'''Kroctopus Krush''' is the boss level of [[Razor Ridge]], where the Kongs fight [[Kroctopus]], a boss that is new in the Game Boy Advance version. It replaces [[Barbos]], who moved to [[Pacifica]]. The level plays the ''Arich Boss'' theme, which Kroctopus shares with [[Arich]], and it uses the waterfall tile set of the barrel-ride levels.
+
+== The fight ==
+Kroctopus drops bombs and reaches for the Kongs with three tentacles. The trick is to lure a claw onto a bomb: a bomb that touches a tentacle blows up and the tentacle recoils. Kroctopus turns redder as it takes damage.
+
+Each tentacle (class 295) extends, bites and pulls back. In retail the bombs (class 296) fall and bounce with a fuse sound before exploding.
+
+Beating Kroctopus gives the [[Bonus Coin]] for this record (bit 85). If that coin is already collected, a [[Bear Coin]] is given instead.
+
+== Version differences ==
+* '''EU and JP vs US''': Kroctopus also checks whether the player is between its tentacles.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** the bombs appear in place instead of falling, blink for the last 60 frames of the fuse and explode;
+** the tentacles are not destroyed when Kroctopus is beaten;
+** the auto-fire barrel is 16 pixels higher;
+** it has been reported that Kroctopus drops TNT barrels and that the level is marked with banana peels on the map.
+* '''Names (EU)''': the European ROM names the level ''Krokopoulpes pressés'' in French, ''Kroctopus-Krampf'' in German, ''Tritura Croctopus'' in Spanish and ''Schiaccia-Polidrilli'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 44 (US <code>0x086F8974</code>), internal name <code>Kroctopus Krush</code>.
+* Record flags <code>0xE</code>: boss, level, water. Level-status slot (+0x1C) 42; DK Coin bit (+0x28) -1; Bonus Coin bit (+0x2C) 85.
+* Song 14 (Arich Boss); background palette id 423; default sprite priority 1.
+* Placement list (type-6 resource 151): 5 entries. Object list (type-5 resource 150): 7 entries (6 terrain, 1 zone).
+* Placements: a DK barrel, an auto-fire barrel, a water-level trigger and Kroctopus (class 294, <code>0x0802F3A0</code>).
+* Bombs are spawned by <code>Kroctopus_DropBomb</code> <code>0x0802F59C</code>; the fight script steps are at <code>0x080E172C</code>.
+
+== See also ==
+* [[Kroctopus]]
+* [[Razor Ridge]]
+* [[Barbos]]
+
+[[Category:Razor Ridge]] [[Category:Bosses]] [[Category:Regional differences]] [[Category:Prototype]]

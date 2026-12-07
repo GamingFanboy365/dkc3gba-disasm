@@ -1,0 +1,75 @@
+{{Infobox level
+| name = Krack Shot Kroc
+| image = Krack_Shot_Kroc.png
+| world = [[K3]]
+| number = 4 of 6
+| type = factory
+| music = [[Soundtrack|Nuts and Bolts]] (song 18)
+| animal = [[Squitter]]
+| bonus = 2
+| previous = [[Barrel Drop Bounce]]
+| next = [[Lemguin Lunge]]
+| internal = Krack Shot Kroc
+| record = 29
+}}
+
+'''Krack Shot Kroc''' is the fourth level of [[K3]]. It is a factory level played almost entirely as [[Squitter]], under fire from the unseen [[Kroc]], whose crosshair hunts the Kongs through the level. Shields protect the Kongs from the shots, and signs mark where Kroc starts and stops firing. The level plays ''Nuts and Bolts'', the factory theme.
+
+== Kroc and the factory ==
+Kroc itself never appears. Five crosshair placements (class 175, <code>KrocCrosshair</code> <code>0x0806AEDC</code>) stand for it. A crosshair moves to the nearest of its placed points, follows the player for 300 frames and then fires a shot (class 177). A warning sign (class 174) and a "no Kroc" sign (class 176) mark where the shooting starts and stops. Kroc cannot be beaten.
+
+The factory also has molten vats: nine terrain polygons carry the hazard-surface flag, and six water-pool zones (zone type 19) are placed. There are 32 background flame bursts (class 197) and a factory roller (class 357).
+
+The Kongs turn into Squitter at an animal barrel near the start, and Squitter's No Animal sign at the end gives a [[Steel Barrel]]. The other enemies are [[Bristles]] (8), [[Buzz]]es (14) and [[Re-Koil]]s (11).
+
+In the second bonus room the tables turn: a crosshair that the player aims (class 200) is used to defeat ten enemies.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;14 <small>(classes 77, 79, 81)</small>
+* [[Bristles]] &times;8 <small>(classes 74, 75)</small>
+* [[Re-Koil]] &times;11 <small>(classes 113, 114)</small>
+* [[Kroc]] target reticle &times;5 <small>(class 175)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 4 DK barrels (classes 18/19) holding the partner Kong.
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115).
+* [[Bear Coin]]s: 4 placed.
+* [[Extra Life Balloon]]s: 1 red.
+* [[Banana]]s: 100 in the room's [[Banana layouts|banana layout]]; 1 [[Banana Bunch]] (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Krack Shot Kroc</code> || 103 || collect the green bananas || 35 s || 15 || 47 || barrel (return marker 1) || green-banana spawn point &times;9; keeps the animal friend
+|-
+| <code>BR2 Krack Shot Kroc</code> || 104 || bash the baddies || 45 s || 10 || 48 || barrel (return marker 2) || [[Buzz]] &times;2; [[Re-Koil]] &times;8; player-aimed crosshair &times;1
+|}
+
+== Version differences ==
+* '''EU and JP vs US''': the entry marker of the second bonus room is moved, from (71,&nbsp;498) in US to (12,&nbsp;458).
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the first bonus room has one more Kroc crosshair and three more objects.
+* '''Names (EU)''': the European ROM names the level ''Cible casse-pieds'' in French, ''Alligator-Attentat'' in German, ''Krack, golpe y Kroc'' in Spanish and ''Krack Kolpisce Kroc'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 29 (US <code>0x086F8050</code>), internal name <code>Krack Shot Kroc</code>.
+* Record flags <code>0x2004</code>: level, rope-grid rounding (0x2000). Level-status slot (+0x1C) 27; DK Coin bit (+0x28) 23; Bonus Coin bit (+0x2C) -1.
+* Song 18 (Nuts and Bolts); background palette id 397; default sprite priority 1.
+* Placement list (type-6 resource 62): 99 entries. Object list (type-5 resource 61): 157 entries (124 terrain, 33 zone).
+* Kroc classes: 174 warning sign, 175 crosshair, 176 no-Kroc sign, 177 shot; 200 player crosshair (bonus room).
+
+== See also ==
+* [[K3]]
+* [[Kroc]]
+* [[Squitter]]
+* [[Animal Barrel]]
+
+[[Category:K3]] [[Category:Regional differences]] [[Category:Prototype]]

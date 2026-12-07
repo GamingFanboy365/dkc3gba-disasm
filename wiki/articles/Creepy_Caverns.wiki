@@ -1,0 +1,71 @@
+{{Infobox level
+| name = Creepy Caverns
+| image = Creepy_Caverns.png
+| world = [[Kaos Kore]]
+| number = 2 of 6
+| type = cave
+| music = [[Soundtrack|Cavern Caprice]] (song 20)
+| animal = [[Squitter]]
+| bonus = 2
+| previous = [[Konveyor Rope Klash]]
+| next = [[Lightning Lookout]]
+| internal = Creepy Caverns
+| record = 46
+}}
+
+'''Creepy Caverns''' is the second level of [[Kaos Kore]]. It is a cave level of ghostly barrels that fade in and out of sight, and it is the only level that uses them. [[Squitter]] can be found in a crate. It plays ''Cavern Caprice''.
+
+== Ghost barrels ==
+Twenty-three ghost barrels (class 180, <code>GhostBarrel_Init</code> <code>0x08065044</code>) are placed. Each one is visible for a while and then hidden for a while, with both times set in its placement. While hidden, it cannot be touched. When the Kongs are inside, it waits and then fires them in a direction picked from the directions its placement allows, sometimes at random. The level also has ordinary [[Barrel Cannon]]s: six auto-fire, four arrow and three manual.
+
+[[Buzz]]es (23), [[Krumple]]s (11) and [[Knocka]]s (9) are the enemies, and this is the last level with Krumples and Knockas. A [[Booty Bird]] carries a [[Banana Bunch]]. Squitter's No Animal sign gives a red [[Extra Life Balloon]]. Both bonus rooms keep the animal friend.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;23 <small>(class 77)</small>
+* [[Knocka]] &times;9 <small>(class 161)</small>
+* [[Booty Bird]] &times;1 <small>(class 125)</small>
+* [[Krumple]] &times;11 <small>(classes 94, 95)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 6 auto-fire (class 33), 4 arrow (class 34), 3 manual (class 32).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 12 placed.
+* [[Banana]]s: 111 in the room's [[Banana layouts|banana layout]].
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Creepy Caverns</code> || 131 || collect the stars || 40 s || 50 || 65 || barrel (return marker 1) || 50 stars in the banana layout; ghost barrel &times;1; keeps the animal friend
+|-
+| <code>BR2 Creepy Caverns</code> || 132 || find the coin || 30 s || &ndash; || 66 || barrel (return marker 2) || [[Buzz]] &times;4; ghost barrel &times;3; keeps the animal friend
+|}
+
+== Version differences ==
+* '''US, EU and JP''': no placement differences were found.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the level and its first bonus room lack the record flag (0x20) that lets the animal friend into the bonus room, and the first bonus room has 51 stars in its layout.
+* '''Names (EU)''': the European ROM names the level ''Cavernes flippantes'' in French, ''Höhlen-Horror'' in German, ''Cuevas del terror'' in Spanish and ''Caverne del Terrore'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 46 (US <code>0x086F8AAC</code>), internal name <code>Creepy Caverns</code>.
+* Record flags <code>0x24</code>: level, bonus room keeps the animal friend. Level-status slot (+0x1C) 44; DK Coin bit (+0x28) 31; Bonus Coin bit (+0x2C) -1.
+* Song 20 (Cavern Caprice); background palette id 408; default sprite priority 0.
+* Placement list (type-6 resource 15): 112 entries. Object list (type-5 resource 14): 61 entries (20 terrain, 41 zone).
+* Ghost barrel placement: +0x0A shown time and +0x0C hidden time (value &times; 60 / 256 frames), +0x14 allowed-direction mask.
+
+== See also ==
+* [[Kaos Kore]]
+* [[Squitter]]
+* [[Barrel Cannon]]
+
+[[Category:Kaos Kore]] [[Category:Prototype]]

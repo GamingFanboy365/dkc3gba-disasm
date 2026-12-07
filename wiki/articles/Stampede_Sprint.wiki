@@ -1,0 +1,86 @@
+{{Infobox level
+| name = Stampede Sprint
+| image = Stampede_Sprint.png
+| world = [[Krematoa]]
+| number = 1 of 5 (plus the Knautilus)
+| type = jungle
+| music = [[Soundtrack|Banana Queen]] (song 10)
+| animal = [[Ellie]], [[Parry]] (also [[Squawks]] and [[Squitter]] from the bonus rooms)
+| bonus = 3
+| previous = &ndash;
+| next = [[Criss Kross Cliffs]]
+| internal = Stampede Sprint
+| record = 51
+}}
+
+'''Stampede Sprint''' is the first level of [[Krematoa]], the hidden world. It is a jungle level in which [[Ellie]] runs from [[Sneek]]s, and it uses four different animal friends. It is the only level with three bonus rooms that are all green-banana rooms. The level table gives it song 10, which the US Music Player calls ''Banana Queen'' and the EU and JP Music Players call ''Jungle Ambience''. When the stampede starts, the game switches to the chase theme. As in every normal [[Krematoa]] level, [[Boomer Bear]] first has to blow up the boulder in front of it, which costs [[Bonus Coin]]s, and the level is one of the five places where a [[Cog]] for his machine is found.
+
+== Animals ==
+The level is laid out as a chain of animal sections:
+* two [[Bonus Barrel]]s stand right at the start. The first bonus room holds a crate with [[Squawks]] and the third holds a crate with [[Squitter]], and both rooms let the animal leave with the Kongs. Squawks' No Animal sign in the main room gives a [[Banana Bunch]], and Squitter's gives the K [[KONG letters|KONG letter]];
+* an animal barrel turns the Kongs into Ellie. Just after it, three Sneeks (class 89, a kind found only here) start the stampede: Ellie is afraid of Sneeks, and while the Kongs ride her between x 0x460 and 0x2697 the game starts the chase theme (song 0x1A);
+* a [[Parry]] crate follows. If Parry survives to his No Animal sign near the end, the prize is a Bonus Barrel that leads to the second bonus room. Ellie's own sign, just after Parry's, gives a [[Steel Barrel]].
+
+The other enemies are [[Bristles]] (11), [[Kuff 'n' Klout]] (8, their first level), [[Krimp]]s (5) and [[Buzz]]es (6). There is no [[Star Barrel]].
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;6 <small>(class 77)</small>
+* [[Sneek]] &times;3 <small>(class 89)</small>
+* [[Krimp]] &times;5 <small>(class 72)</small>
+* [[Bristles]] &times;11 <small>(class 74)</small>
+* [[Kuff 'n' Klout]] &times;8 <small>(class 152)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 4 auto-fire (class 33).
+* 3 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+
+== Items ==
+* [[KONG letters]]: O, N, G are placed directly; the K is the prize of the No Animal sign for [[Squitter]].
+* [[DK Coin]]: held by a [[Koin]] (class 115).
+* [[Bear Coin]]s: 1 placed.
+* [[Banana]]s: 54 in the room's [[Banana layouts|banana layout]].
+* No [[Star Barrel]] is placed.
+
+== Bonus rooms ==
+The level has 3 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Stampede Sprint</code> || 139 || collect the green bananas || 45 s || 15 || 74 || barrel (return marker 1) || [[Buzz]] &times;2; green-banana spawn point &times;8; animal crate &times;1; No Animal sign &times;1; keeps the animal friend
+|-
+| <code>BR2 Stampede Sprint</code> || 140 || collect the green bananas || 25 s || 15 || 75 || see below || [[Buzz]] &times;1; green-banana spawn point &times;5; Parry crate &times;1; keeps the animal friend
+|-
+| <code>BR3 Stampede Sprint</code> || 233 || collect the green bananas || 40 s || 15 || 76 || barrel (return marker 3) || green-banana spawn point &times;6; animal crate &times;1; No Animal sign &times;1; keeps the animal friend
+|}
+
+The second bonus room (record 140) has no placed barrel. It is reached through Parry's No Animal sign: the prize barrel gets its destination from code (<code>BonusBarrel_Init</code> <code>0x0801E39C</code>), which in this level sends it to record 140, returning to marker 2. The same rule serves [[Ropey Rumpus]]. Record 233, the third bonus room, sits near the end of the level table. Its parent field points to itself, not to this level, so it is never counted with the level's bonus rooms. If the Kongs already ride Squitter, its Squitter crate removes itself.
+
+== Version differences ==
+* '''Music Player name''': US calls song 10 ''Banana Queen''; EU English and JP call it ''Jungle Ambience''. The French, German, Spanish and Italian names in the EU ROM still mean "Banana Queen".
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** the record uses prototype song 27, the chase theme, from the start, and the code that switches to the chase theme when Ellie starts running is missing. It has been reported that the chase theme does not loop there;
+** the three Sneeks are not placed;
+** the two auto-fire barrels at x 718 are missing; it has been reported that this lets the Ellie barrel be bypassed;
+** Squitter's No Animal sign gives a red [[Extra Life Balloon]] instead of the K;
+** the level and its bonus rooms lack record flag 0x20 (animal friend kept in bonus rooms), and the first bonus room has no No Animal sign.
+* '''Names (EU)''': the European ROM names the level ''Ruée forcée'' in French, ''Strampel-Getrampel'' in German, ''Carrera estampida'' in Spanish and ''Fuggifuggi Bestiale'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 51 (US <code>0x086F8DB8</code>), internal name <code>Stampede Sprint</code>.
+* Record flags <code>0x4024</code>: level, bonus room keeps the animal friend, rope-grid rounding (0x4000). Level-status slot (+0x1C) 49; DK Coin bit (+0x28) 35; Bonus Coin bit (+0x2C) -1.
+* Song 10 (Banana Queen); background palette id 413; default sprite priority 1.
+* Placement list (type-6 resource 72): 61 entries. Object list (type-5 resource 71): 89 entries (69 zone, 20 terrain).
+* The chase is started from <code>Dixie_StateEllieStampedeStart</code> <code>0x08043514</code>.
+* <code>Cog_GetIndexForRoom</code> (<code>0x08034F30</code>) gives this level cog index 0.
+* The Squitter crate check in BR3 is in <code>EllieCrate_Init</code> (class 37).
+
+== See also ==
+* [[Ellie]]
+* [[Parry]]
+* [[Sneek]]
+* [[Krematoa]]
+
+[[Category:Krematoa]] [[Category:Regional differences]] [[Category:Prototype]]

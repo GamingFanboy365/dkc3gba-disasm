@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Kong-Fused Cliffs
+| image = Kong-Fused_Cliffs.png
+| world = [[Razor Ridge]]
+| number = 2 of 6
+| type = cliff
+| music = [[Soundtrack|Rockface Rumble]] (song 22)
+| animal = none
+| bonus = 2
+| previous = [[Buzzer Barrage]]
+| next = [[Floodlit Fish]]
+| internal = Kong-Fused Cliffs
+| record = 40
+}}
+
+'''Kong-Fused Cliffs''' is the second level of [[Razor Ridge]]. It is a cliff level in which a flame burns along a fuse that the Kongs climb, while the screen keeps scrolling upward. It plays ''Rockface Rumble''.
+
+== The fuse and the scrolling ==
+The room places three fuse flames (class 179, <code>FuseFlame_Init</code> <code>0x0803337C</code>). The fuse they run along can be climbed. The record sets the rope-grabbing flag, although the room has no rope zones of its own.
+
+A room effect (<code>RoomFxKongFused_Init</code> <code>0x08084EEC</code>) handles the scrolling. After a 120-frame introduction, the camera follows a scroll line that rises steadily until a scroll-stop object (class 199) halts it. A Kong left below the screen is sent into a pit death. The effect is set up for the bonus rooms as well, with different parameters.
+
+The Kongs travel mostly by [[Barrel Cannon]]: 11 auto-fire and five arrow barrels. The enemies are [[Buzz]]es (23) and [[Kopter]]s (13). Both bonus rooms are "find the coin" rooms.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;23 <small>(classes 77, 78, 79, 80, 81)</small>
+* [[Kopter]] &times;13 <small>(classes 92, 93)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 11 auto-fire (class 33), 5 arrow (class 34).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 2 placed.
+* [[Banana]]s: 79 in the room's [[Banana layouts|banana layout]].
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Kongfused Cliffs</code> || 121 || find the coin || 15 s || &ndash; || 54 || barrel (return marker 1) || [[Buzz]] &times;5; arrow barrel &times;5; fuse &times;1
+|-
+| <code>BR2 Kongfused Cliffs</code> || 122 || find the coin || 15 s || &ndash; || 55 || barrel (return marker 2) || [[Kopter]] &times;6; fuse &times;1
+|}
+
+== Version differences ==
+* '''EU and JP vs US''': in both bonus rooms the hidden [[Bonus Coin]] is in a different position.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the starting marker is in a different place, and the arrow barrels of the first bonus room are shifted.
+* '''Names (EU)''': the European ROM names the level ''Kollines Kong-fuses'' in French, ''Lunten-Lupf'' in German, ''Kolinas Kong'' in Spanish and ''Occhio alla Miccia'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 40 (US <code>0x086F8704</code>), internal name <code>Kong-Fused Cliffs</code>.
+* Record flags <code>0x104</code>: level, rope grabbing. Level-status slot (+0x1C) 38; DK Coin bit (+0x28) 26; Bonus Coin bit (+0x2C) -1.
+* Song 22 (Rockface Rumble); background palette id 402; default sprite priority 2.
+* Placement list (type-6 resource 32): 76 entries. Object list (type-5 resource 31): 21 entries (2 zone, 19 terrain).
+* Fuse flame class 179; scroll stop class 199 (<code>0x0808503C</code>). The forced pit death uses <code>Player_StartFallInPit</code> <code>0x08054B9C</code>.
+
+== See also ==
+* [[Razor Ridge]]
+* [[Barrel Cannon]]
+
+[[Category:Razor Ridge]] [[Category:Regional differences]] [[Category:Prototype]]

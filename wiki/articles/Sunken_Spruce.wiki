@@ -1,0 +1,72 @@
+{{Infobox level
+| name = Sunken Spruce
+| image = Sunken_Spruce.png
+| world = [[Pacifica]]
+| number = 3 of 7
+| type = tree
+| music = [[Soundtrack|Treetop Tumble]] (song 11)
+| animal = none
+| bonus = 2
+| previous = [[Stormy Seas]]
+| next = [[Cliffside Blast]]
+| internal = Sunken Spruce
+| record = 34
+}}
+
+'''Sunken Spruce''' is the third level of [[Pacifica]]. It is a tree level set in a partly flooded forest, and it plays ''Treetop Tumble''. The record sets the water and rope-grabbing flags, and the room has four vertical climbing ropes.
+
+== Layout ==
+The level mixes tree and water enemies: 29 [[Lurchin]]s, 24 [[Koco]]s (four of them red, three carrying a banana), five [[Bazza]] spawners and four [[Buzz]]es. It is also the last level with [[Minkey]]s, which throw acorns and cannot be beaten; three are placed.
+
+A room effect (<code>RoomFxSunkenSpruce_Init</code> <code>0x08086A8C</code>) runs in the level and its bonus rooms and draws bubbles. The second bonus room is a "find the coin" room with five Bazza spawners.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;4 <small>(classes 80, 81)</small>
+* [[Koco]] &times;20 <small>(class 133)</small>
+* [[Koco]] (red) &times;4 <small>(class 143)</small>
+* [[Lurchin]] &times;29 <small>(classes 146, 147)</small>
+* [[Bazza]] spawner &times;5 <small>(class 105)</small>
+* [[Minkey]] &times;3 <small>(class 107)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 4 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 6 placed.
+* [[Extra Life Balloon]]s: 1 green.
+* [[Banana]]s: 98 in the room's [[Banana layouts|banana layout]]; 5 [[Banana Bunch]]es (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Sunken Spruce</code> || 111 || collect the stars || 25 s || 70 || 90 || barrel (return marker 1) || 70 stars in the banana layout; water-level trigger &times;1; water
+|-
+| <code>BR2 Sunken Spruce</code> || 112 || find the coin || 20 s || &ndash; || 91 || barrel (return marker 2) || 4 bananas; [[Bazza]] spawner &times;5; water-level trigger &times;1; water
+|}
+
+== Version differences ==
+* '''US, EU and JP''': no placement differences were found.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the actor placements match retail, but the room has 110 terrain polygons against 104 in retail.
+* '''Names (EU)''': the European ROM names the level ''Epicéa planqué'' in French, ''Versunkene Fichte'' in German, ''Pulcritud hundida'' in Spanish and ''Abeti Inabissati'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 34 (US <code>0x086F835C</code>), internal name <code>Sunken Spruce</code>.
+* Record flags <code>0x10C</code>: level, water, rope grabbing. Level-status slot (+0x1C) 32; DK Coin bit (+0x28) 38; Bonus Coin bit (+0x2C) -1.
+* Song 11 (Treetop Tumble); background palette id 420; default sprite priority 2.
+* Placement list (type-6 resource 122): 100 entries. Object list (type-5 resource 121): 117 entries (104 terrain, 13 zone).
+
+== See also ==
+* [[Pacifica]]
+* [[Minkey]]
+* [[Bazza]]
+
+[[Category:Pacifica]] [[Category:Prototype]]

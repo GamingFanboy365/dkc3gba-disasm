@@ -1,0 +1,76 @@
+{{Infobox level
+| name = Barrel Drop Bounce
+| image = Barrel_Drop_Bounce.png
+| world = [[K3]]
+| number = 3 of 6
+| type = falls
+| music = [[Soundtrack|Waterfall]] (song 17)
+| animal = [[Parry]]
+| bonus = 2
+| previous = [[Tearaway Toboggan]]
+| next = [[Krack Shot Kroc]]
+| internal = Barrel Drop Bounce
+| record = 28
+}}
+
+'''Barrel Drop Bounce''' is the third level of [[K3]]. It is a waterfall level built around tumbling barrels: columns of falling barrel platforms carry the Kongs up and down the falls. [[Parry]] can be picked up from a crate and taken to the No Animal sign further on. The level table gives it song 17, which the Music Player lists as ''Waterfall''; the track has also been reported under the SNES title ''Cascade Capers''.
+
+== Falling barrels and planes ==
+The room places 19 drop-barrel spawners (class 170, <code>DropBarrelSpawner_Init</code> <code>0x08075FAC</code>). Each one is a column that keeps releasing falling barrel platforms (class 171) for the Kongs to stand on. The record also sets the barrel-plane flag (0x400): 15 of the room's terrain polygons are on the back plane, and eight map-data entries mark where the Kongs swap between the planes. A barrel-ride room effect (<code>RoomFxBarrelRide_Init</code> <code>0x08083354</code>) runs here as well.
+
+The enemies are mostly [[Krimp]]s (8), [[Bristles]] (4) and [[Buzz]]es (5). The single [[Booty Bird]] carries the G [[KONG letters|KONG letter]], so Parry, who beats Booty Birds by touch, is useful here. Bringing Parry to his No Animal sign gives a green [[Extra Life Balloon]].
+
+== Enemies and objects ==
+The KONG letter G is not placed on its own; it drops from the Booty Bird.
+
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;5 <small>(classes 77, 79)</small>
+* [[Booty Bird]] &times;1 <small>(class 125)</small>
+* [[Krimp]] &times;8 <small>(classes 72, 73)</small>
+* [[Bristles]] &times;4 <small>(classes 74, 75)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 2 auto-fire (class 33), 4 arrow (class 34), 1 manual (class 32).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 2 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+* 2 loose [[Barrel]]s (class 20).
+
+== Items ==
+* [[KONG letters]]: K, O, N are placed directly; the G is carried by a [[Booty Bird]] and dropped when it is hit.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 1 placed.
+* [[Banana]]s: 48 in the room's [[Banana layouts|banana layout]], plus 69 single bananas placed as actors (class 346).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Barrel Drop Bounce</code> || 101 || collect the green bananas || 35 s || 15 || 45 || barrel (return marker 1) || green-banana spawn point &times;8; drop-barrel column &times;2
+|-
+| <code>BR2 Barrel Drop Bounce</code> || 102 || find the coin || 20 s || &ndash; || 46 || barrel (return marker 2) || drop-barrel column &times;2
+|}
+
+== Version differences ==
+* '''US, EU and JP''': identical placements.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': two arrow barrels near x 235 are missing from the main room, and the drop-barrel columns in the first bonus room sit slightly differently.
+* '''Debug log (US)''': the leftover debug-print buffer in the US ROM contains the line "NEW BACKGROUND :28 Barrel Drop Bounce", logged while this level's two background layers were loaded.
+* '''Names (EU)''': the European ROM names the level ''Saut de tonneau'' in French, ''Freiflug-Fässer'' in German, ''Saltos y barriles'' in Spanish and ''Balzi, Rimbalzi e Barili'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 28 (US <code>0x086F7FB4</code>), internal name <code>Barrel Drop Bounce</code>.
+* Record flags <code>0x404</code>: level, barrel-plane level. Level-status slot (+0x1C) 26; DK Coin bit (+0x28) 22; Bonus Coin bit (+0x2C) -1.
+* Song 17 (Waterfall); background palette id 396; default sprite priority 1.
+* Placement list (type-6 resource 143): 134 entries. Object list (type-5 resource 142): 74 entries (43 terrain, 31 zone).
+* Drop-barrel columns: class 170 spawners releasing class 171 platforms.
+
+== See also ==
+* [[K3]]
+* [[Parry]]
+* [[Booty Bird]]
+* [[Map data]]
+
+[[Category:K3]] [[Category:Prototype]]

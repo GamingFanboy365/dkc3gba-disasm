@@ -1,0 +1,82 @@
+{{Infobox level
+| name = Surf's Up
+| image = Surf's_Up.png
+| world = [[Pacifica]]
+| number = 6 of 7
+| type = pipe (toboggan)
+| music = [[Soundtrack|Jangle Bells]] (song 21)
+| animal = none
+| bonus = 2
+| previous = [[Ripcurl Reef]]
+| next = [[Barbos's Barrier]]
+| internal = Surf's Up
+| record = 37
+}}
+
+'''Surf's Up''' is the sixth level of [[Pacifica]]. It is a pipe level in which the Kongs ride toboggans down slides inside the pipes, and it is best known for a US-only data problem with its [[KONG letters]]. It plays ''Jangle Bells''.
+
+== Toboggans in the pipes ==
+The record sets the toboggan-room and pipe flags. Three toboggans are placed on six slide zones, and four water-level triggers and seven pieces of drain-pipe decoration are also placed. [[Buzz]]es dominate the level with 63 placements. Eight [[Krumple]]s, seven [[Knik-Knak]]s and three [[Krimp]]s are also placed.
+
+The first bonus room's barrel starts hidden. That room uses the palette of [[Dingy Drain-Pipe]] and the second bonus room uses the palette of [[Demolition Drain-Pipe]]. The second bonus room also has a toboggan.
+
+== US data problem ==
+In the US version only the N KONG letter is placed in the level, so the K, O and G cannot be collected. The EU and JP versions place all four letters. They also add an auto-fire barrel at (525,&nbsp;170), early in the level. It has been reported that, without it, the US version lets the Kongs skip the first toboggan by throwing Dixie over it. The US data is the older of the two, as the prototype has the same layout.
+
+== Enemies and objects ==
+The table below is for the US version; see the version differences for the extra barrel in EU and JP.
+
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;63 <small>(classes 77, 79, 80, 81, 82)</small>
+* [[Knik-Knak]] &times;4 <small>(class 138)</small>
+* [[Knik-Knak]] (yellow) &times;3 <small>(class 141)</small>
+* [[Krimp]] &times;3 <small>(class 72)</small>
+* [[Krumple]] &times;8 <small>(classes 94, 95)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 5 auto-fire (class 33), 1 arrow (class 34), 1 manual (class 32).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 2 [[Steel Barrel]] spawners (class 187).
+
+== Items ==
+These are US counts. EU and JP also place the K, O and G and have 105 bananas in the layout.
+
+* [[KONG letters]]: N is placed directly.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 6 placed.
+* [[Banana]]s: 107 in the room's [[Banana layouts|banana layout]]; 1 [[Banana Bunch]] (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Surf's Up</code> || 117 || collect the stars || 30 s || 30 || 96 || barrel (return marker 1, starts hidden) || 30 stars in the banana layout; [[Koco]] &times;4; water-level trigger &times;1; water
+|-
+| <code>BR2 Surf's Up</code> || 118 || find the coin || 30 s || &ndash; || 97 || barrel (return marker 2) || [[Buzz]] &times;6; toboggan &times;1
+|}
+
+== Version differences ==
+* '''US vs EU/JP''': US places only the "N" [[KONG letters|KONG letter]]. EU and JP add the K at (1245,&nbsp;252), the O at (3574,&nbsp;175) and the G at (10619,&nbsp;205), plus one more auto-fire barrel at (525,&nbsp;170). The EU/JP banana layout has 105 bananas against 107 in US.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** like US, only the N is placed;
+** the record has flags <code>0x10004</code>, without the toboggan-room flag, and the room has no map data;
+** one auto-fire barrel and two Buzzes are slightly moved.
+* '''Names (EU)''': the European ROM names the level ''Balade dans les égouts'' in French, ''Surfer-Samba'' in German, ''Viva el surf'' in Spanish and ''Surf Banzai!'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 37 (US <code>0x086F8530</code>), internal name <code>Surf's Up</code>.
+* Record flags <code>0x10084</code>: level, toboggan room, pipe level. Level-status slot (+0x1C) 35; DK Coin bit (+0x28) 41; Bonus Coin bit (+0x2C) -1.
+* Song 21 (Jangle Bells); background palette id 425; default sprite priority 2.
+* Placement list (type-6 resource 135): 125 entries. Object list (type-5 resource 134): 119 entries (37 terrain, 82 zone).
+
+== See also ==
+* [[Pacifica]]
+* [[KONG letters]]
+* [[Regional differences]]
+* [[Tearaway Toboggan]]
+
+[[Category:Pacifica]] [[Category:Regional differences]] [[Category:Prototype]]

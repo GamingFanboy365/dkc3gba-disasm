@@ -1,0 +1,76 @@
+{{Infobox level
+| name = Floodlit Fish
+| image = Floodlit_Fish.png
+| world = [[Razor Ridge]]
+| number = 3 of 6
+| type = coral / cave (underwater)
+| music = [[Soundtrack|Water World]] (song 13)
+| animal = [[Enguarde]]
+| bonus = 2
+| previous = [[Kong-Fused Cliffs]]
+| next = [[Pot Hole Panic]]
+| internal = Floodlit Fish
+| record = 41
+}}
+
+'''Floodlit Fish''' is the third level of [[Razor Ridge]]. It is a dark underwater cave lit by [[Gleamin' Bream]]s: when [[Enguarde]] strikes one, it lights up the area around it for a while. It plays ''Water World''. The level ends in a separate exit room.
+
+== Light and darkness ==
+Ten Gleamin' Breams are placed (<code>GleaminBream_Init</code> <code>0x080653B0</code>). The darkness is a room effect (<code>RoomFxFloodlitFish_Init</code> <code>0x08084DE0</code>) that draws a disc of light 144 pixels wide on background layer 2 around the lit fish.
+
+Enguarde's animal barrel is near the start, and the return points of both bonus rooms also start the Kongs as Enguarde. Both bonus rooms keep the animal friend. His No Animal sign gives a [[Banana Bunch]]. The cave is full of [[Lurchin]]s (45) and [[Koco]]s (28). One red Koco carries the K [[KONG letters|KONG letter]] and another carries a [[Bear Coin]]. Thirteen harmless ambient fish are also placed.
+
+== Exit room ==
+There is no [[Koin]] or end flag in the main room. An exit warp (class 48) leads to a separate record, <code>Exit Floodlit Fish</code> (record 152), which holds the Koin with the [[DK Coin]], the end flag, an auto-fire barrel and a [[Steel Barrel]] spawner for the Koin.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Koco]] &times;26 <small>(classes 133, 134)</small>
+* [[Koco]] (red) &times;2 <small>(classes 142, 143)</small>
+* [[Lurchin]] &times;45 <small>(classes 146, 147)</small>
+* [[Gleamin' Bream]] &times;10 <small>(classes 144, 145)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+
+== Items ==
+* [[KONG letters]]: O, N, G are placed directly; the K is carried by a red [[Koco]] and dropped when it is hit.
+* [[DK Coin]]: the [[Koin]] is not in this room but in the exit room (see above).
+* [[Bear Coin]]s: 3 placed (plus one carried by a red [[Koco]]).
+* [[Banana]]s: 118 in the room's [[Banana layouts|banana layout]]; 4 [[Banana Bunch]]es (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Floodlit Fish</code> || 123 || collect the stars || 30 s || 90 || 56 || barrel (return marker 1) || 90 stars in the banana layout; water-level trigger &times;1; keeps the animal friend, water
+|-
+| <code>BR2 Floodlit Fish</code> || 124 || collect the stars || 20 s || 40 || 57 || barrel (return marker 2) || 40 stars in the banana layout; water-level trigger &times;1; keeps the animal friend, water
+|}
+
+== Version differences ==
+* '''EU and JP vs US''': in US a patrolling Gleamin' Bream (class 145) that has been hit comes back as the stationary kind; in EU and JP it returns to patrolling.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** the room is never darkened; it uses a fixed blend and full-brightness palettes, and hitting a Bream does not set off the light, so the level is always lit;
+** twelve Lurchins are 30-64 pixels higher;
+** the exit room has a single placed Steel Barrel instead of a spawner.
+* '''Names (EU)''': the European ROM names the level ''Poissons lumineux'' in French, ''Flutlicht-Fische'' in German, ''Pez iluminado'' in Spanish and ''Mare d'Ombre'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 41 (US <code>0x086F87A0</code>), internal name <code>Floodlit Fish</code>.
+* Record flags <code>0xC</code>: level, water. Level-status slot (+0x1C) 39; DK Coin bit (+0x28) 27; Bonus Coin bit (+0x2C) -1.
+* Song 13 (Water World); background palette id 403; default sprite priority 1.
+* Placement list (type-6 resource 49): 124 entries. Object list (type-5 resource 48): 38 entries (28 terrain, 10 zone).
+* Record +0x24 holds 1, as in the other underwater levels; nothing is known to read it.
+* Exit warp: class 48 (<code>ExitRoomWarp_HandleMessage</code> <code>0x080558D0</code>) to record 152.
+
+== See also ==
+* [[Gleamin' Bream]]
+* [[Enguarde]]
+* [[Razor Ridge]]
+
+[[Category:Razor Ridge]] [[Category:Regional differences]] [[Category:Prototype]]

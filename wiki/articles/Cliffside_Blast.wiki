@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Cliffside Blast
+| image = Cliffside_Blast.png
+| world = [[Pacifica]]
+| number = 4 of 7
+| type = cliff
+| music = [[Soundtrack|Rockface Rumble]] (song 22)
+| animal = none
+| bonus = 2
+| previous = [[Sunken Spruce]]
+| next = [[Ripcurl Reef]]
+| internal = Cliffside Blast
+| record = 35
+}}
+
+'''Cliffside Blast''' is the fourth level of [[Pacifica]]. It is a cliff level crossed mostly by [[Barrel Cannon]], with 32 cannons placed. It plays ''Rockface Rumble'' and borrows its look from [[Krevice Kreepers]]: it uses the same background palette (393) and background layers.
+
+== Barrels and enemies ==
+The cannons are 15 manually fired barrels, 14 auto-fire barrels and three arrow barrels. Seven climbing-rope zones are also placed. [[Buzz]]es (27) guard the barrel routes, with five [[Kopter]]s, four [[Re-Koil]]s and two [[Krimp]]s.
+
+Both bonus rooms have Kopters: two in the first, a stars room, and four in the second, a "find the coin" room.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;27 <small>(classes 77, 78, 79, 81)</small>
+* [[Krimp]] &times;2 <small>(class 73)</small>
+* [[Re-Koil]] &times;4 <small>(classes 111, 113)</small>
+* [[Kopter]] &times;5 <small>(classes 90, 92)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 14 auto-fire (class 33), 3 arrow (class 34), 15 manual (class 32).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 4 placed.
+* [[Banana]]s: 97 in the room's [[Banana layouts|banana layout]]; 5 [[Banana Bunch]]es (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Cliffside Blast</code> || 113 || collect the stars || 15 s || 22 || 92 || barrel (return marker 1) || 22 stars in the banana layout; [[Kopter]] &times;2
+|-
+| <code>BR2 Cliffside Blast</code> || 114 || find the coin || 10 s || &ndash; || 93 || barrel (return marker 2) || [[Kopter]] &times;4
+|}
+
+== Version differences ==
+* '''US, EU and JP''': no placement differences were found.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': one Buzz is placed 30 pixels lower. Otherwise the placements match.
+* '''Names (EU)''': the European ROM names the level ''Falaise explosive'' in French, ''Stürmische Klippen'' in German, ''Explosión en la colina'' in Spanish and ''Esplosioni Collinari'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 35 (US <code>0x086F83F8</code>), internal name <code>Cliffside Blast</code>.
+* Record flags <code>0x104</code>: level, rope grabbing. Level-status slot (+0x1C) 33; DK Coin bit (+0x28) 39; Bonus Coin bit (+0x2C) -1.
+* Song 22 (Rockface Rumble); background palette id 393; default sprite priority 1.
+* Placement list (type-6 resource 43): 97 entries. Object list (type-5 resource 42): 34 entries (27 terrain, 7 zone).
+
+== See also ==
+* [[Pacifica]]
+* [[Barrel Cannon]]
+* [[Krevice Kreepers]]
+
+[[Category:Pacifica]] [[Category:Prototype]]

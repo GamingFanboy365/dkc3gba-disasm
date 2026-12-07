@@ -1,0 +1,43 @@
+{{Infobox level
+| name = Knautilus
+| image = Knautilus.png
+| world = [[Krematoa]]
+| number = boss
+| type = Knautilus (boss)
+| music = [[Soundtrack|Boss Boogie]] (song 8)
+| animal = none
+| bonus = none
+| previous = [[Rocket Rush]]
+| next = &ndash;
+| internal = Knautilus
+| record = 56
+}}
+
+'''Knautilus''' is the final boss level, the submarine in [[Krematoa]] where [[Dixie Kong]] and [[Kiddy Kong]] fight [[Baron K. Roolenstein]] for the second time. It plays ''Boss Boogie''. The room has its own tile set and a room effect of its own.
+
+== The fight ==
+The Baron fights from inside the submarine with a cannon turret, electricity and a conveyor. The cannon (class 261) fires fireballs, sends sparks along the floor and, after a round of shots, makes a machine in the ceiling drop small kegs (classes 264/265). Four caged electric orbs line the walls. The way to hurt him is to throw a [[Steel Barrel]] into the overhead vent, so that it drops onto him.
+
+Beating him on the Knautilus gives a [[Bear Coin]] (the SNES version gave a DK Coin), so the record has no DK Coin or Bonus Coin bit. The [[Banana Bird]]s only carry the Kongs to the Banana Queen once this fight has been won. Afterwards retail sets game flag 0x69 and, depending on progress, goes to the Banana Queen, to Wrinkly or to one of the HEROPAGE records. Krematoa's backgrounds no longer turn red when the Knautilus opens, as they did on the SNES.
+
+== Version differences ==
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** only seven actors are placed: there is no DK barrel and none of the arena pieces (classes 313-315), and the Baron starts in another place;
+** after the Baron is beaten, the prototype always goes to the Banana Queen room, and the escape event goes straight to the End Sequence without an iris wipe.
+* '''Names (EU)''': the European ROM names the level ''Knautilus'' in French, ''Knautilus'' in German, ''Nautilus'' in Spanish and ''Knautilus'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 56 (US <code>0x086F90C4</code>), internal name <code>Knautilus</code>.
+* Record flags <code>0x6</code>: boss, level. Level-status slot (+0x1C) 54; DK Coin bit (+0x28) -1; Bonus Coin bit (+0x2C) -1.
+* Song 8 (Boss Boogie); background palette id 418; default sprite priority 1.
+* Placement list (type-6 resource 140): 11 entries. Object list (type-5 resource 139): 7 entries (1 zone, 6 terrain).
+* Placements: K. Roolenstein (class 258), the cannon (261), four electric orbs (263), arena pieces 313-315 and a DK barrel.
+* K. Roolenstein script: 16-byte steps at <code>0x080E0FB8</code> (dialog 403/405). Room effect: <code>RoomFxKnautilus_Init</code> <code>0x0807FF28</code>.
+
+== See also ==
+* [[Baron K. Roolenstein]]
+* [[Krematoa]]
+* [[Kastle Kaos]]
+* [[Boomer Bear]]
+
+[[Category:Krematoa]] [[Category:Bosses]] [[Category:Prototype]]

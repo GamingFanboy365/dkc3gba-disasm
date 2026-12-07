@@ -1,0 +1,74 @@
+{{Infobox level
+| name = Krevice Kreepers
+| image = Krevice_Kreepers.png
+| world = [[K3]]
+| number = 1 of 6
+| type = cliff
+| music = [[Soundtrack|Rockface Rumble]] (song 22)
+| animal = none
+| bonus = 2
+| previous = &ndash;
+| next = [[Tearaway Toboggan]]
+| internal = Krevice Kreepers
+| record = 26
+}}
+
+'''Krevice Kreepers''' is the first level of [[K3]]. It is a cliff level built around ropes: the room's object list holds 71 horizontal hanging-rope zones and four vertical climbing-rope zones, and the level is crowded with [[Klasp]]s that travel along those ropes. [[Dixie Kong]] and [[Kiddy Kong]] cross it without an animal friend. The level plays ''Rockface Rumble'', the cliff theme it shares with [[Cliffside Blast]], [[Kong-Fused Cliffs]], [[Ropey Rumpus]] and [[Criss Kross Cliffs]].
+
+== Layout and mechanics ==
+The record sets the rope-grabbing flag (0x100), which lets the Kongs grab the hanging-rope zones. With 29 placements, the Klasp is by far the most common enemy here, which makes this the Klasp level of K3. A few [[Buzz]]es, two [[Sneek]]s and a single [[Knocka]] make up the rest.
+
+The level uses the same main tile set as Cliffside Blast, Kong-Fused Cliffs, Ropey Rumpus, Criss Kross Cliffs and [[Rocket Rush]], and Cliffside Blast even reuses its background palette (393) and background layers.
+
+== Enemies and objects ==
+The Klasps ride the hanging ropes, so most of the climbing is done around them.
+
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;3 <small>(class 77)</small>
+* [[Klasp]] &times;29 <small>(class 96)</small>
+* [[Knocka]] &times;1 <small>(class 161)</small>
+* [[Sneek]] &times;2 <small>(classes 87, 88)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 2 auto-fire (class 33), 5 arrow (class 34).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+* 1 loose [[Barrel]] (class 20).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 2 placed.
+* [[Extra Life Balloon]]s: 1 red.
+* [[Banana]]s: 113 in the room's [[Banana layouts|banana layout]]; 1 [[Banana Bunch]] (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1  Krevice Kreepers</code> || 97 || collect the stars || 25 s || 30 || 41 || barrel (return marker 1) || 30 stars in the banana layout; [[Klasp]] &times;1
+|-
+| <code>BR2 Krevice Kreepers</code> || 98 || find the coin || 20 s || &ndash; || 42 || barrel (return marker 2) || 6 bananas; [[Klasp]] &times;2
+|}
+
+== Version differences ==
+* '''US, EU and JP''': the placement and object lists are identical in all three retail versions.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the main room and both bonus rooms have the same placements as retail.
+* '''Names (EU)''': the European ROM names the level ''Kordes des krevasses'' in French, ''Felsen-Fest'' in German, ''Bichos de grietas'' in Spanish and ''Liane e Gincane'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 26 (US <code>0x086F7E7C</code>), internal name <code>Krevice Kreepers</code>.
+* Record flags <code>0x104</code>: level, rope grabbing. Level-status slot (+0x1C) 24; DK Coin bit (+0x28) 20; Bonus Coin bit (+0x2C) -1.
+* Song 22 (Rockface Rumble); background palette id 393; default sprite priority 1.
+* Placement list (type-6 resource 31): 65 entries. Object list (type-5 resource 30): 124 entries (37 terrain, 87 zone).
+
+== See also ==
+* [[K3]]
+* [[Klasp]]
+* [[Level table]]
+
+[[Category:K3]]

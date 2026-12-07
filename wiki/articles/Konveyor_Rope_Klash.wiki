@@ -1,0 +1,76 @@
+{{Infobox level
+| name = Konveyor Rope Klash
+| image = Konveyor_Rope_Klash.png
+| world = [[Kaos Kore]]
+| number = 1 of 6
+| type = jungle
+| music = [[Soundtrack|Jungle Jitter]] (song 23)
+| animal = none
+| bonus = 2
+| previous = &ndash;
+| next = [[Creepy Caverns]]
+| internal = Konveyor Rope Klash
+| record = 45
+}}
+
+'''Konveyor Rope Klash''' is the first level of [[Kaos Kore]]. It is a jungle level of moving ropes: the hanging ropes run like conveyor belts and carry the Kongs along. It plays ''Jungle Jitter''.
+
+== Moving ropes ==
+The room has 21 horizontal rope zones and 21 conveyor-rope controllers (class 54, <code>ConveyorRope_Init</code> <code>0x0803503C</code>). Each controller is an invisible box that sets the speed of one rope. The movement is also shown on screen: a VBlank routine (<code>RoomFxKonveyor_VBlank</code> <code>0x08085C70</code>) animates the background tiles of the ropes at the current rope speeds. The level shares this system with [[Koindozer Klamber]]. The record sets the rope-grabbing flag, and the room has 12 pit zones.
+
+The enemies are [[Buzz]]es (39), [[Bristles]] (7), [[Knocka]]s (6) and one [[Booty Bird]], which carries the N [[KONG letters|KONG letter]].
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;39 <small>(classes 77, 78, 81)</small>
+* [[Knocka]] &times;6 <small>(class 161)</small>
+* [[Booty Bird]] &times;1 <small>(class 125)</small>
+* [[Bristles]] &times;7 <small>(class 76)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+* 1 loose [[Barrel]] (class 20).
+
+== Items ==
+* [[KONG letters]]: K, O, G are placed directly; the N is carried by a [[Booty Bird]] and dropped when it is hit.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 1 placed.
+* [[Extra Life Balloon]]s: 1 green.
+* [[Banana]]s: 85 in the room's [[Banana layouts|banana layout]].
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Konveyor Rope Klash</code> || 129 || collect the stars || 15 s || 30 || 63 || barrel (return marker 1) || 30 stars in the banana layout; conveyor rope &times;1
+|-
+| <code>BR2 Konveyor Rope Klash</code> || 130 || collect the green bananas || 45 s || 30 || 64 || barrel (return marker 2) || green-banana spawn point &times;14; conveyor rope &times;2
+|}
+
+== Version differences ==
+* '''US, EU and JP''': no placement differences were found.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** a single placed [[Steel Barrel]] stands where retail has a steel-barrel spawner for the [[Koin]];
+** the second bonus room has nine green-banana spawn points against 14 in retail;
+** the conveyor tile animation does not exist yet;
+** it has been reported that the game crashes if a defeated Koin touches the Kongs. In the prototype's code, the defeated Koin never removes its solid platform box, which retail does; this is a likely cause.
+* '''Names (EU)''': the European ROM names the level ''Convoi en cordes'' in French, ''Strick-Trick'' in German, ''Choque de cuerdas'' in Spanish and ''Frastuono di Liane'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 45 (US <code>0x086F8A10</code>), internal name <code>Konveyor Rope Klash</code>.
+* Record flags <code>0x4104</code>: level, rope grabbing, rope-grid rounding (0x4000). Level-status slot (+0x1C) 43; DK Coin bit (+0x28) 30; Bonus Coin bit (+0x2C) -1.
+* Song 23 (Jungle Jitter); background palette id 407; default sprite priority 1.
+* Placement list (type-6 resource 70): 94 entries. Object list (type-5 resource 69): 79 entries (18 terrain, 61 zone).
+* Rope speed: <code>ConveyorRope_Update</code> writes placement +0x12 into the level state at +0x50, indexed by placement +0x10. The tile-animation set is <code>gKonveyorTileAnim</code> (<code>0x080D2230</code>).
+
+== See also ==
+* [[Kaos Kore]]
+* [[Koindozer Klamber]]
+* [[Tile animations]]
+
+[[Category:Kaos Kore]] [[Category:Prototype]]

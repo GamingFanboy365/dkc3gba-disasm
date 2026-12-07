@@ -1,0 +1,74 @@
+{{Infobox level
+| name = Ropey Rumpus
+| image = Ropey_Rumpus.png
+| world = [[Razor Ridge]]
+| number = 5 of 6
+| type = cliff
+| music = [[Soundtrack|Rockface Rumble]] (song 22)
+| animal = [[Parry]]
+| bonus = 2
+| previous = [[Pot Hole Panic]]
+| next = [[Kroctopus Krush]]
+| internal = Ropey Rumpus
+| record = 43
+}}
+
+'''Ropey Rumpus''' is the fifth level of [[Razor Ridge]]. It is a cliff level of hanging ropes (41 horizontal rope zones) with 55 [[Buzz]]es placed around them, more than in any other level of this world. [[Parry]] flies along with the Kongs. It plays ''Rockface Rumble''.
+
+== Parry and the hidden bonus room ==
+Parry comes from a crate. Touching a Buzz loses him, so keeping him to the end takes care. If he reaches his No Animal sign, the prize is a [[Bonus Barrel]], and that barrel is the only way into the level's second bonus room.
+
+A Bonus Barrel spawned as a prize has no placement data of its own. The game fills in its destination in code (<code>BonusBarrel_Init</code> <code>0x0801E39C</code>): in this room it leads to record 128, <code>BR2 Ropey Rumpus</code>, returning to marker 2. The same rule exists for [[Stampede Sprint]].
+
+The room also has a [[TNT Barrel]] and a breakable wall (class 53).
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;55 <small>(classes 77, 78, 79, 81)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 1 auto-fire (class 33), 7 arrow (class 34).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+* 1 [[TNT Barrel]] (class 15).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 5 placed.
+* [[Extra Life Balloon]]s: 2 red.
+* [[Banana]]s: 137 in the room's [[Banana layouts|banana layout]]; 3 [[Banana Bunch]]es (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Ropey Rumpus</code> || 127 || find the coin || 15 s || &ndash; || 60 || barrel (return marker 1) || 9 bananas; [[Buzz]] &times;6
+|-
+| <code>BR2 Ropey Rumpus</code> || 128 || collect the green bananas || 40 s || 15 || 61 || see below || [[Buzz]] &times;2; green-banana spawn point &times;6
+|}
+
+The first bonus room is entered from an ordinary placed bonus barrel. The second (record 128) has no placed barrel leading to it in any version; it is reached only through Parry's No Animal sign, as described above.
+
+== Version differences ==
+* '''EU and JP vs US''': the object list of the main room differs (38 terrain polygons in EU/JP against 42 in US).
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the breakable wall is not placed. The prototype's bonus-barrel code has the same destination rule for the prize barrel.
+* '''Names (EU)''': the European ROM names the level ''Cordes confuses'' in French, ''Ropey Rumpus'' in German, ''Tímido jaleo'' in Spanish and ''Sul Filo della Liana'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 43 (US <code>0x086F88D8</code>), internal name <code>Ropey Rumpus</code>.
+* Record flags <code>0x104</code>: level, rope grabbing. Level-status slot (+0x1C) 41; DK Coin bit (+0x28) 29; Bonus Coin bit (+0x2C) -1.
+* Song 22 (Rockface Rumble); background palette id 405; default sprite priority 1.
+* Placement list (type-6 resource 33): 94 entries. Object list (type-5 resource 32): 91 entries (1 camera_lines, 42 terrain, 48 zone).
+* Breakable wall: class 53. Prize table: <code>NoAnimalSignPrize_SpawnItem</code> <code>0x080183FC</code> (prize 10 = bonus barrel).
+
+== See also ==
+* [[Parry]]
+* [[Bonus Barrel]]
+* [[Razor Ridge]]
+
+[[Category:Razor Ridge]] [[Category:Regional differences]] [[Category:Prototype]]

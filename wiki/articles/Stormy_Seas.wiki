@@ -1,0 +1,88 @@
+{{Infobox level
+| name = Stormy Seas
+| image = Stormy_Seas.png
+| world = [[Pacifica]]
+| number = 2 of 7
+| type = stilt
+| music = [[Soundtrack|Stilt Village]] (song 0)
+| animal = [[Enguarde]]
+| bonus = 2
+| previous = [[Dingy Drain-Pipe]]
+| next = [[Sunken Spruce]]
+| internal = Stormy Seas
+| record = 33
+}}
+
+'''Stormy Seas''' is the second level of [[Pacifica]]. It is a stilt-village level in a storm, with waves and thunder, and it is the only level with the [[Kracka]], an enemy that is new in the Game Boy Advance version. It plays ''Stilt Village''.
+
+== The storm ==
+A room effect (<code>RoomFxStormySeas_Init</code> <code>0x08081A58</code>) runs in the level and its bonus rooms. It animates the waves, plays thunder sounds at random and can raise a big wave on request.
+
+The record sets the water and rope-grabbing flags, and the room has ten horizontal rope zones. Four water-level triggers are placed. The record and its bonus rooms use sprite priority 3 instead of the usual 1.
+
+== Enemies ==
+Ten Krackas are placed (<code>Kracka_Init</code> <code>0x080682B4</code>). A Kracka is a [[Knocka]] hidden in a [[TNT Barrel]]: it looks like a barrel until the Kongs get close, and when broken it leaves a TNT barrel behind. The other enemies are [[Sneek]]s (8), [[Koco]]s (27), [[Re-Koil]]s (5), [[Buzz]]es (6), two Knockas, two [[Lurchin]]s, a [[Klasp]] and a [[Bazza]] spawner. One red Koco carries the N [[KONG letters|KONG letter]].
+
+[[Enguarde]] is in a crate, and his No Animal sign gives a [[Bear Coin]]. A breakable plank (class 51) is also placed.
+
+The first bonus room has a friendly [[Nibbla]] that follows the Kongs (class 183).
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;6 <small>(classes 80, 81)</small>
+* [[Klasp]] &times;1 <small>(class 96)</small>
+* [[Knocka]] &times;2 <small>(class 161)</small>
+* [[Sneek]] &times;8 <small>(class 87)</small>
+* [[Re-Koil]] &times;5 <small>(class 113)</small>
+* [[Koco]] &times;26 <small>(classes 132, 133, 134)</small>
+* [[Koco]] (red) &times;1 <small>(class 142)</small>
+* [[Lurchin]] &times;2 <small>(class 147)</small>
+* [[Bazza]] spawner &times;1 <small>(class 105)</small>
+* [[Kracka]] &times;10 <small>(class 162)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 2 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: K, O, G are placed directly; the N is carried by a red [[Koco]] and dropped when it is hit.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 8 placed (plus one from the No Animal sign for Enguarde).
+* [[Extra Life Balloon]]s: 2 red.
+* [[Banana]]s: 72 in the room's [[Banana layouts|banana layout]]; 4 [[Banana Bunch]]es (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Stormy Seas</code> || 109 || collect the green bananas || 60 s || 20 || 88 || barrel (return marker 1) || [[Klasp]] &times;1; [[Nibbla]] (follows the Kongs) &times;1; green-banana spawn point &times;8; water-level trigger &times;1; water
+|-
+| <code>BR2 Stormy Seas</code> || 110 || find the coin || 10 s || &ndash; || 89 || barrel (return marker 2) || [[Buzz]] &times;3; [[Klasp]] &times;2; water-level trigger &times;1; water
+|}
+
+== Version differences ==
+* '''EU and JP vs US''': the Bazza spawner is in a different place, and the main room's object list has 65 terrain polygons against 57 in US.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** one water-level trigger differs, and the room has 71 terrain polygons;
+** the first bonus room has no Nibbla;
+** the second bonus room has no water-level trigger, and its [[Bonus Coin]] is in another place.
+* '''Names (EU)''': the European ROM names the level ''Mers houleuses'' in French, ''Wirbelnde Wellen'' in German, ''Mares bravos'' in Spanish and ''Onde Selvagge'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 33 (US <code>0x086F82C0</code>), internal name <code>Stormy Seas</code>.
+* Record flags <code>0x10C</code>: level, water, rope grabbing. Level-status slot (+0x1C) 31; DK Coin bit (+0x28) 37; Bonus Coin bit (+0x2C) -1.
+* Song 0 (Stilt Village); background palette id 419; default sprite priority 3.
+* Placement list (type-6 resource 10): 99 entries. Object list (type-5 resource 9): 83 entries (57 terrain, 26 zone).
+* Kracka is class 162; it shares its update and destroy code with the Knocka (class 161).
+* <code>RoomFxStormySeas_RequestBigWave</code> <code>0x08081BE4</code> sets the big-wave request. The only code found that calls it belongs to class 316, which no room places [tentative].
+
+== See also ==
+* [[Kracka]]
+* [[Pacifica]]
+* [[Knocka]]
+
+[[Category:Pacifica]] [[Category:Regional differences]] [[Category:Prototype]]

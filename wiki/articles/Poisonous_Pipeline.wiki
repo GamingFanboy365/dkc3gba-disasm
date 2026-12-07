@@ -1,0 +1,78 @@
+{{Infobox level
+| name = Poisonous Pipeline
+| image = Poisonous_Pipeline.png
+| world = [[Kaos Kore]]
+| number = 5 of 6
+| type = pipe
+| music = [[Soundtrack|Pokey Pipes]] (song 19)
+| animal = [[Enguarde]]
+| bonus = 2
+| previous = [[Koindozer Klamber]]
+| next = [[Kastle Kaos]]
+| internal = Poisonous Pipeline
+| record = 49
+}}
+
+'''Poisonous Pipeline''' is the fifth level of [[Kaos Kore]]. It is a pipe level filled with polluted water, swum mostly as [[Enguarde]]. It plays ''Pokey Pipes''. It is also the level that crashes the prototype (2005-05-06) as soon as it is loaded.
+
+== Layout ==
+The record sets the water and pipe flags. Seven water-surface strips (class 201) are placed every 192 pixels along the water line at y 185 and drawn with a poison palette. The background wobbles in a sine wave through the same room effect as [[Low-G Labyrinth]] (<code>RoomFxLowG_Init</code> <code>0x08086470</code>).
+
+Enguarde's animal barrel is in the level, and the return point of the first bonus room also puts the Kongs back as Enguarde. His No Animal sign gives a red [[Extra Life Balloon]]. The water is crowded with 40 [[Koco]]s and 45 [[Lurchin]]s; this is the last level with Kocos, Lurchins and Enguarde. The first bonus room keeps Enguarde: it asks for nine Kocos to be beaten.
+
+== Prototype crash ==
+In the prototype (2005-05-06) the game crashes on entering the level. The cause is a stack overflow in the room loader.
+
+On every room entry the game builds a list of grid cells for each entry of the room's region list (<code>Room_BuildCellLists</code>). The routines that do this (<code>CellList_Query0</code> and the two related functions) collect the cells on the stack, in a buffer with space for 64 entries, and never check the size. Poisonous Pipeline's list has 121 entries. Seven of them, placeholders at the water-surface positions, are so wide that each covers 72 cells. They overrun the buffer and overwrite the saved return address with a pointer into work RAM, so the CPU jumps into data and crashes.
+
+Retail fixes it in two ways. The buffers grow to exactly 72 entries, and the seven entries are replaced by smaller ones for the class-201 water surface, with 111 bytes of the list changed in all. The repository includes a patch, <code>patches/proto_poisonous_pipeline_fix.ips</code>, that applies the larger buffer size to the prototype; with it the level loads without crashing, though a full playthrough has not been tested.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Krimp]] &times;1 <small>(class 73)</small>
+* [[Koco]] &times;40 <small>(classes 133, 134)</small>
+* [[Lurchin]] &times;45 <small>(classes 146, 147)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 2 placed.
+* [[Banana]]s: 111 in the room's [[Banana layouts|banana layout]]; 2 [[Banana Bunch]]es (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Poisonous Pipeline</code> || 137 || bash the baddies || 25 s || 9 || 71 || barrel (return marker 1) || [[Koco]] &times;9; animal barrel &times;1; water-level trigger &times;1; keeps the animal friend, water
+|-
+| <code>BR2 Poisonous Pipeline</code> || 138 || collect the stars || 25 s || 30 || 72 || barrel (return marker 2) || 30 stars in the banana layout; water-level trigger &times;1; water
+|}
+
+== Version differences ==
+* '''US, EU and JP''': no placement differences were found.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': crashes on load (see above). The seven placeholders use an art-less class that retail keeps but never places (retail class 240).
+* '''Names (EU)''': the European ROM names the level ''Pipeline toxique'' in French, ''Pillepalle-Pipeline'' in German, ''Tubería venenosa'' in Spanish and ''Condutture Velenose'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 49 (US <code>0x086F8C80</code>), internal name <code>Poisonous Pipeline</code>.
+* Record flags <code>0x1000C</code>: level, water, pipe level. Level-status slot (+0x1C) 47; DK Coin bit (+0x28) 34; Bonus Coin bit (+0x2C) -1.
+* Song 19 (Pokey Pipes); background palette id 411; default sprite priority 2.
+* Placement list (type-6 resource 127): 121 entries. Object list (type-5 resource 126): 83 entries (24 terrain, 59 zone).
+* Crash chain (prototype addresses): <code>Room_LoadType6</code> <code>0x08006624</code> &rarr; <code>Room_BuildCellLists</code> <code>0x08006398</code> &rarr; <code>CellList_Query0</code> <code>0x0800631C</code> (<code>sub sp,#0x104</code>, 64 slots) &rarr; <code>CollectGridCellsInBox</code> <code>0x08006280</code>. The faulting entries are <code>0800 00E9 xxxx 00B9</code> (shape 1); retail uses <code>1000 00C9</code> (shape 2, class 201) and <code>0x124</code>-byte buffers.
+* Water surface: class 201 (<code>WaterSurface_Init</code> <code>0x08075E18</code>), palette 0xCF.
+
+== See also ==
+* [[Prototype (2005-05-06)]]
+* [[Kaos Kore]]
+* [[Enguarde]]
+* [[Room object lists]]
+
+[[Category:Kaos Kore]] [[Category:Prototype]] [[Category:Unused content]]

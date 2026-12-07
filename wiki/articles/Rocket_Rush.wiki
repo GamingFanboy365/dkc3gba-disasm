@@ -1,0 +1,57 @@
+{{Infobox level
+| name = Rocket Rush
+| image = Rocket_Rush.png
+| world = [[Krematoa]]
+| number = 5 of 5
+| type = cliff
+| music = [[Soundtrack|Jangle Bells]] (song 21)
+| animal = none
+| bonus = none
+| previous = [[Swoopy Salvo]]
+| next = [[Knautilus]]
+| internal = Rocket Rush
+| record = 55
+}}
+
+'''Rocket Rush''' is the fifth normal level of [[Krematoa]]. The Kongs pilot a rocket barrel through a long vertical cave and must keep it fuelled on the way. It plays ''Jangle Bells''. It has no bonus rooms and no [[Star Barrel]]. As in every normal [[Krematoa]] level, [[Boomer Bear]] first has to blow up the boulder in front of it, which costs [[Bonus Coin]]s, and the level is one of the five places where a [[Cog]] for his machine is found.
+
+== The rocket ==
+The rocket (class 342, <code>0x08070A48</code>) starts on a launch pad (class 344) that moves along a path. Boarding it gives half a tank of fuel, and each of the eight fuel barrels (class 343) adds a quarter. Hitting the walls also costs fuel, and a wall hit with an empty tank makes the rocket explode. The gauge flashes when less than a quarter tank is left. A boost barrel (class 345) at the bottom launches the rocket upward; during the boost it can only be steered left and right.
+
+The only enemies are [[Buzz]]es (37). In this version touching a green or red Buzz damages the rocket, and its exhaust no longer beats red ones. Unlike the SNES version, the rocket does not explode from falling too fast; instead, running out of fuel while touching a wall costs a life.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;37 <small>(classes 77, 78, 81)</small>
+
+Barrels and helpers:
+* 2 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 3 placed.
+* [[Extra Life Balloon]]s: 1 green.
+* [[Banana]]s: 129 in the room's [[Banana layouts|banana layout]]; 1 [[Banana Bunch]] (class 49).
+* No [[Star Barrel]] is placed.
+
+== Version differences ==
+* '''US, EU and JP''': no placement differences were found.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the level has 119 bananas, no O [[KONG letters|KONG letter]], no green balloon and only seven fuel barrels.
+* '''Names (EU)''': the European ROM names the level ''Fusée déchaînée'' in French, ''Raketen-Rausch'' in German, ''Alboroto de cohetes'' in Spanish and ''Missili in Picchiata'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 55 (US <code>0x086F9028</code>), internal name <code>Rocket Rush</code>.
+* Record flags <code>0x4</code>: level. Level-status slot (+0x1C) 53; DK Coin bit (+0x28) 45; Bonus Coin bit (+0x2C) -1.
+* Song 21 (Jangle Bells); background palette id 417; default sprite priority 2.
+* Placement list (type-6 resource 35): 65 entries. Object list (type-5 resource 34): 48 entries (29 zone, 19 terrain).
+* <code>Cog_GetIndexForRoom</code> (<code>0x08034F30</code>) gives this level cog index 4.
+* Fuel is stored at rocket +0x228 (0x10000 = full); the gauge value is at +0x22C.
+
+== See also ==
+* [[Krematoa]]
+* [[Buzz]]
+* [[Changes from the SNES version]]
+
+[[Category:Krematoa]] [[Category:Prototype]]

@@ -1,0 +1,75 @@
+{{Infobox level
+| name = Dingy Drain-Pipe
+| image = Dingy_Drain-Pipe.png
+| world = [[Pacifica]]
+| number = 1 of 7
+| type = pipe
+| music = [[Soundtrack|Pokey Pipes]] (song 19)
+| animal = [[Enguarde]]
+| bonus = 2
+| previous = &ndash;
+| next = [[Stormy Seas]]
+| internal = Dingy Drainpipe
+| record = 32
+}}
+
+'''Dingy Drain-Pipe''' is the first level of [[Pacifica]], the world added in the Game Boy Advance version. It is a flooded pipe level in which the water height changes as the Kongs move through it, and [[Enguarde]] can be found in a crate. It plays ''Pokey Pipes'', which it shares with [[Low-G Labyrinth]] and [[Poisonous Pipeline]]. The record's internal name is spelt <code>Dingy Drainpipe</code>.
+
+== Water and pipes ==
+The record sets the water and pipe flags. Six water-level triggers (class 36) are placed. Each one has no sprite; when the lead Kong passes it, it sets a new target height and speed for the water. A room effect (<code>RoomFxDingyDrainpipe_Init</code> <code>0x08084CE0</code>) runs here, in its bonus rooms and in the first bonus room of [[Surf's Up]]. Ten pieces of drain-pipe decoration are placed as actors.
+
+The level is busy with water enemies: 25 [[Lurchin]]s and 21 [[Koco]]s, plus 19 [[Bristles]], 7 [[Re-Koil]]s and 6 [[Buzz]]es on the dry parts. Enguarde's crate is placed in the level, and his No Animal sign gives a [[Bear Coin]]. With 156 bananas in its layout and eight [[Banana Bunch]]es, the level is rich in bananas.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;6 <small>(classes 79, 80, 81)</small>
+* [[Bristles]] &times;19 <small>(classes 74, 75)</small>
+* [[Re-Koil]] &times;7 <small>(classes 112, 113)</small>
+* [[Koco]] &times;21 <small>(classes 133, 134)</small>
+* [[Lurchin]] &times;25 <small>(classes 146, 147)</small>
+
+Barrels and helpers:
+* [[Barrel Cannon]]s: 1 auto-fire (class 33), 1 arrow (class 34).
+* 2 return barrels (class 21) at the bonus-room return points.
+* 4 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 10 placed (plus one from the No Animal sign for Enguarde).
+* [[Extra Life Balloon]]s: 1 red.
+* [[Banana]]s: 156 in the room's [[Banana layouts|banana layout]]; 8 [[Banana Bunch]]es (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR2 Dingy Drainpipe</code> || 107 || collect the stars || 15 s || 40 || 86 || barrel (return marker 1) || 40 stars in the banana layout; barrel cannon &times;4
+|-
+| <code>BR1 Dingy Drainpipe</code> || 108 || collect the stars || 25 s || 55 || 87 || barrel (return marker 2) || 55 stars in the banana layout; water-level trigger &times;2; water
+|}
+
+The record numbering is reversed here: the barrel met first (return marker 1) leads to record 107, which is named <code>BR2 Dingy Drainpipe</code>, while record 108 is named <code>BR1</code>. Room 107 has four manually fired barrel cannons; room 108 is under water and has two water-level triggers.
+
+== Version differences ==
+* '''EU and JP vs US''': four Kocos and the No Animal sign are in different positions.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the No Animal sign is 2 pixels off and the room has one camera zone fewer. All seven Pacifica records already exist in the prototype (2005-05-06), with the same record numbers, world-map nodes and names as retail, and each of its levels already has its rooms and placements.
+* '''Names (EU)''': the European ROM names the level ''Konduit pourri'' in French, ''Röhren-Rennen'' in German, ''Cañerías sucias'' in Spanish and ''Tubature Intasate'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 32 (US <code>0x086F8224</code>), internal name <code>Dingy Drainpipe</code>.
+* Record flags <code>0x1000C</code>: level, water, pipe level. Level-status slot (+0x1C) 30; DK Coin bit (+0x28) 36; Bonus Coin bit (+0x2C) -1.
+* Song 19 (Pokey Pipes); background palette id 422; default sprite priority 1.
+* Placement list (type-6 resource 134): 139 entries. Object list (type-5 resource 133): 82 entries (52 terrain, 30 zone).
+* Water-level trigger: class 36 (<code>WaterLevelTrigger_Init</code> <code>0x08075E58</code>); placement +8 is the water height, +0xA the speed, +0xC the mode.
+
+== See also ==
+* [[Pacifica]]
+* [[Enguarde]]
+* [[Low-G Labyrinth]]
+
+[[Category:Pacifica]] [[Category:Regional differences]] [[Category:Prototype]]

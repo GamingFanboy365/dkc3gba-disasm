@@ -1,0 +1,72 @@
+{{Infobox level
+| name = Ripcurl Reef
+| image = Ripcurl_Reef.png
+| world = [[Pacifica]]
+| number = 5 of 7
+| type = coral (underwater)
+| music = [[Soundtrack|Water World]] (song 13)
+| animal = none
+| bonus = 2
+| previous = [[Cliffside Blast]]
+| next = [[Surf's Up]]
+| internal = Ripcurl Reef
+| record = 36
+}}
+
+'''Ripcurl Reef''' is the fifth level of [[Pacifica]]. It is an underwater coral level in which water currents push the Kongs around, and it ends in a separate exit room. It plays ''Water World''. The Kongs swim it without [[Enguarde]].
+
+== Currents ==
+Thirteen water-current objects (class 56, <code>0x08076314</code>) are placed. They are found only in this level. Each one pushes the Kongs while they are inside its area. A room effect (<code>RoomFxRipcurlReef_Init</code> <code>0x080826CC</code>) animates the background tiles.
+
+The reef is lined with [[Lurchin]]s: 55 are placed, with 19 [[Koco]]s, four [[Bazza]] spawners and 12 harmless ambient fish. It is also reported to be the last level with Bazza and [[Bounty Bass]].
+
+== Exit room ==
+There is no [[Koin]] or end flag in the main room. An exit warp (class 48) leads to the record <code>Exit Ripcurl Reef</code> (record 228). That room holds the Koin with the [[DK Coin]], the end flag, a Lurchin, a [[Steel Barrel]] spawner and a water-level trigger. It plays ''Cavern Caprice'' (song 20) instead of the level's theme and uses the tile set of [[Pot Hole Panic]].
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Koco]] &times;19 <small>(classes 133, 134)</small>
+* [[Lurchin]] &times;55 <small>(classes 146, 147)</small>
+* [[Bazza]] spawner &times;4 <small>(class 105)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 4 DK barrels (classes 18/19) holding the partner Kong.
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: the [[Koin]] is in the exit room (see above), not in the main room.
+* [[Bear Coin]]s: 2 placed.
+* [[Banana]]s: 81 in the room's [[Banana layouts|banana layout]].
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Ripcurl Reef</code> || 115 || collect the stars || 40 s || 25 || 94 || barrel (return marker 1) || 25 stars in the banana layout; [[Lurchin]] &times;9; water-level trigger &times;1; water
+|-
+| <code>BR2 Ripcurl Reef</code> || 116 || find the coin || 20 s || &ndash; || 95 || barrel (return marker 2) || 7 bananas; [[Koco]] (red) &times;6; water-level trigger &times;1; water
+|}
+
+== Version differences ==
+* '''EU and JP vs US''': the object list differs.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the placements are identical; the room has one more terrain polygon.
+* '''Names (EU)''': the European ROM names the level ''Lame de fond'' in French, ''Radau-Riff'' in German, ''Arrecife para surf'' in Spanish and ''Mare in Poppa'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 36 (US <code>0x086F8494</code>), internal name <code>Ripcurl Reef</code>.
+* Record flags <code>0xC</code>: level, water. Level-status slot (+0x1C) 34; DK Coin bit (+0x28) 40; Bonus Coin bit (+0x2C) -1.
+* Song 13 (Water World); background palette id 421; default sprite priority 1.
+* Placement list (type-6 resource 57): 126 entries. Object list (type-5 resource 56): 24 entries (22 terrain, 2 zone).
+* Water current: class 56; it pushes the Kongs through <code>PlayerKongs_SetPushVelocity</code>.
+* Record +0x24 holds 1 here and in the exit room, as in the other underwater levels; nothing is known to read it.
+
+== See also ==
+* [[Pacifica]]
+* [[Lurchin]]
+* [[Tile animations]]
+
+[[Category:Pacifica]] [[Category:Regional differences]] [[Category:Prototype]]

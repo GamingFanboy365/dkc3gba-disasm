@@ -1,0 +1,66 @@
+{{Infobox level
+| name = Lemguin Lunge
+| image = Lemguin_Lunge.png
+| world = [[K3]]
+| number = 5 of 6
+| type = snow
+| music = [[Soundtrack|Frosty Frolics]] (song 5)
+| animal = none
+| bonus = 2
+| previous = [[Krack Shot Kroc]]
+| next = [[Bleak's House]]
+| internal = Lemguin Lunge
+| record = 30
+}}
+
+'''Lemguin Lunge''' is the fifth level of [[K3]]. It is a snow level whose hazard is the endless stream of [[Lemguin]]s sliding down the slopes. Lemguins are not placed one by one: eight spawners (class 148) release them at an interval set in each placement. A Lemguin's beak stops the Kongs' roll attacks. The level plays ''Frosty Frolics'', which it shares with [[Skidda's Row]].
+
+== Layout ==
+The record sets the icy-ground and snow-spray flags, and the room has 13 pit zones and eight snow-effect triggers. Besides the Lemguins, only five [[Skidda]]s and one [[Buzz]] are placed. The level is sparse in other ways too: it has only 21 bananas in its layout and no [[Bear Coin]]s. Both bonus rooms also have a Lemguin spawner.
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;1 <small>(class 77)</small>
+* [[Skidda]] &times;5 <small>(class 86)</small>
+* [[Lemguin]] spawner &times;8 <small>(class 148)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 3 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 1 [[Steel Barrel]] spawner (class 187).
+
+== Items ==
+* [[KONG letters]]: all four are placed in the level.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Banana]]s: 21 in the room's [[Banana layouts|banana layout]].
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Lemguin Lunge</code> || 105 || find the coin || 15 s || &ndash; || 49 || barrel (return marker 1) || [[Lemguin]] spawner &times;1
+|-
+| <code>BR2 Lemguin Lunge</code> || 106 || collect the stars || 20 s || 30 || 50 || barrel (return marker 2) || 30 stars in the banana layout; [[Lemguin]] spawner &times;1
+|}
+
+== Version differences ==
+* '''EU and JP vs US''': the object list of the second bonus room differs (same number of entries).
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': same placements as retail.
+* '''Names (EU)''': the European ROM names the level ''Attaque de Lemguin'' in French, ''Lemguins Frost-Flitzer'' in German, ''Embestida Lemguin'' in Spanish and ''Pista Nera di Lemguin'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 30 (US <code>0x086F80EC</code>), internal name <code>Lemguin Lunge</code>.
+* Record flags <code>0x20044</code>: level, icy ground, snow spray. Level-status slot (+0x1C) 28; DK Coin bit (+0x28) 24; Bonus Coin bit (+0x2C) -1.
+* Song 5 (Frosty Frolics); background palette id 398; default sprite priority 1.
+* Placement list (type-6 resource 101): 40 entries. Object list (type-5 resource 100): 54 entries (18 terrain, 36 zone).
+* Lemguin spawner: class 148; the spawn interval comes from placement +0xE.
+
+== See also ==
+* [[K3]]
+* [[Lemguin]]
+* [[Skidda]]
+
+[[Category:K3]] [[Category:Regional differences]]

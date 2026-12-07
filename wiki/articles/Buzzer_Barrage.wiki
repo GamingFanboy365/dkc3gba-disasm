@@ -1,0 +1,71 @@
+{{Infobox level
+| name = Buzzer Barrage
+| image = Buzzer_Barrage.png
+| world = [[Razor Ridge]]
+| number = 1 of 6
+| type = cave
+| music = [[Soundtrack|Cavern Caprice]] (song 20)
+| animal = [[Quawks]]
+| bonus = 2
+| previous = &ndash;
+| next = [[Kong-Fused Cliffs]]
+| internal = Buzzer Barrage
+| record = 39
+}}
+
+'''Buzzer Barrage''' is the first level of [[Razor Ridge]]. It is a cave level flown with [[Quawks]], the purple parrot who cannot spit eggs but carries a barrel instead. The air is full of [[Buzz]]es (37 placements) and [[Kopter]]s (32), and it is the first level with Kopters, which cannot be beaten. It plays ''Cavern Caprice''.
+
+== Flying with Quawks ==
+An animal barrel near the start turns the Kongs into Quawks, and the return point of the first bonus room also puts the Kongs back as Quawks. Since Quawks has no eggs, the level supplies barrels to carry and throw: eight [[Barrel]] spawners (class 186) and four [[Steel Barrel]] spawners (class 187) keep refilling them. Quawks' No Animal sign at the end gives a [[Bear Coin]].
+
+Four of the Kopters fly along paths. The room's map data holds 46 entries, which include those path points. Three [[Booty Bird]]s carry items: one has a Bear Coin and the other two hold the K and O [[KONG letters]], so the only placed letters are N and G. The first bonus room keeps Quawks with the Kongs (record flag 0x20).
+
+== Enemies and objects ==
+Enemies placed in the main room (counts are placements; spawners create more):
+* [[Buzz]] &times;37 <small>(classes 77, 78, 81)</small>
+* [[Booty Bird]] &times;3 <small>(classes 125, 126)</small>
+* [[Kopter]] &times;32 <small>(classes 90, 91)</small>
+
+Barrels and helpers:
+* 2 return barrels (class 21) at the bonus-room return points.
+* 4 DK barrels (classes 18/19) holding the partner Kong.
+* Respawning barrel spawners: 8 [[Barrel]] spawners (class 186), 4 [[Steel Barrel]] spawners (class 187).
+* 1 loose [[Barrel]] (class 20).
+
+== Items ==
+* [[KONG letters]]: N, G are placed directly; the K is carried by a [[Booty Bird]] and dropped when it is hit; the O is carried by a [[Booty Bird]] and dropped when it is hit.
+* [[DK Coin]]: held by a [[Koin]] (class 115), with a [[Steel Barrel]] spawner (class 187) placed for it.
+* [[Bear Coin]]s: 6 placed (plus one carried by a [[Booty Bird]], one from the No Animal sign for Quawks).
+* [[Banana]]s: 178 in the room's [[Banana layouts|banana layout]]; 5 [[Banana Bunch]]es (class 49).
+* [[Star Barrel]]s: 1.
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]]. Their goal, time limit and target come from the bonus-room records (+0x40 type, +0x44 seconds, +0x48 count).
+
+{| class="wikitable"
+! Record name !! Record !! Type !! Time !! Target !! Bonus Coin bit !! Entered by !! Contents (placements)
+|-
+| <code>BR1 Buzzer Barrage</code> || 119 || bash the baddies || 55 s || 7 || 52 || barrel (return marker 1) || [[Buzz]] &times;7; barrel spawner &times;1; keeps the animal friend
+|-
+| <code>BR2 Buzzer Barrage</code> || 120 || collect the stars || 30 s || 40 || 53 || barrel (return marker 2) || 40 stars in the banana layout; [[Kopter]] &times;1
+|}
+
+== Version differences ==
+* '''US, EU and JP''': identical.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the placements match retail.
+* '''Names (EU)''': the European ROM names the level ''Barrage des Buzz'' in French, ''Summendes Sperrfeuer'' in German, ''Cortina de fuego'' in Spanish and ''Rimessa di Penne'' in Italian. The EU English name matches the US one.
+
+== Technical details ==
+* Level-table record 39 (US <code>0x086F8668</code>), internal name <code>Buzzer Barrage</code>.
+* Record flags <code>0x4</code>: level. Level-status slot (+0x1C) 37; DK Coin bit (+0x28) 25; Bonus Coin bit (+0x2C) -1.
+* Song 20 (Cavern Caprice); background palette id 401; default sprite priority 0.
+* Placement list (type-6 resource 13): 114 entries. Object list (type-5 resource 12): 87 entries (5 camera_lines, 46 zone, 36 terrain).
+* Default sprite priority 0, used by the cave levels Buzzer Barrage, Creepy Caverns and Tyrant Twin Tussle.
+* Kopters on paths use class 91 (path start in placement +0xA).
+
+== See also ==
+* [[Razor Ridge]]
+* [[Quawks]]
+* [[Kopter]]
+
+[[Category:Razor Ridge]]
