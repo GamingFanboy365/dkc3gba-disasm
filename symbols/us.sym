@@ -5482,9 +5482,136 @@
 0808587A RoomFx_Init_L587A               ; local. inside RoomFx_Init (reached by a long bl used as a jump, or not a function start)
 080A0326 HutFunky_Update_L0326           ; local. inside HutFunky_Update (reached by a long bl used as a jump, or not a function start)
 080AD224 Bananas_InitForRoom_LD224       ; local. inside Bananas_InitForRoom (reached by a long bl used as a jump, or not a function start)
-080C01FA Snd_SeekToSection_L01FA         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
-080C03D0 Snd_SeekToSection_L03D0         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
 080DF510 Lfsr33Step_FromThumb_LF510      ; local. inside Lfsr33Step_FromThumb (reached by a long bl used as a jump, or not a function start)
 08034598 UnusedDkCoin_Init               ; class 70 (DK Coin art, bank 107; never placed or spawned): empty bx lr stub, missed by generator
 0803459C UnusedDkCoin_Update             ; class 70: empty bx lr stub, missed by generator
 080345A0 UnusedDkCoin_Destroy            ; class 70: empty bx lr stub, missed by generator
+08002144 UnusedArmMath_Install           ; unreferenced, missed by generator. copies four ARM blocks to IWRAM with Bios_CpuSet (fill 0x03000D60, copy 0x03000D10, sqrt 0x030008C0, arctan+divide 0x030009A0) and stores their RAM addresses in 0x03000990/0x03000DB8/0x03000998/0x0300099C, UDiv in 0x03000994, SDiv in 0x03000DBC; nothing reads those pointers
+08002200 UnusedArm_CopyWords             ; arm. unreferenced, missed by generator. (src, dst, bytes): ldm/stm copy in 64/16/4-byte steps; copied to IWRAM 0x03000D10 by UnusedArmMath_Install
+08002250 UnusedArm_FillWords             ; arm. unreferenced, missed by generator. (value, dst, bytes): stm fill in 64/16/4-byte steps; copied to IWRAM 0x03000D60
+080022B0 UnusedArm_Sqrt                  ; arm. unreferenced, missed by generator. integer square root (bit-by-bit); copied to IWRAM 0x030008C0
+08002380 UnusedArm_ArcTan2               ; arm. unreferenced, missed by generator. (x, y) -> 16-bit angle: octant reduction, ratio via UnusedArm_UDiv, lookup in gUnusedArcTanTable; copied to IWRAM 0x030009A0
+080024D0 UnusedArm_UDiv                  ; arm. unreferenced, missed by generator. (num, den) -> unsigned quotient, unrolled shift-subtract
+080026A0 UnusedArm_SDiv                  ; arm. unreferenced, missed by generator. (num, den) -> signed quotient via UnusedArm_UDiv
+080026E4 gUnusedArcTanTable              ; data. u16[257] atan(i/256) for i = 0..256, 0..0x2000 (one eighth of a 0x10000 turn); used only by UnusedArm_ArcTan2; 2 bytes padding follow
+080052B8 Vec2_Add                        ; unreferenced, missed by generator. (a, b, out): out = a + b, s32 x/y (24.8)
+080052D0 Vec3_Copy                       ; unreferenced, missed by generator. (src, dst): copies x, y, z
+080052E0 Vec3_Clear                      ; unreferenced, missed by generator. (v): x = y = z = 0
+080052EC Vec2_Sub                        ; unreferenced, missed by generator. (a, b, out): out = a - b
+08005304 Vec2_Dot                        ; unreferenced, missed by generator. (a, b) -> (ax*bx + ay*by) >> 8
+0800531C Vec2_Cross                      ; unreferenced, missed by generator. (a, b) -> (ax*by - ay*bx) >> 8
+08005330 Vec3_CrossXZ                    ; unreferenced, missed by generator. (a, b, out): stores two cross-product components (x and z) into out[0], out[1] [tentative]
+0800535C Vec2_DivScalar                  ; unreferenced, missed by generator. (v, s, out): x and y divided by s via Divide
+08005390 Vec2_MulInt                     ; unreferenced, missed by generator. (v, n, out): x*n, y*n
+080053A0 Vec2_Scale                      ; unreferenced, missed by generator. (v, s, out): (x*s) >> 8, (y*s) >> 8
+080053B4 Vec2_CosAngle                   ; unreferenced, missed by generator. (a, b) -> dot / (|a| * |b|): cosine of the angle between two vectors
+080053E4 Vec3_Length                     ; unreferenced, missed by generator. (v) -> FixedSqrt(x*x + y*y + z*z)
+08005410 Vec3_Normalize                  ; unreferenced, missed by generator. (v, out): divides each component by Vec3_Length
+08005458 Vec3_MulInt                     ; unreferenced, missed by generator. (v, n, out): x*n, y*n, z*n
+08005474 Vec3_Add                        ; unreferenced, missed by generator. (a, b, out): out = a + b
+08005494 Mat3_MulVec3                    ; unreferenced, missed by generator. (v, out, m): out = 3x3 matrix (24.8) times v
+0800550C Vec3_RotateEuler                ; unreferenced, missed by generator. (v, out, a, b, c): builds a rotation matrix from three 8-bit angles with gSineTable (cos = index + 0x40) and applies it
+08005694 Angle8_Delta                    ; unreferenced, missed by generator. (a, b) -> (b - a) & 0xFF
+08061170 UnusedDixie_ValidateState       ; unreferenced, missed by generator. (actor): returns actor +0x5C if it is one of the 97 Dixie_State* routines, else Dixie_StateHangHandle (debug check)
+08061614 UnusedKiddy_ValidateState       ; unreferenced, missed by generator. (actor): same check against the 98 Kiddy_State* routines
+08079784 UnusedSaveMessage_Init          ; unreferenced, missed by generator. (msg, mode): BLDALPHA 0x1000, TextFrame_Create(16, 40, 224, 120) at +0x14
+080797B8 UnusedSaveMessage_Update        ; unreferenced, missed by generator. state machine (7-case jump table): fade in, text 0x30, sfx 0x7B, save by mode (1 SaveGame, 2 SaveGlobalData, 3 both; result 8 = failed), text 13 or 14, wait for A/B/Start, fade out; returns 1 when done. Older form of the save prompt
+08079934 UnusedSaveMessage_CenterText    ; unreferenced, missed by generator. centres the +8 text sprite at (120 - w/2, 80 - h/2)
+08079968 UnusedOptionMenu_StepScroll     ; unreferenced, missed by generator. moves scroll +0x2BC towards +0x2C0 by 4 px; returns 1 when there or when scrolling is off
+080799CC UnusedOptionMenu_MoveCursor     ; unreferenced, missed by generator. (menu, keys): Up/Down to the next selectable item with wrap, sfx 0x63, sets the scroll target
+08079ADC UnusedOptionMenu_AdjustValue    ; unreferenced, missed by generator. (menu, keys): Left/Right changes the focused value item, wrapping between min (+0x254) and max (+0x27C), sfx 0x75
+08079B84 UnusedOptionMenu_Reset          ; unreferenced, missed by generator. clears items, cursor and scroll; last drawn values = 0xFFFF
+08079C04 UnusedOptionMenu_SetTitleLine   ; unreferenced, missed by generator. (menu, textId, line, y, wave): title sprite via TextSprite_CreateFromLine
+08079C60 UnusedOptionMenu_SetTitleId     ; unreferenced, missed by generator. wrapper: title from a text id
+08079C78 UnusedOptionMenu_SetTitleRef    ; unreferenced, missed by generator. wrapper: title from a {s16 id, s16 line} pair
+08079C98 UnusedOptionMenu_TitleIdWave    ; unreferenced, missed by generator. wrapper: SetTitleId with the wave flag
+08079CB4 UnusedOptionMenu_TitleRefWave   ; unreferenced, missed by generator. wrapper: SetTitleRef with the wave flag
+08079CD4 UnusedOptionMenu_AddText        ; unreferenced, missed by generator. (menu, str, selectable, id): adds a text item (type 0), at most 10 items
+08079E10 UnusedOptionMenu_AddTextId      ; unreferenced, missed by generator. (menu, textId, selectable, id): copies the text into a buffer, then AddText
+08079E58 UnusedOptionMenu_AddTextAlias   ; unreferenced, missed by generator. plain wrapper around AddTextId [tentative]
+08079E64 UnusedOptionMenu_SetPairText    ; unreferenced, missed by generator. two-column item text: label centred on x 60, string centred on x 180
+08079F24 UnusedOptionMenu_AddPair        ; unreferenced, missed by generator. adds a two-column item (type 2)
+0807A010 UnusedOptionMenu_AddValue       ; unreferenced, missed by generator. (menu, textId, min, max, names, id): adds a value item (type 1); names = optional value-name list
+0807A17C UnusedOptionMenu_HasSelectable  ; unreferenced, missed by generator. returns 1 if any item is selectable
+0807A1B4 UnusedOptionMenu_Draw           ; unreferenced, missed by generator. positions item sprites, wave on the focused item, redraws changed values (IntToStr or name list), blinking scroll arrows
+0807A5E0 UnusedOptionMenu_Init           ; unreferenced, missed by generator. loads sprite bank 0x16 three times, sets blending and an HDMA table on BLDALPHA, then Reset
+0807A6FC UnusedOptionMenu_VBlank         ; unreferenced, missed by generator. HDma_FrameUpdate for the menu's HDMA table
+0807A724 UnusedOptionMenu_GetValue       ; unreferenced, missed by generator. (menu, id, *out) -> 1 if an item with that id exists
+0807A768 UnusedOptionMenu_SetValue       ; unreferenced, missed by generator. (menu, id, value): also stores value ^ 1 as last drawn to force a redraw
+0807A7C0 UnusedOptionMenu_SetItemFlags   ; unreferenced, missed by generator. (menu, id, flags): sets the per-item draw flags
+08086C70 RoomFxUnused_Init               ; unreferenced, missed by generator. room effect with state gRoomFxUnused 0x0300120C (0x18C bytes): HDMA on BG2HOFS, WaterWave, Bubbles, a draw sprite (RoomFxUnused_DrawBubbles), Motion with deceleration; BG2 wall that chases the tobogganing Kong [tentative]
+08086D24 RoomFxUnused_Frame              ; unreferenced, missed by generator. state 0 waits for Player_IsRidingToboggan; state 1 follows a type-1 MapData path ahead of the player and keeps three stacked foam-column sprites (bank 0x9D); state 2 = path end
+08087028 RoomFxUnused_UpdateBg2          ; unreferenced, missed by generator. hides BG2 or places it at the effect point depending on whether the point is on screen
+0808706C RoomFxUnused_HideBg2            ; unreferenced, missed by generator. fills the BG2 offset HDMA table with 0x100
+0808709C RoomFxUnused_PlaceBg2           ; unreferenced, missed by generator. offsets BG2 so it follows the effect point
+080ADDD4 SndArm_UpdateSfxEnvelopes       ; arm. missed by generator (called through the IWRAM copy 0x03002CF4 by Snd_ProcessSongRequest): envelope step for the sfx channels
+080ADDF0 SndArm_UpdateMusicEnvelopes     ; arm. missed by generator (IWRAM copy 0x03002D10): envelope step for the music channels 0x030014C0; channels in state 0x11/0x12 -> SndArm_StepEnvelope
+080ADE2C SndArm_StepEnvelope             ; arm. missed by generator. jumps on the envelope phase (+4) through gSndEnvPhaseTable
+080ADE40 gSndEnvPhaseTable               ; data. 7 x s32 offsets relative to 0x080ADE40 (phases 0-1 attack, 2-3 decay, 4 sustain, 5-6 release)
+080ADE5C SndArm_EnvAttack                ; arm. missed by generator. level +0x14 rises to 0x80000 at the instrument attack rate (gSndEnvRateTable; per-track override 0x030023F0)
+080ADEFC SndArm_EnvDecay                 ; arm. missed by generator. level falls to the sustain level (+0x1C) at the decay rate
+080ADFE8 SndArm_EnvSustain               ; arm. missed by generator. holds the level
+080ADFF8 SndArm_EnvRelease               ; arm. missed by generator. level falls at the release rate; below 0x1000 the channel stops (state 0x10)
+080AE084 SndArm_SongEvTempo              ; arm. missed by generator. song event 0: 3-byte microseconds-per-quarter -> SndArm_SetTempo
+080AE0AC SndArm_SetTempo                 ; arm. missed by generator (also called through the IWRAM copy 0x03002FCC): tempo -> 0x03003D2C, tick rate -> 0x03001390
+080AE0EC SndArm_SongEvWait8              ; arm. missed by generator. song event: 1-byte delta added to the track's 64-bit timer (0x030027D0)
+080AE148 SndArm_SongEvWait16             ; arm. missed by generator. song event: 2-byte delta
+080AE1AC SndArm_SongEvWait24             ; arm. missed by generator. song event: 3-byte delta
+080AE228 SndArm_SongEvNoteOn             ; arm. missed by generator. song event: (key, velocity); in mono mode (0x030014B0) reuses the track's channel; SndArm_StartChannel
+080AE314 SndArm_UpdateSong               ; arm. missed by generator (IWRAM copy 0x03003234, called by Snd_ProcessSongRequest): per track, subtract the tick rate and run due events (low nibble = event via gSndSongEventTable, high nibble = channel); all tracks ended -> current song -1
+080AE3E4 gSndSongEventTable              ; data. 13 x s32 offsets of the song event handlers, relative to the dispatch in SndArm_UpdateSong
+080AE4F8 SndArm_SongEvNoteOff            ; arm. missed by generator. song event: (key, velocity): matching playing channels -> state 0x12 (release)
+080AE550 SndArm_SongEvControl            ; arm. missed by generator. song event: controller: 1 vibrato depth 0x030012F0, 7 volume 0x03001380, 0x64 -> 0x030013F0, 0x66/0x67 loop start/jump (0x030012B0), 0x68 marker, 0x7E/0x7F mono on/off, 0x14-0x17 envelope overrides 0x030023F0
+080AE680 SndArm_SongEvProgram            ; arm. missed by generator. song event: program change via the song map 0x0300129C and instruments 0x03002A10 -> 0x03001470[track]; clears the envelope overrides
+080AE6C4 SndArm_SongEvSkip1              ; arm. missed by generator. song event: skips one data byte
+080AE6CC SndArm_SongEvPitchBend          ; arm. missed by generator. song event: pitch bend -> 0x03001420[track]
+080AE6E8 SndArm_SongEvEndTrack           ; arm. missed by generator. song event: end of track, counts ended tracks
+080AE6FC SndArm_SongEvNop                ; arm. missed by generator. song event: does nothing
+080AE700 SndArm_UDiv16                   ; arm. missed by generator. (num, den) -> r0 quotient, r1 remainder
+080AE798 SndArm_SDiv64                   ; arm. missed by generator. signed 64-bit (r0 high, r1 low) / r2; used by SndArm_SetTempo
+080AF074 Snd_UpdateVibratoPhases         ; missed by generator (called by Snd_ProcessSongRequest after its IWRAM calls): for each track with vibrato depth (0x030012F0) adds the instrument rate (+0x3C) to the phase, else clears the phase
+080AF6A4 gSndPitchTable                  ; data. u32[128] note step multipliers, entry 64 = 0x800000, x 2^(1/12) per entry; SndArm_CalcChannelStep points at entry 64
+080AF8A4 gSndEnvRateTable                ; data. u8[100] envelope rates indexed by an instrument time value 0-99
+080AF908 gSndVibratoTable                ; data. s32[257] one sine cycle (amplitude about 0x51EB8), interpolated by SndArm_CalcChannelStep
+080AFD0C gSndErrorStrings                ; data. 33 NUL-terminated sound driver error messages ('AUDIO ERROR, ...'); unreferenced (debug output compiled out); 2 bytes padding follow
+080B0850 gSnowTileAnim                   ; data. BgTileAnim set: 16 entries x 9 tiles x 8 frames (RoomFxSnow_Init, layer 1); 12 bytes padding follow
+080B9AE0 gWorldMapTileAnim               ; data. BgTileAnim set: 16 entries x 9 tiles x 16 frames (RoomFxWorldMap_Init, FunkyGame_InitBgTileAnims); 0x080C01FA-0x080C0464 inside it is currently decoded as code by mistake
+080CBF70 gUnusedTileAnim                 ; data. BgTileAnim set: 4 entries x 9 tiles x 16 frames; unreferenced
+080D08A0 gRipcurlReefTileAnim            ; data. BgTileAnim set: 6 entries x 4 tiles x 8 frames + 1 entry x 1 tile x 4 frames (RoomFxRipcurlReef_Init)
+080D2700 gBananaLayouts                  ; data. 144 banana layouts (Bananas_InitForRoom), 16-byte aligned: {u16 cells, u16 bananas, ptr cell[]}; cell = {s16 x0, x1, y0, y1, n} + n x {u8 dx, u8 dy, u16 index<<1|flag}
+080DCFE0 SwankyDashArm_DrawFloor         ; arm. missed by generator (copied to gSwankyDash +0xD8 by SwankyDash_LoadGraphics, called with CallViaR4): (table, distance, rotation, texture) draws the 240x160 mode-4 floor into the back page
+080DE1C4 __subdf3                        ; unreferenced, missed by generator. libgcc fp-bit double subtract (flip sign of b, _fpadd_parts)
+080DE1FC __muldf3                        ; unreferenced, missed by generator. libgcc fp-bit double multiply (_fpmul_parts inlined, product via __muldi3)
+080DE4A4 __divdf3                        ; unreferenced, missed by generator. libgcc fp-bit double divide
+080DE62C __fpcmp_parts_d                 ; unreferenced, missed by generator. compares two unpacked doubles -> -1/0/1
+080DE72C __cmpdf2                        ; unreferenced, missed by generator. double compare, no NaN test
+080DE758 __eqdf2                         ; unreferenced, missed by generator. NaN -> 1
+080DE7A4 __nedf2                         ; unreferenced, missed by generator. NaN -> 1
+080DE7F0 __gtdf2                         ; unreferenced, missed by generator. NaN -> -1
+080DE83C __gedf2                         ; unreferenced, missed by generator. NaN -> -1
+080DE888 __ltdf2                         ; unreferenced, missed by generator. NaN -> 1
+080DE8D4 __ledf2                         ; unreferenced, missed by generator. NaN -> 1
+080DEA10 __negdf2                        ; unreferenced, missed by generator. double negate
+080DEA38 __make_dp                       ; unreferenced, missed by generator. (class, sign, exp, frac) -> __pack_d
+080DEA60 __truncdfsf2                    ; unreferenced, missed by generator. double -> float via __make_fp
+080DEAA4 __pack_f                        ; unreferenced, missed by generator. fp-bit single precision pack
+080DEB5C __unpack_f                      ; unreferenced, missed by generator. fp-bit single precision unpack
+080DEBD8 _fpadd_parts_f                  ; unreferenced, missed by generator. single precision _fpadd_parts
+080DED54 __addsf3                        ; unreferenced, missed by generator. float add
+080DED80 __subsf3                        ; unreferenced, missed by generator. float subtract
+080DEDB4 __mulsf3                        ; unreferenced, missed by generator. float multiply (via __muldi3)
+080DEF18 __divsf3                        ; unreferenced, missed by generator. float divide
+080DF004 __fpcmp_parts_f                 ; unreferenced, missed by generator. compares two unpacked floats
+080DF0E8 __cmpsf2                        ; unreferenced, missed by generator. float compare
+080DF110 __eqsf2                         ; unreferenced, missed by generator. float ==
+080DF158 __nesf2                         ; unreferenced, missed by generator. float !=
+080DF1A0 __gtsf2                         ; unreferenced, missed by generator. float >
+080DF1E8 __gesf2                         ; unreferenced, missed by generator. float >=
+080DF230 __ltsf2                         ; unreferenced, missed by generator. float <
+080DF278 __lesf2                         ; unreferenced, missed by generator. float <=
+080DF2C0 __floatsisf                     ; unreferenced, missed by generator. int -> float
+080DF320 __fixsfsi                       ; unreferenced, missed by generator. float -> int
+080DF388 __negsf2                        ; unreferenced, missed by generator. float negate
+080DF3AC __make_fp                       ; missed by generator. used only by __truncdfsf2
+080DF3C4 __extendsfdf2                   ; unreferenced, missed by generator. float -> double
+080DF424 __muldi3                        ; missed by generator. 64-bit multiply (libgcc), used by __muldf3/__mulsf3 (both unreferenced)

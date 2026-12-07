@@ -5395,8 +5395,6 @@
 080B0B70 Snd_ResetTrackVolumes           ; 16 x 0x7F
 080B0B7E Snd_ResetTrackPans              ; 16 x 0x80 (centre)
 080B0C54 Snd_SeekToSection               ; tracks skip to the marker event whose value is gSongSection
-080C183A Snd_SeekToSection_L01FA         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
-080C1A10 Snd_SeekToSection_L03D0         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
 080D3870 gKonveyorTileAnim               ; data. BgTileAnim set (8 entries x 4 frames) registered on layer 3 for Konveyor Rope Klash / Koindozer Klamber
 080DEE58 GetFont                         ; (flags) -> descriptor; flag 0x2000 (JP text) picks font 4 (8x8) or 5 (8x16)
 080DEE8C TextCache_LoadForGameMode       ; (mode): loads the text groups a game mode needs (boss rooms load group 5 too)
@@ -5504,7 +5502,6 @@
 080B0AA0 Snd_ClearTrackWords             ; on song start: clears the first word of 16 per-track 8-byte records at 0x030012F0 (written by a sequence event) (same as US 0x080AF468) [tentative]
 080B0B20 Snd_ResetTrackOverrides         ; on song start: 16 per-track words at 0x030023F0 = -1 (bytes set by sequence events 0x14-0x17, reset on instrument change) (same as US 0x080AF4E8) [tentative]
 080B0B8C Snd_ClearTrackFlags             ; Snd_Init: clears the 16 per-track flag bytes at 0x030014B0 (set/cleared by two sequence events; checked when the sequencer picks a channel) (same as US 0x080AF554) [tentative]
-080C02FA Snd_SeekToSection_L02FA         ; local. not code: data after Snd_SeekToSection; false start from the odd data word 0x080C02FB
 080DFC7C _fpcmp_parts                    ; libgcc fp-bit (double): compares two unpacked numbers (NaN -> 1, infinities, zero, sign, exponent, fraction); no callers outside the compare functions
 080DFDF4 __eqdf2                         ; libgcc fp-bit [tentative which one: first of five same-shaped compare functions returning 1,-1,-1,1,1 on NaN, i.e. __cmpdf2/__eqdf2/__nedf2, then __gtdf2, __gedf2, __ltdf2, __ledf2 as raw bytes]; unused
 080E00F4 __pack_f                        ; libgcc fp-bit (single): packs an unpacked number into a float (NaN exponent 0xFF, quiet bit 0x100000); unused

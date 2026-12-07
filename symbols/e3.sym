@@ -4914,8 +4914,6 @@
 080A9554 Snd_ResetSfxChannels            ; prototype: 0x30 bytes/channel (retail 0x28)
 080A956C Snd_ResetTrackVolumes           ; 16 x 0x7F
 080A96C0 Snd_SeekToSection               ; tracks skip to the marker event whose value is gSongSection
-080BA2AA Snd_SeekToSection_L01FA         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
-080BA480 Snd_SeekToSection_L03D0         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
 080D73B8 GetFont                         ; (flags) -> font descriptor gFontTable[flags & 0xFF]
 080D73CC TextCache_LoadForGameMode       ; (mode): loads the text groups a game mode needs (boss rooms load group 5 too)
 080D7494 Bios_ArcTan2                    ; swi 0x0A

@@ -5398,8 +5398,6 @@
 080B06F0 Snd_ResetTrackVolumes           ; 16 x 0x7F
 080B06FE Snd_ResetTrackPans              ; 16 x 0x80 (centre)
 080B07D4 Snd_SeekToSection               ; tracks skip to the marker event whose value is gSongSection
-080C13BA Snd_SeekToSection_L01FA         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
-080C1590 Snd_SeekToSection_L03D0         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
 080D33F0 gKonveyorTileAnim               ; data. BgTileAnim set (8 entries x 4 frames) registered on layer 3 for Konveyor Rope Klash / Koindozer Klamber
 080DE9D8 GetFont                         ; (flags) -> font descriptor gFontTable[flags & 0xFF]
 080DE9EC TextCache_LoadForGameMode       ; (mode): loads the text groups a game mode needs (boss rooms load group 5 too)

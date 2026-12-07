@@ -229,11 +229,21 @@ class Disasm:
             if off < CODE_LIMIT:
                 entries.append((off, "a" if off in self.arm_syms else "t"))
                 self.funcs.add(off)
+        # a ROM data symbol inside the code area covers everything up to the next symbol: pointer-like words found
+        # by the scan below that land there are chance matches, not functions
+        import bisect
+        rom_data = {a - ROM_BASE for a in self.data_syms if ROM_BASE <= a < ROM_BASE + CODE_LIMIT}
+        marks = sorted(set(self.syms) | set(self.local_syms) | rom_data)
+
+        def in_data(t):
+            k = bisect.bisect_right(marks, t) - 1
+            return k >= 0 and marks[k] in rom_data
+
         for w in range(0, len(d) - 3, 4):                    # Thumb function pointers in data
             v = u32(d, w)
             if v & 1 and ROM_BASE <= v < ROM_BASE + CODE_LIMIT:
                 t = (v & ~1) - ROM_BASE
-                if (u16(d, t) & 0xFF00) == 0xB500:          # PUSH {.., lr}
+                if (u16(d, t) & 0xFF00) == 0xB500 and not in_data(t):   # PUSH {.., lr}
                     entries.append((t, "t"))
                     self.funcs.add(t)
         self.explore(entries)
