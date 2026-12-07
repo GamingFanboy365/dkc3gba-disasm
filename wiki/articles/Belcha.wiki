@@ -1,0 +1,39 @@
+{{Infobox character
+|name=Belcha
+|image=Belcha.png
+|species=Giant barrel creature
+|role=Boss of [[Lake Orangatanga]]
+|location=[[Belcha's Barn]] (room 7)
+|first=[[Belcha's Barn]]
+|class=244 (<code>Belcha</code>)
+|bank=220, 222, 223
+}}
+'''Belcha''' is a huge living barrel and the first boss of ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He waits at the end of [[Lake Orangatanga]] in [[Belcha's Barn]].
+
+== Battle ==
+Belcha hops towards the Kongs and opens his mouth to spit out a barrel. The barrel breaks and releases a [[Knik-Knak]], a beetle that walks along the floor. The Kongs can flip it over, pick it up while it is stunned, and throw it into Belcha's open mouth. Every Knik that goes down makes him burp, and the burp pushes him back across the arena. After enough hits he is pushed all the way back, falls into the pit and sinks out of sight; the floor planks then fall away.
+
+A spiked drum turns in the barn and hurts on contact. The grinder in Belcha's Barn takes the lead Kong and then counts as a pit.
+
+Belcha spits a new barrel only when the previous barrel and its Knik are gone, so there is never more than one beetle to deal with.
+
+== Reward ==
+Defeating Belcha gives a [[Bonus Coin]]. If that coin has already been collected, he gives a [[Bear Coin]] instead. [[Cranky Kong]] then remarks that the overgrown barrel will make good firewood and sends the Kongs on to [[Kremwood Forest]].
+
+== Version differences ==
+* In the SNES original the fight took place in a factory; the remake gives Belcha's Barn a mill background (see [[Changes from the SNES version]]).
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], Belcha's Barn has no level flag on the world map.
+
+== Technical details ==
+* <code>Belcha_Init</code> (<code>0x08026768</code>). States: <code>Belcha_StateHop</code> (<code>0x08026F2C</code>), <code>Belcha_StateAttack</code> (<code>0x08026FB8</code>, spits class 245 with sfx 0xB0), <code>Belcha_StateHurt</code> (<code>0x08027148</code>), <code>Belcha_StateDefeated</code> (<code>0x08027360</code>).
+* A Knik found in sensor slot 2 or 4 sends Belcha to the hurt state. After the last hit the defeated state makes the class-248 planks (<code>BelchaFloorPlank_Init</code> <code>0x080280F0</code>, bank 286) fall, spawns the reward and calls <code>Boss_SetDefeated</code> (<code>0x080A8004</code>).
+* <code>BelchaBarrel_Init</code> (<code>0x08027568</code>, class 245) and <code>BelchaKnik_Init</code> (<code>0x0802777C</code>, class 246). The Knik's states include <code>BelchaKnik_StateFlipped</code> (<code>0x08027B08</code>), <code>BelchaKnik_StateStunned</code> (<code>0x08027B40</code>, 120 frames), <code>BelchaKnik_StateCarried</code> (<code>0x08027CD0</code>) and <code>BelchaKnik_StateThrown</code> (<code>0x08027E0C</code>). Throw speeds come from <code>BelchaKnik_SetThrowVelocity</code>.
+* Class 247 is the spiked drum (bank 221, harmful, looping grind sfx 0x6E).
+* <code>Belcha_SpawnReward</code> (<code>0x080274F4</code>) spawns the Bonus Coin or the Bear Coin. The level plays song 8 (Boss Boogie). The boss id used by the Bonus Coin code is 10.
+
+== See also ==
+* [[Belcha's Barn]]
+* [[Knik-Knak]]
+* [[Arich]]
+
+[[Category:Bosses]] [[Category:Lake Orangatanga]] [[Category:Prototype]]

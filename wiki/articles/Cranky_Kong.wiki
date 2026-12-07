@@ -1,0 +1,45 @@
+{{Infobox character
+|name=Cranky Kong
+|image=Cranky_Kong.gif
+|species=Kong (elderly gorilla)
+|role=Host of [[Cranky's Dojo]]; gives advice after bosses and in Banana Bird caves
+|location=[[Cranky's Dojo]] in every world of the [[Northern Kremisphere]] (room 199)
+|first=[[Lake Orangatanga]]
+|class=214 (<code>NpcCranky</code>), 215 (<code>NpcCranky215</code>, goggles), 286 (<code>KaosEndCranky</code>)
+|bank=215 (hut), 214 (goggles and ending)
+}}
+'''Cranky Kong''' is the grumpy old Kong of the family, [[Wrinkly Kong]]'s husband, and a regular commentator in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. In the remake he runs [[Cranky's Dojo]], a training minigame that replaces the save caves of the SNES original.
+
+== Overview ==
+Cranky says he is fed up with the young ones having all the fun, and is training for his next big adventure in "Cranky Kong Country". He needs money for this new project, so he charges for the privilege of training with him. His complaints about modern games are a running joke: after one boss he grumbles that a single attack pattern used to be enough for any player, and after another he says there are far too many boss fights in games nowadays.
+
+== Appearances ==
+* '''[[Cranky's Dojo]]''': a Dojo entrance stands on the map of each world. Inside, Cranky holds a shield and the player moves it with the +Control Pad to deflect spiky critters (curled-up [[Bristles]]) that come at him in four lanes. The first session early in the game costs one [[Bear Coin]]; later sessions cost two. Prizes depend on the score, with steps at 5, 10, 15, 20, 25 and 30 deflected critters, and a perfect run earns a [[Banana Bird]]. When Cranky is hit, the game plays Diddy's falling scream from ''Donkey Kong 64''.
+* '''After bosses''': when a boss is beaten, Cranky shows up to comment on the fight and say where to go next. After two of the item-dropping bosses he sends the Kongs back to [[Funky Kong]].
+* '''Banana Bird caves''': Cranky, wearing goggles, explains the crystal memory game in the secret caves.
+* '''[[Kastle Kaos]] ending''': after [[Donkey Kong]] and [[Diddy Kong]] are freed, an old ape with glasses drawn from Cranky's goggles bank shuffles in, speaks, and the scene fades to the [[Credits]].
+* [[Bazaar Bear]] mentions that the mirror he sells once belonged to Cranky's great-grandfather, and Wrinkly says she will get Cranky to fetch the Kongs' boat when the Banana Birds carry them away.
+
+== Behaviour ==
+In the hut, Cranky offers "Let's train!" or "Not today, thanks." Turning him down earns a sulky reply. The Dojo keeps a best score and initials for each course, both for the save file and for the whole cartridge.
+
+The goggled Cranky (class 215) has no gravity and moves freely up, down, left and right. Its movement is driven by scripted d-pad bits, which lets the victory and cave scenes walk him around like a puppet.
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the Dojo gives bigger rewards, and the code knows 7 map locations and 8 records (retail: 8 and 9).
+* Cranky's Dojo is new in the remake; it replaces the SNES save caves (see [[Changes from the SNES version]]).
+
+== Technical details ==
+* Hut index 11: <code>HutCranky_Init</code> (<code>0x0809F324</code>), <code>HutCranky_Update</code> (<code>0x0809F4E8</code>), <code>HutCranky_Draw</code> (<code>0x0809F7E0</code>), menu <code>HutCranky_OpenMenu</code> (<code>0x0809F858</code>). The hut is room 199, "Cranky Interior", which plays song 25.
+* The Dojo is game mode 8: <code>Dojo_Init</code> (<code>0x080973C0</code>), <code>Dojo_Update</code> (<code>0x080974C0</code>), <code>Dojo_SpawnCritter</code> (<code>0x08097B9C</code>, class 332 from the left or right at a lane height). The player Kong in the Dojo is class 331. The nine Dojo rooms (191-198 and 239) play song 27.
+* <code>Dojo_GetRoomForMapLocation</code> (<code>0x080A8E54</code>) picks the Dojo course from the map location. Records: <code>Dojo_SetRecord</code> (<code>0x080A8F24</code>) and <code>Dojo_SetFileBest</code> (<code>0x080A8F98</code>).
+* <code>NpcCranky_Init</code> (<code>0x08035108</code>, class 214) uses bank 215. <code>NpcCranky215_Init</code> (<code>0x08071FA0</code>, class 215) uses bank 214 (goggles). <code>BossVictory_Update</code> (<code>0x080A82BC</code>) spawns class 215 instead of 214 in rooms 0x13, 0x1F and 0x26 (Squirt's Showdown, Bleak's House and Barbos's Barrier); the bird cave also spawns it.
+* <code>KaosEndCranky_Init</code> (<code>0x08054D3C</code>, class 286, bank 0xD6) speaks texts 409 and 411, then wipes to room 232 (credits).
+* Texts: 172-184 (Dojo), 186-194 (boss comments).
+
+== See also ==
+* [[Cranky's Dojo]]
+* [[Wrinkly Kong]]
+* [[Funky Kong]]
+
+[[Category:Kongs]] [[Category:Prototype]]

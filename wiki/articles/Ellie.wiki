@@ -1,0 +1,46 @@
+{{Infobox character
+|name=Ellie
+|image=Ellie.gif
+|species=Elephant
+|role=Rideable animal friend
+|location=[[Lake Orangatanga]] to [[Krematoa]]
+|first=[[Lakeside Limbo]]
+|class=22 (<code>Ellie</code>)
+|bank=9
+}}
+'''Ellie''' the elephant is an animal friend in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. She takes the place that Rambi the rhino held in the earlier games. Ellie is strong and can handle barrels with her trunk, but she has one weakness: she is terrified of the rat [[Sneek]].
+
+== Appearances ==
+Ellie is met either in an [[Animal Barrel]] or in an animal crate. She first appears in [[Lakeside Limbo]] and last in [[Stampede Sprint]]. The level data places her in:
+* [[Lakeside Limbo]] (crate)
+* [[Murky Mill]]
+* [[Bobbing Barrel Brawl]]
+* [[Tracker Barrel Trek]]
+* [[Squirt's Showdown]], where the boss [[Squirt]] is fought on her back
+* [[Pot Hole Panic]] (crate)
+* [[Stampede Sprint]]
+
+== Behaviour ==
+* '''Moving''': B and a direction runs, A jumps. Ellie can also swim.
+* '''Barrels''': holding B with no direction makes her suck a barrel ahead of her towards her trunk. Holding B with a barrel in reach grabs it, and she can throw it like the Kongs do; her throw speeds are her own.
+* '''Water''': in a few levels Ellie can drink and spray. R with Down draws water, up to 7 loads, and R sprays a jet that hurts enemies. The levels that allow this are [[Bobbing Barrel Brawl]], [[Tracker Barrel Trek]] (and its second bonus room) and Squirt's Showdown, where she refills at the waterfall and aims for Squirt's eyes.
+* '''Fear''': in [[Murky Mill]] Ellie panics when a Sneek gets close.
+* '''Stampede''': in Stampede Sprint a stretch of the level forces Ellie into a run, with her trumpet call and the chase music.
+* Like every animal from an Animal Barrel, she survives two hits. When the rider is knocked off, Ellie cries, waits a moment and walks away. L or SELECT dismounts.
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], Ellie's start state in Stampede Sprint plays neither her trumpet nor the chase theme (the level record plays song 27 from the start instead), her jump lacks a sound, and the Ellie barrel in that level can be bypassed.
+
+== Technical details ==
+* <code>Ellie_Init</code> (<code>0x080199E4</code>), <code>Ellie_Update</code> (<code>0x08019AE8</code>). States: <code>Ellie_StateIdle</code> (<code>0x08019C24</code>, riderless; stands or swims), <code>Ellie_StateRidden</code> (<code>0x08019D68</code>), <code>Ellie_StateRunAway</code> (<code>0x08019DB4</code>, cry sfx 0x5E).
+* The riding moves live in the Kong code: <code>Dixie_StateEllieInhale</code> (<code>0x08040E20</code>), <code>Dixie_StateEllieDrink</code> (<code>0x08041008</code>), <code>Dixie_StateEllieSquirt</code> (<code>0x08041520</code>), with Kiddy twins. <code>Player_EllieFillWater</code> (<code>0x080418C8</code>) adds one load every 15 ticks up to 7 (water count at player data +0x14D).
+* The water jet is class 41 (<code>EllieWaterSquirt_Init</code> <code>0x08060970</code>, bank 10). Drinking and spraying need room flag 0x40000.
+* The Murky Mill fright is tied to a Sneek anchor within 0x31 px in room 6 (player data +0x3A4). The Stampede run starts between x 0x460 and 0x2697 in room 51.
+* Crates: class 37 (<code>EllieCrate</code>), placement +8 = 0. HUD icon animation 0x44 (<code>AnimalBuddy_GetHudIconAnim</code>, <code>0x08020D4C</code>).
+
+== See also ==
+* [[Enguarde]], [[Squawks]], [[Quawks]], [[Squitter]], [[Parry]]
+* [[Kong moves]]
+* [[Squirt]]
+
+[[Category:Animal friends]] [[Category:Prototype]]

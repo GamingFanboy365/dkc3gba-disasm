@@ -1,0 +1,39 @@
+{{Infobox character
+|name=Bleak
+|image=Bleak.gif
+|species=Snowman
+|role=Boss of [[K3]]
+|location=[[Bleak's House]] (room 31)
+|first=[[Bleak's House]]
+|class=317 (<code>Bleak</code>)
+|bank=229
+}}
+'''Bleak''' is a snowman and the boss of [[K3]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. The fight in [[Bleak's House]] is a snowball fight, played differently from every other level.
+
+== Battle ==
+The arena is seen in depth: the Kongs' snowballs fly into the screen and shrink as they go, and Bleak appears at two different distances, drawn larger or smaller. The player walks the lead Kong left and right and throws with A.
+
+Bleak keeps sinking into the snow and popping up again. Sometimes he holds a snowball, waits, and throws it straight at the lead Kong; sometimes he rises in the middle and throws a whole volley. He can only be hurt when he is exposed: the Kongs have to hit him on the amulet he wears. As the fight goes on, his hat also starts to launch giant snowballs. When he has taken enough hits, Bleak melts away.
+
+If a snowball hits the Kongs while both are present, the partner takes over as the lead. A [[Barrel|DK barrel]] appears in the arena when the partner is missing, so the team can be restored. If the last Kong is hit, a life is lost and the Kongs return to the map.
+
+== Reward ==
+As he melts, Bleak gives a [[Bonus Coin]]. Afterwards [[Cranky Kong]], wearing goggles, jokes that the Kongs gave him a frosty reception.
+
+== Version differences ==
+* No US/EU/JP or prototype difference specific to Bleak was found.
+
+== Technical details ==
+* Bleak is the only actor in the room besides the player class. When <code>Room_IsBleaksHouse</code> is true, <code>BleakKong_SpawnPair</code> (<code>0x08074BB4</code>) spawns the playable Kongs (class 320, <code>BleakKong_Init</code> <code>0x08074388</code>). <code>BleakKong_StateThrow</code> (<code>0x08074A00</code>) throws a class-321 snowball (<code>KongSnowball_Init</code> <code>0x08074CC0</code>, bank 0xEC). The snowball's scale drops as it travels, clamped at 0xF6.
+* <code>BleakKong_StateHit</code> (<code>0x08074A9C</code>) swaps the lead (<code>gLeadKong = 3 - lead</code>) when a partner is present; otherwise it queues a lost life and leaves the level. <code>BleakDkBarrel_Init</code> (<code>0x080742BC</code>, class 322) is only spawned when the partner is missing.
+* <code>Bleak_Init</code> (<code>0x08028174</code>, class 317) runs a step table at <code>0x086ECE38</code>. <code>Bleak_StatePopUpAttack</code> (<code>0x08028DB0</code>) and <code>Bleak_StateVolleyAttack</code> (<code>0x08028EB4</code>) run sub-states such as <code>Bleak_SubThrowAtKong</code> (<code>0x08028920</code>, aimed class-319 snowball) and <code>Bleak_SubThrowVolley</code> (<code>0x08028B54</code>, class-318 snowballs).
+* <code>Bleak_CheckSnowballHits</code> (<code>0x0802859C</code>) counts hits on the hit node that the code treats as the head (sfx 0x8E); <code>Bleak_IsLastPhase</code> (<code>0x08028740</code>) tests the count. <code>Bleak_ApplyDepth</code> (<code>0x08028280</code>) sets his height and scale for the near or far side.
+* <code>Bleak_StateMelt</code> (<code>0x08029034</code>) plays sfx 0x7F, shows 12 melt particles, calls <code>HudBonusCoin_Collect(0x33)</code> and calls <code>Boss_SetDefeated</code> after 240 frames. Snow falls throughout (50 particles, <code>Bleak_InitSnowfall</code>).
+* <code>BossVictory_Update</code> (<code>0x080A82BC</code>) has a special path for Bleak's House and spawns the goggled Cranky (class 215) in room 0x1F.
+
+== See also ==
+* [[Bleak's House]]
+* [[K3]]
+* [[Kroctopus]]
+
+[[Category:Bosses]] [[Category:K3]]

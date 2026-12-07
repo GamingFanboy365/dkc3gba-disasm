@@ -1,0 +1,32 @@
+{{Infobox character
+|name=Benny Bear
+|image=Benny_Bear.gif
+|species=Bear
+|role=Runs the lower chairlift in Razor Ridge
+|location=Benny's Chairlift, [[Razor Ridge]] (room 173)
+|first=[[Razor Ridge]]
+|class=208
+|bank=205 (<code>NpcBenny</code>)
+}}
+'''Benny Bear''' is one of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. Together with his look-alike brother [[Björn Bear]], he runs the chairlifts of [[Razor Ridge]].
+
+== Role ==
+Benny greets the Kongs, introduces himself and his brother, and offers a ride. His chairlift is free: he boasts that it is the safest way up the cliffs and will never break down. Accepting straps the Kongs in and sends them up the lift; declining is fine too, and he suggests they come back later. He also suggests visiting Björn at the other chairlift, which, unlike Benny's, is broken.
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], Benny's chairlift is reported to behave oddly on the map.
+
+== Unused content ==
+* Benny's hut background is wider than the screen shows. It contains the left half of an earlier version of the [[Razor Ridge]] world map, with grey paths (record 173, background layer 3, 288 px wide). See [[Unused content]].
+
+== Technical details ==
+* Hut index 4, room 173: <code>HutBenny_Init</code> (<code>0x0809DB6C</code>) and <code>HutBenny_Update</code> (<code>0x0809DB94</code>). NPC class 208 (named in the hut NPC class table at <code>0x086F3D04</code>).
+* The first visit sets flag 0x1E.
+* Texts 339-347.
+
+== See also ==
+* [[Björn Bear]]
+* [[Brothers Bear]]
+* [[Razor Ridge]]
+
+[[Category:Brothers Bear]] [[Category:Razor Ridge]] [[Category:Unused content]] [[Category:Prototype]]

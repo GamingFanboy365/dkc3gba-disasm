@@ -1,0 +1,38 @@
+{{Infobox character
+|name=Squirt
+|image=Squirt.png
+|species=Giant face
+|role=Boss of [[Cotton-Top Cove]]
+|location=[[Squirt's Showdown]] (room 19)
+|first=[[Squirt's Showdown]]
+|class=323 (<code>Squirt</code>)
+|bank=0xE6-0xE9 (230-233)
+}}
+'''Squirt''' is a giant water-spraying face and the boss of [[Cotton-Top Cove]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. The Kongs fight him on the back of [[Ellie]] in [[Squirt's Showdown]], answering his water jets with her own.
+
+== Battle ==
+Squirt opens his mouth and sprays water at the Kongs. The jets come in three kinds: a jet that sweeps across the arena, a jet fired in a fixed direction, and a stream aimed at Ellie. When an attack is over, he closes both eyes, waits, and opens them again. That is the moment to strike: Ellie fills up from the waterfall and sprays Squirt's eyes. Each eye has to be hit twice. If the Kongs take too long, the chance passes after 160 frames and the next attack begins. Every time both eyes are hit, Squirt moves on to a new attack pattern. When the last round is won, he opens his mouth, drops the reward and falls apart.
+
+The remake's Squirt has more attacks than the SNES version and is harder to beat (see [[Changes from the SNES version]]).
+
+== Reward ==
+Squirt gives one of the two '''skis''' that [[Funky Kong]] needs to build the [[Turbo Ski]]. If it has already been collected, he gives a [[Bear Coin]] instead. After this fight [[Cranky Kong]] appears wearing goggles.
+
+== Version differences ==
+* Squirt's Showdown in the [[Prototype (2005-05-06)|prototype (2005-05-06)]] is reported to have memory problems.
+
+== Technical details ==
+* <code>Squirt_Init</code> (<code>0x08030DE0</code>) loads banks 0xE6-0xE9 for the mouth ring, eyes, face and water, and schedules the first attack.
+* State loop: <code>Squirt_StateAttack</code> (<code>0x08031140</code>) → <code>Squirt_StateEyesCycle</code> (<code>0x0803117C</code>) → <code>Squirt_StateVulnerable</code> (<code>0x08031270</code>) → <code>Squirt_StateNextRound</code> (<code>0x08031344</code>) or <code>Squirt_StateBeaten</code> (<code>0x08031458</code>) → <code>Squirt_StateDefeated</code> (<code>0x080314D4</code>). The attack patterns are seven records at <code>0x086ED1AC</code>.
+* The eyes use collision group 0x67 (<code>SquirtEye_Init</code>, <code>0x0803194C</code>).
+* Spray emitters share one pool of 27 drops (bank 0xE9): class 324 sweeps (<code>SquirtSpray324_Init</code> <code>0x08031E04</code>), class 325 fires in a fixed direction (<code>0x08031E80</code>), class 326 aims at the player (<code>0x08031EFC</code>). Each has an emit and a fade state.
+* Ellie can drink and spray here because the room has flag 0x40000.
+* <code>Squirt_SpawnReward</code> (<code>0x08031578</code>) spawns trade item 1 with <code>TradeItem_Spawn</code>, or a Bear Coin. <code>BossVictory_Update</code> spawns the goggled Cranky (class 215) in room 0x13.
+
+== See also ==
+* [[Squirt's Showdown]]
+* [[Ellie]]
+* [[Turbo Ski]]
+* [[KAOS]]
+
+[[Category:Bosses]] [[Category:Cotton-Top Cove]] [[Category:Prototype]]

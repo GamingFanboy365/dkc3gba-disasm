@@ -1,0 +1,34 @@
+{{Infobox character
+|name=Björn Bear
+|image=Bjorn_Bear.gif
+|species=Bear
+|role=Runs the broken upper chairlift in Razor Ridge; needs the No.6 wrench
+|location=Björn's Chairlift, [[Razor Ridge]] (room 174)
+|first=[[Razor Ridge]]
+|class=209
+|bank=206 (<code>NpcBjorn</code>)
+}}
+'''Björn Bear''' is [[Benny Bear]]'s brother and one of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. The two run the chairlifts of [[Razor Ridge]], and people say they are like peas in a pod, although Björn insists they are really quite different. He speaks with a comic foreign accent.
+
+== Trade ==
+Björn's chairlift is broken. When the Kongs arrive with the '''No.6 wrench''' that [[Barter Bear]] gave them, he recognises it as his own and asks for it back.
+* If the Kongs hand it over, he repairs the lift (sparks and wood chips fly), thanks them and lets them ride for free from then on.
+* If they refuse, he sends them away. Should they change their mind and return the wrench later, he still repairs the lift, but each ride now costs two [[Bear Coin]]s.
+Once repaired, the lift carries the Kongs on the [[World map]] to a place that leads to a secret cave.
+
+== Version differences ==
+* No US/EU/JP difference was found in his hut.
+
+== Technical details ==
+* Hut index 5, room 174: <code>HutBjorn_Init</code> (<code>0x0809DD50</code>) and <code>HutBjorn_Update</code> (<code>0x0809DDCC</code>). The code and the level record spell the name "Bjorn".
+* The wrench is handed over with <code>HudItems_GiveAway</code>(8, 0x28). Refusing first sets flag 0x27, which switches the lift to the paid mode. After the hand-over the hut plays the <code>HutBuildFx</code> repair effect, then <code>Hut_ExitToMap(2)</code>.
+* World-map event 2 starts <code>MapCableCar</code> (class 63, <code>0x080878D8</code>) on the Razor Ridge map. It waits for flag 0x29 unless it is already set; flag 0x28 sets it.
+* Texts 348-360.
+
+== See also ==
+* [[Benny Bear]]
+* [[Barter Bear]]
+* [[Brothers Bear]]
+* [[Trade items]]
+
+[[Category:Brothers Bear]] [[Category:Razor Ridge]]

@@ -1,0 +1,32 @@
+{{Infobox character
+|name=Brash Bear
+|image=Brash_Bear.gif
+|species=Bear
+|role=Holds the [[Riverside Race]] record
+|location=Brash's Stadium, [[Kremwood Forest]] (room 176)
+|first=[[Kremwood Forest]]
+|class=211 (and 227)
+|bank=203 and 204 (<code>NpcBrash</code>)
+}}
+'''Brash Bear''' is the boastful athlete of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. From his stadium in [[Kremwood Forest]] he lords it over the Kongs with his record time for [[Riverside Race]], and he has a fresh insult every visit.
+
+== Challenge ==
+Brash's record for Riverside Race is '''1:15.00''', which he says he has held for two years. Until it is beaten he mocks the Kongs' best time: did they stop for a picnic, get lost, or join Wrinkly's ramblers on their monthly stroll? He also sneers at their looks and manners and boasts of his trophies. His stadium screen shows the Kongs' best time for the race, or his own record if they have none yet.
+
+When the Kongs finish Riverside Race in under 1:15.00, Brash cannot believe it. He is so angry that he stamps, and the shock knocks a log loose outside. On the [[World map]] the log falls into place as a bridge, which leads to a secret cave. On later visits Brash refuses to talk, says that showing off is uncool, and promises that he has demanded an inquiry and will win his title back.
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], his home is "Brash's Cabin" (retail: "Brash's Stadium"), and his hut has no beaten state: Brash only plays a back-and-forth animation.
+
+== Technical details ==
+* Hut index 7, room 176: <code>HutBrash_Init</code> (<code>0x0809F0C4</code>), <code>HutBrash_Update</code> (<code>0x0809F164</code>) and <code>HutBrash_Draw</code> (<code>0x0809F2C0</code>). The Draw routine prints the best Riverside Race time (<code>gGameState+0x98</code>) or Brash's 4500 frames when none is set.
+* <code>RiversideRace_HasBeatenBrash</code> (<code>0x080869D4</code>) returns true for a best time of 4499 frames or less (1:15.00 is 4500 frames at 60 per second).
+* Beating him leads to <code>Hut_ExitToMap(1)</code>. World-map event 1 drops <code>KremwoodMapLog</code> (class 66, <code>0x080888C0</code>) into place and sets flag 0x64; afterwards the log stays in place.
+* Texts 296-307.
+
+== See also ==
+* [[Riverside Race]]
+* [[Kremwood Forest]]
+* [[Brothers Bear]]
+
+[[Category:Brothers Bear]] [[Category:Kremwood Forest]] [[Category:Prototype]]

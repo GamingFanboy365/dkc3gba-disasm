@@ -1,0 +1,71 @@
+{{Infobox character
+|name=Brothers Bear
+|image=Brothers_Bear_hut.png
+|species=Bears
+|role=Shopkeepers, traders and helpers across the island
+|location=Huts in every world of the [[Northern Kremisphere]] (rooms 169-182)
+|first=[[Bazaar Bear]]'s General Store, main map
+|class=204-212, 218-222 (hut NPCs)
+|bank=194-210
+}}
+The '''Brothers Bear''' are a family of fourteen bears who live in huts all over the [[Northern Kremisphere]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. Most of them want something, and most of them have something to give in return. Their requests link together into chains of [[Trade items]] that end in [[Banana Bird]]s, secret caves and new paths on the [[World map]].
+
+== The bears ==
+{| class="wikitable"
+! Bear !! Home !! Where !! Role
+|-
+| [[Bazaar Bear]] || General Store || Main map, left of Funky's || Sells the shell, mirror and chocolates; sells hints
+|-
+| [[Blunder Bear]] || Booth || Main map, west of Kremwood Forest || Lets slip how to find [[Krematoa]]
+|-
+| [[Barter Bear]] || Swap Shop || Main map, near K3 || Borrows the mirror, gives the No.6 wrench
+|-
+| [[Bramble Bear]] || Bungalow || Main map, near Cotton-Top Cove || Swaps the rose for the flower; Banana Bird after KAOS
+|-
+| [[Bachelor Bear]] || Bachelor Pad || [[Lake Orangatanga]] || Gives the flower; wants the rose and chocolates; Banana Bird
+|-
+| [[Brash Bear]] || Stadium || [[Kremwood Forest]] || [[Riverside Race]] record; a log bridge when beaten
+|-
+| [[Blue Bear]] || Beach Hut || [[Cotton-Top Cove]] || Swaps the present for the bowling ball
+|-
+| [[Bazooka Bear]] || Brigadier Bazooka Bear || [[Mekanos]] || Fires Big Bessie with the bowling ball
+|-
+| [[Blizzard Bear]] || Basecamp || [[K3]] || Gives the present for Blue
+|-
+| [[Barnacle Bear]] || Barnacle's Island || [[Pacifica]] || Swaps the shell for a Banana Bird
+|-
+| [[Benny Bear]] || Chairlift || [[Razor Ridge]] || Free chairlift
+|-
+| [[Björn Bear]] || Chairlift || [[Razor Ridge]] || Needs the No.6 wrench to repair his lift
+|-
+| [[Baffle Bear]] || Code Room || [[Kaos Kore]] || Reads a backwards riddle with the mirror
+|-
+| [[Boomer Bear]] || Bomb Shelter || [[Krematoa]] || Blasts boulders for Bonus Coins; fits the cogs
+|}
+
+== Trade chains ==
+* '''Shell''': [[Bazaar Bear]] (5 [[Bear Coin]]s) → [[Barnacle Bear]] → Banana Bird.
+* '''Mirror''': Bazaar (50) → [[Barter Bear]] (gives the No.6 wrench) → [[Björn Bear]] (repaired chairlift, a cave). The mirror also goes to [[Baffle Bear]] (riddle for the Sewer Stockpile cave); Barter sells it back for 10.
+* '''Present''': [[Blizzard Bear]] → [[Blue Bear]] (gives the bowling ball) → [[Bazooka Bear]] (cannon to Sky-High Secret).
+* '''Flower and rose''': [[Bachelor Bear]] (flower) → [[Bramble Bear]] (rose) → Bachelor, who also needs Bazaar's chocolates (20) → Banana Bird.
+The patch from [[Arich]] and the skis from [[Squirt]] and [[KAOS]] are also trade items, but they go to [[Funky Kong]].
+
+== Behaviour ==
+All the bear huts share one framework. A hut has an Init, Update and Draw routine picked by its hut index. The bears speak through a common text box, and "XXXXX" in their lines is replaced by Dixie, Kiddy or "Kongs". Payments and gifts fly between the HUD and the bear as small icons. Every hut plays the same music, the Brothers Bear theme (song 9), which the remake also uses for Funky, Wrinkly, Swanky and the Banana Queen.
+
+== Version differences ==
+* The bears and their houses are redesigned in the remake; [[Blizzard Bear]] is now a grizzly. [[Bachelor Bear]] is new, and [[Barnacle Bear]] has moved to the new world [[Pacifica]] (see [[Changes from the SNES version]]).
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the HUD shows the wrong number of Brothers Bear icon squares, Brash's home is a "Cabin", and several bear lines use different wording.
+
+== Technical details ==
+* Hut tables indexed by hut index: Init <code>0x086F3C20</code>, Update <code>0x086F3C6C</code>, Draw <code>0x086F3CB8</code>. NPC class table: <code>0x086F3D04</code>.
+* Hut indices 0-9 and 14-17 are the bears: 0 Bazaar, 1 Blue, 2 Blunder, 3 Boomer, 4 Benny, 5 Björn, 6 Bazooka, 7 Brash, 8 Blizzard, 9 Baffle, 14 Bachelor, 15 Barnacle, 16 Barter, 17 Bramble. Indices 10-13 and 18 are Funky, Cranky, Wrinkly, Swanky and the Banana Queen.
+* NPC classes: 204 Bazaar, 205 Blue, 206 Blunder, 207 Boomer, 208 Benny, 209 Björn, 210 Bazooka, 211 Brash, 212 Blizzard, 218 Bachelor, 219 Barnacle, 220 Bramble, 221 Barter, 222 Baffle.
+* <code>Hut_SayText</code> (<code>0x080A16AC</code>) shows a line; <code>Text_GetWithKongName</code> (<code>0x080A79A8</code>) fills in the Kong name. <code>HudItems_GiveAway</code> (<code>0x080A9E40</code>) sends an item from the HUD to the bear and sets a game flag on arrival. <code>Hut_ExitToMap</code> (<code>0x080A17B0</code>) returns to the map with a pending world-map event: 1 Brash's log, 2 Björn's chairlift, 3 and 4 Boomer, 7 Bazooka's cannon.
+
+== See also ==
+* [[Trade items]]
+* [[Banana Bird]]
+* [[World map]]
+
+[[Category:Brothers Bear]]

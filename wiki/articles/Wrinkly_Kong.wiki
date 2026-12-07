@@ -1,0 +1,39 @@
+{{Infobox character
+|name=Wrinkly Kong
+|image=Wrinkly_Kong.gif
+|species=Kong (elderly gorilla)
+|role=Keeper of the rescued [[Banana Bird]]s; explains saving
+|location=[[Wrinkly's Retreat]] on the main map of the [[Northern Kremisphere]] (room 190)
+|first=[[Wrinkly's Retreat]]
+|class=216 (<code>NpcWrinkly216</code>); 283 (<code>NpcWrinkly283</code>)
+|bank=218 (<code>NpcWrinkly</code>)
+}}
+'''Wrinkly Kong''' is [[Cranky Kong]]'s wife. In ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' she has retired to [[Wrinkly's Retreat]], a hut on the main map just before [[Funky's Rentals]], and asks the Kongs to bring her the [[Banana Bird]]s they find.
+
+== Overview ==
+Wrinkly explains that life at school had become too hectic with naughty Kremlings pestering her, so she has gone off to find her inner self. She finds the retreat relaxing, but feels something is missing. On the first visit she asks [[Dixie Kong]] to look out for the strange Banana Birds and bring any she finds back to her. She also explains how saving works in the remake: press START to open the inventory and choose Save Game.
+
+Rescued birds are kept at her retreat. She finds them much better company than her grumpy husband. Other lines tell the Kongs to ask Cranky to stop wasting his money on [[Swanky Kong]]'s games, or say that she cannot help them reach the Lost World.
+
+== Role in the ending ==
+Once every Banana Bird has been found, the [[Banana Queen]] tells the Kongs to go to Wrinkly. On that visit Wrinkly notices that the birds are very excited and seem to want to take the Kongs for a ride; she promises to have Cranky fetch the Kongs' boat. From then on the birds can carry the lead Kong to the Banana Queen.
+
+After [[Baron K. Roolenstein]] is beaten on the [[Knautilus]], the retail game chooses where to go next from the game's progress: the Banana Queen's room, Wrinkly's Retreat, or a "HEROPAGE" screen.
+
+== Version differences ==
+* Wrinkly's Retreat is new in the remake. Together with [[Cranky's Dojo]] and [[Swanky's Dash]] it replaces the save caves and Swanky's sideshow of the SNES version (see [[Changes from the SNES version]]).
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], beating the Knautilus always leads to the Banana Queen's room; the branch to Wrinkly's Retreat was added later.
+
+== Technical details ==
+* Hut index 12: <code>HutWrinkly_Init</code> (<code>0x080A1144</code>) and <code>HutWrinkly_Update</code> (<code>0x080A11D4</code>). The Draw entry is an empty stub (<code>0x080A12D8</code>).
+* After the Banana Bird speech, <code>HutWrinkly_Update</code> sets <code>gGameState+0x220</code> = 1, which unlocks the bird ride (read by <code>HutBananaQueen_Init</code>). It also writes <code>gGameState+0xE4</code> and sets <code>gGameState+0x210</code> to 0xE if it was 0.
+* NPC actors: class 216 (<code>NpcWrinkly216_Init</code> <code>0x080A1EAC</code>) and class 283 (<code>NpcWrinkly283_Init</code> <code>0x0801B33C</code>). The hut plays song 9, the shared hut theme.
+* Texts: 102 (first visit), 103-127 (other lines), 129 (birds ready to fly).
+
+== See also ==
+* [[Wrinkly's Retreat]]
+* [[Banana Bird]]
+* [[Banana Queen]]
+* [[Cranky Kong]]
+
+[[Category:Kongs]] [[Category:Prototype]]

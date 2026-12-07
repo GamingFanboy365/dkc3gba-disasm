@@ -1,0 +1,43 @@
+{{Infobox character
+|name=Bazaar Bear
+|image=Bazaar_Bear.gif
+|species=Bear
+|role=Shopkeeper (sells [[Trade items]] and information)
+|location=Bazaar's General Store, main map of the [[Northern Kremisphere]] (room 169)
+|first=Main map, just left of [[Funky's Rentals]]
+|class=204 (<code>NpcBazaarBazooka</code>, shared with Bazooka Bear)
+|bank=194 (<code>NpcBazaar</code>)
+}}
+'''Bazaar Bear''' is one of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He runs Bazaar's General Store, next to [[Funky's Rentals]] on the main map, and is usually the first bear the Kongs meet. He introduces himself, says that his brothers are scattered across the islands, and asks the Kongs to say hello to any they find.
+
+== What he sells ==
+Bazaar takes [[Bear Coin]]s. His goods start three of the [[Trade items]] chains:
+{| class="wikitable"
+! Item !! Price !! Notes
+|-
+| Shell || 5 || A rare shell found at the bottom of [[Lake Orangatanga]]. [[Barnacle Bear]] wants it.
+|-
+| Mirror || 50 || Once owned by [[Cranky Kong]]'s great-grandfather. [[Barter Bear]] and [[Baffle Bear]] borrow it.
+|-
+| Box of chocolates || 20 || For [[Bachelor Bear]]'s date.
+|}
+He also sells information. For 2 coins he tells what happened when he went up to the castle (a sign told him to keep off, so he ran away). For 13 coins he gives a hint about the secret caves: some are on islands and mountains that need [[Funky Kong]]'s vehicles. When asked about the castle, he jokes that a cheeky lad called Link asked the same question the week before and, being short of coins, was allowed to pay 500 rupees instead.
+
+If the Kongs are short of coins, he refuses credit politely. He signs off by reminding them that he is open 24 hours.
+
+== Version differences ==
+* No US/EU/JP difference was found in his hut.
+* Bazaar's hut is redrawn in the remake, like those of all the Brothers Bear (see [[Changes from the SNES version]]).
+
+== Technical details ==
+* Hut index 0, room 169: <code>HutBazaar_Init</code> (<code>0x0809D090</code>) and <code>HutBazaar_Update</code> (<code>0x0809D138</code>).
+* NPC class 204 shares its Init/Update with class 210 (Bazooka Bear) as <code>NpcBazaarBazooka</code>.
+* The three purchases are recorded in game flags 0xD-0xF. Each item flies to the HUD with <code>FlyingIcon_Start</code> (kinds 6 shell, 7 mirror, 13 chocolates).
+* Texts 195-233. The hut plays song 9, the shared hut theme.
+
+== See also ==
+* [[Brothers Bear]]
+* [[Trade items]]
+* [[Barnacle Bear]], [[Barter Bear]], [[Bachelor Bear]]
+
+[[Category:Brothers Bear]]

@@ -1,0 +1,71 @@
+{{Infobox character
+|name=Kong moves
+|image=Kong_moves.gif
+|species=Kong
+|role=Moves of [[Dixie Kong]] and [[Kiddy Kong]]
+|location=All levels
+|first=[[Lakeside Limbo]]
+|class=1 (lead) and 2 (partner), <code>PlayerKong</code>
+|bank=0 (Dixie), 1 (Kiddy)
+}}
+'''Kong moves''' are the actions that [[Dixie Kong]] and [[Kiddy Kong]] can perform in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. Both Kongs share almost the same move set. Dixie's helicopter spin is the main exception. The partner Kong follows the lead and copies the lead's actions a little later.
+
+== Controls ==
+{| class="wikitable"
+! Button !! On the ground !! In the air !! In water / on ropes
+|-
+| A || Jump (release early for a lower jump) || — || Swim stroke upwards; jump off a rope; drop from a hand-over-hand hang
+|-
+| B || Roll; hold with the +Control Pad to run || Helicopter spin (Dixie only, once per jump) || Swim or climb faster
+|-
+| Down || Crouch (A from a crouch jumps) || — || Steers the swim stroke
+|-
+| L or SELECT || Switch the lead Kong; get off an animal friend || — || Switch Kongs while swimming
+|-
+| R || Team-up: lift the partner || — || —
+|}
+
+== Basic moves ==
+* '''Walk and run.''' Walking reaches a lower top speed than running. Kiddy walks more slowly than Dixie. Turning plays a short turn animation before the Kong faces the other way.
+* '''Jump.''' The jump height depends on how long A is held. A jump pressed shortly before landing is buffered.
+* '''Roll.''' The roll is the basic ground attack. Pressing A during a roll turns it into a jump, and rolling off a ledge also becomes a jump. Holding B can chain into a faster roll.
+* '''Stomp bounce.''' Landing on an enemy knocks it away and puts the Kong into a dedicated bounce: a curled-up hop with an attack hitbox. The bounce is separate from the normal jump, and a roll can be buffered during it.
+* '''Helicopter spin''' (Dixie). Pressing B while falling slows the fall and gives extra air control. It works once per jump.
+* '''Swim.''' A gives a stroke upwards. Up or Down while pressing A changes its strength, and B swims faster.
+* '''Climb and hang.''' Vertical ropes are climbed with Up/Down (faster with B). Horizontal ropes are crossed hand over hand. Fuse ropes and hanging grab handles have their own climbing and hanging states.
+
+== Carrying ==
+Barrels, Knik-Knak beetles and Knockas can be picked up and thrown. The throw happens when B is released. Holding Up gives a high throw. Kiddy's high throw goes the highest. A Kong can also stand on a rolling [[Steel Barrel]] and ride it.
+
+== Team-up ==
+Pressing R with both Kongs present makes the lead lift the partner. The pair can walk and jump together. B throws the partner, who flies off, comes back and is picked up again automatically. R again puts the partner down.
+* Dixie thrown by Kiddy reaches high places.
+* Kiddy thrown by Dixie breaks weak floors.
+* A thrown partner that catches a grab handle pulls the lead after it.
+
+== Losing and regaining a Kong ==
+* When the lead is hit with the partner present, the lead is knocked out (a short KO animation) and the partner takes over. It moves to the lead's position and is briefly invulnerable.
+* A DK barrel brings back the missing Kong. While a Kong is missing, the first visible DK barrel plays a calling sound.
+* A hit with no partner, or falling into a pit, costs a life.
+
+== Animal friends ==
+Jumping onto an animal friend, or entering an [[Animal Barrel]], puts the Kong on its back. The animal then decides which moves are available. See [[Ellie]], [[Enguarde]], [[Squawks]], [[Quawks]], [[Squitter]] and [[Parry]]. L or SELECT dismounts.
+
+== Version differences ==
+* {{Version note|EU|EU and JP decide whether the Kongs are "on the ground" for the team-up and the switch from the distance to the terrain or a solid platform. US tests a contact bit. The partner also gets a separate land-swap state.}}
+* [[Prototype (2005-05-06)|Prototype (2005-05-06)]]: the hidden-in-object states lack the life-lost path, the thrown and returning partner states lack several sounds, and <code>Player_IsLanding</code> lists no team hard-fall states.
+
+== Technical details ==
+* State transition idiom: <code>actor+0x5C</code> = new state routine, <code>actor+0x68</code> = 0 (frames in state), then the new state runs at once. <code>PlayerKong_UpdateMain</code> (<code>0x08035B14</code>) is the per-frame core: it reads the keys, scans sensor hits (<code>PlayerKong_ScanSensorHits</code> <code>0x080382BC</code>), resolves contacts (<code>PlayerKong_ResolveContacts</code> <code>0x08036E80</code>), checks switching and team-up, then runs the state.
+* Switching: <code>PlayerKong_CheckSwitchKongs</code> (<code>0x08036C80</code>) needs both Kongs, the ground, and a stand/walk/run state. It plays sfx 0xE. The team-up check is <code>PlayerKong_CheckTeamUp</code> (<code>0x08036BC0</code>).
+* Jump: start speed -0x550, gravity 0x34 while rising. Spin: max fall speed 0x99, air control 0x230 (<code>PlayerKong_SpinAccelX</code> <code>0x0803CEEC</code>).
+* Stomp bounce: <code>Dixie_StateStompBounce</code> (<code>0x0803D458</code>) / <code>Kiddy_StateStompBounce</code> (<code>0x0804ADBC</code>), y speed -0x560, attack hitbox group 4. Only the stomp branch of <code>PlayerKong_ResolveContacts</code> enters it. On Ellie or in a team-up the stomp leads to the Ellie jump or the team jump instead.
+* Partner replay: the lead writes 0x3C-byte snapshots into a 50-entry history ring (<code>Player_RecordActionAt</code> <code>0x0805CEF8</code>). <code>Partner_Follow</code> (<code>0x08056664</code>) and <code>Partner_ReplaySnapshot</code> (<code>0x08057EAC</code>) replay them, about 25 frames behind the lead.
+* Barrel throw speeds: <code>Barrel_SetThrowVelocity</code> (<code>0x08020F64</code>). A low throw uses ±0x420; a high throw uses ±0x1C8/-0x640 for Dixie and Ellie and ±0x198/-0x800 for Kiddy.
+* Barrel cannons fire the Kong in one of 8 directions at 0x700 (0x300 in water).
+
+== See also ==
+* [[Dixie Kong]], [[Kiddy Kong]]
+* [[Barrel]], [[Barrel Cannon]]
+
+[[Category:Kongs]] [[Category:Regional differences]]

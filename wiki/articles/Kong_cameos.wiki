@@ -1,0 +1,44 @@
+{{Infobox character
+|name=Kong cameos
+|image=Kong_cameo_Protect.gif
+|species=Kongs
+|role=Swimmers to protect in Funky's "Protect" challenge
+|location=[[Funky's challenges]], challenge 3 "Protect" (room 0xB8)
+|first=[[Funky's challenges]]
+|class=237 (<code>FunkyKong</code>)
+|bank=nine banks, 0xAB-0xB3 (171-179)
+}}
+'''Kong cameos''' are the guest appearances of other members of the Kong family in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. Apart from the main cast, the remake brings in Kongs from later games, most visibly in [[Funky Kong]]'s "Protect" challenge.
+
+== The Protect challenge ==
+[[Funky Kong]] sets up the third of his [[Funky's challenges]] as a rescue: the whole Kong family has decided to go swimming right outside the Kremling stronghold, and Kremling kidnappers are on their way. The player drives the [[Hover Craft]] and must defend the swimmers until help arrives. At least one Kong must still be safe at the end for the challenge to count.
+
+The Kongs float in the water. Each swimmer is placed in the room with a number that picks one of nine animation banks, so up to nine different Kongs can appear. Among them are Candy, Chunky, Lanky and Tiny Kong, who are otherwise absent from the game.
+
+== Behaviour ==
+* The swimmers bob in place. Raider boats steer for the nearest swimmer that nobody is towing yet, hook it and tow it back to the boat's starting point. When a raider reaches that point, the boat and its captive are removed.
+* Shots from the Hover Craft damage a raider; a wrecked raider lets its swimmer go.
+* A swimmer inside the safe zone is marked as saved. The final result counts the saved swimmers.
+* Funky's result lines either congratulate the Kongs on bringing the family back safely or tell them that every Kong has been abducted.
+
+== Other appearances and references ==
+* [[Donkey Kong]] and [[Diddy Kong]] appear in person only after [[Kastle Kaos]], and an old ape drawn with [[Cranky Kong]]'s goggles sprite closes that scene.
+* Most Kong voices are reused from ''Donkey Kong 64'', and Diddy's sounds come from ''Diddy Kong Racing''. Diddy's falling scream from ''Donkey Kong 64'' plays when Cranky is hit in [[Cranky's Dojo]] and when [[Kiddy Kong]] falls in a toboggan level.
+
+== Version differences ==
+* {{Version note|EU|EU and JP give the raider boats an escape point and a "return to start" state.}}
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], challenges 2 and 3 are swapped in the menu, and the minigames have no music or sound of their own.
+
+== Technical details ==
+* <code>FunkyKong_Init</code> (<code>0x08094518</code>, class 237) reads placement +8 to choose one of the nine banks 0xAB-0xB3. <code>FunkyKong_Update</code> (<code>0x08094600</code>) adds the bobbing. States: <code>FunkyKong_StateSwim</code> (<code>0x0809472C</code>), <code>FunkyKong_StateHooking</code> (<code>0x08094770</code>, moves 4 px per frame to the tow point), <code>FunkyKong_StateTowed</code> (<code>0x08094838</code>).
+* A swimmer uses collision group 0x74 inside a zone of type 0x12 (<code>FunkyKong_IsInSafeZone</code>, <code>0x080946F8</code>) and 0x73 elsewhere. The result is counted by walking the actor list.
+* Raider boat: class 238 (<code>FunkyRaiderBoat_Init</code> <code>0x0808FD94</code>, bank 165, 0x100 hit points). <code>FunkyRaiderBoat_StateSeek</code> (<code>0x080900D0</code>), <code>FunkyRaiderBoat_StateFlee</code> (<code>0x080901B0</code>), <code>FunkyRaiderBoat_StateWrecked</code> (<code>0x080902A0</code>). <code>FunkyKong_FindNearestFree</code> (<code>0x08090070</code>) picks the target.
+* Funky's briefing is text 169; results are texts 445 and 448.
+* The extractor names bank 171 after the class and bank 174 after the challenge-select screen, but both lie in the 0xAB-0xB3 range used by the swimmers.
+
+== See also ==
+* [[Funky Kong]]
+* [[Funky's challenges]]
+* [[Hover Craft]]
+
+[[Category:Kongs]] [[Category:Minigames]] [[Category:Regional differences]]

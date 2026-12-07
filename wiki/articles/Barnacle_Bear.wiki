@@ -1,0 +1,30 @@
+{{Infobox character
+|name=Barnacle Bear
+|image=Barnacle_Bear.gif
+|species=Bear
+|role=Shell collector; trades a [[Banana Bird]] for the shell
+|location=Barnacle's Island, [[Pacifica]] (room 179)
+|first=[[Pacifica]]
+|class=219
+|bank=200 (<code>NpcBarnacle</code>)
+}}
+'''Barnacle Bear''' is a seafaring member of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He has set up home on an island in [[Pacifica]] to build up his shell collection.
+
+== Trade ==
+Barnacle keeps a Banana Bird and says nothing could persuade him to give it up, until the Kongs show him the shell that [[Bazaar Bear]] sells for 5 [[Bear Coin]]s (found at the bottom of [[Lake Orangatanga]]). It is just the piece he needs to finish his collection, so he offers to swap his bird for it. Agreeing gives a [[Banana Bird]]. Refusing makes him say it would have had pride of place on his shelf. Later visits find him showing off his "world-famous" collection and admitting that he misses the bird.
+
+== Version differences ==
+* In the SNES version Barnacle lived elsewhere; the remake moves him to the new world [[Pacifica]] (see [[Changes from the SNES version]]).
+* No US/EU/JP difference was found in his hut.
+
+== Technical details ==
+* Hut index 15, room 179: <code>HutBarnacle_Init</code> (<code>0x0809C918</code>) and <code>HutBarnacle_Update</code> (<code>0x0809C9A8</code>). His Init spawns the hut's Banana Bird (class 282).
+* The shell is handed over with <code>HudItems_GiveAway</code>(4, 0x10). The Banana Bird is game flag 0x3C.
+* Texts 288-295.
+
+== See also ==
+* [[Brothers Bear]]
+* [[Bazaar Bear]]
+* [[Trade items]]
+
+[[Category:Brothers Bear]] [[Category:Pacifica]]

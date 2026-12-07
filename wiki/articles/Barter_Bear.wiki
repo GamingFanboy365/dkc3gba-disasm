@@ -1,0 +1,33 @@
+{{Infobox character
+|name=Barter Bear
+|image=Barter_Bear.gif
+|species=Bear
+|role=Borrows the mirror; gives the No.6 wrench
+|location=Barter's Swap Shop, main map near [[K3]] (room 181)
+|first=Main map of the [[Northern Kremisphere]]
+|class=221
+|bank=208 (<code>NpcBarter</code>)
+}}
+'''Barter Bear''' is one of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He runs the Swap Shop on the main map, near [[K3]]. He has been doing some home improvements and is covered in grime, but without a mirror he cannot tell how dirty he is.
+
+== Trade ==
+* When the Kongs bring the mirror (bought from [[Bazaar Bear]] for 50 [[Bear Coin]]s), Barter asks to borrow it. One look and he is horrified at the state of himself. He hands over the '''No.6 wrench''', which he no longer needs, and cleans himself up. The wrench is what [[Björn Bear]] needs to repair his chairlift.
+* Barter keeps the mirror and admires his new look. He will sell it back for 10 coins, saying that beauty does not come cheap. Right after the sale he falls into the pond and is a mess again.
+
+The mirror is also needed by [[Baffle Bear]], so the Kongs have to buy it back from Barter if they lent it to him first.
+
+== Version differences ==
+* No US/EU/JP difference was found in his hut.
+
+== Technical details ==
+* Hut index 16, room 181: <code>HutBarter_Init</code> (<code>0x0809CBC8</code>) and <code>HutBarter_Update</code> (<code>0x0809CC80</code>).
+* The first visit sets flag 0x1B. The mirror is borrowed with <code>HudItems_GiveAway</code>(5, 0x1C) and the wrench arrives as flying icon kind 11. Buying the mirror back sets flag 0x1D.
+* Texts 258-276.
+
+== See also ==
+* [[Brothers Bear]]
+* [[Björn Bear]]
+* [[Baffle Bear]]
+* [[Trade items]]
+
+[[Category:Brothers Bear]]

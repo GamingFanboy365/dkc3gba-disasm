@@ -3,8 +3,36 @@
   "path": "backgrounds/rooms/013_Arichs_s_Ambush___Boss.png",
   "ver": "us"
  },
+ "Arich.gif": {
+  "path": "sprites/bank_225_Arich/anim_01/anim.gif",
+  "ver": "us"
+ },
+ "Bachelor_Bear.gif": {
+  "path": "sprites/bank_195_NpcBachelor/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Baffle_Bear.gif": {
+  "path": "sprites/bank_209_NpcBaffle/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Banana_Queen.gif": {
+  "path": "sprites/bank_295_NpcBananaQueen/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Barbos's_Barrier.png": {
   "path": "backgrounds/rooms/038_Barbos_Barrier.png",
+  "ver": "us"
+ },
+ "Barbos.png": {
+  "path": "backgrounds/rooms/038_Barbos_Barrier.png",
+  "ver": "us"
+ },
+ "Barnacle_Bear.gif": {
+  "path": "sprites/bank_200_NpcBarnacle/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Baron_K._Roolenstein.gif": {
+  "path": "sprites/bank_249_KRoolenstein/anim_00/anim.gif",
   "ver": "us"
  },
  "Barrel_Drop_Bounce.png": {
@@ -15,12 +43,36 @@
   "path": "backgrounds/rooms/008_Barrel_Shield_Bust_Up.png",
   "ver": "us"
  },
+ "Barter_Bear.gif": {
+  "path": "sprites/bank_208_NpcBarter/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Bazaar_Bear.gif": {
+  "path": "sprites/bank_194_NpcBazaar/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Bazooka_Bear.gif": {
+  "path": "sprites/bank_199_NpcBazooka/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Bazza's_Blockade.png": {
   "path": "backgrounds/rooms/014_Bazza_s_Blockade.png",
   "ver": "us"
  },
  "Belcha's_Barn.png": {
   "path": "backgrounds/rooms/007_Belchas__Barn___Boss.png",
+  "ver": "us"
+ },
+ "Belcha.png": {
+  "path": "sprites/bank_220_Belcha/anim_00/frame_00.png",
+  "ver": "us"
+ },
+ "Benny_Bear.gif": {
+  "path": "sprites/bank_205_NpcBenny/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Bjorn_Bear.gif": {
+  "path": "sprites/bank_206_NpcBjorn/anim_00/anim.gif",
   "ver": "us"
  },
  "Blazing_Bazukas.png": {
@@ -31,12 +83,44 @@
   "path": "backgrounds/rooms/031_Bleak_s_House.png",
   "ver": "us"
  },
+ "Bleak.gif": {
+  "path": "sprites/bank_229_Bleak/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Blizzard_Bear.gif": {
+  "path": "sprites/bank_196_NpcBlizzard/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Blue_Bear.gif": {
+  "path": "sprites/bank_201_NpcBlue/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Blunder_Bear.gif": {
+  "path": "sprites/bank_207_NpcBlunder/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Bobbing_Barrel_Brawl.png": {
   "path": "backgrounds/rooms/012_Bobbing_Barrel_Brawl.png",
   "ver": "us"
  },
  "Bonus_Collect_Stars.png": {
   "path": "backgrounds/rooms/164_Bonus___Collect_Stars.png",
+  "ver": "us"
+ },
+ "Boomer_Bear.gif": {
+  "path": "sprites/bank_198_NpcBoomer/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Bramble_Bear.gif": {
+  "path": "sprites/bank_210_NpcBramble/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Brash_Bear.gif": {
+  "path": "sprites/bank_203_NpcBrash/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Brothers_Bear_hut.png": {
+  "path": "backgrounds/rooms/169_Bazaar_Bear.png",
   "ver": "us"
  },
  "Buzzer_Barrage.png": {
@@ -67,6 +151,10 @@
   "path": "backgrounds/rooms/199_Cranky_Interior.png",
   "ver": "us"
  },
+ "Cranky_Kong.gif": {
+  "path": "sprites/bank_215_NpcCranky/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Creepy_Caverns.png": {
   "path": "backgrounds/rooms/046_Creepy_Caverns.png",
   "ver": "us"
@@ -87,16 +175,36 @@
   "path": "backgrounds/rooms/021_Demolition_Drainpipe.png",
   "ver": "us"
  },
+ "Diddy_Kong_rescued.gif": {
+  "path": "sprites/bank_216_KaosCapsule/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Dingy_Drain-Pipe.png": {
   "path": "backgrounds/rooms/032_Dingy_Drainpipe.png",
+  "ver": "us"
+ },
+ "Dixie_Kong.gif": {
+  "path": "sprites/bank_000_Dixie/anim_00/anim.gif",
   "ver": "us"
  },
  "DojoKong.gif": {
   "path": "sprites/bank_378_DojoKong/anim_00/anim.gif",
   "ver": "us"
  },
+ "Donkey_Kong_rescued.gif": {
+  "path": "sprites/bank_217_RescuedKong/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Doorstop_Dash.png": {
   "path": "backgrounds/rooms/003_Doorstop_Dash.png",
+  "ver": "us"
+ },
+ "Ellie.gif": {
+  "path": "sprites/bank_009_Ellie/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Enguarde.gif": {
+  "path": "sprites/bank_015_Enguarde/anim_00/anim.gif",
   "ver": "us"
  },
  "Fire-Ball_Frenzy.png": {
@@ -109,6 +217,10 @@
  },
  "Floodlit_Fish.png": {
   "path": "backgrounds/rooms/041_Floodlit_Fish.png",
+  "ver": "us"
+ },
+ "Funky_Kong.gif": {
+  "path": "sprites/bank_351_NpcFunky/anim_00/anim.gif",
   "ver": "us"
  },
  "Funky_hut.png": {
@@ -127,6 +239,10 @@
   "path": "backgrounds/rooms/158_K3.png",
   "ver": "us"
  },
+ "KAOS.png": {
+  "path": "sprites/bank_237_Kaos_KaosCapsule/anim_00/frame_00.png",
+  "ver": "us"
+ },
  "Kaos_Karnage.png": {
   "path": "backgrounds/rooms/025_Kaos_Karnage.png",
   "ver": "us"
@@ -139,6 +255,10 @@
   "path": "backgrounds/rooms/050_Kastle_Kaos.png",
   "ver": "us"
  },
+ "Kiddy_Kong.gif": {
+  "path": "sprites/bank_001_Kiddy/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Knautilus.png": {
   "path": "backgrounds/rooms/056_Knautilus.png",
   "ver": "us"
@@ -149,6 +269,14 @@
  },
  "Kong-Fused_Cliffs.png": {
   "path": "backgrounds/rooms/040_Kong_Fused_Cliffs.png",
+  "ver": "us"
+ },
+ "Kong_cameo_Protect.gif": {
+  "path": "sprites/bank_177_FunkyProtect/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Kong_moves.gif": {
+  "path": "sprites/bank_000_Dixie/anim_10/anim.gif",
   "ver": "us"
  },
  "Konveyor_Rope_Klash.png": {
@@ -173,6 +301,10 @@
  },
  "Krevice_Kreepers.png": {
   "path": "backgrounds/rooms/026_Krevice_Kreepers.png",
+  "ver": "us"
+ },
+ "Kroctopus.png": {
+  "path": "backgrounds/rooms/044_Kroctopus_Krush_L1.png",
   "ver": "us"
  },
  "Kroctopus_Krush.png": {
@@ -219,12 +351,20 @@
   "path": "sprites/bank_191_MusicPlayer/anim_00/anim.gif",
   "ver": "us"
  },
+ "Nibbla_friendly.gif": {
+  "path": "sprites/bank_154_Nibbla/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Northern_Kremisphere_map.png": {
   "path": "backgrounds/rooms/153_Main_World_Map.png",
   "ver": "us"
  },
  "Pacifica_map.png": {
   "path": "backgrounds/rooms/159_Pacifica.png",
+  "ver": "us"
+ },
+ "Parry.gif": {
+  "path": "sprites/bank_011_Parry/anim_00/anim.gif",
   "ver": "us"
  },
  "Pause_screen_background.png": {
@@ -237,6 +377,10 @@
  },
  "Pot_Hole_Panic.png": {
   "path": "backgrounds/rooms/042_Pot_Hole_Panic.png",
+  "ver": "us"
+ },
+ "Quawks.gif": {
+  "path": "sprites/bank_016_Squawks/anim_00/anim_pal090.gif",
   "ver": "us"
  },
  "Razor_Ridge_map.png": {
@@ -275,12 +419,24 @@
   "path": "backgrounds/rooms/011_Springin__Spiders.png",
   "ver": "us"
  },
+ "Squawks.gif": {
+  "path": "sprites/bank_016_Squawks/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Squeals_on_Wheels.png": {
   "path": "backgrounds/rooms/010_Squeals_on_Wheels.png",
   "ver": "us"
  },
  "Squirt's_Showdown.png": {
   "path": "backgrounds/rooms/019_Squirt_s_Showdown.png",
+  "ver": "us"
+ },
+ "Squirt.png": {
+  "path": "sprites/bank_232_Squirt/anim_00/frame_00.png",
+  "ver": "us"
+ },
+ "Squitter.gif": {
+  "path": "sprites/bank_018_Squitter/anim_00/anim.gif",
   "ver": "us"
  },
  "Stampede_Sprint.png": {
@@ -311,6 +467,10 @@
   "path": "backgrounds/frontend/screen_47_231_Swanky_Backdrop.png",
   "ver": "us"
  },
+ "Swanky_Kong.gif": {
+  "path": "sprites/bank_219_NpcSwanky/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Swoopy_Salvo.png": {
   "path": "backgrounds/rooms/054_Swoopy_Salvo.png",
   "ver": "us"
@@ -337,6 +497,10 @@
  },
  "Tyrant_Twin_Tussle.png": {
   "path": "backgrounds/rooms/053_Tyrant_Twin_Tussle.png",
+  "ver": "us"
+ },
+ "Wrinkly_Kong.gif": {
+  "path": "sprites/bank_218_NpcWrinkly/anim_00/anim.gif",
   "ver": "us"
  },
  "Wrinkly_Kong_hut.png": {

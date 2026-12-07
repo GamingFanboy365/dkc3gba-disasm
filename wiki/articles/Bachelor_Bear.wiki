@@ -1,0 +1,34 @@
+{{Infobox character
+|name=Bachelor Bear
+|image=Bachelor_Bear.gif
+|species=Bear
+|role=Wants a rose and chocolates; gives a [[Banana Bird]]
+|location=Bachelor Pad, island in the middle of [[Lake Orangatanga]] (room 178)
+|first=[[Lake Orangatanga]]
+|class=218
+|bank=195 (<code>NpcBachelor</code>)
+}}
+'''Bachelor Bear''' is one of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He is new in the remake. He has just built a smart new pad on the island in the middle of [[Lake Orangatanga]], and is preparing for a hot date.
+
+== Trade ==
+On the first visit Bachelor asks for help and hands over a flower, which starts the flower and rose chain of [[Trade items]]. He needs two things for his date:
+* a '''rose''', which [[Bramble Bear]] gives in exchange for the flower;
+* a '''box of chocolates''', sold by [[Bazaar Bear]] for 20 [[Bear Coin]]s.
+With only one of the two he comments on it (the rose is very purple) and asks for the other. When the Kongs bring both, he offers to swap them for a bird. Agreeing gives a [[Banana Bird]]; refusing makes him sigh that he would surely have found a girl. Afterwards he is too busy getting ready for dates to talk, and admits that the house feels empty without the bird.
+
+== Version differences ==
+* Bachelor is one of the [[Changes from the SNES version]]: he does not exist in the original. His level record is spelled "Batchelor Bear".
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] his refusal line uses a cruder British slang word where retail says he would have "found a girl".
+
+== Technical details ==
+* Hut index 14, room 178 (record name "Batchelor Bear"): <code>HutBachelor_Init</code> (<code>0x0809BEF0</code>) and <code>HutBachelor_Update</code> (<code>0x0809BFB8</code>). His Init also spawns a flying Banana Bird (class 282) in the hut.
+* The first visit sets flag 0x23 when the flower is given. The hand-overs use <code>HudItems_GiveAway</code> (<code>0x080A9E40</code>): item 11 (chocolates) with flag 0x25 and item 10 (purple rose) with flag 0x24. The Banana Bird is flag 0x4A.
+* Texts 277-287.
+
+== See also ==
+* [[Brothers Bear]]
+* [[Bramble Bear]]
+* [[Bazaar Bear]]
+* [[Trade items]]
+
+[[Category:Brothers Bear]] [[Category:Lake Orangatanga]] [[Category:Prototype]]

@@ -1,0 +1,33 @@
+{{Infobox character
+|name=Bramble Bear
+|image=Bramble_Bear.gif
+|species=Bear
+|role=Botanist; swaps a rose for the flower and gives a [[Banana Bird]]
+|location=Bramble's Bungalow, main map near [[Cotton-Top Cove]] (room 182)
+|first=Main map of the [[Northern Kremisphere]]
+|class=220
+|bank=210 (<code>NpcBramble</code>)
+}}
+'''Bramble Bear''' is the botanist of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He lives in a bungalow on the main map near [[Cotton-Top Cove]], where he moved to get away from it all. Now the pollution from the machines of [[Mekanos]] keeps his plants from growing, and he asks the Kongs to shut those machines down.
+
+== Trade ==
+* '''Flower for rose''': when the Kongs carry the flower that [[Bachelor Bear]] gave them, Bramble recognises it as a perfect specimen of the rare ''Flupperius Petallus Pongus'' and begs for it. If they agree, he gives them a purple '''rose''' in exchange. Bachelor needs the rose for his date.
+* '''Banana Bird''': once [[KAOS]] has been beaten and the Mekanos machines are destroyed, Bramble is delighted that his flowers can grow again and gives the Kongs a [[Banana Bird]].
+Later he invites them to admire his flower display and thanks them again.
+
+== Version differences ==
+* In the remake Bramble gives his Banana Bird at any time after Mekanos has been cleared (see [[Changes from the SNES version]]).
+* No US/EU/JP difference was found in his hut.
+
+== Technical details ==
+* Hut index 17, room 182: <code>HutBramble_Init</code> (<code>0x0809ED98</code>) and <code>HutBramble_Update</code> (<code>0x0809EE54</code>). His Init spawns a flying Banana Bird (class 282) in the hut.
+* The first visit sets flag 0x1F. The flower is taken with <code>HudItems_GiveAway</code>(9, 0x21); the rose arrives as flying icon kind 14. The Banana Bird is game flag 0x41.
+* Texts 251-257 and 442.
+
+== See also ==
+* [[Bachelor Bear]]
+* [[KAOS]]
+* [[Brothers Bear]]
+* [[Trade items]]
+
+[[Category:Brothers Bear]]

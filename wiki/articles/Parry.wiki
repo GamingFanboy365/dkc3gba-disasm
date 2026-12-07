@@ -1,0 +1,44 @@
+{{Infobox character
+|name=Parry
+|image=Parry.gif
+|species=Bird ("parallel bird")
+|role=Escorting animal friend
+|location=[[Kremwood Forest]] to [[Krematoa]]
+|first=[[Squeals on Wheels]]
+|class=27 (<code>Parry</code>)
+|bank=11
+}}
+'''Parry''' the parallel bird is a small animal friend in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. Unlike the other animals he is never ridden: he flies along above the lead Kong, copying their movement, and picks up anything he touches.
+
+== Appearances ==
+Parry is released from a special crate. He first appears in [[Squeals on Wheels]] and last in [[Stampede Sprint]]. The level data places Parry crates in:
+* [[Squeals on Wheels]]
+* [[Rocket Barrel Ride]]
+* [[Barrel Drop Bounce]]
+* [[Ropey Rumpus]]
+* [[Stampede Sprint]] and its second [[Bonus Room]]
+
+== Behaviour ==
+* '''Following''': Parry keeps about 80 pixels above the lead Kong and eases towards their x position, lagging behind a little and speeding up when the Kong changes direction.
+* '''Collecting''': items he touches, such as [[Banana]]s, balloons, [[KONG letters]] and coins, are collected for the Kongs.
+* '''Booty Birds''': touching a [[Booty Bird]] beats it.
+* '''Danger''': touching any other enemy, [[Buzz]]es in particular, knocks Parry out. He falls off the screen and is gone. In a bonus room this also plays the "bonus lost" tune.
+* '''Prize''': bringing Parry safely to the No Animal Sign at the end of his section gives a bigger prize than usual, for example a blue balloon or a [[Bonus Barrel]].
+
+== Version differences ==
+No US, EU, JP or prototype difference specific to Parry was found.
+
+== Unused content ==
+Next to Parry's code there is an unreferenced flying follower (Init <code>0x08018E0C</code>, Update <code>0x08018E90</code>). It flies 45 px behind and 6 px above the lead Kong and keeps a single copy in player data +0x39C. Its animations sit next to Parry's. No class entry or placement uses it. See [[Unused content]].
+
+== Technical details ==
+* <code>ParryCrate_Init</code> (<code>0x08018770</code>, class 38) spawns Parry; <code>ParryCrate_HandleMessage</code> stores him in player data +0x3A8.
+* <code>Parry_Init</code> (<code>0x0801883C</code>), <code>Parry_Update</code> (<code>0x080188C8</code>), <code>Parry_StateFollow</code> (<code>0x08018BE8</code>), <code>Parry_FollowX</code> (<code>0x08018D38</code>), <code>Parry_FollowY</code> (<code>0x08018DBC</code>, 80 px above, at most 0x60 per frame).
+* <code>Parry_HandleSensorHits</code> (<code>0x08018900</code>): items in group 27 go to <code>Player_CollectItem</code>; Booty Birds (classes 125/126) get a defeat message; other enemy groups send Parry to <code>Parry_StateHit</code> (<code>0x08018B28</code>, sfx 0xBF, falls; player data +0x3AC = 1).
+* The No Animal Sign maps its placement value 5 to Parry (<code>NoAnimalSign_GetAnimalClass</code>, <code>0x08018508</code>), and <code>AnimalBuddy_CheckNoAnimalSign</code> (<code>0x0801A7A8</code>) pays the prize.
+
+== See also ==
+* [[Ellie]], [[Enguarde]], [[Squawks]], [[Quawks]], [[Squitter]]
+* [[Unused content]]
+
+[[Category:Animal friends]] [[Category:Unused content]]

@@ -1,0 +1,45 @@
+{{Infobox character
+|name=Enguarde
+|image=Enguarde.gif
+|species=Swordfish
+|role=Rideable animal friend (underwater)
+|location=Underwater levels from [[Lake Orangatanga]] to [[Kaos Kore]]
+|first=[[Tidal Trouble]]
+|class=23 (<code>Enguarde</code>)
+|bank=15
+}}
+'''Enguarde''' the swordfish is the underwater animal friend of ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. Riding him, the Kongs swim faster and can spear enemies that they could not touch otherwise.
+
+== Appearances ==
+Enguarde first appears in [[Tidal Trouble]] and last in [[Poisonous Pipeline]]. The level data places him in:
+* [[Tidal Trouble]]
+* [[Bazza's Blockade]]
+* [[Dingy Drain-Pipe]] (crate)
+* [[Stormy Seas]] (crate)
+* [[Barbos's Barrier]], where the boss [[Barbos]] is fought as Enguarde
+* [[Floodlit Fish]]
+* [[Pot Hole Panic]]
+* [[Poisonous Pipeline]]
+
+== Behaviour ==
+* '''Attack''': A or B makes Enguarde lunge with his bill for about 16 frames. Enemies within reach are hit.
+* '''Supercharge''': holding R charges him up; releasing the charge sends him on a super dash, a stronger attack with its own hit message.
+* Some enemies can only be beaten with him, such as the Bounty Bass. In [[Floodlit Fish]], his attack is what makes the Gleamin' Bream light up.
+* In Barbos's Barrier, Enguarde spears a [[Lurchin]] into Barbos's shell and then strikes her exposed body. His attacks are the only source of damage in that fight.
+* A riderless Enguarde bobs in the water 8 px below the surface. If the rider is knocked off, he cries and swims away. L or SELECT dismounts.
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], the Enguarde attack state does not call the routine that keeps the rider in the water.
+
+== Technical details ==
+* <code>Enguarde_Init</code> (<code>0x080192B4</code>), <code>Enguarde_Update</code> (<code>0x08019360</code>). States: <code>Enguarde_StateIdle</code> (<code>0x0801969C</code>), <code>Enguarde_StateRidden</code> (<code>0x08019768</code>), <code>Enguarde_StateSwimAway</code> (<code>0x080197DC</code>, cry sfx 0x58).
+* <code>Enguarde_HandleAttackHits</code> (<code>0x080193F4</code>) sends message 0xB to enemies in collision groups 0x40-0x64 within reach, or 0x12 during the super dash (<code>Player_IsEnguardeSuperDash</code>, <code>0x08062E9C</code>), with sfx 0x2C.
+* Charge and dash: <code>Dixie_StateEnguardeCharge</code> (<code>0x08043ED0</code>) and <code>Dixie_StateEnguardeSuperDash</code> (<code>0x08044058</code>, sfx 0x2B), with Kiddy twins. Player data +0x3B0 holds the dash flag.
+* Crates: class 37, placement +8 = 1. HUD icon animation 0x47.
+
+== See also ==
+* [[Ellie]], [[Squawks]], [[Quawks]], [[Squitter]], [[Parry]]
+* [[Barbos]]
+* [[Kong moves]]
+
+[[Category:Animal friends]] [[Category:Prototype]]

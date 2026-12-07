@@ -1,0 +1,32 @@
+{{Infobox character
+|name=Bazooka Bear
+|image=Bazooka_Bear.gif
+|species=Bear
+|role=War veteran; fires the Kongs from his cannon Big Bessie
+|location=Brigadier Bazooka Bear, [[Mekanos]] (room 175)
+|first=[[Mekanos]]
+|class=210 (<code>NpcBazaarBazooka</code>, shared with Bazaar Bear)
+|bank=199 (<code>NpcBazooka</code>)
+}}
+'''Bazooka Bear''', who introduces himself as Brigadier Bazooka, is an old soldier among the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He lives in [[Mekanos]], served in the "Kremean War", and loves his old artillery, above all his cannon '''Big Bessie'''.
+
+== Trade ==
+Big Bessie has not been fired for years for lack of ammunition, and the Brigadier would love to hear her one more time. When the Kongs bring the bowling ball that [[Blue Bear]] gave them, he wonders whether a heavy ball might do the job and offers to load up. If the Kongs agree, the Brigadier counts down and fires: on the world map, the cannon shoots the Kongs across [[Mekanos]] to a spot where they can enter the secret cave Sky-High Secret, one of the Banana Bird caves. He enjoys the noise so much that he offers another go on later visits, and starts telling war stories.
+
+== Version differences ==
+* No US/EU/JP difference was found in his hut.
+
+== Unused content ==
+* Bazooka's bunker background is larger than the screen shows. It holds a complete picture of an earlier version of the [[Mekanos]] world map, with a simpler entrance to [[Cranky's Dojo]] (record 175, background layer 2, 192x168). See [[Unused content]].
+
+== Technical details ==
+* Hut index 6, room 175: <code>HutBazooka_Init</code> (<code>0x0809D86C</code>) and <code>HutBazooka_Update</code> (<code>0x0809D8BC</code>). NPC class 210 shares <code>NpcBazaarBazooka_Init</code> (<code>0x0809B904</code>) with Bazaar Bear (class 204).
+* The bowling ball is handed over with <code>HudItems_GiveAway</code>(6, 0x1A). Firing ends with <code>Hut_ExitToMap(7)</code> (<code>0x080A17B0</code>): world-map event 7 runs <code>MapCannon</code> (class 371, <code>0x0808B048</code>), which fires the map Kongs to map entry 0x23. Pressing A there enters room 0xD5 (Sky-High Secret).
+* Texts 319-329.
+
+== See also ==
+* [[Brothers Bear]]
+* [[Blue Bear]]
+* [[Banana Bird]]
+
+[[Category:Brothers Bear]] [[Category:Mekanos]] [[Category:Unused content]]

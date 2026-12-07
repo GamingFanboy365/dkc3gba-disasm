@@ -1,0 +1,31 @@
+{{Infobox character
+|name=Blue Bear
+|image=Blue_Bear.gif
+|species=Bear
+|role=Birthday bear; swaps the present for a bowling ball
+|location=Blue's Beach Hut, [[Cotton-Top Cove]] (room 170)
+|first=[[Cotton-Top Cove]]
+|class=205 (and 228)
+|bank=201 and 202 (<code>NpcBlue</code>)
+}}
+'''Blue Bear''' is a shy, stammering member of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He lives in a beach hut in [[Cotton-Top Cove]]. It is his birthday, there is a red circle on his calendar, and he is sad because it looks as if nobody will come to his party. All his mail, he says, is bills.
+
+== Trade ==
+When the Kongs bring the '''present''' from his best friend [[Blizzard Bear]], Blue is delighted and opens it at once. It is a '''bowling ball''', which is far too heavy for him, so he gives it to the Kongs. Afterwards he offers them tea and cake, green jelly and ice cream, or a game of pass the parcel, and wishes them luck. The bowling ball is the ammunition [[Bazooka Bear]] needs for his cannon (see [[Trade items]]).
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], Blue says he gets lots of "post"; retail (US and EU) says "mail".
+
+== Technical details ==
+* Hut index 1, room 170: <code>HutBlue_Init</code> (<code>0x0809E494</code>) and <code>HutBlue_Update</code> (<code>0x0809E4E4</code>).
+* The first visit sets flag 0x17. The present is taken with <code>HudItems_GiveAway</code>(7, 0x18), and the bowling ball arrives as flying icon kind 8.
+* Blue uses two animation banks (201 and 202) and an extra NPC class, 228.
+* Texts 308-318.
+
+== See also ==
+* [[Blizzard Bear]]
+* [[Bazooka Bear]]
+* [[Brothers Bear]]
+* [[Trade items]]
+
+[[Category:Brothers Bear]] [[Category:Cotton-Top Cove]] [[Category:Prototype]]

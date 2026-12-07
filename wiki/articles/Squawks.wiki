@@ -1,0 +1,43 @@
+{{Infobox character
+|name=Squawks
+|image=Squawks.gif
+|species=Parrot (green)
+|role=Animal friend that carries the Kongs
+|location=[[Kremwood Forest]] to [[Krematoa]]
+|first=[[Springin' Spiders]]
+|class=24 (<code>Squawks</code>)
+|bank=16
+}}
+'''Squawks''' is the green parrot of ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. Instead of being ridden, he grabs a Kong with his feet and flies, and he can spit eggs at enemies. His purple twin is [[Quawks]].
+
+== Appearances ==
+Squawks first appears in [[Springin' Spiders]] and last in [[Swoopy Salvo]]. The level data places him in:
+* [[Springin' Spiders]]
+* [[Pot Hole Panic]]
+* the second [[Bonus Room]] of [[Low-G Labyrinth]]
+* the first bonus room of [[Stampede Sprint]]
+* [[Swoopy Salvo]]
+
+== Behaviour ==
+* '''Flying''': each press of A gives a flap. Holding Up gives a stronger flap and Down a weaker one, and Up and Down also change how fast Squawks sinks. His wings beat faster while he is rising, and the pitch of the flap sound follows.
+* '''Eggs''': Squawks spits eggs that tumble through the air and hit enemies. His eggs can beat green [[Buzz]]es.
+* '''Barrels''': holding B with a barrel in reach makes Squawks fly over and pick it up; releasing B lets it go.
+* A riderless Squawks hovers and slowly sinks. If the Kong is knocked away, he flies up and off the screen.
+* His hurt sprite, which went unused in the SNES version, is used in the remake.
+
+== Version differences ==
+* Squawks' hurt sprite is one of the [[Changes from the SNES version]].
+* No US/EU/JP difference was found in his code.
+
+== Technical details ==
+* <code>Squawks_Init</code> (<code>0x0801A414</code>) serves classes 24 and 25; class 25 only switches to palette 0x5A (see [[Quawks]]). <code>Squawks_Update</code> (<code>0x0801A500</code>) plays the wing-flap sfx 0x16 and limits the riderless fall to 0x580.
+* States: <code>Squawks_StateIdle</code> (<code>0x0801A614</code>), <code>Squawks_StateRidden</code> (<code>0x0801A678</code>), <code>Squawks_StateFlyAway</code> (<code>0x0801A6CC</code>).
+* Kong side: <code>Dixie_StateSquawks</code> (<code>0x08044DE8</code>), <code>Player_SquawksFlap</code> (<code>0x080456B0</code>: flap impulse -0x280 with Up, -0xC0 with Down, -0x180 otherwise), <code>Dixie_StateSquawksGrabBarrel</code> (<code>0x0804521C</code>), with Kiddy twins.
+* Eggs: class 42 (<code>SquawksEgg_Init</code> <code>0x08060D2C</code>, bank 17); a hit sends message 0x15.
+* Crates: class 37, placement +8 = 2. HUD icon animation 0x45 (shared with Quawks).
+
+== See also ==
+* [[Quawks]], [[Ellie]], [[Enguarde]], [[Squitter]], [[Parry]]
+* [[Kong moves]]
+
+[[Category:Animal friends]]

@@ -1,0 +1,34 @@
+{{Infobox character
+|name=Quawks
+|image=Quawks.gif
+|species=Parrot (purple)
+|role=Animal friend that carries the Kongs and barrels
+|location=[[Mekanos]] and [[Razor Ridge]]
+|first=[[Low-G Labyrinth]]
+|class=25 (shares the <code>Squawks</code> code)
+|bank=16, palette 0x5A
+}}
+'''Quawks''' is a purple parrot and the twin of [[Squawks]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He carries the Kongs through the air in the same way, but he cannot spit eggs. Instead, his job is to carry a barrel.
+
+== Appearances ==
+Quawks appears in only two levels:
+* [[Low-G Labyrinth]]
+* [[Buzzer Barrage]]
+
+== Behaviour ==
+Flying works exactly like Squawks: A flaps, Up and Down change the strength of the flap and how fast he sinks. With a barrel in reach, holding B makes him pick it up, and releasing B drops or throws it. If the Kong is knocked away, Quawks flies off the screen.
+
+== Version differences ==
+No difference between US, EU, JP or the [[Prototype (2005-05-06)|prototype (2005-05-06)]] was found that concerns Quawks alone.
+
+== Technical details ==
+* Quawks is class 25. <code>Squawks_Init</code> (<code>0x0801A414</code>) serves both classes and only changes the palette to 0x5A for class 25. Every other callback is shared with class 24.
+* His sprites are Squawks' animation bank 16 drawn with palette 0x5A. The extracted image <code>anim_pal090.gif</code> in bank 16 shows this colouring (0x5A = 90).
+* In animal crates he is placement +8 = 3 (<code>EllieCrate_GetAnimalClass</code>). The HUD icon (animation 0x45) is shared with Squawks.
+
+== See also ==
+* [[Squawks]]
+* [[Kong moves]]
+* [[Animal Barrel]]
+
+[[Category:Animal friends]]

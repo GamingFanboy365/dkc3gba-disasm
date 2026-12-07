@@ -1,0 +1,41 @@
+{{Infobox character
+|name=Kroctopus
+|image=Kroctopus.png
+|species=Octopus-like creature
+|role=Boss of [[Razor Ridge]] (new in the remake)
+|location=[[Kroctopus Krush]] (room 44)
+|first=[[Kroctopus Krush]]
+|class=294 (<code>Kroctopus</code>)
+|bank=0x110 (tentacles), 0x113 (bombs)
+}}
+'''Kroctopus''' is the boss of [[Razor Ridge]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. It is one of the new bosses of the remake, fought in [[Kroctopus Krush]]. The Kongs cannot hurt it directly; they have to turn its own bombs against it.
+
+== Battle ==
+Kroctopus attacks with three long tentacles made of green segments, which shoot out, snap at the Kongs and pull back. It also sinks down with a wobble, and it drops bombs with lit fuses from above. The bombs fall into one of nine columns, bounce on the ground, flash during the last second of the fuse and explode.
+
+The trick is to lure a tentacle onto a bomb. When a tentacle is caught in an explosion, it recoils, shaking, and Kroctopus takes damage. It turns redder as it gets hurt. After enough damage it is beaten and its tentacles are removed.
+
+== Reward ==
+Kroctopus gives a [[Bonus Coin]], or a [[Bear Coin]] if that coin has already been collected.
+
+== Version differences ==
+* Kroctopus is new in the GBA version; on the SNES, Razor Ridge had [[Barbos]] as its boss (see [[Changes from the SNES version]]). The fight uses the "Arich Boss" theme (song 14), shared with [[Arich]].
+* {{Version note|EU|In EU and JP, the attack step that aims at the player does not track, and does not advance, while the player is between the left and right tentacles and below the middle one. US has no such check.}}
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]]:
+** the bombs appear in place, blink for the last 60 frames of the fuse and explode, without falling or bouncing;
+** the tentacles are not destroyed when Kroctopus is defeated;
+** Kroctopus is reported to drop TNT barrels;
+** Kroctopus Krush is marked with banana peels on the world map.
+
+== Technical details ==
+* <code>Kroctopus_Init</code> (<code>0x0802F3A0</code>) spawns three <code>KroctopusTentacle</code> actors (class 295, <code>0x08030248</code>). Each has seven segment channels (bank 0x110) with collision nodes in group 0x41 and a sensor for bombs (group 0x6C). Tentacle states: idle, <code>KroctopusTentacle_StateExtend</code> (<code>0x0803091C</code>), <code>KroctopusTentacle_StateBite</code> (<code>0x0803098C</code>), <code>KroctopusTentacle_StateRetract</code> (<code>0x08030A0C</code>) and <code>KroctopusTentacle_StateRecoil</code> (<code>0x08030A68</code>, hit by an exploding bomb).
+* The attack sequence is a list of 12-byte steps at <code>0x080E172C</code> (<code>Kroctopus_GotoStep</code>, <code>0x0802F8E0</code>), with steps such as <code>Kroctopus_StepSink</code> (<code>0x08030144</code>) and <code>Kroctopus_StepDropBomb</code> (<code>0x0803021C</code>).
+* <code>Kroctopus_DropBomb</code> (<code>0x0802F59C</code>) spawns class 296 (<code>KroctopusBomb_Init</code> <code>0x08030AE0</code>, bank 0x113) in column 0-8 (x from table <code>0x080E1718</code>) or a random one. <code>KroctopusBomb_StateFall</code> (<code>0x08030BAC</code>) bounces and counts the fuse down; <code>KroctopusBomb_StateExplode</code> (<code>0x08030CCC</code>) grows a harmful hitbox.
+* The boss id used by the Bonus Coin code is 85. The background is drawn on layer 1 of room 44.
+
+== See also ==
+* [[Kroctopus Krush]]
+* [[Razor Ridge]]
+* [[Barbos]]
+
+[[Category:Bosses]] [[Category:Razor Ridge]] [[Category:Regional differences]] [[Category:Prototype]]

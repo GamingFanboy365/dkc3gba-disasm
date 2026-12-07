@@ -1,0 +1,40 @@
+{{Infobox character
+|name=Diddy Kong
+|image=Diddy_Kong_rescued.gif
+|species=Kong (monkey)
+|role=Captured hero; rescued after [[Kastle Kaos]]
+|location=[[Kaos Kore]] (ending scene of Kastle Kaos)
+|first=[[Kastle Kaos]]
+|class=285 (<code>RescuedKong</code>, Diddy copy)
+|bank=216 (0xD8)
+}}
+'''Diddy Kong''' is [[Donkey Kong]]'s young sidekick and [[Dixie Kong]]'s friend. In ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' he is one of the two missing Kongs, and he is not playable.
+
+== Overview ==
+Diddy goes exploring with DK before the game begins, and neither of them returns. Their disappearance is the reason Dixie travels to the [[Northern Kremisphere]]. Along the way [[Cranky Kong]] keeps reminding her what the trip is for: after one of the boss fights he remarks that the win has brought Diddy's rescue a step nearer.
+
+Diddy and DK have been captured to power [[KAOS]]. After KAOS's second defeat in [[Kastle Kaos]], both Kongs jump out of a capsule that falls from the robot. DK is then told not to worry, because thanks to Dixie it is all over. The scene then leads into the [[Credits]].
+
+== Appearances ==
+* [[Kastle Kaos]]: the rescue scene after the boss fight.
+* [[Funky's challenges]]: nine different swimming Kongs appear in the "Protect" challenge (see [[Kong cameos]]).
+* Diddy's name survives inside the game as the "Diddymask Frontend", the record for the diving-mask boot sequence.
+
+== Behaviour ==
+In the rescue scene Diddy is a second copy of the same cutscene actor as DK, mirrored to face right. He jumps out, lands, stands and talks; he cannot be controlled.
+
+== Version differences ==
+* Diddy's sounds come from ''Diddy Kong Racing''. His falling scream from ''Donkey Kong 64'' is also reused: the game plays it when [[Kiddy Kong]] falls in a toboggan level, and when Cranky is hit in [[Cranky's Dojo]].
+* No difference in the rescue scene between US, EU and JP was found.
+
+== Technical details ==
+* Diddy is spawned by <code>KaosCapsule_StateFall</code> (<code>0x08055478</code>) as the second class-285 actor. <code>RescuedKong_SetDiddy</code> (<code>0x08054C98</code>) switches that copy to bank 0xD8 and makes it face right.
+* <code>KaosCapsule_Init</code> (<code>0x08055360</code>) loads bank 0xD8 together with DK's and Cranky's banks. The extractor files bank 216 under the capsule's name because the capsule loads it.
+* The cutscene text ids are 406-410 (<code>KaosCapsule_StateCutscene</code>, <code>0x080555B8</code>).
+
+== See also ==
+* [[Donkey Kong]]
+* [[Dixie Kong]]
+* [[KAOS]]
+
+[[Category:Kongs]] [[Category:Kaos Kore]]

@@ -1,0 +1,38 @@
+{{Infobox character
+|name=Arich
+|image=Arich.gif
+|species=Giant spider
+|role=Boss of [[Kremwood Forest]]
+|location=[[Arich's Ambush]] (room 13)
+|first=[[Arich's Ambush]]
+|class=202 (<code>Arich</code>)
+|bank=225-228
+}}
+'''Arich''' is a giant spider and the boss of [[Kremwood Forest]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He is fought in the treetops in [[Arich's Ambush]], and he guards the patch that [[Funky Kong]] needs to build the [[Hover Craft]].
+
+== Battle ==
+Arich bounces around the arena, leaps to the middle, rises on his thread and spits venom. His shots fly in arcs and bounce on the floor, and he spits them in fixed patterns to the left and right. When the Kongs stand to one side he flies to the other corner and spits a shot aimed straight at them. A Kong who stands on top of him triggers a counter-move.
+
+The only way to hurt him is with a barrel. A barrel always lies on the ground; if there is none, a new one appears at the same spot. Each barrel hit to the face moves the fight on to its next phase, and the phases get faster and more aggressive. After four barrel hits Arich makes a last leap, falls and bounces, and is beaten.
+
+== Reward ==
+Arich drops the '''patch''', one of the [[Trade items]] that Funky Kong needs; it lets him build the Hover Craft. If the patch has already been collected, Arich gives a [[Bear Coin]] instead. Afterwards [[Cranky Kong]] says that the spider will spin no more webs and tells the Kongs to take the patch to Funky.
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], Arich's shots also bounce off the ceiling and start 8 px higher, and his level flag on the world map never changes.
+* The remake gives Arich his own boss theme (song 14, "Arich Boss"), which [[Kroctopus]] shares. It has no SNES counterpart.
+
+== Technical details ==
+* <code>Arich_Init</code> (<code>0x0802357C</code>). The fight is a script of ops with phase markers. <code>Arich_CheckHits</code> (<code>0x08023A1C</code>) takes message 0xD (a barrel) with sfx 0x9F and skips to the next phase; hits on the legs only play sfx 0x26.
+* Script ops include <code>Arich_OpBounceA</code> (<code>0x08024250</code>, speed 0x1C0), <code>Arich_OpBounceB</code> (<code>0x080242A4</code>, 0x1E0), <code>Arich_OpLeapToCenter</code> (<code>0x080243D0</code>), five spit ops from <code>Arich_OpSpitLeft</code> (<code>0x080245D8</code>) to <code>Arich_OpSpitFarRight</code> (<code>0x080246DC</code>), <code>Arich_OpRise</code> (<code>0x080247A0</code>) and the defeat ops <code>Arich_OpDefeatLeap</code> / <code>Arich_OpDefeatFall</code>.
+* <code>Arich_StateSpitAtPlayer</code> (<code>0x0802493C</code>) fires the aimed shot, followed by a 60-frame wait. <code>Arich_StateCounterRider</code> (<code>0x08024A10</code>) reacts to a Kong on top, followed by a 180-frame wait.
+* <code>Arich_RespawnBarrel</code> (<code>0x08023AF0</code>) checks every 32 frames and spawns a barrel at x 0xD4 px if none exists.
+* Shots are class 203 (<code>ArichShot_Init</code> <code>0x08024D44</code>, bank 224). <code>Arich_SpawnReward</code> (<code>0x08024EF0</code>) spawns trade item 0 unless game flag 0x30 is set, else a Bear Coin.
+
+== See also ==
+* [[Arich's Ambush]]
+* [[Funky Kong]]
+* [[Hover Craft]]
+* [[Belcha]], [[Squirt]]
+
+[[Category:Bosses]] [[Category:Kremwood Forest]] [[Category:Prototype]]

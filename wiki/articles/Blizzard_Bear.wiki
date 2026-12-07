@@ -1,0 +1,32 @@
+{{Infobox character
+|name=Blizzard Bear
+|image=Blizzard_Bear.gif
+|species=Bear (grizzly)
+|role=Gives the present for Blue's birthday
+|location=Blizzard's Basecamp, [[K3]] (room 177)
+|first=[[K3]]
+|class=212
+|bank=196 (<code>NpcBlizzard</code>)
+}}
+'''Blizzard Bear''' is one of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He lives at a basecamp high in the snows of [[K3]], where his house is completely buried. He is surprised that anyone found him at all.
+
+== Trade ==
+Blizzard has been stuck up the mountain for weeks: he broke his leg while sledding. That means he is going to miss the birthday of his best friend, [[Blue Bear]]. He asks the Kongs to do him a favour; if they agree, he gives them a '''present''' to take to Blue. If they refuse, he hopes they catch a cold. On later visits he asks whether Blue liked the present, which took him ages to choose, and jokes that the cold up there could freeze the hind leg off the Kongs' cousin Donkey.
+
+The present starts the chain that leads through Blue's bowling ball to [[Bazooka Bear]]'s cannon (see [[Trade items]]).
+
+== Version differences ==
+* In the remake Blizzard is drawn as a grizzly bear. This is part of the redesign of all the Brothers Bear (see [[Changes from the SNES version]]).
+* No US/EU/JP difference was found in his hut.
+
+== Technical details ==
+* Hut index 8, room 177: <code>HutBlizzard_Init</code> (<code>0x0809E238</code>) and <code>HutBlizzard_Update</code> (<code>0x0809E278</code>).
+* The present arrives as flying icon kind 9 (<code>FlyingIcon_Start</code>, <code>0x080AB3B8</code>) and is trade item 7.
+* Texts 330-338.
+
+== See also ==
+* [[Blue Bear]]
+* [[Brothers Bear]]
+* [[Trade items]]
+
+[[Category:Brothers Bear]] [[Category:K3]]

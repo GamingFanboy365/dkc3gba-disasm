@@ -1,0 +1,40 @@
+{{Infobox character
+|name=Barbos
+|image=Barbos.png
+|species=Giant sea urchin
+|role=Boss of [[Pacifica]]
+|location=[[Barbos's Barrier]] (room 38)
+|first=[[Barbos's Barrier]]
+|class=267 (<code>Barbos</code>)
+|bank=267-271
+}}
+'''Barbos''' is a huge sea urchin and the boss of [[Pacifica]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. She is fought underwater in [[Barbos's Barrier]], with the Kongs riding [[Enguarde]].
+
+== Battle ==
+Barbos sits deep in the arena, watching the Kongs with two eyes that follow them and blink. She is protected by [[Lurchin]]s, spiny urchins that swim around her, and more of them arrive at regular intervals. To hurt her, Enguarde must spear a Lurchin so that it is knocked into her shell; that exposes her body, which Enguarde can then strike.
+
+Barbos also fights back:
+* she launches a '''missile shell''' that spirals towards the Kongs. It can be lured into a wall or into a Lurchin;
+* she fires a fan of five spines.
+An invisible barrier keeps the Kongs back at first. During the fight it is removed block by block from the top, and the Kongs are steered further down towards her.
+
+== Reward ==
+Barbos gives a [[Bonus Coin]], or a [[Bear Coin]] if that coin has already been collected. [[Cranky Kong]], in his goggles, then remarks that Enguarde came in handy against the strange sea creature.
+
+== Version differences ==
+* On the SNES, Barbos was the boss of Razor Ridge. The remake moves her to the new world [[Pacifica]] and gives Razor Ridge the new boss [[Kroctopus]] (see [[Changes from the SNES version]]).
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], Barbos's Barrier is marked with banana peels on the world map.
+
+== Technical details ==
+* <code>Barbos_Init</code> (<code>0x08024FD0</code>, class 267) spawns two eyes (class 268, <code>BarbosEye_Init</code> <code>0x08025DF0</code>, banks 267/268) and the barrier solids 273 and 274. The fight is a script of 8-byte steps at <code>0x080DF9BC</code>.
+* Script ops: <code>Barbos_OpSpawnLurchins</code> (<code>0x08025810</code>, class 269, bank 142), <code>Barbos_OpLurchinLoop</code> (<code>0x080258A4</code>, a class-146 Lurchin every 180 frames), <code>Barbos_OpSpawnShell</code> (<code>0x08025BB4</code>, a class-270 missile shell 80 px above unless one is alive), <code>Barbos_OpFireSpines</code> (<code>0x08025C04</code>, five class-271 spines), <code>Barbos_OpExtend</code> / <code>Barbos_OpRetract</code>, and <code>Barbos_OpRemoveBarrier</code> (<code>0x08025DA4</code>), which destroys the highest class-272 invisible solid still present.
+* Enguarde's attack messages (0xB and 0x12) are the damage source. In this room a knocked Lurchin bounces between x 0xA0 and 0x168.
+* <code>Barbos_SpawnReward</code> (<code>0x08025660</code>) spawns the Bonus Coin or a Bear Coin. The boss id used by the Bonus Coin code is 62. <code>BossVictory_Update</code> spawns the goggled Cranky in room 0x26.
+
+== See also ==
+* [[Barbos's Barrier]]
+* [[Enguarde]]
+* [[Lurchin]]
+* [[Kroctopus]]
+
+[[Category:Bosses]] [[Category:Pacifica]] [[Category:Prototype]]

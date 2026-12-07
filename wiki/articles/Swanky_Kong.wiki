@@ -1,0 +1,40 @@
+{{Infobox character
+|name=Swanky Kong
+|image=Swanky_Kong.gif
+|species=Kong (gorilla)
+|role=Host of [[Swanky's Dash]]
+|location=One hut in each of the eight main worlds (room 201)
+|first=[[Lake Orangatanga]]
+|class=217 (<code>NpcSwanky</code>)
+|bank=219 (<code>NpcSwanky</code>)
+}}
+'''Swanky Kong''' is the showman of the Kong family. In ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' he runs [[Swanky's Dash]], a new running minigame that replaces his sideshow from the SNES original.
+
+== Overview ==
+Swanky welcomes the Kongs to his "VR dome", promises prizes fit for a king, and boasts that his show is on the road in every land. Each game costs two [[Bear Coin]]s. If the Kongs cannot pay, he has a long list of polite ways of saying so.
+
+Only [[Dixie Kong]] may play. When [[Kiddy Kong]] is in the team, Swanky tells him that no minors are allowed and that it is up to Dixie. In the dash Dixie runs along a track drawn in pseudo-3D and collects gold stars before the time runs out. The A Button jumps and Down on the +Control Pad ducks. Hitting one of the spiky obstacles makes her drop the stars she has collected.
+
+== Appearances ==
+A Swanky hut stands on the world map of each of the eight main worlds, from [[Lake Orangatanga]] to [[Kaos Kore]]. There is none in [[Krematoa]]. Each hut leads to its own course (eight in all), chosen from the map location.
+
+== Behaviour ==
+After a run, Swanky reports how many stars Dixie collected out of the course total. A run counts as a prize win when she collects more than 89 percent of the stars. The first win pays a [[Banana Bird]]. Swanky also keeps a best score and initials for each course, both per save file and for the whole cartridge. The hut music is song 9, the theme shared by all huts.
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]], Dixie runs faster in Swanky's Dash.
+* Swanky's Dash is new in the remake (see [[Changes from the SNES version]]). The cheat EXTRAS and the [[Extras menu]] make it playable from the main menu.
+
+== Technical details ==
+* Hut index 13: <code>HutSwanky_Init</code> (<code>0x080A070C</code>), <code>HutSwanky_Update</code> (<code>0x080A08B4</code>), <code>HutSwanky_Draw</code> (<code>0x080A0BC8</code>), <code>HutSwanky_SayResult</code> (<code>0x080A0D1C</code>). NPC: class 217, <code>NpcSwanky_Init</code> (<code>0x080A1D3C</code>).
+* <code>Swanky_IsPrizeScore</code> (<code>0x080A925C</code>) computes the score as a percentage of <code>SwankyDash_CountStars</code> and returns 1 above 89. The Banana Bird is game flag 0x4D.
+* The dash is game mode 7: <code>SwankyDash_Init</code> (<code>0x08095D38</code>), <code>SwankyDash_Update</code> (<code>0x08095FB8</code>). The courses are rooms 219-226 ("Swankys World 1-8"), which play song 21 (Jangle Bells). <code>Swanky_GetRoomForMapLocation</code> (<code>0x080A90C8</code>) picks the course.
+* Records: <code>Swanky_SetRecord</code> (<code>0x080A9190</code>), <code>Swanky_SetFileBest</code> (<code>0x080A9204</code>). The score is kept at <code>gGameState+0x170</code>.
+* Texts: 58 (first visit), 61 (Kiddy turned away and rules), 79-86 (not enough coins), 87 (result), 88 (Banana Bird).
+
+== See also ==
+* [[Swanky's Dash]]
+* [[Cranky Kong]]
+* [[Funky Kong]]
+
+[[Category:Kongs]] [[Category:Prototype]]

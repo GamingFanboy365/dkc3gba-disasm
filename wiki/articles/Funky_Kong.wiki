@@ -1,0 +1,72 @@
+{{Infobox character
+|name=Funky Kong
+|image=Funky_Kong.gif
+|species=Kong (gorilla)
+|role=Vehicle rental and minigame host
+|location=[[Funky's Rentals]] on the main map of the [[Northern Kremisphere]] (room 187)
+|first=[[Funky's Rentals]]
+|class=213 (<code>NpcFunky213</code>); helpers 223-226
+|bank=351 (<code>NpcFunky</code>)
+}}
+'''Funky Kong''' is the laid-back surfer Kong who runs [[Funky's Rentals]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He lends the Kongs the vehicles they need to travel around the [[World map]], and in the remake he also hosts four minigames, [[Funky's challenges]].
+
+== Overview ==
+Funky has opened a boat shop on the island where the adventure begins. On the first visit he greets [[Dixie Kong]], says he has brought her cousin [[Kiddy Kong]] along, and explains the two team-up tricks: Kiddy can throw Dixie high into the air, and a thrown Kiddy can smash through some floors. In the story, Dixie finds Kiddy at Funky's chewing a spare tyre.
+
+Funky is always short of spare parts. Each new vehicle needs something the Kongs bring back from their travels:
+{| class="wikitable"
+! Vehicle !! What Funky needs
+|-
+| [[Motor Boat]] || Nothing; available from the start
+|-
+| [[Hover Craft]] || The patch, dropped by [[Arich]]
+|-
+| [[Turbo Ski]] || Both skis, from [[Squirt]] and [[KAOS]]
+|-
+| [[Gyrocopter]] || All 46 [[DK Coin]]s
+|}
+When the second ski arrives he builds what he calls his ultimate boat. When every DK Coin has been found he first jokes that he has nothing new to show, then presents his finest creation, the "Funky-Copter".
+
+== Funky's challenges ==
+The hut menu offers "Hire boat", "Hire vehicle", "Funky's Challenge" and "Leave". The four challenges are Destroy, Disarm, Protect and Race. Which ones can be played depends on the vehicles already unlocked. Each challenge pays out a prize, and clearing all of them earns a [[Banana Bird]]. Funky's Protect challenge is where several other Kongs make a cameo (see [[Kong cameos]]).
+
+{| class="wikitable"
+! # !! Challenge !! Room !! Vehicle
+|-
+| 0 || Destroy || 0xB7 || Motor Boat
+|-
+| 1 || Disarm || 0xB9 || Motor Boat
+|-
+| 2 || Protect || 0xB8 || Hover Craft
+|-
+| 3 || Race || 0xEA || Turbo Ski
+|}
+The game keeps a best score and three initials for each challenge.
+
+== Behaviour ==
+Funky stands in his hut, talks through the shared hut text box and replaces "XXXXX" in his lines with Dixie, Kiddy or "Kongs", depending on who is visiting. The hut plays the Brothers Bear theme (song 9), which the remake uses for all huts.
+
+== Version differences ==
+* {{Version note|US|The Gyrocopter needs all DK Coins and game flag 7, which is set by Funky's earlier "find all the DK coins" speech. EU and JP hand it over as soon as all DK Coins are found.}}
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]]:
+** the [[Extras menu]] lists "Funky's Challenge";
+** challenges 2 and 3 are swapped, and the Race crashes, so Funky's Banana Bird cannot be won;
+** the minigames have no music of their own (the hut theme keeps playing) and no sound effects; bullets are white;
+** there are 5 challenge records instead of 4, and the hovercraft, gyrocopter and turbo ski have no state machines.
+
+== Unused content ==
+* A fifth challenge, a slalom in room 0xEB with its own craft class (232), exists in the code but is not offered by the menu.
+
+== Technical details ==
+* Hut index 10 in the hut tables (<code>HutFunky_Init</code> <code>0x0809F904</code>, <code>HutFunky_Update</code> <code>0x0809FB20</code>). <code>HutFunky_IsChoiceUnlocked</code> (<code>0x080A06AC</code>) gates the menu entries on game flags. <code>NpcFunky_CheckUnlocked</code> (<code>0x080A1044</code>) decides which vehicles are available.
+* NPC actors: class 213 (<code>NpcFunky213_Init</code> <code>0x0809BC34</code>) and helper classes 223-226 (<code>NpcFunky223_Init</code> <code>0x080A0E14</code> and others).
+* Challenge records are 32-bit values at <code>gGameState+0x1CC</code> (higher is better for challenges 0-2, lower for the race). Initials are at <code>gGameState+0x1C0</code>.
+* Texts: 134 (first visit), 145 (both skis), 158 (all DK Coins), 167-170 (challenge briefings), 449 (all challenges cleared).
+
+== See also ==
+* [[Funky's Rentals]]
+* [[Funky's challenges]]
+* [[Kong cameos]]
+* [[Cranky Kong]]
+
+[[Category:Kongs]] [[Category:Regional differences]] [[Category:Prototype]]

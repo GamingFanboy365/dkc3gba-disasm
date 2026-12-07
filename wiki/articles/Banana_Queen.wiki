@@ -1,0 +1,42 @@
+{{Infobox character
+|name=Banana Queen
+|image=Banana_Queen.gif
+|species=Giant bird
+|role=Mother of the [[Banana Bird]]s; final ally against K. Roolenstein
+|location=Banana Queen's hut on the main map of the [[Northern Kremisphere]] (room 203)
+|first=Main map of the [[Northern Kremisphere]]
+|class=290 (<code>NpcBananaQueen290</code>), 293; 307 (<code>MapBananaQueen</code>)
+|bank=295 (<code>NpcBananaQueen</code>); 0x160 on the map
+}}
+The '''Banana Queen''' is the mother of the [[Banana Bird]]s in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. [[Baron K. Roolenstein]] has trapped her behind a magic barrier in the clouds, and freeing her is the game's final goal.
+
+== Overview ==
+When the Kongs first find her, the Banana Queen explains that K. Rool sealed her behind an evil barrier with a powerful spell, and had his Kremlings hide her children, the only ones who can break the Crystal Key that holds the seal. She asks the Kongs to find all of her children and promises that, in return, she will rid the land of K. Rool for good.
+
+On later visits she says how many children are still missing, and has a few lines about what she plans to do to K. Rool once she is out. When all 20 Banana Birds are home, she sends the Kongs to [[Wrinkly Kong]], whose birds then carry the lead Kong up to her.
+
+== The reunion ==
+With every bird back, the Queen invites her children to sing along. Fifteen glyphs light up one at a time around the seal until it is complete. The red barrier shakes and shatters, the Queen thanks the Kongs and the whole scene rises 74 pixels. She then flies the Kongs across the world map on her back, and goes after K. Rool. In the final scene the screen shakes around K. Rool's craft and a giant egg drops on him; Dixie and Kiddy sit on the egg, ski boats pass by, and an ape holds up a "THE END" board that rises out of the water. This is the game's full ending (see [[Story of Donkey Kong Country 3]]).
+
+== Version differences ==
+* {{Version note|US|The [[Music Player]] names song 10 "Banana Queen". EU English and JP call it "Jungle Ambience"; the other EU languages still use names that mean "Banana Queen". The song itself plays at the start of [[Stampede Sprint]], not in her room, which uses the shared hut theme (song 9).}}
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]]:
+** her hut uses fixed texts only. Retail adds the Banana Bird count ("you still need XX of my children") and a branch for cleared levels;
+** her ending speech is one string, and the count text reads "00 of my children";
+** beating K. Rool on the [[Knautilus]] always leads straight to her room;
+** the ski boats, the "THE END" sign and the world-map Banana Birds do not exist yet.
+
+== Technical details ==
+* Hut index 18: <code>HutBananaQueen_Init</code> (<code>0x0809C564</code>) and <code>HutBananaQueen_Update</code> (<code>0x0809C748</code>). Init reads <code>gGameState+0x220</code>, the bird-ride flag set by Wrinkly.
+* <code>NpcBananaQueen290_StartReunion</code> (<code>0x0809B510</code>) and <code>NpcBananaQueen290_StateReunion</code> (<code>0x0809B554</code>) spawn the 15 <code>BananaQueenGlyph</code> actors (class 291, bank 0x128; 0x129 for the complete seal), shatter the <code>BananaQueenBarrier</code> (class 292, banks 0x12A/0x12B), show text 415, scroll the scene, set flag 0x4E and call <code>Hut_ExitToMap(6)</code>.
+* World-map event 6: <code>MapBananaQueen</code> (class 307, <code>0x0809AFE4</code>, bank 0x160) follows a path with Dixie and Kiddy on her back. The bird flight to her room uses <code>MapBananaBird</code> (class 308, <code>0x0809B18C</code>).
+* End sequence (room 227, game mode 11): <code>EndSeqKRool</code> (297), <code>EndSeqSkiBoat</code> (298), <code>EndSeqTheEndSign</code> (299), <code>EndSeqEgg</code> (300, <code>0x0809A864</code>) and its shards (301). <code>EndSequence_Update</code> (<code>0x0809A31C</code>) waits for A or START, sets flag 0x4F and moves on to room 237 or 238.
+* The Banana Birds are game flags 0x3A-0x4D. Texts: 412-421.
+
+== See also ==
+* [[Banana Bird]]
+* [[Wrinkly Kong]]
+* [[Baron K. Roolenstein]]
+* [[Credits]]
+
+[[Category:Regional differences]] [[Category:Prototype]]

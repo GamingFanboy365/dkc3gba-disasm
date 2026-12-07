@@ -1,0 +1,33 @@
+{{Infobox character
+|name=Baffle Bear
+|image=Baffle_Bear.gif
+|species=Bear
+|role=Code breaker; reveals how to open a secret cave
+|location=Baffle's Code Room, [[Kaos Kore]] (room 180)
+|first=[[Kaos Kore]]
+|class=222
+|bank=209 (<code>NpcBaffle</code>)
+}}
+'''Baffle Bear''' calls himself the master of code. He is one of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' and lives in the Code Room in [[Kaos Kore]]. He is stuck on a code that he cannot break, and has a hunch that he is looking at it the wrong way round.
+
+== Trade and riddle ==
+Baffle often talks backwards, or with the vowels left out, which hints at the answer. When the Kongs bring the mirror from [[Bazaar Bear]], he asks to borrow it. In the mirror the code turns out to be a riddle written backwards: at the two stones, make an eight, and the gate will open. He returns the mirror afterwards.
+
+The riddle refers to two rocks on the [[Kaos Kore]] world map. Steering the Kongs in a figure of eight around the two rocks opens a hidden lid there. Behind it is the secret cave Sewer Stockpile, one of the Banana Bird caves.
+
+== Version differences ==
+* No US/EU/JP difference was found in his hut.
+
+== Technical details ==
+* Hut index 9, room 180: <code>HutBaffle_Init</code> (<code>0x0809C2CC</code>) and <code>HutBaffle_Update</code> (<code>0x0809C320</code>).
+* The mirror is lent with <code>HudItems_GiveAway</code>(5, 0x15) and comes back with flag 0x16.
+* The figure eight is detected by <code>MapEightSecret</code> (class 355, <code>MapEightSecret_Init</code> <code>0x08088A1C</code>), an invisible trigger between the two rocks (class 352). It counts crossings; after 17 it sets flag 0x50 and opens map node 0x23, which leads to room 211 (Sewer Stockpile). The wooden cover <code>KaosKoreSecretLid</code> (class 358, <code>0x0808AF58</code>) is removed once flag 0x50 is set.
+* Texts 361-372 (369-372 are the backwards and vowel-less greetings).
+
+== See also ==
+* [[Brothers Bear]]
+* [[Barter Bear]]
+* [[Kaos Kore]]
+* [[Banana Bird]]
+
+[[Category:Brothers Bear]] [[Category:Kaos Kore]]

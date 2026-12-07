@@ -1,0 +1,57 @@
+{{Infobox character
+|name=Dixie Kong
+|image=Dixie_Kong.gif
+|species=Kong (monkey)
+|role=Playable lead character
+|location=Every level of the [[Northern Kremisphere]]
+|first=[[Lakeside Limbo]]
+|class=1 and 2 (<code>PlayerKong</code>)
+|bank=0 (<code>Dixie</code>), palette 14
+}}
+'''Dixie Kong''' is the main playable character of ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. After [[Donkey Kong]] and [[Diddy Kong]] disappear, she travels to the [[Northern Kremisphere]] with her young cousin [[Kiddy Kong]] to find them. A new save starts with Dixie in the lead, and the two Kongs can swap places at any time.
+
+== Overview ==
+Dixie is the lighter and quicker of the two Kongs. Her signature move is the '''helicopter spin''': she twirls her ponytail in mid-air to slow her fall and drift sideways. Kiddy cannot do this, so Dixie is the better choice for long gaps. The two Kongs share almost all other moves (see [[Kong moves]]).
+
+Only Dixie can play [[Swanky's Dash]]. Swanky turns Kiddy away as too young, and the minigame itself uses its own running Dixie sprite. When both Kongs are present and Dixie is hit, Dixie is knocked out and Kiddy takes over. If she is alone, the hit costs a life.
+
+== Appearances ==
+* All normal and boss levels, as the lead or the partner Kong. In [[Bleak's House]] she is a separate actor that throws snowballs at [[Bleak]].
+* The world maps, where she walks between level markers and drives [[Funky's Rentals|Funky's vehicles]].
+* The huts. Dialogue that contains the name token <code>XXXXX</code> uses "Dixie" when she is alone, "Kiddy" when Kiddy is alone, and "Kongs" when both are present.
+* The ending. Dixie and Kiddy land on a giant egg while [[Baron K. Roolenstein]] escapes, and the [[Banana Queen]] flies them over the map.
+
+== Physics ==
+Values from Dixie's state routines, in 1/256 px per frame:
+{| class="wikitable"
+! Value !! Dixie !! [[Kiddy Kong|Kiddy]]
+|-
+| Walk max speed || 0x1B0 || 0x180
+|-
+| Swim deceleration || 0x14 || 5
+|-
+| Run animation rates || 0x41 / 0x24 || 0x2D / 0x19
+|-
+| High barrel throw (x, y) || ±0x1C8, -0x640 || ±0x198, -0x800
+|}
+Values documented for Dixie's routines only: run max speed 0x240; jump start speed -0x550 (-0x570 in low gravity); during the helicopter spin the fall speed is capped at 0x99 and air control at 0x230.
+
+== Version differences ==
+* The flagpole at the end of a level is recoloured by who cleared it: palette 0x35 for a Dixie clear, 0x36 for a Kiddy clear (<code>LevelFlagpole_UpdateFlag</code>). In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the map flags are reported to be always pink, which is Dixie's colour.
+* {{Version note|EU|On the EU and JP world maps a cleared level's flag and a world's marker use a different palette when Kiddy cleared most of the area (<code>WorldMap_IsAreaMostlyKiddy</code>). The US markers do not depend on the lead Kong.}}
+* In the prototype, some of the partner's thrown and returning states are missing sound effects.
+
+== Technical details ==
+* <code>gGameState+0x14</code> (<code>gLeadKong</code>) is 1 when Dixie leads and 2 when Kiddy leads. Class 1 (<code>gPlayerActor</code>) is always the Kong you control and class 2 (<code>gPartnerActor</code>) the follower. Swapping moves the identities between the two actors. The actors themselves are not swapped.
+* <code>PlayerKong_ApplyKongSprite</code> (<code>0x0803B888</code>) re-skins a class 1/2 actor for the current Kong: animation bank 0 and palette 14 for Dixie, bank 1 and palette 15 for Kiddy.
+* Every state routine exists twice. Dixie's lead states run from about <code>0x0803A864</code> to <code>0x08047F00</code>, and her partner copies from <code>0x08059250</code>. Player block byte <code>+0x3F7</code> is 1 for Dixie's block.
+* Main states: <code>Dixie_StateStand</code> (<code>0x0803BC64</code>), <code>Dixie_StateWalk</code> (<code>0x0803C1D8</code>), <code>Dixie_StateRun</code> (<code>0x0803C3C8</code>), <code>Dixie_StateJump</code> (<code>0x0803C7CC</code>, which includes the spin), <code>Dixie_StateRoll</code> (<code>0x0803D834</code>), <code>Dixie_StateSwim</code> (<code>0x0803B90C</code>), <code>Dixie_StateLoseKong</code> (<code>0x0803A870</code>).
+* <code>Level_SetClearedByLeadKong</code> (<code>0x080A7FC8</code>) stores level status 2 (Dixie) or 3 (Kiddy).
+* Other Dixie actors: class 302 <code>EndSeqKong</code> (bank 2, ending), class 320 <code>BleakKong</code> (Bleak's House), class 328 <code>SwankyDixie</code> (bank 0x1A1, Swanky's Dash), class 57 (world-map Kong).
+
+== See also ==
+* [[Kiddy Kong]]
+* [[Kong moves]]
+* [[Story of Donkey Kong Country 3]]
+
+[[Category:Kongs]] [[Category:Regional differences]] [[Category:Prototype]]

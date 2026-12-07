@@ -1,0 +1,48 @@
+{{Infobox character
+|name=Boomer Bear
+|image=Boomer_Bear.gif
+|species=Bear
+|role=Demolition expert; opens the levels of Krematoa for [[Bonus Coin]]s
+|location=Boomer's Bomb Shelter, [[Krematoa]] (room 172)
+|first=[[Krematoa]]
+|class=207 (and 195)
+|bank=198 (<code>NpcBoomer</code>)
+}}
+'''Boomer Bear''' is the explosives expert of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. Blowing things up is his game, and the rest of the family sent him to the Lost World, [[Krematoa]], because they thought he was too dangerous to have around.
+
+== Opening Krematoa ==
+In Krematoa each level is blocked by a boulder. Boomer will blast one of them for every payment of [[Bonus Coin]]s:
+{| class="wikitable"
+! Blast !! Price
+|-
+| 1st to 4th || 18 Bonus Coins each
+|-
+| 5th (his "last special") || 26 Bonus Coins
+|}
+That is 98 coins in all, every Bonus Coin in the game. After each payment the Kongs return to the map, where a burning fuse runs along a path and blows up the next boulder. If the Kongs are short, Boomer tells them to come back with his money; when all five specials are done, he is out of explosives.
+
+== The cogs ==
+A strange box has stood in Boomer's shelter since he moved in. When the Kongs bring a [[Cog]], he suggests fitting it to the machine. With fewer than five he says more must be hidden elsewhere. When the fifth cog is fitted, nothing seems to happen at first; then a terrible racket starts outside, and the Kongs find that the Knautilus has surfaced. That opens the way to the final battle with [[Baron K. Roolenstein]] on the [[Knautilus]].
+
+== Version differences ==
+* With the cheat AQUA, a new file starts with all 98 Bonus Coins, enough to pay for every blast (see [[Cheat codes]]).
+* No US/EU/JP difference was found in his hut.
+
+== Unused content ==
+* Boomer's shelter background contains trees that are almost completely covered by the rest of the scene (record 172, background layer 2). See [[Unused content]].
+
+== Technical details ==
+* Hut index 3, room 172: <code>HutBoomer_Init</code> (<code>0x0809E87C</code>), <code>HutBoomer_Update</code> (<code>0x0809E940</code>) and <code>HutBoomer_Draw</code> (<code>0x0809ECAC</code>).
+* <code>HutBoomer_GetGatePrice</code> (<code>0x0809ECF4</code>) returns 18 for gate flags 0x51-0x54 and 26 for 0x55 (table <code>gBoomerGateFlags</code>).
+* A paid blast leaves through <code>Hut_ExitToMap(3)</code>. World-map event 3 runs a <code>BoomerFuse</code> (class 351, <code>0x0806B738</code>, bank 0x151) along a map path to the boulder.
+* The cogs are flags 0x57-0x5B. The fifth cog leads to world-map event 4, in which the Knautilus surfaces; this sets flag 0x56.
+* Texts 373-394.
+
+== See also ==
+* [[Krematoa]]
+* [[Blunder Bear]]
+* [[Bonus Coin]]
+* [[Cog]]
+* [[Brothers Bear]]
+
+[[Category:Brothers Bear]] [[Category:Krematoa]] [[Category:Unused content]]

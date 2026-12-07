@@ -1,0 +1,41 @@
+{{Infobox character
+|name=Donkey Kong
+|image=Donkey_Kong_rescued.gif
+|species=Kong (gorilla)
+|role=Captured hero; rescued after [[Kastle Kaos]]
+|location=[[Kaos Kore]] (ending scene of Kastle Kaos)
+|first=[[Kastle Kaos]]
+|class=285 (<code>RescuedKong</code>)
+|bank=217 (0xD9)
+}}
+'''Donkey Kong''' (DK) is the missing hero of ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He is not playable. The whole adventure is a search for him and [[Diddy Kong]], and he only appears on screen once the search is over.
+
+== Overview ==
+At the start of the [[Story of Donkey Kong Country 3|story]], DK and Diddy leave a note saying that they have gone exploring, and then fail to come back. [[Dixie Kong]] sets out to find them and picks up [[Kiddy Kong]] on the way. In the [[Northern Kremisphere]] the two of them learn that the robot [[KAOS]] is behind the trouble, and that the captured Kongs are being used as its power source.
+
+When KAOS is beaten for the second time in [[Kastle Kaos]], a capsule drops out of the wreck and breaks open. DK and Diddy jump out. DK, dazed, explains that one moment he was dreaming of the world's biggest pile of bananas and the next he was a power-crazed madman. The rescued Kongs then praise Dixie, a grumpy old ape with glasses (drawn with [[Cranky Kong]]'s sprite) shuffles in, and the scene fades to the [[Credits]].
+
+== Appearances ==
+* [[Kastle Kaos]]: the rescue scene after the boss fight. This is DK's only appearance in the main game.
+* [[Funky's challenges]]: the "Protect" challenge shows nine different Kongs swimming in the river (see [[Kong cameos]]).
+* The game's boot sequence, the "Diddymask Frontend", is a view through a diving mask in which the Knautilus charges the Nintendo and Rare logos.
+
+== Behaviour ==
+The rescued DK is a simple cutscene actor. He jumps out of the capsule, lands, stands, and plays a talking animation while his line is on screen. He cannot be controlled or hit.
+
+== Version differences ==
+* The Kong voices in the remake are largely reused from ''Donkey Kong 64'' (see [[Changes from the SNES version]]).
+* No difference in this scene between US, EU and JP was found.
+
+== Technical details ==
+* <code>KaosCapsule_Init</code> (<code>0x08055360</code>, class 284) is spawned by the K. Roolenstein code when the Kastle Kaos fight ends. It loads the DK (bank 0xD9), Diddy (0xD8) and Cranky (0xD6) banks. <code>KaosCapsule_StateFall</code> (<code>0x08055478</code>) walks the player in, lands the capsule and releases two class-285 actors. <code>KaosCapsule_StateCutscene</code> (<code>0x080555B8</code>) runs texts 406-410.
+* <code>RescuedKong_Init</code> (<code>0x08054BE8</code>, class 285) uses bank 0xD9 for DK. <code>RescuedKong_SetDiddy</code> (<code>0x08054C98</code>) turns the second copy into Diddy. States: <code>RescuedKong_StateJumpOut</code> (<code>0x08054CB0</code>), <code>RescuedKong_StateStand</code> (<code>0x08054CEC</code>), <code>RescuedKong_StateTalk</code> (<code>0x08054D14</code>).
+* DK's line is text 406 in the English text bank.
+
+== See also ==
+* [[Diddy Kong]]
+* [[Baron K. Roolenstein]]
+* [[KAOS]]
+* [[Kong cameos]]
+
+[[Category:Kongs]] [[Category:Kaos Kore]]

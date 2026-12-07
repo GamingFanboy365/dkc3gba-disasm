@@ -1,0 +1,37 @@
+{{Infobox character
+|name=Nibbla (friendly)
+|image=Nibbla_friendly.gif
+|species=Fish
+|role=Escorting animal friend that must be fed
+|location=[[Fish Food Frenzy]], [[Cotton-Top Cove]]
+|first=[[Fish Food Frenzy]]
+|class=181 (<code>Nibbla181</code>)
+|bank=154 (<code>Nibbla</code>)
+}}
+The '''friendly Nibbla''' is a fish that escorts the Kongs through [[Fish Food Frenzy]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. It is the tame cousin of the [[Nibbla]] enemies that cannot be beaten elsewhere. It has to be kept fed with fish along the way.
+
+== Appearances ==
+* [[Fish Food Frenzy]], the level in [[Cotton-Top Cove]], and its second [[Bonus Room]]. It appears nowhere else.
+
+== Behaviour ==
+* '''Following''': the Nibbla swims to a point 48 pixels behind the lead Kong and waits there.
+* '''Feeding''': it hunts [[Koco]]s and [[Lurchin]]s that come within a short distance, chases them and eats them.
+* '''Hunger''': an internal hunger timer runs down while it follows. Its colour, one of four shades, shows its mood. If it is not fed, it turns bright red and bites the Kongs instead.
+* Only one friendly Nibbla exists at a time.
+
+== Version differences ==
+No difference between US, EU, JP or the [[Prototype (2005-05-06)|prototype (2005-05-06)]] was found for this actor.
+
+== Technical details ==
+* <code>Nibbla181_Init</code> (<code>0x0806DF8C</code>), <code>Nibbla181_Update</code> (<code>0x0806E0A0</code>). It uses an appended animation channel, which <code>Nibbla181_Destroy</code> removes.
+* States: <code>Nibbla181_StateFollow</code> (<code>0x0806E79C</code>, hunger timer at +0x154), <code>Nibbla181_StateChasePrey</code> (<code>0x0806EA28</code>), <code>Nibbla181_StateEatKoco</code> (<code>0x0806EAC0</code>), <code>Nibbla181_StateEatLurchin</code> (<code>0x0806EB54</code>), <code>Nibbla181_StateAttack</code> (<code>0x0806E8B8</code>, bite collision node 0x6D), <code>Nibbla181_StateSwimToPlayer</code> (<code>0x0806EBE8</code>).
+* <code>Nibbla181_FindPrey</code> (<code>0x0806E64C</code>) looks for prey within 0x1D px; <code>Nibbla_IsPrey</code> accepts classes 132/133 (Koco) and 146/147 (Lurchin). <code>Nibbla181_HandleMessage</code> (<code>0x0806E358</code>) sends the eaten fish message 0x1F.
+* <code>Nibbla_GetFollowPoint</code> (<code>0x0806E3D4</code>) gives the spot 48 px behind the Kong. <code>Nibbla_SetColour</code> (<code>0x0806E40C</code>) picks palette 0xC9-0xCC from colour index 0-3.
+* Classes 182 and 183 are other Nibbla variants that follow the player under water; they share the colour and animation helpers.
+
+== See also ==
+* [[Nibbla]]
+* [[Fish Food Frenzy]]
+* [[Ellie]], [[Enguarde]], [[Parry]]
+
+[[Category:Animal friends]] [[Category:Cotton-Top Cove]]

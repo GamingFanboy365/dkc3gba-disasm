@@ -1,0 +1,43 @@
+{{Infobox character
+|name=Squitter
+|image=Squitter.gif
+|species=Spider
+|role=Rideable animal friend
+|location=[[Mekanos]] to [[Krematoa]]
+|first=[[Fire-Ball Frenzy]]
+|class=26 (<code>Squitter</code>)
+|bank=18
+}}
+'''Squitter''' the spider is an animal friend in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He shoots webs at enemies and can spin web platforms in mid-air, which lets the Kongs cross gaps that no other animal could.
+
+== Appearances ==
+Squitter turns up in every factory level and is used all the way through [[Krack Shot Kroc]]. He first appears in [[Fire-Ball Frenzy]] and last in [[Tyrant Twin Tussle]]. The level data places him in:
+* the first [[Bonus Room]] of [[Fire-Ball Frenzy]]
+* [[Blazing Bazukas]]
+* [[Krack Shot Kroc]]
+* [[Pot Hole Panic]]
+* [[Creepy Caverns]] (crate)
+* [[Tyrant Twin Tussle]]
+* the third bonus room of [[Stampede Sprint]]
+
+== Behaviour ==
+* '''Moving''': B and a direction runs, A jumps.
+* '''Web shot''': Squitter fires a web straight ahead. It flies until it hits a wall or an enemy. There is a 20-frame wait between shots. Webs beat enemies such as [[Kuff 'n' Klout]].
+* '''Web platform''': a second kind of web flies forward; pressing the button again stops it in place, where it becomes a solid platform for 300 frames before it vanishes. A platform web that flies into certain zones shrinks away instead.
+* If the rider is knocked off, Squitter cries and runs off the screen. L or SELECT dismounts.
+
+== Version differences ==
+* {{Version note|EU|In EU and JP the web platform resets its flight speed when a flag bit is set, and the Kong-side code has an extra choice of Squitter jump state.}}
+
+== Technical details ==
+* <code>Squitter_Init</code> (<code>0x0801A058</code>), <code>Squitter_Update</code> (<code>0x0801A130</code>). States: <code>Squitter_StateIdle</code> (<code>0x0801A200</code>), <code>Squitter_StateRidden</code> (<code>0x0801A260</code>), <code>Squitter_StateRunAway</code> (<code>0x0801A2AC</code>, cry sfx 0xA3).
+* Kong side: <code>Dixie_StateSquitterIdle</code> (<code>0x080442B4</code>), <code>Dixie_StateSquitterRun</code> (<code>0x08044758</code>), <code>Dixie_StateSquitterJump</code> (<code>0x08044AE8</code>), with Kiddy twins.
+* <code>Player_SquitterShootWeb</code> (<code>0x0805C2D8</code>) spawns class 39 (<code>SquitterWeb_Init</code> <code>0x080601DC</code>, bank 19) with sfx 0x11 and a 20-frame cooldown at player data +0x370. A web hit sends message 0x13.
+* <code>Player_SquitterWebPlatform</code> (<code>0x0805C310</code>) spawns class 40 (<code>SquitterWebPlatform_Init</code> <code>0x080605C4</code>). <code>SquitterWebPlatform_StatePlatform</code> (<code>0x080608B8</code>) makes it a solid (type 3) for 300 frames. Player data +0x374 holds the current platform, and +0x378 has six further web slots.
+* Crates: class 37, placement +8 = 4. HUD icon animation 0x46.
+
+== See also ==
+* [[Ellie]], [[Enguarde]], [[Squawks]], [[Quawks]], [[Parry]]
+* [[Kong moves]]
+
+[[Category:Animal friends]] [[Category:Regional differences]]

@@ -1,0 +1,52 @@
+{{Infobox character
+|name=Kiddy Kong
+|image=Kiddy_Kong.gif
+|species=Kong (ape, toddler)
+|role=Playable partner character
+|location=Every level of the [[Northern Kremisphere]]
+|first=[[Lakeside Limbo]]
+|class=1 and 2 (<code>PlayerKong</code>)
+|bank=1 (<code>Kiddy</code>), palette 15
+}}
+'''Kiddy Kong''' is [[Dixie Kong]]'s toddler cousin and the second playable character of ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. At the start of the adventure Dixie finds him at [[Funky Kong]]'s place, chewing on a spare tyre, and he joins her search for [[Donkey Kong]] and [[Diddy Kong]].
+
+== Overview ==
+Kiddy is big and heavy. He moves more slowly than Dixie and cannot do the helicopter spin, but his weight is useful in a team-up. When Dixie lifts and throws him, he can smash through some weak floors and cracked planks that Dixie cannot break. When he throws Dixie, she flies much higher than he can jump. Funky explains both tricks in his first conversation.
+
+If Dixie is hit while both Kongs are present, Kiddy takes over as the lead. A [[Barrel|DK barrel]] brings the missing Kong back. Kiddy can be chosen as the lead at any time with L or SELECT (see [[Kong moves]]).
+
+He cannot enter [[Swanky's Dash]]: Swanky says no minors are allowed, and Dixie plays alone. While Dixie does her helicopter spin, Kiddy somersaults. This is one of the [[Changes from the SNES version]]. Like the other Kong voices, his are largely reused from ''Donkey Kong 64''; when he falls in a toboggan level the game plays Diddy's falling scream from that game.
+
+== Physics ==
+Kiddy's routines are byte-for-byte parallel copies of Dixie's, with different animations and a few different constants:
+{| class="wikitable"
+! Value !! Kiddy !! Dixie
+|-
+| Walk max speed || 0x180 || 0x1B0
+|-
+| Swim deceleration || 5 || 0x14
+|-
+| Run animation rates || 0x2D / 0x19 || 0x41 / 0x24
+|-
+| High barrel throw (x, y) || ±0x198, -0x800 || ±0x1C8, -0x640
+|}
+Kiddy's high throw is the steepest of all throwers, so a barrel he throws upwards goes higher.
+
+== Version differences ==
+* {{Version note|EU|EU and JP measure "on the ground" for the team-up and the Kong switch as the distance to the terrain or a solid platform, and the partner has a new land-swap state. US tests a flag bit.}}
+* {{Version note|EU|On the EU and JP world maps the flags and world markers change palette when Kiddy cleared most of an area.}}
+* A level cleared with Kiddy leading stores level status 3, and its flagpole uses palette 0x36. In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the map flags are reported to be always pink.
+
+== Technical details ==
+* <code>gLeadKong</code> (<code>gGameState+0x14</code>) is 2 when Kiddy leads. The same two actors (class 1 lead, class 2 partner) are used for both Kongs. <code>PlayerKong_ApplyKongSprite</code> (<code>0x0803B888</code>) loads animation bank 1 with palette 15 for Kiddy.
+* Kiddy's lead states run from <code>0x08047F28</code> to about <code>0x08054B00</code>. His partner copies run from <code>0x0805D26C</code>. Examples: idle <code>0x08049A24</code>, walk <code>0x08049D8C</code>, jump <code>0x0804A3A0</code>, <code>Kiddy_StateTakeOver</code> (<code>0x08048828</code>, takes the lead after Dixie is knocked off), <code>Kiddy_StateSwapOut</code> (<code>0x08048A2C</code>).
+* Team-up states: <code>Kiddy_StateTeamUp</code> (<code>0x08053BBC</code>), <code>Kiddy_StateTeamIdle</code> (<code>0x08053E80</code>), <code>Kiddy_StateTeamJump</code> (<code>0x0805438C</code>), <code>Kiddy_StateTeamThrow</code> (<code>0x08054558</code>).
+* Weak floors and walls (classes 52/53, <code>BreakableWall_HandleMessage</code> <code>0x08055EF8</code>) break on collision messages 0xD-0x10.
+* Other Kiddy graphics: bank 4 (Banana Bird cave stand-in), bank 0xA4 (riding a world-map vehicle).
+
+== See also ==
+* [[Dixie Kong]]
+* [[Kong moves]]
+* [[Funky Kong]]
+
+[[Category:Kongs]] [[Category:Regional differences]]

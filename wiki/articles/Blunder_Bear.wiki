@@ -1,0 +1,36 @@
+{{Infobox character
+|name=Blunder Bear
+|image=Blunder_Bear.gif
+|species=Bear
+|role=Gives away hints about the Lost World, [[Krematoa]]
+|location=Blunder's Booth, main map, west of [[Kremwood Forest]] (room 171)
+|first=Main map of the [[Northern Kremisphere]]
+|class=206
+|bank=207 (<code>NpcBlunder</code>)
+}}
+'''Blunder Bear''' (he prefers "Mr. Blunder") is an optional member of the [[Brothers Bear]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. From his booth on the main map he has been watching the Kongs' progress, and he cannot resist telling them about the Lost World, [[Krematoa]], even though he means to keep it secret.
+
+== Hints ==
+Blunder's lines get more revealing on each visit. He starts by mocking the Kongs for not even knowing that a Lost World exists, then adds that it is on the main map, that they have not searched around the rocks, that it is not (he says) in the compass rocks, that they would never think of circling the rocks, and finally that they are not going round fast enough. After each slip he panics that he has let the cat out of the bag, and in the end he throws the Kongs out of his shack.
+
+The secret works as he gives away: driving a water vehicle in circles around the group of rocks on the main map makes the rocks vanish and a volcano rise in their place. That opens the way to Krematoa.
+
+Once the Lost World has been found, Blunder grumbles that the Kongs must have used a guide, and claims they would never have found it without his invaluable help.
+
+== Version differences ==
+* {{Version note|US|Blunder suspects the Kongs used the "Nintendo Power guide".}}
+* {{Version note|EU|In EU English he names the "Nintendo Official Magazine UK" instead. EU also has localised background graphics for Blunder's booth, because the screen carries on-screen text.}}
+* {{Version note|EU|In EU and JP the circling secret does not trigger while the Kongs are on the hovercraft.}}
+
+== Technical details ==
+* Hut index 2, room 171: <code>HutBlunder_Init</code> (<code>0x0809E6CC</code>) and <code>HutBlunder_Update</code> (<code>0x0809E6F8</code>). He checks game flag 0x65 to see whether the Lost World has been found.
+* The circling is detected by <code>MapCircleSecret</code> (class 353, <code>MapCircleSecret_Init</code> <code>0x08087C74</code>), an invisible ring trigger (radius 20-90 px) around the main-map rocks. After 13 crossings the rocks vanish, the volcano rises and flag 0x65 is set; the trigger is not spawned again once the flag is set.
+* Texts 234-250.
+
+== See also ==
+* [[Krematoa]]
+* [[Boomer Bear]]
+* [[Brothers Bear]]
+* [[World map]]
+
+[[Category:Brothers Bear]] [[Category:Krematoa]] [[Category:Regional differences]]

@@ -1,0 +1,49 @@
+{{Infobox character
+|name=Baron K. Roolenstein
+|image=Baron_K._Roolenstein.gif
+|species=Kremling
+|role=Main villain; final boss of [[Kaos Kore]] and [[Krematoa]]
+|location=[[Kastle Kaos]] (room 50) and the [[Knautilus]] (room 56)
+|first=[[Kastle Kaos]]
+|class=258 (<code>KRoolenstein</code>); helpers 259-266
+|bank=249 (<code>KRoolenstein</code>); 0xF9-0xFD
+}}
+'''Baron K. Roolenstein''' is K. Rool under a new name, and the true villain of ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He built the robot [[KAOS]], captured [[Donkey Kong]] and [[Diddy Kong]] to power it, and sealed the [[Banana Queen]] behind a magic barrier. The Kongs fight him twice.
+
+== Kastle Kaos ==
+When [[KAOS]] falls apart in [[Kastle Kaos]], the Baron steps out of the wreck. He wails that his wife will be furious, because he built the robot from her best pots and pans; he calls KAOS his ticket to world domination and blames the meddling kids for spoiling everything. Then the fight begins.
+
+The Baron flies around the castle hall on his jetpack and surrounds himself with electricity. Caged orbs on the walls are switched on and off with his electric field, and floating planks drift through the room. To hit him, the Kongs pull one of the handles that he lowers from the ceiling; a pulled handle drops a barrel, which they throw at his jetpack. At one point he is electrocuted, and his skeleton shows through. When he is beaten, the capsule holding DK and Diddy drops to the floor and the two are freed.
+
+== Knautilus ==
+The Baron escapes to his submarine, the Knautilus, in the lost world [[Krematoa]]. It only surfaces after the Kongs have fitted all five [[Cog]]s to [[Boomer Bear]]'s machine. Aboard, he accuses the Kongs of scuttling his secret submarine and promises to settle the score.
+
+In this fight the arena has a conveyor belt, a rotating cannon that fires volleys of six fireballs, and sparks of electricity that sweep across the floor and cling to whatever they touch. The key is a [[Steel Barrel]]: thrown into the overhead vent, it drops down onto the Baron. After his defeat he escapes once more, this time in a hovercraft.
+
+== Reward ==
+Each defeat gives a [[Bonus Coin]], or a [[Bear Coin]] if that coin has already been collected. On the SNES, beating him on the Knautilus gave a DK Coin; the remake's Bear Coin means every [[DK Coin]] and [[Banana Bird]] can be collected before the Knautilus is cleared (see [[Changes from the SNES version]]).
+
+After the Knautilus, the retail game moves on according to the Kongs' progress: to the [[Banana Queen]], to [[Wrinkly Kong]], or to a hero page. Once the Banana Queen is free, she keeps her promise to deal with him: the game's final scene shows a giant egg dropping on him.
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]]:
+** the Knautilus defeat always leads to the Banana Queen's room, without setting flag 0x69 or recording which Kong cleared the level;
+** the cannon's fireball rises with a growing scale and then bounces at half speed (retail: it falls and explodes);
+** the Baron's walk-in routine has no target argument and always walks the Kong to the same spot;
+** the floating platforms register no collision node, the sparks play no shock sound, and the escape goes straight to the end sequence with no iris wipe.
+
+== Technical details ==
+* <code>KRoolenstein_Init</code> (<code>0x0802B964</code>, class 258). The fight is a script of 16-byte steps {state, a, b, c}: table <code>0x080E0A18</code> for Kastle Kaos and <code>0x080E0FB8</code> for the Knautilus (<code>KRoolenstein_GotoStep</code>, <code>0x0802BE20</code>).
+* Intros: <code>KRoolenstein_OpIntroKastle</code> (<code>0x0802C99C</code>, texts 399/401, also the last KAOS step) and <code>KRoolenstein_OpIntroKnautilus</code> (<code>0x0802D80C</code>, texts 403/405).
+* Kastle Kaos: <code>KRoolenstein_OpSpawnSwitches</code> (<code>0x0802D0FC</code>) lowers class-259 handles (<code>KRoolBarrelSwitch_Init</code> <code>0x0802DE70</code>, bank 289); hit code 4 calls <code>KRoolenstein_RequestBarrel</code> (<code>0x0802C198</code>), which drops a class-20 barrel. <code>KRoolenstein_OpElectricField</code> (<code>0x0802D43C</code>) drives <code>gKRoolFx</code> (<code>KRoolFx_Init</code> <code>0x0802DB44</code>), which arms and disarms the class-263 wall orbs. Class 260 is the floating plank (<code>KRoolPlatform_Init</code> <code>0x0802E0A0</code>). <code>KRoolenstein_OpElectrocuted</code> (<code>0x0802C68C</code>) shows the skeleton overlay (bank 0xFD).
+* Knautilus: <code>KRoolCannon_Init</code> (<code>0x0802E824</code>, class 261, 5 aim frames) fires six class-262 fireballs (<code>KRoolCannon_StateFire</code> <code>0x0802E9D0</code>), runs a keg dropper (class 264, which releases half-size steel kegs, class 265) and sends class-266 sparks (<code>KRoolSpark_Init</code> <code>0x0802E528</code>, stuck to a target for 90 frames).
+* Defeats: <code>KRoolenstein_OpDefeatKastle</code> (<code>0x0802C87C</code>) spawns the <code>KaosCapsule</code> (class 284). <code>KRoolenstein_OpDefeatKnautilus</code> (<code>0x0802D6A4</code>) sets flag 0x69 and goes to room 203, 190 or a HEROPAGE room. <code>KRoolenstein_SpawnReward</code> (<code>0x0802C11C</code>) gives the Bonus Coin or a Bear Coin.
+* The escape is world-map event 8: <code>MapKRoolHovercraft</code> (class 306) follows a path, then the game enters the end sequence (room 227).
+
+== See also ==
+* [[KAOS]]
+* [[Kastle Kaos]], [[Knautilus]]
+* [[Banana Queen]]
+* [[Story of Donkey Kong Country 3]]
+
+[[Category:Bosses]] [[Category:Kaos Kore]] [[Category:Krematoa]] [[Category:Prototype]]
