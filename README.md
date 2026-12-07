@@ -97,7 +97,12 @@ The output is ROM-derived, so `extracted/` is ignored by git; never commit it.
 | Kind | Output |
 |------|--------|
 | `sprites` | Every animation bank: assembled metasprite frames (RGBA PNG on a shared canvas, origin in the JSON), a sheet and a timed GIF per animation, GIFs per animation script, renders in each alternate palette the code uses, and per-frame piece layouts |
+| `palettes` | Every palette (archive type 0) as a PNG swatch, a JASC `.pal` and JSON, named by its first known user |
 | `audio` | Instrument samples (WAV with loop points), instruments as JSON, songs as MIDI with track names, sound effects, and a SoundFont (`.sf2`) for the MIDI files; `--render` on the module CLI also mixes songs to WAV |
+| `text` | Every text bank and language as `.txt` and JSON (control codes, flags, which code uses each id); the credits bank |
+| `levels` | Every room as JSON: record fields, object lists (terrain, zones, camera lines, walls), actor placements, world-map data and nodes, banana layouts and exits |
+| `tables` | The data tables named in `symbols/<ver>.sym` (actor classes, frontend screens, cheats, hitboxes, fonts, ...) decoded to JSON, plus a few found through code |
+| `raw` | Every resource-archive entry of all 10 types, decompressed to `.bin`, so nothing is left unexported |
 
 ## Patches
 

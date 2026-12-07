@@ -45,8 +45,11 @@ def jp_decode(data, p):
     while p + 1 < len(data):
         c = u16(data, p)
         p += 2
-        if c in (0xFFFD, 0xFFFE):   # 0 is the space glyph
+        if c == 0xFFFD:   # end of string (0 is the space glyph)
             break
+        if c == 0xFFFE:   # new dialogue page, like 0x0C in the Latin banks
+            out.append("\x0c")
+            continue
         if c == 0xFFFF:
             out.append("\n")
             continue

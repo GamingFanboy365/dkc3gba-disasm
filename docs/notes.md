@@ -330,11 +330,41 @@ in all four versions** (US 1542, EU 1559, JP 1546, prototype 1546 entries). See 
 | 2 | 122/126/122/120 | **"fours"**: BG metatile definitions (layer block `+0x00`) |
 | 3 | 425/429/426/421 | **BG maps** (layer block `+0x04`) |
 | 4 | 127/131/129/125 | **BG "chars"**: 4bpp tile graphics (layer block `+0x02`) |
-| 5 | 189/189/189/190 | per-room object list (record `+0x0A`; 28 entry types, e.g. type 1 = item paths such as banana trails?; sizes in `gObjectTypeSizes`) |
+| 5 | 189/189/189/190 | per-room **object list** (record `+0x0A`): terrain, zones, camera lines and walls (see *Room object lists* below) |
 | 6 | 194/194/194/195 | per-room **actor placement list** (record `+0x0C`; see Actor system) |
 | 7 | 30/31/31/29 | world-map data (record `+0x0E`) |
 | 8 | 2/6/2/2 | **text banks**: entry 0 = main text (EU: one entry per language), entry 1 = secondary bank for ids >= 10000 (see Text) |
-| 9 | | unknown |
+| 9 | 9/9/9/8 | **Swanky's Dash track data**, all LZ77: `SwankyDash_Init` loads entry `world` into `gSwankyDash +0xD4`, `SwankyDash_LoadCommonData` loads the last entry (retail 8, prototype 7) into `+0xD0`. Format not decoded |
+
+### Room object lists, banana layouts and world-map nodes [ROM]
+
+Decoded for `tools/extract_levels.py` (US addresses).
+
+* **Object list (type 5)**: `Room_LoadObjectList` (`0x08002EF4`) -> `ObjectList_Build` (`0x0808433C`).
+  * Layout: s16 count, then entries `{u16 type, s16 x, s16 y, s16 point count, ...}` sized by
+    `gObjectTypeSizes[type] +0xC`; then, aligned to 4, each entry's points in entry order.
+  * The 28 types fall into groups by their build callbacks: type 1 terrain, 2 `ObjGroup4` segments,
+    3-14/18/19/23-25 zones, 15 camera lines, 16/17/20-22/26/27 walls.
+  * Terrain and group 4 (`TerrainList_Build` `0x080840B4`): `+8` flags (direction mask; bits 0x2C00 copied to the
+    segments); 6-byte points `{s8 dx, s8 dy, s16 a, s16 b}`. Camera lines (`CameraLines_Build` `0x080835B8`) use the
+    same point format.
+  * Zones (`ZoneList_Build` `0x08084780`): `+8..+0xE` bounds, `+0x10` id; points `{s8 dx, s8 dy}`. Known zone types:
+    5 hang grip, 6 climb grip, 7 rope, 8 web stop, 0xA/0xB camera, 0xE map hop, 0x12 Funky safe zone, 0x13 splash,
+    0x17 map actor layer, 0x19 map zone.
+  * Walls (`WallList_Build` `0x08083874`): `+8` flags, `+0xA..+0x10` bounds, `+0x12/+0x14/+0x16` depth values;
+    8-byte points `{s8 dx, s8 dy, s8 dz, pad, s16 a, s16 b}`.
+  * Point steps are 2 px. Every list in every version parses exactly to its end.
+  * Unknown: the terrain/camera extras `a`/`b`, the wall depths and most zone types.
+* **Map data (type 7)**: `Room_LoadType7` (`0x080057E0`): s16 count, entries grouped by type and sized
+  by `gMapDataTypeInfo +4`: `{s16 type, x, y, id, links...}` (type 0 has 4 links, types 1/2/4/5 one; type 3 is 4 bytes).
+* **Banana layouts**: the jump table of `Bananas_InitForRoom` (case = room - 1) gives each room's layout:
+  `{u16 cells, u16 bananas, ptr cell[]}`, cell `{s16 x0, x1, y0, y1, n}` followed by n × `{u8 dx, u8 dy, u16 index << 1 | flag}`;
+  a banana sits at (x0 + dx, y0 + dy). 144 layouts in every version (US 5532 bananas).
+  * In exactly one layout per version the header total is one more than the bananas listed: retail room 80
+    (BR2, Rocket Barrel Ride) says 61 but lists 60.
+* **World-map nodes**: the switch in `WorldMapNode_Find` selects one of 10 area tables of 0x20-byte records (id -1
+  ends): neighbours, room entered with A, auto-walk node and up to 4 unlock ids. Area 9 is the main map, 0-8 the
+  map rooms in `+0x0E` order.
 
 ## Backgrounds
 
@@ -875,7 +905,8 @@ four versions (prototype screen 48).
   * High byte 0x0E / 0x0F draws a dakuten / handakuten over the glyph (`DrawGlyph`).
   * Codes below 0x80 are the small font's Latin glyphs: ASCII 0x20 onward, 13 per 16-glyph row (`0x13` = "0",
     `0x34` = "K"). The dash `0x10` is used as the long-vowel mark. `0x0000` is a space.
-  * `0xFFFF` = new line, `0xFFFD`/`0xFFFE` end the string. `0xFE10`, `0xFE11`, `0xFE12` insert a number, the
+  * `0xFFFF` = new line, `0xFFFE` = new dialogue page (like `0x0C` in the Latin banks), `0xFFFD` ends the string.
+    (Earlier notes and `tools/text.py` treated `0xFFFE` as an end too, so only the first page of 131 strings was shown.) `0xFE10`, `0xFE11`, `0xFE12` insert a number, the
     player's name and a second number (`XX`, `XXXXX`, `YY` in the English text).
   * There is no kanji. The font also lacks katakana ヘ and リ, so the hiragana へ/り are used in katakana words
     (e.g. "カミソりけいこく", Razor Ridge).
