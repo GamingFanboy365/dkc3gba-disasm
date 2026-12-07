@@ -230,9 +230,9 @@
 080212D0 Bazuka_Init                     ; class 98 [emu]
 08021398 Bazuka_Update                   ; class 98 [emu]
 080213D0 Bazuka_Destroy                  ; class 98 [emu]
-08022188 Bazza_Init                      ; class 105 [emu]
-080222C8 Bazza_Update                    ; class 105 [emu]
-080222D4 Bazza_Destroy                   ; class 105 [emu]
+08022188 BazzaSpawner_Init               ; class 105 [emu]
+080222C8 BazzaSpawner_Update             ; class 105 [emu]
+080222D4 BazzaSpawner_Destroy            ; class 105 [emu]
 08023084 BootyBird125_Init               ; class 125 [emu]
 080230A4 BootyBird126_Init               ; class 126 [emu]
 080230D0 BootyBird_Update                ; classes 125,126 [emu]
@@ -255,7 +255,7 @@
 0802F3A0 Kroctopus_Init                  ; class 294 (only in Kroctopus Krush)
 0802F514 Kroctopus_Update
 0802F550 Kroctopus_Destroy
-0803266C KocoRed_Init                    ; class 142 [emu]
+0803266C KocoRed142_Init                 ; class 142 [emu]
 08032B9C Bristles74_Init                 ; class 74 [emu]
 08032BD4 Bristles76_Init                 ; class 76 [emu]
 08032C10 Bristles75_Init                 ; class 75 [emu]
@@ -1172,19 +1172,19 @@
 080208D0 DkBarrel_StateThrown            ; class 18 [tentative]
 08020A18 DkBarrel_StateDropped           ; class 18 state set by PlayerKong_DropHeldObject; x speed 0x180 by facing
 08020B0C DkBarrel_ReleasePartner         ; calls Player_RestorePartner at barrel x,y (DkBarrel_RestorePartnerHere) plus break effect Barrel_SpawnBreakEffects
-08020B48 DkBarrel19_Init                 ; class 19; same barrel art as class 18, group 50; breaks -> Player_RestorePartner; self-removes when both Kongs present in some rooms [tentative]
-08020C74 DkBarrel19_Update               ; class 19
-08020C90 DkBarrel19_Destroy              ; class 19
-08020CB8 DkBarrel19_CheckBreak           ; class 19: breaks on sensor hit 0x69 or contact flag +0xC4 when DkBarrel_CanRestorePartner
+08020B48 DkBarrelFixed_Init              ; class 19; same barrel art as class 18, group 50; breaks -> Player_RestorePartner; self-removes when both Kongs present in some rooms [tentative]
+08020C74 DkBarrelFixed_Update            ; class 19
+08020C90 DkBarrelFixed_Destroy           ; class 19
+08020CB8 DkBarrelFixed_CheckBreak        ; class 19: breaks on sensor hit 0x69 or contact flag +0xC4 when DkBarrel_CanRestorePartner
 08020D90 DkBarrel_RestorePartnerHere     ; calls Player_RestorePartner(actor x, actor y)
 08020DA0 DkBarrel_CanRestorePartner      ; 1 if not dying (Player_IsDying), partner absent (gGameState+0x1B==0) and not losing a Kong (Player_IsHurt)
 08021098 DkBarrel_Spawn                  ; (x, y): spawns class 18 in DkBarrel_StateIdle; drop item type 12
 08021118 Barrel20_Spawn                  ; (x, y): spawns class 20; drop item type 13
 08021134 SteelBarrel_Spawn               ; (x, y): spawns class 17; drop item type 14
 080211A4 TntBarrel_Spawn                 ; (x, y): spawns class 15; drop item type 15
-08021260 Bazuka99_Init                   ; class 99 (Bazuka graphics; shares Bazuka_SetupFacing with Bazuka)
-080212B0 Bazuka99_Update                 ; class 99
-080212CC Bazuka99_Destroy                ; class 99; empty bx lr stub, not split by generator
+08021260 BazukaUp_Init                   ; class 99 (Bazuka graphics; shares Bazuka_SetupFacing with Bazuka)
+080212B0 BazukaUp_Update                 ; class 99
+080212CC BazukaUp_Destroy                ; class 99; empty bx lr stub, not split by generator
 08021A0C Bazuka_SpawnBarrel              ; (x, y, dir, speed): spawns class 100 (dir 0 right, 1 left/flipped, 2 up)
 08021B20 BazukaBarrel_Init               ; class 100; wooden barrel fired by Bazuka
 08021B9C BazukaBarrel_Update             ; class 100
@@ -1197,10 +1197,10 @@
 08021F68 BazukaKeg_Init                  ; class 102; steel keg fired by Bazuka
 08021FF4 BazukaKeg_Update                ; class 102
 0802202C BazukaKeg_Destroy               ; class 102; empty bx lr stub, not split by generator
-080222D8 Bazza_SpawnFish                 ; spawns class 106 (called by Bazza_Init)
-08022358 BazzaFish_Init                  ; class 106 [tentative]
-080223A8 BazzaFish_Update                ; class 106 [tentative]
-080223E0 BazzaFish_Destroy               ; class 106 [tentative]; empty bx lr stub, not split by generator
+080222D8 BazzaSpawner_SpawnFish          ; spawns class 106 (called by BazzaSpawner_Init)
+08022358 Bazza_Init                      ; class 106 [tentative]
+080223A8 Bazza_Update                    ; class 106 [tentative]
+080223E0 Bazza_Destroy                   ; class 106 [tentative]; empty bx lr stub, not split by generator
 08023010 Actor_SetFlag40                 ; sets actor flag 0x40
 08023190 Actor_GetDropItemType           ; drop item type from placement: classes 125,142 -> +0xA; 126,143 -> +0x10 (types as DropItem_Spawn)
 080231C4 DropItem_Spawn                  ; (type, x, y): 1 banana, 2 bunch, 3 class 68, 4 bear coin, 5-7 classes 7-9, 8-11 KONG letters (10-13), 12 DkBarrel, 13 Barrel20, 14 SteelBarrel, 15 TntBarrel
@@ -1224,27 +1224,27 @@
 08029480 BleakSnowball319_Destroy        ; class 319 [tentative]; empty bx lr stub, not split by generator
 08029484 Bleak_SpawnSnowball318          ; spawns class 318 [tentative]
 080294C8 Bleak_SpawnSnowball319          ; spawns class 319 [tentative]
-080295F4 KaosFlame250_Init               ; class 250; spawned by Kaos_Init [tentative]
-0802965C KaosFlame250_Update             ; class 250 [tentative]; separate function not split by generator
-08029664 KaosFlame250_Destroy            ; class 250 [tentative]
-080296E4 KaosPart251_Init                ; class 251; spawned by Kaos_Init
-080297C8 KaosPart251_Update              ; class 251
-08029800 KaosPart251_Destroy             ; class 251
-08029DC0 KaosFlame252_Init               ; class 252; spawned by Kaos_UpdateHoverAndFlame (Kaos_Update) [tentative]
-08029E5C KaosFlame252_Update             ; class 252 [tentative]
-08029E90 KaosFlame252_Destroy            ; class 252 [tentative]
+080295F4 KaosJetFlame_Init               ; class 250; spawned by Kaos_Init [tentative]
+0802965C KaosJetFlame_Update             ; class 250 [tentative]; separate function not split by generator
+08029664 KaosJetFlame_Destroy            ; class 250 [tentative]
+080296E4 KaosHead_Init                   ; class 251; spawned by Kaos_Init
+080297C8 KaosHead_Update                 ; class 251
+08029800 KaosHead_Destroy                ; class 251
+08029DC0 KaosGroundFlame_Init            ; class 252; spawned by Kaos_UpdateHoverAndFlame (Kaos_Update) [tentative]
+08029E5C KaosGroundFlame_Update          ; class 252 [tentative]
+08029E90 KaosGroundFlame_Destroy         ; class 252 [tentative]
 0802A2EC KaosChain_Init                  ; class 257; spawned by Kaos_OpBreakApart (Kaos state) [tentative]
 0802A364 KaosChain_Update                ; class 257 [tentative]
 0802A380 KaosChain_Destroy               ; class 257 [tentative]
 080326A4 KocoRed143_Init                 ; class 143 (variant of KocoRed, drop from placement +0x10)
 080326EC KocoRed_Update                  ; classes 142,143
 08032700 KocoRed_Destroy                 ; classes 142,143; empty bx lr stub, not split by generator
-08032F38 BananaBunch_Init                ; class 29
-08032F98 BananaBunch_Update              ; class 29
-08033064 BananaBunch_Destroy             ; class 29; empty bx lr stub, not split by generator
-080330F4 BananaBunch30_Init              ; class 30 (same graphics as class 29) [tentative]
-08033148 BananaBunch30_Update            ; class 30 [tentative]
-080331E0 BananaBunch30_Destroy           ; class 30 [tentative]; separate function not split by generator
+08032F38 BananaBunch29_Init              ; class 29
+08032F98 BananaBunch29_Update            ; class 29
+08033064 BananaBunch29_Destroy           ; class 29; empty bx lr stub, not split by generator
+080330F4 BananaBunchCollected_Init       ; class 30 (same graphics as class 29) [tentative]
+08033148 BananaBunchCollected_Update     ; class 30 [tentative]
+080331E0 BananaBunchCollected_Destroy    ; class 30 [tentative]; separate function not split by generator
 080331F0 Banana_Init                     ; classes 31,346,348
 08033278 Banana_Update                   ; classes 31,346,348
 080332E0 Banana_Destroy                  ; classes 31,346,348; empty bx lr stub, not split by generator
@@ -1303,7 +1303,7 @@
 0803CF78 PlayerKong_AnimAirborne         ; picks rising/falling frames [tentative]
 0803D0DC PlayerKong_AnimLanding          ; landing anim handling [tentative]
 0803D31C Dixie_StateHardFall             ; anim 0x086EDB5C, drops held object, RecordAction 0x14/0x15 [tentative]
-0803D458 Dixie_StateBallJump             ; rolling-ball anim, y vel -0x560, attack hitbox group 4 [tentative]
+0803D458 Dixie_StateStompBounce          ; bounce off a stomped enemy (rolling-ball anim, y vel -0x560, attack hitbox group 4); set only by the stomp branch of PlayerKong_ResolveContacts [emulator]
 0803D608 PlayerKong_DropHeldObject       ; releases gPlayerData+0x70 object, sets its per-class drop state
 0803D6A0 HeldObject_ResetMover           ; Mover_Init at object position (per-class mover offset)
 0803D744 Barrel_ResetMover               ; classes 15,17,18,20: mover at +0xF0
@@ -1527,7 +1527,7 @@
 0806338C Player_IsRunning                ; run states (B held) incl. team-up [emulator: 0x0803C3C8]
 08063460 Player_IsIdle                   ; lead Kong state routine is a standing state (normal, team-up, riding) [emulator: 0x0803BC64]
 08063588 Player_IsJumping                ; jump states incl. team-up / riding [emulator: 0x0803C7CC]
-080636AC Player_IsFalling                ; single state per Kong 0x0803D458 / 0x0804ADBC [emulator, tentative: seen in the air after a hop]; note: 0x0803D458 is named Dixie_StateBallJump, one of the two names is wrong
+080636AC Player_IsStompBouncing          ; single state per Kong (Dixie_StateStompBounce / Kiddy_StateStompBounce): bouncing off a stomped enemy [emulator]
 08063784 Player_IsTeamUpIdle             ; [emulator: R -> pick up partner, then 0x08053E80 (Kiddy)]
 080637B0 Player_IsTeamUpJumping          ; [emulator: A while teamed up -> 0x0805438C (Kiddy)]
 08063808 Player_IsTeamUpWalking          ; state also listed by Player_IsWalking / Player_IsRunning [tentative]
@@ -1768,9 +1768,9 @@
 08099338 BirdCaveCrystal_Init            ; classes 276-279: the four crystals
 08099378 BirdCaveCrystal_Update          ; classes 276-279 (generator-missed 4-byte bx lr stub; class table callback)
 0809937C BirdCaveCrystal_Destroy         ; classes 276-279 (generator-missed 4-byte bx lr stub; class table callback)
-080992F4 BirdCaveBird_Init               ; class 275: the imprisoned Banana Bird [tentative]
-08099328 BirdCaveBird_Update             ; class 275 [tentative] (generator-missed 4-byte bx lr stub; class table callback)
-0809932C BirdCaveBird_Destroy            ; class 275 [tentative] (generator-missed 4-byte bx lr stub; class table callback)
+080992F4 BirdCavePrison_Init             ; class 275: the imprisoned Banana Bird [tentative]
+08099328 BirdCavePrison_Update           ; class 275 [tentative] (generator-missed 4-byte bx lr stub; class table callback)
+0809932C BirdCavePrison_Destroy          ; class 275 [tentative] (generator-missed 4-byte bx lr stub; class table callback)
 080997BC Credits_FlushVideo              ; mode 12 per-frame palette/OAM flush
 08099620 Credits_Init                    ; mode 12: allocates state 0x03001228
 080997E8 Credits_Update                  ; mode 12 per-frame logic
@@ -2307,8 +2307,8 @@
 08033068 BananaBunch49_Init              ; classes 49,347: group 42 node (banana bunch), class 49 never drawn; gives 10 bananas
 080330E4 BananaBunch49_Update            ; classes 49,347: BananaBunch_CheckCollected
 080330F0 BananaBunch49_Destroy           ; classes 49,347: bx lr stub (missed by generator)
-08032EF8 BananaBunch_CheckCollected      ; classes 29,49,347: message 1 -> BananaBunch30_Spawn(x, y, count +0xE2), destroy
-080ADA58 BananaBunch30_Spawn             ; (x, y, count): spawns class 30 with count at +0x6A
+08032EF8 BananaBunch_CheckCollected      ; classes 29,49,347: message 1 -> BananaBunchCollected_Spawn(x, y, count +0xE2), destroy
+080ADA58 BananaBunchCollected_Spawn      ; (x, y, count): spawns class 30 with count at +0x6A
 08061C38 Player_CollectItem              ; (item actor, node): message 1; Bonus Coin (class 68) sets player data +0x3B8 (or +0x3C0 in boss rooms); used by the Kong and Parry
 08063434 Player_IsEnguardeAttacking      ; lead state is Dixie/Kiddy_StateEnguardeAttack
 08062E9C Player_IsEnguardeSuperDash      ; lead state is 08044058/080510B0, entered from Dixie_StateEnguardeCharge [tentative: charge release]
@@ -2701,9 +2701,9 @@
 0801A920 DrainpipeDecor_Init             ; class 192: static pipe sprite, priority 0xFC; missed by generator
 0801A928 DrainpipeDecor_Update           ; class 192; bx lr stub, missed by generator
 0801A92C DrainpipeDecor_Destroy          ; class 192; bx lr stub, missed by generator
-08075E18 Decor201_Init                   ; class 201 (Poisonous Pipeline): priority 0xFC, sprite flag 4; alternate palette in room bg 0x31
-08075E44 Decor201_Update                 ; class 201: loops its animation
-08075E54 Decor201_Destroy                ; class 201; bx lr stub, missed by generator
+08075E18 WaterSurface_Init               ; class 201 (Poisonous Pipeline): priority 0xFC, sprite flag 4; alternate palette in room bg 0x31
+08075E44 WaterSurface_Update             ; class 201: loops its animation
+08075E54 WaterSurface_Destroy            ; class 201; bx lr stub, missed by generator
 0807057C Ripsaw_Init                     ; class 193 (Ripsaw Rage): rising saw blade; one at a time; solid, sensors
 080706E8 Ripsaw_Update                   ; class 193: saw SFX 0xAB/0xAC, wood-chip effects, carries riders
 08070860 Ripsaw_Destroy                  ; class 193: removes the appended channel
@@ -2855,7 +2855,7 @@
 0802A044 KaosGlove_Init                  ; class 254 [anim]: boxing glove on a spring (bank 246) spawned by Kaos_OpPuffAndPunch; hurts (group 0x44), sfx 0x42
 0802A0A0 KaosGlove_Update                ; plays the punch script 0x086ECFD0 once, then removes itself
 0802A0C4 KaosGlove_Destroy               ; class 254 (missed by generator: 4-byte bx lr stub)
-0802A0E8 KaosFireBurst_Init              ; class 255 [anim]: fire burst (bank 151 anim 1) spawned on the ground by KaosPart251_StateBombard
+0802A0E8 KaosFireBurst_Init              ; class 255 [anim]: fire burst (bank 151 anim 1) spawned on the ground by KaosHead_StateBombard
 0802A134 KaosFireBurst_Update            ; harmful (group 0x41) from frame 7 to 22, removed when the animation ends
 0802A19C KaosFireBurst_Destroy           ; class 255 (missed by generator: 4-byte bx lr stub)
 0802A1A0 KaosMissile_Init                ; class 256 [anim+code]: green missile (bank 247) fired by Kaos_OpFireMissile; launched upwards (vy -0x400), hurts (group 0x41), sfx 0xA5
@@ -2865,13 +2865,13 @@
 0802A0C8 Kaos_ValidateGloveRef           ; clears +0x10C (class-254 glove) once it is gone
 08029824 Kaos_RunPartState               ; (kaos, part): runs the part's state routine with (part, kaos), handling the state-entered flag
 08029858 Kaos_SetPartState               ; (kaos, state): state of the class-251 part at Kaos +0xF4
-08029874 KaosPart251_SpawnReward         ; sfx 0x5A; special item 2 via TradeItem_Spawn unless owned, else a Bear Coin; kept at +0xB4/+0xB8
-080298F4 KaosPart251_IsRewardGone        ; reward actor +0xB4 no longer valid
-08029930 KaosPart251_StateRise           ; sfx, moves up (target vy -0x80), -> StateHover [tentative]
-080299B8 KaosPart251_StateHover          ; follows the player's x with a sine sway
-08029A74 KaosPart251_StateBombard        ; follows the player; on a timer flashes (palette 0xE1), sfx 0x3F, shakes, spawns class 255 near the player on the ground
-08029C44 KaosPart251_StateDefeated       ; locks the player, effects, game flag, KaosPart251_SpawnReward, -> StateFinish
-08029D98 KaosPart251_StateFinish         ; once the reward is collected: Boss_SetDefeated, removes itself
+08029874 KaosHead_SpawnReward            ; sfx 0x5A; special item 2 via TradeItem_Spawn unless owned, else a Bear Coin; kept at +0xB4/+0xB8
+080298F4 KaosHead_IsRewardGone           ; reward actor +0xB4 no longer valid
+08029930 KaosHead_StateRise              ; sfx, moves up (target vy -0x80), -> StateHover [tentative]
+080299B8 KaosHead_StateHover             ; follows the player's x with a sine sway
+08029A74 KaosHead_StateBombard           ; follows the player; on a timer flashes (palette 0xE1), sfx 0x3F, shakes, spawns class 255 near the player on the ground
+08029C44 KaosHead_StateDefeated          ; locks the player, effects, game flag, KaosHead_SpawnReward, -> StateFinish
+08029D98 KaosHead_StateFinish            ; once the reward is collected: Boss_SetDefeated, removes itself
 0802A9B4 Kaos_GotoStep                   ; (kaos, index): script table 0x080E0274 (room 0x19 Kaos Karnage) or 0x080E07FC (room 0x32 Kastle Kaos), 12-byte steps {state, arg1, arg2}; +0x11C index, +0x114 step
 0802A924 Kaos_SkipToHitStep              ; advances the script to the next step run by 0802B088, 0802B6CC or 0802B914 (called on a hit)
 0802A960 Kaos_IsInHitStep                ; state is 0802B088, 0802B3BC or 0802B6CC
@@ -2884,10 +2884,10 @@
 0802AE48 Kaos_OpWalkPlayerRight          ; script step: scripted Right input until the player's x >= arg1
 0802AECC Kaos_OpPuffAndPunch             ; script step: timed attack spawning class-253 puffs (frames 0..320) and a class-254 glove toward the player (frame 160/200)
 0802B030 Kaos_RemoveAttackParts          ; destroys the actors at +0xFC, +0x100, +0x104, +0x10C
-0802B248 Kaos_OpReleasePart251           ; script step: part 251 -> KaosPart251_StateRise, resizes Kaos's hitbox [tentative]
-0802B2D0 Kaos_OpPart251Bombard           ; script step: part 251 -> KaosPart251_StateBombard
-0802B2F0 Kaos_OpPart251Defeated          ; script step: part 251 -> KaosPart251_StateDefeated
-0802B378 Kaos_OpRemovePart251            ; script step (first of Kastle Kaos): destroys part 251
+0802B248 Kaos_OpReleaseHead              ; script step: part 251 -> KaosHead_StateRise, resizes Kaos's hitbox [tentative]
+0802B2D0 Kaos_OpHeadBombard              ; script step: part 251 -> KaosHead_StateBombard
+0802B2F0 Kaos_OpHeadDefeated             ; script step: part 251 -> KaosHead_StateDefeated
+0802B378 Kaos_OpRemoveHead               ; script step (first of Kastle Kaos): destroys part 251
 0802B5EC Kaos_OpFacePlayer               ; script step: +0x130 = 1 when the player is to the left
 0802B624 Kaos_OpFireMissile              ; script step: spawns class 256 with x speed arg1 (negated when +0x130 set)
 0802B684 Kaos_OpWait                     ; script step: waits arg1 frames
@@ -3834,32 +3834,32 @@
 080336F8 HeldEnemy_SetReleasedState      ; same dispatch, third state (Dixie_StateBarrelSetDown, Kiddy_StateBarrelSetDown) [tentative]
 0803372C HeldEnemy_SetThrownState        ; same dispatch, thrown state (Dixie/Kiddy_StateBarrelThrow)
 08033760 HeldObject_CopyMover            ; (object, src): copies 0x34 bytes of mover state into the object's mover (+0x118 KnikKnakYellow, +0xD4 Knocka/246, else +0x104)
-0803379C Sled120_InitCommon              ; class 120: sled bank 342 channels, hitbox, node, sensor, Mover
-08033898 Sled120_Init                    ; class 120 (no placements): old toboggan-style sled [tentative]; destroys itself when another class-120 actor exists
-080339A4 Sled120_Update                  ; class 120
-08033A88 Sled120_Destroy                 ; class 120: removes the extra channels
-08033AB0 Sled120_HandleHits              ; class 120: hit effects; landing on it -> Sled120_StateHop [tentative]
-08033B08 Sled120_IsKongLanding           ; Sled120_IsAirborne and PlayerKong_IsAboveTarget
-08033B2C Sled120_SetMoved                ; +0xE4 = 1
-08033B38 Sled120_AttachRiders            ; lead Kong at the sled (gPlayerData +0xBC), partner offset by the sled rotation
-08033C10 Sled120_UpdateTimer             ; +0x10 = -1 or 0 by the flag at +0xC [tentative]
-08033C3C Sled120_MoveOnTerrain           ; Terrain_Sweep
-08033CB0 Sled120_IsAirborne              ; state is Sled120_StateFall / StateHop / StateJump
-08033CF4 Sled120_TurnToward              ; rotation byte (+3 of the channel) steps toward the target [tentative]
-08033D18 Sled120_SnapToGround            ; Terrain_FindGround, y velocity
-08033D64 Sled120_MoveOnGround            ; ground attribute, velocity, anim 0x086ED408 [tentative]
-08033E0C Sled120_CheckRiderJump          ; not hurt/dying -> Sled120_LaunchRider [tentative]
-08033E4C Sled120_LaunchRider             ; Player_StartJump [tentative]
-08033ED8 Sled120_StubA                   ; empty bx lr
-08033EDC Sled120_StubB                   ; empty bx lr
-08033EE0 Sled120_StateWaitRider          ; snaps to the ground; when the Kong touches its sensor: sfx 0x13 -> Sled120_StateRide
-08033F5C Sled120_StateWaitRiderInZone    ; zone (type 3) variant of StateWaitRider, set by the unreferenced init 0x08033904 -> Sled120_StateRideZone
-0803402C Sled120_StateRide               ; ridden on the ground; A (gKeysNew) in a type-9 zone jumps
-0803410C Sled120_StateRideZone           ; ridden along a zone edge
-080341F4 Sled120_StateFall               ; sfx 0x3D, vy 0, gravity 0x3C until landing
-08034328 Sled120_StateHop                ; vy -0x800, gravity 0xA0
-08034414 Sled120_StateJump               ; sfx 0x3D, vy -0x500, gravity 0x3C
-08034550 Sled120_FlagRiderHit            ; sets a gPlayerData flag when the Kong rides it and is not hurt/dying [tentative]
+0803379C UnusedToboggan_InitCommon       ; class 120: sled bank 342 channels, hitbox, node, sensor, Mover
+08033898 UnusedToboggan_Init             ; class 120 (no placements): old toboggan-style sled [tentative]; destroys itself when another class-120 actor exists
+080339A4 UnusedToboggan_Update           ; class 120
+08033A88 UnusedToboggan_Destroy          ; class 120: removes the extra channels
+08033AB0 UnusedToboggan_HandleHits       ; class 120: hit effects; landing on it -> UnusedToboggan_StateHop [tentative]
+08033B08 UnusedToboggan_IsKongLanding    ; UnusedToboggan_IsAirborne and PlayerKong_IsAboveTarget
+08033B2C UnusedToboggan_SetMoved         ; +0xE4 = 1
+08033B38 UnusedToboggan_AttachRiders     ; lead Kong at the sled (gPlayerData +0xBC), partner offset by the sled rotation
+08033C10 UnusedToboggan_UpdateTimer      ; +0x10 = -1 or 0 by the flag at +0xC [tentative]
+08033C3C UnusedToboggan_MoveOnTerrain    ; Terrain_Sweep
+08033CB0 UnusedToboggan_IsAirborne       ; state is UnusedToboggan_StateFall / StateHop / StateJump
+08033CF4 UnusedToboggan_TurnToward       ; rotation byte (+3 of the channel) steps toward the target [tentative]
+08033D18 UnusedToboggan_SnapToGround     ; Terrain_FindGround, y velocity
+08033D64 UnusedToboggan_MoveOnGround     ; ground attribute, velocity, anim 0x086ED408 [tentative]
+08033E0C UnusedToboggan_CheckRiderJump   ; not hurt/dying -> UnusedToboggan_LaunchRider [tentative]
+08033E4C UnusedToboggan_LaunchRider      ; Player_StartJump [tentative]
+08033ED8 UnusedToboggan_StubA            ; empty bx lr
+08033EDC UnusedToboggan_StubB            ; empty bx lr
+08033EE0 UnusedToboggan_StateWaitRider   ; snaps to the ground; when the Kong touches its sensor: sfx 0x13 -> UnusedToboggan_StateRide
+08033F5C UnusedToboggan_StateWaitRiderInZone ; zone (type 3) variant of StateWaitRider, set by the unreferenced init 0x08033904 -> UnusedToboggan_StateRideZone
+0803402C UnusedToboggan_StateRide        ; ridden on the ground; A (gKeysNew) in a type-9 zone jumps
+0803410C UnusedToboggan_StateRideZone    ; ridden along a zone edge
+080341F4 UnusedToboggan_StateFall        ; sfx 0x3D, vy 0, gravity 0x3C until landing
+08034328 UnusedToboggan_StateHop         ; vy -0x800, gravity 0xA0
+08034414 UnusedToboggan_StateJump        ; sfx 0x3D, vy -0x500, gravity 0x3C
+08034550 UnusedToboggan_FlagRiderHit     ; sets a gPlayerData flag when the Kong rides it and is not hurt/dying [tentative]
 08035184 NpcCranky_Find                  ; FindActorByClass(214)
 08035198 NpcCranky_SetKeys               ; (new, held): +0x68/+0x6A of the class-214 actor (scripted d-pad)
 080351BC NpcCranky_StartAnim             ; missed by generator; no callers. Class-214 actor -> NpcCranky_StatePlayAnim
@@ -3907,11 +3907,11 @@
 08021238 Bazuka_SetupFacing              ; class 98/99 shared setup: facing and home position
 080213D4 Bazuka_CheckHit                 ; class 98/99: collision message 0xF -> Bazuka_StateDefeated
 080213F8 Bazuka_SpawnMuzzleSmoke         ; effect 0x1F at the barrel mouth
-0802142C Bazuka99_FireUp                 ; class 99: fires straight up (dir 2, speed 0x750) from 40 px above; type placement +0xC, 3 = random
+0802142C BazukaUp_Fire                   ; class 99: fires straight up (dir 2, speed 0x750) from 40 px above; type placement +0xC, 3 = random
 080214EC Bazuka_FireUp                   ; class 98: lob shot (speeds 0x150/0x200), type from placement +0x10
 08021594 Bazuka_FireForward              ; class 98: horizontal shot toward the facing direction
-08021644 Bazuka99_StateWait              ; class 99: waits placement +0xA frames -> Bazuka99_StateFire
-080216A4 Bazuka99_StateFire              ; class 99: fire anim, shot, back to Bazuka99_StateWait
+08021644 BazukaUp_StateWait              ; class 99: waits placement +0xA frames -> BazukaUp_StateFire
+080216A4 BazukaUp_StateFire              ; class 99: fire anim, shot, back to BazukaUp_StateWait
 080216E0 Bazuka_StateReturn              ; class 98: walks back to the home x (+0x174) after recoil
 08021794 Bazuka_StateWait                ; class 98: waits placement +0xE frames -> fire
 080217F8 Bazuka_StateWaitUp              ; class 98: wait variant before an upward shot
@@ -3925,12 +3925,12 @@
 080220E0 BazukaKeg_KnockLeft             ; vx -0x100 -> BazukaKeg_StateFall
 08022108 BazukaKeg_KnockRight            ; vx +0x100 -> BazukaKeg_StateFall
 0802212C BazukaKeg_StateFall             ; falls until landing
-080223E4 BazzaFish_CheckHit              ; class 106: messages 0xC/0x13/0x17 -> BazzaFish_StateDefeated
-08022470 Bazza_StateFirstDelay           ; class 105: initial delay placement +0x10 -> Bazza_StateSpawn
-080224B0 Bazza_StateWait                 ; class 105: waits placement +0x12 frames -> Bazza_StateSpawn
-080224F0 Bazza_StateSpawn                ; class 105: sfx 0x45, spawns placement +0x14 fish every +0x16 frames
-0802259C BazzaFish_StateSwim             ; class 106: swims, destroyed past the x limit in +0xD0
-08022604 BazzaFish_StateDefeated         ; class 106: knocked away
+080223E4 Bazza_CheckHit                  ; class 106: messages 0xC/0x13/0x17 -> Bazza_StateDefeated
+08022470 BazzaSpawner_StateFirstDelay    ; class 105: initial delay placement +0x10 -> BazzaSpawner_StateSpawn
+080224B0 BazzaSpawner_StateWait          ; class 105: waits placement +0x12 frames -> BazzaSpawner_StateSpawn
+080224F0 BazzaSpawner_StateSpawn         ; class 105: sfx 0x45, spawns placement +0x14 fish every +0x16 frames
+0802259C Bazza_StateSwim                 ; class 106: swims, destroyed past the x limit in +0xD0
+08022604 Bazza_StateDefeated             ; class 106: knocked away
 08022764 UnusedCritter_StateWalkD        ; state of an unreferenced critter group (no class table entry points to its inits) [tentative]
 080227DC UnusedCritter_StateWalkC        ; unreferenced critter group state [tentative]
 08022878 UnusedCritter_StateIdleC        ; unreferenced critter group state [tentative]
@@ -4083,8 +4083,8 @@
 0802954C BleakSnowball_Setup             ; class 318/319 shared setup
 0802957C BleakSnowball_StateKnockedAway  ; snowball knocked away
 080295D0 BleakSnowball_CheckHit          ; message 2 -> BleakSnowball_StateKnockedAway
-08029680 KaosFlame250_Follow             ; (kaos, flame): places a class 250 flame relative to Kaos [tentative]
-08029EA4 Kaos_UpdateFlame252Pos          ; places the class 252 flame
+08029680 KaosJetFlame_Follow             ; (kaos, flame): places a class 250 flame relative to Kaos [tentative]
+08029EA4 Kaos_UpdateGroundFlamePos       ; places the class 252 flame
 0802A39C KaosChain_StateDescend          ; chain lowers
 0802A3CC KaosChain_StateRetract          ; chain retracts
 0802A8A4 Kaos_StartScript                ; starts the step list; already beaten in Kastle Kaos -> straight to Kaos_OpBreakApart
@@ -4094,8 +4094,8 @@
 0802AC68 Kaos_AttachPartY                ; keeps a part at a y offset from Kaos
 0802AE98 Kaos_OpFlameBlast               ; script op: flame blast
 0802B088 Kaos_OpHitBounce                ; script op: hit bounce
-0802B1EC Kaos_OpRaisePart251             ; script op: raises the class 251 part
-0802B21C Kaos_OpLowerPart251             ; script op: lowers the class 251 part
+0802B1EC Kaos_OpRaiseHead                ; script op: raises the class 251 part
+0802B21C Kaos_OpLowerHead                ; script op: lowers the class 251 part
 0802B3BC Kaos_OpJetRise                  ; script op: sfx 0x66, flame bank 0xF5; tells KRoolenstein (+0x134) the side [tentative]
 0802B914 Kaos_OpDisarmFlame              ; script op: switches the flame off
 0802B938 Kaos_OpSet1A0                   ; script op: sets +0x1A0
@@ -4278,7 +4278,7 @@
 0804A948 Kiddy_AnimAirborne              ; Kiddy counterpart of PlayerKong_AnimAirborne
 0804AA54 Kiddy_AnimLanding               ; Kiddy counterpart of PlayerKong_AnimLanding
 0804AC80 Kiddy_StateHardFall             ; twin of Dixie_StateHardFall
-0804ADBC Kiddy_StateBallJump             ; twin of Dixie_StateBallJump
+0804ADBC Kiddy_StateStompBounce          ; twin of Dixie_StateStompBounce
 0804AF6C Kiddy_AnimBall                  ; Kiddy copy of PlayerKong_AnimBall
 0804AF88 Kiddy_StateRollChain            ; Kiddy counterpart of Dixie_StateRollChain (Player_IsRolling)
 0804B5CC Kiddy_AnimCrouch                ; Kiddy copy of PlayerKong_AnimCrouch
@@ -4911,7 +4911,7 @@
 0807FCA8 DepthGradient_Clear             ; colour 0 on every line
 0807FCD0 RoomFxKaos_Init                 ; Kaos Karnage: state block with a 160-entry colour ramp
 0807FD08 RoomFxKaos_Frame                ; UpdateWindows while enabled
-0807FD24 RoomFxKaos_EnableWindows        ; WIN0/WIN1 setup, both windows on, HDMA channels enabled (KaosPart251_StateBombard)
+0807FD24 RoomFxKaos_EnableWindows        ; WIN0/WIN1 setup, both windows on, HDMA channels enabled (KaosHead_StateBombard)
 0807FD94 RoomFxKaos_DisableWindows       ; windows and HDMA off
 0807FDC8 RoomFxKaos_UpdateWindows        ; window spans per line following class 251 down the screen, colour ramp lines
 0807FF28 RoomFxKnautilus_Init            ; Knautilus (K. Roolenstein fight): BG1 scroll HDMA, offset 0, no bob
@@ -5405,7 +5405,7 @@
 08098834 DojoKong_StartControl           ; class 331 -> StateIdle (Dojo_Update at "GO!")
 0809886C DojoKong_GetDeflectCount        ; class 331 +0x114
 08098880 DojoKong_IsHurt                 ; class 331 state == StateHurt
-08099330 BirdCaveBird_SetAnim            ; (actor, anim): channel +4; caves set 2 once the bird is free
+08099330 BirdCavePrison_SetAnim          ; (actor, anim): channel +4; caves set 2 once the bird is free
 0809A068 AllTimeGreats_PlaceSprites      ; title and the 5 x 3 table sprites at the column x (0x080E20CB) / row y (0x080E20CE) bytes
 0809B51C NpcBananaQueen290_SetRisen      ; (queen): end position of the reunion rise (+0xB8 = 74): BG layer offset gBackground+0xFC = -74 px and the 17 glyph/barrier channels offset by 74; used when flag 0x4E is already set
 0809B550 NpcBananaQueen290_StateIdle     ; class 290 initial state set by Init: empty bx lr (missed by generator)
@@ -5485,3 +5485,6 @@
 080C01FA Snd_SeekToSection_L01FA         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
 080C03D0 Snd_SeekToSection_L03D0         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
 080DF510 Lfsr33Step_FromThumb_LF510      ; local. inside Lfsr33Step_FromThumb (reached by a long bl used as a jump, or not a function start)
+08034598 UnusedDkCoin_Init               ; class 70 (DK Coin art, bank 107; never placed or spawned): empty bx lr stub, missed by generator
+0803459C UnusedDkCoin_Update             ; class 70: empty bx lr stub, missed by generator
+080345A0 UnusedDkCoin_Destroy            ; class 70: empty bx lr stub, missed by generator

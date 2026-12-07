@@ -151,7 +151,7 @@ General formats and version differences are in [`notes.md`](notes.md).
 - Class 18 and 19 both call Player_RestorePartner when broken -> DK-barrel type objects. 18 is carryable (group 26/49; thrown/dropped states); 19 uses group 50 and removes itself when both Kongs are already present in some rooms.
 - DropItem_Spawn (0x080231C4) maps drop type 1-15 to classes; used by BootyBird and KocoRed (type from placement +0xA or +0x10).
 - Bazuka (98) fires classes 100 (barrel), 101 (TNT), 102 (keg) via three spawners taking (x, y, dir, speed); class 99 shares Bazuka graphics.
-- Bazza_Init spawns class 106 (Bazza's fish, tentative). Arich spawns class 203; Belcha spawns 245 (barrel art), which spawns 246 (Knik-Knak art).
+- BazzaSpawner_Init spawns class 106 (Bazza's fish, tentative). Arich spawns class 203; Belcha spawns 245 (barrel art), which spawns 246 (Knik-Knak art).
 - Kaos_Init spawns 250 (flame art) and 251; Kaos states spawn 252 (flame art) and 257 (chain art). Class 317 is the only non-system actor in Bleak's House; 318/319 are snowballs.
 - Classes 29/30 share banana-bunch art; 31/346/348 single banana.
 - Not identified: 49/347, 54 (only acts while Dixie hangs; writes placement +0x12 into data+0x84; Konveyor Rope Klash rooms), 68 (coin art, mostly bonus rooms), 70/71, 120, 241-243, 247/248, 253-256, 259-274, 295/296, 303-326 (boss parts whose states are only referenced from ROM tables).
@@ -1215,7 +1215,7 @@ Boss state order: Attack, then EyesCycle, then Vulnerable. From Vulnerable it go
 #### Class 120 ("Sled120") [tentative]
 - It uses the same sled bank 342 (0x156) as the Toboggan and attaches the lead Kong through gPlayerData +0xBC. It has ride, zone-ride, hop and jump states.
 - It has no placements. Its Init destroys the new actor when another class-120 actor already exists.
-- 0x08033904, missed by the generator and unreferenced, is a second init. It counts class-55 actors and starts `Sled120_StateWaitRiderInZone`.
+- 0x08033904, missed by the generator and unreferenced, is a second init. It counts class-55 actors and starts `UnusedToboggan_StateWaitRiderInZone`.
 - It is probably an older toboggan implementation. That is not certain enough to rename the class, so it is not in a `.classes` file.
 
 #### NpcCranky (class 214)
@@ -1522,7 +1522,7 @@ barrels and 0 for these classes.
   Kongs swim, is the Kiddy twin of Dixie_StateSwitchSwim, and Player_IsSwitchingSwim tests the two together.
 - docs/subsystems.md (Partner_UpdateMotion): "swim-hurt state" should read "swim-switch state" for the
   same reason.
-- Player_IsFalling (existing) tests 0x0803D458, which us.sym names Dixie_StateBallJump. One of the two names
+- Player_IsStompBouncing (existing) tests 0x0803D458, which us.sym names Dixie_StateStompBounce. One of the two names
   is wrong. Player_IsInFallState (0x080636D8) tests the real fall states. Someone should check the
   0x0803D458 state.
 
@@ -1601,7 +1601,7 @@ barrels and 0 for these classes.
 - SwitchBarrel (103) placement fields:
   - +0xA group; +0xC look in the normal state, +0xE look in the switched state (0/1/2 -> banks 0x28/0x2E/0x27);
   - +0x10 revert timer (value * 60 / 256 frames, 0 = stays switched).
-  - SwitchBarrel_GetGroupType is called from the code_02 barrel code (Bazuka99_FireUp, 080214EC, 08021594).
+  - SwitchBarrel_GetGroupType is called from the code_02 barrel code (BazukaUp_Fire, 080214EC, 08021594).
 - RocketBarrel (185) fields:
   - +0xD8 = top y (placement +6 - +0xC);
   - +0xDC = rest y (top + placement +0xA);

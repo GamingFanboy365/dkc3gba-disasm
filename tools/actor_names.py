@@ -23,7 +23,7 @@ CLASSES = {
     77: ("Buzz", "emu"), 78: ("Buzz", "emu"), 79: ("Buzz", "emu"), 81: ("Buzz", "emu"),
     86: ("Skidda", "emu"), 87: ("Sneek", "emu"), 88: ("Sneek", "emu"), 89: ("Sneek", "emu"),
     95: ("Krumple", "emu"), 96: ("Klasp", "emu"), 97: ("Klasp", "emu"), 98: ("Bazuka", "emu"),
-    103: ("SwitchBarrel", "emu"), 105: ("Bazza", "emu"),
+    103: ("SwitchBarrel", "emu"), 105: ("BazzaSpawner", "code"),
     111: ("ReKoil", "emu"), 112: ("ReKoil", "emu"), 113: ("ReKoil", "emu"), 114: ("ReKoil", "emu"),
     115: ("Koin", "emu"), 117: ("SneekWheel", "emu"), 123: ("Nid", "emu"), 124: ("Nid", "emu"),
     125: ("BootyBird", "emu"), 126: ("BootyBird", "emu"),
@@ -115,6 +115,20 @@ CLASSES = {
     # identified later (sources: emu = spawned on screen, anim = animation bank render, dist = rooms, code)
     59: ("MapBoat", "anim"), 60: ("MapTurboSki", "anim"), 61: ("MapHovercraft", "anim"),
     62: ("MapGyrocopter", "anim"), 232: ("FunkyGyrocopter", "code"),
+    # identified later (sources: emu = spawned on screen, anim = animation bank render, dist = rooms, code)
+    18: ("DkBarrel", "emu"), 19: ("DkBarrelFixed", "emu"), 29: ("BananaBunch", "code"),
+    30: ("BananaBunchCollected", "code"), 31: ("Banana", "code"), 57: ("WorldMapKong", "code"),
+    58: ("WorldMapPartner", "code"), 70: ("UnusedDkCoin", "anim"), 99: ("BazukaUp", "emu"),
+    100: ("BazukaBarrel", "code"), 101: ("BazukaTnt", "code"), 102: ("BazukaKeg", "code"), 106: ("Bazza", "anim"),
+    120: ("UnusedToboggan", "emu"), 143: ("KocoRed", "code"), 167: ("Kuchuka", "anim"),
+    201: ("WaterSurface", "dist"), 203: ("ArichShot", "code"), 208: ("NpcBenny", "code"),
+    229: ("FunkyBoat", "code"), 230: ("FunkyHovercraft", "code"), 231: ("FunkyTurboSki", "code"),
+    245: ("BelchaBarrel", "anim"), 246: ("BelchaKnik", "anim"), 250: ("KaosJetFlame", "anim"),
+    251: ("KaosHead", "anim"), 252: ("KaosGroundFlame", "anim"), 257: ("KaosChain", "anim"),
+    275: ("BirdCavePrison", "anim"), 276: ("BirdCaveCrystal", "anim"), 277: ("BirdCaveCrystal", "anim"),
+    278: ("BirdCaveCrystal", "anim"), 279: ("BirdCaveCrystal", "anim"), 316: ("StormySeasTrigger", "code"),
+    317: ("Bleak", "anim"), 318: ("BleakSnowball", "anim"), 319: ("BleakSnowball", "anim"),
+    331: ("DojoKong", "code"), 332: ("DojoCritter", "anim"), 346: ("Banana", "emu"), 348: ("Banana", "emu"),
 }
 
 SLOTS = ((0x0C, "Init"), (0x10, "Update"), (0x14, "Destroy"))
