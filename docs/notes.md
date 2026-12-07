@@ -858,6 +858,32 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
 * Serials: AGB-BDQE-USA, AGB-BDQP-EUR, AGB-BDQJ-JPN; an Australian AGB-BDQU also exists [reported, no dump].
 * Release dates [reported]: 3 Nov 2005 (NA), 4 Nov 2005 (EU), 7 Nov 2005 (AU), 1 Dec 2005 (JP).
 
+### Regional code differences (EU and JP vs US) [ROM]
+
+EU and JP share the same code apart from text handling, which fits JP being built from the EU code.
+
+* **Camera**: when the player stands on an object at a screen edge, the object is flagged instead of the player being
+  snapped; a new function keeps the partner Kong inside its own camera zone.
+* **Team-up and Kong switch**: "on the ground" is measured as the distance to terrain or a solid platform instead of a
+  flag bit. The partner swap has a new land-swap state.
+* **Enemies and objects**: Bristles only make their walk sound on screen; the patrolling Gleamin' Bream (class 145)
+  goes back to patrolling after a hit (US: comes back as the stationary kind); Kroctopus checks whether the player is
+  between its tentacles; the Kuchuka bomb's volume depends on distance, with a random pitch; the Bazuka TNT barrel
+  uses different collision values; the world-map circle secret does not trigger on the hovercraft; the Funky raider
+  boat gets an escape point and a "return to start" state.
+* **Funky's gyrocopter**: handed over as soon as all DK coins are found; US also requires game flag 7 (set by his
+  earlier "find all the DK coins" speech).
+* **Music Player**: forces the underwater mix for Enchanted Riverbank (song 12), confirming the reported fix.
+* **World map**: a cleared level's flag, and a world's marker on the main map, use a different palette when Kiddy
+  cleared it (more of its levels).
+* **Menus**: focus skips greyed-out entries; the pause menu also releases looping sounds when it closes. Leaving
+  Options goes through the save screen when a changed flag is set (EU: language change, which also reloads the text
+  cache; JP: music volume). Only EU has the Language entry.
+* **JP only**: 16-bit text helpers (ASCII to JP text, glyph mapping, in-place string replace, numbers inserted with
+  token 0xFE10).
+* **Dead code**: EU has an unused palette cross-fade variant; EU and JP have an unused, weaker copy of
+  `Craft_BumpApart`.
+
 ## Unused and leftover content
 
 * **SPRITE GRID** (record 0) and **Trev's Test Level** (record 1) [ROM]. Reported behaviour:
@@ -925,7 +951,7 @@ Reported for the 2005-05-06 build (cartridge labelled v0.6). Items marked [ROM] 
   * Title opens with an iris instead of a fade.
   * The copyright years are separated by a comma, not a dash [ROM: credits text "(c) 1996, 2005"].
   * Main Game / Extras are unlocked from the start.
-  * No cheats [ROM: no cheat strings].
+  * No cheats [ROM: no cheat strings; the cheat check always fails].
 * Text and UI:
   * Thinner pause-menu font, also used for "BEST SCORE".
   * Shorter save message ("SAVING GAME, DO NOT TURN OFF.").
@@ -956,19 +982,68 @@ Reported for the 2005-05-06 build (cartridge labelled v0.6). Items marked [ROM] 
   * Fire-Ball Frenzy: the Karbines lag behind their platform.
   * Waterfall misalignment in Rocket Barrel Ride and Tracker Barrel Trek.
   * Squirt's Showdown has memory problems.
-  * Konveyor Rope Klash: crash if a defeated Koin touches the Kongs.
+  * Konveyor Rope Klash: crash if a defeated Koin touches the Kongs [likely cause in the code: see below].
   * Lightning Lookout BR2: a static lightning sprite on a red background, and the stage is glitched afterwards.
   * Stampede Sprint:
     * the Chase theme starts immediately and doesn't loop [ROM: the prototype uses song 27 here];
     * the Ellie barrel can be bypassed;
     * the three Sneeks are missing.
   * Kroctopus drops TNT barrels.
-  * Floodlit Fish: the Gleamin' Breams are always lit.
+  * Floodlit Fish: the Gleamin' Breams are always lit [ROM: see below].
   * Poisonous Pipeline crashes: **cause found [ROM]**, see "Prototype crash".
 * Audio:
   * The boss theme has a stuck instrument.
   * Enchanted Riverbank is one long track that plays the land and water halves in sequence
     [ROM: the prototype's songs differ, see Prototype].
+
+### Prototype differences found in the code [ROM]
+
+Found while naming the prototype's functions against retail. Numbering shifts (palette, animation bank, collision
+group, class and player-data field numbers) are not listed.
+
+* **Debug and library code that retail dropped** (about 17 KB at 0x080D74DC-0x080DD7B7):
+  * Nintendo's AGBPrint debug-print library (AGBPrintInit ... AGBAssert), writing to the IS-AGB debugger log.
+  * newlib with floating-point printf (vsprintf, vfprintf, _dtoa_r, the mprec routines, FILE code, malloc, string
+    functions), ARM semihosting syscalls (`swi 0xAB`) and libgcc integer division.
+  * The only way in is the prototype-only sound error reporter `Snd_Error`: it prints "AUDIO ERROR ..." and stops
+    with `swi 0xFF` on six checks (bad tune number, more than 16 tracks, frequency too high, RAM code size, bad sfx
+    number, start point not found). Retail keeps one `swi 0xFF` in `Snd_Init`.
+* **Link-cable multiplayer library**: retail has no serial code. The prototype has a 4-player library driven from the
+  VBlank interrupt (timer 3 starts transfers, state marked 0xC0DEF00D). Only two entry points are called and nothing
+  found sets its enable flag, so it is probably unreachable [tentative].
+* **Hidden build-date screen**: holding A+SELECT+L at power-on shows the title and "May 6 2005 15:23".
+* **Eight extra actor classes (prototype 237-244)**: the unused critter / patroller / path-critter code that retail
+  keeps without class entries. No room places them.
+* **Cheats**: `Cheat_IsValid` always returns 0 and `Cheat_Enter` is empty (confirms "no cheats").
+* **Floodlit Fish**: the room is never darkened (fixed blend, full-brightness palettes) and hitting a Gleamin' Bream
+  does not trigger the light (confirms "always lit").
+* **Konveyor Rope Klash**: `Koin_StateDefeated` never unregisters the Koin's solid platform box, which retail does.
+  This is a likely cause of the reported crash when a defeated Koin touches the Kongs [tentative link].
+* **Stampede Sprint**: retail starts the chase theme (song 0x1A) and Ellie's trumpet from Ellie's start state; the
+  prototype does neither.
+* **Kroctopus**: its bombs appear in place, blink for the last 60 frames of the fuse and explode (retail: they fall and
+  bounce, with a fuse sound). Its tentacles are not destroyed on defeat.
+* **Endgame**:
+  * After K. Rool's defeat on the Knautilus the prototype always goes to the Banana Queen room; retail sets flag 0x69
+    and picks the Banana Queen, Wrinkly or HEROPAGE 2/3 room by progress. Retail also sets flag 0x68 when Kaos's
+    head is defeated.
+  * The K. Rool escape event goes straight to the End Sequence with no iris wipe; the End Sequence only opens the
+    iris and has no A/START exit; All-Time Greats has no ranking code.
+  * The ski-boat, "The End" sign and world-map Banana Bird classes do not exist yet. The Banana Queen's dialogue has
+    no Banana Bird count.
+* **Funky's challenges**: 5 records instead of 4; the name-entry screen only appears the first time a challenge is
+  completed; the hovercraft, gyrocopter and turbo ski have no state machines; the race has no placing; disarmed mines
+  play no sound and are not counted.
+* **Cranky's Dojo**: 7 map locations and 8 records (retail 8 and 9). **HUD item bar**: 4 slots (retail 6).
+* **Sound**: no per-track pan in the mixer. A Bear Coin delivered by a flying icon is silent.
+* **Enemies**: knocked-away enemies fall at most 0x400 (retail 0x600); Arich's shots also bounce off ceilings and
+  start 8 px higher; Krimp has no plane switching; Knocka has no fall-away state; a multi-barrel spawner stops when
+  full (retail removes the oldest barrel); one green-banana class and one Karbine fireball class.
+* **Green-banana bonus rooms** spawn only at visible class-0x75 placements (retail: class 0x79 placements plus a
+  second marker class, 0x7A).
+* Retail's unreferenced room effect at 0x08086C70-0x080870F8 is not in the prototype, so it was added later.
+* Smaller: several sounds, collision nodes and checks are missing in the toboggan, steel barrel, No Animal sign,
+  Ellie crate, breakable wall, flagpole and player/partner states.
 
 ## Misc
 

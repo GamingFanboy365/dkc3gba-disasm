@@ -2115,12 +2115,12 @@
 080AF61C Snd_SeekToSection               ; tracks skip to the marker event whose value is gSongSection
 080DF50C Lfsr33Step_FromThumb            ; bx pc veneer to Lfsr33Step (ARM); used by Random / Random_r
 080DF4AC memcpy                          ; word copy when aligned, then bytes; returns dst
-080DE194 __muldf3                        ; double multiply (unpack, multiply, pack)
+080DE194 __adddf3                        ; double add (unpack both, _fpadd_parts, pack); the real __muldf3 is unreferenced in retail
 080DE920 __floatsidf                     ; int -> double
 080DE99C __fixdfsi                       ; double -> int
 080DDE50 __unpack_d
 080DDD08 __pack_d
-080DDF28 _fpmul_parts
+080DDF28 _fpadd_parts
 03000434 gLevelState                     ; data. pointer: 0x98-byte state of the room being played (Level_AllocState): +0x14 next game mode, +0x18 paused, +0x1C transition phase (0 opening, 1-3 leaving, 4 active), +0x28 room, +0x3C/+0x40/+0x44 water level/target/speed, +0x4C water sfx, +0x58.. screen shake, +0x70 boss state
 030011BC gIrisWipe                       ; data. pointer: iris transition state (IrisWipe_Start), NULL when idle
 03001284 gBonusRoom                      ; data. pointer: bonus-room state (BonusRoom_Init): +0 state, +0x14 timer running, +0x16 seconds, +0x18 frames
@@ -4719,7 +4719,7 @@
 080AF476 SndMix_ClearBuffer              ; zeroes the mix buffer 0x03002850 (size from 0x03001294); used when no channel was mixed
 080AF4F8 Snd_ResetMusicChannels          ; track channels 0x030014C0 (0x28 each): state 0x10, +6 track index, +8 = 0
 080DF3F0 __lshrdi3                       ; 64-bit logical shift right (libgcc), used by __fixdfsi/__pack_d
-080DF494 __negdi2                        ; 64-bit negate (libgcc), used by _fpmul_parts
+080DF494 __negdi2                        ; 64-bit negate (libgcc), used by _fpadd_parts
 08070070 ReKoil_StateLand                ; class 111-114: landing script 0x086EEF68 once (anim frame reset on entry), then back to the hop state 0x0806FE84
 080700A8 ReKoil_StateDefeated            ; collision off, knocked up (vy -3 px, gravity 0x28), placement done, sfx 0x26 + delayed 0x33; destroyed once off screen
 08070270 BarrelSpawner_TrackBarrel       ; multi mode: stores the current barrel (+0x68 actor, +0x6C id) in the first free slot of +0x70/+0x80 (id -1 = free), +0x90 = spawn sequence (+0xA4 counter)

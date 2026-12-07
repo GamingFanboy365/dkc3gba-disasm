@@ -553,8 +553,8 @@ Most of it is a **player helper library**. It is called mainly from the Kong cod
 - Bananas: Bananas_InitForRoom is a 233-case jump table of per-room layouts (0x080D27xx..); bananas are drawn by a
   callback sprite and collected by distance to the player; flying bananas go to (20,20) in 30 frames.
 - Lives: ExtraLife_Queue(delay, n) slots; Lives_Add1 caps at 99. Bear Coins cap at 99.
-- 0x080DD900+ library: memcpy (0x080DF4AC), fp-bit soft double (__muldf3 = unpack x2 + _fpmul_parts + pack;
-  __floatsidf; __fixdfsi), used only by RocketRushRocket_ApplyThrust/RocketRushRocket_ApplyBoostThrust (int * 2.5).
+- 0x080DD900+ library: memcpy (0x080DF4AC), fp-bit soft double (__adddf3 = unpack x2 + _fpadd_parts + pack;
+  __floatsidf; __fixdfsi), used only by RocketRushRocket_ApplyThrust/RocketRushRocket_ApplyBoostThrust (int + 2.5 as a double, then back to int; an earlier note read this as a multiply). The retail ROM also holds an unreferenced __muldf3/_fpmul_parts.
 - Lfsr33Step_FromThumb is a Thumb `bx pc` veneer whose ARM half branches to Lfsr33Step (0x08015AF4).
 - Not named (unclear): the frontend raster effect at 0x03001238 (SpriteWave_Init..IrqSafeList_Remove, HBlank-style list),
   per-hut scripts at 0x080A03F8-0x080A1144 (Swanky's hut uses Swanky_GetRoomForMapLocation), HUD panel helpers
@@ -1506,7 +1506,7 @@ barrels and 0 for these classes.
 - Snd_ResetTrackPitchBends fills 16 words at 0x03001420 with 0x2000. That is the usual pitch-bend centre
   value, so the name is [tentative].
 - 0x080DF3F0 is a 64-bit logical shift right and 0x080DF494 a 64-bit negate. They are the libgcc helpers of
-  the soft-double code (__fixdfsi, __pack_d, _fpmul_parts), named __lshrdi3 and __negdi2.
+  the soft-double code (__fixdfsi, __pack_d, _fpadd_parts), named __lshrdi3 and __negdi2.
 
 ### Fake function starts
 - 0x080A0326: tail of HutFunky_Update (already known).
