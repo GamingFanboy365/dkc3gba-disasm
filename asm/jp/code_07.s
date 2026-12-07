@@ -5299,7 +5299,7 @@ _080727B0:
 	bl __floatsidf
 	ldr r2, _080727F4 @ =0x40040000
 	ldr r3, _080727F8 @ =0x00000000
-	bl __muldf3
+	bl __adddf3
 	bl __fixdfsi
 	str r0, [r5]
 	ldr r1, [r6]
@@ -5419,7 +5419,7 @@ _08072878:
 	bl __floatsidf
 	ldr r2, _080728C8 @ =0x40040000
 	ldr r3, _080728CC @ =0x00000000
-	bl __muldf3
+	bl __adddf3
 	bl __fixdfsi
 	str r0, [r4]
 	ldr r1, [r5]
@@ -14634,8 +14634,8 @@ _08076E26:
 _08076E2C:
 	.word Trapdoor_StateClosed+1
 
-	thumb_func_start Decor201_Init
-Decor201_Init:
+	thumb_func_start WaterSurface_Init
+WaterSurface_Init:
 	push {lr}
 	ldr r2, [r0, #0x1c]
 	movs r1, #0xfc
@@ -14660,8 +14660,8 @@ _08076E52:
 _08076E58:
 	.word gBackground
 
-	thumb_func_start Decor201_Update
-Decor201_Update:
+	thumb_func_start WaterSurface_Update
+WaterSurface_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x1b
@@ -14670,8 +14670,8 @@ Decor201_Update:
 	bx r0
 	.incbin "baserom_jp.gba", 0x76E6A, 0x2
 
-	thumb_func_start Decor201_Destroy
-Decor201_Destroy:
+	thumb_func_start WaterSurface_Destroy
+WaterSurface_Destroy:
 	bx lr
 	.incbin "baserom_jp.gba", 0x76E6E, 0x2
 
@@ -19925,7 +19925,31 @@ _08079768:
 	.word 0x03000EB4
 _0807976C:
 	.word 0x0000FFFF
-	.incbin "baserom_jp.gba", 0x79770, 0x14
+
+	thumb_func_start MainMenu_UnusedStubA
+MainMenu_UnusedStubA:
+	bx lr
+	.incbin "baserom_jp.gba", 0x79772, 0x2
+
+	thumb_func_start MainMenu_UnusedStubB
+MainMenu_UnusedStubB:
+	bx lr
+	.incbin "baserom_jp.gba", 0x79776, 0x2
+
+	thumb_func_start MainMenu_UnusedStubC
+MainMenu_UnusedStubC:
+	bx lr
+	.incbin "baserom_jp.gba", 0x7977A, 0x2
+
+	thumb_func_start MainMenu_UnusedStubD
+MainMenu_UnusedStubD:
+	bx lr
+	.incbin "baserom_jp.gba", 0x7977E, 0x2
+
+	thumb_func_start MainMenu_UnusedStubE
+MainMenu_UnusedStubE:
+	bx lr
+	.incbin "baserom_jp.gba", 0x79782, 0x2
 
 	thumb_func_start MainMenu_Init
 MainMenu_Init:
@@ -20091,12 +20115,16 @@ _080798C2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x798C8, 0x14
 
-	thumb_func_start sub_080798DC
-sub_080798DC:
+	thumb_func_start MusicPlayer_UnusedStubA
+MusicPlayer_UnusedStubA:
+	bx lr
+	.incbin "baserom_jp.gba", 0x798CA, 0x12
+
+	thumb_func_start MusicPlayer_PlayTrack
+MusicPlayer_PlayTrack:
 	push {lr}
-	ldr r1, _080798F8 @ =0x086F55F0
+	.hword 0x4906
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	movs r1, #0
@@ -20106,7 +20134,8 @@ sub_080798DC:
 	bl Snd_SetMusicVolume
 	pop {r0}
 	bx r0
-_080798F8:
+
+MusicPlayer_UnusedStubE:
 	.word 0x086F55F0
 
 	thumb_func_start MusicPlayer_Init
@@ -20244,7 +20273,7 @@ _080799F4:
 	bls _08079994
 	movs r1, #0x16
 	ldrsh r0, [r7, r1]
-	bl sub_080798DC
+	bl MusicPlayer_PlayTrack
 	add sp, #0xc
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -20294,7 +20323,7 @@ MusicPlayer_Update:
 _08079A7A:
 	movs r1, #0x16
 	ldrsh r0, [r4, r1]
-	bl sub_080798DC
+	bl MusicPlayer_PlayTrack
 _08079A82:
 	ldr r0, _08079AE8 @ =gKeysNew
 	ldrh r1, [r0]
@@ -20320,7 +20349,7 @@ _08079A82:
 _08079AAE:
 	movs r2, #0x16
 	ldrsh r0, [r4, r2]
-	bl sub_080798DC
+	bl MusicPlayer_PlayTrack
 _08079AB6:
 	ldr r0, _08079AE8 @ =gKeysNew
 	ldrh r1, [r0]
@@ -20341,7 +20370,7 @@ _08079AC8:
 	cmp r0, #0xc
 	bne _08079AE0
 	movs r0, #0
-	bl sub_08086E20
+	bl LevelMusic_RampSwimMix
 _08079AE0:
 	pop {r4}
 	pop {r0}
@@ -21848,7 +21877,72 @@ _0807A668:
 	.word 0x00000175
 _0807A66C:
 	.word gKeyboardKeys
-	.incbin "baserom_jp.gba", 0x7A670, 0x78
+
+	thumb_func_start Keyboard_LoadText
+Keyboard_LoadText:
+	push {r4, r5, r6, lr}
+	adds r4, r0, #0
+	adds r3, r1, #0
+	movs r1, #0x20
+	adds r5, r4, #4
+	movs r2, #6
+	adds r0, #0xa
+_0807A67E:
+	strb r1, [r0]
+	subs r0, #1
+	subs r2, #1
+	cmp r2, #0
+	bge _0807A67E
+	movs r2, #0
+	strb r2, [r4, #0xb]
+	ldrb r1, [r4, #1]
+	strb r1, [r4, #4]
+	ldrb r0, [r4, #2]
+	adds r0, r5, r0
+	strb r1, [r0]
+	ldrb r0, [r4, #2]
+	lsls r0, r0, #1
+	adds r0, r5, r0
+	ldrb r1, [r4, #1]
+	strb r1, [r0]
+	ldrb r0, [r4, #2]
+	lsls r0, r0, #1
+	adds r0, #1
+	adds r0, r5, r0
+	strb r2, [r0]
+	adds r0, r3, #0
+	movs r1, #0
+	bl StrLen
+	adds r3, r0, #0
+	movs r2, #0
+	cmp r2, r3
+	bge _0807A6D0
+	ldr r6, _0807A6E4 @ =0x03000450
+_0807A6BC:
+	ldrb r0, [r4, #2]
+	adds r1, r2, #0
+	muls r1, r0, r1
+	adds r1, r5, r1
+	adds r0, r2, r6
+	ldrb r0, [r0]
+	strb r0, [r1]
+	adds r2, #1
+	cmp r2, r3
+	blt _0807A6BC
+_0807A6D0:
+	strb r3, [r4]
+	lsls r0, r3, #0x18
+	cmp r0, #0
+	beq _0807A6DC
+	movs r0, #0x1d
+	strh r0, [r4, #0xe]
+_0807A6DC:
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7A6E2, 0x2
+_0807A6E4:
+	.word 0x03000450
 
 	thumb_func_start Keyboard_LockWhenFull
 Keyboard_LockWhenFull:
@@ -21961,10 +22055,2184 @@ _0807A7A8:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x7A7AE, 0x1092
+	.incbin "baserom_jp.gba", 0x7A7AE, 0x2
 
-	thumb_func_start sub_0807B840
-sub_0807B840:
+	thumb_func_start UnusedSaveMessage_Init
+UnusedSaveMessage_Init:
+	push {r4, lr}
+	adds r4, r0, #0
+	movs r0, #0
+	str r0, [r4, #8]
+	str r0, [r4]
+	subs r0, #1
+	str r0, [r4, #4]
+	str r1, [r4, #0x10]
+	ldr r1, _0807A7E0 @ =0x04000052
+	movs r2, #0x80
+	lsls r2, r2, #5
+	adds r0, r2, #0
+	strh r0, [r1]
+	movs r0, #0x10
+	movs r1, #0x28
+	movs r2, #0xe0
+	movs r3, #0x78
+	bl TextFrame_Create
+	str r0, [r4, #0x14]
+	pop {r4}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7A7DE, 0x2
+_0807A7E0:
+	.word 0x04000052
+
+	thumb_func_start UnusedSaveMessage_Update
+UnusedSaveMessage_Update:
+	push {r4, r5, lr}
+	adds r5, r0, #0
+	movs r2, #0
+	ldr r1, [r5]
+	ldr r0, [r5, #4]
+	cmp r1, r0
+	beq _0807A7F6
+	str r1, [r5, #4]
+	movs r2, #1
+_0807A7F6:
+	ldr r0, [r5]
+	cmp r0, #6
+	bls _0807A7FE
+	b _0807A956
+_0807A7FE:
+	lsls r0, r0, #2
+	ldr r1, _0807A808 @ =0x0807A80C
+	adds r0, r0, r1
+	ldr r0, [r0]
+	mov pc, r0
+_0807A808:
+	.word 0x0807A80C
+	.word _0807A828
+	.word _0807A85E
+	.word _0807A888
+	.word _0807A8D2
+	.word _0807A8DA
+	.word _0807A918
+	.word _0807A952
+_0807A828:
+	ldr r0, _0807A848 @ =gFrameCount
+	ldr r0, [r0]
+	movs r2, #1
+	ands r0, r2
+	cmp r0, #0
+	bne _0807A836
+	b _0807A956
+_0807A836:
+	ldr r3, _0807A84C @ =0x04000052
+	ldrh r1, [r3]
+	movs r0, #0x1f
+	ands r1, r0
+	cmp r1, #8
+	bne _0807A850
+	str r2, [r5]
+	b _0807A956
+	.incbin "baserom_jp.gba", 0x7A846, 0x2
+_0807A848:
+	.word gFrameCount
+_0807A84C:
+	.word 0x04000052
+_0807A850:
+	adds r1, #1
+	movs r0, #0x10
+	subs r0, r0, r1
+	lsls r0, r0, #8
+	orrs r0, r1
+	strh r0, [r3]
+	b _0807A956
+_0807A85E:
+	movs r0, #0x30
+	movs r1, #0
+	bl TextSprite_CreateFromId
+	str r0, [r5, #8]
+	ldr r0, _0807A880 @ =0x03001014
+	ldrh r0, [r0]
+	strh r0, [r5, #0xc]
+	ldr r0, _0807A884 @ =0x03001008
+	ldrh r0, [r0]
+	strh r0, [r5, #0xe]
+	adds r0, r5, #0
+	bl UnusedSaveMessage_CenterText
+	movs r0, #2
+	str r0, [r5]
+	b _0807A956
+_0807A880:
+	.word 0x03001014
+_0807A884:
+	.word 0x03001008
+_0807A888:
+	movs r2, #0x80
+	lsls r2, r2, #9
+	movs r0, #0x7b
+	movs r1, #0x7f
+	bl PlaySfx
+	ldr r0, [r5, #0x10]
+	cmp r0, #2
+	bne _0807A8A2
+	bl SaveGlobalData
+	adds r4, r0, #0
+	b _0807A8C2
+_0807A8A2:
+	cmp r0, #1
+	bne _0807A8AE
+	bl SaveGame
+	adds r4, r0, #0
+	b _0807A8C2
+_0807A8AE:
+	cmp r0, #3
+	bne _0807A8C0
+	bl SaveGlobalData
+	adds r4, r0, #0
+	bl SaveGame
+	orrs r4, r0
+	b _0807A8C2
+_0807A8C0:
+	movs r4, #8
+_0807A8C2:
+	cmp r4, #8
+	beq _0807A8CC
+	movs r0, #4
+	str r0, [r5]
+	b _0807A956
+_0807A8CC:
+	movs r0, #3
+	str r0, [r5]
+	b _0807A956
+_0807A8D2:
+	cmp r2, #0
+	beq _0807A8F4
+	movs r0, #0xd
+	b _0807A8E0
+_0807A8DA:
+	cmp r2, #0
+	beq _0807A8F4
+	movs r0, #0xe
+_0807A8E0:
+	movs r1, #0
+	bl TextSprite_CreateFromId
+	str r0, [r5, #8]
+	ldr r0, _0807A90C @ =0x03001014
+	ldrh r0, [r0]
+	strh r0, [r5, #0xc]
+	ldr r0, _0807A910 @ =0x03001008
+	ldrh r0, [r0]
+	strh r0, [r5, #0xe]
+_0807A8F4:
+	ldr r0, _0807A914 @ =gKeysNew
+	ldrh r1, [r0]
+	movs r0, #0xb
+	ands r0, r1
+	cmp r0, #0
+	beq _0807A956
+	movs r0, #0
+	str r0, [r5, #8]
+	movs r0, #5
+	str r0, [r5]
+	b _0807A956
+	.incbin "baserom_jp.gba", 0x7A90A, 0x2
+_0807A90C:
+	.word 0x03001014
+_0807A910:
+	.word 0x03001008
+_0807A914:
+	.word gKeysNew
+_0807A918:
+	ldr r0, _0807A93C @ =gFrameCount
+	ldr r0, [r0]
+	movs r1, #1
+	ands r0, r1
+	cmp r0, #0
+	beq _0807A956
+	ldr r2, _0807A940 @ =0x04000052
+	ldrh r1, [r2]
+	movs r0, #0x1f
+	ands r1, r0
+	cmp r1, #0
+	bne _0807A944
+	ldr r0, [r5, #0x14]
+	bl TextFrame_Destroy
+	movs r0, #6
+	str r0, [r5]
+	b _0807A956
+_0807A93C:
+	.word gFrameCount
+_0807A940:
+	.word 0x04000052
+_0807A944:
+	subs r1, #1
+	movs r0, #0x10
+	subs r0, r0, r1
+	lsls r0, r0, #8
+	orrs r0, r1
+	strh r0, [r2]
+	b _0807A956
+_0807A952:
+	movs r0, #1
+	b _0807A958
+_0807A956:
+	movs r0, #0
+_0807A958:
+	pop {r4, r5}
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x7A95E, 0x2
+
+	thumb_func_start UnusedSaveMessage_CenterText
+UnusedSaveMessage_CenterText:
+	push {r4, lr}
+	adds r2, r0, #0
+	ldr r3, [r2, #8]
+	cmp r3, #0
+	beq _0807A98E
+	movs r1, #0xc
+	ldrsh r0, [r2, r1]
+	lsrs r1, r0, #0x1f
+	adds r0, r0, r1
+	asrs r0, r0, #1
+	movs r1, #0x78
+	subs r1, r1, r0
+	movs r4, #0xe
+	ldrsh r0, [r2, r4]
+	lsrs r2, r0, #0x1f
+	adds r0, r0, r2
+	asrs r0, r0, #1
+	movs r2, #0x50
+	subs r2, r2, r0
+	adds r0, r3, #0
+	movs r3, #0
+	bl Sprite_SetPosition
+_0807A98E:
+	pop {r4}
+	pop {r0}
+	bx r0
+
+	thumb_func_start UnusedOptionMenu_StepScroll
+UnusedOptionMenu_StepScroll:
+	push {r4, lr}
+	adds r1, r0, #0
+	movs r2, #0xae
+	lsls r2, r2, #2
+	adds r0, r1, r2
+	ldr r0, [r0]
+	cmp r0, #0
+	beq _0807A9F0
+	movs r4, #0xaf
+	lsls r4, r4, #2
+	adds r3, r1, r4
+	ldr r2, [r3]
+	asrs r4, r2, #8
+	movs r0, #0xb0
+	lsls r0, r0, #2
+	adds r1, r1, r0
+	ldr r0, [r1]
+	asrs r0, r0, #8
+	cmp r4, r0
+	ble _0807A9D4
+	ldr r4, _0807A9D0 @ =0xFFFFFC00
+	adds r0, r2, r4
+	str r0, [r3]
+	asrs r0, r0, #8
+	ldr r2, [r1]
+	asrs r1, r2, #8
+	cmp r0, r1
+	bge _0807A9EC
+	b _0807A9EA
+	.incbin "baserom_jp.gba", 0x7A9CE, 0x2
+_0807A9D0:
+	.word 0xFFFFFC00
+_0807A9D4:
+	cmp r4, r0
+	bge _0807A9F0
+	movs r4, #0x80
+	lsls r4, r4, #3
+	adds r0, r2, r4
+	str r0, [r3]
+	asrs r0, r0, #8
+	ldr r2, [r1]
+	asrs r1, r2, #8
+	cmp r0, r1
+	ble _0807A9EC
+_0807A9EA:
+	str r2, [r3]
+_0807A9EC:
+	movs r0, #0
+	b _0807A9F2
+_0807A9F0:
+	movs r0, #1
+_0807A9F2:
+	pop {r4}
+	pop {r1}
+	bx r1
+
+	thumb_func_start UnusedOptionMenu_MoveCursor
+UnusedOptionMenu_MoveCursor:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	adds r5, r0, #0
+	lsls r1, r1, #0x10
+	lsrs r2, r1, #0x10
+	asrs r1, r1, #0x10
+	movs r0, #0x40
+	ands r1, r0
+	cmp r1, #0
+	beq _0807AA6E
+	movs r0, #0xb6
+	lsls r0, r0, #2
+	adds r4, r5, r0
+	ldr r1, [r4]
+	cmp r1, #0
+	beq _0807AA6E
+	movs r2, #0xb7
+	lsls r2, r2, #2
+	adds r0, r5, r2
+	ldr r3, [r0]
+	mov ip, r3
+	movs r3, #0
+	movs r2, #0x80
+	adds r2, r2, r5
+	mov r8, r2
+	cmp r3, r1
+	bge _0807AA60
+	adds r2, r0, #0
+	movs r0, #0x90
+	lsls r0, r0, #1
+	adds r7, r5, r0
+	adds r6, r4, #0
+_0807AA3A:
+	ldr r0, [r2]
+	subs r1, r0, #1
+	str r1, [r2]
+	cmp r1, #0
+	bge _0807AA4A
+	ldr r0, [r4]
+	adds r0, r1, r0
+	str r0, [r2]
+_0807AA4A:
+	ldr r0, [r2]
+	lsls r0, r0, #1
+	adds r0, r7, r0
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	cmp r0, #0
+	bne _0807AA60
+	adds r3, #1
+	ldr r0, [r6]
+	cmp r3, r0
+	blt _0807AA3A
+_0807AA60:
+	movs r2, #0xb7
+	lsls r2, r2, #2
+	adds r4, r5, r2
+	ldr r0, [r4]
+	cmp r0, ip
+	beq _0807AAE0
+	b _0807AAD4
+_0807AA6E:
+	lsls r0, r2, #0x10
+	asrs r0, r0, #0x10
+	movs r1, #0x80
+	ands r0, r1
+	cmp r0, #0
+	beq _0807AAFC
+	movs r0, #0xb6
+	lsls r0, r0, #2
+	adds r3, r5, r0
+	ldr r1, [r3]
+	cmp r1, #0
+	beq _0807AAFC
+	movs r2, #0xb7
+	lsls r2, r2, #2
+	adds r0, r5, r2
+	ldr r7, [r0]
+	movs r4, #0
+	movs r2, #0x80
+	adds r2, r2, r5
+	mov r8, r2
+	cmp r4, r1
+	bge _0807AAC8
+	adds r2, r0, #0
+	movs r0, #0x90
+	lsls r0, r0, #1
+	adds r6, r5, r0
+_0807AAA2:
+	ldr r0, [r2]
+	adds r0, #1
+	str r0, [r2]
+	ldr r1, [r3]
+	cmp r0, r1
+	blt _0807AAB2
+	subs r0, r0, r1
+	str r0, [r2]
+_0807AAB2:
+	ldr r0, [r2]
+	lsls r0, r0, #1
+	adds r0, r6, r0
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	cmp r0, #0
+	bne _0807AAC8
+	adds r4, #1
+	ldr r0, [r3]
+	cmp r4, r0
+	blt _0807AAA2
+_0807AAC8:
+	movs r2, #0xb7
+	lsls r2, r2, #2
+	adds r4, r5, r2
+	ldr r0, [r4]
+	cmp r0, r7
+	beq _0807AAE0
+_0807AAD4:
+	movs r2, #0x80
+	lsls r2, r2, #9
+	movs r0, #0x63
+	movs r1, #0x7f
+	bl PlaySfx
+_0807AAE0:
+	movs r3, #0xb0
+	lsls r3, r3, #2
+	adds r2, r5, r3
+	ldr r0, [r4]
+	lsls r0, r0, #1
+	add r0, r8
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	adds r3, #8
+	adds r1, r5, r3
+	ldr r1, [r1]
+	subs r0, r0, r1
+	lsls r0, r0, #8
+	str r0, [r2]
+_0807AAFC:
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7AB06, 0x2
+
+	thumb_func_start UnusedOptionMenu_AdjustValue
+UnusedOptionMenu_AdjustValue:
+	push {r4, r5, r6, lr}
+	adds r3, r0, #0
+	movs r0, #0xb7
+	lsls r0, r0, #2
+	adds r4, r3, r0
+	ldr r0, [r4]
+	lsls r0, r0, #1
+	adds r5, r3, #0
+	adds r5, #0xf8
+	adds r2, r5, r0
+	movs r0, #0
+	ldrsh r6, [r2, r0]
+	lsls r1, r1, #0x10
+	asrs r1, r1, #0x10
+	movs r0, #0x20
+	ands r0, r1
+	cmp r0, #0
+	beq _0807AB52
+	ldrh r0, [r2]
+	subs r0, #1
+	strh r0, [r2]
+	ldr r1, [r4]
+	lsls r0, r1, #1
+	adds r4, r5, r0
+	movs r5, #0
+	ldrsh r2, [r4, r5]
+	lsls r1, r1, #2
+	movs r5, #0x95
+	lsls r5, r5, #2
+	adds r0, r3, r5
+	adds r0, r0, r1
+	ldr r0, [r0]
+	cmp r2, r0
+	bge _0807AB86
+	movs r2, #0x9f
+	lsls r2, r2, #2
+	b _0807AB7E
+_0807AB52:
+	movs r0, #0x10
+	ands r0, r1
+	cmp r0, #0
+	beq _0807AB86
+	ldrh r0, [r2]
+	adds r0, #1
+	strh r0, [r2]
+	ldr r1, [r4]
+	lsls r0, r1, #1
+	adds r4, r5, r0
+	movs r5, #0
+	ldrsh r2, [r4, r5]
+	lsls r1, r1, #2
+	movs r5, #0x9f
+	lsls r5, r5, #2
+	adds r0, r3, r5
+	adds r0, r0, r1
+	ldr r0, [r0]
+	cmp r2, r0
+	ble _0807AB86
+	movs r2, #0x95
+	lsls r2, r2, #2
+_0807AB7E:
+	adds r0, r3, r2
+	adds r0, r0, r1
+	ldr r0, [r0]
+	strh r0, [r4]
+_0807AB86:
+	movs r5, #0xb7
+	lsls r5, r5, #2
+	adds r0, r3, r5
+	ldr r1, [r0]
+	lsls r1, r1, #1
+	adds r0, r3, #0
+	adds r0, #0xf8
+	adds r0, r0, r1
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	cmp r6, r0
+	beq _0807ABAA
+	movs r2, #0x80
+	lsls r2, r2, #9
+	movs r0, #0x75
+	movs r1, #0x7f
+	bl PlaySfx
+_0807ABAA:
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+
+	thumb_func_start UnusedOptionMenu_Reset
+UnusedOptionMenu_Reset:
+	push {r4, r5, r6, r7, lr}
+	adds r3, r0, #0
+	movs r6, #0
+	movs r5, #0
+	movs r0, #0xae
+	lsls r0, r0, #2
+	adds r0, r0, r3
+	mov ip, r0
+	movs r1, #0x8b
+	lsls r1, r1, #2
+	adds r7, r3, r1
+	movs r2, #0x86
+	lsls r2, r2, #1
+	adds r4, r3, r2
+	adds r2, r3, #0
+	adds r2, #0x1c
+_0807ABD0:
+	str r5, [r2]
+	str r5, [r2, #0x28]
+	lsls r1, r6, #1
+	ldr r0, _0807AC2C @ =0x0000FFFF
+	strh r0, [r4]
+	stm r7!, {r5}
+	adds r0, r3, #0
+	adds r0, #0xf8
+	adds r0, r0, r1
+	strh r5, [r0]
+	mov r0, ip
+	str r5, [r0]
+	adds r4, #2
+	adds r2, #4
+	adds r6, #1
+	cmp r6, #9
+	ble _0807ABD0
+	movs r1, #0xae
+	lsls r1, r1, #1
+	adds r0, r3, r1
+	movs r1, #1
+	str r1, [r0]
+	movs r2, #0xb0
+	lsls r2, r2, #1
+	adds r0, r3, r2
+	str r1, [r0]
+	movs r1, #0
+	str r1, [r3]
+	movs r2, #0xb6
+	lsls r2, r2, #2
+	adds r0, r3, r2
+	str r1, [r0]
+	adds r2, #4
+	adds r0, r3, r2
+	str r1, [r0]
+	movs r0, #0xb3
+	lsls r0, r0, #2
+	adds r1, r3, r0
+	subs r2, #0x14
+	adds r0, r3, r2
+	ldr r0, [r0]
+	str r0, [r1]
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7AC2A, 0x2
+_0807AC2C:
+	.word 0x0000FFFF
+
+	thumb_func_start UnusedOptionMenu_SetTitleLine
+UnusedOptionMenu_SetTitleLine:
+	push {r4, r5, r6, lr}
+	adds r4, r0, #0
+	adds r5, r2, #0
+	adds r6, r3, #0
+	ldr r2, [sp, #0x10]
+	movs r3, #0xb8
+	lsls r3, r3, #2
+	adds r0, r4, r3
+	strb r2, [r0]
+	lsls r1, r1, #0x10
+	asrs r1, r1, #0x10
+	movs r3, #0xae
+	lsls r3, r3, #1
+	adds r0, r4, r3
+	ldr r3, [r0]
+	cmp r2, #0
+	beq _0807AC58
+	movs r0, #0x80
+	lsls r0, r0, #5
+	orrs r3, r0
+_0807AC58:
+	adds r0, r1, #0
+	adds r1, r5, #0
+	adds r2, r3, #0
+	bl TextSprite_CreateFromLine
+	str r0, [r4]
+	ldr r1, _0807AC88 @ =0x03001014
+	ldrh r1, [r1]
+	strh r1, [r4, #4]
+	strh r6, [r4, #6]
+	movs r1, #5
+	movs r2, #0
+	bl Sprite_SetOrder
+	ldr r0, [r4]
+	movs r1, #5
+	movs r2, #0
+	movs r3, #0x40
+	bl Sprite_SetPosition
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7AC86, 0x2
+_0807AC88:
+	.word 0x03001014
+
+	thumb_func_start UnusedOptionMenu_SetTitleId
+UnusedOptionMenu_SetTitleId:
+	push {lr}
+	sub sp, #4
+	adds r3, r2, #0
+	lsls r1, r1, #0x10
+	asrs r1, r1, #0x10
+	movs r2, #0
+	str r2, [sp]
+	bl UnusedOptionMenu_SetTitleLine
+	add sp, #4
+	pop {r0}
+	bx r0
+
+	thumb_func_start UnusedOptionMenu_SetTitleRef
+UnusedOptionMenu_SetTitleRef:
+	push {r4, lr}
+	sub sp, #4
+	adds r3, r1, #0
+	movs r4, #0
+	ldrsh r1, [r2, r4]
+	movs r4, #2
+	ldrsh r2, [r2, r4]
+	movs r4, #0
+	str r4, [sp]
+	bl UnusedOptionMenu_SetTitleLine
+	add sp, #4
+	pop {r4}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7ACC2, 0x2
+
+	thumb_func_start UnusedOptionMenu_TitleIdWave
+UnusedOptionMenu_TitleIdWave:
+	push {lr}
+	sub sp, #4
+	adds r3, r2, #0
+	lsls r1, r1, #0x10
+	asrs r1, r1, #0x10
+	movs r2, #1
+	str r2, [sp]
+	movs r2, #0
+	bl UnusedOptionMenu_SetTitleLine
+	add sp, #4
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7ACDE, 0x2
+
+	thumb_func_start UnusedOptionMenu_TitleRefWave
+UnusedOptionMenu_TitleRefWave:
+	push {r4, lr}
+	sub sp, #4
+	adds r3, r1, #0
+	movs r4, #0
+	ldrsh r1, [r2, r4]
+	movs r4, #2
+	ldrsh r2, [r2, r4]
+	movs r4, #1
+	str r4, [sp]
+	bl UnusedOptionMenu_SetTitleLine
+	add sp, #4
+	pop {r4}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7ACFE, 0x2
+
+	thumb_func_start UnusedOptionMenu_AddText
+UnusedOptionMenu_AddText:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	sub sp, #4
+	adds r7, r0, #0
+	adds r0, r1, #0
+	mov sl, r2
+	movs r1, #0xb6
+	lsls r1, r1, #2
+	adds r1, r7, r1
+	str r1, [sp]
+	ldr r6, [r1]
+	lsls r4, r6, #2
+	movs r2, #0x9a
+	lsls r2, r2, #1
+	adds r1, r7, r2
+	adds r1, r1, r4
+	str r3, [r1]
+	adds r2, #0x2c
+	adds r1, r7, r2
+	ldr r1, [r1]
+	bl TextSprite_Create
+	movs r1, #0x1c
+	adds r1, r1, r7
+	mov r8, r1
+	add r8, r4
+	mov r2, r8
+	str r0, [r2]
+	lsls r3, r6, #1
+	adds r2, r7, #0
+	adds r2, #0x6c
+	adds r2, r2, r3
+	ldr r0, _0807AE38 @ =0x03001014
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	lsrs r1, r0, #0x1f
+	adds r0, r0, r1
+	asrs r0, r0, #1
+	movs r1, #0x78
+	subs r1, r1, r0
+	movs r5, #0
+	strh r1, [r2]
+	adds r0, r7, #0
+	adds r0, #0x80
+	adds r0, r0, r3
+	movs r2, #0xb3
+	lsls r2, r2, #2
+	adds r2, r2, r7
+	mov sb, r2
+	ldr r1, [r2]
+	strh r1, [r0]
+	movs r1, #0x81
+	lsls r1, r1, #2
+	adds r0, r7, r1
+	adds r0, r0, r4
+	str r5, [r0]
+	movs r2, #0x8b
+	lsls r2, r2, #2
+	adds r0, r7, r2
+	adds r0, r0, r4
+	str r5, [r0]
+	subs r1, #0xe4
+	adds r0, r7, r1
+	adds r0, r0, r3
+	mov r2, sl
+	strh r2, [r0]
+	movs r0, #0x16
+	bl Sprite_CreateDefault
+	lsls r6, r6, #3
+	movs r1, #0xb2
+	lsls r1, r1, #1
+	adds r4, r7, r1
+	adds r4, r4, r6
+	str r0, [r4]
+	movs r0, #0x16
+	bl Sprite_CreateDefault
+	movs r2, #0xb4
+	lsls r2, r2, #1
+	adds r5, r7, r2
+	adds r5, r5, r6
+	str r0, [r5]
+	mov r1, r8
+	ldr r0, [r1]
+	movs r1, #8
+	movs r2, #0
+	bl Sprite_SetOrder
+	ldr r0, [r4]
+	movs r1, #8
+	movs r2, #0
+	bl Sprite_SetOrder
+	ldr r0, [r5]
+	movs r1, #8
+	movs r2, #0
+	bl Sprite_SetOrder
+	mov r2, r8
+	ldr r0, [r2]
+	movs r1, #0
+	movs r2, #0
+	movs r3, #0x40
+	bl Sprite_SetPosition
+	ldr r0, [r4]
+	movs r1, #0
+	movs r2, #0
+	movs r3, #0x40
+	bl Sprite_SetPosition
+	ldr r0, [r5]
+	movs r1, #0
+	movs r2, #0
+	movs r3, #0x40
+	bl Sprite_SetPosition
+	movs r0, #0xb1
+	lsls r0, r0, #2
+	adds r1, r7, r0
+	mov r2, sb
+	ldr r0, [r2]
+	ldr r1, [r1]
+	adds r0, r0, r1
+	str r0, [r2]
+	ldr r1, [sp]
+	ldr r0, [r1]
+	adds r0, #1
+	str r0, [r1]
+	movs r2, #0xb2
+	lsls r2, r2, #2
+	adds r1, r7, r2
+	mov r2, sb
+	ldr r0, [r2]
+	ldr r1, [r1]
+	subs r0, r0, r1
+	cmp r0, #0x54
+	ble _0807AE26
+	movs r0, #0xae
+	lsls r0, r0, #2
+	adds r1, r7, r0
+	movs r0, #1
+	str r0, [r1]
+_0807AE26:
+	add sp, #4
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7AE36, 0x2
+_0807AE38:
+	.word 0x03001014
+
+	thumb_func_start UnusedOptionMenu_AddTextId
+UnusedOptionMenu_AddTextId:
+	push {r4, r5, r6, lr}
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6}
+	adds r6, r0, #0
+	adds r4, r1, #0
+	mov r8, r2
+	mov sb, r3
+	lsls r4, r4, #0x10
+	lsrs r4, r4, #0x10
+	movs r0, #0x64
+	movs r1, #0
+	bl AllocA
+	adds r5, r0, #0
+	lsls r4, r4, #0x10
+	asrs r4, r4, #0x10
+	adds r1, r4, #0
+	bl Text_CopyToBuffer
+	adds r0, r6, #0
+	adds r1, r5, #0
+	mov r2, r8
+	mov r3, sb
+	bl UnusedOptionMenu_AddText
+	adds r0, r5, #0
+	bl Free
+	pop {r3, r4}
+	mov r8, r3
+	mov sb, r4
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7AE82, 0x2
+
+	thumb_func_start UnusedOptionMenu_AddTextAlias
+UnusedOptionMenu_AddTextAlias:
+	push {lr}
+	bl UnusedOptionMenu_AddText
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7AE8E, 0x2
+
+	thumb_func_start UnusedOptionMenu_SetPairText
+UnusedOptionMenu_SetPairText:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sb
+	mov r6, r8
+	push {r6, r7}
+	adds r7, r0, #0
+	mov sb, r2
+	lsls r1, r1, #0x10
+	lsrs r4, r1, #0x10
+	movs r5, #1
+	rsbs r5, r5, #0
+	movs r2, #0
+	movs r1, #0xb6
+	lsls r1, r1, #2
+	adds r0, r7, r1
+	ldr r0, [r0]
+	cmp r2, r0
+	bge _0807AEE2
+	movs r6, #0x9a
+	lsls r6, r6, #1
+	adds r0, r7, r6
+	ldr r0, [r0]
+	cmp r0, r3
+	bne _0807AEC2
+	movs r5, #0
+	b _0807AEE2
+_0807AEC2:
+	adds r2, #1
+	movs r1, #0xb6
+	lsls r1, r1, #2
+	adds r0, r7, r1
+	ldr r0, [r0]
+	cmp r2, r0
+	bge _0807AEE2
+	lsls r0, r2, #2
+	movs r6, #0x9a
+	lsls r6, r6, #1
+	adds r1, r7, r6
+	adds r1, r1, r0
+	ldr r0, [r1]
+	cmp r0, r3
+	bne _0807AEC2
+	adds r5, r2, #0
+_0807AEE2:
+	lsls r0, r4, #0x10
+	asrs r0, r0, #0x10
+	movs r1, #0xb0
+	lsls r1, r1, #1
+	adds r6, r7, r1
+	ldr r1, [r6]
+	bl TextSprite_CreateFromId
+	lsls r1, r5, #2
+	mov r8, r1
+	adds r1, r7, #0
+	adds r1, #0x1c
+	add r1, r8
+	str r0, [r1]
+	lsls r5, r5, #1
+	adds r2, r7, #0
+	adds r2, #0x6c
+	adds r2, r2, r5
+	ldr r4, _0807AF4C @ =0x03001014
+	movs r0, #0
+	ldrsh r1, [r4, r0]
+	lsrs r0, r1, #0x1f
+	adds r1, r1, r0
+	asrs r1, r1, #1
+	movs r0, #0x3c
+	subs r0, r0, r1
+	strh r0, [r2]
+	ldr r1, [r6]
+	mov r0, sb
+	bl TextSprite_Create
+	adds r1, r7, #0
+	adds r1, #0xbc
+	add r1, r8
+	str r0, [r1]
+	adds r2, r7, #0
+	adds r2, #0xe4
+	adds r2, r2, r5
+	movs r6, #0
+	ldrsh r1, [r4, r6]
+	lsrs r0, r1, #0x1f
+	adds r1, r1, r0
+	asrs r1, r1, #1
+	movs r0, #0xb4
+	subs r0, r0, r1
+	strh r0, [r2]
+	pop {r3, r4}
+	mov r8, r3
+	mov sb, r4
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7AF4A, 0x2
+_0807AF4C:
+	.word 0x03001014
+
+	thumb_func_start UnusedOptionMenu_AddPair
+UnusedOptionMenu_AddPair:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	sub sp, #8
+	adds r7, r0, #0
+	str r2, [sp, #4]
+	mov sl, r3
+	lsls r1, r1, #0x10
+	lsrs r1, r1, #0x10
+	str r1, [sp]
+	movs r0, #0xb6
+	lsls r0, r0, #2
+	adds r0, r0, r7
+	mov sb, r0
+	ldr r2, [r0]
+	lsls r6, r2, #2
+	movs r1, #0x9a
+	lsls r1, r1, #1
+	adds r0, r7, r1
+	adds r0, r0, r6
+	str r3, [r0]
+	lsls r2, r2, #1
+	adds r0, r7, #0
+	adds r0, #0x80
+	adds r0, r0, r2
+	movs r3, #0xb3
+	lsls r3, r3, #2
+	adds r3, r3, r7
+	mov r8, r3
+	ldr r1, [r3]
+	movs r3, #0
+	strh r1, [r0]
+	movs r1, #0x81
+	lsls r1, r1, #2
+	adds r0, r7, r1
+	adds r0, r0, r6
+	str r3, [r0]
+	adds r1, #0x28
+	adds r0, r7, r1
+	adds r0, r0, r6
+	movs r1, #2
+	str r1, [r0]
+	movs r1, #0x90
+	lsls r1, r1, #1
+	adds r0, r7, r1
+	adds r0, r0, r2
+	strh r3, [r0]
+	adds r5, r7, #0
+	adds r5, #0x1c
+	adds r5, r5, r6
+	ldr r0, [r5]
+	movs r1, #8
+	movs r2, #0
+	bl Sprite_SetOrder
+	adds r4, r7, #0
+	adds r4, #0xbc
+	adds r4, r4, r6
+	ldr r0, [r4]
+	movs r1, #8
+	movs r2, #0
+	bl Sprite_SetOrder
+	ldr r0, [r5]
+	movs r1, #0
+	movs r2, #0
+	movs r3, #0x40
+	bl Sprite_SetPosition
+	ldr r0, [r4]
+	movs r1, #0
+	movs r2, #0
+	movs r3, #0x40
+	bl Sprite_SetPosition
+	movs r2, #0xb1
+	lsls r2, r2, #2
+	adds r1, r7, r2
+	mov r3, r8
+	ldr r0, [r3]
+	ldr r1, [r1]
+	adds r0, r0, r1
+	str r0, [r3]
+	mov r1, sb
+	ldr r0, [r1]
+	adds r0, #1
+	str r0, [r1]
+	adds r2, #4
+	adds r1, r7, r2
+	ldr r0, [r3]
+	ldr r1, [r1]
+	subs r0, r0, r1
+	cmp r0, #0x54
+	ble _0807B01A
+	movs r3, #0xae
+	lsls r3, r3, #2
+	adds r1, r7, r3
+	movs r0, #1
+	str r0, [r1]
+_0807B01A:
+	ldr r0, [sp]
+	lsls r1, r0, #0x10
+	asrs r1, r1, #0x10
+	adds r0, r7, #0
+	ldr r2, [sp, #4]
+	mov r3, sl
+	bl UnusedOptionMenu_SetPairText
+	add sp, #8
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7B03A, 0x2
+
+	thumb_func_start UnusedOptionMenu_AddValue
+UnusedOptionMenu_AddValue:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	sub sp, #0xc
+	adds r7, r0, #0
+	adds r0, r1, #0
+	str r2, [sp]
+	str r3, [sp, #4]
+	ldr r5, [sp, #0x2c]
+	ldr r2, [sp, #0x30]
+	movs r1, #0xb6
+	lsls r1, r1, #2
+	adds r1, r7, r1
+	str r1, [sp, #8]
+	ldr r6, [r1]
+	lsls r4, r6, #2
+	movs r3, #0x9a
+	lsls r3, r3, #1
+	adds r1, r7, r3
+	adds r1, r1, r4
+	str r2, [r1]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	movs r2, #0xb0
+	lsls r2, r2, #1
+	adds r1, r7, r2
+	ldr r1, [r1]
+	bl TextSprite_CreateFromId
+	movs r3, #0x1c
+	adds r3, r3, r7
+	mov r8, r3
+	add r8, r4
+	mov r1, r8
+	str r0, [r1]
+	lsls r2, r6, #1
+	mov sl, r2
+	adds r2, r7, #0
+	adds r2, #0x6c
+	add r2, sl
+	ldr r0, _0807B1A4 @ =0x03001014
+	movs r3, #0
+	ldrsh r1, [r0, r3]
+	lsrs r0, r1, #0x1f
+	adds r1, r1, r0
+	asrs r1, r1, #1
+	movs r0, #0x78
+	subs r0, r0, r1
+	strh r0, [r2]
+	adds r0, r7, #0
+	adds r0, #0x80
+	add r0, sl
+	movs r1, #0xb3
+	lsls r1, r1, #2
+	adds r1, r1, r7
+	mov sb, r1
+	ldr r1, [r1]
+	strh r1, [r0]
+	movs r2, #0x81
+	lsls r2, r2, #2
+	adds r0, r7, r2
+	adds r0, r0, r4
+	str r5, [r0]
+	movs r3, #0x8b
+	lsls r3, r3, #2
+	adds r0, r7, r3
+	adds r0, r0, r4
+	movs r1, #1
+	str r1, [r0]
+	subs r2, #0xe4
+	adds r0, r7, r2
+	add r0, sl
+	strh r1, [r0]
+	adds r3, #0x28
+	adds r0, r7, r3
+	adds r0, r0, r4
+	ldr r1, [sp]
+	str r1, [r0]
+	movs r2, #0x9f
+	lsls r2, r2, #2
+	adds r0, r7, r2
+	adds r0, r0, r4
+	ldr r3, [sp, #4]
+	str r3, [r0]
+	movs r0, #0x16
+	bl Sprite_CreateDefault
+	lsls r6, r6, #3
+	movs r1, #0xb2
+	lsls r1, r1, #1
+	adds r4, r7, r1
+	adds r4, r4, r6
+	str r0, [r4]
+	movs r0, #0x16
+	bl Sprite_CreateDefault
+	movs r2, #0xb4
+	lsls r2, r2, #1
+	adds r5, r7, r2
+	adds r5, r5, r6
+	str r0, [r5]
+	mov r3, r8
+	ldr r0, [r3]
+	movs r1, #8
+	movs r2, #0
+	bl Sprite_SetOrder
+	ldr r0, [r4]
+	movs r1, #8
+	movs r2, #0
+	bl Sprite_SetOrder
+	ldr r0, [r5]
+	movs r1, #8
+	movs r2, #0
+	bl Sprite_SetOrder
+	mov r1, r8
+	ldr r0, [r1]
+	movs r1, #0
+	movs r2, #0
+	movs r3, #0x40
+	bl Sprite_SetPosition
+	ldr r0, [r4]
+	movs r1, #0
+	movs r2, #0
+	movs r3, #0x40
+	bl Sprite_SetPosition
+	ldr r0, [r5]
+	movs r1, #0
+	movs r2, #0
+	movs r3, #0x40
+	bl Sprite_SetPosition
+	movs r3, #0xb1
+	lsls r3, r3, #2
+	adds r2, r7, r3
+	mov r0, sb
+	ldr r1, [r0]
+	ldr r0, [r2]
+	adds r1, r1, r0
+	mov r3, sb
+	str r1, [r3]
+	adds r0, r7, #0
+	adds r0, #0xa8
+	add r0, sl
+	strh r1, [r0]
+	ldr r0, [r3]
+	ldr r1, [r2]
+	adds r0, r0, r1
+	str r0, [r3]
+	ldr r1, [sp, #8]
+	ldr r0, [r1]
+	adds r0, #1
+	str r0, [r1]
+	movs r2, #0xb2
+	lsls r2, r2, #2
+	adds r1, r7, r2
+	ldr r0, [r3]
+	ldr r1, [r1]
+	subs r0, r0, r1
+	cmp r0, #0x54
+	ble _0807B194
+	movs r3, #0xae
+	lsls r3, r3, #2
+	adds r0, r7, r3
+	movs r1, #1
+	str r1, [r0]
+_0807B194:
+	add sp, #0xc
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+_0807B1A4:
+	.word 0x03001014
+
+	thumb_func_start UnusedOptionMenu_HasSelectable
+UnusedOptionMenu_HasSelectable:
+	push {r4, lr}
+	adds r1, r0, #0
+	movs r2, #0
+	movs r3, #0xb6
+	lsls r3, r3, #2
+	adds r0, r1, r3
+	ldr r0, [r0]
+	cmp r2, r0
+	bge _0807B1D6
+	adds r3, r0, #0
+	movs r4, #0x90
+	lsls r4, r4, #1
+	adds r1, r1, r4
+_0807B1C2:
+	movs r4, #0
+	ldrsh r0, [r1, r4]
+	cmp r0, #0
+	beq _0807B1CE
+	movs r0, #1
+	b _0807B1D8
+_0807B1CE:
+	adds r1, #2
+	adds r2, #1
+	cmp r2, r3
+	blt _0807B1C2
+_0807B1D6:
+	movs r0, #0
+_0807B1D8:
+	pop {r4}
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x7B1DE, 0x2
+
+	thumb_func_start UnusedOptionMenu_Draw
+UnusedOptionMenu_Draw:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	sub sp, #0x18
+	adds r6, r0, #0
+	bl UnusedOptionMenu_HasSelectable
+	cmp r0, #0
+	beq _0807B22A
+	movs r1, #0xa9
+	lsls r1, r1, #2
+	adds r0, r6, r1
+	ldr r0, [r0]
+	movs r2, #0xb7
+	lsls r2, r2, #2
+	adds r1, r6, r2
+	ldr r1, [r1]
+	lsls r1, r1, #1
+	adds r4, r6, #0
+	adds r4, #0x80
+	adds r1, r4, r1
+	movs r3, #0
+	ldrsh r2, [r1, r3]
+	movs r5, #0xaf
+	lsls r5, r5, #2
+	adds r1, r6, r5
+	ldr r1, [r1]
+	asrs r1, r1, #8
+	subs r1, #0x11
+	subs r2, r2, r1
+	movs r1, #0x78
+	movs r3, #4
+	bl Sprite_SetPosition
+	b _0807B25C
+_0807B22A:
+	movs r7, #0xa9
+	lsls r7, r7, #2
+	adds r0, r6, r7
+	ldr r0, [r0]
+	movs r2, #0xb7
+	lsls r2, r2, #2
+	adds r1, r6, r2
+	ldr r1, [r1]
+	lsls r1, r1, #1
+	adds r4, r6, #0
+	adds r4, #0x80
+	adds r1, r4, r1
+	movs r3, #0
+	ldrsh r2, [r1, r3]
+	movs r5, #0xaf
+	lsls r5, r5, #2
+	adds r1, r6, r5
+	ldr r1, [r1]
+	asrs r1, r1, #8
+	subs r1, #0x11
+	subs r2, r2, r1
+	movs r1, #0x78
+	movs r3, #0x40
+	bl Sprite_SetPosition
+_0807B25C:
+	ldr r1, [r6]
+	cmp r1, #0
+	beq _0807B28E
+	movs r7, #0xb8
+	lsls r7, r7, #2
+	adds r0, r6, r7
+	ldrb r0, [r0]
+	cmp r0, #0
+	beq _0807B274
+	adds r0, r1, #0
+	bl TextSprite_Wave
+_0807B274:
+	ldr r0, [r6]
+	movs r1, #4
+	ldrsh r2, [r6, r1]
+	lsrs r1, r2, #0x1f
+	adds r2, r2, r1
+	asrs r2, r2, #1
+	movs r1, #0x78
+	subs r1, r1, r2
+	movs r3, #6
+	ldrsh r2, [r6, r3]
+	movs r3, #0
+	bl Sprite_SetPosition
+_0807B28E:
+	movs r5, #0
+	str r5, [sp]
+	movs r7, #0xb6
+	lsls r7, r7, #2
+	adds r0, r6, r7
+	ldr r0, [r0]
+	cmp r5, r0
+	blt _0807B2A0
+	b _0807B508
+_0807B2A0:
+	movs r0, #0xaf
+	lsls r0, r0, #2
+	adds r0, r6, r0
+	str r0, [sp, #4]
+	movs r1, #0
+	str r1, [sp, #0xc]
+	adds r2, r6, #0
+	adds r2, #8
+	str r2, [sp, #0x10]
+	str r4, [sp, #0x14]
+	mov sb, r1
+	mov sl, r1
+_0807B2B8:
+	adds r0, r6, #0
+	adds r0, #0x1c
+	add r0, sl
+	ldr r0, [r0]
+	adds r1, r6, #0
+	adds r1, #0x6c
+	add r1, sb
+	movs r3, #0
+	ldrsh r1, [r1, r3]
+	ldr r4, [sp, #0x14]
+	movs r5, #0
+	ldrsh r2, [r4, r5]
+	ldr r7, [sp, #4]
+	ldr r3, [r7]
+	asrs r3, r3, #8
+	subs r2, r2, r3
+	ldr r4, [sp, #0x10]
+	movs r5, #0
+	ldrsh r3, [r4, r5]
+	bl Sprite_SetPosition
+	movs r7, #0x81
+	lsls r7, r7, #2
+	adds r0, r6, r7
+	add r0, sl
+	ldr r3, [r0]
+	movs r1, #0x8b
+	lsls r1, r1, #2
+	adds r0, r6, r1
+	add r0, sl
+	ldr r0, [r0]
+	cmp r0, #1
+	beq _0807B2FC
+	b _0807B4AC
+_0807B2FC:
+	adds r1, r6, #0
+	adds r1, #0xf8
+	mov r2, sb
+	adds r5, r1, r2
+	movs r4, #0x86
+	lsls r4, r4, #1
+	adds r0, r6, r4
+	add r0, sb
+	movs r7, #0
+	ldrsh r2, [r5, r7]
+	movs r4, #0
+	ldrsh r0, [r0, r4]
+	str r1, [sp, #8]
+	adds r7, r6, #0
+	adds r7, #0x44
+	movs r1, #0x94
+	adds r1, r1, r6
+	mov r8, r1
+	cmp r2, r0
+	beq _0807B410
+	cmp r3, #0
+	beq _0807B368
+	movs r2, #0
+	ldrsh r1, [r5, r2]
+	lsls r1, r1, #2
+	adds r1, r1, r3
+	movs r3, #0
+	ldrsh r0, [r1, r3]
+	movs r4, #2
+	ldrsh r1, [r1, r4]
+	movs r5, #0xb0
+	lsls r5, r5, #1
+	adds r2, r6, r5
+	ldr r2, [r2]
+	bl TextSprite_CreateFromLine
+	mov r2, sl
+	adds r1, r7, r2
+	str r0, [r1]
+	mov r2, r8
+	add r2, sb
+	ldr r0, _0807B364 @ =0x03001014
+	movs r3, #0
+	ldrsh r1, [r0, r3]
+	lsrs r0, r1, #0x1f
+	adds r1, r1, r0
+	asrs r1, r1, #1
+	movs r0, #0x78
+	subs r0, r0, r1
+	strh r0, [r2]
+	b _0807B3AC
+	.incbin "baserom_jp.gba", 0x7B362, 0x2
+_0807B364:
+	.word 0x03001014
+_0807B368:
+	movs r0, #0x14
+	movs r1, #8
+	bl AllocA
+	adds r4, r0, #0
+	movs r0, #0
+	ldrsh r1, [r5, r0]
+	adds r0, r4, #0
+	bl IntToStr
+	movs r1, #0xb0
+	lsls r1, r1, #1
+	adds r0, r6, r1
+	ldr r1, [r0]
+	adds r0, r4, #0
+	bl TextSprite_Create
+	mov r2, sl
+	adds r1, r7, r2
+	str r0, [r1]
+	mov r2, r8
+	add r2, sb
+	ldr r0, _0807B498 @ =0x03001014
+	movs r3, #0
+	ldrsh r1, [r0, r3]
+	lsrs r0, r1, #0x1f
+	adds r1, r1, r0
+	asrs r1, r1, #1
+	movs r0, #0x78
+	subs r0, r0, r1
+	strh r0, [r2]
+	adds r0, r4, #0
+	bl Free
+_0807B3AC:
+	movs r4, #0xda
+	lsls r4, r4, #1
+	adds r1, r6, r4
+	ldr r5, [sp, #0xc]
+	adds r1, r1, r5
+	ldr r2, _0807B49C @ =0x03000324
+	mov r4, r8
+	add r4, sb
+	movs r3, #0
+	ldrsh r0, [r4, r3]
+	movs r5, #0x34
+	muls r0, r5, r0
+	ldr r3, _0807B4A0 @ =0xFFFFFB20
+	adds r0, r0, r3
+	ldr r3, [r2]
+	adds r0, r3, r0
+	str r0, [r1]
+	movs r0, #0xdc
+	lsls r0, r0, #1
+	adds r2, r6, r0
+	ldr r1, [sp, #0xc]
+	adds r2, r2, r1
+	movs r0, #0
+	ldrsh r1, [r4, r0]
+	ldr r0, _0807B498 @ =0x03001014
+	movs r4, #0
+	ldrsh r0, [r0, r4]
+	adds r1, r1, r0
+	adds r0, r1, #0
+	muls r0, r5, r0
+	movs r5, #0x9c
+	lsls r5, r5, #3
+	adds r0, r0, r5
+	adds r3, r3, r0
+	str r3, [r2]
+	mov r1, sl
+	adds r0, r7, r1
+	ldr r0, [r0]
+	movs r1, #8
+	movs r2, #0
+	bl Sprite_SetOrder
+	movs r2, #0x86
+	lsls r2, r2, #1
+	adds r1, r6, r2
+	add r1, sb
+	ldr r0, [sp, #8]
+	add r0, sb
+	ldrh r0, [r0]
+	strh r0, [r1]
+_0807B410:
+	mov r3, sl
+	adds r0, r7, r3
+	ldr r0, [r0]
+	mov r1, r8
+	add r1, sb
+	movs r4, #0
+	ldrsh r1, [r1, r4]
+	adds r4, r6, #0
+	adds r4, #0xa8
+	add r4, sb
+	movs r5, #0
+	ldrsh r2, [r4, r5]
+	ldr r7, [sp, #4]
+	ldr r3, [r7]
+	asrs r3, r3, #8
+	subs r2, r2, r3
+	ldr r5, [sp, #0x10]
+	movs r7, #0
+	ldrsh r3, [r5, r7]
+	bl Sprite_SetPosition
+	ldr r1, _0807B4A4 @ =gSineTable
+	ldr r0, _0807B4A8 @ =gFrameCount
+	ldr r0, [r0]
+	lsls r0, r0, #0x19
+	movs r2, #0x80
+	lsls r2, r2, #0x17
+	adds r0, r0, r2
+	lsrs r0, r0, #0x17
+	adds r0, r0, r1
+	movs r3, #0
+	ldrsh r1, [r0, r3]
+	asrs r1, r1, #5
+	rsbs r5, r1, #0
+	movs r7, #0xb2
+	lsls r7, r7, #1
+	adds r0, r6, r7
+	ldr r2, [sp, #0xc]
+	adds r0, r0, r2
+	ldr r0, [r0]
+	movs r3, #0
+	ldrsh r2, [r4, r3]
+	ldr r7, [sp, #4]
+	ldr r3, [r7]
+	asrs r3, r3, #8
+	subs r2, r2, r3
+	adds r2, #0x11
+	movs r3, #1
+	bl Sprite_SetPosition
+	movs r1, #0xb4
+	lsls r1, r1, #1
+	adds r0, r6, r1
+	ldr r2, [sp, #0xc]
+	adds r0, r0, r2
+	ldr r0, [r0]
+	movs r3, #0
+	ldrsh r2, [r4, r3]
+	ldr r1, [r7]
+	asrs r1, r1, #8
+	subs r2, r2, r1
+	adds r2, #0x11
+	adds r1, r5, #0
+	movs r3, #0
+	bl Sprite_SetPosition
+	b _0807B4DA
+	.incbin "baserom_jp.gba", 0x7B496, 0x2
+_0807B498:
+	.word 0x03001014
+_0807B49C:
+	.word 0x03000324
+_0807B4A0:
+	.word 0xFFFFFB20
+_0807B4A4:
+	.word gSineTable
+_0807B4A8:
+	.word gFrameCount
+_0807B4AC:
+	cmp r0, #2
+	bne _0807B4DA
+	adds r0, r6, #0
+	adds r0, #0xbc
+	add r0, sl
+	ldr r0, [r0]
+	adds r1, r6, #0
+	adds r1, #0xe4
+	add r1, sb
+	movs r4, #0
+	ldrsh r1, [r1, r4]
+	ldr r5, [sp, #0x14]
+	movs r7, #0
+	ldrsh r2, [r5, r7]
+	ldr r4, [sp, #4]
+	ldr r3, [r4]
+	asrs r3, r3, #8
+	subs r2, r2, r3
+	ldr r5, [sp, #0x10]
+	movs r7, #0
+	ldrsh r3, [r5, r7]
+	bl Sprite_SetPosition
+_0807B4DA:
+	ldr r0, [sp, #0xc]
+	adds r0, #8
+	str r0, [sp, #0xc]
+	ldr r1, [sp, #0x10]
+	adds r1, #2
+	str r1, [sp, #0x10]
+	ldr r2, [sp, #0x14]
+	adds r2, #2
+	str r2, [sp, #0x14]
+	movs r3, #2
+	add sb, r3
+	movs r4, #4
+	add sl, r4
+	ldr r5, [sp]
+	adds r5, #1
+	str r5, [sp]
+	movs r7, #0xb6
+	lsls r7, r7, #2
+	adds r0, r6, r7
+	ldr r0, [r0]
+	cmp r5, r0
+	bge _0807B508
+	b _0807B2B8
+_0807B508:
+	movs r1, #0xae
+	lsls r1, r1, #2
+	adds r0, r6, r1
+	ldr r0, [r0]
+	cmp r0, #0
+	beq _0807B5FA
+	movs r0, #0x16
+	bl AnimBank_SetShared
+	movs r2, #0xad
+	lsls r2, r2, #2
+	adds r5, r6, r2
+	ldr r0, [r5]
+	cmp r0, #0
+	bne _0807B536
+	movs r0, #0x16
+	bl Sprite_CreateDefault
+	str r0, [r5]
+	movs r1, #7
+	movs r2, #0
+	bl Sprite_SetOrder
+_0807B536:
+	movs r3, #0xac
+	lsls r3, r3, #2
+	adds r4, r6, r3
+	ldr r0, [r4]
+	cmp r0, #0
+	bne _0807B552
+	movs r0, #0x16
+	bl Sprite_CreateDefault
+	str r0, [r4]
+	movs r1, #7
+	movs r2, #0
+	bl Sprite_SetOrder
+_0807B552:
+	ldr r0, [r4]
+	movs r1, #0x78
+	movs r2, #0x14
+	movs r3, #4
+	bl Sprite_SetPosition
+	ldr r0, [r5]
+	movs r1, #0x78
+	movs r2, #0xa8
+	movs r3, #4
+	bl Sprite_SetPosition
+	movs r4, #0xb7
+	lsls r4, r4, #2
+	adds r0, r6, r4
+	ldr r0, [r0]
+	cmp r0, #0
+	beq _0807B59C
+	ldr r0, _0807B598 @ =gFrameCount
+	ldr r0, [r0]
+	movs r1, #0x1f
+	ands r0, r1
+	cmp r0, #0xf
+	ble _0807B59C
+	movs r5, #0xaa
+	lsls r5, r5, #2
+	adds r0, r6, r5
+	ldr r0, [r0]
+	movs r1, #0x78
+	movs r2, #0x28
+	movs r3, #2
+	bl Sprite_SetPosition
+	b _0807B5AE
+	.incbin "baserom_jp.gba", 0x7B596, 0x2
+_0807B598:
+	.word gFrameCount
+_0807B59C:
+	movs r7, #0xaa
+	lsls r7, r7, #2
+	adds r0, r6, r7
+	ldr r0, [r0]
+	movs r1, #0x78
+	movs r2, #0x28
+	movs r3, #0x42
+	bl Sprite_SetPosition
+_0807B5AE:
+	movs r0, #0xb7
+	lsls r0, r0, #2
+	adds r1, r6, r0
+	movs r2, #0xb6
+	lsls r2, r2, #2
+	adds r0, r6, r2
+	ldr r0, [r0]
+	subs r0, #1
+	ldr r1, [r1]
+	cmp r1, r0
+	beq _0807B5E8
+	ldr r0, _0807B5E4 @ =gFrameCount
+	ldr r0, [r0]
+	movs r1, #0x1f
+	ands r0, r1
+	cmp r0, #0xf
+	ble _0807B5E8
+	movs r3, #0xab
+	lsls r3, r3, #2
+	adds r0, r6, r3
+	ldr r0, [r0]
+	movs r1, #0x78
+	movs r2, #0x90
+	movs r3, #0
+	bl Sprite_SetPosition
+	b _0807B5FA
+_0807B5E4:
+	.word gFrameCount
+_0807B5E8:
+	movs r4, #0xab
+	lsls r4, r4, #2
+	adds r0, r6, r4
+	ldr r0, [r0]
+	movs r1, #0x78
+	movs r2, #0x90
+	movs r3, #0x40
+	bl Sprite_SetPosition
+_0807B5FA:
+	add sp, #0x18
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7B60A, 0x2
+
+	thumb_func_start UnusedOptionMenu_Init
+UnusedOptionMenu_Init:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	sub sp, #4
+	adds r7, r0, #0
+	movs r0, #0x16
+	bl AnimBank_Load
+	movs r0, #0x16
+	bl AnimBank_Load
+	movs r0, #0x16
+	bl AnimBank_Load
+	movs r0, #0x16
+	bl AnimBank_SetShared
+	movs r0, #0x16
+	bl Sprite_CreateDefault
+	movs r1, #0xa9
+	lsls r1, r1, #2
+	adds r1, r1, r7
+	mov r8, r1
+	str r0, [r1]
+	movs r0, #0x16
+	bl Sprite_CreateDefault
+	movs r4, #0xaa
+	lsls r4, r4, #2
+	adds r5, r7, r4
+	str r0, [r5]
+	movs r0, #0x16
+	bl Sprite_CreateDefault
+	movs r1, #0xab
+	lsls r1, r1, #2
+	adds r6, r7, r1
+	str r0, [r6]
+	ldr r0, [r5]
+	movs r4, #0x80
+	lsls r4, r4, #1
+	adds r1, r4, #0
+	bl Sprite_SetFrame
+	ldr r0, [r6]
+	adds r1, r4, #0
+	bl Sprite_SetFrame
+	mov r4, r8
+	ldr r0, [r4]
+	movs r1, #9
+	movs r2, #0
+	bl Sprite_SetOrder
+	ldr r0, [r5]
+	movs r1, #5
+	movs r2, #0
+	bl Sprite_SetOrder
+	ldr r0, [r6]
+	movs r1, #5
+	movs r2, #0
+	bl Sprite_SetOrder
+	movs r1, #0xac
+	lsls r1, r1, #2
+	adds r0, r7, r1
+	movs r4, #0
+	str r4, [r0]
+	adds r1, #4
+	adds r0, r7, r1
+	str r4, [r0]
+	bl ResetBlendRegs
+	movs r0, #0
+	bl Blend_SetEffect
+	movs r0, #0
+	movs r1, #0x10
+	bl Blend_SetFirstTarget
+	movs r0, #0x3f
+	movs r1, #7
+	bl Blend_SetSecondTarget
+	ldr r2, _0807B71C @ =0x04000052
+	str r4, [sp]
+	movs r0, #0
+	movs r1, #1
+	movs r3, #0
+	bl HDma_Setup
+	ldr r0, _0807B720 @ =0x03001110
+	ldr r2, [r0, #0xc]
+	movs r4, #0x80
+	lsls r4, r4, #5
+	adds r1, r4, #0
+	adds r0, r2, #0
+	adds r0, #0x66
+_0807B6D4:
+	strh r1, [r0]
+	subs r0, #2
+	cmp r0, r2
+	bge _0807B6D4
+	ldr r0, _0807B724 @ =0x0000071F
+	adds r3, r0, #0
+	adds r0, r2, #0
+	adds r0, #0x68
+	movs r1, #0x53
+_0807B6E6:
+	strh r3, [r0]
+	adds r0, #2
+	subs r1, #1
+	cmp r1, #0
+	bge _0807B6E6
+	movs r1, #0x80
+	lsls r1, r1, #5
+	adds r3, r1, #0
+	movs r1, #0x88
+	movs r4, #0x88
+	lsls r4, r4, #1
+	adds r0, r2, r4
+_0807B6FE:
+	strh r3, [r0]
+	adds r0, #2
+	adds r1, #1
+	cmp r1, #0x9f
+	ble _0807B6FE
+	adds r0, r7, #0
+	bl UnusedOptionMenu_Reset
+	add sp, #4
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7B71A, 0x2
+_0807B71C:
+	.word 0x04000052
+_0807B720:
+	.word 0x03001110
+_0807B724:
+	.word 0x0000071F
+
+	thumb_func_start UnusedOptionMenu_VBlank
+UnusedOptionMenu_VBlank:
+	push {lr}
+	movs r1, #0xae
+	lsls r1, r1, #2
+	adds r0, r0, r1
+	ldr r0, [r0]
+	cmp r0, #0
+	beq _0807B74A
+	bl HDma_FrameUpdate
+	movs r0, #0
+	movs r1, #0
+	bl Blend_SetFirstTarget
+	movs r0, #0x3f
+	movs r1, #0x10
+	bl Blend_SetSecondTarget
+_0807B74A:
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7B74E, 0x2
+
+	thumb_func_start UnusedOptionMenu_GetValue
+UnusedOptionMenu_GetValue:
+	push {r4, r5, r6, lr}
+	adds r3, r0, #0
+	adds r5, r1, #0
+	adds r6, r2, #0
+	movs r2, #0
+	movs r1, #0xb6
+	lsls r1, r1, #2
+	adds r0, r3, r1
+	ldr r0, [r0]
+	cmp r2, r0
+	bge _0807B78C
+	adds r4, r0, #0
+	adds r1, r3, #0
+	adds r1, #0xf8
+	movs r0, #0x9a
+	lsls r0, r0, #1
+	adds r3, r3, r0
+_0807B772:
+	ldr r0, [r3]
+	cmp r0, r5
+	bne _0807B782
+	movs r2, #0
+	ldrsh r0, [r1, r2]
+	str r0, [r6]
+	movs r0, #1
+	b _0807B78E
+_0807B782:
+	adds r1, #2
+	adds r3, #4
+	adds r2, #1
+	cmp r2, r4
+	blt _0807B772
+_0807B78C:
+	movs r0, #0
+_0807B78E:
+	pop {r4, r5, r6}
+	pop {r1}
+	bx r1
+
+	thumb_func_start UnusedOptionMenu_SetValue
+UnusedOptionMenu_SetValue:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	mov ip, r0
+	mov r8, r1
+	adds r6, r2, #0
+	movs r5, #0
+	movs r3, #0xb6
+	lsls r3, r3, #2
+	add r3, ip
+	ldr r0, [r3]
+	cmp r5, r0
+	bge _0807B7E0
+	movs r0, #1
+	adds r4, r6, #0
+	eors r4, r0
+	adds r7, r3, #0
+	movs r2, #0x86
+	lsls r2, r2, #1
+	add r2, ip
+	movs r3, #0x9a
+	lsls r3, r3, #1
+	add r3, ip
+	mov r1, ip
+	adds r1, #0xf8
+_0807B7C6:
+	ldr r0, [r3]
+	cmp r0, r8
+	bne _0807B7D2
+	strh r6, [r1]
+	strh r4, [r2]
+	b _0807B7E0
+_0807B7D2:
+	adds r2, #2
+	adds r3, #4
+	adds r1, #2
+	adds r5, #1
+	ldr r0, [r7]
+	cmp r5, r0
+	blt _0807B7C6
+_0807B7E0:
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x7B7EA, 0x2
+
+	thumb_func_start UnusedOptionMenu_SetItemFlags
+UnusedOptionMenu_SetItemFlags:
+	push {r4, r5, r6, lr}
+	adds r3, r0, #0
+	adds r4, r1, #0
+	adds r5, r2, #0
+	movs r2, #0
+	movs r1, #0xb6
+	lsls r1, r1, #2
+	adds r0, r3, r1
+	ldr r0, [r0]
+	cmp r2, r0
+	bge _0807B83A
+	movs r6, #0x9a
+	lsls r6, r6, #1
+	adds r0, r3, r6
+	ldr r0, [r0]
+	cmp r0, r4
+	bne _0807B812
+	strh r5, [r3, #8]
+	b _0807B83A
+_0807B812:
+	adds r2, #1
+	movs r1, #0xb6
+	lsls r1, r1, #2
+	adds r0, r3, r1
+	ldr r0, [r0]
+	cmp r2, r0
+	bge _0807B83A
+	lsls r0, r2, #2
+	movs r6, #0x9a
+	lsls r6, r6, #1
+	adds r1, r3, r6
+	adds r1, r1, r0
+	ldr r0, [r1]
+	cmp r0, r4
+	bne _0807B812
+	lsls r1, r2, #1
+	adds r0, r3, #0
+	adds r0, #8
+	adds r0, r0, r1
+	strh r5, [r0]
+_0807B83A:
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+
+	thumb_func_start OptionsMenu_CreateItems
+OptionsMenu_CreateItems:
 	push {r4, r5, r6, lr}
 	mov r6, sb
 	mov r5, r8
@@ -22068,7 +24336,7 @@ OptionsMenu_Init:
 	lsls r0, r0, #1
 	bl AnimBank_SetShared
 	adds r0, r4, #0
-	bl sub_0807B840
+	bl OptionsMenu_CreateItems
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r4]
@@ -22086,8 +24354,8 @@ _0807B954:
 _0807B958:
 	.word OptionsMenu_DrawBubbles+1
 
-	thumb_func_start sub_0807B95C
-sub_0807B95C:
+	thumb_func_start OptionsMenu_ExitTo
+OptionsMenu_ExitTo:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _0807B990 @ =gGameState
@@ -22491,7 +24759,7 @@ _0807BC82:
 	movs r1, #0x7f
 	bl PlaySfx
 	movs r0, #0xf
-	bl sub_0807B95C
+	bl OptionsMenu_ExitTo
 _0807BC9E:
 	ldr r0, _0807BCC4 @ =gKeysNew
 	ldrh r1, [r0]
@@ -22505,7 +24773,7 @@ _0807BC9E:
 	movs r1, #0x7f
 	bl PlaySfx
 	movs r0, #6
-	bl sub_0807B95C
+	bl OptionsMenu_ExitTo
 _0807BCBC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -27408,7 +29676,7 @@ _0807E450:
 _0807E45E:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A3DBC
+	bl MenuList_GetPrev
 	adds r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #3
@@ -27434,7 +29702,7 @@ _0807E486:
 _0807E494:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A3D78
+	bl MenuList_GetNext
 	adds r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #3

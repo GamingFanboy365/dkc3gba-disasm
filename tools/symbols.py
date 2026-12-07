@@ -354,14 +354,44 @@ def port_screens(src, dst):
     print("%s -> %s: %d screen callbacks added via gFrontendScreens" % (src, dst, len(added)))
 
 
+def classified_bytes(v, syms):
+    """Raw (.incbin) bytes of the code area that lie inside a ROM data symbol's range (from the data symbol up to the
+    next symbol of any kind)."""
+    import bisect
+    import glob
+    rom_data = {a for a, _, c in syms if c.startswith("data") and ROM_BASE <= a < ROM_BASE + 0x100000}
+    marks = sorted({a for a, _, _ in syms if ROM_BASE <= a < ROM_BASE + 0x100000})
+    total = 0
+    for f in glob.glob(os.path.join(REPO_ROOT, "asm", v, "code_*.s")):
+        for line in open(f):
+            m = re.match(r'\s*\.incbin "baserom_\w+\.gba", (0x[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+)', line)
+            if not m:
+                continue
+            start, n = ROM_BASE + int(m.group(1), 16), int(m.group(2), 16)
+            k = bisect.bisect_right(marks, start) - 1
+            pos = start
+            while pos < start + n:
+                nxt = marks[k + 1] if k + 1 < len(marks) else 1 << 32
+                seg_end = min(nxt, start + n)
+                if k >= 0 and marks[k] in rom_data:
+                    total += seg_end - pos
+                pos = seg_end
+                k += 1
+    return total
+
+
 def progress():
-    """Code decoded: share of the code area the generated asm decodes as instructions/literals
-    (asm/<ver>/stats.json). Functions named: symbols/<ver>.sym out of all functions gen_asm found."""
+    """Code area decoded: share of the code area the generated asm decodes as instructions/literals
+    (asm/<ver>/stats.json). Code area explained: decoded plus raw bytes covered by ROM data symbols.
+    Functions named: symbols/<ver>.sym out of all functions gen_asm found (local labels and data excluded)."""
     import json
-    print("| Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |")
-    print("|---------|-----------------------|-------------------|-----------------|------------------|")
+    print("| Version | Builds byte-identical | Code area decoded | Code area explained | Functions named "
+          "| Progress (named) |")
+    print("|---------|-----------------------|-------------------|---------------------|-----------------"
+          "|------------------|")
     for v in VERSIONS:
-        named = {a for a, _, c in read_syms(v) if not c.startswith(("data", "local"))}
+        syms = read_syms(v)
+        named = {a for a, _, c in syms if not c.startswith(("data", "local"))}
         st_path = os.path.join(REPO_ROOT, "asm", v, "stats.json")
         if os.path.exists(st_path):
             st = json.load(open(st_path))
@@ -371,6 +401,7 @@ def progress():
                     funcs.add(int(line.split()[0], 16))
             total = len(funcs | named)
             decoded = "%.1f%%" % (100.0 * st["decoded_bytes"] / st["code_area"])
+            explained = "%.1f%%" % (100.0 * (st["decoded_bytes"] + classified_bytes(v, syms)) / st["code_area"])
             match = "yes" if st["match"] else "NO"
         else:
             try:
@@ -378,10 +409,9 @@ def progress():
             except OSError:
                 continue
             total = len({ROM_BASE + t for t in bl_targets(d)} | named)
-            decoded, match = "-", "-"
-        print("| %s | %s | %s | %d / %d | %.2f%% |" % (LABELS[v], match, decoded, len(named), total,
-                                                     100.0 * len(named) / total))
-
+            decoded = explained = match = "-"
+        print("| %s | %s | %s | %s | %d / %d | %.2f%% |" % (LABELS[v], match, decoded, explained, len(named), total,
+                                                          100.0 * len(named) / total))
 
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "port":

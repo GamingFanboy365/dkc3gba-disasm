@@ -16,7 +16,6 @@
 	.include "asm/eu/code_09.s"
 	.include "asm/eu/code_0A.s"
 	.include "asm/eu/code_0B.s"
-	.include "asm/eu/code_0C.s"
 	.include "asm/eu/code_0D.s"
 	.include "asm/eu/code_0E.s"
 	.include "asm/eu/code_0F.s"

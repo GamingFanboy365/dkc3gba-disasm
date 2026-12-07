@@ -54,10 +54,90 @@ _080E0058:
 _080E005A:
 	add sp, #0x1c
 	pop {pc}
-	.incbin "baserom_jp.gba", 0xE005E, 0x96
+	.incbin "baserom_jp.gba", 0xE005E, 0x2
 
-	thumb_func_start sub_080E00F4
-sub_080E00F4:
+	thumb_func_start __negdf2
+__negdf2:
+	push {lr}
+	sub sp, #0x1c
+	str r0, [sp, #0x14]
+	str r1, [sp, #0x18]
+	add r0, sp, #0x14
+	mov r1, sp
+	bl __unpack_d
+	movs r1, #0
+	ldr r0, [sp, #4]
+	cmp r0, #0
+	bne _080E007A
+	movs r1, #1
+_080E007A:
+	str r1, [sp, #4]
+	mov r0, sp
+	bl __pack_d
+	add sp, #0x1c
+	pop {pc}
+	.incbin "baserom_jp.gba", 0xE0086, 0x2
+
+	thumb_func_start __make_dp
+__make_dp:
+	sub sp, #4
+	push {r4, lr}
+	sub sp, #0x14
+	str r3, [sp, #0x1c]
+	ldr r3, [sp, #0x1c]
+	ldr r4, [sp, #0x20]
+	str r0, [sp]
+	str r1, [sp, #4]
+	str r2, [sp, #8]
+	str r3, [sp, #0xc]
+	str r4, [sp, #0x10]
+	mov r0, sp
+	bl __pack_d
+	add sp, #0x14
+	pop {r4}
+	pop {r3}
+	add sp, #4
+	bx r3
+	.incbin "baserom_jp.gba", 0xE00AE, 0x2
+
+	thumb_func_start __truncdfsf2
+__truncdfsf2:
+	push {r4, r5, lr}
+	sub sp, #0x1c
+	str r0, [sp, #0x14]
+	str r1, [sp, #0x18]
+	add r0, sp, #0x14
+	mov r1, sp
+	bl __unpack_d
+	ldr r2, [sp, #0xc]
+	ldr r3, [sp, #0x10]
+	lsls r5, r3, #2
+	lsrs r4, r2, #0x1e
+	adds r0, r5, #0
+	orrs r0, r4
+	adds r5, r0, #0
+	ldr r4, _080E00F0 @ =0x3FFFFFFF
+	adds r0, r2, #0
+	ands r0, r4
+	movs r1, #0
+	orrs r0, r1
+	cmp r0, #0
+	beq _080E00E0
+	movs r0, #1
+	orrs r5, r0
+_080E00E0:
+	ldr r0, [sp]
+	ldr r1, [sp, #4]
+	ldr r2, [sp, #8]
+	adds r3, r5, #0
+	bl __make_fp
+	add sp, #0x1c
+	pop {r4, r5, pc}
+_080E00F0:
+	.word 0x3FFFFFFF
+
+	thumb_func_start __pack_f
+__pack_f:
 	push {r4, r5, r6, lr}
 	ldr r2, [r0, #0xc]
 	ldr r6, [r0, #4]
@@ -163,10 +243,1100 @@ _080E01A4:
 	.word 0x807FFFFF
 _080E01A8:
 	.word 0x7FFFFFFF
-	.incbin "baserom_jp.gba", 0xE01AC, 0x764
 
-	thumb_func_start sub_080E0910
-sub_080E0910:
+	thumb_func_start __unpack_f
+__unpack_f:
+	push {r4, lr}
+	adds r3, r1, #0
+	ldr r0, [r0]
+	lsls r1, r0, #9
+	lsrs r2, r1, #9
+	lsls r1, r0, #1
+	lsrs r1, r1, #0x18
+	lsrs r0, r0, #0x1f
+	str r0, [r3, #4]
+	cmp r1, #0
+	bne _080E01F0
+	cmp r2, #0
+	bne _080E01CC
+	movs r0, #2
+	str r0, [r3]
+	b _080E0224
+_080E01CC:
+	adds r4, r1, #0
+	subs r4, #0x7e
+	str r4, [r3, #8]
+	lsls r2, r2, #7
+	movs r0, #3
+	str r0, [r3]
+	ldr r1, _080E01EC @ =0x3FFFFFFF
+	cmp r2, r1
+	bhi _080E020C
+	adds r0, r4, #0
+_080E01E0:
+	lsls r2, r2, #1
+	subs r0, #1
+	cmp r2, r1
+	bls _080E01E0
+	str r0, [r3, #8]
+	b _080E020C
+_080E01EC:
+	.word 0x3FFFFFFF
+_080E01F0:
+	cmp r1, #0xff
+	bne _080E0210
+	cmp r2, #0
+	bne _080E01FE
+	movs r0, #4
+	str r0, [r3]
+	b _080E0224
+_080E01FE:
+	movs r0, #0x80
+	lsls r0, r0, #0xd
+	ands r0, r2
+	cmp r0, #0
+	beq _080E020A
+	movs r0, #1
+_080E020A:
+	str r0, [r3]
+_080E020C:
+	str r2, [r3, #0xc]
+	b _080E0224
+_080E0210:
+	adds r0, r1, #0
+	subs r0, #0x7f
+	str r0, [r3, #8]
+	movs r0, #3
+	str r0, [r3]
+	lsls r0, r2, #7
+	movs r1, #0x80
+	lsls r1, r1, #0x17
+	orrs r0, r1
+	str r0, [r3, #0xc]
+_080E0224:
+	pop {r4, pc}
+	.incbin "baserom_jp.gba", 0xE0226, 0x2
+
+	thumb_func_start _fpadd_parts_f
+_fpadd_parts_f:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	adds r6, r0, #0
+	adds r7, r1, #0
+	adds r5, r2, #0
+	movs r0, #0
+	ldr r2, [r6]
+	cmp r2, #1
+	bhi _080E023E
+	movs r0, #1
+_080E023E:
+	cmp r0, #0
+	beq _080E0246
+_080E0242:
+	adds r0, r6, #0
+	b _080E039C
+_080E0246:
+	movs r1, #0
+	ldr r0, [r7]
+	cmp r0, #1
+	bhi _080E0250
+	movs r1, #1
+_080E0250:
+	cmp r1, #0
+	bne _080E02C4
+	movs r1, #0
+	cmp r2, #4
+	bne _080E025C
+	movs r1, #1
+_080E025C:
+	cmp r1, #0
+	beq _080E027C
+	movs r1, #0
+	cmp r0, #4
+	bne _080E0268
+	movs r1, #1
+_080E0268:
+	cmp r1, #0
+	beq _080E0242
+	ldr r1, [r6, #4]
+	ldr r0, [r7, #4]
+	cmp r1, r0
+	beq _080E0242
+	ldr r0, _080E0278 @ =0x03000218
+	b _080E039C
+_080E0278:
+	.word 0x03000218
+_080E027C:
+	movs r1, #0
+	cmp r0, #4
+	bne _080E0284
+	movs r1, #1
+_080E0284:
+	cmp r1, #0
+	bne _080E02C4
+	movs r1, #0
+	cmp r0, #2
+	bne _080E0290
+	movs r1, #1
+_080E0290:
+	cmp r1, #0
+	beq _080E02B6
+	movs r0, #0
+	cmp r2, #2
+	bne _080E029C
+	movs r0, #1
+_080E029C:
+	cmp r0, #0
+	beq _080E0242
+	adds r1, r5, #0
+	adds r0, r6, #0
+	ldm r0!, {r2, r3, r4}
+	stm r1!, {r2, r3, r4}
+	ldr r0, [r0]
+	str r0, [r1]
+	ldr r0, [r6, #4]
+	ldr r1, [r7, #4]
+	ands r0, r1
+	str r0, [r5, #4]
+	b _080E039A
+_080E02B6:
+	movs r1, #0
+	ldr r0, [r6]
+	cmp r0, #2
+	bne _080E02C0
+	movs r1, #1
+_080E02C0:
+	cmp r1, #0
+	beq _080E02C8
+_080E02C4:
+	adds r0, r7, #0
+	b _080E039C
+_080E02C8:
+	ldr r1, [r6, #8]
+	ldr r3, [r7, #8]
+	ldr r2, [r6, #0xc]
+	ldr r4, [r7, #0xc]
+	subs r0, r1, r3
+	cmp r0, #0
+	bge _080E02D8
+	rsbs r0, r0, #0
+_080E02D8:
+	cmp r0, #0x1f
+	bgt _080E031C
+	ldr r6, [r6, #4]
+	ldr r7, [r7, #4]
+	mov r8, r7
+	cmp r1, r3
+	ble _080E02FE
+	movs r7, #1
+	mov ip, r7
+	subs r3, r1, r3
+_080E02EC:
+	subs r3, #1
+	adds r0, r4, #0
+	mov r7, ip
+	ands r0, r7
+	lsrs r4, r4, #1
+	orrs r4, r0
+	cmp r3, #0
+	bne _080E02EC
+	adds r3, r1, #0
+_080E02FE:
+	cmp r3, r1
+	ble _080E032E
+	movs r0, #1
+	mov ip, r0
+	subs r1, r3, r1
+_080E0308:
+	subs r1, #1
+	adds r0, r2, #0
+	mov r7, ip
+	ands r0, r7
+	lsrs r2, r2, #1
+	orrs r2, r0
+	cmp r1, #0
+	bne _080E0308
+	adds r1, r3, #0
+	b _080E032E
+_080E031C:
+	cmp r1, r3
+	ble _080E0324
+	movs r4, #0
+	b _080E0328
+_080E0324:
+	adds r1, r3, #0
+	movs r2, #0
+_080E0328:
+	ldr r6, [r6, #4]
+	ldr r7, [r7, #4]
+	mov r8, r7
+_080E032E:
+	cmp r6, r8
+	beq _080E0378
+	cmp r6, #0
+	beq _080E033A
+	subs r3, r4, r2
+	b _080E033C
+_080E033A:
+	subs r3, r2, r4
+_080E033C:
+	cmp r3, #0
+	blt _080E034A
+	movs r0, #0
+	str r0, [r5, #4]
+	str r1, [r5, #8]
+	str r3, [r5, #0xc]
+	b _080E0354
+_080E034A:
+	movs r0, #1
+	str r0, [r5, #4]
+	str r1, [r5, #8]
+	rsbs r0, r3, #0
+	str r0, [r5, #0xc]
+_080E0354:
+	ldr r1, [r5, #0xc]
+	subs r0, r1, #1
+	ldr r2, _080E0374 @ =0x3FFFFFFE
+	cmp r0, r2
+	bhi _080E0380
+_080E035E:
+	lsls r0, r1, #1
+	str r0, [r5, #0xc]
+	ldr r1, [r5, #8]
+	subs r1, #1
+	str r1, [r5, #8]
+	adds r1, r0, #0
+	subs r0, r1, #1
+	cmp r0, r2
+	bls _080E035E
+	b _080E0380
+	.incbin "baserom_jp.gba", 0xE0372, 0x2
+_080E0374:
+	.word 0x3FFFFFFE
+_080E0378:
+	str r6, [r5, #4]
+	str r1, [r5, #8]
+	adds r0, r2, r4
+	str r0, [r5, #0xc]
+_080E0380:
+	movs r0, #3
+	str r0, [r5]
+	ldr r1, [r5, #0xc]
+	cmp r1, #0
+	bge _080E039A
+	movs r0, #1
+	ands r0, r1
+	lsrs r1, r1, #1
+	orrs r0, r1
+	str r0, [r5, #0xc]
+	ldr r0, [r5, #8]
+	adds r0, #1
+	str r0, [r5, #8]
+_080E039A:
+	adds r0, r5, #0
+_080E039C:
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7, pc}
+	.incbin "baserom_jp.gba", 0xE03A2, 0x2
+
+	thumb_func_start __addsf3
+__addsf3:
+	push {r4, lr}
+	sub sp, #0x38
+	str r0, [sp, #0x30]
+	str r1, [sp, #0x34]
+	add r0, sp, #0x30
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x34
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	add r2, sp, #0x20
+	mov r0, sp
+	adds r1, r4, #0
+	bl _fpadd_parts_f
+	bl __pack_f
+	add sp, #0x38
+	pop {r4, pc}
+
+	thumb_func_start __subsf3
+__subsf3:
+	push {r4, lr}
+	sub sp, #0x38
+	str r0, [sp, #0x30]
+	str r1, [sp, #0x34]
+	add r0, sp, #0x30
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x34
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	ldr r0, [r4, #4]
+	movs r1, #1
+	eors r0, r1
+	str r0, [r4, #4]
+	add r2, sp, #0x20
+	mov r0, sp
+	adds r1, r4, #0
+	bl _fpadd_parts_f
+	bl __pack_f
+	add sp, #0x38
+	pop {r4, pc}
+
+	thumb_func_start __mulsf3
+__mulsf3:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sb
+	mov r6, r8
+	push {r6, r7}
+	sub sp, #0x38
+	str r0, [sp, #0x30]
+	str r1, [sp, #0x34]
+	add r0, sp, #0x30
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x34
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	mov r7, sp
+	add r0, sp, #0x20
+	mov r8, r0
+	movs r0, #0
+	ldr r1, [sp]
+	mov sb, r8
+	cmp r1, #1
+	bhi _080E0436
+	movs r0, #1
+_080E0436:
+	cmp r0, #0
+	bne _080E0494
+	movs r2, #0
+	ldr r0, [sp, #0x10]
+	cmp r0, #1
+	bhi _080E0444
+	movs r2, #1
+_080E0444:
+	cmp r2, #0
+	beq _080E044C
+	ldr r0, [sp, #4]
+	b _080E04B4
+_080E044C:
+	movs r2, #0
+	cmp r1, #4
+	bne _080E0454
+	movs r2, #1
+_080E0454:
+	cmp r2, #0
+	beq _080E0466
+	movs r1, #0
+	cmp r0, #2
+	bne _080E0460
+	movs r1, #1
+_080E0460:
+	cmp r1, #0
+	bne _080E047E
+	b _080E0494
+_080E0466:
+	movs r2, #0
+	cmp r0, #4
+	bne _080E046E
+	movs r2, #1
+_080E046E:
+	cmp r2, #0
+	beq _080E0488
+	movs r0, #0
+	cmp r1, #2
+	bne _080E047A
+	movs r0, #1
+_080E047A:
+	cmp r0, #0
+	beq _080E04B2
+_080E047E:
+	ldr r0, _080E0484 @ =0x03000218
+	b _080E0556
+	.incbin "baserom_jp.gba", 0xE0482, 0x2
+_080E0484:
+	.word 0x03000218
+_080E0488:
+	movs r2, #0
+	cmp r1, #2
+	bne _080E0490
+	movs r2, #1
+_080E0490:
+	cmp r2, #0
+	beq _080E04A6
+_080E0494:
+	ldr r0, [sp, #4]
+	ldr r1, [sp, #0x14]
+	eors r0, r1
+	rsbs r1, r0, #0
+	orrs r1, r0
+	lsrs r1, r1, #0x1f
+	str r1, [sp, #4]
+	mov r0, sp
+	b _080E0556
+_080E04A6:
+	movs r1, #0
+	cmp r0, #2
+	bne _080E04AE
+	movs r1, #1
+_080E04AE:
+	cmp r1, #0
+	beq _080E04C4
+_080E04B2:
+	ldr r0, [r7, #4]
+_080E04B4:
+	ldr r1, [sp, #0x14]
+	eors r0, r1
+	rsbs r1, r0, #0
+	orrs r1, r0
+	lsrs r1, r1, #0x1f
+	str r1, [sp, #0x14]
+	adds r0, r4, #0
+	b _080E0556
+_080E04C4:
+	ldr r0, [r7, #0xc]
+	movs r1, #0
+	ldr r2, [sp, #0x1c]
+	movs r3, #0
+	bl __muldi3
+	adds r2, r1, #0
+	adds r5, r2, #0
+	adds r6, r0, #0
+	ldr r4, [r7, #8]
+	ldr r0, [sp, #0x18]
+	adds r4, r4, r0
+	str r4, [sp, #0x28]
+	ldr r1, [r7, #4]
+	ldr r0, [sp, #0x14]
+	eors r1, r0
+	rsbs r0, r1, #0
+	orrs r0, r1
+	lsrs r0, r0, #0x1f
+	str r0, [sp, #0x24]
+	adds r4, #2
+	str r4, [sp, #0x28]
+	cmp r2, #0
+	bge _080E0510
+	movs r2, #1
+	movs r1, #0x80
+	lsls r1, r1, #0x18
+_080E04FA:
+	adds r4, #1
+	adds r0, r5, #0
+	ands r0, r2
+	cmp r0, #0
+	beq _080E0508
+	lsrs r6, r6, #1
+	orrs r6, r1
+_080E0508:
+	lsrs r5, r5, #1
+	cmp r5, #0
+	blt _080E04FA
+	str r4, [sp, #0x28]
+_080E0510:
+	ldr r0, _080E0564 @ =0x3FFFFFFF
+	cmp r5, r0
+	bhi _080E0536
+	movs r4, #0x80
+	lsls r4, r4, #0x18
+	movs r3, #1
+	adds r2, r0, #0
+	ldr r1, [sp, #0x28]
+_080E0520:
+	subs r1, #1
+	lsls r5, r5, #1
+	adds r0, r6, #0
+	ands r0, r4
+	cmp r0, #0
+	beq _080E052E
+	orrs r5, r3
+_080E052E:
+	lsls r6, r6, #1
+	cmp r5, r2
+	bls _080E0520
+	str r1, [sp, #0x28]
+_080E0536:
+	movs r0, #0x7f
+	ands r0, r5
+	cmp r0, #0x40
+	bne _080E054C
+	movs r0, #0x80
+	ands r0, r5
+	cmp r0, #0
+	bne _080E054A
+	cmp r6, #0
+	beq _080E054C
+_080E054A:
+	adds r5, #0x40
+_080E054C:
+	str r5, [sp, #0x2c]
+	movs r0, #3
+	mov r1, r8
+	str r0, [r1]
+	mov r0, sb
+_080E0556:
+	bl __pack_f
+	add sp, #0x38
+	pop {r3, r4}
+	mov r8, r3
+	mov sb, r4
+	pop {r4, r5, r6, r7, pc}
+_080E0564:
+	.word 0x3FFFFFFF
+
+	thumb_func_start __divsf3
+__divsf3:
+	push {r4, r5, r6, lr}
+	sub sp, #0x28
+	str r0, [sp, #0x20]
+	str r1, [sp, #0x24]
+	add r0, sp, #0x20
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x24
+	add r5, sp, #0x10
+	adds r1, r5, #0
+	bl __unpack_f
+	mov r4, sp
+	movs r0, #0
+	ldr r3, [sp]
+	cmp r3, #1
+	bhi _080E058E
+	movs r0, #1
+_080E058E:
+	cmp r0, #0
+	beq _080E0596
+	mov r1, sp
+	b _080E0648
+_080E0596:
+	movs r0, #0
+	ldr r2, [sp, #0x10]
+	adds r6, r2, #0
+	cmp r2, #1
+	bhi _080E05A2
+	movs r0, #1
+_080E05A2:
+	cmp r0, #0
+	beq _080E05AA
+	adds r1, r5, #0
+	b _080E0648
+_080E05AA:
+	ldr r0, [sp, #4]
+	ldr r1, [sp, #0x14]
+	eors r0, r1
+	str r0, [sp, #4]
+	movs r0, #0
+	cmp r3, #4
+	bne _080E05BA
+	movs r0, #1
+_080E05BA:
+	cmp r0, #0
+	bne _080E05CA
+	movs r0, #0
+	cmp r3, #2
+	bne _080E05C6
+	movs r0, #1
+_080E05C6:
+	cmp r0, #0
+	beq _080E05DC
+_080E05CA:
+	ldr r0, [r4]
+	adds r1, r4, #0
+	cmp r0, r6
+	bne _080E0648
+	ldr r1, _080E05D8 @ =0x03000218
+	b _080E0648
+	.incbin "baserom_jp.gba", 0xE05D6, 0x2
+_080E05D8:
+	.word 0x03000218
+_080E05DC:
+	movs r1, #0
+	cmp r2, #4
+	bne _080E05E4
+	movs r1, #1
+_080E05E4:
+	cmp r1, #0
+	beq _080E05F0
+	str r0, [sp, #0xc]
+	str r0, [sp, #8]
+	mov r1, sp
+	b _080E0648
+_080E05F0:
+	movs r0, #0
+	cmp r2, #2
+	bne _080E05F8
+	movs r0, #1
+_080E05F8:
+	cmp r0, #0
+	beq _080E0602
+	movs r0, #4
+	str r0, [r4]
+	b _080E0646
+_080E0602:
+	ldr r1, [r4, #8]
+	ldr r0, [sp, #0x18]
+	subs r0, r1, r0
+	str r0, [r4, #8]
+	ldr r2, [r4, #0xc]
+	ldr r3, [sp, #0x1c]
+	cmp r2, r3
+	bhs _080E0618
+	lsls r2, r2, #1
+	subs r0, #1
+	str r0, [r4, #8]
+_080E0618:
+	movs r0, #0x80
+	lsls r0, r0, #0x17
+	movs r1, #0
+_080E061E:
+	cmp r2, r3
+	blo _080E0626
+	orrs r1, r0
+	subs r2, r2, r3
+_080E0626:
+	lsrs r0, r0, #1
+	lsls r2, r2, #1
+	cmp r0, #0
+	bne _080E061E
+	movs r0, #0x7f
+	ands r0, r1
+	cmp r0, #0x40
+	bne _080E0644
+	movs r0, #0x80
+	ands r0, r1
+	cmp r0, #0
+	bne _080E0642
+	cmp r2, #0
+	beq _080E0644
+_080E0642:
+	adds r1, #0x40
+_080E0644:
+	str r1, [r4, #0xc]
+_080E0646:
+	adds r1, r4, #0
+_080E0648:
+	adds r0, r1, #0
+	bl __pack_f
+	add sp, #0x28
+	pop {r4, r5, r6, pc}
+	.incbin "baserom_jp.gba", 0xE0652, 0x2
+
+	thumb_func_start __fpcmp_parts_f
+__fpcmp_parts_f:
+	push {r4, lr}
+	adds r4, r0, #0
+	movs r0, #0
+	ldr r2, [r4]
+	cmp r2, #1
+	bhi _080E0662
+	movs r0, #1
+_080E0662:
+	cmp r0, #0
+	bne _080E0674
+	movs r0, #0
+	ldr r3, [r1]
+	cmp r3, #1
+	bhi _080E0670
+	movs r0, #1
+_080E0670:
+	cmp r0, #0
+	beq _080E0678
+_080E0674:
+	movs r0, #1
+	b _080E0736
+_080E0678:
+	movs r0, #0
+	cmp r2, #4
+	bne _080E0680
+	movs r0, #1
+_080E0680:
+	cmp r0, #0
+	beq _080E0698
+	movs r0, #0
+	cmp r3, #4
+	bne _080E068C
+	movs r0, #1
+_080E068C:
+	cmp r0, #0
+	beq _080E0698
+	ldr r0, [r1, #4]
+	ldr r1, [r4, #4]
+	subs r0, r0, r1
+	b _080E0736
+_080E0698:
+	movs r2, #0
+	ldr r0, [r4]
+	cmp r0, #4
+	bne _080E06A2
+	movs r2, #1
+_080E06A2:
+	cmp r2, #0
+	bne _080E06F0
+	movs r2, #0
+	cmp r3, #4
+	bne _080E06AE
+	movs r2, #1
+_080E06AE:
+	cmp r2, #0
+	beq _080E06C0
+_080E06B2:
+	ldr r0, [r1, #4]
+	movs r1, #1
+	rsbs r1, r1, #0
+	cmp r0, #0
+	beq _080E06FA
+	movs r1, #1
+	b _080E06FA
+_080E06C0:
+	movs r2, #0
+	cmp r0, #2
+	bne _080E06C8
+	movs r2, #1
+_080E06C8:
+	cmp r2, #0
+	beq _080E06D8
+	movs r2, #0
+	cmp r3, #2
+	bne _080E06D4
+	movs r2, #1
+_080E06D4:
+	cmp r2, #0
+	bne _080E0734
+_080E06D8:
+	movs r2, #0
+	cmp r0, #2
+	bne _080E06E0
+	movs r2, #1
+_080E06E0:
+	cmp r2, #0
+	bne _080E06B2
+	movs r0, #0
+	cmp r3, #2
+	bne _080E06EC
+	movs r0, #1
+_080E06EC:
+	cmp r0, #0
+	beq _080E06FE
+_080E06F0:
+	ldr r0, [r4, #4]
+	movs r1, #1
+	cmp r0, #0
+	beq _080E06FA
+	subs r1, #2
+_080E06FA:
+	adds r0, r1, #0
+	b _080E0736
+_080E06FE:
+	ldr r3, [r4, #4]
+	ldr r0, [r1, #4]
+	cmp r3, r0
+	beq _080E0710
+_080E0706:
+	movs r0, #1
+	cmp r3, #0
+	beq _080E0736
+	subs r0, #2
+	b _080E0736
+_080E0710:
+	ldr r2, [r4, #8]
+	ldr r0, [r1, #8]
+	cmp r2, r0
+	bgt _080E0706
+	cmp r2, r0
+	bge _080E0728
+_080E071C:
+	movs r0, #1
+	rsbs r0, r0, #0
+	cmp r3, #0
+	beq _080E0736
+	movs r0, #1
+	b _080E0736
+_080E0728:
+	ldr r0, [r4, #0xc]
+	ldr r1, [r1, #0xc]
+	cmp r0, r1
+	bhi _080E0706
+	cmp r0, r1
+	blo _080E071C
+_080E0734:
+	movs r0, #0
+_080E0736:
+	pop {r4, pc}
+
+	thumb_func_start __cmpsf2
+__cmpsf2:
+	push {r4, lr}
+	sub sp, #0x28
+	str r0, [sp, #0x20]
+	str r1, [sp, #0x24]
+	add r0, sp, #0x20
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x24
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	mov r0, sp
+	adds r1, r4, #0
+	bl __fpcmp_parts_f
+	add sp, #0x28
+	pop {r4, pc}
+	.incbin "baserom_jp.gba", 0xE075E, 0x2
+
+	thumb_func_start __eqsf2
+__eqsf2:
+	push {r4, lr}
+	sub sp, #0x28
+	str r0, [sp, #0x20]
+	str r1, [sp, #0x24]
+	add r0, sp, #0x20
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x24
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	movs r1, #0
+	ldr r0, [sp]
+	cmp r0, #1
+	bhi _080E0784
+	movs r1, #1
+_080E0784:
+	cmp r1, #0
+	bne _080E0796
+	movs r1, #0
+	ldr r0, [sp, #0x10]
+	cmp r0, #1
+	bhi _080E0792
+	movs r1, #1
+_080E0792:
+	cmp r1, #0
+	beq _080E079A
+_080E0796:
+	movs r0, #1
+	b _080E07A2
+_080E079A:
+	mov r0, sp
+	adds r1, r4, #0
+	bl __fpcmp_parts_f
+_080E07A2:
+	add sp, #0x28
+	pop {r4, pc}
+	.incbin "baserom_jp.gba", 0xE07A6, 0x2
+
+	thumb_func_start __nesf2
+__nesf2:
+	push {r4, lr}
+	sub sp, #0x28
+	str r0, [sp, #0x20]
+	str r1, [sp, #0x24]
+	add r0, sp, #0x20
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x24
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	movs r1, #0
+	ldr r0, [sp]
+	cmp r0, #1
+	bhi _080E07CC
+	movs r1, #1
+_080E07CC:
+	cmp r1, #0
+	bne _080E07DE
+	movs r1, #0
+	ldr r0, [sp, #0x10]
+	cmp r0, #1
+	bhi _080E07DA
+	movs r1, #1
+_080E07DA:
+	cmp r1, #0
+	beq _080E07E2
+_080E07DE:
+	movs r0, #1
+	b _080E07EA
+_080E07E2:
+	mov r0, sp
+	adds r1, r4, #0
+	bl __fpcmp_parts_f
+_080E07EA:
+	add sp, #0x28
+	pop {r4, pc}
+	.incbin "baserom_jp.gba", 0xE07EE, 0x2
+
+	thumb_func_start __gtsf2
+__gtsf2:
+	push {r4, lr}
+	sub sp, #0x28
+	str r0, [sp, #0x20]
+	str r1, [sp, #0x24]
+	add r0, sp, #0x20
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x24
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	movs r1, #0
+	ldr r0, [sp]
+	cmp r0, #1
+	bhi _080E0814
+	movs r1, #1
+_080E0814:
+	cmp r1, #0
+	bne _080E0826
+	movs r1, #0
+	ldr r0, [sp, #0x10]
+	cmp r0, #1
+	bhi _080E0822
+	movs r1, #1
+_080E0822:
+	cmp r1, #0
+	beq _080E082C
+_080E0826:
+	movs r0, #1
+	rsbs r0, r0, #0
+	b _080E0834
+_080E082C:
+	mov r0, sp
+	adds r1, r4, #0
+	bl __fpcmp_parts_f
+_080E0834:
+	add sp, #0x28
+	pop {r4, pc}
+
+	thumb_func_start __gesf2
+__gesf2:
+	push {r4, lr}
+	sub sp, #0x28
+	str r0, [sp, #0x20]
+	str r1, [sp, #0x24]
+	add r0, sp, #0x20
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x24
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	movs r1, #0
+	ldr r0, [sp]
+	cmp r0, #1
+	bhi _080E085C
+	movs r1, #1
+_080E085C:
+	cmp r1, #0
+	bne _080E086E
+	movs r1, #0
+	ldr r0, [sp, #0x10]
+	cmp r0, #1
+	bhi _080E086A
+	movs r1, #1
+_080E086A:
+	cmp r1, #0
+	beq _080E0874
+_080E086E:
+	movs r0, #1
+	rsbs r0, r0, #0
+	b _080E087C
+_080E0874:
+	mov r0, sp
+	adds r1, r4, #0
+	bl __fpcmp_parts_f
+_080E087C:
+	add sp, #0x28
+	pop {r4, pc}
+
+	thumb_func_start __ltsf2
+__ltsf2:
+	push {r4, lr}
+	sub sp, #0x28
+	str r0, [sp, #0x20]
+	str r1, [sp, #0x24]
+	add r0, sp, #0x20
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x24
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	movs r1, #0
+	ldr r0, [sp]
+	cmp r0, #1
+	bhi _080E08A4
+	movs r1, #1
+_080E08A4:
+	cmp r1, #0
+	bne _080E08B6
+	movs r1, #0
+	ldr r0, [sp, #0x10]
+	cmp r0, #1
+	bhi _080E08B2
+	movs r1, #1
+_080E08B2:
+	cmp r1, #0
+	beq _080E08BA
+_080E08B6:
+	movs r0, #1
+	b _080E08C2
+_080E08BA:
+	mov r0, sp
+	adds r1, r4, #0
+	bl __fpcmp_parts_f
+_080E08C2:
+	add sp, #0x28
+	pop {r4, pc}
+	.incbin "baserom_jp.gba", 0xE08C6, 0x2
+
+	thumb_func_start __lesf2
+__lesf2:
+	push {r4, lr}
+	sub sp, #0x28
+	str r0, [sp, #0x20]
+	str r1, [sp, #0x24]
+	add r0, sp, #0x20
+	mov r1, sp
+	bl __unpack_f
+	add r0, sp, #0x24
+	add r4, sp, #0x10
+	adds r1, r4, #0
+	bl __unpack_f
+	movs r1, #0
+	ldr r0, [sp]
+	cmp r0, #1
+	bhi _080E08EC
+	movs r1, #1
+_080E08EC:
+	cmp r1, #0
+	bne _080E08FE
+	movs r1, #0
+	ldr r0, [sp, #0x10]
+	cmp r0, #1
+	bhi _080E08FA
+	movs r1, #1
+_080E08FA:
+	cmp r1, #0
+	beq _080E0902
+_080E08FE:
+	movs r0, #1
+	b _080E090A
+_080E0902:
+	mov r0, sp
+	adds r1, r4, #0
+	bl __fpcmp_parts_f
+_080E090A:
+	add sp, #0x28
+	pop {r4, pc}
+	.incbin "baserom_jp.gba", 0xE090E, 0x2
+
+	thumb_func_start __floatsisf
+__floatsisf:
 	push {lr}
 	sub sp, #0x10
 	adds r1, r0, #0
@@ -214,17 +1384,99 @@ _080E0952:
 	str r0, [sp, #0xc]
 _080E0960:
 	mov r0, sp
-	bl sub_080E00F4
+	bl __pack_f
 _080E0966:
 	add sp, #0x10
 	pop {pc}
 	.incbin "baserom_jp.gba", 0xE096A, 0x2
 _080E096C:
 	.word 0x3FFFFFFF
-	.incbin "baserom_jp.gba", 0xE0970, 0x8C
 
-	thumb_func_start sub_080E09FC
-sub_080E09FC:
+	thumb_func_start __fixsfsi
+__fixsfsi:
+	push {lr}
+	sub sp, #0x14
+	str r0, [sp, #0x10]
+	add r0, sp, #0x10
+	mov r1, sp
+	bl __unpack_f
+	movs r1, #0
+	ldr r0, [sp]
+	cmp r0, #2
+	bne _080E0988
+	movs r1, #1
+_080E0988:
+	cmp r1, #0
+	bne _080E09BA
+	movs r1, #0
+	cmp r0, #1
+	bhi _080E0994
+	movs r1, #1
+_080E0994:
+	cmp r1, #0
+	bne _080E09BA
+	movs r1, #0
+	cmp r0, #4
+	bne _080E09A0
+	movs r1, #1
+_080E09A0:
+	cmp r1, #0
+	beq _080E09B4
+_080E09A4:
+	ldr r0, [sp, #4]
+	ldr r1, _080E09B0 @ =0x7FFFFFFF
+	cmp r0, #0
+	beq _080E09D2
+	adds r1, #1
+	b _080E09D2
+_080E09B0:
+	.word 0x7FFFFFFF
+_080E09B4:
+	ldr r1, [sp, #8]
+	cmp r1, #0
+	bge _080E09BE
+_080E09BA:
+	movs r0, #0
+	b _080E09D4
+_080E09BE:
+	cmp r1, #0x1e
+	bgt _080E09A4
+	movs r0, #0x1e
+	subs r0, r0, r1
+	ldr r1, [sp, #0xc]
+	lsrs r1, r0
+	ldr r0, [sp, #4]
+	cmp r0, #0
+	beq _080E09D2
+	rsbs r1, r1, #0
+_080E09D2:
+	adds r0, r1, #0
+_080E09D4:
+	add sp, #0x14
+	pop {pc}
+
+	thumb_func_start __negsf2
+__negsf2:
+	push {lr}
+	sub sp, #0x14
+	str r0, [sp, #0x10]
+	add r0, sp, #0x10
+	mov r1, sp
+	bl __unpack_f
+	movs r1, #0
+	ldr r0, [sp, #4]
+	cmp r0, #0
+	bne _080E09F0
+	movs r1, #1
+_080E09F0:
+	str r1, [sp, #4]
+	mov r0, sp
+	bl __pack_f
+	add sp, #0x14
+	pop {pc}
+
+	thumb_func_start __make_fp
+__make_fp:
 	push {lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -232,10 +1484,33 @@ sub_080E09FC:
 	str r2, [sp, #8]
 	str r3, [sp, #0xc]
 	mov r0, sp
-	bl sub_080E00F4
+	bl __pack_f
 	add sp, #0x10
 	pop {pc}
-	.incbin "baserom_jp.gba", 0xE0A12, 0x2E
+	.incbin "baserom_jp.gba", 0xE0A12, 0x2
+
+	thumb_func_start __extendsfdf2
+__extendsfdf2:
+	push {r4, r5, r6, lr}
+	sub sp, #0x18
+	str r0, [sp, #0x14]
+	add r0, sp, #0x14
+	add r1, sp, #4
+	bl __unpack_f
+	ldr r0, [sp, #4]
+	ldr r1, [sp, #8]
+	ldr r2, [sp, #0xc]
+	ldr r3, [sp, #0x10]
+	movs r4, #0
+	lsrs r6, r3, #2
+	lsls r5, r4, #0x1e
+	adds r4, r6, #0
+	orrs r4, r5
+	lsls r3, r3, #0x1e
+	str r4, [sp]
+	bl __make_dp
+	add sp, #0x18
+	pop {r4, r5, r6, pc}
 
 	thumb_func_start __lshrdi3
 __lshrdi3:
@@ -267,7 +1542,67 @@ _080E0A6C:
 	adds r0, r3, #0
 _080E0A70:
 	pop {r4, r5, r6, pc}
-	.incbin "baserom_jp.gba", 0xE0A72, 0x72
+	.incbin "baserom_jp.gba", 0xE0A72, 0x2
+
+	thumb_func_start __muldi3
+__muldi3:
+	push {r4, r5, r6, r7, lr}
+	sub sp, #0x10
+	str r0, [sp]
+	str r1, [sp, #4]
+	str r2, [sp, #8]
+	str r3, [sp, #0xc]
+	ldr r3, [sp]
+	ldr r0, _080E0AE0 @ =0x0000FFFF
+	mov ip, r0
+	adds r2, r3, #0
+	ands r2, r0
+	lsrs r3, r3, #0x10
+	ldr r1, [sp, #8]
+	adds r0, r1, #0
+	mov r4, ip
+	ands r0, r4
+	lsrs r1, r1, #0x10
+	adds r5, r2, #0
+	muls r5, r0, r5
+	adds r4, r2, #0
+	muls r4, r1, r4
+	adds r2, r3, #0
+	muls r2, r0, r2
+	muls r3, r1, r3
+	lsrs r0, r5, #0x10
+	adds r4, r4, r0
+	adds r4, r4, r2
+	cmp r4, r2
+	bhs _080E0AB4
+	movs r0, #0x80
+	lsls r0, r0, #9
+	adds r3, r3, r0
+_080E0AB4:
+	lsrs r0, r4, #0x10
+	adds r7, r3, r0
+	mov r1, ip
+	ands r4, r1
+	lsls r0, r4, #0x10
+	ands r5, r1
+	adds r6, r0, #0
+	orrs r6, r5
+	adds r1, r7, #0
+	adds r0, r6, #0
+	ldr r3, [sp]
+	ldr r4, [sp, #0xc]
+	adds r2, r3, #0
+	muls r2, r4, r2
+	ldr r5, [sp, #4]
+	ldr r4, [sp, #8]
+	adds r3, r5, #0
+	muls r3, r4, r3
+	adds r2, r2, r3
+	adds r1, r7, r2
+	add sp, #0x10
+	pop {r4, r5, r6, r7, pc}
+_080E0AE0:
+	.word 0x0000FFFF
 
 	thumb_func_start __negdi2
 __negdi2:

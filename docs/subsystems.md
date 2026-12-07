@@ -992,7 +992,7 @@ Scope: code_01 engine helpers, frontend raster effect, HUD panels and counters, 
 - HDma_Free / HDma_SetBuffers / HDma_FillColumn: all missed by the generator.
 - Grid_*: a cell grid of node lists. Grid_RemoveValue is buggy: it only finds the value when it sits at the head of the list.
 - Blend_LerpAlpha: interpolates the BLDALPHA coefficients. The frontend uses it for sprite fades.
-- Fragments, not functions (generator artifacts inside larger functions): sub_08011130, 080119B0, 08011B28, 08012568, 0801257E, 08012FE6, 08013168, 08013A0E, 08013A2E, 080142F0, and code_0A sub_080A0326.
+- Fragments, not functions (generator artifacts inside larger functions): BgLayer_StreamRows_L1130, 080119B0, 08011B28, 08012568, 0801257E, 08012FE6, 08013168, 08013A0E, 08013A2E, 080142F0, and code_0A HutFunky_Update_L0326.
 - 080156DC, 080158BC, 08015A58 and 08015ABC are ARM/Thumb mode thunks. The ARM code at 0x08016200 is an unreferenced sprite routine.
 
 ### Frontend raster effect (gSpriteWave, 0x03001238)
@@ -1800,7 +1800,7 @@ marked [tentative].
   (RoomFxUnused_DrawBubbles) and the state pointer (gRoomFxUnused).
 
 ### Fake function starts
-- 0x0808587A (sub_0808587A): the epilogue of RoomFx_Init. It is reached by `b sub_0808587A` from the
+- 0x0808587A (RoomFx_Init_L587A): the epilogue of RoomFx_Init. It is reached by `b RoomFx_Init_L587A` from the
   function body, not called, and has no other references.
 
 ### Corrections
@@ -1904,3 +1904,1260 @@ marked [tentative].
 - Unnamed at start: 167. Named: 167 functions + 1 generator-missed function + 11 data symbols (179 lines).
 - Fake starts: 0. Still unknown: 0. Weak names are marked [tentative] (BG tile animation = water,
   SwankyDash_LoadCommonData, Brash "beaten" animation).
+
+## Large raw regions of the US code area (round 4)
+Scope: the 11 runs from `raw_runs.py --ver us --min 1024` (206,300 bytes in total). Symbols are in
+literal pools and the zero words that align code inside them), data, or padding.
+
+Comment conventions used in the .sym: Thumb functions nothing calls say "unreferenced, missed by generator". ARM
+functions start with `arm.`. ARM sound code that is reached only through its IWRAM copy says "missed by generator
+(... IWRAM copy 0x0300xxxx ...)", because it is used, just not reachable by gen_asm.
+
+### Why gen_asm missed these
+
+* There are no references at all to runs 1-5 and 10-11, or to the extra symbols at 0x080AF074 and 0x080DF424. These are
+  library or leftover code that the linker kept.
+* The ARM sound driver block 0x080ADB00-0x080AED34 is DMA-copied by `Snd_Init` to IWRAM 0x03002A20 (ROM address minus
+  0x050AB0E0) and runs there.
+  * Thumb code reaches it only through IWRAM literals, using the `mov r0,pc; adds r0,#7; mov lr,r0; ldr r0,=0x0300xxxx;
+    bx r0` sequence.
+  * Inside the block, it uses `add pc, rX, rY` jumps through tables of relative offsets.
+  * gen_asm follows neither.
+* `SwankyDashArm_DrawFloor` is copied to RAM (gSwankyDash +0xD8) and called through `CallViaR4`.
+
+### Run 1: 0x08002144, 1956 bytes - unused ARM maths kit (code 1252 + installer 188, data 514, padding 2)
+
+| Range | Symbol | Kind |
+|---|---|---|
+| 08002144-08002200 | UnusedArmMath_Install | Thumb (pool 0x080021AC-0x08002200) |
+| 08002200-08002250 | UnusedArm_CopyWords | ARM |
+| 08002250-080022B0 | UnusedArm_FillWords | ARM (ends in 8 zero bytes) |
+| 080022B0-08002380 | UnusedArm_Sqrt | ARM |
+| 08002380-080024D0 | UnusedArm_ArcTan2 | ARM (ends in 12 zero bytes) |
+| 080024D0-080026A0 | UnusedArm_UDiv | ARM (ends in 8 zero bytes) |
+| 080026A0-080026E4 | UnusedArm_SDiv | ARM (ArcTan2's table literal at 0x080026E0) |
+| 080026E4-080028E6 | gUnusedArcTanTable | data, u16[257] |
+| 080028E6-080028E8 | - | padding |
+
+* The installer copies the four ARM blocks into IWRAM with `Bios_CpuSet`. It stores each block's RAM entry address
+  in an IWRAM pointer: 0x03000990, 0x03000DB8, 0x03000998 and 0x0300099C, plus 0x03000994 for UDiv and 0x03000DBC for
+  SDiv.
+* Nothing in the game reads these pointers, and nothing calls the installer. The game uses `Divide` (BIOS),
+  `FixedSqrt` and `Bios_ArcTan2` instead.
+* The table holds atan(i/256) for i = 0..256, scaled so that 0x2000 is one eighth of a turn.
+
+### Run 2: 0x080052B8, 1024 bytes - unused vector library (all code)
+
+There are 18 small Thumb helpers, from `Vec2_Add` to `Angle8_Delta`.
+* Vec2 is {s32 x, y} and Vec3 is {s32 x, y, z}, both in 24.8 fixed point.
+* `Vec3_RotateEuler` builds a 3x3 matrix from three 8-bit angles using gSineTable (cosine = index + 0x40), then calls
+  `Mat3_MulVec3`.
+* `Vec3_CrossXZ` stores only two components [tentative].
+* These functions sit next to the referenced `FixedSqrt` and `Vec2_Normalize`, so they are the unused remainder of the
+  same source file.
+
+### Run 3: 0x0806116E, 2370 bytes - state validators (code 2368, padding 2)
+
+* 0x0806116E: 2 bytes of padding.
+* `UnusedDixie_ValidateState` (0x08061170-0x08061614).
+  * It compares actor +0x5C with each of the 97 `Dixie_State*` routines in its pool of 98 words (0x08061488-0x08061610).
+  * It returns the match, or `Dixie_StateHangHandle` if there is none.
+* `UnusedKiddy_ValidateState` (0x08061614-0x08061AB0) does the same check for Kiddy (pool 0x08061924-0x08061AAC).
+* These look like debug checks for a corrupted state pointer. Nothing calls them.
+
+### Run 4: 0x08079782, 4242 bytes - unused frontend code (code 4240, padding 2)
+
+* 0x08079782: 2 bytes of padding.
+* 0x08079784-0x08079968: **UnusedSaveMessage** (3 functions), a simple "saving..." message box.
+  * It fades the blend in and shows text 0x30.
+  * It plays sfx 0x7B and saves according to its mode: 1 `SaveGame`, 2 `SaveGlobalData`, 3 both. A result of 8
+    counts as a failure.
+  * It then shows text 13 (saved) or 14 (not saved), waits for A, B or Start, and fades out.
+  * This is an earlier and simpler form of the save prompt the game uses.
+  * The state machine uses a 7-entry jump table at 0x080797DC inside `UnusedSaveMessage_Update`.
+* 0x08079968-0x0807A814: **UnusedOptionMenu** (22 functions), a generic option list. Its layout is fixed arrays inside
+  one struct of about 0x2E4 bytes, with at most 10 items:
+  * Title sprite at +0, with an optional wave effect.
+  * Per-item arrays of 10 entries: sprites at +0x1C, +0x44 and +0xBC; x and y at +0x6C, +0x80, +0x94, +0xA8 and +0xE4;
+    value at +0xF8; last drawn value at +0x10C; selectable flag at +0x120; id at +0x134; value-name list at +0x204;
+    type at +0x22C (0 text, 1 value, 2 two-column); min at +0x254; max at +0x27C.
+  * Cursor and arrow sprites at +0x2A4 to +0x2B4.
+  * Scrolling at +0x2B8 to +0x2C0, switched on when the list is taller than 0x54 pixels.
+  * Spacing, top and next y at +0x2C4 to +0x2CC, count at +0x2D8, cursor at +0x2DC.
+  * Up/Down skips items that are not selectable and wraps around (sfx 0x63). Left/Right changes a value item between
+    min and max with wrap (sfx 0x75).
+  * Init loads sprite bank 0x16 and puts an HDMA table on BLDALPHA.
+  * The shipped Options screen does not use any of it.
+
+### Run 5: 0x08086C70, 1168 bytes - unused room effect (all code)
+
+There are five functions, `RoomFxUnused_*`. The state struct is the existing `gRoomFxUnused` (0x0300120C), and the
+draw callback is the existing `RoomFxUnused_DrawBubbles`, which starts right after the run.
+* Init sets up:
+  * an HDMA table on BG2HOFS;
+  * WaterWave at +0xC and Bubbles at +0x20;
+  * a callback sprite;
+  * Motion at +0x134 with deceleration.
+* The frame function waits for `Player_IsRidingToboggan`. It then moves a point along a type-1 MapData path, staying
+  ahead of the player, and keeps three foam-column sprites (bank 0x9D), stacked at y offsets of -64, 0 and +64, on
+  that point. It also updates WaterWave. BG2 is shifted to follow the point, or hidden (offset 0x100) when the point
+  is off screen.
+* Reading: this is a wave or water wall that chases the Kong on a toboggan [tentative]. No room registers it.
+
+### Runs 6 and 7: 0x080ADDD4 (1604 bytes) and 0x080AE470 (1336 bytes) - ARM sound driver
+
+All bytes are code, apart from two data tables (80 bytes) that sit inside the code.
+
+* Envelopes:
+  * `SndArm_UpdateSfxEnvelopes` and `SndArm_UpdateMusicEnvelopes` are called through IWRAM 0x03002CF4 and 0x03002D10.
+  * For channels in state 0x11 (playing) or 0x12 (released) they call `SndArm_StepEnvelope`, which jumps through
+    `gSndEnvPhaseTable` (7 relative offsets) to Attack (phases 0-1), Decay (2-3), Sustain (4) or Release (5-6).
+  * The level is at +0x14 and the step at +0x18; 0x80000 is full level. The sustain level is at +0x1C.
+  * The instrument at +0x20 supplies the times (+0x24 attack, +0x28 decay, +0x2C sustain, +0x30 release).
+    `gSndEnvRateTable` converts a time to a rate.
+  * Song controllers 0x14-0x17 override the instrument times per track, stored at 0x030023F0[track*4 + n]. A value of
+    0x80 or more means "use the instrument's value".
+  * In release, the channel stops (state 0x10) once the level falls below 0x1000.
+* Sequencer:
+  * `SndArm_UpdateSong` (IWRAM 0x03003234) subtracts the tick rate from each track's 64-bit timer and runs every event
+    that is due.
+  * In an event byte, the low nibble selects a handler through `gSndSongEventTable` (13 relative offsets) and the high
+    nibble is the channel.
+  * The handlers, by event number:
+
+    | Event | Handler |
+    |---|---|
+    | 0 | Tempo |
+    | 1-3 | Wait (8, 16 or 24-bit delta) |
+    | 4 | NoteOn |
+    | 5 | NoteOff |
+    | 6 | Control |
+    | 7 | Program |
+    | 8 | Skip1 |
+    | 9 | PitchBend |
+    | 10 | EndTrack |
+    | 11-12 | Nop |
+
+    I derived this order from the table; the exact numbering is [tentative].
+  * Some handlers return with `ldr pc, =0x080AE368` or `=0x080AE39C`, which are ROM addresses. So after those events
+    the loop continues in the ROM copy, not the IWRAM copy.
+  * `SndArm_SetTempo` converts microseconds per quarter note into the tick rate, using `SndArm_SDiv64`.
+* Controllers handled by `SndArm_SongEvControl`:
+
+  | Controller | Effect |
+  |---|---|
+  | 1 | vibrato depth, 0x030012F0[track*8] |
+  | 7 | track volume, 0x03001380 |
+  | 0x64 | 0x030013F0 |
+  | 0x66 / 0x67 | loop: save / restore the stream pointer (0x030012B0) |
+  | 0x68 | section marker (no effect here; `Snd_SeekToSection` searches for it) |
+  | 0x7E / 0x7F | mono mode on / off (0x030014B0) |
+  | 0x14-0x17 | envelope overrides |
+
+* Byte breakdown:
+  * Run 6:
+    * 0x080ADDD4-0x080AE3E4: code (includes gSndEnvPhaseTable, 28 bytes).
+    * 0x080AE3E4-0x080AE418: gSndSongEventTable (52 bytes).
+  * Run 7:
+    * 0x080AE470-0x080AE4F8: SndArm_UpdateSong's second literal pool.
+    * 0x080AE4F8-0x080AE948: handlers, then SndArm_UDiv16 and SndArm_SDiv64.
+    * 0x080AE948-0x080AE9A8: literal pool.
+* The bytes 0x080AE418-0x080AE470 between the two runs are already emitted by gen_asm as a pool.
+
+### Run 8: 0x080AF6A4, 68438 bytes - sound tables and tile animations (data 68424, padding 14)
+
+| Range | Symbol | Format |
+|---|---|---|
+| 080AF6A4-080AF8A4 | gSndPitchTable | u32[128]; entry 64 = 0x800000, one semitone per entry |
+| 080AF8A4-080AF908 | gSndEnvRateTable | u8[100] |
+| 080AF908-080AFD0C | gSndVibratoTable | s32[257], one sine cycle |
+| 080AFD0C-080B084E | gSndErrorStrings | 33 packed NUL-terminated ASCII messages, unreferenced |
+| 080B084E-080B0850 | - | padding |
+| 080B0850-080B9AD4 | gSnowTileAnim | BgTileAnim: 16 entries x 9 tiles x 8 frames |
+| 080B9AD4-080B9AE0 | - | padding (12) |
+| 080B9AE0-(080CBF64) | gWorldMapTileAnim | BgTileAnim: 16 x 9 tiles x 16 frames (continues into run 9) |
+
+* BgTileAnim set format: {u32 n, ptr entry[n]}. Each entry is {u16 first tile, u8 tiles, u8 frames, ptr frame[frames]},
+  and each frame is tiles x 32 bytes of 4bpp graphics.
+* The error strings are the sound driver's own messages, such as "AUDIO ERROR, ..." about bad song or instrument
+  data. No code points at them, so the printing code was compiled out.
+* The run stops at 0x080C01FA only because gen_asm decodes 0x080C01FA-0x080C0464 as Thumb code; see Corrections.
+
+### Run 9: 0x080C0464, 119748 bytes - more tile animations, banana layouts, Swanky floor renderer (data 117588, code 2120, padding 40)
+
+| Range | Symbol | Format |
+|---|---|---|
+| 080C0464-080CBF64 | (gWorldMapTileAnim, continued) | frames |
+| 080CBF64-080CBF70 | - | padding (12) |
+| 080CBF70-080D0894 | gUnusedTileAnim | BgTileAnim: 4 x 9 tiles x 16 frames, unreferenced |
+| 080D0894-080D08A0 | - | padding (12) |
+| 080D08A0-080D222C | gRipcurlReefTileAnim | BgTileAnim: 6 x (4 tiles x 8 frames) + 1 x (1 tile x 4 frames) |
+| 080D222C-080D2230 | - | padding (4) |
+| 080D2230-080D26F4 | gKonveyorTileAnim | existing symbol |
+| 080D26F4-080D2700 | - | padding (12) |
+| 080D2700-080DCFE0 | gBananaLayouts | 144 layouts (format below) |
+| 080DCFE0-080DD828 | SwankyDashArm_DrawFloor | ARM, 2120 bytes; literal gFrameCount at 0x080DD824 |
+
+* `gUnusedTileAnim` has the same shape as the world-map set (9 tiles, 16 frames) but only 4 entries. Nothing
+  registers it, in any version.
+* `gBananaLayouts` format:
+  * Each of the 144 cases of `Bananas_InitForRoom` loads a pointer to one layout.
+  * A layout is 16-byte aligned: {u16 cell count, u16 banana total, ptr cell[count]}.
+  * A cell is {s16 x0, x1, y0, y1, s16 n} followed by n x {u8 dx, u8 dy, u16 (index << 1 | flag)}.
+  * 0x080D2700 and 0x080DCF90-0x080DCFDF are empty (all-zero) layouts.
+* `SwankyDashArm_DrawFloor` is copied to RAM by `SwankyDash_LoadGraphics` and called through `CallViaR4`. It draws
+  the 240x160 mode-4 floor (320 iterations x 120 bytes) into the page not being shown: VRAM 0x06000000 or 0x0600A000,
+  chosen by gFrameCount parity.
+
+### Runs 10 and 11: 0x080DE1C4 (1884 bytes) and 0x080DEA0E (2530 bytes) - rest of libgcc fp-bit (code 4412, padding 2)
+
+* Run 10 holds the double-precision functions: `__subdf3`, `__muldf3` (the real one), `__divdf3`,
+  `__fpcmp_parts_d`, `__cmpdf2` and `__eq/ne/gt/ge/lt/ledf2`.
+* Run 11 starts with 2 bytes of padding at 0x080DEA0E. It then holds `__negdf2`, `__make_dp` and `__truncdfsf2`, and
+  the whole single-precision set: `__pack_f`, `__unpack_f`, `_fpadd_parts_f`, `__add/sub/mul/divsf3`,
+  `__fpcmp_parts_f`, `__cmp/eq/ne/gt/ge/lt/lesf2`, `__floatsisf`, `__fixsfsi`, `__negsf2`, `__make_fp` and
+  `__extendsfdf2`.
+* The return values on NaN match fp-bit: eq/ne/lt/le return 1, gt/ge return -1.
+* Retail code uses only `__adddf3`, `__floatsidf` and `__fixdfsi`. Everything in these two runs is unreferenced, apart
+  from `__make_fp`, which `__truncdfsf2` calls.
+* Names follow those already used in symbols/e3.sym (`_fpadd_parts_f`, `__muldf3` at the e3 counterpart).
+
+### Extra symbols outside the 11 runs
+
+* 0x080DF424 `__muldi3`: in the small incbin after `__lshrdi3`, which ends at 0x080DF422 followed by 2 bytes of
+  padding. It is called only by the unreferenced `__muldf3` and `__mulsf3`.
+* 0x080AF074 `Snd_UpdateVibratoPhases`: called by `Snd_ProcessSongRequest` with a `bl`.
+  * For each of the 16 tracks: if the vibrato depth (0x030012F0) is non-zero, it adds the current instrument's rate
+    (+0x3C) to the phase and masks it to 24 bits. Otherwise it clears the phase.
+  * gen_asm missed it because `Snd_ProcessSongRequest` is cut off at every IWRAM call (next point).
+
+### gen_asm limitations found
+
+* **Data decoded as code.** 0x080C01FA-0x080C0464 lies inside the frame graphics of `gWorldMapTileAnim`.
+  * gen_asm decodes it because a word elsewhere in ROM data (at 0x08DC0C98) happens to equal 0x080C01FB.
+  * Its pointer heuristic accepts any odd word that points at a halfword of the form 0xB5xx.
+  * Suggested fix: skip heuristic entries that fall inside a range covered by a `data.` symbol, or at least drop
+    this one.
+* **IWRAM calls.** In `Snd_ProcessSongRequest` (0x080AEE82), decoding stops after each
+  `mov lr,r0 / ldr r0,=0x0300xxxx / bx r0` call. The code continues at 0x080AEF38-0x080AEF46 (0xE bytes) and 0x080AEF54-0x080AEF8C (0x38 bytes),
+  and that code is not emitted as code. This is where the `bl 0x080AF074` is.
+  * A fix would treat `mov lr, r0` (with r0 = pc + 7) followed by `bx` as a call that returns.
+  * I have not proposed labels for these continuations. A `local.` label would not make gen_asm decode them.
+
+### Corrections
+
+| Address | Current | Proposed | Evidence |
+|---|---|---|---|
+| 0x080C01FA | `Snd_SeekToSection_L01FA` (local) | remove | inside gWorldMapTileAnim frame data (see above); not code |
+| 0x080C03D0 | `Snd_SeekToSection_L03D0` (local) | remove | same |
+| 0x080DE194 | was `__muldf3` | `__adddf3` | it aligns exponents and calls `__negdi2`, which is addition. **Already applied** in the working-tree symbols/us.sym (also eu/jp/e3), so `__muldf3` is free and is used here for the real multiply at 0x080DE1FC |
+| 0x080DDF28 | was `_fpmul_parts` | `_fpadd_parts` | same; already applied |
+
+* Follow-on from the `__adddf3` fix: `RocketRushRocket_ApplyThrust` and `ApplyBoostThrust` compute (double)v + 2.5,
+  not v x 2.5. The constant is the double 2.5. Their comments should be checked.
+
+### Fake function starts
+
+* No new fake starts. The two existing locals at 0x080C01FA and 0x080C03D0 are not fake starts inside a function.
+  They are graphics data (see Corrections).
+
+### Version comparison (masked byte match: `=` identical, `~` same apart from pointers or bl targets)
+
+| Item | EU | JP | e3 (prototype) |
+|---|---|---|---|
+| Run 1 ARM kit + table | `=` (0x08002350...) | `=` | `=` |
+| UnusedArmMath_Install | `~` same RAM targets | `~` | differs: other IWRAM targets (0x03000DF0, 0x03000A20, ...) |
+| Run 2 vector library | all `=`/`~` | same | same |
+| Run 3 validators | `~` | `~` | `~` |
+| UnusedSaveMessage_Update | `~` | `~` | no match (different) |
+| UnusedOptionMenu_Draw | `~` | no match | no match |
+| other UnusedOptionMenu / SaveMessage functions | `=`/`~` | `=`/`~` | `=`/`~` |
+| Run 5 RoomFxUnused | `~` | `~` | no match found (absent or rewritten) |
+| Runs 6-7 ARM driver code | `=` | `=` | no match: the prototype has an older driver with differently sized runs (1948 and 1536 bytes) |
+| Sound tables + error strings | `=` | `=` | `=` |
+| Tile animation sets (incl. gUnusedTileAnim) | `~` | `~` | `~` |
+| gBananaLayouts | differs (2 layouts) | differs (2 layouts, same as EU) | differs (7 layouts) |
+| SwankyDashArm_DrawFloor | `=` | `=` | `~` |
+| fp-bit functions, __muldi3 | `=`/`~` | `=`/`~` | `=`/`~` (e3.sym already names them) |
+
+* The small differences in run length (for example 1956/1960/1964/1952 for run 1, and 2368 vs 2370 for run 3) come
+  from alignment padding before the run. The code inside is the same.
+* Banana layout differences, comparing each of the 144 layouts cell by cell.
+  * The room names come from case index + 1 = level-table index [tentative].
+  * EU and JP: Demolition Drainpipe (same count, different positions) and Surf's Up (107 -> 105 bananas).
+    Totals: US 5532, EU/JP 5530.
+  * e3: Creepy Caverns BR1 (50 -> 51), Rocket Rush (129 -> 119, fewer cells), Stampede Sprint (one more cell),
+    Koindozer Klamber BR1 (30 -> 31), Murky Mill (same count, different positions), Bobbing Barrel Brawl (72 -> 73)
+    and Ripsaw Rage (155 -> 153). Total in e3: 5523.
+
+### Counts
+
+* Bytes in the 11 runs: 206,300.
+  * Data: 186,606, including the existing gKonveyorTileAnim (1,220) and the 618 bytes at 0x080C01FA-0x080C0464 that
+    are now mis-decoded as code.
+  * Code: 19,632 (Thumb 13,400 and ARM 6,232), including literal pools and in-function zero alignment.
+  * Padding: 62.
+* Extra code outside the runs: 162 bytes (`__muldi3` 0x70, `Snd_UpdateVibratoPhases` 0x32).
+* Symbols proposed: 129.
+  * Functions: 117, all "missed by generator".
+    * Thumb: 87. Of these, 84 are unreferenced. `Snd_UpdateVibratoPhases` is called. `__make_fp` and `__muldi3` are
+      called only from unreferenced code.
+    * ARM: 30. Of these, 6 (`UnusedArm_*`) are unreferenced. 24 are reached through IWRAM, RAM or relative jump
+      tables.
+  * Data: 12.
+* Fake starts: 0 new; 2 existing locals to remove.
+* Still unknown: none. Tentative: the purpose of RoomFxUnused, Vec3_CrossXZ, and the order of the song event numbers.
+
+### Findings for the notes
+
+* Every retail version, and the prototype, ships an unused ARM maths kit at about 0x08002144 (US): fill, copy,
+  integer sqrt, a table-based arctangent and divides, with an installer that copies it to IWRAM. Nothing calls it.
+  The game uses the BIOS for these instead.
+* A complete unused 2D/3D vector and matrix library sits next to `FixedSqrt` (US 0x080052B8).
+* Debug validators check whether Dixie's and Kiddy's state pointer is one of their known states (US 0x08061170).
+* An unused save-message box (an older and simpler save prompt) and a generic scrolling option-list menu are in all
+  versions (US 0x08079784-0x0807A814). JP and e3 have a different `Draw` function.
+* An unused room effect, `RoomFxUnused`, uses a BG2 wave or water wall and foam columns that chase a tobogganing Kong
+  along a map path [tentative]. It is in EU, JP and US. No matching code was found in the prototype.
+* The sound driver has an ADSR envelope with per-track overrides (controllers 0x14-0x17), mono mode (0x7E/0x7F), loop
+  controllers 0x66/0x67 and a section marker 0x68. The prototype has an older driver.
+* The driver keeps 33 "AUDIO ERROR" strings that nothing prints (US 0x080AFD0C).
+* There is an unused BgTileAnim set (4 x 9 tiles x 16 frames, US 0x080CBF70), unused in all versions.
+* Banana layouts were edited between versions. EU/JP changed Demolition Drainpipe and Surf's Up (-2 bananas). The
+  prototype differs in 7 rooms, including Rocket Rush with 10 more bananas in US.
+* The full libgcc fp-bit single and double set is linked in. Only `__adddf3`, `__floatsidf` and `__fixdfsi` are used
+  in retail.
+* gen_asm misdecodes 618 bytes of world-map tile graphics as code (0x080C01FA) because of a chance pointer match.
+
+## Small raw regions of the US code area (round 4)
+### Task 1: the 154 raw runs (14,484 bytes)
+
+#### Unreachable code: 137 runs, about 12,960 bytes
+These runs hold Thumb code with nothing pointing to it: no bl, no pointer and no table entry. The generator never decodes them. All new starts carry "unreferenced, missed by generator". Most have a twin at a nearby address in the e3 prototype (column `e3:` of the scan).
+- 48 runs start 2 bytes before the function, so their first 2 bytes are an alignment pad (`0000`).
+- Engine core: effects (3), text, time and resources (7), heap and angles (3), map data and placements (4), palettes (9), digit counter (2), looping sfx (5), sprites and anim banks (12), anim channels (4), text and dialogs (11), BG copy, and WaitScanlines.
+- Actors:
+  - An unused flying follower: Init/Update/Destroy plus a helper.
+  - Three unused critter groups: UnusedCritter (5 inits), UnusedPatroller and UnusedPathCritter.
+  - UnusedHiddenActor.
+  - An unused copy of the NpcBazaarBazooka callbacks (`NpcBazooka_*`).
+  - Barrel helpers, and UnusedToboggan extras (an in-zone init and a ride starter).
+  - Predicates for Knik-Knak, Knocka, Squirt and Belcha's Knik.
+  - KongLetter_SpawnCollected. For any character other than k/o/n/g it writes through a NULL pointer, which shows that nothing ever called it.
+- Player and partner:
+  - 15 state predicates, such as Player_IsTeamingUp and Partner_IsJumping.
+  - `Player_IsEnguardeSuperDashDup`, a duplicate of an existing predicate.
+  - The reset-to-idle trio for Dixie, Kiddy and the lead Kong.
+  - Line intersection, history step-back and Kiddy anim-speed helpers.
+- World map and frontend:
+  - Partner vehicle predicates, map node lookups and wall disablers for the boat and hovercraft.
+  - `*_GetCraft` for gyrocopter (class 62), hovercraft (61) and turbo ski (60), plus Gyrocopter_Damage.
+  - Hut helpers and menu no-wrap focus.
+  - Two groups of five empty `bx lr` stubs: just before MainMenu_Init and just before MusicPlayer_Init. The names are [tentative].
+- An unused tour sequence (080A3ED8-080A3FB0):
+  - It walks a list of 24 rooms (gUnusedTourRooms, all in 169-182, ended by -1).
+  - Then 13 {world-map room, map event} pairs (gUnusedTourMapEvents).
+  - It switches to game mode 5. All of it is [tentative].
+- Level and system:
+  - Motion speed-ratio helpers (6).
+  - Water-level helpers (3), HUD hiders (2), bonus-room helpers (3) and banana rect show/hide/flags (3).
+  - Snd_GetTempo / SetTempo / PauseMusic / ResumeMusic.
+  - The unused libgcc veneers CallViaR7 through CallViaLr (8).
+- Mixed ARM runs:
+  - 08015AC4: 12 bytes of pad, then RandomBelow_r_impl (Thumb, ARM umull, Thumb tail).
+  - 08015B24: the ARM body of FixedMul16 (reachable), then a new MulHigh32_Thumb `bx pc` veneer and the ARM MulHigh32 (unreferenced).
+  - 080161F2: 14 bytes of pad, then an unreferenced ARM OAM builder, the OBJ width and height tables (12 bytes each) and an ARM Oam_AddEntry.
+- 4 jump tables sit inside these unreferenced functions. Their targets are in the same run:
+  - 08001B68: 42 entries, in FormatFrameTime.
+  - 08018F14: 8 entries.
+  - 27 entries each: one in Dixie_ResetToIdleState (table at 08063E08) and one in Kiddy_ResetToIdleState. Both switch on the animal class at +0x358.
+
+#### Reachable code the generator does not follow: 8 runs, 718 bytes
+- 08000228 (40): ARM epilogue of IrqDispatcher, reached through the return address set by `add lr, pc, #0`. Proposed as the local `IrqDispatcher_L0228`.
+- 08015A62 (46): a 2-byte pad, then the ARM part (08015A64) and the Thumb return (08015A84) of Vec2_Length_impl.
+- 080AEB98 (348): the rest of SndArm_CalcChannelStep, from its SMULL on.
+- 080AEF54 (56): Snd_ProcessSongRequest after its IWRAM calls. The code reaches it with the `mov r0, pc; adds r0, #7; mov lr, r0; bx r0` return-address pattern.
+- 080DF422 (114): a 2-byte pad, then `__muldi3`, which is already in us.sym. It is called from undecoded soft-float code at 080DE2EC.
+- 080ADCCC (20): `SndArm_SkipFrameMusicChannels`. It and `SndArm_SkipFrameSfxChannels` (080ADCB4) are reached only through their IWRAM copies at 0x03002BEC and 0x03002BD4.
+- 08029914 (28): `KaosHead_StateAttach`. It is not unreferenced: KaosHead_Init stores it as a state routine (literal at 080297C4).
+
+#### Literal pools: 3 runs, 64 bytes
+- 080AED14 (32): the end of SndArm_CalcChannelStep's pool.
+- 080AF2F8 (16) and 080AF350 (16): literal pools of the sound wrapper functions just before them.
+
+#### Switch table missed by the generator: 1 run, 316 bytes
+- 080568A0: a 79-entry jump table inside Partner_Follow. Its entries point to only two distinct targets.
+
+#### Data: 5 runs, 428 bytes
+- 08000004 (188): the cartridge header (`gRomHeader`). Three words in the sound data happen to point into it; these are coincidences.
+- 08015954 (28): `gNibbleBitReverse`, the 16-byte table used by AdaptiveHuffman_ReadByte, followed by 12 bytes of zero pad.
+- 080AF67C (16): `gSongEventLengths`, the length of each song event by its low nibble. Used by Snd_SeekToSection.
+- 080C0310 (98) and 080C03E4 (98): 4bpp tile frames. See 080C01FA below.
+
+### Task 2: the 15 "unnamed" functions
+
+#### Corrections: 8 functions that are already named but have a comment starting with "data"
+gen_asm makes any symbol whose comment starts with `data` a data symbol, so the asm still prints `sub_XXXXXXXX` for them. I checked the code of each one, and the names fit. Only the comments need to change. They are not re-listed in the .sym because that would collide by name.
+- `0801CC58 ReturnBarrel_ReadPlacement`: "data: +0 fire delay ..." -> "reads the placement data: +0 fire delay ..."
+- `08021050 Barrel_ApplyGravity`: "data +4 vy ..." -> "uses data +4 vy ..."
+- `08036AB0 Partner_UpdateIceSlide`: "data +0x4C = ..." -> "sets data +0x4C = ..."
+- `08040DFC Player_SlowDownX`: "data +0x2C (vx) ..." -> "moves data +0x2C (vx) ...". The name occurs only once in us.sym, and EU (080413B4) and e3 use the same name, so there is no conflict.
+- `0804196C Dixie_EllieTryGrabBarrel`: "data +0x6C set ..." -> "when data +0x6C is set ..."
+- `080439FC Dixie_EnguardeSlowDownX` and `08043A20 Dixie_EnguardeSlowDownY`: "data +0x2C/+0x30 moves ..." -> "moves data +0x2C/+0x30 ..."
+- `0805C280 Player_UpdateJumpBuffer`: "data +0xB4 latched ..." -> "latches data +0xB4 ..."
+- A simple general fix: no non-data comment should start with the word "data". A lint check in gen_asm or a check script would catch these.
+
+#### Five 4-byte `bx lr` stubs (080AC550-080AC560)
+They sit just before Bananas_InitForRoom and are empty in the e3 prototype too. Each name comes from its call sites, and all are [tentative]:
+- `LevelHook_PreStreaming`: called by EnterLevel before Actors_UpdateStreaming.
+- `LevelHook_PlayerState`: called by PlayerKong_ResolveContacts with 0 or 1.
+- `LevelHook_Unused` (080AC558): no callers.
+- `LevelHook_EnemyHit(actor, kind)`: about 16 stomp/attack callers, including Enguarde_HandleAttackHits.
+- `LevelHook_PostEffects`: called between Effects_UpdateAll and Bananas_CreateDrawSprite.
+
+#### Three sound helpers
+The names follow what us.sym now knows about these RAM tables:
+- `080AF468 Snd_ClearTrackVibrato`: zeroes the depth word of the 16 eight-byte entries at 0x030012F0 (`gSndTrackVibrato`; +4 is the phase).
+- `080AF4E8 Snd_ResetTrackEnvOverrides`: sets 16 words at 0x030023F0 to -1 (`gSndTrackEnvOverride`).
+  - Song events 0x14-0x17 write its four bytes per track.
+  - A byte of 0x80 or more means "use the instrument's value".
+- `080AF554 Snd_ClearTrackMonoFlags`: zeroes 16 bytes at 0x030014B0 (`gSndTrackMono`). Called by Snd_Init.
+- Other RAM: `gSndTempo` 0x03003D2C, and `gSndMusicPaused` 0x030013E8 (1 = music tracks not mixed).
+
+### The three reported addresses
+- **080C01FA and 080C03D0: false code.**
+  - The "function" exists only because the word 0x080C01FB at 08DC0C98 looks like a Thumb pointer to a PUSH.
+  - All of `code_0C.s` (080C01FA-080C0464) is 4bpp tile frames of the BgTileAnim set at 080B9AE0, used by RoomFxWorldMap_Init and FunkyGame_InitBgTileAnims.
+  - 080C01FA is inside frame 9 of entry 5 (tile 45, 9 tiles per frame, 16 frames), 080C03D0 is inside frame 11, and frame 12 starts at 080C043C.
+  - The locals `Snd_SeekToSection_L01FA` / `_L03D0` in us.sym should be removed, and gen_asm needs a way to exclude that pointer (or the region) from function discovery.
+- **080DF510: real ARM code.** It is `b Lfsr33Step`, the ARM half of the `bx pc` veneer Lfsr33Step_FromThumb (080DF50C). The data begins at 080DF514:
+  - Three printf time formats (`gTimeFormatStrings`), used only by the unreferenced FormatFrameTime (08001B00).
+  - Powers of ten 10000/1000/100/10 at 080DF540.
+  - Frames per hour/minute/second at 080DF550 (216000/3600/60).
+  - A data symbol at 080DF514 stops the strings from being decoded as code. The local at 080DF510 could be marked `arm.`.
+
+### Counts
+- Runs classified: 154 runs, 14,484 bytes.
+  - 137 unreachable code.
+  - 8 reachable code that is not followed.
+  - 3 literal pools.
+  - 1 missed switch table.
+  - 5 data.
+- About 48 two-byte alignment pads, plus three longer pads: 12 bytes at 08015AC4, 14 at 080161F2 and 12 after the nibble table.
+- Jump tables: 1 standalone, plus 4 inside unreferenced functions.
+- .sym lines: 251 in total.
+  - 225 Thumb function starts: 217 from task 1 and 8 from task 2. 220 of them say "unreferenced, missed by generator".
+  - 5 ARM starts.
+  - 18 data symbols: 11 ROM and 7 RAM.
+  - 3 locals.
+  - 121 are marked [tentative].
+- Task 2: 8 corrections to existing comments, 8 new names, and 3 reported addresses explained.
+
+### Findings worth putting in the notes
+- **"data" at the start of a comment turns a function into a data symbol.** At least 8 named functions are affected.
+- **gen_asm emits ARM raw from the first SMULL/UMULL.** This affects FixedMul16, Vec2_Length_impl, RandomBelow_r_impl and SndArm_CalcChannelStep.
+- **gen_asm does not follow two code patterns:**
+  - code reached through a return address (`mov r0, pc; adds r0, #7; mov lr, r0; bx r0`, and `add lr, pc, #0` in IrqDispatcher);
+  - code reached through `ldr rX, =addr; bx rX`.
+- **A coincidental odd word in data that points at a PUSH creates a false function.** This happened at 080C01FA, in the middle of tile graphics.
+- **Unused content left in the US ROM:**
+  - a flying follower;
+  - three critter groups;
+  - a copy of the Bazaar/Bazooka NPC callbacks;
+  - a second Lakeside room-effect variant;
+  - an ARM sprite/OAM builder;
+  - a frame-count time formatter, with its format strings and tables at 080DF514;
+  - a 24-room tour plus a 13-step world-map event tour.
+- **Five empty level hooks (080AC550-080AC560)** are still called from the player and stomp code. They look like debug or hook points that were compiled out.
+- **The 79-entry jump table in Partner_Follow** has only two distinct targets.
+
+## Remaining actor classes and the stomp bounce (round 4)
+env TPL=<template class>) spawns never-placed classes from another class's placement entry; anims.py renders of the
+banks from the class table s32 field; placement coordinates; code reading. Emulator check of the player state through
+
+- 18 DkBarrel / 19 DkBarrelFixed: both DK barrels with the same art. Spawned 18 drops to the ground (StateSpawnFall,
+  carryable, DropItem type 12); 19 hangs where placed (its update has no motion) and breaks on touch. 19 is the common
+  one (55 rooms), 18 is in 15 rooms.
+- 29 BananaBunch (dropped bunch, DropItem type 2, bank 27), 30 BananaBunchCollected (pays out one flying banana every
+  10 frames from the spot), 31/346/348 Banana (single banana sprite, bank 26; 31 is the dropped one).
+  Classes 49/347 (already BananaBunch) are never drawn: their bunches must be in the background art; 29 is the sprite bunch.
+- 70 UnusedDkCoin: bank 107 is the DK Coin (big and small spin); class callbacks are three `bx lr` stubs (new symbols
+- 99 BazukaUp: emulator shows a Bazuka shooting upward with smoke; bank shared with 98.
+- 100/101/102 BazukaBarrel/BazukaTnt/BazukaKeg (projectiles from the Bazuka_Spawn* helpers).
+- 106 Bazza: bank 129 anim 0 is the green barracuda. Class 105 (currently "Bazza", emu) has no sprite of its own
+  (class record u32 = -1) and only spawns rows of 106 (Bazza_Init pre-fills, Bazza_StateSpawn keeps spawning): it is the
+  spawner. See Corrections.
+- 143 KocoRed (patrol variant of 142; removed if placed above the water level).
+- 167 Kuchuka: bank 146 = green barrel with a face, arms throwing; throws class 168 bombs.
+- 201 WaterSurface: shimmer strip (bank 416) placed every 192 px exactly at the room's water level (y 185 = the
+  WaterLevelTrigger value 0xB9) in Poisonous Pipeline; it draws behind (priority 0xFC) with the poison palette 0xCF.
+- 203 ArichShot, 208 NpcBenny, 229-231 Funky craft, 245 BelchaBarrel, 246 BelchaKnik, 316 StormySeasTrigger,
+  331 DojoKong, 332 DojoCritter: existing names confirmed (anim render or code), no change.
+- Kaos parts: 250 KaosJetFlame (vertical flame under Kaos, harmful), 251 KaosHead (bank 240, the dome head; Kaos body
+  is bank 237), 252 KaosGroundFlame (two mirrored horizontal flames spawned on the floor), 257 KaosChain (bank 288 chain).
+- 275 BirdCavePrison: bank 409 has the whole / cracked / shattered crystal block; BirdCave_RunPrisonBreak switches it to
+  anim 2 and then spawns the freed bird (282). It is not the bird.
+- 276-279 BirdCaveCrystal: blue, green, red, yellow crystals (banks 410-413), in input order Up, Right, Left, Down.
+- 317 Bleak (bank 229 snowman), 318/319 BleakSnowball (large / small snowball, banks 234/235).
+- 120 UnusedToboggan: spawned from a class-55 entry it shows the toboggan sled (bank 342); own full riding code
+  (wait rider, ride, zone ride, hop, jump, fall); not placed anywhere and no code spawns it.
+
+### Renames
+Order matters: rename class 105's Bazza_* to BazzaSpawner_* before BazzaFish_* -> Bazza_*.
+Numbered names (BananaBunch29_*, KocoRed142_Init) are what tools/actor_names.py produces once 29 and 143 share a
+base name with 49/347 and 142; BleakSnowball318_*/319_*, DkBarrel_*, Banana_*, BirdCaveCrystal_* etc. come out unchanged.
+- Bazza_Init -> BazzaSpawner_Init, 08022188
+- Bazza_Update -> BazzaSpawner_Update, 080222C8
+- Bazza_Destroy -> BazzaSpawner_Destroy, 080222D4
+- KocoRed_Init -> KocoRed142_Init, 0803266C
+- DkBarrel19_Init -> DkBarrelFixed_Init, 08020B48
+- DkBarrel19_Update -> DkBarrelFixed_Update, 08020C74
+- DkBarrel19_Destroy -> DkBarrelFixed_Destroy, 08020C90
+- DkBarrel19_CheckBreak -> DkBarrelFixed_CheckBreak, 08020CB8
+- Bazuka99_Init -> BazukaUp_Init, 08021260
+- Bazuka99_Update -> BazukaUp_Update, 080212B0
+- Bazuka99_Destroy -> BazukaUp_Destroy, 080212CC
+- Bazza_SpawnFish -> BazzaSpawner_SpawnFish, 080222D8
+- BazzaFish_Init -> Bazza_Init, 08022358 (after the 105 renames)
+- BazzaFish_Update -> Bazza_Update, 080223A8 (after the 105 renames)
+- BazzaFish_Destroy -> Bazza_Destroy, 080223E0 (after the 105 renames)
+- KaosFlame250_Init -> KaosJetFlame_Init, 080295F4
+- KaosFlame250_Update -> KaosJetFlame_Update, 0802965C
+- KaosFlame250_Destroy -> KaosJetFlame_Destroy, 08029664
+- KaosPart251_Init -> KaosHead_Init, 080296E4
+- KaosPart251_Update -> KaosHead_Update, 080297C8
+- KaosPart251_Destroy -> KaosHead_Destroy, 08029800
+- KaosFlame252_Init -> KaosGroundFlame_Init, 08029DC0
+- KaosFlame252_Update -> KaosGroundFlame_Update, 08029E5C
+- KaosFlame252_Destroy -> KaosGroundFlame_Destroy, 08029E90
+- BananaBunch_Init -> BananaBunch29_Init, 08032F38
+- BananaBunch_Update -> BananaBunch29_Update, 08032F98
+- BananaBunch_Destroy -> BananaBunch29_Destroy, 08033064
+- BananaBunch30_Init -> BananaBunchCollected_Init, 080330F4
+- BananaBunch30_Update -> BananaBunchCollected_Update, 08033148
+- BananaBunch30_Destroy -> BananaBunchCollected_Destroy, 080331E0
+- Dixie_StateBallJump -> Dixie_StateStompBounce, 0803D458
+- Player_IsFalling -> Player_IsStompBouncing, 080636AC
+- BirdCaveBird_Init -> BirdCavePrison_Init, 080992F4
+- BirdCaveBird_Update -> BirdCavePrison_Update, 08099328
+- BirdCaveBird_Destroy -> BirdCavePrison_Destroy, 0809932C
+- BananaBunch30_Spawn -> BananaBunchCollected_Spawn, 080ADA58
+- Decor201_Init -> WaterSurface_Init, 08075E18
+- Decor201_Update -> WaterSurface_Update, 08075E44
+- Decor201_Destroy -> WaterSurface_Destroy, 08075E54
+- KaosPart251_SpawnReward -> KaosHead_SpawnReward, 08029874
+- KaosPart251_IsRewardGone -> KaosHead_IsRewardGone, 080298F4
+- KaosPart251_StateRise -> KaosHead_StateRise, 08029930
+- KaosPart251_StateHover -> KaosHead_StateHover, 080299B8
+- KaosPart251_StateBombard -> KaosHead_StateBombard, 08029A74
+- KaosPart251_StateDefeated -> KaosHead_StateDefeated, 08029C44
+- KaosPart251_StateFinish -> KaosHead_StateFinish, 08029D98
+- Kaos_OpReleasePart251 -> Kaos_OpReleaseHead, 0802B248
+- Kaos_OpPart251Bombard -> Kaos_OpHeadBombard, 0802B2D0
+- Kaos_OpPart251Defeated -> Kaos_OpHeadDefeated, 0802B2F0
+- Kaos_OpRemovePart251 -> Kaos_OpRemoveHead, 0802B378
+- Sled120_InitCommon -> UnusedToboggan_InitCommon, 0803379C
+- Sled120_Init -> UnusedToboggan_Init, 08033898
+- Sled120_Update -> UnusedToboggan_Update, 080339A4
+- Sled120_Destroy -> UnusedToboggan_Destroy, 08033A88
+- Sled120_HandleHits -> UnusedToboggan_HandleHits, 08033AB0
+- Sled120_IsKongLanding -> UnusedToboggan_IsKongLanding, 08033B08
+- Sled120_SetMoved -> UnusedToboggan_SetMoved, 08033B2C
+- Sled120_AttachRiders -> UnusedToboggan_AttachRiders, 08033B38
+- Sled120_UpdateTimer -> UnusedToboggan_UpdateTimer, 08033C10
+- Sled120_MoveOnTerrain -> UnusedToboggan_MoveOnTerrain, 08033C3C
+- Sled120_IsAirborne -> UnusedToboggan_IsAirborne, 08033CB0
+- Sled120_TurnToward -> UnusedToboggan_TurnToward, 08033CF4
+- Sled120_SnapToGround -> UnusedToboggan_SnapToGround, 08033D18
+- Sled120_MoveOnGround -> UnusedToboggan_MoveOnGround, 08033D64
+- Sled120_CheckRiderJump -> UnusedToboggan_CheckRiderJump, 08033E0C
+- Sled120_LaunchRider -> UnusedToboggan_LaunchRider, 08033E4C
+- Sled120_StubA -> UnusedToboggan_StubA, 08033ED8
+- Sled120_StubB -> UnusedToboggan_StubB, 08033EDC
+- Sled120_StateWaitRider -> UnusedToboggan_StateWaitRider, 08033EE0
+- Sled120_StateWaitRiderInZone -> UnusedToboggan_StateWaitRiderInZone, 08033F5C
+- Sled120_StateRide -> UnusedToboggan_StateRide, 0803402C
+- Sled120_StateRideZone -> UnusedToboggan_StateRideZone, 0803410C
+- Sled120_StateFall -> UnusedToboggan_StateFall, 080341F4
+- Sled120_StateHop -> UnusedToboggan_StateHop, 08034328
+- Sled120_StateJump -> UnusedToboggan_StateJump, 08034414
+- Sled120_FlagRiderHit -> UnusedToboggan_FlagRiderHit, 08034550
+- Bazuka99_FireUp -> BazukaUp_Fire, 0802142C
+- Bazuka99_StateWait -> BazukaUp_StateWait, 08021644
+- Bazuka99_StateFire -> BazukaUp_StateFire, 080216A4
+- BazzaFish_CheckHit -> Bazza_CheckHit, 080223E4
+- Bazza_StateFirstDelay -> BazzaSpawner_StateFirstDelay, 08022470
+- Bazza_StateWait -> BazzaSpawner_StateWait, 080224B0
+- Bazza_StateSpawn -> BazzaSpawner_StateSpawn, 080224F0
+- BazzaFish_StateSwim -> Bazza_StateSwim, 0802259C
+- BazzaFish_StateDefeated -> Bazza_StateDefeated, 08022604
+- KaosFlame250_Follow -> KaosJetFlame_Follow, 08029680
+- Kaos_UpdateFlame252Pos -> Kaos_UpdateGroundFlamePos, 08029EA4
+- Kaos_OpRaisePart251 -> Kaos_OpRaiseHead, 0802B1EC
+- Kaos_OpLowerPart251 -> Kaos_OpLowerHead, 0802B21C
+- Kiddy_StateBallJump -> Kiddy_StateStompBounce, 0804ADBC
+- BirdCaveBird_SetAnim -> BirdCavePrison_SetAnim, 08099330
+
+### Corrections
+- Class 105: CLASSES says Bazza (emu), but the actor is invisible and only spawns class-106 fish. Propose
+  105 -> BazzaSpawner (like LemguinSpawner 148 / SwoopySpawner 159) and 106 -> Bazza. Renames listed above.
+- 0x0803D458 Dixie_StateBallJump / 0x0804ADBC Kiddy_StateBallJump / 0x080636AC Player_IsFalling: both names are
+  inexact; Player_IsFalling is the wrong one.
+  Emulator: Lakeside Limbo, spawned a Kobble next to Dixie and jumped straight up onto it while watching
+  gPlayerActor+0x5C: StateStand -> Dixie_StateJump -> (lands on Kobble's head, Kobble knocked away) -> 0x0803D459, Dixie
+  curled up and bouncing. A plain jump, a roll, a roll-jump and walking never enter it (Jump / Roll / Walk states).
+  Code: the only writer is PlayerKong_ResolveContacts in the stomp-result branch (scan flags at sp+1/+3/+6): if on the
+  toboggan -> Toboggan_EnterAirborne; if riding Ellie (+0x358 = 0x16) -> Dixie_StateEllieJump; if carrying the partner ->
+  StateTeamJump; else -> this state. The state sets vy -0x560, plays the ball animation, records action 0x12, keeps the
+  attack hitbox (gPlayerClass47Actor group 4) and allows a buffered roll; lands to StateStand.
+  So it is the bounce after stomping an enemy. Proposed: Dixie_StateStompBounce, Kiddy_StateStompBounce,
+  Player_IsStompBouncing (its callers are the sensor scan / landing code, which treats the bounce like an airborne attack).
+  The round-1 note "seen in the air after a hop" was this bounce.
+
+### Not identified (left out of .classes)
+- 35 Barrel35: rotating barrel cannon that moves inside a box from its placement and shows a "G" glyph / digit 1-5
+  countdown overlay (banks 0x37/0x43); no placement in any parsed room, though Dixie/Kiddy have InBarrel35 states.
+  A timed barrel of some kind; no in-game name proven.
+- 240 Dummy240: no art, never placed, only sets "not drawn"; nothing spawns it.
+- 264 KRoolKegDropper: green sparkle (bank 261) that K. Roolenstein's cannon spawns at (0xC0, 0x2D); when hit (code 0xE)
+  it drops a KRoolKeg (265) from the top. Existing description is fine; real-game appearance not seen.
+- 312 KastleKaosSwirl (green swirl, bank 0x103), 365 (bank 432: grey cloud), 368 (bank 435: yellow blob): never placed,
+  no spawner found; map-overlay-like art, no proof of use.
+- 313 KnautilusArenaBar (yellow bar with a gap that jitters +-8 px), 314/315 KnautilusArenaDeco (machinery panel, dark
+  floor strip): placed at y 0-9 in Knautilus, above the visible area at the start of the fight; purpose not seen.
+- 357 Decor357: looping metal bar with end caps (bank 292), one per level in Fire-Ball Frenzy / Blazing Bazukas /
+  Krack Shot Kroc; when spawned it shows on the floor; could not reach the real placement (teleport by poking x/y did
+  not stick) so no name.
+
+### [tentative] review (classes checked)
+- Confirmed: Kuchuka_Init (anim), BazzaFish_* (it is the Bazza fish; see Corrections), Bleak_* / BleakSnowball318/319_*
+  (anim), BelchaBarrel_* / BelchaKnik_* (anim), ArichShot_* (bank 224 shot; code bounces it), KaosChain_* (anim),
+  DkBarrel19_* (emu: fixed DK barrel), BananaBunch30_* (code: payout of a collected bunch), StormySeasTrigger_* (code),
+  KastleKaosSpark_Init (bank 0x101 renders as blue electric arcs), Arich (202, now 'dist'): bank 225 renders as the spider
+  head and legs, so 'anim' also applies.
+- Corrected: BirdCaveBird_* is the crystal prison (BirdCavePrison), not the bird; Sled120 is an unused toboggan;
+  KaosFlame250/252 split into jet flame / ground flame.
+- Not checked: RoomFxSnow_Init, RoomFxUnderwater_Init, TimerDisplay/HUD/frontend tentatives (not actor classes).
+
+### Findings for the notes
+- The class table's s32 field (offset 4) is the class's default animation bank; -1 (0xFFFF) for invisible classes.
+- Placement entry: byte 0 flags, u16 class at +2, s16 x/y at +4/+6 (world px); class-specific fields follow.
+- Unused content: class 70 (DK Coin object with empty callbacks), class 120 (second, complete toboggan implementation
+  with the same sled art), class 35 (countdown barrel cannon, never placed), classes 240/312/365/368 never placed.
+- Stomping an enemy puts the Kong into a dedicated bounce state (0x0803D458 / 0x0804ADBC), separate from the jump state;
+  team-up and Ellie have their own bounce targets.
+
+### Counts
+  106, 120, 143, 167, 201, 203, 208, 229, 230, 231, 245, 246, 250, 251, 252, 257, 275-279, 316, 317, 318, 319, 331, 332,
+  346, 348). Left unidentified: 10 (35, 240, 264, 312, 313, 314, 315, 357, 365, 368).
+
+## Prototype code 0x08000000-0x0805FFFF compared with retail (round 4)
+Method: for each unnamed e3 function, the named neighbours give the US range. Each candidate was ranked by
+normalised instruction similarity and then checked by hand: class-table slot, callers, constants. Class numbers
+
+### Counts
+
+* Unnamed at start: 150.
+* Named: 145 (127 US counterparts, 18 prototype-only: 2 boot/sound helpers, 2 link-cable entry points,
+  13 unused-critter class callbacks, 1 Arich shot ceiling bounce, 1 Kroctopus bomb fuse state; the
+  three `*_Destroy` stubs of the unused critters are counted under generator-missed).
+* Fake starts proposed as `local.`: 5 (`08038122`, `0803A6CC`, `0803A720` inside the two big PlayerKong
+  routines; `080562E6`, `0805739E` inside Partner_Follow).
+* Still unknown: 0.
+* Extra: 10 generator-missed stubs (class `Destroy`/`Update` callbacks confirmed from the e3 class table) and
+  3 RAM globals of the link library.
+
+### Corrections (existing e3.sym names that are wrong)
+
+The e3 names came from fingerprint porting. Functions that differ only in a constant (for example a palette id)
+got swapped. Evidence: diffs against US and the e3 class table at 0x08730BE4.
+
+| e3 addr | current name | proposed | evidence |
+|---|---|---|---|
+| 0801C1AC | ExtraLifeBalloonBlue_Init | ExtraLifeBalloonGreen_Init | class 5/8 init. Identical to US Green except the palette (0x1F vs 0x20; prototype palette ids are one lower) |
+| 0801C23C | ExtraLifeBalloonRed_Init | ExtraLifeBalloonBlue_Init | class 6/9 init. Identical to US Blue except the palette (0x1E vs 0x1F). The real Red (class 4/7) is 0801C11C |
+| 0801E1DC | ReturnBarrel_BreakStub | ReturnBarrel_UnusedStub (prototype only) | the stub ReturnBarrel_Update calls is 0801E1BC. 0801E1DC is a second `bx lr`, reached only from two unreferenced wrappers at 0801E1C0 (arg 1) and 0801E1CC (arg -1) |
+| 080291C0 | MapBananaQueen_Destroy | remove (or local `SpikedRoller_Destroy_L91C0`) | it is the `pop {r0}; bx r0` epilogue of SpikedRoller_Destroy (080291B8), not a function |
+| 080291C4 | MapBananaBird_Init | BelchaFloorPlank_Init | class 249 init (US 248). Same code as US BelchaFloorPlank_Init (bank 0x125 vs 0x11E) |
+| 0802F4A8 | KRoolCannon_StartAim + KRoolCannon_StartSparks | keep only KRoolCannon_StartAim | it sets StateAim. The real StartSparks is 0802F4BC |
+| 08035534 | BonusCoin_Spawn | Cog_Spawn | spawns class 68 = Cog in the prototype. BonusCoin_Spawn (class 65) is 08034F00 |
+| 080439AC | Dixie_EnguardeAccelY | Dixie_EnguardeSlowDownX | moves +0x2C toward 0 by 0x0F (US 080439FC) |
+| 080439D0 | Dixie_EnguardeSlowDownX | Dixie_EnguardeSlowDownY | same on +0x30 (US 08043A20) |
+| 08044110 | Dixie_EnguardeSlowDownY | Dixie_EnguardeAccelX | x accel on +0x2C, max 0x180 (US 080441B4) |
+| 08044190 | Dixie_EnguardeAccelX | Dixie_EnguardeAccelY | 6-line diff against US AccelY |
+| 08050D88 | Kiddy_EnguardeAccelX | Kiddy_EnguardeAccelY | same as US Kiddy_EnguardeAccelY. AccelX is 08050D08 |
+| 0805EC28 | DixiePartner_StateReturnToLead + KiddyPartner_StateReturnToLead | keep only KiddyPartner_StateReturnToLead | it sits after DixiePartner_ThrownAccelX, as US Kiddy's does. Dixie's is 0805AD78 |
+| 08056F44 | Partner_Follow_L7884 | Partner_Follow_L6F44 | name was copied from US and does not match the e3 address |
+
+Six of my names depend on these corrections (their comments say so): 0801C11C, 0801E1BC, 0802F4BC, 08034F00,
+08050D08, 0805AD78.
+
+### Prototype differences
+
+#### Things retail does not have
+* **Build-date screen** (`BuildDateScreen`, 080002C0). GameMain calls it before GameLoop. If A+SELECT+L are
+  held at power-on, it shows the game title, the build date and time (May 6 2005, 15:23) and waits for a key.
+  Retail GameMain goes straight to GameLoop. The prototype GameMain also clears gLanguage explicitly.
+* **Link-cable (multi-player SIO) library.** Retail has no SIO register access at all. The prototype has a Rare
+  link library:
+  * state block pointer `gLink` 0x03001268, with the magic 0xC0DEF00D written by its init;
+  * up to 4 players (indices & 3) and 8-entry ring buffers of 0x14-byte packets;
+  * timer 3 (reload 0xA4FB, IRQ) starts each multi-player transfer: SIOMLT_SEND 0xF001, then SIOCNT start.
+  
+  `IrqVBlank` calls `Link_VBlankUpdate` while byte 0x030002F8 is set and stores the returned status in 0x03000390.
+  The level loop calls `Link_ReleaseFrame` every frame while linked, and the pause code reads the status. Most of the
+  library is still raw bytes: 0x08015B38 (0x4CC bytes after HDma_Start), 0x08016314 and 0x080163F4
+  (0x100C bytes, with 47 pointers into it from the run after HDma_Start). Only the two entry points above are reached by `bl`.
+  I found no code that sets 0x030002F8, so the mode looks unreachable in this build [tentative].
+* **Eight more actor classes (237-244).** They are the "UnusedCritter / UnusedPatroller / UnusedPathCritter" code that retail
+  keeps without class entries. In the prototype they have class records (alloc 236/160/204 bytes, anim field 0),
+  but no room places them either:
+  * classes 237-241: shared init (motion from placement, Mover), one walk state each (B, D, E, C, A);
+  * classes 242/243: patrollers (states A/B);
+  * class 244: path follower (PathFollower + sine offset).
+  
+  Their Update/Destroy are tiny (commit state / Mover_Move / `bx lr`).
+* **Arich's shot bounces off ceilings** (contact 8, `ArichShot_BounceCeiling`). Retail tests only the walls and the floor.
+* **Kroctopus bombs do not fall.** Prototype class 294 (US 296) Init plays sfx 0x5C, spawns effect 0x1F 16 px
+  above and enters `KroctopusBomb_StateFuse`: the fuse +0xC0 (set by Kroctopus_DropBomb) counts down, the bomb blinks
+  in its last 60 frames, then explodes. Retail loads bank 0x113, falls and bounces (StateFall) with a fuse loop sfx
+  0x66 (released in Destroy). Prototype Destroy is empty.
+* `GetPlayerDistanceVolume` (08009934): positional volume measured from the lead Kong. Buzz and BelchaBarrel use it.
+  Retail uses GetPositionalVolume (from the screen centre) for both.
+* Two unreferenced wrappers around an empty stub after ReturnBarrel_Destroy (0801E1C0/0801E1CC, see Corrections).
+
+#### Things the prototype lacks or does differently
+* **Stampede Sprint music.** Dixie/Kiddy_StateEllieStampedeStart neither play Ellie's trumpet (sfx 0xBC) nor request
+  song 0x1A with the music volume when Ellie lands. Retail starts the chase theme from this state. This matches the
+  reported "Chase theme starts immediately" (the prototype level record uses song 27 from the start).
+* **K. Rool Knautilus ending.** KRoolenstein_OpDefeatKnautilus always ends in GameMode_GoToRoom(203, Banana Queen)
+  after the iris wipe. Retail first sets game flag 0x69, then picks room 203, 190 (Wrinkly Kong) or 237/238
+  (HEROPAGE 2/3) from game flags, Banana Birds and a random choice. It also clears HDMA, sets a FlushHook and calls
+  Level_SetClearedByLeadKong.
+* KaosPart251_StateDefeated sets no game flag (retail 0x68). KRoolenstein_OpDefeatKastle stops sfx handle +0x1C8
+  instead of loop sfx 0x9E and does not call Level_SetClearedByLeadKong. KRoolenstein_Destroy does not stop 0x9E.
+* KRoolenstein_WalkPlayerTo has no argument: it always walks the Kong to x 158-162 px. Retail passes the target x
+  and also makes the Kong face right.
+* KRoolFireball: bank 0xA1, it rises with a growing scale and sfx 0x7D, then bounces at half speed on the floor
+  (sfx 0x7F). Retail's fireball falls and explodes into an effect.
+* KRoolSpark_StateShock plays no sfx 0xB4. KRoolFx_VBlank has no IrisWipe_IsActive guard. KRoolPlatform and
+  Kaos register no collision node. Kaos_OpBreakApart does not unregister one.
+* Kroctopus_StateDefeated does not destroy the three tentacles.
+* Barbos_Init does not spawn retail's two companion actors (classes 0x111 and 0x89).
+* **Knocked-away enemies fall more slowly.** The max fall speed passed to Motion_SetAccel is 0x400; retail uses 0x600.
+  Seen in Bazuka, BazzaFish, MissileShell, BelchaKnik, BleakSnowball, Bristles, FuseFlame, Squirt and BonusCoin_Spawn.
+  Kaos_OpHitBounce's target y speed is -0x400 (retail -0x600).
+* Arich's spit shots start 8 px higher (retail adds 0x800 to y).
+* Toboggan:
+  * one ground probe while riding (retail adds probes at x+8 and x-16 px), and no landing/crash sfx 0x6B;
+  * StateIdleInZone has no fallback to StateIdle;
+  * LeaveZone releases no slide sfx.
+* SteelBarrel:
+  * StateKnockedAway pushes the barrel horizontally with minus the Kong's x speed (retail: up, vy -0x300);
+  * HandleHits has fewer hit effects and no sfx 0x3E.
+  * Barrel20/Steel/Tnt float states call Solid_Init again on entry.
+* NoAnimalSign_Update lacks the 8 px x-distance check, the sprite-layer tweak for rooms 0xF/0x11 and the room 0x29
+  special case. EllieCrate_Init lacks retail's extra removal in room 233 (BR3 Stampede Sprint) when the Kong
+  rides animal class 0x1A. DkBarrel19 has no sensor (retail group 0x69).
+* Player:
+  * Dixie/Kiddy_StateHiddenInObject lack the life-lost-while-hidden path (data +0x1B1, ExtraLife_Queue,
+    Level_ExitAfterDeath);
+  * CheckpointStart lacks the Room_TestFlag80 branch;
+  * EnguardeAttack does not call Player_EnguardeStayInWater;
+  * EllieJump lacks sfx 0x76 / Sfx_Stop(0xBE);
+  * Partner StateSwim only matches the swim animation (retail also removes solid type 3);
+  * the thrown/return partner states lack several sfx (0x53, 0x57, 0x5C).
+* LevelFlagpole_UpdateFlag colours the flag by the status of the current room (gBackground +6). Retail uses a room
+  id stored at actor +0x78.
+* BreakableWall_Update never calls BreakableWall_SpawnDebris.
+
+#### Constant shifts (not behaviour)
+* Object palette ids are one lower around the balloons and flagpole (0x1D-0x1F, 0x34-0x36). Kaos flash palettes are
+  0xDA/0xDB (retail 0xE1/0xE2).
+* Anim banks: Banana Bird 0x18F (US 0x18A), Squirt 0xF0-0xF3 (US 0xE6-0xE9), Kroctopus eye 0x119 (US 0x112),
+  BelchaFloorPlank 0x125 (US 0x11E), DkBarrel19 0x2A (US 0x2B).
+* Collision groups near 0x40-0x6A are one lower than retail (Toboggan 0x42/0x43, ElectricOrb 0x40/0x41,
+  BananaBird sensor 0x68/0x6A, KroctopusBomb 0x6A/0x6C).
+* gPlayerData fields from about +0x330 up sit 0x18 lower. Example: ridden animal at +0x338/+0x340 (retail +0x350/+0x358).
+* Prototype class numbers (from the e3 class table):
+
+  | class | prototype | US |
+  |---|---|---|
+  | Bonus Coin | 65 | 68 |
+  | Cog | 68 | 71 |
+  | Bristles | 71-73 | 74-76 |
+  | Belcha | 245 | 244 |
+  | Banana Bird | 280 | 282 |
+  | Kaos | 250 | 249 |
+  | Kroctopus | 292-294 | 294-296 |
+  | Kastle Kaos arch/bars | 299/300 | 303/304 |
+  | Squirt | 315-317 | 323-325 |
+
+### Findings worth putting in the notes
+* The prototype contains a link-cable multi-player library (VBlank-driven, timer 3, magic 0xC0DEF00D) that retail
+  dropped completely. Its enable flag is never set by the code seen [tentative].
+* Hidden build-date screen: hold A+SELECT+L at boot.
+* Prototype classes 237-244 are the retail "UnusedCritter/Patroller/PathCritter" code, still in the class table. No
+  room places them.
+* Kroctopus's bombs in the prototype appear in place with a blinking fuse and do not fall.
+* The Stampede Sprint chase music is started by Ellie's start state only in retail.
+* After K. Rool's Knautilus defeat, the prototype always goes to the Banana Queen. Retail added the
+  ending branches (Wrinkly / HEROPAGE rooms) and game flag 0x69 there. Kaos part 251's flag 0x68 is also
+  retail-only.
+* Retail raised the max fall speed of knocked-away enemies from 0x400 to 0x600.
+
+## Prototype code 0x08060000-0x0809FFFF compared with retail (round 4)
+Method: a fuzzy matcher (masked Thumb token streams, named BL targets and literal-pool names, US candidates taken
+between named anchors), then a positional alignment of each e3 block with the US block and a diff of every pair.
+Class callbacks were checked against both gActorClasses tables (e3 0x08730BE4, US 0x086F45D4) and the frontend screen
+
+### Class and screen numbering (this range)
+
+* e3 class = US class minus: 1 for the map Kong/partner/vehicles (e3 56-61 = US 57-62), 3 for KremwoodMapLog onwards
+  (e3 63 = US 66), 3 for Krimp (e3 69/70 = US 72/73), 4-5 for the 117-160 block (e3 139/140 = US 144/145 Gleamin'
+  Bream, e3 144 = US 149 Lemguin, e3 146/148 = US 151/153 Kuff 'n' Klout), 5-6 for e3 158-170 (e3 160 = US 165/166
+  Karbine fireball, e3 170 = US 176), 7 for the NPC and Funky classes (e3 204 = US 211, e3 222-233 = US 229-240),
+  2-8 for the 284-320 end-game block (e3 296 = US 300 egg, e3 302/303 = US 306/307), 8 from e3 320 on.
+* Frontend screens: e3 = US - 1 for screens 1-15 (no warning screen). The e3 table has no SaveResult screen: e3 screens
+  41/44/47 reuse GameOverSave where US 43/46/49 use SaveResult.
+
+### Prototype differences
+
+Actors
+* Koin_StateDefeated (0x08068018) does not unregister the Koin's solid (+0xB0); retail calls Solid_Unregister there.
+  A knocked-out Koin keeps a live solid. Likely link to the reported Konveyor Rope Klash crash when a defeated Koin
+  touches the Kongs [tentative link; the missing call is fact].
+* All the "knocked out, falls" states (Kobble, Koin, Koindozer, KocoGreen, Krimp, Kuff 'n' Klout, Lemguin, Lurchin,
+  Re-Koil, Skidda, Sneek, Swoopy 160, Buzz, EndSeqEgg fall) call Motion_SetAccel(0x28, 0x400); retail uses 0x600.
+* Gleamin' Bream: hits do not call RoomFxFloodlitFish_Brighten and Init does not store the per-placement light time
+  (+0xDC); the collision node (group 0x54) is registered once in InitCommon, retail re-registers group 0x55 every frame
+  in StateIdle/StatePatrol. RoomFxFloodlitFish_Init (0x080824E8) keeps an 8-byte state, sets a fixed blend (BLDALPHA
+  0x1F0F) and puts the BG palettes at full brightness; retail keeps a light level and darkens the room. This fits the
+  report that the Floodlit Fish breams are always lit (the room is simply never dark).
+* Only one green-banana class (e3 117; US 121/122) and one Karbine fireball class (e3 160; US 165/166, so the
+  prototype has one Karbine_SpawnFireball and no per-class burst branch).
+* Kuchuka_Update is only Actor_CommitState (no stale held-bomb link check); alloc size 188 (US 212).
+* Krimp_Update has no Actor_UpdatePlane / Actor_ClampToPlaneMarker (no plane switching).
+* Knocka: drop speed 0x80 (US 0xC0), no Knocka_StateFallAway state at all.
+* Klasp_StateExplode does not stop a looping sfx before exploding.
+* Lemguin_StateSlide lacks the retail +0x118 counter that adds X deceleration 0x18 and node group 0x57.
+* Platform_StateReturn does not zero the velocity on arrival.
+* BarrelSpawner multi mode: when the list is full the prototype simply stops spawning and blinks the spawner itself;
+  retail blinks out the oldest barrel (BarrelSpawner_FindOldest, Barrel_StartBlinkOut) and keeps spawning.
+* DropBarrel_Init registers no harmful collision node (retail registers group 0x3F).
+* Ripsaw_Update differs a lot (no background check, different chip speeds); chips use effect 0x81 (US 0x77).
+* Knautilus_StateSurface has no surfacing sfx (retail 0xC5 on world maps).
+
+World map
+* Vehicle classes: e3 58 boat, 59 turbo ski, 60 hovercraft, 61 gyrocopter (US 59-62). No IsDriving predicate exists
+  for any vehicle, no MapGyrocopter_PlaceFlying / MapGyrocopter_IsFlying, no MapCableCar_IsPath1Or2 (and no cable-car
+  pylon classes).
+* MapBoat_Spawn (and the other Spawn functions) place the craft at whole-pixel positions; retail copies the saved
+  24.8 position back after Actor_Spawn.
+* WorldMapKong_Update has no zone-19 check; WorldMapKong_UpdateLayer has no IsRoaming test; no
+  WorldMapKong_IsControllable / WorldMapKong_AtCableCarStop; WorldMapKong_PlaceRoaming does not re-init the mover.
+* MapRock_StateGone only hides the rock (retail also marks the placement done and destroys it).
+* WorldMap_EnableVolcanoWalls also opens all paths of node 0x2E.
+* K. Rool escape (event 6): the hovercraft update stores PathFollower_Step's result at +0xF8; the event polls it
+  (MapKRoolHovercraft_IsPathDone) and WorldMapEvent_EndKRoolEscape jumps straight to game mode 11 room 0xE3 without an
+  iris wipe. Retail ends the event from the hovercraft (IrisWipe, MapKRoolHovercraft_StateExit).
+* No MapBananaBird class (US 308), no Banana Bird flight event; no "The End" sign (US 299) and no ski boat (US 298)
+  classes in the end sequence; the egg has no SpawnNextBoat.
+* MapBananaQueen_Update has no flap sfx; BananaQueenBarrier shake and shatter have no sfx.
+* Retail has an unreferenced room effect (code 0x08086C70-0x080870F8, RoomFxUnused_DrawBubbles); the prototype has
+  nothing between RoomFxSunkenSpruce_DrawBubbles and MapRockPile_Init, so it was added after this build.
+
+Frontend / modes
+* Cheat_IsValid is a stub returning 0 and Cheat_Enter an empty stub (0x08076BE4/0x08076BE8), confirming no cheats.
+* All-Time Greats (mode 13) has no ranking code (no InsertCurrent/CreateSprites/PlaceSprites): iris in, wait, iris
+  out, then room 0x99 (Main World Map).
+* End Sequence (mode 11): EndSequence_Update only opens the iris; there is no A/START exit, no flag 0x4F and no jump to
+  rooms 237/238 [code; whether anything else ends the sequence was not checked]. EndSeqEgg has no landing sfx and does
+  not start the room music.
+* Hut Banana Queen: fixed texts only; retail adds the Banana Bird count text (BananaBirds_Count, SPrintf,
+  String_ReplaceToken) and a cleared-level branch. Brash (e3 204 = US 211) has no beaten state, only a ping-pong anim.
+* HutFunky has no Draw routine and a much smaller Init.
+
+Funky's challenges (mode 6)
+* 5 Funky records (gGameState+0x1C8..0x1D8, names inside gGameState); retail 4 records (+0x1CC) with names at
+  0x03000600. A second 5-word block at gGameState+0x1DC is reset by GameState_InitNewFile (FunkyFileRecords_Clear).
+* FunkyRecord_IsBetter returns 1 only when no record is stored yet: the name entry appears only the first time a
+  challenge is completed.
+* FunkyHovercraft/FunkyGyrocopter/FunkyTurboSki have no state machines: their update callbacks drive directly.
+  FunkyTurboSki_GetPlace always returns 0 (no race placing); laps come from FunkyTurboSki_CrossedFinishLine +
+  FunkyTurboSki_AddLap (retail: FunkyTurboSki_UpdateRace with checkpoints, place and lap sfx 0x87).
+* FunkyMine_StateDisarmed: no sfx and no FunkyGame_AddDisarmed (disarmed count never increases).
+* MapTurboSki_GetCraft (0x08090A0C) is unreferenced in both versions (US copy at 0x08094F58, inside raw data).
+
+Player
+* Player_IsLanding lists no team hard-fall states. The prototype has no Player_IsInBarrel28 predicate.
+
+### Corrections (existing e3 symbols)
+
+Wrong names (proposed names in the sym file depend on these being fixed first):
+* 0x08061958 Player_IsEnteringRoom -> Player_IsInLevelEnd (checks Dixie/Kiddy_StateLevelEnd).
+* 0x08061984 Player_IsHanging -> Player_IsEnteringRoom (StateRoomEntry).
+* 0x080619B0 Player_IsClimbing -> Player_IsHanging (StateHang).
+* 0x08061A90 Player_IsSwappingKongs -> Player_IsTaggingInSwim (StateTagInSwim).
+* 0x0806706C Knocka_Reveal -> Knocka_RegisterCarrySensor (same code as the US one).
+* 0x08085C0C WorldMapKong_IsRoaming -> WorldMapPartner_IsRoaming (class 57 = partner, partner states).
+* World-map vehicles (e3 code order: boat 0x08084018, gyrocopter 0x0808644C, hovercraft 0x08086B28, turbo ski
+  0x080872B8; the Spawn functions spawn classes 58/61/60/59):
+  * 0x080844F8 MapBoat_IsDriving -> MapBoat_Find (FindActorByClass(58)).
+  * 0x08086998 MapHovercraft_Find -> MapGyrocopter_Find.
+  * 0x080869AC: drop MapHovercraft_Board (keep MapGyrocopter_Board); 0x080869D4: drop MapHovercraft_StartDriving
+    (keep MapGyrocopter_StartFlying).
+  * 0x08087030 MapTurboSki_Find -> MapHovercraft_Find; 0x08087044 MapTurboSki_Board -> MapHovercraft_Board;
+    0x0808706C MapTurboSki_StartDriving -> MapHovercraft_StartDriving.
+  * 0x08087510 MapBoat_Update -> MapTurboSki_Update; 0x080875A0 MapBoat_Destroy -> MapTurboSki_Destroy;
+    0x08087694 MapBoat_UpdateSprites -> MapTurboSki_UpdateSprites; 0x080877B8 MapBoat_Find -> MapTurboSki_Find;
+    0x080877CC MapBoat_Board -> MapTurboSki_Board; 0x080877F4 MapBoat_StartDriving -> MapTurboSki_StartDriving;
+    0x0808784C MapBoat_StateWaitPartner -> MapTurboSki_StateWaitPartner; 0x08087880 MapBoat_StateDrive ->
+    MapTurboSki_StateDrive.
+  * 0x0808ED38 MapHovercraft_Destroy + MapTurboSki_Destroy -> FunkyTurboSki_Destroy (e3 class 224 destroy).
+* Frontend inits (from the screen table): 0x080764D0 ExtrasMenu_Init -> MainMenu_Init; 0x08075D28 TextEntry_Init ->
+  PlayerModeMenu_Init; 0x08076A04 OptionsMenu_Init -> TextEntry_Init; 0x0807A404 CopyResult_Init ->
+  CopySlotSelect_Init.
+* 0x0808E142 FunkyBoat_Init and 0x0808E61E FunkyGyrocopter_Init sit on 2 bytes of padding after the SpawnById
+  functions; the real inits are 0x0808E144 / 0x0808E620 (remove the old symbols).
+* Credits/modes: 0x080954E4 EnterAllTimeGreats -> EnterGameMode11 (GameLoop case 11; case 13 is 0x08095300);
+  0x080950B8 drop AllTimeGreats_FlushVideo (keep Credits_FlushVideo); 0x080950E4 drop AllTimeGreats_Update and
+  EndSequence_Update (keep Credits_Update).
+* Outside my range, noticed: 0x080291C0 MapBananaQueen_Destroy and 0x080291C4 MapBananaBird_Init are wrong (0x080291C4
+  is e3 class 249 init, next to BelchaFloorPlank_Update/Destroy; the prototype has no Banana Bird class; e3 class 303's
+  destroy is 0x08095FC8).
+* Optional: 0x08095DE4 MapKRoolHovercraft_StateFlee is the class update callback in e3 (it runs the path directly).
+* Many e3 comments still give US class/screen numbers.
+
+### Fake function starts
+
+None in this range: every listed start is a real function. Instead 16 class callbacks that the generator missed were
+added (bx lr stubs and the MapRockPile/MapSwingHut/MapCannon inits), each marked "missed by generator".
+
+### Counts
+
+* Unnamed at start: 177. Named: 177 (all). Extra: 16 generator-missed class callbacks + 1 data symbol
+  (gAllTimeGreats 0x03001314). Total 194 lines.
+* Prototype-only names (no US counterpart): Karbine_SpawnFireball, WorldMapEvent_EndKRoolEscape,
+  MapKRoolHovercraft_IsPathDone, FunkyFileRecords_Clear [tentative], FunkyTurboSki_CrossedFinishLine,
+  FunkyTurboSki_AddLap, MapTurboSki_GetCraft (counterpart exists in US but is unnamed there).
+* Fake starts: 0. Still unknown: 0.
+* 28 proposed names collide with current (wrong) e3 symbols; apply the Corrections above first.
+
+## Prototype code 0x080A0000+ compared with retail (round 4)
+counterpart was used when one exists.
+
+### What the 0x080Dxxxx cluster is
+
+Three libraries that the prototype links in and retail drops. The only path into them from game code is the sound
+driver's error reporter:
+
+1. **Nintendo's AGBPrint debug-print library** (0x080D74DC-0x080D7963). It is compiled without optimisation
+   (frame pointer r7). It writes to the IS-AGB debugger's log buffer at 0x09FDxxxx, using the struct 0x09FE20F8, the
+   protect register 0x09FE2FFE and the flush routine 0x09FE209D. It contains AGBPrintInit, AGBPutcInternal, AGBPutc,
+   AGBPrint, AGBPrintf, AGBPrintTransferDataInternal, AGBPrintFlush1Block, AGBPrintFlush and AGBAssert.
+   AGBPrintInit and AGBAssert are never called. This prototype's AGBPrintInit first writes a test pattern to
+   0x09FD0000, reads it back, and restores the old contents.
+2. **newlib stdio/stdlib with floating-point printf** (0x080D952C-0x080DCEFC). It contains vsprintf, vfprintf,
+   _vfprintf_r (with cvt/exponent), _dtoa_r and the whole mprec.c (Balloc...mprec_log10), the FILE machinery
+   (__sinit, __sfp, fflush, _fwalk, __sfvwrite, __smakebuf, __swsetup, __sread/__swrite/__sseek/__sclose), the malloc
+   family (_malloc_r, _free_r, _malloc_trim_r, malloc_extend_top, _calloc_r, __malloc_lock/unlock), locale stubs,
+   _mbtowc_r, isinf/isnan, memchr/memmove/memset/strcmp/strlen and the `_r` syscall wrappers.
+3. **ARM libgloss semihosting syscalls** (0x080DCF40-0x080DD4E7). They use `swi 0xAB` and include
+   initialise_monitor_handles (opens ":tt"), _read/_write/_lseek/_open/_close, _sbrk (heap from 0x03004418 up to sp,
+   with a "Heap and stack collision" message), _fstat, _gettimeofday, _times, abort and isatty. After them come the
+   **libgcc integer division routines** (__divsi3, __modsi3, __udivsi3, __umodsi3, __div0).
+
+The libgcc **fp-bit soft-float** block (0x080D7D28-0x080D94CB) is in retail too, byte for byte except for
+relocations (compared with US 0x080DDCCC-0x080DF4AB). Retail just doesn't call most of it. It contains the double
+routines (__pack_d, __unpack_d, _fpadd_parts, __adddf3, __subdf3, __muldf3, __divdf3, compare family, __floatsidf,
+__fixdfsi, __negdf2, __make_dp, __truncdfsf2) and a complete single-precision copy (__pack_f ... __extendsfdf2).
+Only the double add, int to double and double to int routines are used by game code (RocketRushRocket thrust).
+The rest serve the prototype-only printf/dtoa code. Retail keeps the same block as dead code. Its CallViaR7..LR
+veneers (0x080D7D08-0x080D7D27) are the rest of the `_call_via_rX` table. CallViaR8 is used by _fwalk.
+
+Call chain: `Snd_Error` (0x080A9474) -> `AGBPrintf` -> `vsprintf` -> `vfprintf` -> `_vfprintf_r` (-> cvt -> _dtoa_r ->
+mprec -> _calloc_r -> _malloc_r -> _sbrk_r -> _sbrk) -> `AGBPrint`, then `AGBPrintFlush`.
+- newlib's writable data is linked into the cartridge area (0x08F5xxxx in the image): impure pointer 0x08F53864 (it
+  points to 0x08F53578), __mb_cur_max 0x08F53868 = 1, malloc bins 0x08F5387C, sbrk state 0x08F53C88. On a normal
+  cartridge this state could not be written. Presumably it was only meant to run on the development hardware, which
+  is RAM-backed [inference]. errno is 0x03004414, the libgloss handle table 0x03000248 (20 slots) and the heap start
+  0x03004418 (IWRAM).
+- 0x08F526FC (also in that area) holds the sound driver's song count (0x20 = 32). Snd_RequestSong and
+  Snd_ProcessSongRequest test it.
+
+### Prototype differences
+
+- **Sound driver error reporting (prototype only).** Snd_Error prints an "AUDIO ERROR, ..." line to the AGBPrint log
+  and flushes it. It then sets the error flag 0x03001464, which Snd_ProcessSongRequest clears at its start. Each
+  check that fails calls Snd_Error and then executes `swi 0xFF` (the debugger break). There are six checks:
+  - invalid tune number, in Snd_RequestSong and Snd_ProcessSongRequest. Retail has no song-number check;
+  - more than 16 tracks in a song, in Snd_ProcessSongRequest;
+  - requested playback frequency above the maximum, in Snd_SetMixRate. Retail returns -1 instead;
+  - "not enough space for the audio RAM code", in Snd_Init. Here the ARM blob size word must be 0x1510; retail checks
+    0x1234 and keeps only the `swi 0xFF`, with no message;
+  - invalid fx number, in PlaySfx;
+  - startpoint not found, in Snd_SeekToSection.
+
+  Also, Snd_ErrorTooManyNotes (0x080A9588) is a Thumb stub that the ARM note-on code jumps to when all channels are
+  busy. It prints a per-track polyphony message (16 strings, one per track) and jumps back.
+  - The ARM sequencer's literal pool (0x080A82A8, 0x080A82B0, 0x080A82B8) also points at two more messages: "MIDI
+    note on before program change" and "incorrect note mapping for rhythm_set".
+  - "tune num > max tunes" and "incorrect note mapping for keysplit" are never referenced.
+- **No track pan.** The prototype has no Snd_ResetTrackPans, and SndArm_MixChannelSamples does not multiply by a
+  per-track pan. Retail uses the table 0x03001400 and skips mixing when the volume is 0. The prototype calls
+  SndArm_CalcChannelStep unconditionally at the start of MixChannelSamples. Retail calls it after the volume test.
+- SndArm_HandleSampleEnd: retail also decrements the mixer's channel-budget copy when a channel stops. The prototype
+  has an extra (equivalent) branch for loop type 1 on EWRAM samples in sfx channels.
+- Snd_VBlankSwapBuffers: retail first pushes 4 words into FIFO A by an immediate DMA1 transfer, then restarts DMA1.
+  The prototype only stops and restarts DMA1.
+- SndArm_Mix uses a 0x24-byte stack frame (retail 0x28).
+- **Level / bonus-room loop hook.** EnterLevel and the bonus-room loop test byte 0x030002F8. If it is set and the
+  room is in normal play (Level_IsInPlay / BonusRoom_IsInPlay, i.e. state field 0) and not leaving, they call
+  0x080163E0, which clears byte +0xE5 of the struct pointed to by 0x03001268. IrqVBlank also tests 0x030002F8 and
+  calls 0x08016004, which uses IME. Frontend_EnterScreen clears the flag.
+  Retail has neither the flag test nor the call. The two predicates survive in US as dead raw code (0x080A74FC,
+  0x080AC34C). In retail EnterLevel calls LevelMusic_UpdateSwimMix at this point. I did not identify the feature
+  (outside my range).
+- **Cranky's Dojo:** 7 map locations (Dojo_GetRoomForMapLocation handles 1-7) and 8 record bytes. Global bests are at
+  gGameState+0x158 and per-file bests at +0x160. Retail has 8 locations and 9 records (+0x15B / +0x164), matching
+  the missing "Cranky's Dojo 9".
+- Swanky records: global bests at gGameState+0x194 (names from +0x17C), per-file bests at +0x19C. Retail uses
+  +0x19C / +0x1A4.
+- gLevelState boss-victory field at +0x60 (retail +0x68). The HUD enemy counter's count is at +0x68 (retail +0x7C).
+- **HUD item bar:** HudItems_GetNewSlot counts held trade items 0-10 and caps at 3 (four slots). Retail counts 0-11,
+  caps at 5, and gives items 1 and 2 a shared slot.
+- **Bear Coin sound:** the prototype's HudBearCoin_Collect has no sfx 0x59. BearCoin_HandleMessage plays it before
+  the call, so a Bear Coin delivered by a FlyingIcon (FlyingIcon_Deliver) is silent. Retail moved the sfx into
+  HudBearCoin_Collect.
+- **Green-banana bonus rooms:** BonusRoom_SpawnNextGreenBanana picks a random class-0x75 placement that passes
+  View_PointVisible. Retail picks among every class-0x79 placement plus the class-0x7A placements that pass
+  View_PointVisible (a second kind of spawn marker).
+- The empty hooks 0x080A61A0/A4/AC/B0 are already empty in the prototype (US 0x080AC550/54/5C/60).
+
+### Corrections
+
+- e3 `0x080D7964 Bios_Sqrt`: not a function. It is the last literal word of AGBAssert (0x080D7924, its format-string
+  pointer). The real Bios_Sqrt (`swi 8; bx lr`) is **0x080D74D8**, right after Bios_SoftResetWithRamReset as in
+- **Soft-float misnames, both versions.** The existing `__muldf3` is __adddf3, and `_fpmul_parts` is _fpadd_parts.
+  _fpadd_parts aligns exponents (difference > 63), adds or subtracts 64-bit fractions with __negdi2, returns NaN for
+  inf + -inf and ANDs the signs for 0 + 0. The function right after __adddf3 is the same code with b's sign
+  flipped (__subdf3). The real multiply calls __muldi3 four times. _mprec_log10 multiplies by 10.0 through it, and
+  __ratio divides through the next function.
+  - e3: 0x080D81B4 __muldf3 -> **__adddf3**; 0x080D7F48 _fpmul_parts -> **_fpadd_parts**. The real __muldf3 is
+    0x080D821C (proposed).
+  - US: 0x080DE194 __muldf3 -> **__adddf3**; 0x080DDF28 _fpmul_parts -> **_fpadd_parts**. US also has (raw, uncalled)
+    __subdf3 0x080DE1C4, __muldf3 0x080DE1FC, __divdf3 0x080DE4A4, and the rest at the same offsets as e3 + 0x5FE0.
+    Fix the __negdi2 comment ("used by _fpadd_parts") too.
+  - docs/subsystems.md (0x080DD900+ library note): RocketRushRocket_ApplyThrust / ApplyBoostThrust compute
+    `(int)((double)v + 2.5)`, not `v * 2.5`.
+- e3 `0x080A5484 LevelState_GetBossVictoryState`: reads gHudEnemyCount+0x68, and its caller is
+  BonusRoom_IsEnemyGoalMet. It is **HudEnemyCount_GetCount** (US 0x080AB7F8, +0x7C). The real
+  LevelState_GetBossVictoryState is 0x080A25A4 (proposed).
+- e3 `0x080A2EE0 Swanky_IsNewRecord` reads the per-file bests (+0x19C) and is called from HutSwanky_Init, like US
+  Swanky_IsNewFileBest, so rename it to **Swanky_IsNewFileBest**. e3 `0x080A2F44 Swanky_GetRecord` reads +0x19C and is
+  called from HutSwanky_Init, like US Swanky_GetFileBest, so rename it to **Swanky_GetFileBest**. The real
+  Swanky_IsNewRecord (0x080A2E84, called from SwankyDash_Exit) and Swanky_GetRecord (0x080A2F28, called from
+  SwankyWorldSelect_DrawRecord) read the global bests at +0x194 and are proposed.
+
+Swanky_IsNewRecord, Swanky_GetRecord, Bios_Sqrt and __muldf3 would be duplicated.
+
+### Fake function starts (proposed as local.)
+
+- 0x080D96C0, 0x080DA52C, 0x080DA544, 0x080DA558: labels inside _vfprintf_r: the format loop, the done path, the
+  error path and the epilogue. They are reached with `bl` used as a long branch.
+- 0x080DB5BE: the epilogue of _dtoa_r, reached by a long `bl`.
+- 0x080DD7BC: the ARM half of the Lfsr33Step_FromThumb veneer. Everything after it is data, as US
+  Lfsr33Step_FromThumb_LF510.
+
+### Not named (no evidence)
+
+- Small libgloss stubs, never called: 0x080DD2BC and 0x080DD2DC (identical semihosting "application exit" swi,
+  probably _exit and _kill), 0x080DD2FC (returns 1, probably _getpid), 0x080DD348 (returns -1), 0x080DD350 and
+  0x080DD4B4 (empty).
+
+### Counts
+
+- Unnamed at start: 130 (24 in 0x080A0000-0x080AFFFF, 106 in 0x080D0000+).
+- Named: 124 (all of them). Of these, 5 reuse a US name that is still attached to the wrong e3 function (see
+  Corrections), 3 are sound-track helpers with structural names [tentative], and 3 have a US counterpart that is
+  unnamed (the empty hooks).
+- Fake starts: 6, proposed as local labels.
+- Missed by the generator, also proposed: 51. They are SndArm_Mix, Snd_ErrorTooManyNotes, AGBPrintInit, AGBAssert, 7
+  CallVia veneers, __cmpdf2, __gedf2, __make_dp, __truncdfsf2, 20 single-precision fp-bit routines, __sfmoreglue,
+  __sfp, _cleanup, _setlocale_r, setlocale, __s2b, __ulp, __b2d, __ratio, _mprec_log10, strcmp,
+  initialise_monitor_handles, _swiopen, _open, _gettimeofday and _times.
+- Still unknown: 0 of the list. The meaning of the three track tables (0x030013E0, 0x030027C0, 0x03001580) is
+  unknown: only the IWRAM sequencer code uses them.
+
+### Findings for the notes
+
+- The prototype links Nintendo's AGBPrint library plus newlib printf (with floating point via dtoa), newlib malloc and
+  ARM semihosting libgloss, about 17 KB at 0x080D74DC-0x080DD7B7. They are used only to print "AUDIO ERROR" messages
+  from the sound driver to the IS-AGB debugger log. Retail removes all of it and keeps only one `swi 0xFF` in Snd_Init.
+  This explains why the US code ends with memcpy right before the Lfsr veneer.
+- The fp-bit soft-float block is in every build. Game code uses only __adddf3, __floatsidf and __fixdfsi, for the
+  Rocket Rush gravity of 2.5 (see Corrections).
+- Sound engine in May 2005: no per-track pan, simpler FIFO restart, error checks with debugger output. Song count 32 at
+  0x08F526FC.
+- Cranky's Dojo had 7 locations and 8 records. The HUD item bar had 4 slots. Bonus green bananas spawned only at
+  visible class-0x75 points.
+- The prototype runs an extra hook from the level and bonus loops and from VBlank (flag 0x030002F8, functions
+  0x080163E0 / 0x08016004). Retail dropped it. It is still to be identified.
+
+## EU and JP code compared with US (round 4)
+Method: each unnamed function was placed between its named neighbours, matched to the US code between the same
+names, and diffed against it (normalised showfunc output). EU and JP counterparts were then diffed against each
+other: apart from text handling, all EU/JP pairs below are identical code.
+
+### Why the port tool missed them
+- **Changed code** (bug fixes and new features, see Regional differences).
+- **Mis-ported names in eu.sym / jp.sym** (the tool put a US name on the wrong function, so the real one stayed
+  unnamed). See "Double names" and "Corrections".
+- **US locals / US unnamed functions** (`HutFunky_Update_L0326`, the hook stubs at US 0x080AC550-0x080AC560 and the
+  sound helpers at US 0x080AF468/0x080AF4E8/0x080AF554 are unnamed or local in US too).
+- **Dead code** that the EU/JP generator found but the US generator left as raw bytes.
+
+### Corrections (existing eu.sym / jp.sym lines)
+| ver | address | current | fix |
+|-----|---------|---------|-----|
+| eu / jp | 080A8F48 / 080A93E4 | `LevelPause_StepClose` | move 4 bytes back to 080A8F44 / 080A93E0 (current address is the second half of a `bl`) |
+| eu / jp | 0809635C / 080967FC | `Craft_BumpApart` | rename to e.g. `Craft_BumpApartWeak` ("EU/JP only, unused: push 0x40-0xC0, half of Craft_BumpApart"); the real, US-identical `Craft_BumpApart` is 08096468 / 08096908 (all six Funky HandleHits call it) |
+| jp | 0800E52E | `TextBox_RenderPage` | move to 0800E528 (0800E52E is the third instruction of the prologue) |
+| eu / jp | 080ABD6C, 080ABD90, 080ABE18 / 080AC1C0, 080AC1E4, 080AC26C | `HudBonusStar_Init/_Collect/_Update` | rename to `HudGreenBanana_Init/_Collect/_Update` (US renamed them; same code, same callers) |
+| jp | 0800F9A4 | `DrawGlyph` | optional: US/EU call the counterpart `Text_DrawGlyph` |
+| eu.sym, jp.sym | several | names of exactly 32 characters (e.g. `SquitterWebPlatform_StatePlatform;`) have no space before `;` | cosmetic; simple regex parsers read the `;` as part of the name |
+
+### Double names
+Same pairs and order in both versions. Evidence: gActorClasses records for classes 100/101, 238/239 and 353/355
+(MapEightSecret_Init's state literal points at the kept StateWait, MapCircleSecret_Init's at the moved one), and
+LevelPause_Update's type switch (type 0 -> LevelPause_Close, type 2 -> CobraPause_Close, as in US). The moved names
+```
+eu 08021DFC keep BazukaBarrel_Init; move BazukaTnt_Init -> 08021FEC
+eu 08089668 keep MapEightSecret_Update; move MapCircleSecret_Update -> 080888B8
+eu 08089674 keep MapEightSecret_Destroy; move MapCircleSecret_Destroy -> 080888C4
+eu 08089678 keep MapEightSecret_StateWait; move MapCircleSecret_StateWait -> 080888C8
+eu 08091224 keep FunkyThiefBoat_Update; move FunkyRaiderBoat_Update -> 08090BC8
+eu 08091264 keep FunkyThiefBoat_Destroy; move FunkyRaiderBoat_Destroy -> 08090C3C
+eu 080A9040 keep CobraPause_Close; move LevelPause_Close -> 080A8EE0
+jp 0802254C keep BazukaBarrel_Init; move BazukaTnt_Init -> 0802273C
+jp 08089B0C keep MapEightSecret_Update; move MapCircleSecret_Update -> 08088D5C
+jp 08089B18 keep MapEightSecret_Destroy; move MapCircleSecret_Destroy -> 08088D68
+jp 08089B1C keep MapEightSecret_StateWait; move MapCircleSecret_StateWait -> 08088D6C
+jp 080916C8 keep FunkyThiefBoat_Update; move FunkyRaiderBoat_Update -> 0809106C
+jp 08091708 keep FunkyThiefBoat_Destroy; move FunkyRaiderBoat_Destroy -> 080910E0
+jp 080A94DC keep CobraPause_Close; move LevelPause_Close -> 080A937C
+```
+Notes on the moved functions (EU/JP vs US code):
+- BazukaTnt_Init: mover +0x10 mask 0xFD instead of 0xFF (left alone in background 0x34), box shape 1 instead of 10.
+- MapCircleSecret_Destroy (080888C4 / 08088D68) is a 4-byte bx lr stub not split by the generator (it lies inside
+  the 080888B8 / 08088D5C entry). MapCircleSecret_StateWait does not start tracking while the map vehicle is the
+  hovercraft (gGameState+0xCC == 3).
+- FunkyRaiderBoat_Update: a wall contact (mover +0xCC bit 2) stops the boat and turns StateReturnToStart back into
+  StateFlee.
+- LevelPause_Close: calls Player_ReleaseLoopSfx at the end.
+
+### Fake function starts (proposed as `local.`)
+- EU 08037FA6 / JP 080386F6: shared tail inside `PlayerKong_ResolveContacts` (store state, clear +0x68, branch),
+  reached by a long `bl` used as a jump. New in EU/JP (the Squitter jump state choice).
+- EU 0805F900: literal pool inside `KiddyPartner_StateRejoin`.
+- EU 0807C748: inside `SaveSlotSelect_Update` (long `bl` used as a jump).
+- EU 080A131C / JP 080A1748: epilogue of `HutFunky_Update`, counterpart of US local `HutFunky_Update_L0326`
+  (reused that name).
+- EU 080F2C42 (inside the resource archive) and JP 080C02FA (data after `Snd_SeekToSection`): not code. Each is hit
+  by an odd data word that looks like a Thumb pointer to a `push` (EU word 0x080F2C43 at 0x08A68804, JP 0x080C02FB at
+  0x08D21600). Named after the previous function as locals; dropping them from the function list would be better.
+
+### Regional differences (EU and JP vs US unless stated)
+Code in EU and JP is identical for everything below except where "EU only" / "JP only" is stated.
+
+Bug fixes / behaviour changes
+- **Camera clamp while riding.** `Camera_ClampPlayerToScreen`: when the player is standing on an object
+  (gPlayerData +0x74, e.g. a rolling steel barrel or the partner in a team-up) and reaches a zone's screen edge,
+  EU/JP set bits 0x22/0x42 in that object (+0xFC, or the partner's +0xD8) instead of snapping the player's x.
+  New `Camera_ClampPartnerToScreen` also keeps the partner Kong inside the edges of its own camera zone.
+- **Team-up / switch ground check.** US `PlayerKong_CheckTeamUp` and `PlayerKong_CheckSwitchKongs` test the actor's
+  +0xD8 bit 0; EU/JP instead measure the distance to the terrain below (<= 1 px) or to the top of a solid
+  (`Solids_FindTopAt`).
+- **Partner swap states.** US land swap uses `DixiePartner_StateSwap` and the swim swap a stub that only zeroes the
+  velocity. EU/JP add `*Partner_StateSwapLand` (also clears +0xDC) for land and use the old land state for swimming;
+  the stubs are gone. The hang states no longer clear +0xDC. `*Partner_StateRun` drops to idle when the replayed
+  snapshot has neither flag 0x30.
+- **Bristles** walk sound (sfx 0x35) plays only when the enemy is on screen (US: when actor flag 0x400 is set).
+- **Gleamin' Bream class 145** (the patrolling one) goes back to patrolling after being hit; in US it comes back as
+  a stationary class-144-style bream (StateIdle).
+- **Squitter web platform**: flight speed reset when +0x78 bit 0 is set.
+- **Kroctopus**: the aim-at-player step does not track (and does not advance) while the player is between the left
+  and right tentacles and below the middle one (`Kroctopus_IsPlayerBetweenTentacles`).
+- **Kuchuka bomb** explosion: volume from the distance to the player (radius 260 px, silent below 17) with a random
+  pitch 0xE200-0x121FF; US always plays it at full volume and normal pitch.
+- **Bazuka TNT barrel** (class 101) init: mover +0x10 = 0xFD (US 0xFF) except in background 0x34, box shape 1 (US 10).
+- **Map circle secret** (class 353) does not trigger while the map vehicle is the hovercraft.
+- **Funky raider boat** (Cobra Track 1, Protect): `StateFlee` now first steers to an escape point from map data
+  (type 5, id +0x1C0, closer radius 0x13FF); new `StateReturnToStart` then goes to the start point. A wall contact
+  sends it back to `StateFlee`.
+- **Funky craft bump**: EU/JP still use the US strength; an unused half-strength copy sits just before it.
+- **Funky's gyrocopter**: US gives it only if game flag 7 (the "find all the DK coins" speech) is already set,
+  otherwise it first plays that speech; EU/JP check for 46 DK coins first.
+- **Pause / quit**: the looping-sound release that US does when quitting from the pause menu is a function in
+  EU/JP (`Player_ReleaseLoopSfx`). It also releases the handle at gPlayerData +0x78 and also runs when the pause
+  menu closes.
+- **Music Player, Enchanted River** (song 12): `MusicPlayer_Update` forces the underwater mix
+  (`LevelMusic_RampSwimMix(0)`), so EU/JP play only the underwater version. In US the level-only swim mix code never
+  runs there and both versions play together, which confirms the reported difference. `MusicPlayer_PlayTrack` is
+  only a refactor.
+- **World map flags**: EU/JP give a cleared level's map marker palette 0x102 when it was cleared with Kiddy leading
+  (level status 3), and a world's entry marker on the main map when Kiddy cleared more of its levels than Dixie
+  (`WorldMap_IsAreaMostlyKiddy`). US markers do not depend on the lead Kong. The Banana Bird cave marker code was also
+  reorganised.
+- **Menus**: `MenuList_FocusNext/Prev` and `SaveSlotSelect2Item_Handler` walk past greyed-out entries with
+  `MenuList_GetNext/GetPrev` and focus once. US moves the focus one step at a time, so skipped entries also get the
+  focus events.
+- **Options**: item creation split into `OptionsMenu_CreateItems`; leaving through `OptionsMenu_ExitTo` goes through
+  the save-result screen (16, `SaveGlobalData`) when gGameState+0x222 is set. **EU** sets it when the language
+  changes; Left/Right cycles gLanguage 0-4, flushes the text cache (`TextCache_FreeAll`), reloads it and re-enters
+  screen 14. **JP** sets it when the music volume changes (EU does not). EU nudges the "Language" label 12 px for
+  non-English languages.
+- Several class data offsets moved by +4/+8 (WorldMapKong +0xFC -> +0x100, +0xC0 -> +0xC4; FunkyRaiderBoat
+  +0x1C0 -> +0x1C8, +0x1F8 -> +0x200), so some class structures grew.
+
+Text (JP only)
+- JP `StrReplace` works in place, returns 1/0 and handles 16-bit text (flag 0x2000). US returns a new string.
+- New helpers: `Str_ConvertToText16` (8-bit ASCII -> 16-bit text through `Text16_FromAscii`'s table),
+  `Text16_LatinCodeToAscii` (Latin small-font glyph code -> ASCII so `DrawGlyph` can use the Latin font),
+  `Str16_AppendSpace`. Numbers inserted into dialogue (Funky, Banana Queen, Swanky, bonus intro, Funky race HUD) go
+  through IntToStr -> Str_ConvertToText16 -> StrReplace with token 0xFE10.
+- `TextBox_RenderPage` and `TextSprite_Render` have 16-bit paths (0xFFFF new line, 0xFExx tokens).
+- `Str16_AppendSpace` and `SpritePool_CountFree` already exist as unreferenced raw bytes in US and EU (US 0x08001C74,
+  0x08009C14), so the 16-bit string code was in the shared code base before JP used it.
+
+Dead code / leftovers
+- EU `BgPalette_StartCrossFadeTable` + `Palette_BuildBlendTable`: an unused precomputed-table variant of the BG
+  palette cross-fade. Raw bytes in US (0x08007DF4, 0x08008AA4) and JP (0x08008080, 0x08008D30).
+- EU `TextCache_FreeAll` is also present in JP as raw bytes after `TextCache_Reset` (0x08002E64), but not in US.
+  This fits JP being built from the EU code base.
+- `GetVolumeNearPlayer` is raw, unreferenced code in US (0x08009A0C).
+- JP libgcc soft-float leftovers found by the JP generator: `_fpcmp_parts`, a run of five double compare functions
+  (first one named `__eqdf2`, tentative: __cmpdf2/__eqdf2/__nedf2 are code-identical), single-precision `__pack_f`,
+  `__floatsisf`, `__make_fp`. None are called. The same bytes sit raw in US/EU between `__muldf3`/`__floatsidf` and
+  `__fixdfsi`/`__lshrdi3`.
+- Four empty `bx lr` hooks (US 0x080AC550-0x080AC560, EU 080AD708-080AD718, JP 080ADB88-080ADB98) plus one
+  unreferenced fifth stub (EU 080AD710). Proposed names give their call sites: room entered, chain reset (0
+  not rolling / 1 not falling), enemy defeated (enemy, 1 = stomp), end of level frame. They look like compiled-out
+  statistics hooks [tentative].
+
+Sound helpers (same code in all three versions, unnamed in US)
+- 0x030012F0: 16 per-track 8-byte records, first word written by a sequencer event and cleared on song start.
+- 0x030023F0: 16 per-track 4-byte values, bytes 0-3 set by sequence events 0x14-0x17, -1 on song start and on an
+  instrument change; byte 0 < 0x80 overrides a channel value when a note starts [tentative].
+- 0x030014B0: 16 per-track flag bytes set/cleared by two sequence events; while clear, the sequencer looks for a
+  free channel for the note [tentative].
+
+### Counts
+- EU: 51 unnamed at start -> 46 named + 5 local (fake starts), 0 unknown. 6 of the 46 (plus the generator-missed
+  MapCircleSecret_Destroy) are moves listed under "Double names", so the .sym has 40 + 5 + VBlankCallback_Default
+  (generator-missed) = 46 lines.
+- JP: 60 unnamed at start -> 57 named + 3 local, 0 unknown. Again 6 (+ MapCircleSecret_Destroy) are double-name
+  moves, so the .sym has 51 + 3 + VBlankCallback_Default = 55 lines.
+- Tentative: the 4 hook stubs, the 3 sound helpers and `__eqdf2`.
+- Plus 7 double-name fixes per version and 6 other corrections to existing eu.sym/jp.sym lines (sections above).

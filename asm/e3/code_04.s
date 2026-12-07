@@ -1191,7 +1191,7 @@ Dixie_StateEllieIdle:
 	mov r8, r3
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08041988
+	bl Dixie_EllieTryGrabBarrel
 	cmp r0, #0
 	beq _08040974
 	b _08040CAE
@@ -1290,7 +1290,7 @@ _08040A24:
 _08040A28:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -1313,7 +1313,7 @@ _08040A4E:
 	str r0, [r4, #0x68]
 	b _08040AE6
 _08040A58:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 _08040A5C:
 	adds r1, r5, #0
 	adds r1, #0x50
@@ -1398,7 +1398,7 @@ _08040AF0:
 _08040AF4:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08040E20
+	bl Player_SlowDownX
 _08040AFC:
 	ldr r0, [r5, #0x2c]
 	bl Abs
@@ -1815,8 +1815,8 @@ _08040E16:
 _08040E1C:
 	.word 0x0872A444
 
-	thumb_func_start sub_08040E20
-sub_08040E20:
+	thumb_func_start Player_SlowDownX
+Player_SlowDownX:
 	push {lr}
 	ldr r0, [r1, #0x2c]
 	cmp r0, #0
@@ -1853,7 +1853,7 @@ Dixie_StateEllieInhale:
 	ldr r7, [r5, #0x68]
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08041988
+	bl Dixie_EllieTryGrabBarrel
 	cmp r0, #0
 	beq _08040E66
 	b _08041022
@@ -1894,7 +1894,7 @@ _08040EA4:
 _08040EA8:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -1915,7 +1915,7 @@ _08040ECA:
 	str r0, [r4, #0x68]
 	b _08040F3E
 _08040ED4:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 _08040ED8:
 	adds r0, r6, #0
 	adds r0, #0x50
@@ -2138,7 +2138,7 @@ _08041052:
 _08041080:
 	adds r0, r7, #0
 	mov r1, r8
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r2, r7, #0
 	adds r2, #0xd8
 	ldrh r1, [r2]
@@ -2172,7 +2172,7 @@ _080410B4:
 	b _0804146A
 	.incbin "baserom_e3.gba", 0x410C6, 0x2
 _080410C8:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 _080410CC:
 	mov r0, r8
 	adds r0, #0x50
@@ -2241,7 +2241,7 @@ _08041138:
 _08041140:
 	adds r0, r7, #0
 	mov r1, r8
-	bl sub_08040E20
+	bl Player_SlowDownX
 	ldr r2, [r7]
 	movs r0, #0xa0
 	lsls r0, r0, #5
@@ -2979,7 +2979,7 @@ _080416A8:
 	beq _080416BE
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08040E20
+	bl Player_SlowDownX
 _080416BE:
 	mov r3, sb
 	ldr r1, [r3]
@@ -3138,7 +3138,7 @@ _080417EC:
 	bl Dixie_UpdateRiderAnim
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r4, #0
 	adds r0, #0x74
 	movs r1, #0x80
@@ -3355,8 +3355,8 @@ _08041980:
 _08041984:
 	.word 0x00000141
 
-	thumb_func_start sub_08041988
-sub_08041988:
+	thumb_func_start Dixie_EllieTryGrabBarrel
+Dixie_EllieTryGrabBarrel:
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -3534,7 +3534,7 @@ _08041ACC:
 	b _08041B28
 	.incbin "baserom_e3.gba", 0x41AD6, 0x2
 _08041AD8:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 _08041ADC:
 	adds r0, r5, #0
 	adds r0, #0x50
@@ -3673,7 +3673,7 @@ Dixie_StateEllieRun:
 	ldr r7, [r0, #0x68]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08041988
+	bl Dixie_EllieTryGrabBarrel
 	cmp r0, #0
 	beq _08041BF4
 	b _08041DDC
@@ -3809,7 +3809,7 @@ _08041CE4:
 	b _08041D46
 	.incbin "baserom_e3.gba", 0x41CEE, 0x2
 _08041CF0:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 _08041CF4:
 	adds r0, r5, #0
 	adds r0, #0x50
@@ -4211,7 +4211,7 @@ Dixie_StateEllieFall:
 _08041FC8:
 	.word 0x08728E04
 _08041FCC:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 
 	thumb_func_start Dixie_StateEllieSwimExit
 Dixie_StateEllieSwimExit:
@@ -4246,10 +4246,10 @@ Dixie_StateEllieSwimExit:
 _0804200C:
 	.word 0x08728DFC
 _08042010:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 
-	thumb_func_start sub_08042014
-sub_08042014:
+	thumb_func_start Dixie_StateEllieJump
+Dixie_StateEllieJump:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4490,7 +4490,7 @@ _080421D2:
 _080421DC:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08040E20
+	bl Player_SlowDownX
 _080421E4:
 	adds r0, r5, #0
 	adds r0, #0xec
@@ -4557,7 +4557,7 @@ _08042252:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r0, #0x74
 	movs r1, #0x80
@@ -4583,7 +4583,73 @@ _08042292:
 	bx r0
 _0804229C:
 	.word 0x08728E0C
-	.incbin "baserom_e3.gba", 0x422A0, 0x7C
+
+	thumb_func_start Dixie_EllieAnimFromSpeed
+Dixie_EllieAnimFromSpeed:
+	push {r4, r5, lr}
+	adds r5, r0, #0
+	adds r4, r1, #0
+	ldr r0, [r4, #0x5c]
+	ldr r1, _080422EC @ =0x0872A43C
+	cmp r0, r1
+	beq _080422BA
+	str r1, [r4, #0x5c]
+	ldr r0, [r5, #0x1c]
+	movs r1, #0
+	str r1, [r0, #0x20]
+	movs r1, #0x15
+	strb r1, [r0, #4]
+_080422BA:
+	ldr r0, [r4, #0x2c]
+	bl Abs
+	cmp r0, #0x7f
+	bgt _080422F0
+	ldr r1, [r5, #0x1c]
+	ldrh r0, [r1, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x18
+	cmp r0, #3
+	ble _080422D6
+	movs r0, #0x80
+	lsls r0, r0, #3
+	strh r0, [r1, #6]
+_080422D6:
+	ldr r2, [r5, #0x1c]
+	ldrh r0, [r2, #6]
+	lsrs r0, r0, #8
+	cmp r0, #0
+	beq _08042304
+	movs r1, #0x40
+	rsbs r1, r1, #0
+	adds r0, r2, #0
+	bl AnimChannel_Advance
+	b _08042304
+_080422EC:
+	.word 0x0872A43C
+_080422F0:
+	ldr r2, [r5, #0x1c]
+	ldrh r0, [r2, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x18
+	cmp r0, #3
+	bgt _0804230C
+	adds r0, r2, #0
+	movs r1, #0x40
+	bl AnimChannel_Advance
+_08042304:
+	ldr r1, [r5, #0x1c]
+	movs r0, #0
+	str r0, [r1, #0x20]
+	b _08042316
+_0804230C:
+	ldr r1, [r4, #0x5c]
+	adds r0, r2, #0
+	movs r2, #0x40
+	bl AnimChannel_SetScriptKeepTime
+_08042316:
+	pop {r4, r5}
+	pop {r0}
+	bx r0
 
 	thumb_func_start Dixie_StateEllieGrabBarrel
 Dixie_StateEllieGrabBarrel:
@@ -4915,7 +4981,7 @@ _0804258C:
 _08042590:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -4977,7 +5043,7 @@ _08042600:
 _08042604:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08040E20
+	bl Player_SlowDownX
 _0804260C:
 	mov r2, sb
 	ldr r1, [r2]
@@ -5936,7 +6002,7 @@ _08042D12:
 _08042D28:
 	.word 0x08728E04
 _08042D2C:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 _08042D30:
 	mov r0, sb
 	bl CarriedObject_GetCarryData
@@ -6063,7 +6129,7 @@ _08042E08:
 _08042E1C:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08040E20
+	bl Player_SlowDownX
 _08042E24:
 	adds r0, r5, #0
 	adds r0, #0xec
@@ -6128,7 +6194,7 @@ _08042E8A:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl PlayerKong_BufferRoll
@@ -6774,7 +6840,7 @@ _0804336E:
 	str r0, [r4, #0x34]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r1, r5, #0
 	adds r1, #0x9c
 	movs r0, #0x24
@@ -6965,8 +7031,8 @@ _080434F6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080434FC
-sub_080434FC:
+	thumb_func_start Dixie_StateEllieStampedeStart
+Dixie_StateEllieStampedeStart:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -7279,7 +7345,7 @@ _08043734:
 	b _08043774
 	.incbin "baserom_e3.gba", 0x4373E, 0x2
 _08043740:
-	.word sub_08043CA4+1
+	.word Dixie_StateEnguardeAttack+1
 _08043744:
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -7317,7 +7383,7 @@ _08043780:
 _08043784:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Dixie_EnguardeAccelY
+	bl Dixie_EnguardeSlowDownX
 	b _08043796
 _0804378E:
 	adds r0, r4, #0
@@ -7326,7 +7392,7 @@ _0804378E:
 _08043796:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080439D0
+	bl Dixie_EnguardeSlowDownY
 	ldr r1, [r6]
 	ldr r0, _080437EC @ =0x08728E3C
 	cmp r1, r0
@@ -7609,8 +7675,8 @@ _080439A6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Dixie_EnguardeAccelY
-Dixie_EnguardeAccelY:
+	thumb_func_start Dixie_EnguardeSlowDownX
+Dixie_EnguardeSlowDownX:
 	push {lr}
 	ldr r0, [r1, #0x2c]
 	cmp r0, #0
@@ -7633,8 +7699,8 @@ _080439CA:
 	bx r0
 	.incbin "baserom_e3.gba", 0x439CE, 0x2
 
-	thumb_func_start sub_080439D0
-sub_080439D0:
+	thumb_func_start Dixie_EnguardeSlowDownY
+Dixie_EnguardeSlowDownY:
 	push {lr}
 	ldr r0, [r1, #0x30]
 	cmp r0, #0
@@ -7742,7 +7808,7 @@ _08043A8C:
 	movs r0, #0
 	b _08043B4A
 _08043A94:
-	.word sub_08043CA4+1
+	.word Dixie_StateEnguardeAttack+1
 _08043A98:
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -7789,10 +7855,10 @@ _08043AE0:
 	bne _08043B08
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Dixie_EnguardeAccelY
+	bl Dixie_EnguardeSlowDownX
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080439D0
+	bl Dixie_EnguardeSlowDownY
 	b _08043B3C
 	.incbin "baserom_e3.gba", 0x43AFE, 0x2
 _08043B00:
@@ -7802,10 +7868,10 @@ _08043B04:
 _08043B08:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08044110
+	bl Dixie_EnguardeAccelX
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Dixie_EnguardeAccelX
+	bl Dixie_EnguardeAccelY
 	ldrh r1, [r6]
 	movs r0, #0x30
 	ands r0, r1
@@ -7813,7 +7879,7 @@ _08043B08:
 	bne _08043B2A
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Dixie_EnguardeAccelY
+	bl Dixie_EnguardeSlowDownX
 _08043B2A:
 	ldrh r1, [r6]
 	movs r0, #0xc0
@@ -7822,7 +7888,7 @@ _08043B2A:
 	bne _08043B3C
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080439D0
+	bl Dixie_EnguardeSlowDownY
 _08043B3C:
 	ldrh r2, [r6]
 	movs r0, #0xf0
@@ -8015,8 +8081,8 @@ _08043C96:
 	bx r0
 	.incbin "baserom_e3.gba", 0x43CA2, 0x2
 
-	thumb_func_start sub_08043CA4
-sub_08043CA4:
+	thumb_func_start Dixie_StateEnguardeAttack
+Dixie_StateEnguardeAttack:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -8609,8 +8675,8 @@ _0804410A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08044110
-sub_08044110:
+	thumb_func_start Dixie_EnguardeAccelX
+Dixie_EnguardeAccelX:
 	push {lr}
 	adds r2, r1, #0
 	adds r0, r2, #0
@@ -8683,8 +8749,8 @@ _0804418A:
 	bx r0
 	.incbin "baserom_e3.gba", 0x4418E, 0x2
 
-	thumb_func_start Dixie_EnguardeAccelX
-Dixie_EnguardeAccelX:
+	thumb_func_start Dixie_EnguardeAccelY
+Dixie_EnguardeAccelY:
 	push {lr}
 	adds r2, r1, #0
 	adds r0, r2, #0
@@ -8816,7 +8882,7 @@ _08044278:
 _0804427C:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r2, r5, #0
 	adds r2, #0x52
 	ldrh r1, [r2]
@@ -10095,7 +10161,7 @@ _08044BE6:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	ldr r0, _08044C14 @ =gGameState
 	adds r0, #0x22
 	ldrb r0, [r0]
@@ -10252,7 +10318,7 @@ _08044D16:
 	str r0, [r5, #0x34]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0x27
@@ -11599,8 +11665,8 @@ _080456D4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080456D8
-sub_080456D8:
+	thumb_func_start Dixie_StateCheckpointStart
+Dixie_StateCheckpointStart:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -11993,7 +12059,7 @@ _080459C8:
 _080459CC:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -13566,7 +13632,7 @@ _08046546:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r1, r6, #0
 	bl PlayerKong_BufferRoll
@@ -13726,7 +13792,7 @@ _08046656:
 	str r1, [r5, #0x68]
 	b _08046692
 _0804667C:
-	.word sub_0803C76C+1
+	.word Dixie_StateFall+1
 _08046680:
 	adds r0, r5, #0
 	movs r1, #0x32
@@ -13842,7 +13908,7 @@ _0804674A:
 	strh r6, [r0, #0xe]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -14418,7 +14484,7 @@ Dixie_StateFlagpole:
 	movs r2, #0x10
 	str r2, [sp]
 	movs r2, #0
-	bl BonusCoin_Spawn
+	bl Cog_Spawn
 _08046BC0:
 	ldr r0, [r4, #0x10]
 	movs r1, #1
@@ -15254,7 +15320,7 @@ _0804721C:
 _08047220:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	ldrh r1, [r6]
 	movs r2, #1
 	adds r0, r2, #0
@@ -15911,7 +15977,7 @@ _080476E8:
 _080476EC:
 	.word 0x0872A274
 _080476F0:
-	.word sub_0803C76C+1
+	.word Dixie_StateFall+1
 _080476F4:
 	bl Partner_IsCarried
 	cmp r0, #0
@@ -16047,7 +16113,7 @@ _080477EA:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl PlayerKong_BufferRoll
@@ -16180,11 +16246,11 @@ _080478F0:
 _080478F4:
 	.word 0x000003E7
 _080478F8:
-	.word sub_0805E6FC+1
+	.word KiddyPartner_StateThrown+1
 _080478FC:
 	.word 0x0872A284
 _08047900:
-	.word sub_0803C76C+1
+	.word Dixie_StateFall+1
 _08047904:
 	ldr r2, _08047914 @ =0x0803BDC9
 _08047906:
@@ -16675,7 +16741,7 @@ _08047CA6:
 	str r0, [r5, #0x34]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl PlayerKong_BufferRoll
@@ -16710,8 +16776,8 @@ _08047CE4:
 _08047CEC:
 	.word 0x0872A260
 
-	thumb_func_start sub_08047CF0
-sub_08047CF0:
+	thumb_func_start Dixie_StateHiddenInObject
+Dixie_StateHiddenInObject:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -16875,8 +16941,8 @@ _08047E20:
 _08047E28:
 	.word Kiddy_StateIdle+1
 
-	thumb_func_start sub_08047E2C
-sub_08047E2C:
+	thumb_func_start Kiddy_UpdateMovement
+Kiddy_UpdateMovement:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -16910,10 +16976,10 @@ _08047E4A:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	bne _08047F34
-	bl Player_IsSwappingKongs
+	bl Player_IsTaggingInSwim
 	cmp r0, #0
 	bne _08047F34
-	bl Player_IsHanging
+	bl Player_IsEnteringRoom
 	cmp r0, #0
 	bne _08047F34
 	bl Player_IsExitingRoom
@@ -16925,7 +16991,7 @@ _08047E4A:
 	bl Player_IsTakingOver
 	cmp r0, #0
 	bne _08047F34
-	bl Player_IsEnteringRoom
+	bl Player_IsInLevelEnd
 	cmp r0, #0
 	bne _08047F34
 	bl Player_IsInLevelEnd2
@@ -17368,13 +17434,13 @@ _0804820A:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	bne _08048284
-	bl sub_080619DC
+	bl Player_IsClimbing
 	cmp r0, #0
 	bne _08048284
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _0804823C
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _0804823C
 	bl Player_IsBarrelBlasted
@@ -17457,7 +17523,7 @@ _080482BE:
 	beq _080482D4
 	b _080483DC
 _080482D4:
-	bl Player_IsClimbing
+	bl Player_IsHanging
 	cmp r0, #0
 	beq _080482DE
 	b _080483DC
@@ -17465,7 +17531,7 @@ _080482DE:
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _080482F6
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _080482F6
 	bl Player_IsBarrelBlasted
@@ -17515,7 +17581,7 @@ _08048348:
 _0804834C:
 	.word gBackground
 _08048350:
-	.word sub_0804CD58+1
+	.word Kiddy_StateClimb+1
 _08048354:
 	.word Kiddy_StateHop+1
 _08048358:
@@ -19129,7 +19195,7 @@ _08049004:
 _08049008:
 	.word gPartnerData
 _0804900C:
-	.word sub_08047CF0+1
+	.word Dixie_StateHiddenInObject+1
 _08049010:
 	.word KiddyPartner_StateLost+1
 _08049014:
@@ -19611,7 +19677,7 @@ _080493D0:
 _080493D4:
 	.word Dixie_StateSwim+1
 _080493D8:
-	.word sub_0805C840+1
+	.word KiddyPartner_StateSwim+1
 _080493DC:
 	ldr r0, [r7, #0x68]
 	subs r0, #1
@@ -20147,7 +20213,7 @@ _080497B6:
 	bne _08049874
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -20269,7 +20335,7 @@ _08049894:
 	b _080499F0
 	.incbin "baserom_e3.gba", 0x4989E, 0x2
 _080498A0:
-	.word sub_08049EE8+1
+	.word Kiddy_StateFall+1
 _080498A4:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -20698,7 +20764,7 @@ _08049BAE:
 	bl CallViaR2
 	b _08049C74
 _08049BB8:
-	.word sub_08049EE8+1
+	.word Kiddy_StateFall+1
 _08049BBC:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -20970,7 +21036,7 @@ _08049D98:
 	b _08049E46
 	.incbin "baserom_e3.gba", 0x49DA2, 0x2
 _08049DA4:
-	.word sub_08049EE8+1
+	.word Kiddy_StateFall+1
 _08049DA8:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -21149,8 +21215,8 @@ _08049ED2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08049EE8
-sub_08049EE8:
+	thumb_func_start Kiddy_StateFall
+Kiddy_StateFall:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -21186,8 +21252,8 @@ _08049F28:
 _08049F2C:
 	.word Kiddy_StateJump+1
 
-	thumb_func_start sub_08049F30
-sub_08049F30:
+	thumb_func_start Kiddy_StateFallAlt
+Kiddy_StateFallAlt:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -21419,7 +21485,7 @@ Kiddy_StateEllieSwimExit:
 _0804A0DC:
 	.word 0x08728DFC
 _0804A0E0:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 
 	thumb_func_start Kiddy_StateJump
 Kiddy_StateJump:
@@ -21884,7 +21950,7 @@ _0804A43E:
 	bl Player_FaceMoveDirection
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r1, r4, #0
 	bl PlayerKong_BufferRoll
@@ -22735,7 +22801,7 @@ _0804AAA6:
 	str r0, [r5, #0x34]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl PlayerKong_BufferRoll
@@ -22774,8 +22840,8 @@ _0804AAEC:
 _0804AAF4:
 	.word 0x0872AC74
 
-	thumb_func_start Kiddy_StateBallJump
-Kiddy_StateBallJump:
+	thumb_func_start Kiddy_StateStompBounce
+Kiddy_StateStompBounce:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -22917,7 +22983,7 @@ _0804AC00:
 	bl Kiddy_AnimBall
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl PlayerKong_BufferRoll
@@ -24500,8 +24566,8 @@ _0804B7E6:
 	bx r0
 	.incbin "baserom_e3.gba", 0x4B7EA, 0x2
 
-	thumb_func_start sub_0804B7EC
-sub_0804B7EC:
+	thumb_func_start Kiddy_StateInBonus
+Kiddy_StateInBonus:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -24559,8 +24625,8 @@ _0804B852:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0804B860
-sub_0804B860:
+	thumb_func_start Kiddy_StateInBarrel28
+Kiddy_StateInBarrel28:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -26901,7 +26967,7 @@ _0804CA42:
 	b _0804CA66
 	.incbin "baserom_e3.gba", 0x4CA52, 0x2
 _0804CA54:
-	.word sub_08050E08+1
+	.word Kiddy_StateSquitterIdle+1
 _0804CA58:
 	ldr r2, _0804CA84 @ =0x08049769
 	str r2, [r4, #0x5c]
@@ -27127,7 +27193,7 @@ _0804CC46:
 	bl Player_FaceMoveDirection
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	movs r2, #0xce
 	lsls r2, r2, #2
 	adds r0, r5, r2
@@ -27260,8 +27326,8 @@ _0804CD50:
 _0804CD54:
 	.word 0x000003DE
 
-	thumb_func_start sub_0804CD58
-sub_0804CD58:
+	thumb_func_start Kiddy_StateClimb
+Kiddy_StateClimb:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -27708,7 +27774,7 @@ _0804D0A0:
 	b _0804D17A
 	.incbin "baserom_e3.gba", 0x4D0AA, 0x2
 _0804D0AC:
-	.word sub_08049F30+1
+	.word Kiddy_StateFallAlt+1
 _0804D0B0:
 	ldr r3, [r6, #0x5c]
 	ldr r4, _0804D0C4 @ =0x0872AB8C
@@ -27930,7 +27996,7 @@ _0804D232:
 _0804D24C:
 	.word 0x0872AB54
 _0804D250:
-	.word sub_0804CD58+1
+	.word Kiddy_StateClimb+1
 _0804D254:
 	ldr r0, [r6, #0x68]
 	cmp r0, #0
@@ -29146,7 +29212,7 @@ _0804DB60:
 _0804DB64:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -29169,7 +29235,7 @@ _0804DB8A:
 	str r0, [r4, #0x68]
 	b _0804DC22
 _0804DB94:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 _0804DB98:
 	adds r1, r5, #0
 	adds r1, #0x50
@@ -29706,7 +29772,7 @@ _0804DF80:
 _0804DF84:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -29727,7 +29793,7 @@ _0804DFA6:
 	str r0, [r4, #0x68]
 	b _0804E01A
 _0804DFB0:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 _0804DFB4:
 	adds r0, r6, #0
 	adds r0, #0x50
@@ -29950,7 +30016,7 @@ _0804E12E:
 _0804E15C:
 	adds r0, r7, #0
 	mov r1, r8
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r2, r7, #0
 	adds r2, #0xd8
 	ldrh r1, [r2]
@@ -29984,7 +30050,7 @@ _0804E190:
 	b _0804E546
 	.incbin "baserom_e3.gba", 0x4E1A2, 0x2
 _0804E1A4:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 _0804E1A8:
 	mov r0, r8
 	adds r0, #0x50
@@ -30950,7 +31016,7 @@ _0804E8C8:
 	bl Kiddy_UpdateRiderAnim
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r4, #0
 	adds r0, #0x74
 	movs r1, #0x80
@@ -31153,7 +31219,7 @@ _0804EA4C:
 	b _0804EAA8
 	.incbin "baserom_e3.gba", 0x4EA56, 0x2
 _0804EA58:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 _0804EA5C:
 	adds r0, r5, #0
 	adds r0, #0x50
@@ -31428,7 +31494,7 @@ _0804EC64:
 	b _0804ECC6
 	.incbin "baserom_e3.gba", 0x4EC6E, 0x2
 _0804EC70:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 _0804EC74:
 	adds r0, r5, #0
 	adds r0, #0x50
@@ -31731,10 +31797,10 @@ Kiddy_StateEllieFall:
 _0804EE9C:
 	.word 0x08728E04
 _0804EEA0:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 
-	thumb_func_start sub_0804EEA4
-sub_0804EEA4:
+	thumb_func_start Kiddy_StateEllieJump
+Kiddy_StateEllieJump:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -32042,7 +32108,7 @@ _0804F0E2:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r0, #0x74
 	movs r1, #0x80
@@ -32374,7 +32440,7 @@ _0804F378:
 _0804F37C:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -33421,7 +33487,7 @@ _0804FB2E:
 _0804FB44:
 	.word 0x08728E04
 _0804FB48:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 _0804FB4C:
 	mov r0, sb
 	bl CarriedObject_GetCarryData
@@ -33613,7 +33679,7 @@ _0804FCA6:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl PlayerKong_BufferRoll

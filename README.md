@@ -51,15 +51,15 @@ python3 tools/rominfo.py
 * **Progress (named)**: functions with a real name in `symbols/<ver>.sym`, out of every function the generator
   found. This is the headline completion figure.
 
-Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in [`docs/notes.md`](docs/notes.md). Per-subsystem notes (structs, state machines, game modes) are in [`docs/subsystems.md`](docs/subsystems.md).
+Regenerate with `python3 tools/symbols.py progress`. *Code area explained* counts the decoded code plus raw bytes covered by a named data symbol. Data formats are tracked in [`docs/notes.md`](docs/notes.md). Per-subsystem notes (structs, state machines, game modes) are in [`docs/subsystems.md`](docs/subsystems.md).
 
 <!-- progress:start -->
-| Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |
-|---------|-----------------------|-------------------|-----------------|------------------|
-| USA (BDQE) | yes | 74.7% | 5275 / 5290 | 99.72% |
-| Europe (BDQP) | yes | 69.2% | 5254 / 5313 | 98.89% |
-| Japan (BDQJ) | yes | 74.9% | 5251 / 5319 | 98.72% |
-| Prototype 2005-05-06 (A5NE) | yes | 74.0% | 4786 / 5251 | 91.14% |
+| Version | Builds byte-identical | Code area decoded | Code area explained | Functions named | Progress (named) |
+|---------|-----------------------|-------------------|---------------------|-----------------|------------------|
+| USA (BDQE) | yes | 78.1% | 98.6% | 5633 / 5633 | 100.00% |
+| Europe (BDQP) | yes | 72.3% | 98.7% | 5644 / 5644 | 100.00% |
+| Japan (BDQJ) | yes | 78.2% | 98.6% | 5645 / 5645 | 100.00% |
+| Prototype 2005-05-06 (A5NE) | yes | 77.2% | 97.6% | 5570 / 5570 | 100.00% |
 <!-- progress:end -->
 
 ## Tools

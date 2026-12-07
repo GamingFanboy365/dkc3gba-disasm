@@ -112,6 +112,8 @@
 	.set gEndSequence, 0x03001230
 	.set gFrontend, 0x03001234
 	.set gSpriteWave, 0x03001238
+	.set gUnusedTourRoomIndex, 0x0300123C
+	.set gUnusedTourEventIndex, 0x03001244
 	.set gLevelPauseMenu, 0x0300124C
 	.set gHudCog, 0x0300125C
 	.set gHudDkCoin, 0x03001260
@@ -124,26 +126,34 @@
 	.set gHudBonusCoin, 0x0300127C
 	.set gBonusRoom, 0x03001284
 	.set gCurrentSong, 0x030012A0
+	.set gSndTrackVibrato, 0x030012F0
 	.set gSfxVolume, 0x030013E4
+	.set gSndMusicPaused, 0x030013E8
 	.set gSongRequest, 0x03001464
+	.set gSndTrackMono, 0x030014B0
 	.set gSongSection, 0x030023C0
 	.set gMusicVolume, 0x030023C4
 	.set gSfxHandles, 0x030023D0
+	.set gSndTrackEnvOverride, 0x030023F0
 	.set gSfxTimers, 0x03002430
 	.set gSfxChannels, 0x03003C60
+	.set gSndTempo, 0x03003D2C
 	.set gEepromType, 0x03003D38
-	.set ReturnBarrel_ReadPlacement, 0x0801D5AC
-	.set Barrel_ApplyGravity, 0x08021A78
-	.set Partner_UpdateIceSlide, 0x0803762C
-	.set Player_SlowDownX, 0x08041B04
-	.set Dixie_EllieTryGrabBarrel, 0x08042674
-	.set Dixie_EnguardeSlowDownX, 0x08044704
-	.set Dixie_EnguardeSlowDownY, 0x08044728
-	.set Player_UpdateJumpBuffer, 0x0805D0FC
+	.set gUnusedArcTanTable, 0x080028B4
+	.set gSongEventLengths, 0x080B0CB4
+	.set gSndEnvRateTable, 0x080B0EDC
+	.set gSnowTileAnim, 0x080B1E90
+	.set gWorldMapTileAnim, 0x080BB120
+	.set gRipcurlReefTileAnim, 0x080D1EE0
 	.set gKonveyorTileAnim, 0x080D3870
+	.set gBananaLayouts, 0x080D3D40
+	.set gTimeFormatStrings, 0x080E0B64
+	.set gPowersOfTen, 0x080E0B90
+	.set gFramesPerTimeUnit, 0x080E0BA0
 	.set gKeyboardKeys, 0x080E325C
 	.set gBoomerGateFlags, 0x080E3764
 	.set gFrontendScreens, 0x080E3780
+	.set gUnusedTourRooms, 0x080E3D14
 	.set gEepromType4K, 0x080E4F1C
 	.set gEepromType64K, 0x080E4F28
 	.set gResourceDirectory, 0x080E5050
@@ -152,9 +162,11 @@
 	.set gCheatCodes, 0x086F56F0
 	.set gObjectListGroups, 0x086F5780
 	.set gObjectTypeSizes, 0x086F57F8
+	.set gMapDataTypeInfo, 0x086F59D0
 	.set gFunkyDestroyCheckpoints, 0x086F73B8
 	.set gFunkyRaceCheckpoints, 0x086F7400
 	.set gCrankyPrizeIcons, 0x086F9CB8
+	.set gUnusedTourMapEvents, 0x086FA1F8
 	.set gBoxShapeTable, 0x086FA2F0
 	.set gHitboxDefs, 0x086FA334
 	.set gActorClasses, 0x086FA988

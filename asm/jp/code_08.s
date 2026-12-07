@@ -2206,7 +2206,17 @@ RoomFxKnautilus_SetOffset:
 	.incbin "baserom_jp.gba", 0x81022, 0x2
 _08081024:
 	.word gRoomFxState
-	.incbin "baserom_jp.gba", 0x81028, 0x10
+
+	thumb_func_start RoomFxKnautilus_GetOffset
+RoomFxKnautilus_GetOffset:
+	ldr r0, _08081034 @ =gRoomFxState
+	ldr r0, [r0]
+	ldr r0, [r0]
+	ldr r0, [r0]
+	bx lr
+	.incbin "baserom_jp.gba", 0x81032, 0x2
+_08081034:
+	.word gRoomFxState
 
 	thumb_func_start RoomFxKnautilus_SetBob
 RoomFxKnautilus_SetBob:
@@ -3667,7 +3677,7 @@ RoomFxSnow_Init:
 	movs r1, #8
 	bl AllocA
 	adds r5, r0, #0
-	ldr r4, _08081B50 @ =0x080B1E90
+	ldr r4, _08081B50 @ =gSnowTileAnim
 	adds r0, r4, #0
 	movs r1, #1
 	bl BgTileAnim_SetLayerSet
@@ -3702,7 +3712,7 @@ RoomFxSnow_Init:
 	b _08081B82
 	.incbin "baserom_jp.gba", 0x81B4E, 0x2
 _08081B50:
-	.word 0x080B1E90
+	.word gSnowTileAnim
 _08081B54:
 	.word gBackground
 _08081B58:
@@ -4762,7 +4772,112 @@ RoomFxLakeside_DrawBubbles:
 	.incbin "baserom_jp.gba", 0x82352, 0x2
 _08082354:
 	.word gRoomFxState
-	.incbin "baserom_jp.gba", 0x82358, 0xE4
+
+	thumb_func_start RoomFxLakeside_InitUnused
+RoomFxLakeside_InitUnused:
+	push {r4, r5, lr}
+	sub sp, #4
+	adds r5, r0, #0
+	movs r0, #0x9b
+	lsls r0, r0, #2
+	movs r1, #8
+	bl AllocA
+	adds r4, r0, #0
+	ldr r0, _080823B8 @ =0x0400000C
+	ldrh r0, [r0]
+	movs r1, #0
+	strh r0, [r4, #0x14]
+	ldr r0, _080823BC @ =0x0400000E
+	ldrh r0, [r0]
+	strh r0, [r4, #0x16]
+	str r5, [r4, #4]
+	adds r0, r4, #0
+	adds r0, #0x1c
+	movs r2, #0x50
+	rsbs r2, r2, #0
+	str r1, [sp]
+	movs r1, #0xf
+	movs r3, #1
+	bl WaterWave_Init
+	adds r0, r4, #0
+	adds r0, #0x30
+	movs r1, #0xf
+	movs r2, #1
+	movs r3, #0
+	bl Bubbles_Init
+	ldr r0, _080823C0 @ =0x08082341
+	bl Sprite_CreateRaw
+	str r0, [r4, #0x18]
+	movs r1, #0xa
+	movs r2, #1
+	bl Sprite_SetOrder
+	ldr r0, _080823C4 @ =gRoomFxState
+	ldr r0, [r0]
+	str r4, [r0]
+	add sp, #4
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+_080823B8:
+	.word 0x0400000C
+_080823BC:
+	.word 0x0400000E
+_080823C0:
+	.word RoomFxLakeside_DrawBubbles+1
+_080823C4:
+	.word gRoomFxState
+
+	thumb_func_start RoomFxLakeside_FrameUnused
+RoomFxLakeside_FrameUnused:
+	push {r4, r5, r6, lr}
+	ldr r0, _08082434 @ =gRoomFxState
+	ldr r0, [r0]
+	ldr r6, [r0]
+	ldr r0, _08082438 @ =gBackground
+	ldr r4, [r0]
+	adds r4, #0x14
+	bl WaterLevel_Get
+	adds r5, r0, #0
+	asrs r5, r5, #8
+	ldr r0, [r4, #0x48]
+	subs r5, r5, r0
+	adds r0, r6, #0
+	adds r0, #0x1c
+	adds r1, r5, #0
+	movs r2, #0
+	bl WaterWave_Update
+	adds r0, r6, #0
+	adds r1, r5, #0
+	bl RoomFxLakeside_DrawSurfaceBg2
+	adds r0, r6, #0
+	adds r1, r5, #0
+	bl RoomFxLakeside_SplitPriority
+	adds r0, r6, #0
+	adds r1, r5, #0
+	bl RoomFxLakeside_DrawSurfaceBg3
+	adds r0, r6, #0
+	adds r1, r5, #0
+	bl RoomFxLakeside_SplitBlend
+	bl WaterLevel_Get
+	asrs r0, r0, #8
+	str r0, [r6, #0x30]
+	movs r0, #0
+	str r0, [r6, #0x34]
+	adds r0, r6, #0
+	adds r0, #0x30
+	bl Bubbles_Update
+	ldr r0, [r6, #0x18]
+	movs r1, #0
+	movs r2, #0
+	movs r3, #0
+	bl Sprite_SetPosition
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+_08082434:
+	.word gRoomFxState
+_08082438:
+	.word gBackground
 
 	thumb_func_start RoomFxLakeside_SplitPriority
 RoomFxLakeside_SplitPriority:
@@ -7399,7 +7514,7 @@ RoomFxRipcurlReef_Init:
 	movs r2, #0x50
 	movs r3, #1
 	bl WaterWave_Init
-	ldr r4, _08083820 @ =0x080D1EE0
+	ldr r4, _08083820 @ =gRipcurlReefTileAnim
 	adds r0, r4, #0
 	movs r1, #3
 	bl BgTileAnim_SetLayerSet
@@ -7437,7 +7552,7 @@ _08083818:
 _0808381C:
 	.word 0x04000010
 _08083820:
-	.word 0x080D1EE0
+	.word gRipcurlReefTileAnim
 _08083824:
 	.word RoomFxUnderwater_DrawBubbles+1
 _08083828:
@@ -8832,7 +8947,17 @@ WaterLineFx_GetOffset:
 	.incbin "baserom_jp.gba", 0x84282, 0x2
 _08084284:
 	.word gRoomFxState
-	.incbin "baserom_jp.gba", 0x84288, 0x10
+
+	thumb_func_start WaterLineFx_GetSecondOffset
+WaterLineFx_GetSecondOffset:
+	ldr r0, _08084294 @ =gRoomFxState
+	ldr r0, [r0]
+	ldr r0, [r0]
+	ldr r0, [r0, #4]
+	bx lr
+	.incbin "baserom_jp.gba", 0x84292, 0x2
+_08084294:
+	.word gRoomFxState
 
 	thumb_func_start WaterLineFx_Nullsub
 WaterLineFx_Nullsub:
@@ -9127,7 +9252,7 @@ RoomFxWorldMap_Init:
 	movs r1, #8
 	bl AllocA
 	adds r5, r0, #0
-	ldr r4, _080844F8 @ =0x080BB120
+	ldr r4, _080844F8 @ =gWorldMapTileAnim
 	adds r0, r4, #0
 	movs r1, #3
 	bl BgTileAnim_SetLayerSet
@@ -9166,7 +9291,7 @@ _080844B8:
 	pop {r0}
 	bx r0
 _080844F8:
-	.word 0x080BB120
+	.word gWorldMapTileAnim
 _080844FC:
 	.word 0x0400001C
 _08084500:
@@ -11097,7 +11222,60 @@ _08085388:
 	.word 0x03000E20
 _0808538C:
 	.word gTerrain
-	.incbin "baserom_jp.gba", 0x85390, 0x60
+
+	thumb_func_start TerrainList_ContainsPoint
+TerrainList_ContainsPoint:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	mov r8, r0
+	adds r7, r1, #0
+	ldr r0, _080853C8 @ =0x03000E18
+	ldr r4, [r0]
+	movs r5, #0
+	ldr r0, _080853CC @ =0x03000E04
+	ldr r0, [r0]
+	cmp r5, r0
+	bge _080853E0
+	ldr r6, _080853D0 @ =0x000004FF
+_080853AA:
+	ldrh r1, [r4, #8]
+	adds r0, r6, #0
+	ands r0, r1
+	cmp r0, r6
+	bne _080853D4
+	adds r0, r4, #0
+	mov r1, r8
+	adds r2, r7, #0
+	bl Polygon32_ContainsPoint
+	cmp r0, #0
+	beq _080853D4
+	movs r0, #1
+	b _080853E2
+	.incbin "baserom_jp.gba", 0x853C6, 0x2
+_080853C8:
+	.word 0x03000E18
+_080853CC:
+	.word 0x03000E04
+_080853D0:
+	.word 0x000004FF
+_080853D4:
+	adds r4, #0xc
+	adds r5, #1
+	ldr r0, _080853EC @ =0x03000E04
+	ldr r0, [r0]
+	cmp r5, r0
+	blt _080853AA
+_080853E0:
+	movs r0, #0
+_080853E2:
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
+_080853EC:
+	.word 0x03000E04
 
 	thumb_func_start ObjectList_Build
 ObjectList_Build:
@@ -12043,7 +12221,86 @@ _08085AB8:
 	.word 0x03000878
 _08085ABC:
 	.word 0x03000880
-	.incbin "baserom_jp.gba", 0x85AC0, 0x8C
+
+	thumb_func_start Zones_IsType7GridAt
+Zones_IsType7GridAt:
+	push {lr}
+	bl Zones_GetType7GridPhase
+	cmp r0, #0
+	blt _08085ACE
+	movs r0, #1
+	b _08085AD0
+_08085ACE:
+	movs r0, #0
+_08085AD0:
+	pop {r1}
+	bx r1
+
+	thumb_func_start Zones_GetType7GridPhase
+Zones_GetType7GridPhase:
+	push {r4, r5, r6, r7, lr}
+	sub sp, #8
+	adds r6, r0, #0
+	adds r5, r1, #0
+	movs r7, #0xb
+	ldr r4, _08085AF0 @ =gBackground
+	ldr r0, [r4]
+	movs r1, #6
+	ldrsh r0, [r0, r1]
+	bl Room_TestFlag2000
+	cmp r0, #0
+	beq _08085AF8
+	b _08085B06
+_08085AF0:
+	.word gBackground
+_08085AF4:
+	adds r0, r1, #0
+	b _08085B44
+_08085AF8:
+	ldr r0, [r4]
+	movs r2, #6
+	ldrsh r0, [r0, r2]
+	bl Room_TestFlag4000
+	cmp r0, #0
+	beq _08085B0A
+_08085B06:
+	movs r7, #1
+	rsbs r7, r7, #0
+_08085B0A:
+	ldr r0, _08085B10 @ =0x03000880
+	ldr r0, [r0]
+	b _08085B2E
+_08085B10:
+	.word 0x03000880
+_08085B14:
+	asrs r1, r5, #8
+	movs r2, #0x1a
+	ldrsh r0, [r4, r2]
+	subs r0, r1, r0
+	subs r1, r0, r7
+	movs r0, #0x18
+	bl Modulo
+	adds r1, r0, #0
+	cmp r1, #4
+	bls _08085AF4
+	adds r0, r4, #0
+	adds r0, #0x1c
+_08085B2E:
+	str r5, [sp]
+	add r1, sp, #4
+	movs r2, #7
+	adds r3, r6, #0
+	bl Zones_FindNext
+	adds r4, r0, #0
+	cmp r4, #0
+	bne _08085B14
+	movs r0, #1
+	rsbs r0, r0, #0
+_08085B44:
+	add sp, #8
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
 
 	thumb_func_start Zones_HasTypeAt
 Zones_HasTypeAt:
@@ -13797,7 +14054,23 @@ _08086BEE:
 _08086BF2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x86BF6, 0x1E
+	.incbin "baserom_jp.gba", 0x86BF6, 0x2
+
+	thumb_func_start Room_StopWaterSfx
+Room_StopWaterSfx:
+	push {lr}
+	bl Room_HasWater
+	cmp r0, #0
+	beq _08086C0C
+	ldr r0, _08086C10 @ =gLevelState
+	ldr r0, [r0]
+	ldr r0, [r0, #0x4c]
+	bl Sfx_Stop
+_08086C0C:
+	pop {r0}
+	bx r0
+_08086C10:
+	.word gLevelState
 
 	thumb_func_start RoomFx_HdmaVBlank
 RoomFx_HdmaVBlank:
@@ -13966,8 +14239,8 @@ RoomFxKonveyor_VBlank:
 _08086D90:
 	.word gLevelState
 
-	thumb_func_start sub_08086D94
-sub_08086D94:
+	thumb_func_start LevelMusic_UpdateSwimMix
+LevelMusic_UpdateSwimMix:
 	push {r4, r5, r6, lr}
 	ldr r1, _08086DE8 @ =gSongRequest
 	ldr r0, [r1]
@@ -14030,7 +14303,7 @@ _08086DF4:
 	movs r4, #1
 _08086E0E:
 	adds r0, r4, #0
-	bl sub_08086E20
+	bl LevelMusic_RampSwimMix
 _08086E14:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -14039,8 +14312,8 @@ _08086E14:
 _08086E1C:
 	.word gPlayerActor
 
-	thumb_func_start sub_08086E20
-sub_08086E20:
+	thumb_func_start LevelMusic_RampSwimMix
+LevelMusic_RampSwimMix:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -16050,7 +16323,587 @@ RoomFxSunkenSpruce_DrawBubbles:
 	bx r0
 _08087D28:
 	.word gRoomFxSunkenSpruce
-	.incbin "baserom_jp.gba", 0x87D2C, 0x490
+
+	thumb_func_start RoomFxUnused_Init
+RoomFxUnused_Init:
+	push {r4, r5, lr}
+	sub sp, #4
+	ldr r5, _08087DD4 @ =gRoomFxUnused
+	movs r0, #0xc6
+	lsls r0, r0, #1
+	movs r1, #8
+	bl AllocA
+	str r0, [r5]
+	movs r4, #0
+	str r4, [r0]
+	movs r2, #1
+	rsbs r2, r2, #0
+	str r2, [r0, #4]
+	movs r3, #0xb6
+	lsls r3, r3, #1
+	adds r1, r0, r3
+	str r2, [r1]
+	movs r1, #0xb8
+	lsls r1, r1, #1
+	adds r0, r0, r1
+	str r2, [r0]
+	ldr r2, _08087DD8 @ =0x04000018
+	movs r0, #1
+	str r0, [sp]
+	movs r0, #0
+	movs r1, #2
+	movs r3, #4
+	bl HDma_Setup
+	ldr r0, [r5]
+	adds r0, #0xc
+	movs r2, #0xf0
+	rsbs r2, r2, #0
+	str r4, [sp]
+	movs r1, #4
+	movs r3, #2
+	bl WaterWave_Init
+	ldr r0, [r5]
+	adds r0, #0x20
+	movs r1, #0xf
+	movs r2, #1
+	movs r3, #0
+	bl Bubbles_Init
+	ldr r0, _08087DDC @ =0x080881BD
+	bl Sprite_CreateRaw
+	adds r1, r0, #0
+	ldr r0, [r5]
+	str r1, [r0, #8]
+	movs r4, #0x9a
+	lsls r4, r4, #1
+	adds r0, r0, r4
+	bl Motion_Reset
+	ldr r0, [r5]
+	adds r0, r0, r4
+	movs r1, #0x20
+	bl Motion_SetDecelX
+	ldr r0, [r5]
+	adds r0, r0, r4
+	movs r1, #0x10
+	bl Motion_SetDecelY
+	bl ResetBlendRegs
+	movs r0, #1
+	bl Blend_SetEffect
+	movs r0, #8
+	movs r1, #0xa
+	bl Blend_SetFirstTarget
+	movs r0, #7
+	movs r1, #6
+	bl Blend_SetSecondTarget
+	add sp, #4
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+_08087DD4:
+	.word gRoomFxUnused
+_08087DD8:
+	.word 0x04000018
+_08087DDC:
+	.word RoomFxUnused_DrawBubbles+1
+
+	thumb_func_start RoomFxUnused_Frame
+RoomFxUnused_Frame:
+	push {r4, r5, r6, lr}
+	movs r3, #0
+	ldr r5, _08087E14 @ =gRoomFxUnused
+	ldr r1, [r5]
+	ldr r2, [r1]
+	ldr r0, [r1, #4]
+	cmp r2, r0
+	beq _08087DF4
+	str r2, [r1, #4]
+	movs r3, #1
+_08087DF4:
+	ldr r0, [r5]
+	ldr r0, [r0]
+	cmp r0, #1
+	beq _08087E18
+	cmp r0, #1
+	blo _08087E02
+	b _0808800C
+_08087E02:
+	bl Player_IsRidingToboggan
+	cmp r0, #0
+	bne _08087E0C
+	b _0808800C
+_08087E0C:
+	ldr r1, [r5]
+	movs r0, #1
+	str r0, [r1]
+	b _0808800C
+_08087E14:
+	.word gRoomFxUnused
+_08087E18:
+	cmp r3, #0
+	beq _08087E6E
+	movs r0, #1
+	movs r1, #0
+	bl MapData_FindById
+	ldr r3, [r5]
+	movs r2, #0xbe
+	lsls r2, r2, #1
+	adds r1, r3, r2
+	str r0, [r1]
+	movs r4, #0xb6
+	lsls r4, r4, #1
+	adds r2, r3, r4
+	ldr r1, _08087EA4 @ =gBackground
+	ldr r1, [r1]
+	ldr r1, [r1, #0x58]
+	lsls r1, r1, #8
+	str r1, [r2]
+	movs r1, #0xb8
+	lsls r1, r1, #1
+	adds r2, r3, r1
+	movs r4, #4
+	ldrsh r1, [r0, r4]
+	str r1, [r2]
+	movs r1, #0xba
+	lsls r1, r1, #1
+	adds r2, r3, r1
+	movs r4, #2
+	ldrsh r1, [r0, r4]
+	str r1, [r2]
+	movs r2, #0xbc
+	lsls r2, r2, #1
+	adds r1, r3, r2
+	movs r4, #4
+	ldrsh r0, [r0, r4]
+	str r0, [r1]
+	movs r1, #0x9a
+	lsls r1, r1, #1
+	adds r0, r3, r1
+	adds r1, #0xcc
+	bl Motion_SetTargetVelY
+_08087E6E:
+	ldr r2, [r5]
+	movs r3, #0xb6
+	lsls r3, r3, #1
+	adds r1, r2, r3
+	movs r6, #0xba
+	lsls r6, r6, #1
+	adds r0, r2, r6
+	ldr r1, [r1]
+	ldr r0, [r0]
+	cmp r1, r0
+	blt _08087EC0
+	movs r4, #0xbe
+	lsls r4, r4, #1
+	adds r0, r2, r4
+	ldr r0, [r0]
+	movs r1, #0
+	bl MapData_GetLink
+	adds r2, r0, #0
+	ldr r3, [r5]
+	adds r4, r3, r4
+	str r2, [r4]
+	cmp r2, #0
+	bne _08087EA8
+	movs r0, #2
+	str r0, [r3]
+	b _08087EC0
+_08087EA4:
+	.word gBackground
+_08087EA8:
+	adds r1, r3, r6
+	movs r4, #2
+	ldrsh r0, [r2, r4]
+	lsls r0, r0, #8
+	str r0, [r1]
+	movs r0, #0xbc
+	lsls r0, r0, #1
+	adds r1, r3, r0
+	movs r3, #4
+	ldrsh r0, [r2, r3]
+	lsls r0, r0, #8
+	str r0, [r1]
+_08087EC0:
+	ldr r5, _08087F00 @ =gRoomFxUnused
+	ldr r0, [r5]
+	movs r4, #0xb1
+	lsls r4, r4, #1
+	adds r0, r0, r4
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	bl Abs
+	adds r4, r0, #0
+	movs r0, #0x80
+	lsls r0, r0, #2
+	cmp r4, r0
+	bne _08087F10
+	ldr r3, [r5]
+	movs r2, #0xbc
+	lsls r2, r2, #1
+	adds r0, r3, r2
+	subs r2, #8
+	adds r1, r3, r2
+	ldr r2, [r0]
+	ldr r0, [r1]
+	cmp r2, r0
+	ble _08087F04
+	movs r1, #0x9a
+	lsls r1, r1, #1
+	adds r0, r3, r1
+	adds r1, r4, #0
+	bl Motion_SetTargetVelY
+	b _08087F10
+	.incbin "baserom_jp.gba", 0x87EFE, 0x2
+_08087F00:
+	.word gRoomFxUnused
+_08087F04:
+	movs r2, #0x9a
+	lsls r2, r2, #1
+	adds r0, r3, r2
+	ldr r1, _08087F3C @ =0xFFFFFE00
+	bl Motion_SetTargetVelY
+_08087F10:
+	ldr r0, _08087F40 @ =gPlayerActor
+	ldr r2, [r0]
+	ldr r0, _08087F44 @ =gRoomFxUnused
+	ldr r3, [r0]
+	movs r4, #0xb6
+	lsls r4, r4, #1
+	adds r1, r3, r4
+	ldr r0, [r2]
+	ldr r1, [r1]
+	subs r0, r0, r1
+	movs r1, #0x80
+	lsls r1, r1, #6
+	cmp r0, r1
+	ble _08087F48
+	movs r1, #0x9a
+	lsls r1, r1, #1
+	adds r0, r3, r1
+	movs r1, #0x80
+	lsls r1, r1, #3
+	bl Motion_SetTargetVelX
+	b _08087F56
+_08087F3C:
+	.word 0xFFFFFE00
+_08087F40:
+	.word gPlayerActor
+_08087F44:
+	.word gRoomFxUnused
+_08087F48:
+	movs r2, #0x9a
+	lsls r2, r2, #1
+	adds r0, r3, r2
+	movs r1, #0x80
+	lsls r1, r1, #2
+	bl Motion_SetTargetVelX
+_08087F56:
+	ldr r4, _080880D8 @ =gRoomFxUnused
+	ldr r2, [r4]
+	movs r3, #0xb6
+	lsls r3, r3, #1
+	adds r0, r2, r3
+	adds r3, #4
+	adds r1, r2, r3
+	subs r3, #0x3c
+	adds r2, r2, r3
+	bl Motion_Apply
+	ldr r0, [r4]
+	movs r1, #0xc0
+	lsls r1, r1, #1
+	adds r0, r0, r1
+	ldr r0, [r0]
+	cmp r0, #0
+	bne _08087FA0
+	movs r0, #0x9d
+	bl Sprite_CreateDefault
+	adds r1, r0, #0
+	ldr r0, [r4]
+	movs r2, #0xc0
+	lsls r2, r2, #1
+	adds r0, r0, r2
+	str r1, [r0]
+	cmp r1, #0
+	beq _08087FA0
+	ldr r0, _080880DC @ =gBackground
+	ldr r0, [r0]
+	adds r0, #0xe9
+	ldrb r2, [r0]
+	adds r0, r1, #0
+	movs r1, #8
+	bl Sprite_SetOrder
+_08087FA0:
+	ldr r4, _080880D8 @ =gRoomFxUnused
+	ldr r0, [r4]
+	movs r3, #0xc2
+	lsls r3, r3, #1
+	adds r0, r0, r3
+	ldr r0, [r0]
+	cmp r0, #0
+	bne _08087FD6
+	movs r0, #0x9d
+	bl Sprite_CreateDefault
+	adds r1, r0, #0
+	ldr r0, [r4]
+	movs r4, #0xc2
+	lsls r4, r4, #1
+	adds r0, r0, r4
+	str r1, [r0]
+	cmp r1, #0
+	beq _08087FD6
+	ldr r0, _080880DC @ =gBackground
+	ldr r0, [r0]
+	adds r0, #0xe9
+	ldrb r2, [r0]
+	adds r0, r1, #0
+	movs r1, #8
+	bl Sprite_SetOrder
+_08087FD6:
+	ldr r4, _080880D8 @ =gRoomFxUnused
+	ldr r0, [r4]
+	movs r1, #0xc4
+	lsls r1, r1, #1
+	adds r0, r0, r1
+	ldr r0, [r0]
+	cmp r0, #0
+	bne _0808800C
+	movs r0, #0x9d
+	bl Sprite_CreateDefault
+	adds r1, r0, #0
+	ldr r0, [r4]
+	movs r2, #0xc4
+	lsls r2, r2, #1
+	adds r0, r0, r2
+	str r1, [r0]
+	cmp r1, #0
+	beq _0808800C
+	ldr r0, _080880DC @ =gBackground
+	ldr r0, [r0]
+	adds r0, #0xe9
+	ldrb r2, [r0]
+	adds r0, r1, #0
+	movs r1, #8
+	bl Sprite_SetOrder
+_0808800C:
+	ldr r4, _080880D8 @ =gRoomFxUnused
+	ldr r0, [r4]
+	movs r3, #0xc0
+	lsls r3, r3, #1
+	adds r0, r0, r3
+	ldr r0, [r0]
+	cmp r0, #0
+	beq _08088040
+	movs r1, #0x50
+	bl Sprite_AdvanceFrameLooped
+	ldr r2, [r4]
+	movs r1, #0xc0
+	lsls r1, r1, #1
+	adds r0, r2, r1
+	ldr r0, [r0]
+	movs r3, #0xb6
+	lsls r3, r3, #1
+	adds r1, r2, r3
+	ldr r1, [r1]
+	adds r3, #4
+	adds r2, r2, r3
+	ldr r2, [r2]
+	movs r3, #0x80
+	bl Sprite_SetPosition
+_08088040:
+	ldr r0, [r4]
+	movs r1, #0xc2
+	lsls r1, r1, #1
+	adds r0, r0, r1
+	ldr r0, [r0]
+	cmp r0, #0
+	beq _08088074
+	movs r1, #0x50
+	bl Sprite_AdvanceFrameLooped
+	ldr r2, [r4]
+	movs r3, #0xc2
+	lsls r3, r3, #1
+	adds r0, r2, r3
+	ldr r0, [r0]
+	subs r3, #0x18
+	adds r1, r2, r3
+	ldr r1, [r1]
+	adds r3, #4
+	adds r2, r2, r3
+	ldr r2, [r2]
+	ldr r3, _080880E0 @ =0xFFFFC000
+	adds r2, r2, r3
+	movs r3, #0x80
+	bl Sprite_SetPosition
+_08088074:
+	ldr r0, [r4]
+	movs r1, #0xc4
+	lsls r1, r1, #1
+	adds r0, r0, r1
+	ldr r0, [r0]
+	cmp r0, #0
+	beq _080880AA
+	movs r1, #0x50
+	bl Sprite_AdvanceFrameLooped
+	ldr r2, [r4]
+	movs r3, #0xc4
+	lsls r3, r3, #1
+	adds r0, r2, r3
+	ldr r0, [r0]
+	subs r3, #0x1c
+	adds r1, r2, r3
+	ldr r1, [r1]
+	adds r3, #4
+	adds r2, r2, r3
+	ldr r2, [r2]
+	movs r3, #0x80
+	lsls r3, r3, #7
+	adds r2, r2, r3
+	movs r3, #0x80
+	bl Sprite_SetPosition
+_080880AA:
+	ldr r0, _080880DC @ =gBackground
+	ldr r2, [r0]
+	movs r1, #0x80
+	lsls r1, r1, #1
+	adds r0, r2, r1
+	movs r1, #0
+	str r1, [r0]
+	movs r3, #0x82
+	lsls r3, r3, #1
+	adds r0, r2, r3
+	str r1, [r0]
+	ldr r0, [r4]
+	adds r0, #0xc
+	movs r2, #0
+	bl WaterWave_Update
+	ldr r0, [r4]
+	bl RoomFxUnused_UpdateBg2
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x880D6, 0x2
+_080880D8:
+	.word gRoomFxUnused
+_080880DC:
+	.word gBackground
+_080880E0:
+	.word 0xFFFFC000
+
+	thumb_func_start RoomFxUnused_UpdateBg2
+RoomFxUnused_UpdateBg2:
+	push {lr}
+	adds r2, r0, #0
+	movs r1, #0xb6
+	lsls r1, r1, #1
+	adds r0, r2, r1
+	ldr r1, [r0]
+	asrs r1, r1, #8
+	ldr r0, _08088118 @ =gBackground
+	ldr r3, [r0]
+	ldr r0, [r3, #0x58]
+	cmp r1, r0
+	blt _08088110
+	movs r1, #0xb8
+	lsls r1, r1, #1
+	adds r0, r2, r1
+	ldr r1, [r0]
+	asrs r1, r1, #8
+	subs r1, #0x80
+	ldr r0, [r3, #0x5c]
+	adds r0, #0xa0
+	cmp r1, r0
+	ble _0808811C
+_08088110:
+	adds r0, r2, #0
+	bl RoomFxUnused_HideBg2
+	b _08088122
+_08088118:
+	.word gBackground
+_0808811C:
+	adds r0, r2, #0
+	bl RoomFxUnused_PlaceBg2
+_08088122:
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x88126, 0x2
+
+	thumb_func_start RoomFxUnused_HideBg2
+RoomFxUnused_HideBg2:
+	push {lr}
+	sub sp, #4
+	ldr r0, _08088154 @ =0x04000018
+	movs r1, #0
+	mov r2, sp
+	bl HDma_GetLineTarget
+	adds r1, r0, #0
+	movs r0, #0x80
+	lsls r0, r0, #1
+	adds r3, r0, #0
+	ldr r0, [sp]
+	lsls r0, r0, #1
+	movs r2, #0x9f
+_08088144:
+	strh r3, [r1]
+	adds r1, r1, r0
+	subs r2, #1
+	cmp r2, #0
+	bge _08088144
+	add sp, #4
+	pop {r0}
+	bx r0
+_08088154:
+	.word 0x04000018
+
+	thumb_func_start RoomFxUnused_PlaceBg2
+RoomFxUnused_PlaceBg2:
+	push {r4, r5, lr}
+	sub sp, #4
+	adds r4, r0, #0
+	ldr r0, _080881B4 @ =0x04000018
+	movs r1, #0
+	mov r2, sp
+	bl HDma_GetLineTarget
+	adds r3, r0, #0
+	movs r1, #0xb6
+	lsls r1, r1, #1
+	adds r0, r4, r1
+	ldr r1, [r0]
+	asrs r1, r1, #8
+	ldr r0, _080881B8 @ =gBackground
+	ldr r2, [r0]
+	ldr r0, [r2, #0x58]
+	subs r1, r1, r0
+	movs r0, #0xc0
+	subs r5, r0, r1
+	movs r1, #0xb8
+	lsls r1, r1, #1
+	adds r0, r4, r1
+	ldr r0, [r0]
+	asrs r0, r0, #8
+	ldr r1, [r2, #0x5c]
+	subs r0, r0, r1
+	movs r1, #0x80
+	subs r4, r1, r0
+	ldr r0, [sp]
+	lsls r1, r0, #1
+	movs r2, #0x9f
+_08088198:
+	ldrh r0, [r3]
+	adds r0, r0, r5
+	strh r0, [r3]
+	ldrh r0, [r3, #2]
+	adds r0, r0, r4
+	strh r0, [r3, #2]
+	adds r3, r3, r1
+	subs r2, #1
+	cmp r2, #0
+	bge _08088198
+	add sp, #4
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+_080881B4:
+	.word 0x04000018
+_080881B8:
+	.word gBackground
 
 	thumb_func_start RoomFxUnused_DrawBubbles
 RoomFxUnused_DrawBubbles:
@@ -16819,7 +17672,39 @@ _08088784:
 	.word gMapSurfaces
 _08088788:
 	.word gMapSurfaceCount
-	.incbin "baserom_jp.gba", 0x8878C, 0x38
+
+	thumb_func_start MapBoat_DisableWalls
+MapBoat_DisableWalls:
+	push {r4, r5, r6, lr}
+	ldr r0, _080887BC @ =gMapSurfaces
+	ldr r4, [r0]
+	movs r5, #0
+	ldr r1, _080887C0 @ =gMapSurfaceCount
+	ldr r0, [r1]
+	cmp r5, r0
+	bge _080887B4
+	adds r6, r1, #0
+_0808879E:
+	ldr r0, [r4, #0xc]
+	cmp r0, #0x14
+	bne _080887AA
+	adds r0, r4, #0
+	bl MapSurface_Disable
+_080887AA:
+	adds r4, #0x38
+	adds r5, #1
+	ldr r0, [r6]
+	cmp r5, r0
+	blt _0808879E
+_080887B4:
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x887BA, 0x2
+_080887BC:
+	.word gMapSurfaces
+_080887C0:
+	.word gMapSurfaceCount
 
 	thumb_func_start MapBoat_StateParked
 MapBoat_StateParked:
@@ -17597,18 +18482,23 @@ _08088D50:
 	bx r0
 	.incbin "baserom_jp.gba", 0x88D56, 0x2
 _08088D58:
-	.word sub_08088D6C+1
+	.word MapCircleSecret_StateWait+1
 
-	thumb_func_start sub_08088D5C
-sub_08088D5C:
+	thumb_func_start MapCircleSecret_Update
+MapCircleSecret_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x88D66, 0x6
+	.incbin "baserom_jp.gba", 0x88D66, 0x2
 
-	thumb_func_start sub_08088D6C
-sub_08088D6C:
+	thumb_func_start MapCircleSecret_Destroy
+MapCircleSecret_Destroy:
+	bx lr
+	.incbin "baserom_jp.gba", 0x88D6A, 0x2
+
+	thumb_func_start MapCircleSecret_StateWait
+MapCircleSecret_StateWait:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl MapCircleSecret_IsKongInRing
@@ -17765,7 +18655,7 @@ _08088E8A:
 _08088E9C:
 	.word 0x00000707
 _08088EA0:
-	.word sub_08088D6C+1
+	.word MapCircleSecret_StateWait+1
 
 	thumb_func_start MapCircleSecret_IsKongInRing
 MapCircleSecret_IsKongInRing:
@@ -18025,7 +18915,21 @@ _08089086:
 _0808908A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x8908E, 0x1A
+	.incbin "baserom_jp.gba", 0x8908E, 0x2
+
+	thumb_func_start WorldMapEvent_Free
+WorldMapEvent_Free:
+	push {r4, lr}
+	ldr r4, _080890A4 @ =gWorldMapEvent
+	ldr r0, [r4]
+	bl Free
+	movs r0, #0
+	str r0, [r4]
+	pop {r4}
+	pop {r0}
+	bx r0
+_080890A4:
+	.word gWorldMapEvent
 
 	thumb_func_start WorldMapEvent_StartCannon
 WorldMapEvent_StartCannon:
@@ -20100,7 +21004,79 @@ _08089FCC:
 _08089FCE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0x89FD2, 0x7A
+	.incbin "baserom_jp.gba", 0x89FD2, 0x2
+
+	thumb_func_start WorldMapPartner_IsInVehicle
+WorldMapPartner_IsInVehicle:
+	push {lr}
+	ldr r0, _08089FEC @ =gActorList
+	ldr r1, [r0]
+	movs r0, #0x3a
+	bl FindActorByClass
+	ldr r1, [r0, #0x5c]
+	ldr r0, _08089FF0 @ =0x0808A755
+	cmp r1, r0
+	beq _08089FF4
+	movs r0, #0
+	b _08089FF6
+_08089FEC:
+	.word gActorList
+_08089FF0:
+	.word WorldMapPartner_StateInVehicle+1
+_08089FF4:
+	movs r0, #1
+_08089FF6:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x89FFA, 0x2
+
+	thumb_func_start WorldMapPartner_IsInCraft
+WorldMapPartner_IsInCraft:
+	push {lr}
+	bl WorldMapPartner_IsInVehicle
+	cmp r0, #0
+	beq _0808A01C
+	ldr r0, _0808A018 @ =gGameState
+	adds r0, #0xcc
+	ldr r0, [r0]
+	subs r0, #1
+	cmp r0, #2
+	bhi _0808A01C
+	movs r0, #1
+	b _0808A01E
+	.incbin "baserom_jp.gba", 0x8A016, 0x2
+_0808A018:
+	.word gGameState
+_0808A01C:
+	movs r0, #0
+_0808A01E:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x8A022, 0x2
+
+	thumb_func_start WorldMapPartner_IsOnCableCar
+WorldMapPartner_IsOnCableCar:
+	push {lr}
+	ldr r0, _0808A03C @ =gActorList
+	ldr r1, [r0]
+	movs r0, #0x3a
+	bl FindActorByClass
+	ldr r1, [r0, #0x5c]
+	ldr r0, _0808A040 @ =0x0808A799
+	cmp r1, r0
+	beq _0808A044
+	movs r0, #0
+	b _0808A046
+_0808A03C:
+	.word gActorList
+_0808A040:
+	.word WorldMapPartner_StateCableCar+1
+_0808A044:
+	movs r0, #1
+_0808A046:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x8A04A, 0x2
 
 	thumb_func_start WorldMapPartner_IsInHopZone
 WorldMapPartner_IsInHopZone:
@@ -23046,7 +24022,39 @@ _0808B678:
 	.word gMapSurfaces
 _0808B67C:
 	.word gMapSurfaceCount
-	.incbin "baserom_jp.gba", 0x8B680, 0x38
+
+	thumb_func_start MapHovercraft_DisableWalls
+MapHovercraft_DisableWalls:
+	push {r4, r5, r6, lr}
+	ldr r0, _0808B6B0 @ =gMapSurfaces
+	ldr r4, [r0]
+	movs r5, #0
+	ldr r1, _0808B6B4 @ =gMapSurfaceCount
+	ldr r0, [r1]
+	cmp r5, r0
+	bge _0808B6A8
+	adds r6, r1, #0
+_0808B692:
+	ldr r0, [r4, #0xc]
+	cmp r0, #0x15
+	bne _0808B69E
+	adds r0, r4, #0
+	bl MapSurface_Disable
+_0808B69E:
+	adds r4, #0x38
+	adds r5, #1
+	ldr r0, [r6]
+	cmp r5, r0
+	blt _0808B692
+_0808B6A8:
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x8B6AE, 0x2
+_0808B6B0:
+	.word gMapSurfaces
+_0808B6B4:
+	.word gMapSurfaceCount
 
 	thumb_func_start MapHovercraft_StateParked
 MapHovercraft_StateParked:
@@ -26262,7 +27270,7 @@ _0808CFB8:
 _0808CFBC:
 	.word WorldMapKong_StateRoamMove+1
 _0808CFC0:
-	.word sub_0808DD0C+1
+	.word WorldMapKong_StateRoamIdle+1
 _0808CFC4:
 	.word WorldMapKong_StateInVehicle+1
 _0808CFC8:
@@ -26450,7 +27458,7 @@ _0808D104:
 _0808D108:
 	.word WorldMapKong_StateRoamMove+1
 _0808D10C:
-	.word sub_0808DD0C+1
+	.word WorldMapKong_StateRoamIdle+1
 _0808D110:
 	movs r0, #0
 _0808D112:
@@ -26828,7 +27836,7 @@ WorldMapKong_PlaceRoaming:
 _0808D39C:
 	.word gActorList
 _0808D3A0:
-	.word sub_0808DD0C+1
+	.word WorldMapKong_StateRoamIdle+1
 
 	thumb_func_start WorldMapKong_PlaceAtNode
 WorldMapKong_PlaceAtNode:
@@ -26894,7 +27902,7 @@ _0808D418:
 	b _0808D44E
 	.incbin "baserom_jp.gba", 0x8D42A, 0x2
 _0808D42C:
-	.word sub_0808DD0C+1
+	.word WorldMapKong_StateRoamIdle+1
 _0808D430:
 	ldr r0, _0808D464 @ =gGameState
 	adds r0, #0xcc
@@ -27215,7 +28223,7 @@ _0808D68C:
 	pop {r0}
 	bx r0
 _0808D694:
-	.word sub_0808DD0C+1
+	.word WorldMapKong_StateRoamIdle+1
 
 	thumb_func_start WorldMapKong_StateAtNode
 WorldMapKong_StateAtNode:
@@ -27786,7 +28794,7 @@ _0808DB06:
 	str r0, [r5, #0x5c]
 	b _0808DC18
 _0808DB0C:
-	.word sub_0808DD0C+1
+	.word WorldMapKong_StateRoamIdle+1
 _0808DB10:
 	rsbs r1, r7, #0
 	adds r0, r6, #0
@@ -28031,8 +29039,8 @@ _0808DCFA:
 _0808DD08:
 	.word gKeysNew
 
-	thumb_func_start sub_0808DD0C
-sub_0808DD0C:
+	thumb_func_start WorldMapKong_StateRoamIdle
+WorldMapKong_StateRoamIdle:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]

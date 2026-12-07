@@ -4,6 +4,7 @@
 	.set gRandomState, 0x03000010
 	.set gRandomStateHi, 0x03000014
 	.set gResCacheEnabled, 0x03000200
+	.set gLinkEnabled, 0x030002F8
 	.set gFrameCount, 0x03000300
 	.set gSoundVBlankDisabled, 0x03000304
 	.set gVBlankFlag, 0x03000308
@@ -12,6 +13,7 @@
 	.set gSoftResetDisabled, 0x03000320
 	.set gVBlankCount, 0x03000370
 	.set gObjPalRefs, 0x03000380
+	.set gLinkStatus, 0x03000390
 	.set gBackground, 0x0300039C
 	.set gSpriteCount, 0x030003A8
 	.set gNextGameMode, 0x030003AC
@@ -74,6 +76,7 @@
 	.set gResCache, 0x030010D0
 	.set gParticlePool, 0x0300120C
 	.set gAdaptiveHuffmanState, 0x03001210
+	.set gLink, 0x03001268
 	.set gFlushHook, 0x03001270
 	.set gVBlankCallback, 0x03001274
 	.set gBgTileAnimLayers, 0x03001280
@@ -105,9 +108,12 @@
 	.set gDojo, 0x03001308
 	.set gBirdCave, 0x0300130C
 	.set gCredits, 0x03001310
+	.set gAllTimeGreats, 0x03001314
 	.set gEndSequence, 0x03001318
 	.set gFrontend, 0x0300131C
 	.set gSpriteWave, 0x03001320
+	.set gUnusedTourRoomIndex, 0x03001324
+	.set gUnusedTourEventIndex, 0x0300132C
 	.set gLevelPauseMenu, 0x03001334
 	.set gHudCog, 0x03001344
 	.set gHudDkCoin, 0x03001348
@@ -120,25 +126,32 @@
 	.set gHudBonusCoin, 0x03001364
 	.set gBonusRoom, 0x0300136C
 	.set gCurrentSong, 0x03001390
+	.set gSndTrackVibrato, 0x030013E0
 	.set gSfxVolume, 0x030014B4
+	.set gSndMusicPaused, 0x030014B8
 	.set gSongRequest, 0x03001534
+	.set gSndTrackMono, 0x03001580
 	.set gSongSection, 0x03002790
 	.set gMusicVolume, 0x03002794
 	.set gSfxHandles, 0x030027A0
+	.set gSndTrackEnvOverride, 0x030027C0
 	.set gSfxTimers, 0x03002800
 	.set gSfxChannels, 0x03004310
+	.set gSndTempo, 0x03004404
 	.set gEepromType, 0x03004410
-	.set ReturnBarrel_ReadPlacement, 0x0801E1E4
-	.set Barrel_ApplyGravity, 0x08022330
-	.set Partner_UpdateIceSlide, 0x0803712C
-	.set Player_SlowDownX, 0x08040E20
-	.set Dixie_EllieTryGrabBarrel, 0x08041988
-	.set Dixie_EnguardeSlowDownX, 0x080439D0
-	.set Dixie_EnguardeSlowDownY, 0x08044110
-	.set Player_UpdateJumpBuffer, 0x0805B2E4
+	.set gUnusedArcTanTable, 0x080026B4
+	.set gSndEnvRateTable, 0x080A9950
+	.set gSnowTileAnim, 0x080AA900
+	.set gWorldMapTileAnim, 0x080B3B90
+	.set gRipcurlReefTileAnim, 0x080CA950
+	.set gBananaLayouts, 0x080CC2E0
+	.set gTimeFormatStrings, 0x080DD7F4
+	.set gPowersOfTen, 0x080DD820
+	.set gFramesPerTimeUnit, 0x080DD830
 	.set gKeyboardKeys, 0x080DFE60
 	.set gBoomerGateFlags, 0x080E0304
 	.set gFrontendScreens, 0x080E0324
+	.set gUnusedTourRooms, 0x080E0880
 	.set gEepromType4K, 0x080E1AE8
 	.set gEepromType64K, 0x080E1AF4
 	.set gResourceDirectory, 0x080E1E38
@@ -146,9 +159,11 @@
 	.set gSineTable, 0x087286A4
 	.set gObjectListGroups, 0x0872BBAC
 	.set gObjectTypeSizes, 0x0872BC24
+	.set gMapDataTypeInfo, 0x0872BDFC
 	.set gFunkyDestroyCheckpoints, 0x0872D770
 	.set gFunkyRaceCheckpoints, 0x0872D7BC
 	.set gCrankyPrizeIcons, 0x0872FF3C
+	.set gUnusedTourMapEvents, 0x08730480
 	.set gBoxShapeTable, 0x08730568
 	.set gHitboxDefs, 0x087305A8
 	.set gActorClasses, 0x08730BE4

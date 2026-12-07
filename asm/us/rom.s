@@ -15,6 +15,5 @@
 	.include "asm/us/code_08.s"
 	.include "asm/us/code_09.s"
 	.include "asm/us/code_0A.s"
-	.include "asm/us/code_0C.s"
 	.include "asm/us/code_0D.s"
 	.incbin "baserom_us.gba", 0xDF514

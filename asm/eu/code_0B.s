@@ -83,7 +83,7 @@ _080B0060:
 	ldr r0, _080B01F8 @ =0x03001390
 	movs r1, #1
 	str r1, [r0]
-	ldr r0, _080B01FC @ =0x03003D2C
+	ldr r0, _080B01FC @ =gSndTempo
 	movs r1, #0
 	str r1, [r0]
 	ldr r0, _080B0200 @ =gSongSection
@@ -99,11 +99,11 @@ _080B00BE:
 	bl Snd_ResetMusicChannels
 	bl Snd_ResetTrackPans
 	bl Snd_ResetTrackPitchBends
-	bl sub_080B0620
-	bl sub_080B06A0
+	bl Snd_ClearTrackWords
+	bl Snd_ResetTrackOverrides
 _080B00D2:
 	bl SndMix_ClearBuffer
-	ldr r0, _080B0208 @ =0x030013E8
+	ldr r0, _080B0208 @ =gSndMusicPaused
 	ldr r1, [r0]
 	cmp r1, #1
 	beq _080B00FE
@@ -218,13 +218,13 @@ _080B01F4:
 _080B01F8:
 	.word 0x03001390
 _080B01FC:
-	.word 0x03003D2C
+	.word gSndTempo
 _080B0200:
 	.word gSongSection
 _080B0204:
 	.word gSongSection
 _080B0208:
-	.word 0x030013E8
+	.word gSndMusicPaused
 _080B020C:
 	.word gCurrentSong
 _080B0210:
@@ -232,7 +232,38 @@ _080B0210:
 	.incbin "baserom_eu.gba", 0xB0214, 0x4
 _080B0218:
 	.word 0x03002CF4
-	.incbin "baserom_eu.gba", 0xB021C, 0x42
+	.incbin "baserom_eu.gba", 0xB021C, 0x10
+
+	thumb_func_start Snd_UpdateVibratoPhases
+Snd_UpdateVibratoPhases:
+	ldr r0, _080B04B0 @ =0x030012E8
+	ldr r7, _080B04B4 @ =0x030012EC
+	movs r1, #0x80
+	movs r6, #0
+_080B0234:
+	ldr r2, [r0, r1]
+	cmp r2, #0
+	bne _080B0242
+	str r6, [r7, r1]
+_080B023C:
+	subs r1, #8
+	bne _080B0234
+	bx lr
+_080B0242:
+	lsrs r3, r1, #3
+	subs r3, #1
+	ldr r4, _080B04B8 @ =0x03001470
+	movs r5, #4
+	muls r5, r3, r5
+	ldr r3, [r4, r5]
+	ldr r3, [r3, #0x3c]
+	adds r4, r0, r1
+	ldr r5, [r4, #4]
+	adds r3, r5, r3
+	ldr r5, _080B04BC @ =0x00FFFFFF
+	ands r3, r5
+	str r3, [r4, #4]
+	b _080B023C
 
 	thumb_func_start Snd_UpdateTimedSfx
 Snd_UpdateTimedSfx:
@@ -510,7 +541,43 @@ Snd_SetSfxVolume:
 	ldr r1, _080B0504 @ =gSfxVolume
 	str r0, [r1]
 	bx lr
-	.incbin "baserom_eu.gba", 0xB0434, 0x42
+
+	thumb_func_start Snd_GetTempo
+Snd_GetTempo:
+	ldr r1, _080B0508 @ =gSndTempo
+	ldr r0, [r1]
+	bx lr
+
+	thumb_func_start Snd_SetTempo
+Snd_SetTempo:
+	push {r4, r5, r6, r7, lr}
+	mov r3, r8
+	mov r4, sb
+	mov r5, sl
+	mov r6, fp
+	mov r7, ip
+	push {r3, r4, r5, r6, r7}
+	adds r1, r0, #0
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _080B050C @ =0x03002FCC
+	bx r0
+	.incbin "baserom_eu.gba", 0xB0454, 0x12
+
+	thumb_func_start Snd_PauseMusic
+Snd_PauseMusic:
+	movs r1, #1
+	ldr r0, _080B0510 @ =gSndMusicPaused
+	str r1, [r0]
+	bx lr
+
+	thumb_func_start Snd_ResumeMusic
+Snd_ResumeMusic:
+	movs r1, #0
+	ldr r0, _080B0514 @ =gSndMusicPaused
+	str r1, [r0]
+	bx lr
 
 	thumb_func_start Sfx_Release
 Sfx_Release:
@@ -549,7 +616,14 @@ PlaySfx:
 	thumb_func_start PlaySfxTimed
 PlaySfxTimed:
 	b _080B051C
-	.incbin "baserom_eu.gba", 0xB04B0, 0x10
+_080B04B0:
+	.word 0x030012E8
+_080B04B4:
+	.word 0x030012EC
+_080B04B8:
+	.word 0x03001470
+_080B04BC:
+	.word 0x00FFFFFF
 _080B04C0:
 	.word gSfxChannels
 _080B04C4:
@@ -586,7 +660,14 @@ _080B0500:
 	.word gMusicVolume
 _080B0504:
 	.word gSfxVolume
-	.incbin "baserom_eu.gba", 0xB0508, 0x10
+_080B0508:
+	.word gSndTempo
+_080B050C:
+	.word 0x03002FCC
+_080B0510:
+	.word gSndMusicPaused
+_080B0514:
+	.word gSndMusicPaused
 _080B0518:
 	.word gSfxChannels
 _080B051C:
@@ -746,10 +827,10 @@ _080B0618:
 	bne _080B0618
 	bx lr
 
-	thumb_func_start sub_080B0620
-sub_080B0620:
+	thumb_func_start Snd_ClearTrackWords
+Snd_ClearTrackWords:
 	movs r1, #0
-	ldr r0, _080B079C @ =0x030012F0
+	ldr r0, _080B079C @ =gSndTrackVibrato
 	movs r2, #0x80
 _080B0626:
 	subs r2, #8
@@ -822,8 +903,8 @@ _080B067C:
 _080B069E:
 	bx lr
 
-	thumb_func_start sub_080B06A0
-sub_080B06A0:
+	thumb_func_start Snd_ResetTrackOverrides
+Snd_ResetTrackOverrides:
 	ldr r0, _080B07A8 @ =0x030023EC
 	movs r1, #0x40
 	movs r2, #0
@@ -897,9 +978,9 @@ _080B0704:
 	bne _080B0704
 	bx lr
 
-	thumb_func_start sub_080B070C
-sub_080B070C:
-	ldr r0, _080B07D0 @ =0x030014B0
+	thumb_func_start Snd_ClearTrackFlags
+Snd_ClearTrackFlags:
+	ldr r0, _080B07D0 @ =gSndTrackMono
 	movs r1, #0x10
 	movs r2, #0
 _080B0712:
@@ -973,7 +1054,7 @@ _080B0794:
 _080B0798:
 	.word 0x03001420
 _080B079C:
-	.word 0x030012F0
+	.word gSndTrackVibrato
 _080B07A0:
 	.word 0x03002850
 _080B07A4:
@@ -999,7 +1080,7 @@ _080B07C8:
 _080B07CC:
 	.word 0x03001400
 _080B07D0:
-	.word 0x030014B0
+	.word gSndTrackMono
 
 	thumb_func_start Snd_SeekToSection
 Snd_SeekToSection:
@@ -1009,7 +1090,7 @@ Snd_SeekToSection:
 	ldr r2, _080B084C @ =0x03001290
 	ldr r3, [r2]
 	subs r2, r3, #1
-	ldr r4, _080B0850 @ =0x080B0834
+	ldr r4, _080B0850 @ =gSongEventLengths
 	movs r6, #0xb
 	mov sl, r6
 	movs r6, #7
@@ -1064,9 +1145,9 @@ _080B0848:
 _080B084C:
 	.word 0x03001290
 _080B0850:
-	.word 0x080B0834
+	.word gSongEventLengths
 _080B0854:
 	.word 0x030013A0
 _080B0858:
 	.word 0x030012B0
-	.incbin "baserom_eu.gba", 0xB085C, 0x10B5E
+	.incbin "baserom_eu.gba", 0xB085C, 0x2D934

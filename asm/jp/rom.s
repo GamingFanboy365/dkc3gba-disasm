@@ -16,7 +16,6 @@
 	.include "asm/jp/code_09.s"
 	.include "asm/jp/code_0A.s"
 	.include "asm/jp/code_0B.s"
-	.include "asm/jp/code_0C.s"
 	.include "asm/jp/code_0D.s"
 	.include "asm/jp/code_0E.s"
 	.incbin "baserom_jp.gba", 0xE0B64

@@ -122,7 +122,7 @@ _080500DA:
 	bl Player_FaceMoveDirection
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl PlayerKong_BufferRoll
@@ -695,7 +695,7 @@ _08050542:
 	str r0, [r4, #0x34]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r1, r5, #0
 	adds r1, #0x9c
 	movs r0, #0x24
@@ -2607,7 +2607,7 @@ _08051374:
 _08051378:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r2, r5, #0
 	adds r2, #0x52
 	ldrh r1, [r2]
@@ -3761,7 +3761,7 @@ _08051C02:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	ldr r0, _08051C30 @ =gGameState
 	adds r0, #0x22
 	ldrb r0, [r0]
@@ -3918,7 +3918,7 @@ _08051D32:
 	str r0, [r5, #0x34]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0x27
@@ -5218,7 +5218,7 @@ _080526F4:
 _080526F8:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -6759,7 +6759,7 @@ _0805323A:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r1, r6, #0
 	bl PlayerKong_BufferRoll
@@ -7026,7 +7026,7 @@ _0805342E:
 	strh r6, [r0, #0xe]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -8457,7 +8457,7 @@ _08053F28:
 _08053F2C:
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	ldrh r1, [r4]
 	movs r2, #1
 	adds r0, r2, #0
@@ -9271,7 +9271,7 @@ _0805452E:
 	bl Player_FaceMoveDirection
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl PlayerKong_BufferRoll
@@ -9897,7 +9897,7 @@ _080549EA:
 	str r0, [r5, #0x34]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl PlayerKong_BufferRoll
@@ -10116,7 +10116,21 @@ Player_SetRocketDoneFlag:
 	bx lr
 _08054B80:
 	.word gPlayerData
-	.incbin "baserom_us.gba", 0x54B84, 0x18
+
+	thumb_func_start Player_SetRocketFlag1B1
+Player_SetRocketFlag1B1:
+	ldr r0, _08054B94 @ =gPlayerData
+	ldr r0, [r0]
+	ldr r2, _08054B98 @ =0x000001B1
+	adds r1, r0, r2
+	movs r0, #1
+	strb r0, [r1]
+	bx lr
+	.incbin "baserom_us.gba", 0x54B92, 0x2
+_08054B94:
+	.word gPlayerData
+_08054B98:
+	.word 0x000001B1
 
 	thumb_func_start Player_StartFallInPit
 Player_StartFallInPit:
@@ -12240,7 +12254,7 @@ _08055B72:
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _08055B88
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	beq _08055BAC
 _08055B88:
@@ -18140,7 +18154,7 @@ _08058B40:
 _08058B90:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08036AB0
+	bl Partner_UpdateIceSlide
 	adds r2, r0, #0
 	str r2, [sp]
 	ldr r3, [sp, #4]
@@ -25231,8 +25245,8 @@ Hitbox_SetRotated:
 _0805C27C:
 	.word gHitboxDefs
 
-	thumb_func_start sub_0805C280
-sub_0805C280:
+	thumb_func_start Player_UpdateJumpBuffer
+Player_UpdateJumpBuffer:
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -26528,7 +26542,35 @@ _0805CB48:
 _0805CB4A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x5CB4E, 0x2E
+	.incbin "baserom_us.gba", 0x5CB4E, 0x2
+
+	thumb_func_start Partner_IsJumping
+Partner_IsJumping:
+	push {lr}
+	ldr r0, _0805CB68 @ =gPartnerActor
+	ldr r0, [r0]
+	ldr r1, [r0, #0x5c]
+	ldr r0, _0805CB6C @ =0x08059C45
+	cmp r1, r0
+	beq _0805CB64
+	ldr r0, _0805CB70 @ =0x0805DBE5
+	cmp r1, r0
+	bne _0805CB74
+_0805CB64:
+	movs r0, #1
+	b _0805CB76
+_0805CB68:
+	.word gPartnerActor
+_0805CB6C:
+	.word DixiePartner_StateJump+1
+_0805CB70:
+	.word KiddyPartner_StateJump+1
+_0805CB74:
+	movs r0, #0
+_0805CB76:
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0x5CB7A, 0x2
 
 	thumb_func_start Partner_IsRolling
 Partner_IsRolling:
@@ -26584,7 +26626,63 @@ _0805CBCC:
 _0805CBCE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x5CBD2, 0x5A
+	.incbin "baserom_us.gba", 0x5CBD2, 0x2
+
+	thumb_func_start Partner_IsHitWhileThrown
+Partner_IsHitWhileThrown:
+	push {lr}
+	ldr r0, _0805CBEC @ =gPartnerActor
+	ldr r0, [r0]
+	ldr r1, [r0, #0x5c]
+	ldr r0, _0805CBF0 @ =0x0805BB85
+	cmp r1, r0
+	beq _0805CBE8
+	ldr r0, _0805CBF4 @ =0x0805FF15
+	cmp r1, r0
+	bne _0805CBF8
+_0805CBE8:
+	movs r0, #1
+	b _0805CBFA
+_0805CBEC:
+	.word gPartnerActor
+_0805CBF0:
+	.word DixiePartner_StateHitWhileThrown+1
+_0805CBF4:
+	.word KiddyPartner_StateHitWhileThrown+1
+_0805CBF8:
+	movs r0, #0
+_0805CBFA:
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0x5CBFE, 0x2
+
+	thumb_func_start Partner_IsClimbingFuse
+Partner_IsClimbingFuse:
+	push {lr}
+	ldr r0, _0805CC18 @ =gPartnerActor
+	ldr r0, [r0]
+	ldr r1, [r0, #0x5c]
+	ldr r0, _0805CC1C @ =0x0805A731
+	cmp r1, r0
+	beq _0805CC14
+	ldr r0, _0805CC20 @ =0x0805E785
+	cmp r1, r0
+	bne _0805CC24
+_0805CC14:
+	movs r0, #1
+	b _0805CC26
+_0805CC18:
+	.word gPartnerActor
+_0805CC1C:
+	.word DixiePartner_StateClimbFuse+1
+_0805CC20:
+	.word KiddyPartner_StateClimbFuse+1
+_0805CC24:
+	movs r0, #0
+_0805CC26:
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0x5CC2A, 0x2
 
 	thumb_func_start Partner_IsHiddenToAnimal
 Partner_IsHiddenToAnimal:
@@ -27171,7 +27269,30 @@ _0805D004:
 	.word gPartnerData
 _0805D008:
 	.word 0x000003F6
-	.incbin "baserom_us.gba", 0x5D00C, 0x28
+
+	thumb_func_start PlayerHistory_StepBack
+PlayerHistory_StepBack:
+	push {lr}
+	ldr r2, _0805D028 @ =gPlayerHistoryWrite
+	ldr r0, [r2]
+	subs r0, #0x3c
+	str r0, [r2]
+	ldr r1, _0805D02C @ =gPlayerHistory
+	ldr r1, [r1]
+	cmp r0, r1
+	bhs _0805D024
+	ldr r3, _0805D030 @ =0x00000B7C
+	adds r0, r1, r3
+	str r0, [r2]
+_0805D024:
+	pop {r0}
+	bx r0
+_0805D028:
+	.word gPlayerHistoryWrite
+_0805D02C:
+	.word gPlayerHistory
+_0805D030:
+	.word 0x00000B7C
 
 	thumb_func_start PlayerHistory_CountPending
 PlayerHistory_CountPending:
@@ -27463,7 +27584,7 @@ _0805D1F8:
 _0805D248:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08036AB0
+	bl Partner_UpdateIceSlide
 	adds r2, r0, #0
 	str r2, [sp]
 	ldr r3, [sp, #4]
@@ -30204,7 +30325,53 @@ _0805E654:
 _0805E656:
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x5E65A, 0x56
+	.incbin "baserom_us.gba", 0x5E65A, 0x2
+
+	thumb_func_start KiddyPartner_AnimSpeedFromVxA
+KiddyPartner_AnimSpeedFromVxA:
+	push {r4, r5, lr}
+	adds r5, r0, #0
+	adds r4, r1, #0
+	ldr r1, [r4, #0x2c]
+	lsls r0, r1, #3
+	adds r0, r0, r1
+	lsls r0, r0, #2
+	subs r0, r0, r1
+	cmp r0, #0
+	bge _0805E672
+	adds r0, #0xff
+_0805E672:
+	asrs r0, r0, #8
+	bl Abs
+	adds r2, r0, #0
+	ldr r0, [r5, #0x1c]
+	ldr r1, [r4, #0x5c]
+	bl AnimChannel_SetScriptKeepTime
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+
+	thumb_func_start KiddyPartner_AnimSpeedFromVxB
+KiddyPartner_AnimSpeedFromVxB:
+	push {r4, r5, lr}
+	adds r5, r0, #0
+	adds r4, r1, #0
+	ldr r1, [r4, #0x2c]
+	movs r0, #0x64
+	muls r0, r1, r0
+	cmp r0, #0
+	bge _0805E69A
+	adds r0, #0xff
+_0805E69A:
+	asrs r0, r0, #8
+	bl Abs
+	adds r2, r0, #0
+	ldr r0, [r5, #0x1c]
+	ldr r1, [r4, #0x5c]
+	bl AnimChannel_SetScriptKeepTime
+	pop {r4, r5}
+	pop {r0}
+	bx r0
 
 	thumb_func_start KiddyPartner_StateRideSquawks
 KiddyPartner_StateRideSquawks:
@@ -30586,7 +30753,7 @@ KiddyPartner_StateBarrelIdle:
 	push {r7}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl sub_0805C280
+	bl Player_UpdateJumpBuffer
 	adds r0, r4, #0
 	adds r0, #0x52
 	ldrh r1, [r0]

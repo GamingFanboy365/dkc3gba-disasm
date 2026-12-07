@@ -1337,10 +1337,10 @@
 080404A4 Player_LeaveAnimal              ; (actor, data, run): sends the ridden animal (+0x350, type +0x358 = 0x16-0x1A) back to its riderless state, offsets the Kong, picks jump/swim state, records action 0x3B
 0804092C Dixie_StateEllieIdle            ; Dixie riding Ellie [emu]
 08040CB0 Dixie_UpdateRiderAnim           ; Dixie on an animal: idle/stop/walk anims, walk speed from abs(vx); halved underwater
-08040DFC Player_SlowDownX                ; data +0x2C (vx) moves 0x0F towards 0
+08040DFC Player_SlowDownX                ; moves data +0x2C (vx) 0x0F towards 0
 08041008 Dixie_StateEllieDrink           ; R+Down, checks gTerrain [tentative]
 08041520 Dixie_StateEllieSquirt          ; R with water count (+0x14D), spawns an actor [tentative]
-0804196C Dixie_EllieTryGrabBarrel        ; data +0x6C set and B held -> Dixie_StateEllieGrabBarrel; returns 1 when it switched
+0804196C Dixie_EllieTryGrabBarrel        ; when data +0x6C is set, and B held -> Dixie_StateEllieGrabBarrel; returns 1 when it switched
 080419A8 Dixie_StateEllieWalk            ; [emu]
 08041BBC Dixie_StateEllieRun             ; B + direction [emu]
 08042008 Dixie_StateEllieJump            ; [emu]
@@ -1441,7 +1441,7 @@
 0805B374 DixiePartner_StateCarried       ; team-up [emu]
 0805B560 DixiePartner_StateThrown        ; [emu]
 0805B8E8 DixiePartner_StateReturnToLead  ; after a team throw [emu]
-0805C280 Player_UpdateJumpBuffer         ; data +0xB4 latched by a new A press while falling (vy>0, actor +0xEC <= 11), cleared when A is released; states jump on A-new or +0xB4
+0805C280 Player_UpdateJumpBuffer         ; latches data +0xB4 by a new A press while falling (vy>0, actor +0xEC <= 11), cleared when A is released; states jump on A-new or +0xB4
 0805C2D8 Player_SquitterShootWeb         ; spawns class 39 at the Kong with sfx 0x11, 20-frame cooldown (+0x370) [tentative]
 0805C310 Player_SquitterWebPlatform      ; spawns class 40 (kept in +0x374); a second press stops it [tentative]
 0805C444 Player_PlayAnimalCrySfx         ; (animal type 0x16-0x1A): sfx 0x5E Ellie, 0x58 Enguarde, 0x62 Squawks (0x18/0x19), 0xA3 Squitter; hurt/death states [tentative: cry]
@@ -2196,7 +2196,7 @@
 0801CAEC ReturnBarrel_Init               ; class 21: barrel at an entry marker (class 3 ids 1/2/99) where the Kong comes back from a bonus room / warp; overlay bank 0x2C (B) or 0x2D (W) when gLevelState +0x2A; hidden until used; group 44
 0801CBB0 ReturnBarrel_Update             ; class 21: shown while the Kong is inside (player data +0x340); after the shot: sfx 9, Barrel_SpawnBreakEffects, placement done, destroyed
 0801CC34 ReturnBarrel_Destroy            ; class 21: removes the overlay channel
-0801CC58 ReturnBarrel_ReadPlacement      ; data: +0 fire delay (+8), +2 direction (+0xA), +4/+6 (+0xC/+0xE), +0xA speed (+0x12), +0xC angle (+0x14, <0 = use direction)
+0801CC58 ReturnBarrel_ReadPlacement      ; reads the placement data: +0 fire delay (+8), +2 direction (+0xA), +4/+6 (+0xC/+0xE), +0xA speed (+0x12), +0xC angle (+0x14, <0 = use direction)
 0801CC9C ReturnBarrel_UpdateFireTimer    ; sets data +0xE (fire) when the Kong's state timer reaches the delay
 0801CCC8 ReturnBarrel_ClearMessage       ; actor +0xC4 = 0
 0801CCD0 Barrel_SpawnBlastSmoke          ; (x, y, dir8): smoke effect 0x1F offset/moving along one of 8 directions; used by barrel cannons when they fire
@@ -3871,7 +3871,7 @@
 08036564 PlayerKong_UpdateOnLand         ; land physics, contacts, climb/hang checks, team-up/switch checks, state call [tentative]
 080369C8 PlayerKong_ApplyIceSlide        ; icy rooms: slope slide speed in stand/walk/run/roll/crouch (PlayerKong_GetSlopeSlide) [tentative]
 08036A88 PlayerKong_ApplyPendingPush     ; (actor, data, *x, *y): adds data +0x40/+0x44 once when +0x48 is set
-08036AB0 Partner_UpdateIceSlide          ; data +0x4C = Partner_GetIceSlide
+08036AB0 Partner_UpdateIceSlide          ; sets data +0x4C = Partner_GetIceSlide
 08036AC0 Partner_GetIceSlide             ; partner version of PlayerKong_ApplyIceSlide [tentative]
 08036B5C PlayerKong_GetSlopeSlide        ; on ground: slide speed from the ground angle (+0xEF) [tentative]
 08036E14 PlayerKong_SyncRiddenAnimal     ; copies the Kong's mover (+0xE0, 0x34 bytes) and position into the ridden animal (data +0x350)
@@ -3898,7 +3898,7 @@
 08020F28 Barrel_BreakOrExplode           ; class 15 -> TntBarrel_StateExplode (group 0x30); class 20 -> break effects and destroy
 08020F64 Barrel_SetThrowVelocity         ; Up held: high throw (Ellie/Dixie +-0x1C8,-0x640; Kiddy +-0x198,-0x800) with friction mode 10; else +-0x420 with vy depending on the thrower
 08021024 Actor_IsNearGround              ; 1 if ground lies within 8 px below the actor
-08021050 Barrel_ApplyGravity             ; data +4 vy, +8 gravity, +0xC max fall speed (excess eased back)
+08021050 Barrel_ApplyGravity             ; uses data +4 vy, +8 gravity, +0xC max fall speed (excess eased back)
 080210BC DkBarrel_StateSpawnFall         ; class 18: falls (gravity 0x10, max 0x400, group 0x2D) and enters DkBarrel_StateIdle on landing
 08021150 SteelBarrel_ThrowRight          ; state -> SteelBarrel thrown state (SteelBarrel_StateThrown), data+0x2C = 1, vx = +speed (used by BazukaKeg)
 08021178 SteelBarrel_ThrowLeft           ; as SteelBarrel_ThrowRight with vx = -speed
@@ -4203,8 +4203,8 @@
 080438E0 Player_EnguardeDashAccelX       ; Enguarde dash in the facing direction: +0x28 up to 0x400, then clears data +0x3B0; brakes by +0x3B4 when moving the other way [tentative]
 08043948 Player_EnguardeAnimSwim         ; Enguarde anim speed from max(|vx|,|vy|)*0x46/256, min 0x30
 080439A4 Player_EnguardeAnimTurn         ; Enguarde turn anim; flips facing at the last frame and returns 1
-080439FC Dixie_EnguardeSlowDownX         ; data +0x2C moves 0x0F toward 0 (copy of Player_SlowDownX)
-08043A20 Dixie_EnguardeSlowDownY         ; data +0x30 moves 0x0F toward 0
+080439FC Dixie_EnguardeSlowDownX         ; moves data +0x2C 0x0F toward 0 (copy of Player_SlowDownX)
+08043A20 Dixie_EnguardeSlowDownY         ; moves data +0x30 0x0F toward 0
 08044058 Dixie_StateEnguardeSuperDash    ; Enguarde super dash after the R charge (Player_IsEnguardeSuperDash; sfx 0x2B, action 0x1E)
 080441B4 Dixie_EnguardeAccelX            ; Enguarde x accel: max 0x180, +0x0A (+0x3C reversing)
 08044234 Dixie_EnguardeAccelY            ; Enguarde y accel by Up/Down (max 0x200 down) [tentative limits]
@@ -5615,3 +5615,255 @@
 080DF3AC __make_fp                       ; missed by generator. used only by __truncdfsf2
 080DF3C4 __extendsfdf2                   ; unreferenced, missed by generator. float -> double
 080DF424 __muldi3                        ; missed by generator. 64-bit multiply (libgcc), used by __muldf3/__mulsf3 (both unreferenced)
+080AC550 LevelHook_PreStreaming          ; missed by generator (4-byte bx lr stub, also empty in the prototype). Called by EnterLevel just before Actors_UpdateStreaming [tentative]
+080AC554 LevelHook_PlayerState           ; missed by generator (4-byte bx lr stub). Called by PlayerKong_ResolveContacts with 0 (not rolling) or 1 (not falling) [tentative]
+080AC558 LevelHook_Unused                ; unreferenced, missed by generator. 4-byte bx lr stub between the level hooks [tentative]
+080AC55C LevelHook_EnemyHit              ; missed by generator (4-byte bx lr stub). (actor, kind): called by about 16 stomp/attack handlers and Enguarde_HandleAttackHits [tentative]
+080AC560 LevelHook_PostEffects           ; missed by generator (4-byte bx lr stub). Called after Effects_UpdateAll, before Bananas_CreateDrawSprite [tentative]
+080AF468 Snd_ClearTrackVibrato           ; missed by generator. Zeroes the vibrato depth (first word) of the 16 eight-byte per-track entries of gSndTrackVibrato on song start
+080AF4E8 Snd_ResetTrackEnvOverrides      ; missed by generator. Sets the 16 words of gSndTrackEnvOverride to -1 (no override)
+080AF554 Snd_ClearTrackMonoFlags         ; missed by generator. Zeroes the 16 bytes of gSndTrackMono; called by Snd_Init
+030012F0 gSndTrackVibrato                ; data. 16 x 8 bytes per music track: +0 vibrato depth (controller 1, SndArm_SongEvControl), +4 phase advanced by Snd_UpdateVibratoPhases
+030023F0 gSndTrackEnvOverride            ; data. 16 x 4 bytes per music track: envelope overrides written by song events 0x14-0x17; a byte >= 0x80 means use the instrument value (SndArm_EnvAttack) [tentative]
+030014B0 gSndTrackMono                   ; data. 16 bytes, one per music track: mono mode set/cleared by song events; SndArm_SongEvNoteOn then reuses the track channel
+03003D2C gSndTempo                       ; data. song tempo; read by Snd_GetTempo, written by the ARM routine at 0x080AE0AC (IWRAM 0x03002FCC)
+030013E8 gSndMusicPaused                 ; data. 1 = music tracks are not mixed (Snd_PauseMusic / Snd_ResumeMusic) [tentative]
+08000004 gRomHeader                      ; data. cartridge header after the entry branch: logo, title, game/maker codes, checksum; words in it that look like pointers are coincidences
+08000228 IrqDispatcher_L0228             ; local. arm. epilogue of IrqDispatcher, reached only through the return address set before the handler call (add lr, pc, #0)
+08000490 GetIrqHandler                   ; unreferenced, missed by generator. (slot) -> gIrqTable[slot]
+08000F40 Effects_ClearSpritePtrs         ; unreferenced, missed by generator. Sets +0x1C = 0 on every effect in the list (head 0x0300088C, next +0x38)
+08001414 Effects_Free                    ; unreferenced, missed by generator. Frees the effect pool (0x03000858), clears the count (0x03000854) and the list head/tail (0x03000828)
+08001564 Effects_DestroyAll              ; unreferenced, missed by generator. Destroys every effect in the list
+08001B00 FormatFrameTime                 ; unreferenced, missed by generator. (buf, frames, format): SPrintf of a frame count as h:mm:ss / mm:ss using the strings at 0x080DF514; switch on format (3, 6, 7, 14, 44 handled) with a 42-entry jump table inside at 0x08001B68
+08001C74 Str16_AppendSpace               ; unreferenced, missed by generator. Replaces the 0xFFFD terminator of a 16-bit string with 0 (space) and appends a new terminator (name as used by the JP proposal, where it is referenced)
+08001F78 SinCosLerp                      ; unreferenced, missed by generator. (angle, *sin, *cos): interpolated sine and cosine
+08002E14 TextCache_UnloadGroup           ; unreferenced, missed by generator. Releases all text cache entries of one group [tentative]
+08002ED4 Resource_GetMethod              ; unreferenced, missed by generator. Compression method = header byte >> 4
+08002EE4 Resource_GetUnpackedSize        ; unreferenced, missed by generator. Unpacked size = header word >> 8
+080051CC Heap_SetBlockChecksum           ; unreferenced, missed by generator. Block header +6 = (+0 + +2 + +4 + 0xABAB) & 0xFFFF; the counterpart of Heap_IsValidBlock
+08005208 Angle8_PickNearer               ; unreferenced, missed by generator. (ref, a, b): returns whichever of a/b is angularly closer to ref, using Angle8_Delta (0x08005694, in the 0x400-byte run handled by r4_rawbig) [tentative]
+08005704 Vec2_QuadBezier                 ; unreferenced, missed by generator. (p0, p1, p2, out, t): quadratic Bezier point
+080060EC MapData_GetEntrySize            ; unreferenced, missed by generator. (type) -> entry size from gMapDataTypeInfo (+4 of each 8-byte record)
+086EF61C gMapDataTypeInfo                ; data. 8-byte records per map-data type; +4 = entry size
+0800614C Placement_IsValidEntry          ; unreferenced, missed by generator. Pointer lies inside the placement table [tentative]
+08006B14 Placement_GetEntrySize          ; unreferenced, missed by generator. Size of one placement record [tentative]
+08006C94 Actors_ClearSpritePrevLinks     ; unreferenced, missed by generator. Clears the back links of the actor sprite list [tentative]
+08007DF4 BgPalette_StartCrossFadeSteps   ; unreferenced, missed by generator. (id, steps): cross-fade with precomputed steps built by Palette_BuildBlendSteps
+0800824C ObjPaletteFade_Advance          ; unreferenced, missed by generator. One step of the OBJ palette fade [tentative]
+08008424 ObjPalettes_MarkExemptFollow    ; unreferenced, missed by generator. Marks OBJ palettes as exempt from following the global fade [tentative]
+08008654 ObjPalette_ApplyOffset          ; unreferenced, missed by generator. (slot, delta): adds a brightness offset to one OBJ palette [tentative]
+08008728 BgPalette_LoadFromBuffer        ; unreferenced, missed by generator. Copies a BG palette from the work buffer [tentative]
+080088D8 ObjPalette_ReleaseById          ; unreferenced, missed by generator. Frees the OBJ palette slot loaded for an id
+08008A10 ObjPalettes_MarkFollowFadeDup   ; unreferenced, missed by generator. Byte-identical duplicate of the follow-fade marker
+08008AA4 Palette_BuildBlendSteps         ; unreferenced, missed by generator. (from, to, out, n, full): precomputes n blend steps between two palettes; called by BgPalette_StartCrossFadeSteps
+08008CAC DigitCounter_InitWithValue      ; unreferenced, missed by generator. Init + set the shown value
+08008CD8 DigitCounter_DrawThunk          ; unreferenced, missed by generator. Tail call to the digit-counter draw
+08009770 LoopSfx_ClearVibrato            ; unreferenced, missed by generator. Clears the vibrato of a looping sound
+08009798 LoopSfx_UpdateVibrato           ; unreferenced, missed by generator. (id, depth, speed): pitch offset at +0x14
+080097DC LoopSfx_ReleaseAndStop          ; unreferenced, missed by generator. Releases the channel and stops the loop
+080098B0 LoopSfx_ClearHandles            ; unreferenced, missed by generator. Resets every loop handle
+08009A0C GetVolumeNearPlayer             ; unreferenced, missed by generator. (x, y, max, radius) -> max * (radius - dist) / radius by distance to gPlayerActor, 0 outside (same name as in the EU/JP proposals, where it is referenced)
+08009C14 SpritePool_CountFree            ; unreferenced, missed by generator. Counts the gFreeSprites list (links at +0x30)
+0800B53C Sprites_DestroyAll              ; unreferenced, missed by generator. Destroys every sprite in the list
+0800BC90 AnimBanks_UnloadAll             ; unreferenced, missed by generator. Unloads every loaded animation bank
+0800BD9C Sprite_GetFrameCount            ; unreferenced, missed by generator. Frame count of the sprite's current anim
+0800C36C Sprite_AdvanceFrameClampRange   ; unreferenced, missed by generator. Advances the 8.8 frame (+0x16) and clamps it to a range
+0800C468 Sprite_AdvanceFrameLoopRange    ; unreferenced, missed by generator. Advances the frame and wraps it inside a range
+0800C570 Sprite_AdvanceFramePingPongRange ; unreferenced, missed by generator. Advances the frame back and forth inside a range
+0800C6EC Sprite_GetAnim                  ; unreferenced, missed by generator. Anim index (+0x1D)
+0800C700 AnimBank_GetAnimDup             ; unreferenced, missed by generator. Duplicate of AnimBank_GetAnim
+0800C710 Sprite_GetFrameRecord           ; unreferenced, missed by generator. Current frame record of the sprite
+0800C720 Oam_AddEntryWords               ; unreferenced, missed by generator. Appends an OAM entry from words via the OAM pointer 0x030002FC
+0800C734 Sprite_GetScreenPos             ; unreferenced, missed by generator. Screen x/y of a sprite
+0800CAE0 AnimChannelList_Init            ; unreferenced, missed by generator. Empties an anim channel list
+0800CAE8 AnimChannelList_RemoveAll       ; unreferenced, missed by generator. Removes every channel of a list
+0800CC9C AnimChannel_AdvanceClampRange   ; unreferenced, missed by generator. Channel version of Sprite_AdvanceFrameClampRange
+0800CD74 AnimChannel_AdvanceLoopRange    ; unreferenced, missed by generator. Channel version of Sprite_AdvanceFrameLoopRange
+0800D5E4 TextLayer_Shutdown              ; unreferenced, missed by generator. Frees the text layer [tentative]
+0800D6B4 DispCnt_DisableBg               ; unreferenced, missed by generator. (n): clears the BGn enable bit in DISPCNT
+0800DAE8 Text_CenterInRect               ; unreferenced, missed by generator. Centres a text record inside a rectangle
+0800E2F8 TextBox_SkipPage                ; unreferenced, missed by generator. Jumps to the end of the current text box page [tentative]
+0800E700 DialogRect_CreateFromId         ; unreferenced, missed by generator. DialogRect_Create with the rectangle of a text id
+0800E788 DialogRect_Create               ; unreferenced, missed by generator. Creates a dialog rectangle [tentative]
+0800E7FC DialogRect_Update               ; unreferenced, missed by generator. Per-frame update of a dialog rectangle [tentative]
+0800E948 Text_GetLengthById              ; unreferenced, missed by generator. Length of a text by id
+0800E968 Text_GetLineLengthById          ; unreferenced, missed by generator. Length of one line of a text by id
+0800F19C Text_MeasureRecord              ; unreferenced, missed by generator. Measures a text record [tentative]
+0800F71C TextSprite_CreateChar           ; unreferenced, missed by generator. Creates a sprite for one character [tentative]
+08010284 BgLayer_Copy                    ; unreferenced, missed by generator. (src, dst, a, b): copies a BG layer state [tentative]
+08014508 WaitScanlines                   ; unreferenced, missed by generator. (n): busy-waits n scanlines on VCOUNT
+08015954 gNibbleBitReverse               ; data. 16-byte nibble bit-reverse table used by AdaptiveHuffman_ReadByte (followed by 12 bytes of zero padding)
+08015AD0 RandomBelow_r_impl              ; unreferenced, missed by generator. (n, state): reentrant RandomBelow; Thumb entry, ARM part at 0x08015AE0, Thumb tail at 0x08015AEC
+08015AE0 RandomBelow_r_impl_L5AE0        ; local. arm. umull part of RandomBelow_r_impl
+08015AEC RandomBelow_r_impl_L5AEC        ; local. Thumb tail of RandomBelow_r_impl
+08015B50 MulHigh32_Thumb                 ; unreferenced, missed by generator. bx pc veneer into MulHigh32
+08015B54 MulHigh32                       ; arm. unreferenced, missed by generator. (a, b) -> high 32 bits of the 64-bit product; returns with bx lr
+08016200 Sprite_BuildOamScaled_Arm       ; arm. unreferenced, missed by generator. Builds OAM entries for a sprite frame with scaling [tentative]
+0801645C gObjShapeWidths                 ; data. 12 bytes: OBJ width in pixels per shape/size
+08016468 gObjShapeHeights                ; data. 12 bytes: OBJ height in pixels per shape/size
+08016480 Oam_AddEntry_Arm                ; arm. unreferenced, missed by generator. Appends one OAM entry [tentative]
+08018E0C UnusedFollower_Init             ; unreferenced, missed by generator. Init of an unused flying follower (singleton gPlayerData +0x39C, anims next to Parry's) [tentative]
+08018E90 UnusedFollower_Update           ; unreferenced, missed by generator [tentative]
+08018EC0 UnusedFollower_CalcScreenLines  ; unreferenced, missed by generator. Contains an 8-entry jump table at 0x08018F14 [tentative]
+08019098 UnusedFollower_Destroy          ; unreferenced, missed by generator [tentative]
+0801C7AC Barrel_SpawnBreakDebris         ; unreferenced, missed by generator. Spawns the break debris of a barrel [tentative]
+0801F544 SteelBarrel_StateRoll           ; unreferenced, missed by generator. Steel barrel (class 17) rolling state [tentative]
+08020EE0 Barrel_SetStateThrown           ; unreferenced, missed by generator. Sets the thrown state
+08020F04 Barrel_SetStateRoll             ; unreferenced, missed by generator. Sets Barrel20_StateRoll
+08022680 UnusedCritter_InitCommon        ; unreferenced, missed by generator. Shared init of an unused critter group (no class table entry); also in the prototype, where classes 237-241 use it [tentative]
+080226CC UnusedCritter_InitA             ; unreferenced, missed by generator [tentative]
+080226E4 UnusedCritter_InitB             ; unreferenced, missed by generator [tentative]
+080226FC UnusedCritter_InitC             ; unreferenced, missed by generator [tentative]
+08022714 UnusedCritter_InitD             ; unreferenced, missed by generator [tentative]
+0802272C UnusedCritter_InitE             ; unreferenced, missed by generator [tentative]
+08022744 UnusedCritter_Update            ; unreferenced, missed by generator [tentative]
+08022760 UnusedCritter_Destroy           ; unreferenced, missed by generator. bx lr stub [tentative]
+08022C74 UnusedPatroller_InitCommon      ; unreferenced, missed by generator [tentative]
+08022CA4 UnusedPatroller_InitA           ; unreferenced, missed by generator [tentative]
+08022CBC UnusedPatroller_InitB           ; unreferenced, missed by generator [tentative]
+08022CD4 UnusedPatroller_Update          ; unreferenced, missed by generator [tentative]
+08022CE0 UnusedPatroller_Destroy         ; unreferenced, missed by generator. bx lr stub [tentative]
+08022D54 UnusedPathCritter_Init          ; unreferenced, missed by generator [tentative]
+08022DA4 UnusedPathCritter_Update        ; unreferenced, missed by generator [tentative]
+08022DB0 UnusedPathCritter_Destroy       ; unreferenced, missed by generator. bx lr stub [tentative]
+08022F90 UnusedHiddenActor_Init          ; unreferenced, missed by generator. Hidden actor init [tentative]
+08022FD0 UnusedHiddenActor_Update        ; unreferenced, missed by generator. bx lr stub [tentative]
+08022FD4 UnusedHiddenActor_Destroy       ; unreferenced, missed by generator. bx lr stub [tentative]
+08027FC0 BelchaKnik_IsCarried            ; unreferenced, missed by generator. State is the carried state
+08029914 KaosHead_StateAttach            ; missed by generator. State routine stored by KaosHead_Init (literal at 0x080297C4) [tentative]
+08031638 Squirt_StartShake               ; unreferenced, missed by generator. Starts a screen shake [tentative]
+08031DD0 Squirt_GetPlayerAngle           ; unreferenced, missed by generator. Angle from Squirt to the player
+080332E4 BananaBunch29_SpawnWithVelocity ; unreferenced, missed by generator. Spawns a class 29 banana bunch with a velocity
+08033904 UnusedToboggan_InitInZone       ; unreferenced, missed by generator. Zone variant of UnusedToboggan_Init that uses UnusedToboggan_StateWaitRiderInZone [tentative]
+08033CE0 UnusedToboggan_GetPlayerSled    ; unreferenced, missed by generator. gPlayerData +0x2F0
+08033E94 UnusedToboggan_SetStateWaitRider ; unreferenced, missed by generator
+08033EA0 UnusedToboggan_StartRide        ; unreferenced, missed by generator [tentative]
+080350B4 ConveyorRope_IsPlayerInside     ; unreferenced, missed by generator. Player inside the rope box
+0803B444 Math_LineIntersect              ; unreferenced, missed by generator. Intersection of two line segments [tentative]
+080422B0 Dixie_EllieAnimFromSpeed        ; unreferenced, missed by generator. Picks the Ellie anim (0x086EDB7C, as Dixie_UpdateRiderAnim) from speed [tentative]
+08054B84 Player_SetRocketFlag1B1         ; unreferenced, missed by generator. Sets byte +0x1B1 [tentative]
+0805CB50 Partner_IsJumping               ; unreferenced, missed by generator. Partner jump replay state
+0805CBD4 Partner_IsHitWhileThrown        ; unreferenced, missed by generator [tentative]
+0805CC00 Partner_IsClimbingFuse          ; unreferenced, missed by generator [tentative]
+0805D00C PlayerHistory_StepBack          ; unreferenced, missed by generator. Moves the replay history index back one entry
+0805E65C KiddyPartner_AnimSpeedFromVxA   ; unreferenced, missed by generator. |vx| * 35 / 256 [tentative]
+0805E688 KiddyPartner_AnimSpeedFromVxB   ; unreferenced, missed by generator. |vx| * 100 / 256 [tentative]
+08062DF0 Level_SetBossExitType           ; unreferenced, missed by generator. gGameState +0x90 = 2, or 3 when Kiddy leads
+080632A4 Player_IsBarrelCarryJumping     ; unreferenced, missed by generator
+08063530 Player_IsEnguardeSuperDashDup   ; unreferenced, missed by generator. Same states as Player_IsEnguardeSuperDash
+08063680 Player_IsLowJumping             ; unreferenced, missed by generator [tentative]
+08063834 Player_IsTeamSplitting          ; unreferenced, missed by generator
+08063860 Player_IsTeamingUp              ; unreferenced, missed by generator
+080638E4 Player_IsOnSquawks              ; unreferenced, missed by generator
+08063DD4 Dixie_ResetToIdleState          ; unreferenced, missed by generator. Contains a 27-entry jump table on the animal class (+0x358)
+08063F00 Kiddy_ResetToIdleState          ; unreferenced, missed by generator. Contains a 27-entry jump table on the animal class (+0x358)
+0806402C Player_ResetToIdleState         ; unreferenced, missed by generator. Calls the Dixie or Kiddy version for the lead Kong
+08064080 PlayerKongs_SetField404         ; unreferenced, missed by generator. Sets +0x404 on both Kongs [tentative]
+080680D4 KnikKnak_IsCarried              ; unreferenced, missed by generator
+080680EC KnikKnak_IsStunnedOrPutDown     ; unreferenced, missed by generator
+08068140 KnikKnak_IsFlipped              ; unreferenced, missed by generator
+08068730 Knocka_IsCarried                ; unreferenced, missed by generator
+08068748 Knocka_IsHidden                 ; unreferenced, missed by generator
+0806A538 KongLetter_SpawnCollected       ; unreferenced, missed by generator. (x, y, char): k/o/n/g -> classes 10-13; any other char writes through a NULL pointer
+08078740 MainMenu_UnusedStubA            ; unreferenced, missed by generator. bx lr stub before MainMenu_Init [tentative]
+08078744 MainMenu_UnusedStubB            ; unreferenced, missed by generator. bx lr stub [tentative]
+08078748 MainMenu_UnusedStubC            ; unreferenced, missed by generator. bx lr stub [tentative]
+0807874C MainMenu_UnusedStubD            ; unreferenced, missed by generator. bx lr stub [tentative]
+08078750 MainMenu_UnusedStubE            ; unreferenced, missed by generator. bx lr stub [tentative]
+08078898 MusicPlayer_UnusedStubA         ; unreferenced, missed by generator. bx lr stub before MusicPlayer_Init [tentative]
+0807889C MusicPlayer_UnusedStubB         ; unreferenced, missed by generator. bx lr stub [tentative]
+080788A0 MusicPlayer_UnusedStubC         ; unreferenced, missed by generator. bx lr stub [tentative]
+080788A4 MusicPlayer_UnusedStubD         ; unreferenced, missed by generator. bx lr stub [tentative]
+080788A8 MusicPlayer_UnusedStubE         ; unreferenced, missed by generator. bx lr stub [tentative]
+08079644 Keyboard_LoadText               ; unreferenced, missed by generator. Copies text from 0x03000450 into the keyboard buffer [tentative]
+0807FF80 RoomFxKnautilus_GetOffset       ; unreferenced, missed by generator
+080812B0 RoomFxLakeside_InitUnused       ; unreferenced, missed by generator. Variant of RoomFxLakeside_Init [tentative]
+08081320 RoomFxLakeside_FrameUnused      ; unreferenced, missed by generator. Frame callback for RoomFxLakeside_InitUnused [tentative]
+080831D4 WaterLineFx_GetSecondOffset     ; unreferenced, missed by generator. State +4
+080842DC TerrainList_ContainsPoint       ; unreferenced, missed by generator
+08084A0C Zones_IsType7GridAt             ; unreferenced, missed by generator [tentative]
+08084A20 Zones_GetType7GridPhase         ; unreferenced, missed by generator [tentative]
+08085B44 Room_StopWaterSfx               ; unreferenced, missed by generator [tentative]
+080876E0 MapBoat_DisableWalls            ; unreferenced, missed by generator [tentative]
+08087FD8 WorldMapEvent_Free              ; unreferenced, missed by generator
+08088F1C WorldMapPartner_IsInVehicle     ; unreferenced, missed by generator
+08088F44 WorldMapPartner_IsInCraft       ; unreferenced, missed by generator. gGameState +0xCC is 1-3 [tentative]
+08088F6C WorldMapPartner_IsOnCableCar    ; unreferenced, missed by generator
+0808A5C8 MapHovercraft_DisableWalls      ; unreferenced, missed by generator [tentative]
+0808F814 WorldMap_IsStateTwo             ; unreferenced, missed by generator
+0808FB44 WorldMap_GetNodeLevelIndex      ; unreferenced, missed by generator
+0808FB8C WorldMap_IsNodeCleared          ; unreferenced, missed by generator [tentative]
+08093288 FunkyMine_IsInStartZone         ; unreferenced, missed by generator. Zone type 0x12, id 0 [tentative]
+08094A04 Gyrocopter_Damage               ; unreferenced, missed by generator. (craft, n): craft +0x9C -= n, floored at 0
+08094A1C Gyrocopter_GetCraft             ; unreferenced, missed by generator. (actor) -> craft block +0xE0 if class 62, else NULL
+08094CF0 Hovercraft_GetCraft             ; unreferenced, missed by generator. (actor) -> craft block +0xE0 if class 61, else NULL
+08094F58 TurboSki_GetCraft               ; unreferenced, missed by generator. (actor) -> craft block +0xE0 if class 60, else NULL
+0809B93C NpcBazooka_Init                 ; unreferenced, missed by generator. Unused copy of NpcBazaarBazooka_Init [tentative]
+0809B960 NpcBazooka_Update               ; unreferenced, missed by generator [tentative]
+0809B970 NpcBazooka_Destroy              ; unreferenced, missed by generator [tentative]
+080A1648 Hut_SayById                     ; unreferenced, missed by generator
+080A16F0 Hut_PlaceKongAtMarker           ; unreferenced, missed by generator
+080A1770 Hut_SetReturnOnExit             ; unreferenced, missed by generator [tentative]
+080A28B4 MenuList_FocusNextNoWrap        ; unreferenced, missed by generator
+080A28F0 MenuList_FocusPrevNoWrap        ; unreferenced, missed by generator
+080A3154 Frontend_IsFadingIn             ; unreferenced, missed by generator
+080A32CC Frontend_PushWords              ; unreferenced, missed by generator [tentative]
+080A32EC Frontend_PopWords               ; unreferenced, missed by generator [tentative]
+080A3ED8 UnusedTour_ResetRoomIndex       ; unreferenced, missed by generator. 0x0300123C = 0 [tentative]
+080A3EE4 UnusedTour_NextRoom             ; unreferenced, missed by generator. Next room from gUnusedTourRooms [tentative]
+080A3F18 UnusedTour_Start                ; unreferenced, missed by generator [tentative]
+080A3F34 UnusedTour_Advance              ; unreferenced, missed by generator [tentative]
+080A3F90 UnusedTour_ResetEventIndex      ; unreferenced, missed by generator. 0x03001244 = 0 [tentative]
+080A3F9C UnusedTour_NextMapEvent         ; unreferenced, missed by generator. Next {map room, event} from gUnusedTourMapEvents; switches to mode 5, sets gGameState +0x108 [tentative]
+080E26D0 gUnusedTourRooms                ; data. s16 room list (24 rooms in 169-182) ended by -1; read by UnusedTour_NextRoom [tentative]
+086F3E44 gUnusedTourMapEvents            ; data. 13 {map room, event id} pairs; read by UnusedTour_NextMapEvent [tentative]
+0300123C gUnusedTourRoomIndex            ; data. index into gUnusedTourRooms [tentative]
+03001244 gUnusedTourEventIndex           ; data. index into gUnusedTourMapEvents [tentative]
+080A4638 Level_ContainsPoint             ; unreferenced, missed by generator
+080A46CC Level_IsYAboveBottom            ; unreferenced, missed by generator
+080A4D00 Motion_InitType5                ; unreferenced, missed by generator [tentative]
+080A511C Motion_GetSpeedRatio            ; unreferenced, missed by generator
+080A5148 Motion_GetVelXRatio             ; unreferenced, missed by generator
+080A5174 Motion_GetVelYRatio             ; unreferenced, missed by generator
+080A51A0 Motion_ScaleBySpeedRatio        ; unreferenced, missed by generator
+080A51B4 Motion_ScaleByVelXRatio         ; unreferenced, missed by generator
+080A51C8 Motion_ScaleByVelYRatio         ; unreferenced, missed by generator
+080A5350 Motion_SyncFacingFlag           ; unreferenced, missed by generator [tentative]
+080A6AC8 Room_IsBobbingBarrelBrawl       ; unreferenced, missed by generator. Tests room 0x4B [tentative]
+080A7464 ScreenShake_StartLayers         ; unreferenced, missed by generator [tentative]
+080A74B0 GameMode_IsPhaseZero            ; unreferenced, missed by generator [tentative]
+080A74FC Level_IsPhaseZero               ; unreferenced, missed by generator [tentative]
+080A7578 Level_StartLeaving              ; unreferenced, missed by generator [tentative]
+080A76BC Level_BossDefeatedToMap         ; unreferenced, missed by generator [tentative]
+080A8274 BossVictory_Free                ; unreferenced, missed by generator
+080A88E0 WaterLevel_IsSubmerged          ; unreferenced, missed by generator. (y)
+080A892C WaterLevel_UpdateActorInWater   ; unreferenced, missed by generator [tentative]
+080A8A54 WaterLevel_KeepBelowSurface     ; unreferenced, missed by generator [tentative]
+080A9A7C HudPanel_IsPinned               ; unreferenced, missed by generator [tentative]
+080AA574 HudBearCoin_Hide                ; unreferenced, missed by generator [tentative]
+080AA750 HudBananaBird_Hide              ; unreferenced, missed by generator [tentative]
+080AC34C BonusRoom_IsStateZero           ; unreferenced, missed by generator
+080AC3CC BonusRoom_WinEx                 ; unreferenced, missed by generator [tentative]
+080AC414 BonusRoom_Exit                  ; unreferenced, missed by generator. State 6 or 3 by the byte at 0x03000238 [tentative]
+080AD294 Bananas_ShowInRect              ; unreferenced, missed by generator
+080AD2A8 Bananas_HideInRect              ; unreferenced, missed by generator
+080AD2BC Bananas_SetFlagsInRect          ; unreferenced, missed by generator
+080ADCB4 SndArm_SkipFrameSfxChannels     ; arm. missed by generator; reached only through IWRAM 0x03002BD4 [tentative]
+080ADCCC SndArm_SkipFrameMusicChannels   ; arm. missed by generator; reached only through IWRAM 0x03002BEC [tentative]
+080AF27C Snd_GetTempo                    ; unreferenced, missed by generator. Returns gSndTempo
+080AF282 Snd_SetTempo                    ; unreferenced, missed by generator. Calls the ARM routine at IWRAM 0x03002FCC (ROM 0x080AE0AC)
+080AF2AE Snd_PauseMusic                  ; unreferenced, missed by generator. gSndMusicPaused = 1 [tentative]
+080AF2B6 Snd_ResumeMusic                 ; unreferenced, missed by generator. gSndMusicPaused = 0 [tentative]
+080AF67C gSongEventLengths               ; data. 16 bytes: event length by low nibble, used by Snd_SeekToSection
+080DDCE8 CallViaR7                       ; unreferenced, missed by generator. bx r7 veneer
+080DDCEC CallViaR8                       ; unreferenced, missed by generator. bx r8 veneer
+080DDCF0 CallViaR9                       ; unreferenced, missed by generator. bx r9 veneer
+080DDCF4 CallViaR10                      ; unreferenced, missed by generator. bx r10 veneer
+080DDCF8 CallViaR11                      ; unreferenced, missed by generator. bx r11 veneer
+080DDCFC CallViaR12                      ; unreferenced, missed by generator. bx r12 veneer
+080DDD00 CallViaSp                       ; unreferenced, missed by generator. bx sp veneer
+080DDD04 CallViaLr                       ; unreferenced, missed by generator. bx lr veneer
+080DF514 gTimeFormatStrings              ; data. three printf time formats (h:mm:ss two ways, mm:ss) used by FormatFrameTime
+080DF540 gPowersOfTen                    ; data. u32 10000, 1000, 100, 10 [tentative]
+080DF550 gFramesPerTimeUnit              ; data. u32 frames per hour, minute, second (216000, 3600, 60) [tentative]
+080AE534 SndArm_SongEvNoteOff_LE534      ; local. per-channel helper of SndArm_SongEvNoteOff (entered with bleq, rejoins the loop by a computed jump)

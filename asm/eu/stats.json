@@ -1,8 +1,8 @@
 {
  "match": true,
  "code_area": 994388,
- "instructions": 283327,
+ "instructions": 295438,
  "raw_instructions": 1,
- "functions": 5312,
- "decoded_bytes": 687910
+ "functions": 5644,
+ "decoded_bytes": 718974
 }

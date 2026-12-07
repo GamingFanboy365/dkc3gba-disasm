@@ -525,7 +525,7 @@ Kroctopus_SpawnReward:
 	str r2, [sp]
 	movs r2, #0
 	movs r3, #0
-	bl sub_08034F00
+	bl BonusCoin_Spawn
 	b _0803040A
 	.incbin "baserom_e3.gba", 0x303F2, 0x2
 _080303F4:
@@ -663,7 +663,7 @@ _080304F0:
 	pop {r0}
 	bx r0
 _080304F4:
-	.word sub_08030958+1
+	.word Kroctopus_StateDefeated+1
 _080304F8:
 	.word gSineTable
 	.incbin "baserom_e3.gba", 0x304FC, 0x4
@@ -809,7 +809,7 @@ _080305BA:
 _08030608:
 	.word KroctopusTentacle_StateRecoil+1
 _0803060C:
-	.word sub_08031384+1
+	.word KroctopusTentacle_StateExtend+1
 _08030610:
 	.word KroctopusTentacle_StateBite+1
 _08030614:
@@ -1100,7 +1100,7 @@ _080307F2:
 _08030834:
 	.word 0x0000013B
 _08030838:
-	.word sub_08031384+1
+	.word KroctopusTentacle_StateExtend+1
 _0803083C:
 	.word 0x0000042C
 _08030840:
@@ -1180,7 +1180,7 @@ _080308A6:
 	b _08030902
 	.incbin "baserom_e3.gba", 0x308D2, 0x2
 _080308D4:
-	.word sub_08031384+1
+	.word KroctopusTentacle_StateExtend+1
 _080308D8:
 	.word 0x0000042C
 _080308DC:
@@ -1253,8 +1253,8 @@ Kroctopus_OpEnableDoubleBite:
 	bx r0
 	.incbin "baserom_e3.gba", 0x30956, 0x2
 
-	thumb_func_start sub_08030958
-sub_08030958:
+	thumb_func_start Kroctopus_StateDefeated
+Kroctopus_StateDefeated:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -1679,8 +1679,8 @@ Kroctopus_StepDropBomb:
 	bx r0
 	.incbin "baserom_e3.gba", 0x30CAE, 0x2
 
-	thumb_func_start sub_08030CB0
-sub_08030CB0:
+	thumb_func_start KroctopusTentacle_Init
+KroctopusTentacle_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2576,8 +2576,8 @@ KroctopusTentacle_ComputeReach:
 _08031380:
 	.word 0x0000040C
 
-	thumb_func_start sub_08031384
-sub_08031384:
+	thumb_func_start KroctopusTentacle_StateExtend
+KroctopusTentacle_StateExtend:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -2795,8 +2795,8 @@ _08031512:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0803151C
-sub_0803151C:
+	thumb_func_start KroctopusBomb_Init
+KroctopusBomb_Init:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2876,7 +2876,7 @@ sub_0803151C:
 _080315C0:
 	.word 0x0000FFD8
 _080315C4:
-	.word sub_080315FC+1
+	.word KroctopusBomb_StateFuse+1
 
 	thumb_func_start KroctopusBomb_HandleMessage
 KroctopusBomb_HandleMessage:
@@ -2896,8 +2896,8 @@ _080315DC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080315E4
-sub_080315E4:
+	thumb_func_start KroctopusBomb_Update
+KroctopusBomb_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl KroctopusBomb_HandleMessage
@@ -2906,10 +2906,14 @@ sub_080315E4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x315F8, 0x4
 
-	thumb_func_start sub_080315FC
-sub_080315FC:
+	thumb_func_start KroctopusBomb_Destroy
+KroctopusBomb_Destroy:
+	bx lr
+	.incbin "baserom_e3.gba", 0x315FA, 0x2
+
+	thumb_func_start KroctopusBomb_StateFuse
+KroctopusBomb_StateFuse:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r2, #0
@@ -3072,8 +3076,8 @@ _0803174C:
 	bx r0
 	.incbin "baserom_e3.gba", 0x31752, 0x2
 
-	thumb_func_start sub_08031754
-sub_08031754:
+	thumb_func_start Squirt_Init
+Squirt_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xf0
@@ -3131,8 +3135,8 @@ sub_08031754:
 _080317D4:
 	.word Squirt_StateIdle+1
 
-	thumb_func_start sub_080317D8
-sub_080317D8:
+	thumb_func_start Squirt_Update
+Squirt_Update:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0xf0
@@ -3973,10 +3977,10 @@ _08031E22:
 _08031E28:
 	.word gPlayerData
 _08031E2C:
-	.word sub_08031E30+1
+	.word Squirt_StateDefeated+1
 
-	thumb_func_start sub_08031E30
-sub_08031E30:
+	thumb_func_start Squirt_StateDefeated
+Squirt_StateDefeated:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -4152,7 +4156,17 @@ _08031F8A:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x31F90, 0x10
+
+	thumb_func_start Squirt_StartShake
+Squirt_StartShake:
+	adds r3, r0, #0
+	adds r3, #0xa8
+	movs r2, #0
+	str r2, [r3]
+	adds r0, #0xac
+	str r1, [r0]
+	bx lr
+	.incbin "baserom_e3.gba", 0x31F9E, 0x2
 
 	thumb_func_start Squirt_UpdateShake
 Squirt_UpdateShake:
@@ -5219,10 +5233,37 @@ _08032720:
 _08032724:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x32728, 0x34
 
-	thumb_func_start sub_0803275C
-sub_0803275C:
+	thumb_func_start Squirt_GetPlayerAngle
+Squirt_GetPlayerAngle:
+	push {lr}
+	adds r2, r0, #0
+	ldr r0, _08032758 @ =gPlayerActor
+	ldr r3, [r0]
+	ldr r0, [r3]
+	ldr r1, [r2]
+	subs r0, r0, r1
+	ldr r2, [r2, #4]
+	movs r1, #0x80
+	lsls r1, r1, #6
+	adds r2, r2, r1
+	ldr r1, [r3, #4]
+	subs r1, r1, r2
+	lsls r0, r0, #8
+	asrs r0, r0, #0x10
+	lsls r1, r1, #8
+	asrs r1, r1, #0x10
+	bl Bios_ArcTan2
+	lsls r0, r0, #0x10
+	lsrs r0, r0, #0x18
+	adds r0, #0x40
+	pop {r1}
+	bx r1
+_08032758:
+	.word gPlayerActor
+
+	thumb_func_start SquirtSpray324_Init
+SquirtSpray324_Init:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5286,8 +5327,8 @@ SquirtSpray324_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080327D8
-sub_080327D8:
+	thumb_func_start SquirtSpray325_Init
+SquirtSpray325_Init:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6372,8 +6413,8 @@ _08032F7C:
 	bx r0
 	.incbin "baserom_e3.gba", 0x32FC2, 0x2
 
-	thumb_func_start KocoRed_Init
-KocoRed_Init:
+	thumb_func_start KocoRed142_Init
+KocoRed142_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WaterLevel_Get
@@ -6915,7 +6956,7 @@ _08033450:
 	pop {r0}
 	bx r0
 _0803345C:
-	.word sub_08033774+1
+	.word Bristles_StateDefeated+1
 
 	thumb_func_start Bristles_InitCommon
 Bristles_InitCommon:
@@ -6988,8 +7029,8 @@ _080334EC:
 _080334F0:
 	.word gTerrain
 
-	thumb_func_start sub_080334F4
-sub_080334F4:
+	thumb_func_start Bristles74_Init
+Bristles74_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -7016,8 +7057,8 @@ sub_080334F4:
 _08033528:
 	.word Bristles_StateWalk+1
 
-	thumb_func_start sub_0803352C
-sub_0803352C:
+	thumb_func_start Bristles76_Init
+Bristles76_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -7038,8 +7079,8 @@ sub_0803352C:
 _08033554:
 	.word Bristles76_StateWalk+1
 
-	thumb_func_start sub_08033558
-sub_08033558:
+	thumb_func_start Bristles75_Init
+Bristles75_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -7314,8 +7355,8 @@ _0803376C:
 _08033770:
 	.word Bristles_StateWalk+1
 
-	thumb_func_start sub_08033774
-sub_08033774:
+	thumb_func_start Bristles_StateDefeated
+Bristles_StateDefeated:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x10]
@@ -7433,7 +7474,7 @@ _08033850:
 	adds r2, #0xe2
 	movs r3, #0
 	ldrsh r2, [r2, r3]
-	bl BananaBunch30_Spawn
+	bl BananaBunchCollected_Spawn
 	adds r0, r4, #0
 	bl Actor_Destroy
 _08033876:
@@ -7441,8 +7482,8 @@ _08033876:
 	pop {r0}
 	bx r0
 
-	thumb_func_start BananaBunch_Init
-BananaBunch_Init:
+	thumb_func_start BananaBunch29_Init
+BananaBunch29_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r1, r6, #0
@@ -7488,8 +7529,8 @@ _080338D6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start BananaBunch_Update
-BananaBunch_Update:
+	thumb_func_start BananaBunch29_Update
+BananaBunch29_Update:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x1c]
@@ -7592,8 +7633,8 @@ _080339A2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start BananaBunch_Destroy
-BananaBunch_Destroy:
+	thumb_func_start BananaBunch29_Destroy
+BananaBunch29_Destroy:
 	bx lr
 	.incbin "baserom_e3.gba", 0x339AA, 0x2
 
@@ -7674,8 +7715,8 @@ BananaBunch49_Destroy:
 	bx lr
 	.incbin "baserom_e3.gba", 0x33A36, 0x2
 
-	thumb_func_start BananaBunch30_Init
-BananaBunch30_Init:
+	thumb_func_start BananaBunchCollected_Init
+BananaBunchCollected_Init:
 	push {lr}
 	adds r3, r0, #0
 	ldr r1, [r3, #0x1c]
@@ -7720,8 +7761,8 @@ _08033A84:
 _08033A88:
 	.word 0x0300109C
 
-	thumb_func_start BananaBunch30_Update
-BananaBunch30_Update:
+	thumb_func_start BananaBunchCollected_Update
+BananaBunchCollected_Update:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -7797,8 +7838,8 @@ _08033B1C:
 	bx r0
 	.incbin "baserom_e3.gba", 0x33B22, 0x2
 
-	thumb_func_start BananaBunch30_Destroy
-BananaBunch30_Destroy:
+	thumb_func_start BananaBunchCollected_Destroy
+BananaBunchCollected_Destroy:
 	ldr r1, [r0, #0x1c]
 	movs r0, #0
 	str r0, [r1, #0x2c]
@@ -7932,7 +7973,59 @@ _08033C20:
 	thumb_func_start Banana_Destroy
 Banana_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x33C26, 0x6E
+	.incbin "baserom_e3.gba", 0x33C26, 0x2
+
+	thumb_func_start BananaBunch29_SpawnWithVelocity
+BananaBunch29_SpawnWithVelocity:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	adds r4, r0, #0
+	adds r5, r1, #0
+	adds r6, r2, #0
+	mov r8, r3
+	ldr r7, [sp, #0x18]
+	asrs r4, r4, #8
+	asrs r5, r5, #8
+	movs r0, #0x1d
+	adds r1, r4, #0
+	adds r2, r5, #0
+	bl Actor_Spawn
+	adds r5, r0, #0
+	adds r4, r5, #0
+	adds r4, #0xe8
+	adds r0, r4, #0
+	adds r1, r6, #0
+	bl Motion_SetVelX
+	adds r0, r4, #0
+	mov r1, r8
+	bl Motion_SetVelY
+	movs r2, #0x80
+	lsls r2, r2, #3
+	adds r0, r4, #0
+	adds r1, r7, #0
+	bl Motion_SetAccel
+	adds r0, r5, #0
+	adds r0, #0x80
+	bl CollisionNode_Unregister
+	adds r1, r5, #0
+	adds r1, #0xa8
+	movs r0, #0xff
+	str r0, [r1]
+	adds r0, r5, #0
+	adds r0, #0xe2
+	mov r1, sp
+	ldrh r1, [r1, #0x20]
+	strh r1, [r0]
+	adds r0, #2
+	mov r2, sp
+	ldrh r2, [r2, #0x1c]
+	strh r2, [r0]
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
 
 	thumb_func_start Banana348_SetAllBoxShape
 Banana348_SetAllBoxShape:
@@ -8301,7 +8394,7 @@ _08033EFE:
 	b _08033F6A
 	.incbin "baserom_e3.gba", 0x33F62, 0x2
 _08033F64:
-	.word sub_08033F78+1
+	.word FuseFlame_StateBurnOut+1
 _08033F68:
 	subs r0, r7, #1
 _08033F6A:
@@ -8313,8 +8406,8 @@ _08033F6A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08033F78
-sub_08033F78:
+	thumb_func_start FuseFlame_StateBurnOut
+FuseFlame_StateBurnOut:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -8508,8 +8601,8 @@ _080340CC:
 	bx r0
 	.incbin "baserom_e3.gba", 0x340D6, 0x2
 
-	thumb_func_start Sled120_InitCommon
-Sled120_InitCommon:
+	thumb_func_start UnusedToboggan_InitCommon
+UnusedToboggan_InitCommon:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r1, #0x84
@@ -8627,11 +8720,11 @@ _080341CC:
 _080341D0:
 	.word 0x08729CDC
 
-	thumb_func_start Sled120_Init
-Sled120_Init:
+	thumb_func_start UnusedToboggan_Init
+UnusedToboggan_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl Sled120_InitCommon
+	bl UnusedToboggan_InitCommon
 	movs r0, #0xa0
 	lsls r0, r0, #1
 	adds r1, r4, r0
@@ -8660,7 +8753,7 @@ Sled120_Init:
 	b _08034224
 	.incbin "baserom_e3.gba", 0x34212, 0x2
 _08034214:
-	.word Sled120_StateWaitRider+1
+	.word UnusedToboggan_StateWaitRider+1
 _08034218:
 	.word gActorList
 _0803421C:
@@ -8681,10 +8774,91 @@ _0803423A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x34240, 0xA0
 
-	thumb_func_start Sled120_Update
-Sled120_Update:
+	thumb_func_start UnusedToboggan_InitInZone
+UnusedToboggan_InitInZone:
+	push {r4, r5, lr}
+	sub sp, #4
+	adds r4, r0, #0
+	bl UnusedToboggan_InitCommon
+	movs r0, #0xa0
+	lsls r0, r0, #1
+	adds r1, r4, r0
+	movs r0, #0xf0
+	lsls r0, r0, #2
+	str r0, [r1]
+	movs r1, #0xa2
+	lsls r1, r1, #1
+	adds r0, r4, r1
+	movs r1, #0xb0
+	lsls r1, r1, #2
+	str r1, [r0]
+	movs r2, #0xa4
+	lsls r2, r2, #1
+	adds r0, r4, r2
+	str r1, [r0]
+	ldr r0, _0803428C @ =0x03000910
+	ldr r0, [r0]
+	ldr r1, _08034290 @ =0x03000908
+	ldr r1, [r1]
+	ldr r3, [r4]
+	ldr r2, [r4, #4]
+	ldr r5, _08034294 @ =0xFFFFDC00
+	adds r2, r2, r5
+	str r2, [sp]
+	movs r2, #3
+	bl Zones_FindAt
+	cmp r0, #0
+	beq _0803429C
+	ldr r0, _08034298 @ =0x080348A9
+	b _0803429E
+	.incbin "baserom_e3.gba", 0x3428A, 0x2
+_0803428C:
+	.word 0x03000910
+_08034290:
+	.word 0x03000908
+_08034294:
+	.word 0xFFFFDC00
+_08034298:
+	.word UnusedToboggan_StateWaitRiderInZone+1
+_0803429C:
+	ldr r0, _080342B8 @ =0x0803482D
+_0803429E:
+	str r0, [r4, #0x5c]
+	adds r0, r4, #0
+	adds r0, #0x98
+	bl Sensor_Register
+	movs r5, #0
+	ldr r0, _080342BC @ =gActorList
+	ldr r1, [r0]
+	movs r0, #0x36
+	bl FindActorByClass
+	b _080342C8
+	.incbin "baserom_e3.gba", 0x342B6, 0x2
+_080342B8:
+	.word UnusedToboggan_StateWaitRider+1
+_080342BC:
+	.word gActorList
+_080342C0:
+	adds r5, #1
+	movs r0, #0x36
+	bl FindNextActorByClass
+_080342C8:
+	adds r1, r0, #0
+	cmp r1, #0
+	bne _080342C0
+	cmp r5, #1
+	ble _080342D8
+	adds r0, r4, #0
+	bl Actor_Destroy
+_080342D8:
+	add sp, #4
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+
+	thumb_func_start UnusedToboggan_Update
+UnusedToboggan_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0xe4
@@ -8693,19 +8867,19 @@ Sled120_Update:
 	movs r5, #0
 	strb r5, [r0]
 	adds r0, r4, #0
-	bl Sled120_HandleHits
+	bl UnusedToboggan_HandleHits
 	movs r2, #0xa0
 	lsls r2, r2, #1
 	adds r1, r4, r2
 	adds r0, r4, #0
-	bl Sled120_UpdateTimer
+	bl UnusedToboggan_UpdateTimer
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r0, r4, #0
 	adds r0, #0xc0
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl Sled120_MoveOnTerrain
+	bl UnusedToboggan_MoveOnTerrain
 	adds r2, r4, #0
 	adds r2, #0xcc
 	ldrh r1, [r2]
@@ -8725,7 +8899,7 @@ _08034328:
 	beq _08034384
 	ldr r0, _080343C0 @ =0x08034C75
 	str r0, [r4, #0x5c]
-	bl Sled120_FlagRiderHit
+	bl UnusedToboggan_FlagRiderHit
 	ldr r0, _080343C4 @ =gPlayerData
 	ldr r1, [r0]
 	ldr r2, _080343C8 @ =0x000002D5
@@ -8765,7 +8939,7 @@ _08034384:
 	lsls r0, r0, #1
 	adds r1, r4, r0
 	adds r0, r4, #0
-	bl Sled120_TurnToward
+	bl UnusedToboggan_TurnToward
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r0, #0x30]
 	ldrb r0, [r0, #3]
@@ -8782,7 +8956,7 @@ _08034384:
 	cmp r0, #0
 	beq _080343B8
 	adds r0, r4, #0
-	bl Sled120_AttachRiders
+	bl UnusedToboggan_AttachRiders
 	movs r0, #0
 	strb r0, [r5]
 _080343B8:
@@ -8791,7 +8965,7 @@ _080343B8:
 	bx r0
 	.incbin "baserom_e3.gba", 0x343BE, 0x2
 _080343C0:
-	.word Sled120_StateHop+1
+	.word UnusedToboggan_StateHop+1
 _080343C4:
 	.word gPlayerData
 _080343C8:
@@ -8801,8 +8975,8 @@ _080343CC:
 _080343D0:
 	.word 0xFFFFF000
 
-	thumb_func_start Sled120_Destroy
-Sled120_Destroy:
+	thumb_func_start UnusedToboggan_Destroy
+UnusedToboggan_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -8822,8 +8996,8 @@ Sled120_Destroy:
 	bx r0
 	.incbin "baserom_e3.gba", 0x343FA, 0x2
 
-	thumb_func_start Sled120_HandleHits
-Sled120_HandleHits:
+	thumb_func_start UnusedToboggan_HandleHits
+UnusedToboggan_HandleHits:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r0, #0xbc
@@ -8840,7 +9014,7 @@ _0803440A:
 _08034414:
 	ldr r1, [r4, #0x10]
 	adds r0, r5, #0
-	bl Sled120_IsKongLanding
+	bl UnusedToboggan_IsKongLanding
 	cmp r0, #0
 	beq _08034430
 	ldr r1, [r4, #0x10]
@@ -8850,10 +9024,10 @@ _08034414:
 	b _08034436
 	.incbin "baserom_e3.gba", 0x3442A, 0x2
 _0803442C:
-	.word Sled120_StateHop+1
+	.word UnusedToboggan_StateHop+1
 _08034430:
 	str r6, [r5, #0x5c]
-	bl Sled120_FlagRiderHit
+	bl UnusedToboggan_FlagRiderHit
 _08034436:
 	adds r0, r5, #0
 	adds r0, #0x68
@@ -8872,11 +9046,11 @@ _08034446:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Sled120_IsKongLanding
-Sled120_IsKongLanding:
+	thumb_func_start UnusedToboggan_IsKongLanding
+UnusedToboggan_IsKongLanding:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl Sled120_IsAirborne
+	bl UnusedToboggan_IsAirborne
 	cmp r0, #0
 	beq _08034470
 	ldr r0, _0803446C @ =gPlayerActor
@@ -8893,8 +9067,8 @@ _08034472:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Sled120_SetMoved
-Sled120_SetMoved:
+	thumb_func_start UnusedToboggan_SetMoved
+UnusedToboggan_SetMoved:
 	movs r1, #0xe4
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -8902,8 +9076,8 @@ Sled120_SetMoved:
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Sled120_AttachRiders
-Sled120_AttachRiders:
+	thumb_func_start UnusedToboggan_AttachRiders
+UnusedToboggan_AttachRiders:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, _08034544 @ =gPlayerData
@@ -9015,8 +9189,8 @@ _08034554:
 _08034558:
 	.word gPartnerActor
 
-	thumb_func_start Sled120_UpdateTimer
-Sled120_UpdateTimer:
+	thumb_func_start UnusedToboggan_UpdateTimer
+UnusedToboggan_UpdateTimer:
 	push {lr}
 	adds r2, r1, #0
 	ldrb r0, [r2, #0xc]
@@ -9042,8 +9216,8 @@ _08034582:
 	bx r0
 	.incbin "baserom_e3.gba", 0x34586, 0x2
 
-	thumb_func_start Sled120_MoveOnTerrain
-Sled120_MoveOnTerrain:
+	thumb_func_start UnusedToboggan_MoveOnTerrain
+UnusedToboggan_MoveOnTerrain:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -9106,8 +9280,8 @@ _080345EC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Sled120_IsAirborne
-Sled120_IsAirborne:
+	thumb_func_start UnusedToboggan_IsAirborne
+UnusedToboggan_IsAirborne:
 	push {lr}
 	ldr r1, [r0, #0x5c]
 	ldr r0, _08034618 @ =0x08034D61
@@ -9124,20 +9298,33 @@ _08034612:
 	b _08034626
 	.incbin "baserom_e3.gba", 0x34616, 0x2
 _08034618:
-	.word Sled120_StateJump+1
+	.word UnusedToboggan_StateJump+1
 _0803461C:
-	.word Sled120_StateHop+1
+	.word UnusedToboggan_StateHop+1
 _08034620:
-	.word Sled120_StateFall+1
+	.word UnusedToboggan_StateFall+1
 _08034624:
 	movs r0, #0
 _08034626:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x3462A, 0x16
+	.incbin "baserom_e3.gba", 0x3462A, 0x2
 
-	thumb_func_start Sled120_TurnToward
-Sled120_TurnToward:
+	thumb_func_start UnusedToboggan_GetPlayerSled
+UnusedToboggan_GetPlayerSled:
+	ldr r0, _0803463C @ =gPlayerData
+	ldr r0, [r0]
+	movs r1, #0xb6
+	lsls r1, r1, #2
+	adds r0, r0, r1
+	ldr r0, [r0]
+	bx lr
+	.incbin "baserom_e3.gba", 0x3463A, 0x2
+_0803463C:
+	.word gPlayerData
+
+	thumb_func_start UnusedToboggan_TurnToward
+UnusedToboggan_TurnToward:
 	push {r4, lr}
 	ldr r2, [r0, #0x1c]
 	ldrb r0, [r1, #0x14]
@@ -9159,8 +9346,8 @@ _0803465C:
 	bx r0
 	.incbin "baserom_e3.gba", 0x34662, 0x2
 
-	thumb_func_start Sled120_SnapToGround
-Sled120_SnapToGround:
+	thumb_func_start UnusedToboggan_SnapToGround
+UnusedToboggan_SnapToGround:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -9201,8 +9388,8 @@ _080346AA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Sled120_MoveOnGround
-Sled120_MoveOnGround:
+	thumb_func_start UnusedToboggan_MoveOnGround
+UnusedToboggan_MoveOnGround:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -9274,7 +9461,7 @@ _080346FE:
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r5, #0
-	bl Sled120_SnapToGround
+	bl UnusedToboggan_SnapToGround
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
@@ -9286,8 +9473,8 @@ _08034750:
 _08034754:
 	.word gSineTable
 
-	thumb_func_start Sled120_CheckRiderJump
-Sled120_CheckRiderJump:
+	thumb_func_start UnusedToboggan_CheckRiderJump
+UnusedToboggan_CheckRiderJump:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Player_IsDying
@@ -9309,7 +9496,7 @@ Sled120_CheckRiderJump:
 	cmp r0, #0
 	bne _0803478A
 	adds r0, r4, #0
-	bl Sled120_LaunchRider
+	bl UnusedToboggan_LaunchRider
 _0803478A:
 	pop {r4}
 	pop {r0}
@@ -9319,8 +9506,8 @@ _08034790:
 _08034794:
 	.word 0x000002D5
 
-	thumb_func_start Sled120_LaunchRider
-Sled120_LaunchRider:
+	thumb_func_start UnusedToboggan_LaunchRider
+UnusedToboggan_LaunchRider:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Player_StartJump
@@ -9356,20 +9543,58 @@ _080347D8:
 	.word gPartnerActor
 _080347DC:
 	.word gPlayerData
-	.incbin "baserom_e3.gba", 0x347E0, 0x44
 
-	thumb_func_start Sled120_StubA
-Sled120_StubA:
+	thumb_func_start UnusedToboggan_SetStateWaitRider
+UnusedToboggan_SetStateWaitRider:
+	ldr r1, _080347E8 @ =0x0803482D
+	str r1, [r0, #0x5c]
+	bx lr
+	.incbin "baserom_e3.gba", 0x347E6, 0x2
+_080347E8:
+	.word UnusedToboggan_StateWaitRider+1
+
+	thumb_func_start UnusedToboggan_StartRide
+UnusedToboggan_StartRide:
+	push {r4, lr}
+	adds r4, r0, #0
+	ldr r1, [r4, #0x5c]
+	ldr r0, _0803481C @ =0x0803482D
+	cmp r1, r0
+	bne _08034814
+	ldr r0, [r4]
+	ldr r1, [r4, #4]
+	movs r2, #0x4a
+	movs r3, #0xc8
+	bl GetPositionalVolume
+	movs r2, #0x80
+	lsls r2, r2, #9
+	movs r0, #0x13
+	movs r1, #0x7f
+	bl PlaySfx
+	ldr r0, _08034820 @ =0x08034979
+	str r0, [r4, #0x5c]
+_08034814:
+	pop {r4}
+	pop {r0}
+	bx r0
+	.incbin "baserom_e3.gba", 0x3481A, 0x2
+_0803481C:
+	.word UnusedToboggan_StateWaitRider+1
+_08034820:
+	.word UnusedToboggan_StateRide+1
+
+	thumb_func_start UnusedToboggan_StubA
+UnusedToboggan_StubA:
 	bx lr
 	.incbin "baserom_e3.gba", 0x34826, 0x2
 
-	thumb_func_start Sled120_StubB
-Sled120_StubB:
+	thumb_func_start UnusedToboggan_StubB
+UnusedToboggan_StubB:
 	bx lr
 	.incbin "baserom_e3.gba", 0x3482A, 0x2
 
-	thumb_func_start Sled120_StateWaitRider
-Sled120_StateWaitRider:
+	thumb_func_start UnusedToboggan_StateWaitRider
+UnusedToboggan_StateWaitRider:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -9429,10 +9654,10 @@ _0803489C:
 _080348A0:
 	.word gPlayerActor
 _080348A4:
-	.word Sled120_StateRide+1
+	.word UnusedToboggan_StateRide+1
 
-	thumb_func_start Sled120_StateWaitRiderInZone
-Sled120_StateWaitRiderInZone:
+	thumb_func_start UnusedToboggan_StateWaitRiderInZone
+UnusedToboggan_StateWaitRiderInZone:
 	push {r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -9513,7 +9738,7 @@ _080348FC:
 	lsls r0, r0, #1
 	adds r2, r4, r0
 	adds r0, r4, #0
-	bl Sled120_MoveOnGround
+	bl UnusedToboggan_MoveOnGround
 	ldr r0, _08034974 @ =0x08034A59
 	str r0, [r4, #0x5c]
 _08034956:
@@ -9533,10 +9758,10 @@ _0803496C:
 _08034970:
 	.word gPlayerActor
 _08034974:
-	.word Sled120_StateRideZone+1
+	.word UnusedToboggan_StateRideZone+1
 
-	thumb_func_start Sled120_StateRide
-Sled120_StateRide:
+	thumb_func_start UnusedToboggan_StateRide
+UnusedToboggan_StateRide:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -9552,14 +9777,14 @@ Sled120_StateRide:
 	lsls r0, r0, #1
 	adds r2, r4, r0
 	adds r0, r4, #0
-	bl Sled120_MoveOnGround
+	bl UnusedToboggan_MoveOnGround
 	cmp r0, #0
 	beq _080349A2
 	ldr r0, _080349DC @ =0x08034B41
 	str r0, [r4, #0x5c]
 _080349A2:
 	adds r0, r4, #0
-	bl Sled120_SetMoved
+	bl UnusedToboggan_SetMoved
 	movs r1, #0xa4
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -9581,18 +9806,18 @@ _080349A2:
 	cmp r0, #0
 	bne _080349F0
 	adds r0, r4, #0
-	bl Sled120_StubB
+	bl UnusedToboggan_StubB
 	b _080349F0
 	.incbin "baserom_e3.gba", 0x349DA, 0x2
 _080349DC:
-	.word Sled120_StateFall+1
+	.word UnusedToboggan_StateFall+1
 _080349E0:
 	movs r0, #0x14
 	bl RandomBelow
 	cmp r0, #0
 	bne _080349F0
 	adds r0, r4, #0
-	bl Sled120_StubB
+	bl UnusedToboggan_StubB
 _080349F0:
 	ldr r0, _08034A34 @ =gPlayerData
 	ldr r0, [r0]
@@ -9623,7 +9848,7 @@ _080349F0:
 	cmp r0, #0x74
 	bne _08034A48
 	adds r0, r4, #0
-	bl Sled120_CheckRiderJump
+	bl UnusedToboggan_CheckRiderJump
 	b _08034A4C
 	.incbin "baserom_e3.gba", 0x34A32, 0x2
 _08034A34:
@@ -9645,10 +9870,10 @@ _08034A4C:
 	pop {r0}
 	bx r0
 _08034A54:
-	.word Sled120_StateJump+1
+	.word UnusedToboggan_StateJump+1
 
-	thumb_func_start Sled120_StateRideZone
-Sled120_StateRideZone:
+	thumb_func_start UnusedToboggan_StateRideZone
+UnusedToboggan_StateRideZone:
 	push {r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -9680,7 +9905,7 @@ _08034A86:
 	adds r0, r4, #0
 	bl Motion_Apply
 	adds r0, r4, #0
-	bl Sled120_SetMoved
+	bl UnusedToboggan_SetMoved
 	ldr r0, _08034AD0 @ =0x03000910
 	ldr r0, [r0]
 	ldr r1, _08034AD4 @ =0x03000908
@@ -9714,7 +9939,7 @@ _08034AD4:
 _08034AD8:
 	.word 0xFFFFCC00
 _08034ADC:
-	.word Sled120_StateFall+1
+	.word UnusedToboggan_StateFall+1
 _08034AE0:
 	ldr r0, [sp, #0xc]
 	movs r1, #0x90
@@ -9765,10 +9990,10 @@ _08034B34:
 _08034B38:
 	.word gKeysHeld
 _08034B3C:
-	.word Sled120_StateFall+1
+	.word UnusedToboggan_StateFall+1
 
-	thumb_func_start Sled120_StateFall
-Sled120_StateFall:
+	thumb_func_start UnusedToboggan_StateFall
+UnusedToboggan_StateFall:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -9825,15 +10050,15 @@ _08034B90:
 	movs r0, #0x3e
 	bl PlaySfx
 	adds r0, r5, #0
-	bl Sled120_StubB
+	bl UnusedToboggan_StubB
 	adds r0, r5, #0
-	bl Sled120_StubA
+	bl UnusedToboggan_StubA
 	ldr r0, _08034BCC @ =0x08034979
 	str r0, [r5, #0x5c]
 	b _08034BE8
 	.incbin "baserom_e3.gba", 0x34BCA, 0x2
 _08034BCC:
-	.word Sled120_StateRide+1
+	.word UnusedToboggan_StateRide+1
 _08034BD0:
 	movs r0, #0x84
 	lsls r0, r0, #1
@@ -9865,7 +10090,7 @@ _08034BE8:
 	bne _08034C12
 _08034C0C:
 	adds r0, r5, #0
-	bl Sled120_SetMoved
+	bl UnusedToboggan_SetMoved
 _08034C12:
 	ldr r0, _08034C60 @ =gPlayerData
 	ldr r0, [r0]
@@ -9896,7 +10121,7 @@ _08034C12:
 	cmp r0, #0x74
 	bne _08034C52
 	adds r0, r5, #0
-	bl Sled120_CheckRiderJump
+	bl UnusedToboggan_CheckRiderJump
 _08034C52:
 	add sp, #4
 	pop {r4, r5}
@@ -9916,8 +10141,8 @@ _08034C6C:
 _08034C70:
 	.word 0x03000908
 
-	thumb_func_start Sled120_StateHop
-Sled120_StateHop:
+	thumb_func_start UnusedToboggan_StateHop
+UnusedToboggan_StateHop:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -9992,9 +10217,9 @@ _08034CDC:
 	movs r0, #0x3e
 	bl PlaySfx
 	adds r0, r5, #0
-	bl Sled120_StubB
+	bl UnusedToboggan_StubB
 	adds r0, r5, #0
-	bl Sled120_StubA
+	bl UnusedToboggan_StubA
 	ldr r0, _08034D34 @ =0x08034979
 	str r0, [r5, #0x5c]
 	b _08034D50
@@ -10008,9 +10233,9 @@ _08034D28:
 _08034D2C:
 	.word 0xFFFFDC00
 _08034D30:
-	.word Sled120_StateRideZone+1
+	.word UnusedToboggan_StateRideZone+1
 _08034D34:
-	.word Sled120_StateRide+1
+	.word UnusedToboggan_StateRide+1
 _08034D38:
 	movs r2, #0x84
 	lsls r2, r2, #1
@@ -10024,15 +10249,15 @@ _08034D38:
 	bl Motion_Apply
 _08034D50:
 	adds r0, r5, #0
-	bl Sled120_SetMoved
+	bl UnusedToboggan_SetMoved
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x34D5E, 0x2
 
-	thumb_func_start Sled120_StateJump
-Sled120_StateJump:
+	thumb_func_start UnusedToboggan_StateJump
+UnusedToboggan_StateJump:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -10144,9 +10369,9 @@ _08034E16:
 	movs r0, #0x3e
 	bl PlaySfx
 	adds r0, r5, #0
-	bl Sled120_StubB
+	bl UnusedToboggan_StubB
 	adds r0, r5, #0
-	bl Sled120_StubA
+	bl UnusedToboggan_StubA
 	ldr r0, _08034E70 @ =0x08034979
 	str r0, [r5, #0x5c]
 	b _08034E8C
@@ -10161,9 +10386,9 @@ _08034E64:
 _08034E68:
 	.word 0xFFFFDC00
 _08034E6C:
-	.word Sled120_StateRideZone+1
+	.word UnusedToboggan_StateRideZone+1
 _08034E70:
-	.word Sled120_StateRide+1
+	.word UnusedToboggan_StateRide+1
 _08034E74:
 	movs r2, #0x84
 	lsls r2, r2, #1
@@ -10177,15 +10402,15 @@ _08034E74:
 	bl Motion_Apply
 _08034E8C:
 	adds r0, r5, #0
-	bl Sled120_SetMoved
+	bl UnusedToboggan_SetMoved
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x34E9A, 0x2
 
-	thumb_func_start Sled120_FlagRiderHit
-Sled120_FlagRiderHit:
+	thumb_func_start UnusedToboggan_FlagRiderHit
+UnusedToboggan_FlagRiderHit:
 	push {r4, lr}
 	ldr r4, _08034EEC @ =gPlayerData
 	ldr r1, [r4]
@@ -10229,10 +10454,19 @@ _08034EEC:
 	.word gPlayerData
 _08034EF0:
 	.word 0x000002D5
-	.incbin "baserom_e3.gba", 0x34EF4, 0xC
 
-	thumb_func_start sub_08034F00
-sub_08034F00:
+	thumb_func_start UnusedDkCoin_Init
+UnusedDkCoin_Init:
+	bx lr
+	.incbin "baserom_e3.gba", 0x34EF6, 0x2
+
+	thumb_func_start UnusedDkCoin_Update
+UnusedDkCoin_Update:
+	bx lr
+	.incbin "baserom_e3.gba", 0x34EFA, 0x6
+
+	thumb_func_start BonusCoin_Spawn
+BonusCoin_Spawn:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -10332,7 +10566,7 @@ _08034FC8:
 _08034FCC:
 	.word gBackground
 _08034FD0:
-	.word sub_0803521C+1
+	.word BonusCoin_StateAlreadyCollected+1
 _08034FD4:
 	ldr r0, _08034FE8 @ =0x08035195
 _08034FD6:
@@ -10482,7 +10716,7 @@ _080350DC:
 _080350E0:
 	.word gBackground
 _080350E4:
-	.word sub_0803521C+1
+	.word BonusCoin_StateAlreadyCollected+1
 _080350E8:
 	ldr r0, _08035104 @ =0x08035195
 _080350EA:
@@ -10560,7 +10794,7 @@ _0803511E:
 _0803517C:
 	.word gBackground
 _08035180:
-	.word sub_0803521C+1
+	.word BonusCoin_StateAlreadyCollected+1
 _08035184:
 	ldr r0, _08035190 @ =0x08035195
 _08035186:
@@ -10637,8 +10871,8 @@ _08035214:
 _08035218:
 	.word BonusCoin_StateCollected+1
 
-	thumb_func_start sub_0803521C
-sub_0803521C:
+	thumb_func_start BonusCoin_StateAlreadyCollected
+BonusCoin_StateAlreadyCollected:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -10906,7 +11140,7 @@ BearCoin_HandleMessage:
 	bl PlaySfx
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_080A42A8
+	bl HudBearCoin_Collect
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
@@ -11048,8 +11282,8 @@ _0803552C:
 _08035530:
 	.word BearCoin_StateIdle+1
 
-	thumb_func_start BonusCoin_Spawn
-BonusCoin_Spawn:
+	thumb_func_start Cog_Spawn
+Cog_Spawn:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -11694,7 +11928,54 @@ ConveyorRope_Init:
 	thumb_func_start ConveyorRope_Destroy
 ConveyorRope_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x359D6, 0x56
+	.incbin "baserom_e3.gba", 0x359D6, 0x2
+
+	thumb_func_start ConveyorRope_IsPlayerInside
+ConveyorRope_IsPlayerInside:
+	push {r4, r5, lr}
+	ldr r2, [r0, #0x14]
+	ldr r0, _08035A20 @ =gPlayerActor
+	ldr r1, [r0]
+	ldr r0, [r1]
+	asrs r3, r0, #8
+	ldr r0, [r1, #4]
+	asrs r0, r0, #8
+	adds r4, r0, #0
+	subs r4, #0x1e
+	movs r0, #4
+	ldrsh r1, [r2, r0]
+	movs r5, #8
+	ldrsh r0, [r2, r5]
+	adds r0, r1, r0
+	cmp r3, r0
+	blt _08035A24
+	movs r5, #0xa
+	ldrsh r0, [r2, r5]
+	adds r0, r1, r0
+	cmp r3, r0
+	bge _08035A24
+	movs r0, #6
+	ldrsh r1, [r2, r0]
+	movs r3, #0xc
+	ldrsh r0, [r2, r3]
+	adds r0, r1, r0
+	cmp r4, r0
+	blt _08035A24
+	movs r5, #0xe
+	ldrsh r0, [r2, r5]
+	adds r0, r1, r0
+	cmp r4, r0
+	bge _08035A24
+	movs r0, #1
+	b _08035A26
+_08035A20:
+	.word gPlayerActor
+_08035A24:
+	movs r0, #0
+_08035A26:
+	pop {r4, r5}
+	pop {r1}
+	bx r1
 
 	thumb_func_start NpcCranky_Init
 NpcCranky_Init:
@@ -11961,8 +12242,8 @@ _08035C0C:
 _08035C10:
 	.word NpcCranky_StateIdle+1
 
-	thumb_func_start sub_08035C14
-sub_08035C14:
+	thumb_func_start PlayerKong1_Init
+PlayerKong1_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12700,13 +12981,13 @@ _080361C2:
 	ldr r0, [r0]
 	bl Sprite_DestroySafe
 _080361DA:
-	bl Player_IsHanging
+	bl Player_IsEnteringRoom
 	cmp r0, #0
 	bne _080361F2
 	bl Player_IsExitingRoom
 	cmp r0, #0
 	bne _080361F2
-	bl Player_IsEnteringRoom
+	bl Player_IsInLevelEnd
 	cmp r0, #0
 	beq _080361F8
 _080361F2:
@@ -13272,7 +13553,7 @@ _08036648:
 _0803664C:
 	.word gGameState
 _08036650:
-	.word sub_080434FC+1
+	.word Dixie_StateEllieStampedeStart+1
 _08036654:
 	ldr r0, _0803665C @ =0x080502B1
 _08036656:
@@ -13280,7 +13561,7 @@ _08036656:
 	str r2, [r7, #0x68]
 	b _080366CA
 _0803665C:
-	.word sub_080502B0+1
+	.word Kiddy_StateEllieStampedeStart+1
 _08036660:
 	bl Player_IsEllieIdle
 	cmp r0, #0
@@ -13550,14 +13831,14 @@ _08036876:
 	bne _0803688C
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl sub_0803698C
+	bl PlayerKong_UpdateFrame
 	b _08036894
 _08036888:
 	.word gGameState
 _0803688C:
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl sub_08047E2C
+	bl Kiddy_UpdateMovement
 _08036894:
 	bl Player_IsEllieInhaling
 	cmp r0, #0
@@ -13680,8 +13961,8 @@ _08036982:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0803698C
-sub_0803698C:
+	thumb_func_start PlayerKong_UpdateFrame
+PlayerKong_UpdateFrame:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -13715,10 +13996,10 @@ _080369AA:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	bne _08036A94
-	bl Player_IsSwappingKongs
+	bl Player_IsTaggingInSwim
 	cmp r0, #0
 	bne _08036A94
-	bl Player_IsHanging
+	bl Player_IsEnteringRoom
 	cmp r0, #0
 	bne _08036A94
 	bl Player_IsExitingRoom
@@ -13730,7 +14011,7 @@ _080369AA:
 	bl Player_IsTakingOver
 	cmp r0, #0
 	bne _08036A94
-	bl Player_IsEnteringRoom
+	bl Player_IsInLevelEnd
 	cmp r0, #0
 	bne _08036A94
 	bl Player_IsInLevelEnd2
@@ -14185,13 +14466,13 @@ _08036D82:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	bne _08036DF6
-	bl sub_080619DC
+	bl Player_IsClimbing
 	cmp r0, #0
 	bne _08036DF6
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _08036DB4
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _08036DB4
 	bl Player_IsBarrelBlasted
@@ -14271,7 +14552,7 @@ _08036E30:
 	beq _08036E46
 	b _08036F50
 _08036E46:
-	bl Player_IsClimbing
+	bl Player_IsHanging
 	cmp r0, #0
 	beq _08036E50
 	b _08036F50
@@ -14279,7 +14560,7 @@ _08036E50:
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _08036E68
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _08036E68
 	bl Player_IsBarrelBlasted
@@ -14330,7 +14611,7 @@ _08036EBC:
 _08036EC0:
 	.word gBackground
 _08036EC4:
-	.word sub_0803F898+1
+	.word Dixie_StateClimb+1
 _08036EC8:
 	.word Dixie_StateHop+1
 _08036ECC:
@@ -14540,7 +14821,7 @@ PlayerKong_ApplyIceSlide:
 	bl Player_IsRunning
 	cmp r0, #0
 	bne _0803708E
-	bl Player_IsHanging
+	bl Player_IsEnteringRoom
 	cmp r0, #0
 	bne _0803708E
 	bl Player_IsRolling
@@ -14569,7 +14850,7 @@ _080370B0:
 	bl Player_IsRunning
 	cmp r0, #0
 	bne _080370C8
-	bl Player_IsHanging
+	bl Player_IsEnteringRoom
 	cmp r0, #0
 	bne _080370C8
 	bl Player_IsRolling
@@ -14637,8 +14918,8 @@ _08037126:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0803712C
-sub_0803712C:
+	thumb_func_start Partner_UpdateIceSlide
+Partner_UpdateIceSlide:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl Partner_GetIceSlide
@@ -15240,16 +15521,16 @@ PlayerKong_ResolveContacts:
 	cmp r0, #0
 	bne _080375A8
 	movs r0, #0
-	bl sub_080A61A4
+	bl PlayerContact_Nullsub
 _080375A8:
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _080375BE
-	bl sub_08062190
+	bl Player_IsUnusedStateB
 	cmp r0, #0
 	bne _080375BE
 	movs r0, #1
-	bl sub_080A61A4
+	bl PlayerContact_Nullsub
 _080375BE:
 	ldr r4, _08037600 @ =gPlayerData
 	ldr r1, [r4]
@@ -15568,7 +15849,7 @@ _08037830:
 	cmp r1, #0
 	beq _0803784C
 	ldr r0, _08037848 @ =0x0803AAC9
-	bl sub_08038122
+	bl PlayerKong_ResolveContacts_L8122
 _08037844:
 	.word gGameState
 _08037848:
@@ -15583,7 +15864,7 @@ _08037854:
 	cmp r1, #0
 	beq _08037864
 	ldr r0, _08037860 @ =0x08048B1D
-	bl sub_08038122
+	bl PlayerKong_ResolveContacts_L8122
 _08037860:
 	.word Kiddy_StateHurt2+1
 _08037864:
@@ -15630,7 +15911,7 @@ _080378A8:
 	cmp r1, #0
 	beq _080378C4
 	ldr r0, _080378C0 @ =0x0803AAC9
-	bl sub_08038122
+	bl PlayerKong_ResolveContacts_L8122
 _080378BC:
 	.word gGameState
 _080378C0:
@@ -15645,7 +15926,7 @@ _080378CC:
 	cmp r1, #0
 	beq _080378DC
 	ldr r0, _080378D8 @ =0x08048B1D
-	bl sub_08038122
+	bl PlayerKong_ResolveContacts_L8122
 _080378D8:
 	.word Kiddy_StateHurt2+1
 _080378DC:
@@ -15690,7 +15971,7 @@ _0803791C:
 	cmp r1, #0
 	beq _08037938
 	ldr r0, _08037934 @ =0x0803AAC9
-	bl sub_08038122
+	bl PlayerKong_ResolveContacts_L8122
 _08037930:
 	.word gGameState
 _08037934:
@@ -15705,7 +15986,7 @@ _08037940:
 	cmp r1, #0
 	beq _08037950
 	ldr r0, _0803794C @ =0x08048B1D
-	bl sub_08038122
+	bl PlayerKong_ResolveContacts_L8122
 _0803794C:
 	.word Kiddy_StateHurt2+1
 _08037950:
@@ -15770,7 +16051,7 @@ _080379B4:
 	cmp r1, #0
 	beq _080379D0
 	ldr r0, _080379CC @ =0x0803AAC9
-	bl sub_08038122
+	bl PlayerKong_ResolveContacts_L8122
 _080379C8:
 	.word gGameState
 _080379CC:
@@ -15785,7 +16066,7 @@ _080379D8:
 	cmp r1, #0
 	beq _080379E8
 	ldr r0, _080379E4 @ =0x08048B1D
-	bl sub_08038122
+	bl PlayerKong_ResolveContacts_L8122
 _080379E4:
 	.word Kiddy_StateHurt2+1
 _080379E8:
@@ -15807,7 +16088,7 @@ _080379F0:
 	cmp r0, #0
 	beq _08037A18
 	ldr r0, _08037A14 @ =0x0803AFE1
-	bl sub_08038122
+	bl PlayerKong_ResolveContacts_L8122
 	movs r0, r0
 _08037A10:
 	.word gGameState
@@ -15815,7 +16096,7 @@ _08037A14:
 	.word Dixie_StateWaterLoss+1
 _08037A18:
 	ldr r0, _08037A1C @ =0x0803DF75
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037A1C:
 	.word Dixie_StateDieAlt+1
 _08037A20:
@@ -15886,13 +16167,13 @@ _08037A8A:
 	cmp r0, #0
 	beq _08037AA4
 	ldr r0, _08037AA0 @ =0x08049055
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 	.incbin "baserom_e3.gba", 0x37A9E, 0x2
 _08037AA0:
 	.word Kiddy_StateWaterLoss+1
 _08037AA4:
 	ldr r0, _08037AA8 @ =0x0804B46D
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037AA8:
 	.word Kiddy_StateDeath+1
 _08037AAC:
@@ -15959,13 +16240,13 @@ _08037B18:
 	cmp r0, #0
 	beq _08037B28
 	ldr r0, _08037B24 @ =0x08048B29
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 	.incbin "baserom_e3.gba", 0x37B22, 0x2
 _08037B24:
 	.word Kiddy_StateHurt+1
 _08037B28:
 	ldr r0, _08037B2C @ =0x0804B46D
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037B2C:
 	.word Kiddy_StateDeath+1
 _08037B30:
@@ -15985,7 +16266,7 @@ _08037B30:
 	cmp r0, #1
 	bne _08037B5C
 	ldr r0, _08037B58 @ =0x08046B79
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 	.incbin "baserom_e3.gba", 0x37B52, 0x2
 _08037B54:
 	.word gGameState
@@ -15993,7 +16274,7 @@ _08037B58:
 	.word Dixie_StateFlagpole+1
 _08037B5C:
 	ldr r0, _08037B60 @ =0x08053315
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037B60:
 	.word Kiddy_StateFlagpole+1
 _08037B64:
@@ -16006,14 +16287,14 @@ _08037B64:
 	cmp r0, #1
 	bne _08037B80
 	ldr r0, _08037B7C @ =0x08046CC1
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037B78:
 	.word gGameState
 _08037B7C:
 	.word Dixie_StateWalkOut+1
 _08037B80:
 	ldr r0, _08037B84 @ =0x0805345D
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037B84:
 	.word Kiddy_StateWalkOut+1
 _08037B88:
@@ -16032,17 +16313,17 @@ _08037B88:
 	cmp r0, #1
 	bne _08037BB4
 	ldr r0, _08037BB0 @ =0x0803E2F9
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 	.incbin "baserom_e3.gba", 0x37BAA, 0x2
 _08037BAC:
 	.word gGameState
 _08037BB0:
-	.word sub_0803E2F8+1
+	.word Dixie_StateInBonus+1
 _08037BB4:
 	ldr r0, _08037BB8 @ =0x0804B7ED
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037BB8:
-	.word sub_0804B7EC+1
+	.word Kiddy_StateInBonus+1
 _08037BBC:
 	ldr r2, [sp, #0x70]
 	cmp r2, #0
@@ -16059,7 +16340,7 @@ _08037BBC:
 	cmp r0, #1
 	bne _08037BE8
 	ldr r0, _08037BE4 @ =0x0803E36D
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 	.incbin "baserom_e3.gba", 0x37BDE, 0x2
 _08037BE0:
 	.word gGameState
@@ -16067,9 +16348,9 @@ _08037BE4:
 	.word Dixie_StateInBarrel28+1
 _08037BE8:
 	ldr r0, _08037BEC @ =0x0804B861
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037BEC:
-	.word sub_0804B860+1
+	.word Kiddy_StateInBarrel28+1
 _08037BF0:
 	ldr r1, [sp, #0x64]
 	cmp r1, #0
@@ -16084,16 +16365,16 @@ _08037BF0:
 	cmp r0, #1
 	bne _08037C14
 	ldr r0, _08037C10 @ =0x08047CF1
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037C0C:
 	.word gGameState
 _08037C10:
-	.word sub_08047CF0+1
+	.word Dixie_StateHiddenInObject+1
 _08037C14:
 	ldr r0, _08037C18 @ =0x08054491
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037C18:
-	.word sub_08054490+1
+	.word Kiddy_StateHiddenInObject+1
 _08037C1C:
 	mov r4, sb
 	ldrb r0, [r4]
@@ -16110,14 +16391,14 @@ _08037C1C:
 	cmp r0, #1
 	bne _08037C44
 	ldr r0, _08037C40 @ =0x0803ED15
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037C3C:
 	.word gGameState
 _08037C40:
 	.word Dixie_StateToAnimal+1
 _08037C44:
 	ldr r0, _08037C48 @ =0x0804C209
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037C48:
 	.word Kiddy_StateToAnimal+1
 _08037C4C:
@@ -16136,14 +16417,14 @@ _08037C4C:
 	cmp r0, #1
 	bne _08037C74
 	ldr r0, _08037C70 @ =0x0803EE89
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037C6C:
 	.word gGameState
 _08037C70:
 	.word Dixie_StateInBarrel93+1
 _08037C74:
 	ldr r0, _08037C78 @ =0x0804C371
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037C78:
 	.word Kiddy_StateInBarrel93+1
 _08037C7C:
@@ -16162,14 +16443,14 @@ _08037C7C:
 	cmp r0, #1
 	bne _08037CA4
 	ldr r0, _08037CA0 @ =0x0803EEE9
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037C9C:
 	.word gGameState
 _08037CA0:
 	.word Dixie_StateInBlast+1
 _08037CA4:
 	ldr r0, _08037CA8 @ =0x0804C3D1
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037CA8:
 	.word Kiddy_StateInBlast+1
 _08037CAC:
@@ -16188,14 +16469,14 @@ _08037CAC:
 	cmp r0, #1
 	bne _08037CD4
 	ldr r0, _08037CD0 @ =0x0803E5F5
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037CCC:
 	.word gGameState
 _08037CD0:
 	.word Dixie_StateInBarrel33+1
 _08037CD4:
 	ldr r0, _08037CD8 @ =0x0804BAE9
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037CD8:
 	.word Kiddy_StateInBarrel33+1
 _08037CDC:
@@ -16214,14 +16495,14 @@ _08037CDC:
 	cmp r0, #1
 	bne _08037D04
 	ldr r0, _08037D00 @ =0x0803E84D
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037CFC:
 	.word gGameState
 _08037D00:
 	.word Dixie_StateWarpBarrel+1
 _08037D04:
 	ldr r0, _08037D08 @ =0x0804BD41
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037D08:
 	.word Kiddy_StateWarpBarrel+1
 _08037D0C:
@@ -16240,14 +16521,14 @@ _08037D0C:
 	cmp r0, #1
 	bne _08037D34
 	ldr r0, _08037D30 @ =0x0803F111
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037D2C:
 	.word gGameState
 _08037D30:
 	.word Dixie_StateInBarrel35+1
 _08037D34:
 	ldr r0, _08037D38 @ =0x0804C5F9
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037D38:
 	.word Kiddy_StateInBarrel35+1
 _08037D3C:
@@ -16266,14 +16547,14 @@ _08037D3C:
 	cmp r0, #1
 	bne _08037D64
 	ldr r0, _08037D60 @ =0x0803EA15
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037D5C:
 	.word gGameState
 _08037D60:
 	.word Dixie_StateInBarrel21+1
 _08037D64:
 	ldr r0, _08037D68 @ =0x0804BF09
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037D68:
 	.word Kiddy_StateInBarrel21+1
 _08037D6C:
@@ -16295,14 +16576,14 @@ _08037D82:
 	cmp r0, #1
 	bne _08037D98
 	ldr r0, _08037D94 @ =0x08040021
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037D90:
 	.word gGameState
 _08037D94:
 	.word Dixie_StateHangHandle+1
 _08037D98:
 	ldr r0, _08037D9C @ =0x0804D57D
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037D9C:
 	.word Kiddy_StateHangHandle+1
 _08037DA0:
@@ -16462,7 +16743,7 @@ _08037ECE:
 	cmp r0, #1
 	bne _08037EF0
 	ldr r0, _08037EEC @ =0x08042015
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 	.incbin "baserom_e3.gba", 0x37EDA, 0x2
 _08037EDC:
 	.word gPartnerData
@@ -16473,12 +16754,12 @@ _08037EE4:
 _08037EE8:
 	.word gGameState
 _08037EEC:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 _08037EF0:
 	ldr r0, _08037EF4 @ =0x0804EEA5
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037EF4:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 _08037EF8:
 	bl Partner_IsCarriedDup
 	cmp r0, #0
@@ -16499,16 +16780,16 @@ _08037F14:
 	cmp r0, #1
 	bne _08037F28
 	ldr r0, _08037F24 @ =0x0803D5A5
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037F20:
 	.word gGameState
 _08037F24:
-	.word Dixie_StateBallJump+1
+	.word Dixie_StateStompBounce+1
 _08037F28:
 	ldr r0, _08037F2C @ =0x0804AAF9
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037F2C:
-	.word Kiddy_StateBallJump+1
+	.word Kiddy_StateStompBounce+1
 _08037F30:
 	mov r0, sp
 	ldrb r0, [r0, #3]
@@ -16552,16 +16833,16 @@ _08037F78:
 	cmp r0, #1
 	bne _08037F8C
 	ldr r0, _08037F88 @ =0x08042015
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037F84:
 	.word gGameState
 _08037F88:
-	.word sub_08042014+1
+	.word Dixie_StateEllieJump+1
 _08037F8C:
 	ldr r0, _08037F90 @ =0x0804EEA5
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037F90:
-	.word sub_0804EEA4+1
+	.word Kiddy_StateEllieJump+1
 _08037F94:
 	ldr r0, _08037FA0 @ =gGameState
 	ldr r0, [r0, #0x14]
@@ -16609,14 +16890,14 @@ _08037FDC:
 	cmp r0, #1
 	bne _08037FF0
 	ldr r0, _08037FEC @ =0x0803C925
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037FE8:
 	.word gGameState
 _08037FEC:
 	.word Dixie_StateJump+1
 _08037FF0:
 	ldr r0, _08037FF4 @ =0x0804A0E5
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08037FF4:
 	.word Kiddy_StateJump+1
 _08037FF8:
@@ -16686,7 +16967,7 @@ _08038070:
 	cmp r0, #1
 	bne _08038088
 	ldr r0, _08038084 @ =0x08047B89
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _0803807C:
 	.word gPartnerData
 _08038080:
@@ -16695,7 +16976,7 @@ _08038084:
 	.word Dixie_StateTeamHardFall+1
 _08038088:
 	ldr r0, _0803808C @ =0x08054329
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _0803808C:
 	.word Kiddy_StateTeamHardFall+1
 _08038090:
@@ -16734,7 +17015,7 @@ _080380BC:
 	cmp r0, #1
 	bne _080380DC
 	ldr r0, _080380D8 @ =0x08043291
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 	.incbin "baserom_e3.gba", 0x380D2, 0x2
 _080380D4:
 	.word gGameState
@@ -16742,7 +17023,7 @@ _080380D8:
 	.word Dixie_StateEllieHardFall+1
 _080380DC:
 	ldr r0, _080380E0 @ =0x08050045
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _080380E0:
 	.word Kiddy_StateEllieHardFall+1
 _080380E4:
@@ -16756,7 +17037,7 @@ _080380E4:
 	cmp r0, #1
 	bne _08038104
 	ldr r0, _08038100 @ =0x08044C45
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 	.incbin "baserom_e3.gba", 0x380FA, 0x2
 _080380FC:
 	.word gGameState
@@ -16764,7 +17045,7 @@ _08038100:
 	.word Dixie_StateSquitterHardFall+1
 _08038104:
 	ldr r0, _08038108 @ =0x0805175D
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08038108:
 	.word Kiddy_StateSquitterHardFall+1
 _0803810C:
@@ -16773,16 +17054,14 @@ _0803810C:
 	cmp r0, #1
 	bne _08038120
 	ldr r0, _0803811C @ =0x0803D469
-	b sub_08038122
+	b PlayerKong_ResolveContacts_L8122
 _08038118:
 	.word gGameState
 _0803811C:
 	.word Dixie_StateHardFall+1
 _08038120:
 	ldr r0, _0803812C @ =0x0804A9BD
-
-	thumb_func_start sub_08038122
-sub_08038122:
+PlayerKong_ResolveContacts_L8122:
 _08038122:
 	str r0, [r7, #0x5c]
 	movs r0, #0
@@ -16877,7 +17156,7 @@ _080381C4:
 _080381C8:
 	.word gGameState
 _080381CC:
-	.word sub_0803C76C+1
+	.word Dixie_StateFall+1
 _080381D0:
 	ldr r0, _08038220 @ =0x08049EE9
 _080381D2:
@@ -16885,7 +17164,7 @@ _080381D2:
 	movs r0, #0
 	str r0, [r7, #0x68]
 _080381D8:
-	bl Player_IsClimbing
+	bl Player_IsHanging
 	cmp r0, #0
 	beq _080381EE
 	ldr r0, _08038224 @ =gPlayerData
@@ -16924,7 +17203,7 @@ _0803820E:
 	bx r0
 	.incbin "baserom_e3.gba", 0x3821E, 0x2
 _08038220:
-	.word sub_08049EE8+1
+	.word Kiddy_StateFall+1
 _08038224:
 	.word gPlayerData
 
@@ -17543,7 +17822,7 @@ _080386F0:
 	.word _0803AA08
 	.word _0803A9C0
 _080388D0:
-	bl Player_IsClimbing
+	bl Player_IsHanging
 	cmp r0, #0
 	bne _080388DC
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -17582,7 +17861,7 @@ _08038914:
 	bl Player_IsRolling
 	cmp r0, #0
 	bne _08038938
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _08038938
 	bl Player_IsBarrelBlasted
@@ -17656,7 +17935,7 @@ _080389A4:
 	bl Player_IsRolling
 	cmp r0, #0
 	bne _080389E4
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _080389E4
 	bl Player_IsBarrelBlasted
@@ -17738,7 +18017,7 @@ _08038A74:
 	adds r1, #0x40
 	bl PlayerKong_ScanSensorHits_LA5A0
 _08038A7C:
-	bl sub_08062194
+	bl Player_IsLanding
 	cmp r0, #0
 	beq _08038A88
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -17856,7 +18135,7 @@ _08038B88:
 	beq _08038BAE
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	ldr r1, [r6, #0x10]
 	movs r0, #7
 	str r0, [r1, #0x14]
@@ -17983,14 +18262,14 @@ _08038CC8:
 	ldr r0, [r4]
 	bl PlayerKong_ScanSensorHits_LA748
 _08038CE6:
-	bl sub_08062194
+	bl Player_IsLanding
 	cmp r0, #0
 	bne _08038CF6
 	bl Player_IsTeamLanding
 	cmp r0, #0
 	beq _08038D16
 _08038CF6:
-	bl sub_08062194
+	bl Player_IsLanding
 	cmp r0, #0
 	bne _08038D0A
 	bl Player_IsTeamLanding
@@ -18298,7 +18577,7 @@ _08038FE4:
 	.word gPlayerData
 _08038FE8:
 	adds r0, r5, #0
-	bl sub_08029100
+	bl BelchaKnik_IsFlipping
 	cmp r0, #0
 	beq _08038FF6
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -18369,7 +18648,7 @@ _08039078:
 	movs r3, #0xce
 	lsls r3, r3, #2
 	adds r0, r2, r3
-	bl sub_0803A720
+	bl PlayerKong_ScanSensorHits_LA720
 	movs r0, r0
 _08039084:
 	.word gPlayerData
@@ -18714,7 +18993,7 @@ _08039418:
 	beq _0803943E
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r1, r8
 	strb r0, [r1, #1]
@@ -18760,7 +19039,7 @@ _0803947C:
 	bl PlayerKong_CanStomp
 	cmp r0, #0
 	beq _080394D8
-	bl sub_08062194
+	bl Player_IsLanding
 	cmp r0, #0
 	beq _08039494
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -18832,7 +19111,7 @@ _08039510:
 _08039514:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #2]
@@ -18934,7 +19213,7 @@ _080395D4:
 	beq _080395FA
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r3, r8
 	strb r0, [r3, #1]
@@ -18992,7 +19271,7 @@ _08039638:
 	adds r0, #0x74
 	adds r1, r6, #0
 	bl Collision_SpawnHitEffect
-	bl sub_0803A6CC
+	bl PlayerKong_ScanSensorHits_LA6CC
 _08039660:
 	.word gPlayerData
 _08039664:
@@ -19192,7 +19471,7 @@ _080397E4:
 	.word _080398B4
 	.word _080398B4
 _08039888:
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	beq _0803989E
 	ldr r0, _080398B0 @ =gPlayerData
@@ -19240,10 +19519,10 @@ _080398D8:
 	ldr r0, [r4]
 	bl PlayerKong_ScanSensorHits_LA748
 _080398EA:
-	bl sub_08062194
+	bl Player_IsLanding
 	cmp r0, #0
 	beq _0803990A
-	bl sub_08062194
+	bl Player_IsLanding
 	cmp r0, #0
 	bne _080398FE
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -19416,7 +19695,7 @@ _08039A8E:
 	beq _08039AB4
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #2]
@@ -19540,7 +19819,7 @@ _08039BD8:
 	beq _08039BFE
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r1, r8
 	strb r0, [r1, #1]
@@ -19615,7 +19894,7 @@ _08039C72:
 	beq _08039C98
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
@@ -19697,7 +19976,7 @@ _08039D22:
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _08039D3E
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _08039D3E
 	bl Player_IsInFallState
@@ -19790,7 +20069,7 @@ _08039E28:
 	beq _08039E4E
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
@@ -19887,7 +20166,7 @@ _08039EE6:
 _08039EF8:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #2]
@@ -19898,7 +20177,7 @@ _08039EF8:
 _08039F10:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r3, r8
 	strb r0, [r3, #1]
@@ -19998,7 +20277,7 @@ _08039FD0:
 	beq _08039FFE
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
@@ -20678,7 +20957,7 @@ _0803A500:
 _0803A538:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A61AC
+	bl EnemyHit_Nullsub
 	movs r1, #1
 	mov r3, r8
 	strb r1, [r3, #1]
@@ -20745,7 +21024,7 @@ _0803A5B4:
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _0803A5CE
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _0803A5CE
 	bl Player_IsBarrelBlasted
@@ -20780,7 +21059,7 @@ _0803A5F8:
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _0803A624
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _0803A624
 	bl Player_IsBarrelBlasted
@@ -20873,7 +21152,7 @@ _0803A6A0:
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _0803A6B2
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	bne _0803A6B2
 	b PlayerKong_ScanSensorHits_LA7A4
@@ -20893,9 +21172,8 @@ _0803A6C6:
 	ldr r0, [r6, #0x10]
 	movs r1, #7
 	str r1, [r0, #0x14]
-
-	thumb_func_start sub_0803A6CC
-sub_0803A6CC:
+PlayerKong_ScanSensorHits_LA6CC:
+_0803A6CC:
 	movs r0, #1
 	mov r1, r8
 	strb r0, [r1, #1]
@@ -20924,7 +21202,7 @@ _0803A6F4:
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _0803A70A
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	beq _0803A716
 _0803A70A:
@@ -20940,9 +21218,8 @@ _0803A716:
 	movs r1, #0xce
 	lsls r1, r1, #2
 	adds r0, r2, r1
-
-	thumb_func_start sub_0803A720
-sub_0803A720:
+PlayerKong_ScanSensorHits_LA720:
+_0803A720:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A728
@@ -21259,7 +21536,7 @@ _0803A940:
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _0803A974
-	bl Player_IsFalling
+	bl Player_IsStompBouncing
 	cmp r0, #0
 	beq PlayerKong_ScanSensorHits_LA7A4
 _0803A974:
@@ -22058,7 +22335,7 @@ _0803AF90:
 _0803AF94:
 	.word gPartnerData
 _0803AF98:
-	.word sub_08054490+1
+	.word Kiddy_StateHiddenInObject+1
 _0803AF9C:
 	.word DixiePartner_StateLost+1
 _0803AFA0:
@@ -22540,7 +22817,7 @@ _0803B35C:
 _0803B360:
 	.word Kiddy_StateSwim+1
 _0803B364:
-	.word sub_08058CA8+1
+	.word DixiePartner_StateSwim+1
 _0803B368:
 	ldr r0, [r7, #0x68]
 	subs r0, #1
@@ -23935,7 +24212,7 @@ _0803BDFA:
 	bne _0803BEB4
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r5, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -24055,7 +24332,7 @@ _0803BED6:
 	bl CallViaR2
 	b _0803C0A0
 _0803BEE0:
-	.word sub_0803C76C+1
+	.word Dixie_StateFall+1
 _0803BEE4:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -24758,7 +25035,7 @@ _0803C3F6:
 	bl CallViaR2
 	b _0803C4B0
 _0803C400:
-	.word sub_0803C76C+1
+	.word Dixie_StateFall+1
 _0803C404:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -25023,7 +25300,7 @@ _0803C5D4:
 	b _0803C682
 	.incbin "baserom_e3.gba", 0x3C5DE, 0x2
 _0803C5E0:
-	.word sub_0803C76C+1
+	.word Dixie_StateFall+1
 _0803C5E4:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -25242,8 +25519,8 @@ _0803C756:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0803C76C
-sub_0803C76C:
+	thumb_func_start Dixie_StateFall
+Dixie_StateFall:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -25279,8 +25556,8 @@ _0803C7AC:
 _0803C7B0:
 	.word Dixie_StateJump+1
 
-	thumb_func_start sub_0803C7B4
-sub_0803C7B4:
+	thumb_func_start Dixie_StateFallAlt
+Dixie_StateFallAlt:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -26085,7 +26362,7 @@ _0803CD92:
 	bl Player_FaceMoveDirection
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r1, r4, #0
 	bl PlayerKong_BufferRoll
@@ -27137,7 +27414,7 @@ _0803D552:
 	str r0, [r5, #0x34]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl PlayerKong_BufferRoll
@@ -27176,8 +27453,8 @@ _0803D598:
 _0803D5A0:
 	.word 0x0872A424
 
-	thumb_func_start Dixie_StateBallJump
-Dixie_StateBallJump:
+	thumb_func_start Dixie_StateStompBounce
+Dixie_StateStompBounce:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -27319,7 +27596,7 @@ _0803D6AC:
 	bl PlayerKong_AnimBall
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl PlayerKong_BufferRoll
@@ -28974,8 +29251,8 @@ _0803E2F2:
 	bx r0
 	.incbin "baserom_e3.gba", 0x3E2F6, 0x2
 
-	thumb_func_start sub_0803E2F8
-sub_0803E2F8:
+	thumb_func_start Dixie_StateInBonus
+Dixie_StateInBonus:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -31625,7 +31902,7 @@ _0803F782:
 	bl Player_FaceMoveDirection
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl sub_0805B2E4
+	bl Player_UpdateJumpBuffer
 	movs r2, #0xce
 	lsls r2, r2, #2
 	adds r0, r7, r2
@@ -31760,8 +32037,8 @@ _0803F890:
 _0803F894:
 	.word 0x000003DE
 
-	thumb_func_start sub_0803F898
-sub_0803F898:
+	thumb_func_start Dixie_StateClimb
+Dixie_StateClimb:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -32198,7 +32475,7 @@ _0803FBCE:
 	bl CallViaR2
 	b _0803FCA6
 _0803FBD8:
-	.word sub_0803C7B4+1
+	.word Dixie_StateFallAlt+1
 _0803FBDC:
 	ldr r3, [r6, #0x5c]
 	ldr r4, _0803FBF0 @ =0x0872A338
@@ -32420,7 +32697,7 @@ _0803FD5E:
 _0803FD78:
 	.word 0x0872A300
 _0803FD7C:
-	.word sub_0803F898+1
+	.word Dixie_StateClimb+1
 _0803FD80:
 	ldr r0, [r6, #0x68]
 	cmp r0, #0

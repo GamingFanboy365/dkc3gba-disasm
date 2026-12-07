@@ -108,6 +108,8 @@ _080001F8:
 	stmdb sp!, {lr}
 	add lr, pc, #0
 	bx ip
+IrqDispatcher_L0228:
+_08000228:
 	.incbin "baserom_us.gba", 0x228, 0x28
 _08000250:
 	.word 0x03007FFC
@@ -417,7 +419,17 @@ _08000488:
 	.word 0x04000208
 _0800048C:
 	.word gIrqTable
-	.incbin "baserom_us.gba", 0x490, 0x10
+
+	thumb_func_start GetIrqHandler
+GetIrqHandler:
+	ldr r1, _0800049C @ =gIrqTable
+	lsls r0, r0, #2
+	adds r0, r0, r1
+	ldr r0, [r0]
+	bx lr
+	.incbin "baserom_us.gba", 0x49A, 0x2
+_0800049C:
+	.word gIrqTable
 
 	thumb_func_start Camera_SetTarget
 Camera_SetTarget:
@@ -1911,7 +1923,25 @@ _08000F38:
 	.word 0x03000848
 _08000F3C:
 	.word 0x03000864
-	.incbin "baserom_us.gba", 0xF40, 0x1C
+
+	thumb_func_start Effects_ClearSpritePtrs
+Effects_ClearSpritePtrs:
+	push {lr}
+	ldr r0, _08000F58 @ =0x0300088C
+	ldr r0, [r0]
+	cmp r0, #0
+	beq _08000F54
+	movs r1, #0
+_08000F4C:
+	str r1, [r0, #0x1c]
+	ldr r0, [r0, #0x38]
+	cmp r0, #0
+	bne _08000F4C
+_08000F54:
+	pop {r0}
+	bx r0
+_08000F58:
+	.word 0x0300088C
 
 	thumb_func_start Effects_UpdateAll
 Effects_UpdateAll:
@@ -2547,7 +2577,32 @@ _0800140A:
 	bx r0
 _08001410:
 	.word 0xFFFFFF00
-	.incbin "baserom_us.gba", 0x1414, 0x30
+
+	thumb_func_start Effects_Free
+Effects_Free:
+	push {lr}
+	ldr r0, _08001434 @ =0x03000858
+	ldr r0, [r0]
+	bl Free
+	ldr r1, _08001438 @ =0x03000854
+	movs r0, #0
+	strh r0, [r1]
+	ldr r0, _0800143C @ =0x0300088C
+	movs r1, #0
+	str r1, [r0]
+	ldr r0, _08001440 @ =0x03000828
+	str r1, [r0]
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x1432, 0x2
+_08001434:
+	.word 0x03000858
+_08001438:
+	.word 0x03000854
+_0800143C:
+	.word 0x0300088C
+_08001440:
+	.word 0x03000828
 
 	thumb_func_start Effect_Spawn
 Effect_Spawn:
@@ -2709,7 +2764,28 @@ _0800155C:
 	.word 0x03000828
 _08001560:
 	.word 0x03000854
-	.incbin "baserom_us.gba", 0x1564, 0x24
+
+	thumb_func_start Effects_DestroyAll
+Effects_DestroyAll:
+	push {r4, lr}
+	ldr r1, _08001584 @ =0x0300088C
+	ldr r0, [r1]
+	cmp r0, #0
+	beq _0800157C
+	adds r4, r1, #0
+_08001570:
+	ldr r0, [r4]
+	bl Effect_Destroy
+	ldr r0, [r4]
+	cmp r0, #0
+	bne _08001570
+_0800157C:
+	pop {r4}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x1582, 0x2
+_08001584:
+	.word 0x0300088C
 
 	thumb_func_start StrCat
 StrCat:
@@ -3502,7 +3578,186 @@ _08001AF8:
 _08001AFA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x1AFE, 0x19E
+	.incbin "baserom_us.gba", 0x1AFE, 0x2
+
+	thumb_func_start FormatFrameTime
+FormatFrameTime:
+	push {r4, r5, r6, r7, lr}
+	sub sp, #4
+	adds r5, r0, #0
+	adds r6, r2, #0
+	movs r7, #0
+	movs r4, #0
+	movs r3, #0
+	ldr r0, _08001B34 @ =0x00034BBF
+	cmp r1, r0
+	ble _08001B1E
+	ldr r2, _08001B38 @ =0xFFFCB440
+_08001B16:
+	adds r7, #1
+	adds r1, r1, r2
+	cmp r1, r0
+	bgt _08001B16
+_08001B1E:
+	ldr r0, _08001B3C @ =0x00000E0F
+	subs r6, #3
+	cmp r1, r0
+	ble _08001B48
+	ldr r2, _08001B40 @ =0xFFFFF1F0
+_08001B28:
+	adds r4, #1
+	adds r1, r1, r2
+	cmp r1, r0
+	bgt _08001B28
+	b _08001B48
+	.incbin "baserom_us.gba", 0x1B32, 0x2
+_08001B34:
+	.word 0x00034BBF
+_08001B38:
+	.word 0xFFFCB440
+_08001B3C:
+	.word 0x00000E0F
+_08001B40:
+	.word 0xFFFFF1F0
+_08001B44:
+	adds r3, #1
+	subs r1, #0x3c
+_08001B48:
+	cmp r1, #0x3b
+	bgt _08001B44
+	movs r0, #0xd7
+	lsls r0, r0, #1
+	muls r0, r1, r0
+	asrs r2, r0, #8
+	cmp r6, #0x29
+	bls _08001B5A
+	b _08001C68
+_08001B5A:
+	lsls r0, r6, #2
+	ldr r1, _08001B64 @ =0x08001B68
+	adds r0, r0, r1
+	ldr r0, [r0]
+	mov pc, r0
+_08001B64:
+	.word 0x08001B68
+	.word _08001C24
+	.word _08001C68
+	.word _08001C68
+	.word _08001C38
+	.word _08001C10
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C48
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C68
+	.word _08001C5C
+_08001C10:
+	ldr r1, _08001C20 @ =gTimeFormatStrings
+	str r3, [sp]
+	adds r0, r5, #0
+	adds r2, r7, #0
+	adds r3, r4, #0
+	bl SPrintf
+	b _08001C68
+_08001C20:
+	.word gTimeFormatStrings
+_08001C24:
+	ldr r1, _08001C34 @ =0x080DF524
+	adds r0, r5, #0
+	adds r2, r7, #0
+	adds r3, r4, #0
+	bl SPrintf
+	b _08001C68
+	.incbin "baserom_us.gba", 0x1C32, 0x2
+_08001C34:
+	.word 0x080DF524
+_08001C38:
+	ldr r1, _08001C44 @ =0x080DF524
+	adds r0, r5, #0
+	adds r2, r4, #0
+	bl SPrintf
+	b _08001C68
+_08001C44:
+	.word 0x080DF524
+_08001C48:
+	ldr r1, _08001C58 @ =gTimeFormatStrings
+	str r2, [sp]
+	adds r0, r5, #0
+	adds r2, r4, #0
+	bl SPrintf
+	b _08001C68
+	.incbin "baserom_us.gba", 0x1C56, 0x2
+_08001C58:
+	.word gTimeFormatStrings
+_08001C5C:
+	ldr r1, _08001C70 @ =0x080DF530
+	str r2, [sp]
+	adds r0, r5, #0
+	adds r2, r4, #0
+	bl SPrintf
+_08001C68:
+	add sp, #4
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+_08001C70:
+	.word 0x080DF530
+
+	thumb_func_start Str16_AppendSpace
+Str16_AppendSpace:
+	push {lr}
+	adds r1, r0, #0
+	ldrh r0, [r1]
+	ldr r2, _08001C98 @ =0x0000FFFD
+	cmp r0, r2
+	beq _08001C88
+_08001C80:
+	adds r1, #2
+	ldrh r0, [r1]
+	cmp r0, r2
+	bne _08001C80
+_08001C88:
+	movs r0, #0
+	strh r0, [r1]
+	ldr r2, _08001C98 @ =0x0000FFFD
+	adds r0, r2, #0
+	strh r0, [r1, #2]
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x1C96, 0x2
+_08001C98:
+	.word 0x0000FFFD
 
 	thumb_func_start MemFill32
 MemFill32:
@@ -3923,7 +4178,65 @@ Cos:
 	bx r1
 _08001F74:
 	.word gSineTable
-	.incbin "baserom_us.gba", 0x1F78, 0x70
+
+	thumb_func_start SinCosLerp
+SinCosLerp:
+	push {r4, r5, r6, lr}
+	mov r6, r8
+	push {r6}
+	lsls r0, r0, #0x10
+	ldr r3, _08001FE4 @ =gSineTable
+	mov r8, r3
+	lsrs r4, r0, #0x18
+	lsls r5, r4, #1
+	add r5, r8
+	adds r3, r4, #1
+	lsls r3, r3, #0x18
+	lsrs r3, r3, #0x17
+	add r3, r8
+	movs r6, #0
+	ldrsh r3, [r3, r6]
+	movs r6, #0
+	ldrsh r5, [r5, r6]
+	subs r3, r3, r5
+	movs r6, #0xff
+	lsls r6, r6, #0x10
+	ands r6, r0
+	lsrs r6, r6, #0x10
+	adds r0, r3, #0
+	muls r0, r6, r0
+	lsls r0, r0, #8
+	asrs r0, r0, #0x10
+	adds r5, r5, r0
+	str r5, [r1]
+	adds r0, r4, #0
+	adds r0, #0x40
+	lsls r0, r0, #0x18
+	lsrs r0, r0, #0x17
+	add r0, r8
+	adds r4, #0x41
+	lsls r4, r4, #0x18
+	lsrs r4, r4, #0x17
+	add r4, r8
+	movs r3, #0
+	ldrsh r1, [r4, r3]
+	movs r4, #0
+	ldrsh r3, [r0, r4]
+	subs r1, r1, r3
+	adds r0, r1, #0
+	muls r0, r6, r0
+	lsls r0, r0, #8
+	asrs r0, r0, #0x10
+	adds r3, r3, r0
+	str r3, [r2]
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x1FE2, 0x2
+_08001FE4:
+	.word gSineTable
 
 	thumb_func_start InitKeys
 InitKeys:
@@ -4133,7 +4446,343 @@ Min:
 _08002140:
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x2144, 0x7A4
+
+	thumb_func_start UnusedArmMath_Install
+UnusedArmMath_Install:
+	push {r4, r5, lr}
+	ldr r0, _080021AC @ =0x08002250
+	ldr r4, _080021B0 @ =0x03000D60
+	ldr r2, _080021B4 @ =0x04000016
+	adds r1, r4, #0
+	bl Bios_CpuSet
+	ldr r0, _080021B8 @ =0x03000990
+	str r4, [r0]
+	ldr r0, _080021BC @ =0x08002200
+	ldr r4, _080021C0 @ =0x03000D10
+	ldr r2, _080021C4 @ =0x04000014
+	adds r1, r4, #0
+	bl Bios_CpuSet
+	ldr r0, _080021C8 @ =0x03000DB8
+	str r4, [r0]
+	ldr r0, _080021CC @ =0x080022B0
+	ldr r4, _080021D0 @ =0x030008C0
+	ldr r2, _080021D4 @ =0x04000034
+	adds r1, r4, #0
+	bl Bios_CpuSet
+	ldr r0, _080021D8 @ =0x03000998
+	str r4, [r0]
+	ldr r5, _080021DC @ =0x08002380
+	ldr r4, _080021E0 @ =0x030009A0
+	ldr r2, _080021E4 @ =0x040000D9
+	adds r0, r5, #0
+	adds r1, r4, #0
+	bl Bios_CpuSet
+	ldr r0, _080021E8 @ =0x0300099C
+	str r4, [r0]
+	ldr r1, _080021EC @ =0x03000994
+	ldr r0, _080021F0 @ =0x080024D0
+	subs r0, r0, r5
+	asrs r0, r0, #2
+	lsls r0, r0, #2
+	adds r0, r0, r4
+	str r0, [r1]
+	ldr r1, _080021F4 @ =0x03000DBC
+	ldr r0, _080021F8 @ =0x080026A0
+	subs r0, r0, r5
+	asrs r0, r0, #2
+	lsls r0, r0, #2
+	adds r0, r0, r4
+	str r0, [r1]
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x21AA, 0x2
+_080021AC:
+	.word 0x08002250
+_080021B0:
+	.word 0x03000D60
+_080021B4:
+	.word 0x04000016
+_080021B8:
+	.word 0x03000990
+_080021BC:
+	.word 0x08002200
+_080021C0:
+	.word 0x03000D10
+_080021C4:
+	.word 0x04000014
+_080021C8:
+	.word 0x03000DB8
+_080021CC:
+	.word 0x080022B0
+_080021D0:
+	.word 0x030008C0
+_080021D4:
+	.word 0x04000034
+_080021D8:
+	.word 0x03000998
+_080021DC:
+	.word 0x08002380
+_080021E0:
+	.word 0x030009A0
+_080021E4:
+	.word 0x040000D9
+_080021E8:
+	.word 0x0300099C
+_080021EC:
+	.word 0x03000994
+_080021F0:
+	.word 0x080024D0
+_080021F4:
+	.word 0x03000DBC
+_080021F8:
+	.word 0x080026A0
+	.incbin "baserom_us.gba", 0x21FC, 0x4
+
+	arm_func_start UnusedArm_CopyWords
+UnusedArm_CopyWords:
+	push {r4, r5, r6, r7, r8, sb, sl}
+_08002204:
+	subs r2, r2, #0x40
+	bmi _08002220
+	ldm r0!, {r3, r4, r5, r6, r7, r8, sb, sl}
+	stm r1!, {r3, r4, r5, r6, r7, r8, sb, sl}
+	ldm r0!, {r3, r4, r5, r6, r7, r8, sb, sl}
+	stm r1!, {r3, r4, r5, r6, r7, r8, sb, sl}
+	bgt _08002204
+_08002220:
+	addmi r2, r2, #0x40
+	subs r2, r2, #0x10
+	ldmpl r0!, {r3, r4, r5, r6}
+	stmpl r1!, {r3, r4, r5, r6}
+	bgt _08002220
+	addmi r2, r2, #0x10
+_08002238:
+	subs r2, r2, #4
+	ldrpl r3, [r0], #4
+	strpl r3, [r1], #4
+	bgt _08002238
+	pop {r4, r5, r6, r7, r8, sb, sl}
+	bx lr
+
+	arm_func_start UnusedArm_FillWords
+UnusedArm_FillWords:
+	push {r4, r5, r6, r7, r8, sb}
+	mov r3, r0
+	mov r4, r0
+	mov r5, r0
+	mov r6, r0
+	mov r7, r0
+	mov r8, r0
+	mov sb, r0
+_08002270:
+	subs r2, r2, #0x40
+	stmpl r1!, {r0, r3, r4, r5, r6, r7, r8, sb}
+	stmpl r1!, {r0, r3, r4, r5, r6, r7, r8, sb}
+	bgt _08002270
+_08002280:
+	addmi r2, r2, #0x40
+	subs r2, r2, #0x10
+	stmpl r1!, {r0, r3, r4, r5}
+	bgt _08002280
+	addmi r2, r2, #0x10
+_08002294:
+	subs r2, r2, #4
+	strpl r0, [r1], #4
+	bgt _08002294
+	pop {r4, r5, r6, r7, r8, sb}
+	bx lr
+	.incbin "baserom_us.gba", 0x22A8, 0x8
+
+	arm_func_start UnusedArm_Sqrt
+UnusedArm_Sqrt:
+	mov r2, #0xc0000000
+	mov r1, #0x40000000
+	cmp r0, r1
+	subhs r0, r0, r1
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #2
+	subhs r0, r0, r1, ror #2
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #4
+	subhs r0, r0, r1, ror #4
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #6
+	subhs r0, r0, r1, ror #6
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #8
+	subhs r0, r0, r1, ror #8
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #10
+	subhs r0, r0, r1, ror #10
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #12
+	subhs r0, r0, r1, ror #12
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #14
+	subhs r0, r0, r1, ror #14
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #16
+	subhs r0, r0, r1, ror #16
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #18
+	subhs r0, r0, r1, ror #18
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #20
+	subhs r0, r0, r1, ror #20
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #22
+	subhs r0, r0, r1, ror #22
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #24
+	subhs r0, r0, r1, ror #24
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #26
+	subhs r0, r0, r1, ror #26
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #28
+	subhs r0, r0, r1, ror #28
+	adc r1, r2, r1, lsl #1
+	cmp r0, r1, ror #30
+	subhs r0, r0, r1, ror #30
+	adc r1, r2, r1, lsl #1
+	bic r0, r1, #0xc0000000
+	bx lr
+
+	arm_func_start UnusedArm_ArcTan2
+UnusedArm_ArcTan2:
+	push {r4, lr}
+	ldr r4, _080026E0 @ =gUnusedArcTanTable
+	teq r0, r1, lsr #32
+	bhs _08002424
+	bmi _080023D8
+	cmp r0, r1
+	bgt _080023B8
+	lsl r0, r0, #8
+	bl UnusedArm_UDiv
+	lsl r0, r0, #1
+	ldrh r0, [r4, r0]
+	rsb r0, r0, #0x4000
+	pop {r4, lr}
+	bx lr
+_080023B8:
+	mov r2, r1
+	mov r1, r0
+	lsl r0, r2, #8
+	bl UnusedArm_UDiv
+	lsl r0, r0, #1
+	ldrh r0, [r4, r0]
+	pop {r4, lr}
+	bx lr
+_080023D8:
+	rsb r0, r0, #0
+	cmp r0, r1
+	bgt _08002400
+	lsl r0, r0, #8
+	bl UnusedArm_UDiv
+	lsl r0, r0, #1
+	ldrh r0, [r4, r0]
+	add r0, r0, #0x4000
+	pop {r4, lr}
+	bx lr
+_08002400:
+	mov r2, r1
+	mov r1, r0
+	lsl r0, r2, #8
+	bl UnusedArm_UDiv
+	lsl r0, r0, #1
+	ldrh r0, [r4, r0]
+	rsb r0, r0, #0x8000
+	pop {r4, lr}
+	bx lr
+_08002424:
+	rsb r1, r1, #0
+	cmp r0, #0
+	blt _08002478
+	cmp r0, r1
+	bgt _08002454
+	lsl r0, r0, #8
+	bl UnusedArm_UDiv
+	lsl r0, r0, #1
+	ldrh r0, [r4, r0]
+	add r0, r0, #0xc000
+	pop {r4, lr}
+	bx lr
+_08002454:
+	mov r2, r1
+	mov r1, r0
+	lsl r0, r2, #8
+	bl UnusedArm_UDiv
+	lsl r0, r0, #1
+	ldrh r0, [r4, r0]
+	rsb r0, r0, #0x10000
+	pop {r4, lr}
+	bx lr
+_08002478:
+	rsb r0, r0, #0
+	cmp r0, r1
+	bgt _080024A0
+	lsl r0, r0, #8
+	bl UnusedArm_UDiv
+	lsl r0, r0, #1
+	ldrh r0, [r4, r0]
+	rsb r0, r0, #0xc000
+	pop {r4, lr}
+	bx lr
+_080024A0:
+	mov r2, r1
+	mov r1, r0
+	lsl r0, r2, #8
+	bl UnusedArm_UDiv
+	lsl r0, r0, #1
+	ldrh r0, [r4, r0]
+	add r0, r0, #0x8000
+	pop {r4, lr}
+	bx lr
+	.incbin "baserom_us.gba", 0x24C4, 0xC
+
+	arm_func_start UnusedArm_UDiv
+UnusedArm_UDiv:
+	mov r3, #0x1c
+	lsr r2, r0, #4
+	cmp r1, r2, lsr #12
+	suble r3, r3, #0x10
+	lsrle r2, r2, #0x10
+	cmp r1, r2, lsr #4
+	suble r3, r3, #8
+	lsrle r2, r2, #8
+	cmp r1, r2
+	suble r3, r3, #4
+	lsrle r2, r2, #4
+	lsl r0, r0, r3
+	rsb r1, r1, #0
+	adds r0, r0, r0
+	add r3, r3, r3, lsl #1
+	add pc, pc, r3, lsl #2
+	.incbin "baserom_us.gba", 0x2510, 0x190
+
+	arm_func_start UnusedArm_SDiv
+UnusedArm_SDiv:
+	stmdb sp!, {lr}
+	teq r0, r1
+	bmi _080026C4
+	ands r0, r0, r0
+	rsbmi r0, r0, #0
+	rsbmi r1, r1, #0
+	bl UnusedArm_UDiv
+	ldm sp!, {lr}
+	bx lr
+_080026C4:
+	ands r0, r0, r0
+	rsbmi r0, r0, #0
+	rsbpl r1, r1, #0
+	bl UnusedArm_UDiv
+	rsb r0, r0, #0
+	ldm sp!, {lr}
+	bx lr
+_080026E0:
+	.word gUnusedArcTanTable
+	.incbin "baserom_us.gba", 0x26E4, 0x204
 
 	thumb_func_start GetResource
 GetResource:
@@ -4771,7 +5420,49 @@ _08002E00:
 	.incbin "baserom_us.gba", 0x2E0E, 0x2
 _08002E10:
 	.word 0x03000398
-	.incbin "baserom_us.gba", 0x2E14, 0x4C
+
+	thumb_func_start TextCache_UnloadGroup
+TextCache_UnloadGroup:
+	push {r4, r5, r6, r7, lr}
+	adds r3, r0, #0
+	movs r2, #0
+	ldr r4, _08002E48 @ =gTextCache
+	movs r7, #0
+	adds r6, r4, #0
+	movs r1, #0
+_08002E22:
+	adds r0, r4, #4
+	adds r5, r1, r0
+	ldr r0, [r5]
+	cmp r0, r3
+	bne _08002E50
+	adds r4, #8
+	adds r4, r1, r4
+	ldr r0, [r4]
+	bl FreeIfHeapPtr
+	movs r0, #1
+	rsbs r0, r0, #0
+	str r0, [r5]
+	str r7, [r4]
+	strh r7, [r6, #2]
+	ldr r0, _08002E4C @ =0x0000FFFF
+	strh r0, [r6]
+	b _08002E5A
+	.incbin "baserom_us.gba", 0x2E46, 0x2
+_08002E48:
+	.word gTextCache
+_08002E4C:
+	.word 0x0000FFFF
+_08002E50:
+	adds r6, #0xc
+	adds r1, #0xc
+	adds r2, #1
+	cmp r2, #3
+	ble _08002E22
+_08002E5A:
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
 
 	thumb_func_start GetText
 GetText:
@@ -4836,7 +5527,26 @@ _08002EC6:
 	bx r1
 _08002ED0:
 	.word gLanguage
-	.incbin "baserom_us.gba", 0x2ED4, 0x20
+
+	thumb_func_start Resource_GetMethod
+Resource_GetMethod:
+	push {lr}
+	bl GetResource
+	ldrb r0, [r0]
+	lsrs r0, r0, #4
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0x2EE2, 0x2
+
+	thumb_func_start Resource_GetUnpackedSize
+Resource_GetUnpackedSize:
+	push {lr}
+	bl GetResource
+	ldr r0, [r0]
+	lsrs r0, r0, #8
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0x2EF2, 0x2
 
 	thumb_func_start Room_LoadObjectList
 Room_LoadObjectList:
@@ -9741,7 +10451,21 @@ _080051C4:
 	.word 0x0000FFFE
 _080051C8:
 	.word 0xFFFFABAB
-	.incbin "baserom_us.gba", 0x51CC, 0x18
+
+	thumb_func_start Heap_SetBlockChecksum
+Heap_SetBlockChecksum:
+	ldrh r2, [r0, #2]
+	ldrh r1, [r0]
+	adds r2, r2, r1
+	ldrh r1, [r0, #4]
+	adds r1, r1, r2
+	ldr r2, _080051E0 @ =0xFFFFABAB
+	adds r1, r1, r2
+	strh r1, [r0, #6]
+	bx lr
+	.incbin "baserom_us.gba", 0x51DE, 0x2
+_080051E0:
+	.word 0xFFFFABAB
 
 	thumb_func_start Angle8_TurnDir
 Angle8_TurnDir:
@@ -9764,7 +10488,43 @@ _08005200:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x5208, 0x40
+
+	thumb_func_start Angle8_PickNearer
+Angle8_PickNearer:
+	push {r4, r5, r6, r7, lr}
+	adds r4, r0, #0
+	adds r7, r1, #0
+	adds r6, r2, #0
+	adds r0, r7, #0
+	adds r1, r4, #0
+	bl Angle8_Delta
+	adds r5, r0, #0
+	adds r0, r6, #0
+	adds r1, r4, #0
+	bl Angle8_Delta
+	adds r1, r0, #0
+	cmp r5, #0x80
+	ble _0800522E
+	movs r0, #0x80
+	lsls r0, r0, #1
+	subs r5, r0, r5
+_0800522E:
+	cmp r1, #0x80
+	ble _08005238
+	movs r0, #0x80
+	lsls r0, r0, #1
+	subs r1, r0, r1
+_08005238:
+	cmp r5, r1
+	blt _08005240
+	adds r0, r6, #0
+	b _08005242
+_08005240:
+	adds r0, r7, #0
+_08005242:
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
 
 	thumb_func_start FixedSqrt
 FixedSqrt:
@@ -9825,7 +10585,563 @@ Vec2_Normalize:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x52B8, 0x400
+
+	thumb_func_start Vec2_Add
+Vec2_Add:
+	push {r4, lr}
+	ldr r4, [r0]
+	ldr r3, [r1]
+	adds r4, r4, r3
+	ldr r0, [r0, #4]
+	ldr r1, [r1, #4]
+	adds r0, r0, r1
+	str r4, [r2]
+	str r0, [r2, #4]
+	pop {r4}
+	pop {r0}
+	bx r0
+
+	thumb_func_start Vec3_Copy
+Vec3_Copy:
+	ldr r2, [r0]
+	str r2, [r1]
+	ldr r2, [r0, #4]
+	str r2, [r1, #4]
+	ldr r0, [r0, #8]
+	str r0, [r1, #8]
+	bx lr
+	.incbin "baserom_us.gba", 0x52DE, 0x2
+
+	thumb_func_start Vec3_Clear
+Vec3_Clear:
+	movs r1, #0
+	str r1, [r0]
+	str r1, [r0, #4]
+	str r1, [r0, #8]
+	bx lr
+	.incbin "baserom_us.gba", 0x52EA, 0x2
+
+	thumb_func_start Vec2_Sub
+Vec2_Sub:
+	push {r4, lr}
+	ldr r4, [r0]
+	ldr r3, [r1]
+	subs r4, r4, r3
+	ldr r0, [r0, #4]
+	ldr r1, [r1, #4]
+	subs r0, r0, r1
+	str r4, [r2]
+	str r0, [r2, #4]
+	pop {r4}
+	pop {r0}
+	bx r0
+
+	thumb_func_start Vec2_Dot
+Vec2_Dot:
+	adds r3, r0, #0
+	ldr r2, [r3]
+	ldr r0, [r1]
+	muls r0, r2, r0
+	asrs r0, r0, #8
+	ldr r2, [r3, #4]
+	ldr r1, [r1, #4]
+	muls r1, r2, r1
+	asrs r1, r1, #8
+	adds r0, r0, r1
+	bx lr
+	.incbin "baserom_us.gba", 0x531A, 0x2
+
+	thumb_func_start Vec2_Cross
+Vec2_Cross:
+	adds r3, r0, #0
+	ldr r2, [r3]
+	ldr r0, [r1, #4]
+	muls r0, r2, r0
+	ldr r2, [r3, #4]
+	ldr r1, [r1]
+	muls r1, r2, r1
+	subs r0, r0, r1
+	asrs r0, r0, #8
+	bx lr
+
+	thumb_func_start Vec3_CrossXZ
+Vec3_CrossXZ:
+	push {r4, r5, r6, lr}
+	ldr r6, [r0, #4]
+	ldr r3, [r1, #8]
+	adds r4, r6, #0
+	muls r4, r3, r4
+	ldr r3, [r0, #8]
+	ldr r5, [r1, #4]
+	muls r3, r5, r3
+	subs r4, r4, r3
+	asrs r4, r4, #8
+	ldr r0, [r0]
+	ldr r1, [r1]
+	muls r0, r5, r0
+	muls r1, r6, r1
+	subs r0, r0, r1
+	asrs r0, r0, #8
+	str r4, [r2]
+	str r0, [r2, #4]
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x535A, 0x2
+
+	thumb_func_start Vec2_DivScalar
+Vec2_DivScalar:
+	push {r4, r5, r6, lr}
+	mov r6, r8
+	push {r6}
+	adds r4, r0, #0
+	mov r8, r1
+	adds r5, r2, #0
+	ldr r1, [r4]
+	lsls r1, r1, #8
+	adds r0, r5, #0
+	bl Divide
+	adds r6, r0, #0
+	ldr r1, [r4, #4]
+	lsls r1, r1, #8
+	adds r0, r5, #0
+	bl Divide
+	mov r1, r8
+	str r6, [r1]
+	str r0, [r1, #4]
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x538E, 0x2
+
+	thumb_func_start Vec2_MulInt
+Vec2_MulInt:
+	ldr r3, [r0]
+	muls r3, r2, r3
+	ldr r0, [r0, #4]
+	muls r0, r2, r0
+	str r3, [r1]
+	str r0, [r1, #4]
+	bx lr
+	.incbin "baserom_us.gba", 0x539E, 0x2
+
+	thumb_func_start Vec2_Scale
+Vec2_Scale:
+	ldr r3, [r0]
+	muls r3, r2, r3
+	asrs r3, r3, #8
+	ldr r0, [r0, #4]
+	muls r0, r2, r0
+	asrs r0, r0, #8
+	str r3, [r1]
+	str r0, [r1, #4]
+	bx lr
+	.incbin "baserom_us.gba", 0x53B2, 0x2
+
+	thumb_func_start Vec2_CosAngle
+Vec2_CosAngle:
+	push {r4, r5, r6, lr}
+	adds r5, r0, #0
+	adds r6, r1, #0
+	bl Vec2_Length
+	adds r4, r0, #0
+	adds r0, r6, #0
+	bl Vec2_Length
+	muls r4, r0, r4
+	asrs r4, r4, #8
+	adds r0, r5, #0
+	adds r1, r6, #0
+	bl Vec2_Dot
+	adds r1, r0, #0
+	lsls r1, r1, #8
+	adds r0, r4, #0
+	bl Divide
+	pop {r4, r5, r6}
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0x53E2, 0x2
+
+	thumb_func_start Vec3_Length
+Vec3_Length:
+	push {lr}
+	adds r3, r0, #0
+	ldr r0, [r3]
+	adds r1, r0, #0
+	muls r1, r0, r1
+	adds r0, r1, #0
+	asrs r0, r0, #8
+	ldr r1, [r3, #4]
+	adds r2, r1, #0
+	muls r2, r1, r2
+	asrs r2, r2, #8
+	ldr r1, [r3, #8]
+	adds r3, r1, #0
+	muls r3, r1, r3
+	adds r1, r3, #0
+	asrs r1, r1, #8
+	adds r0, r0, r2
+	adds r0, r0, r1
+	bl FixedSqrt
+	pop {r1}
+	bx r1
+
+	thumb_func_start Vec3_Normalize
+Vec3_Normalize:
+	push {r4, r5, r6, lr}
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6}
+	adds r4, r0, #0
+	adds r6, r1, #0
+	bl Vec3_Length
+	adds r5, r0, #0
+	ldr r1, [r4]
+	lsls r1, r1, #8
+	bl Divide
+	mov sb, r0
+	ldr r1, [r4, #4]
+	lsls r1, r1, #8
+	adds r0, r5, #0
+	bl Divide
+	mov r8, r0
+	ldr r1, [r4, #8]
+	lsls r1, r1, #8
+	adds r0, r5, #0
+	bl Divide
+	mov r1, sb
+	str r1, [r6]
+	mov r1, r8
+	str r1, [r6, #4]
+	str r0, [r6, #8]
+	pop {r3, r4}
+	mov r8, r3
+	mov sb, r4
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+
+	thumb_func_start Vec3_MulInt
+Vec3_MulInt:
+	push {r4, lr}
+	ldr r3, [r0]
+	adds r4, r3, #0
+	muls r4, r2, r4
+	ldr r3, [r0, #4]
+	muls r3, r2, r3
+	ldr r0, [r0, #8]
+	muls r0, r2, r0
+	str r4, [r1]
+	str r3, [r1, #4]
+	str r0, [r1, #8]
+	pop {r4}
+	pop {r0}
+	bx r0
+
+	thumb_func_start Vec3_Add
+Vec3_Add:
+	push {r4, r5, lr}
+	ldr r5, [r0]
+	ldr r3, [r1]
+	adds r5, r5, r3
+	ldr r4, [r0, #4]
+	ldr r3, [r1, #4]
+	adds r4, r4, r3
+	ldr r3, [r0, #8]
+	ldr r0, [r1, #8]
+	adds r3, r3, r0
+	str r5, [r2]
+	str r4, [r2, #4]
+	str r3, [r2, #8]
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+
+	thumb_func_start Mat3_MulVec3
+Mat3_MulVec3:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sb
+	mov r6, r8
+	push {r6, r7}
+	ldr r3, [r0]
+	mov sb, r3
+	ldr r3, [r2]
+	mov r5, sb
+	muls r5, r3, r5
+	asrs r5, r5, #8
+	ldr r4, [r0, #4]
+	mov r8, r4
+	ldr r3, [r2, #4]
+	mov r7, r8
+	muls r7, r3, r7
+	adds r3, r7, #0
+	asrs r3, r3, #8
+	adds r5, r5, r3
+	ldr r6, [r0, #8]
+	ldr r0, [r2, #8]
+	muls r0, r6, r0
+	asrs r0, r0, #8
+	adds r5, r5, r0
+	ldr r0, [r2, #0xc]
+	mov r4, sb
+	muls r4, r0, r4
+	asrs r4, r4, #8
+	ldr r0, [r2, #0x10]
+	mov r3, r8
+	muls r3, r0, r3
+	adds r0, r3, #0
+	asrs r0, r0, #8
+	adds r4, r4, r0
+	ldr r0, [r2, #0x14]
+	muls r0, r6, r0
+	asrs r0, r0, #8
+	adds r4, r4, r0
+	ldr r0, [r2, #0x18]
+	mov r3, sb
+	muls r3, r0, r3
+	asrs r3, r3, #8
+	ldr r0, [r2, #0x1c]
+	mov r7, r8
+	muls r7, r0, r7
+	adds r0, r7, #0
+	asrs r0, r0, #8
+	adds r3, r3, r0
+	ldr r0, [r2, #0x20]
+	muls r0, r6, r0
+	asrs r0, r0, #8
+	adds r3, r3, r0
+	str r5, [r1]
+	str r4, [r1, #4]
+	str r3, [r1, #8]
+	pop {r3, r4}
+	mov r8, r3
+	mov sb, r4
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+
+	thumb_func_start Vec3_RotateEuler
+Vec3_RotateEuler:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	sub sp, #0x2c
+	ldr r6, _08005690 @ =gSineTable
+	movs r4, #0x40
+	adds r4, r4, r3
+	lsls r4, r4, #0x18
+	lsrs r4, r4, #0x17
+	mov ip, r4
+	add ip, r6
+	mov r5, ip
+	movs r7, #0
+	ldrsh r5, [r5, r7]
+	mov sb, r5
+	ldr r4, [sp, #0x4c]
+	adds r4, #0x40
+	lsls r4, r4, #0x18
+	lsrs r4, r4, #0x17
+	mov r8, r4
+	add r8, r6
+	mov r5, r8
+	movs r7, #0
+	ldrsh r4, [r5, r7]
+	mov r5, sb
+	muls r5, r4, r5
+	adds r4, r5, #0
+	asrs r4, r4, #8
+	str r4, [sp]
+	lsls r7, r2, #0x18
+	adds r4, r7, #0
+	lsrs r4, r4, #0x17
+	mov sb, r4
+	add sb, r6
+	mov r5, sb
+	movs r7, #0
+	ldrsh r5, [r5, r7]
+	mov sl, r5
+	lsls r3, r3, #0x18
+	lsrs r3, r3, #0x17
+	adds r3, r3, r6
+	movs r5, #0
+	ldrsh r4, [r3, r5]
+	str r4, [sp, #0x24]
+	mov r7, r8
+	movs r5, #0
+	ldrsh r4, [r7, r5]
+	ldr r7, [sp, #0x24]
+	muls r4, r7, r4
+	asrs r4, r4, #8
+	mov r5, sl
+	muls r5, r4, r5
+	asrs r5, r5, #8
+	str r5, [sp, #0x24]
+	adds r2, #0x40
+	lsls r2, r2, #0x18
+	lsrs r2, r2, #0x17
+	adds r2, r2, r6
+	movs r5, #0
+	ldrsh r4, [r2, r5]
+	mov sl, r4
+	ldr r7, [sp, #0x4c]
+	lsls r4, r7, #0x18
+	lsrs r4, r4, #0x17
+	adds r7, r4, r6
+	movs r5, #0
+	ldrsh r4, [r7, r5]
+	mov r6, sl
+	muls r6, r4, r6
+	adds r4, r6, #0
+	asrs r4, r4, #8
+	ldr r6, [sp, #0x24]
+	subs r5, r6, r4
+	str r5, [sp, #4]
+	movs r5, #0
+	ldrsh r4, [r2, r5]
+	mov sl, r4
+	movs r4, #0
+	ldrsh r6, [r3, r4]
+	str r6, [sp, #0x24]
+	mov r5, r8
+	movs r6, #0
+	ldrsh r4, [r5, r6]
+	ldr r5, [sp, #0x24]
+	muls r4, r5, r4
+	asrs r4, r4, #8
+	mov r5, sl
+	muls r5, r4, r5
+	asrs r5, r5, #8
+	mov r6, sb
+	movs r4, #0
+	ldrsh r6, [r6, r4]
+	mov sl, r6
+	movs r6, #0
+	ldrsh r4, [r7, r6]
+	mov r6, sl
+	muls r6, r4, r6
+	adds r4, r6, #0
+	asrs r4, r4, #8
+	adds r5, r5, r4
+	str r5, [sp, #8]
+	mov r4, ip
+	movs r6, #0
+	ldrsh r5, [r4, r6]
+	movs r6, #0
+	ldrsh r4, [r7, r6]
+	muls r4, r5, r4
+	asrs r4, r4, #8
+	str r4, [sp, #0xc]
+	mov r4, sb
+	movs r5, #0
+	ldrsh r4, [r4, r5]
+	mov sl, r4
+	movs r6, #0
+	ldrsh r5, [r3, r6]
+	movs r6, #0
+	ldrsh r4, [r7, r6]
+	muls r4, r5, r4
+	asrs r4, r4, #8
+	mov r5, sl
+	muls r5, r4, r5
+	asrs r5, r5, #8
+	mov sl, r5
+	movs r5, #0
+	ldrsh r4, [r2, r5]
+	str r4, [sp, #0x28]
+	mov r6, r8
+	movs r5, #0
+	ldrsh r4, [r6, r5]
+	ldr r6, [sp, #0x28]
+	muls r4, r6, r4
+	asrs r4, r4, #8
+	mov r6, sl
+	adds r5, r6, r4
+	str r5, [sp, #0x10]
+	movs r5, #0
+	ldrsh r4, [r2, r5]
+	mov sl, r4
+	movs r6, #0
+	ldrsh r5, [r3, r6]
+	movs r6, #0
+	ldrsh r4, [r7, r6]
+	muls r4, r5, r4
+	asrs r4, r4, #8
+	mov r5, sl
+	muls r5, r4, r5
+	asrs r5, r5, #8
+	mov r7, sb
+	movs r4, #0
+	ldrsh r7, [r7, r4]
+	mov sl, r7
+	mov r6, r8
+	movs r7, #0
+	ldrsh r4, [r6, r7]
+	mov r6, sl
+	muls r6, r4, r6
+	adds r4, r6, #0
+	asrs r4, r4, #8
+	subs r5, r5, r4
+	str r5, [sp, #0x14]
+	movs r7, #0
+	ldrsh r3, [r3, r7]
+	rsbs r3, r3, #0
+	str r3, [sp, #0x18]
+	mov r3, sb
+	movs r5, #0
+	ldrsh r4, [r3, r5]
+	mov r6, ip
+	movs r7, #0
+	ldrsh r3, [r6, r7]
+	muls r3, r4, r3
+	asrs r3, r3, #8
+	str r3, [sp, #0x1c]
+	movs r4, #0
+	ldrsh r3, [r2, r4]
+	movs r5, #0
+	ldrsh r2, [r6, r5]
+	muls r2, r3, r2
+	asrs r2, r2, #8
+	str r2, [sp, #0x20]
+	mov r2, sp
+	bl Mat3_MulVec3
+	add sp, #0x2c
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x568E, 0x2
+_08005690:
+	.word gSineTable
+
+	thumb_func_start Angle8_Delta
+Angle8_Delta:
+	push {lr}
+	subs r1, r1, r0
+	movs r0, #0x80
+	lsls r0, r0, #1
+	cmp r1, r0
+	ble _080056A8
+	ldr r0, _080056A4 @ =0xFFFFFF00
+	b _080056AC
+_080056A4:
+	.word 0xFFFFFF00
+_080056A8:
+	cmp r1, #0
+	bge _080056AE
+_080056AC:
+	adds r1, r1, r0
+_080056AE:
+	movs r0, #0xff
+	ands r1, r0
+	adds r0, r1, #0
+	pop {r1}
+	bx r1
 
 	thumb_func_start ApproxDistance
 ApproxDistance:
@@ -9871,7 +11187,64 @@ _080056F4:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x5702, 0x6E
+	.incbin "baserom_us.gba", 0x5702, 0x2
+
+	thumb_func_start Vec2_QuadBezier
+Vec2_QuadBezier:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sb
+	mov r6, r8
+	push {r6, r7}
+	ldr r6, [sp, #0x1c]
+	adds r4, r6, #0
+	muls r4, r6, r4
+	asrs r4, r4, #8
+	mov sb, r4
+	movs r5, #0x80
+	lsls r5, r5, #1
+	subs r5, r5, r6
+	adds r7, r5, #0
+	muls r7, r5, r7
+	adds r4, r7, #0
+	asrs r4, r4, #8
+	mov r8, r4
+	ldr r4, [r0]
+	mov r7, r8
+	muls r7, r4, r7
+	adds r4, r7, #0
+	muls r6, r5, r6
+	asrs r6, r6, #8
+	lsls r6, r6, #1
+	ldr r5, [r1]
+	muls r5, r6, r5
+	adds r4, r4, r5
+	ldr r5, [r2]
+	mov r7, sb
+	muls r7, r5, r7
+	adds r5, r7, #0
+	adds r4, r4, r5
+	asrs r4, r4, #8
+	str r4, [r3]
+	ldr r0, [r0, #4]
+	mov r4, r8
+	muls r4, r0, r4
+	adds r0, r4, #0
+	ldr r1, [r1, #4]
+	muls r1, r6, r1
+	adds r0, r0, r1
+	ldr r1, [r2, #4]
+	mov r7, sb
+	muls r7, r1, r7
+	adds r1, r7, #0
+	adds r0, r0, r1
+	asrs r0, r0, #8
+	str r0, [r3, #4]
+	pop {r3, r4}
+	mov r8, r3
+	mov sb, r4
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
 
 	thumb_func_start MapData_GetCount
 MapData_GetCount:
@@ -9890,7 +11263,7 @@ _08005780:
 MapData_IsValidEntry:
 	push {r4, lr}
 	adds r3, r0, #0
-	ldr r1, _080057C4 @ =0x086EF61C
+	ldr r1, _080057C4 @ =gMapDataTypeInfo
 	movs r0, #0
 	ldrsh r2, [r3, r0]
 	lsls r0, r2, #3
@@ -9922,7 +11295,7 @@ _080057BE:
 	b _080057CE
 	.incbin "baserom_us.gba", 0x57C2, 0x2
 _080057C4:
-	.word 0x086EF61C
+	.word gMapDataTypeInfo
 _080057C8:
 	.word 0x03000E28
 _080057CC:
@@ -9962,7 +11335,7 @@ Room_LoadType7:
 	cmp r4, #0
 	beq _0800585E
 	adds r7, r5, #0
-	ldr r1, _080058CC @ =0x086EF61C
+	ldr r1, _080058CC @ =gMapDataTypeInfo
 	mov ip, r1
 _0800580E:
 	movs r5, #0
@@ -10067,7 +11440,7 @@ _080058B0:
 _080058C8:
 	.word 0x03000E28
 _080058CC:
-	.word 0x086EF61C
+	.word gMapDataTypeInfo
 
 	thumb_func_start MapData_Free
 MapData_Free:
@@ -10133,7 +11506,7 @@ MapData_GetIndex:
 	movs r5, #0
 	cmp r3, r4
 	beq _0800596E
-	ldr r7, _0800597C @ =0x086EF61C
+	ldr r7, _0800597C @ =gMapDataTypeInfo
 	mov ip, r7
 	adds r6, r2, #0
 	adds r6, #0x1c
@@ -10164,7 +11537,7 @@ _0800596E:
 _08005978:
 	.word 0x03000E28
 _0800597C:
-	.word 0x086EF61C
+	.word gMapDataTypeInfo
 
 	thumb_func_start MapData_ClearVisited
 MapData_ClearVisited:
@@ -10273,7 +11646,7 @@ _08005A34:
 _08005A38:
 	movs r0, #0
 	ldrsh r2, [r4, r0]
-	ldr r1, _08005A6C @ =0x086EF61C
+	ldr r1, _08005A6C @ =gMapDataTypeInfo
 	lsls r0, r2, #3
 	adds r0, r0, r1
 	movs r3, #4
@@ -10299,7 +11672,7 @@ _08005A5A:
 _08005A68:
 	.word 0x03000E28
 _08005A6C:
-	.word 0x086EF61C
+	.word gMapDataTypeInfo
 
 	thumb_func_start MapData_FindById
 MapData_FindById:
@@ -10317,7 +11690,7 @@ MapData_FindById:
 	ldrsh r0, [r3, r1]
 	cmp r0, r4
 	beq _08005AB8
-	ldr r6, _08005AC4 @ =0x086EF61C
+	ldr r6, _08005AC4 @ =gMapDataTypeInfo
 	adds r5, r2, #0
 	adds r5, #0x1c
 _08005A92:
@@ -10349,7 +11722,7 @@ _08005AB8:
 _08005AC0:
 	.word 0x03000E28
 _08005AC4:
-	.word 0x086EF61C
+	.word gMapDataTypeInfo
 
 	thumb_func_start MapData_FindNextSameId
 MapData_FindNextSameId:
@@ -10357,7 +11730,7 @@ MapData_FindNextSameId:
 	adds r4, r0, #0
 	movs r0, #0
 	ldrsh r1, [r4, r0]
-	ldr r6, _08005B30 @ =0x086EF61C
+	ldr r6, _08005B30 @ =gMapDataTypeInfo
 	lsls r0, r1, #3
 	adds r0, r0, r6
 	movs r3, #4
@@ -10410,7 +11783,7 @@ _08005B28:
 	pop {r1}
 	bx r1
 _08005B30:
-	.word 0x086EF61C
+	.word gMapDataTypeInfo
 _08005B34:
 	.word 0x03000E28
 
@@ -10446,7 +11819,7 @@ MapData_GetLink:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _08005BA0
-	ldr r2, _08005B98 @ =0x086EF61C
+	ldr r2, _08005B98 @ =gMapDataTypeInfo
 	movs r0, #0
 	ldrsh r1, [r3, r0]
 	lsls r0, r1, #3
@@ -10467,7 +11840,7 @@ MapData_GetLink:
 	b _08005BA2
 	.incbin "baserom_us.gba", 0x5B96, 0x2
 _08005B98:
-	.word 0x086EF61C
+	.word gMapDataTypeInfo
 _08005B9C:
 	.word 0x03000E28
 _08005BA0:
@@ -10484,7 +11857,7 @@ MapData_CountLinks:
 	adds r3, r2, #0
 	adds r3, #8
 	movs r4, #0
-	ldr r1, _08005BEC @ =0x086EF61C
+	ldr r1, _08005BEC @ =gMapDataTypeInfo
 	movs r5, #0
 	ldrsh r0, [r2, r5]
 	lsls r0, r0, #3
@@ -10516,7 +11889,7 @@ _08005BE2:
 	bx r1
 	.incbin "baserom_us.gba", 0x5BEA, 0x2
 _08005BEC:
-	.word 0x086EF61C
+	.word gMapDataTypeInfo
 
 	thumb_func_start MapData_WalkPath
 MapData_WalkPath:
@@ -11196,7 +12569,20 @@ _080060E4:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x60EA, 0x16
+	.incbin "baserom_us.gba", 0x60EA, 0x2
+
+	thumb_func_start MapData_GetEntrySize
+MapData_GetEntrySize:
+	ldr r1, _080060FC @ =gMapDataTypeInfo
+	movs r2, #0
+	ldrsh r0, [r0, r2]
+	lsls r0, r0, #3
+	adds r0, r0, r1
+	movs r1, #4
+	ldrsh r0, [r0, r1]
+	bx lr
+_080060FC:
+	.word gMapDataTypeInfo
 
 	thumb_func_start MapData_GetFirst
 MapData_GetFirst:
@@ -11217,7 +12603,7 @@ MapData_GetNext:
 	adds r3, r0, #0
 	movs r0, #0
 	ldrsh r1, [r3, r0]
-	ldr r2, _0800613C @ =0x086EF61C
+	ldr r2, _0800613C @ =gMapDataTypeInfo
 	lsls r0, r1, #3
 	adds r0, r0, r2
 	movs r2, #4
@@ -11234,7 +12620,7 @@ MapData_GetNext:
 	adds r0, r3, #0
 	b _08006146
 _0800613C:
-	.word 0x086EF61C
+	.word gMapDataTypeInfo
 _08006140:
 	.word 0x03000E28
 _08006144:
@@ -11242,7 +12628,50 @@ _08006144:
 _08006146:
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x614A, 0x4E
+	.incbin "baserom_us.gba", 0x614A, 0x2
+
+	thumb_func_start Placement_IsValidEntry
+Placement_IsValidEntry:
+	push {lr}
+	adds r3, r0, #0
+	ldr r2, _08006188 @ =gActorClasses
+	movs r0, #2
+	ldrsh r1, [r3, r0]
+	lsls r0, r1, #3
+	subs r0, r0, r1
+	lsls r0, r0, #2
+	adds r0, r0, r2
+	ldrh r1, [r0, #0x18]
+	cmp r1, #0
+	ble _08006190
+	movs r0, #1
+	ands r1, r0
+	cmp r1, #0
+	bne _08006190
+	ldr r1, _0800618C @ =gPlacementList
+	ldr r0, [r1, #4]
+	cmp r3, r0
+	blo _08006190
+	ldr r0, [r1, #8]
+	cmp r3, r0
+	bhs _08006190
+	ldrh r1, [r3, #2]
+	movs r0, #0xba
+	lsls r0, r0, #1
+	cmp r1, r0
+	bhi _08006190
+	movs r0, #1
+	b _08006192
+_08006188:
+	.word gActorClasses
+_0800618C:
+	.word gPlacementList
+_08006190:
+	movs r0, #0
+_08006192:
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0x6196, 0x2
 
 	thumb_func_start Placement_FindFirst
 Placement_FindFirst:
@@ -12564,7 +13993,22 @@ _08006B0C:
 _08006B0E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x6B12, 0x1A
+	.incbin "baserom_us.gba", 0x6B12, 0x2
+
+	thumb_func_start Placement_GetEntrySize
+Placement_GetEntrySize:
+	ldr r2, _08006B28 @ =gActorClasses
+	movs r3, #2
+	ldrsh r1, [r0, r3]
+	lsls r0, r1, #3
+	subs r0, r0, r1
+	lsls r0, r0, #2
+	adds r0, r0, r2
+	ldrh r0, [r0, #0x18]
+	bx lr
+	.incbin "baserom_us.gba", 0x6B26, 0x2
+_08006B28:
+	.word gActorClasses
 
 	thumb_func_start ActorPool_Alloc
 ActorPool_Alloc:
@@ -12772,7 +14216,32 @@ _08006C84:
 	.incbin "baserom_us.gba", 0x6C8E, 0x2
 _08006C90:
 	.word gActorList
-	.incbin "baserom_us.gba", 0x6C94, 0x28
+
+	thumb_func_start Actors_ClearSpritePrevLinks
+Actors_ClearSpritePrevLinks:
+	push {lr}
+	ldr r0, _08006CB4 @ =gActorList
+	ldr r0, [r0]
+_08006C9A:
+	cmp r0, #0
+	beq _08006CB8
+	ldr r1, [r0, #0x1c]
+	ldr r0, [r0, #0x60]
+	cmp r1, #0
+	beq _08006C9A
+	movs r2, #0
+_08006CA8:
+	str r2, [r1, #0x2c]
+	ldr r1, [r1, #0x30]
+	cmp r1, #0
+	bne _08006CA8
+	b _08006C9A
+	.incbin "baserom_us.gba", 0x6CB2, 0x2
+_08006CB4:
+	.word gActorList
+_08006CB8:
+	pop {r0}
+	bx r0
 
 	thumb_func_start DrawAllActors
 DrawAllActors:
@@ -15269,7 +16738,125 @@ _08007DEC:
 	.word 0x03000678
 _08007DF0:
 	.word 0x0000FFFF
-	.incbin "baserom_us.gba", 0x7DF4, 0xF0
+
+	thumb_func_start BgPalette_StartCrossFadeSteps
+BgPalette_StartCrossFadeSteps:
+	push {r4, r5, r6, r7, lr}
+	sub sp, #4
+	adds r7, r0, #0
+	adds r6, r1, #0
+	ldr r5, _08007E5C @ =0x03000678
+	ldr r2, [r5]
+	cmp r2, #0
+	bne _08007E6C
+	ldr r0, _08007E60 @ =0x00000818
+	movs r1, #8
+	bl AllocA
+	adds r1, r0, #0
+	str r1, [r5]
+	ldr r0, _08007E64 @ =gBackground
+	ldr r0, [r0]
+	ldrh r0, [r0, #8]
+	strh r0, [r1, #4]
+	ldr r0, _08007E68 @ =0x0300067C
+	ldr r0, [r0]
+	adds r1, #0x18
+	movs r2, #0x80
+	lsls r2, r2, #1
+	bl Bios_CpuFastSet
+	ldr r1, [r5]
+	movs r4, #0x83
+	lsls r4, r4, #3
+	adds r1, r1, r4
+	adds r0, r7, #0
+	bl Palette_LoadExpanded
+	lsls r0, r6, #0xa
+	movs r1, #0
+	bl AllocA
+	ldr r1, [r5]
+	str r0, [r1, #0x14]
+	strb r6, [r1, #7]
+	ldr r1, [r5]
+	adds r0, r1, #0
+	adds r0, #0x18
+	adds r4, r1, r4
+	ldr r2, [r1, #0x14]
+	movs r1, #1
+	str r1, [sp]
+	adds r1, r4, #0
+	adds r3, r6, #0
+	bl Palette_BuildBlendSteps
+	b _08007EBE
+	.incbin "baserom_us.gba", 0x7E5A, 0x2
+_08007E5C:
+	.word 0x03000678
+_08007E60:
+	.word 0x00000818
+_08007E64:
+	.word gBackground
+_08007E68:
+	.word 0x0300067C
+_08007E6C:
+	movs r1, #4
+	ldrsh r0, [r2, r1]
+	cmp r7, r0
+	bne _08007E7E
+	ldrb r0, [r2, #6]
+	movs r1, #1
+	eors r0, r1
+	strb r0, [r2, #6]
+	b _08007EB6
+_08007E7E:
+	movs r4, #0x83
+	lsls r4, r4, #3
+	adds r0, r2, r4
+	adds r1, r2, #0
+	adds r1, #0x18
+	movs r2, #0x80
+	lsls r2, r2, #1
+	bl Bios_CpuFastSet
+	ldr r1, [r5]
+	adds r1, r1, r4
+	adds r0, r7, #0
+	bl Palette_LoadExpanded
+	ldr r1, [r5]
+	adds r0, r1, #0
+	adds r0, #0x18
+	adds r4, r1, r4
+	ldr r2, [r1, #0x14]
+	movs r1, #1
+	str r1, [sp]
+	adds r1, r4, #0
+	adds r3, r6, #0
+	bl Palette_BuildBlendSteps
+	ldr r1, [r5]
+	movs r0, #0
+	str r0, [r1, #0xc]
+_08007EB6:
+	ldr r0, _08007EDC @ =0x03000678
+	ldr r1, [r0]
+	ldrh r0, [r1, #2]
+	strh r0, [r1, #4]
+_08007EBE:
+	ldr r0, _08007EDC @ =0x03000678
+	ldr r1, [r0]
+	movs r2, #0
+	strh r7, [r1, #2]
+	ldr r0, _08007EE0 @ =0x0000FFFF
+	strh r0, [r1]
+	movs r0, #1
+	rsbs r0, r0, #0
+	str r0, [r1, #0x10]
+	str r2, [r1, #0xc]
+	add sp, #4
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x7EDA, 0x2
+_08007EDC:
+	.word 0x03000678
+_08007EE0:
+	.word 0x0000FFFF
 
 	thumb_func_start BgPalette_CrossFadeStep
 BgPalette_CrossFadeStep:
@@ -15749,7 +17336,25 @@ _08008222:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x824C, 0x20
+
+	thumb_func_start ObjPaletteFade_Advance
+ObjPaletteFade_Advance:
+	push {lr}
+	adds r2, r0, #0
+	ldr r0, [r2, #8]
+	adds r0, r0, r1
+	str r0, [r2, #8]
+	movs r1, #0x80
+	lsls r1, r1, #9
+	cmp r0, r1
+	ble _08008260
+	str r1, [r2, #8]
+_08008260:
+	ldr r1, [r2, #8]
+	adds r0, r2, #0
+	bl ObjPaletteFade_Apply
+	pop {r1}
+	bx r1
 
 	thumb_func_start ObjPaletteFade_Apply
 ObjPaletteFade_Apply:
@@ -15986,7 +17591,35 @@ _0800841C:
 	.word gObjPalRefs
 _08008420:
 	.word gObjPalFlags
-	.incbin "baserom_us.gba", 0x8424, 0x30
+
+	thumb_func_start ObjPalettes_MarkExemptFollow
+ObjPalettes_MarkExemptFollow:
+	push {r4, r5, r6, r7, lr}
+	movs r3, #0
+	ldr r5, _08008450 @ =gObjPalFlags
+	movs r6, #2
+	movs r4, #1
+	movs r7, #0
+_08008430:
+	adds r2, r3, r5
+	ldrb r1, [r2]
+	adds r0, r6, #0
+	ands r0, r1
+	cmp r0, #0
+	beq _08008442
+	adds r0, r1, #0
+	orrs r0, r4
+	strb r0, [r2]
+_08008442:
+	adds r3, #1
+	cmp r3, #0xf
+	ble _08008430
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x844E, 0x2
+_08008450:
+	.word gObjPalFlags
 
 	thumb_func_start ObjPalettes_SetTint
 ObjPalettes_SetTint:
@@ -16270,7 +17903,94 @@ _0800863E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x8654, 0x9C
+
+	thumb_func_start ObjPalette_ApplyOffset
+ObjPalette_ApplyOffset:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sb
+	mov r6, r8
+	push {r6, r7}
+	mov sb, r0
+	adds r5, r1, #0
+	ldr r0, _080086E4 @ =gObjPalWork
+	mov r2, sb
+	lsls r1, r2, #6
+	ldr r0, [r0]
+	adds r4, r0, r1
+	ldr r0, _080086E8 @ =gObjPalBuffer
+	lsls r1, r2, #5
+	ldr r0, [r0]
+	adds r2, r0, r1
+	ldr r7, _080086EC @ =gObjPalFlags
+	mov r8, r7
+	movs r0, #0xff
+	mov ip, r0
+	movs r6, #0xf
+_0800867C:
+	ldr r0, [r4]
+	adds r3, r0, #0
+	mov r1, ip
+	ands r3, r1
+	asrs r0, r0, #8
+	adds r1, r0, #0
+	mov r7, ip
+	ands r1, r7
+	asrs r0, r0, #8
+	adds r3, r3, r5
+	adds r1, r1, r5
+	adds r0, r0, r5
+	cmp r3, #0x1f
+	ble _0800869A
+	movs r3, #0x1f
+_0800869A:
+	cmp r3, #0
+	bge _080086A0
+	movs r3, #0
+_080086A0:
+	cmp r1, #0x1f
+	ble _080086A6
+	movs r1, #0x1f
+_080086A6:
+	cmp r1, #0
+	bge _080086AC
+	movs r1, #0
+_080086AC:
+	cmp r0, #0x1f
+	ble _080086B2
+	movs r0, #0x1f
+_080086B2:
+	cmp r0, #0
+	bge _080086B8
+	movs r0, #0
+_080086B8:
+	lsls r0, r0, #0xa
+	lsls r1, r1, #5
+	orrs r0, r1
+	orrs r0, r3
+	strh r0, [r2]
+	adds r4, #4
+	adds r2, #2
+	subs r6, #1
+	cmp r6, #0
+	bge _0800867C
+	mov r2, sb
+	add r2, r8
+	ldrb r1, [r2]
+	movs r0, #4
+	orrs r0, r1
+	strb r0, [r2]
+	pop {r3, r4}
+	mov r8, r3
+	mov sb, r4
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+_080086E4:
+	.word gObjPalWork
+_080086E8:
+	.word gObjPalBuffer
+_080086EC:
+	.word gObjPalFlags
 
 	thumb_func_start BgPalette_Load
 BgPalette_Load:
@@ -16301,7 +18021,38 @@ _08008720:
 	.word 0x03000EB4
 _08008724:
 	.word 0x03000698
-	.incbin "baserom_us.gba", 0x8728, 0x3C
+
+	thumb_func_start BgPalette_LoadFromBuffer
+BgPalette_LoadFromBuffer:
+	push {r4, lr}
+	ldr r4, _08008750 @ =0x0300067C
+	ldr r1, [r4]
+	movs r2, #0x80
+	lsls r2, r2, #1
+	bl Bios_CpuFastSet
+	ldr r0, _08008754 @ =0x03000EB0
+	movs r1, #0
+	strh r1, [r0]
+	ldr r0, _08008758 @ =0x03000EB8
+	strh r1, [r0]
+	ldr r0, _0800875C @ =0x03000EB4
+	strh r1, [r0]
+	ldr r1, _08008760 @ =0x03000698
+	ldr r0, [r4]
+	str r0, [r1]
+	pop {r4}
+	pop {r0}
+	bx r0
+_08008750:
+	.word 0x0300067C
+_08008754:
+	.word 0x03000EB0
+_08008758:
+	.word 0x03000EB8
+_0800875C:
+	.word 0x03000EB4
+_08008760:
+	.word 0x03000698
 
 	thumb_func_start ObjPalette_LoadSlot
 ObjPalette_LoadSlot:
@@ -16508,7 +18259,33 @@ _080088D0:
 	.word gObjPalRefs
 _080088D4:
 	.word gObjPalFlags
-	.incbin "baserom_us.gba", 0x88D8, 0x2C
+
+	thumb_func_start ObjPalette_ReleaseById
+ObjPalette_ReleaseById:
+	push {r4, lr}
+	adds r3, r0, #0
+	movs r1, #0
+	ldr r2, _080088F0 @ =gObjPalIds
+_080088E0:
+	movs r4, #0
+	ldrsh r0, [r2, r4]
+	cmp r0, r3
+	bne _080088F4
+	adds r0, r1, #0
+	bl ObjPalette_Release
+	b _080088FC
+_080088F0:
+	.word gObjPalIds
+_080088F4:
+	adds r2, #2
+	adds r1, #1
+	cmp r1, #0xf
+	ble _080088E0
+_080088FC:
+	pop {r4}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x8902, 0x2
 
 	thumb_func_start ObjPalette_Release
 ObjPalette_Release:
@@ -16654,7 +18431,41 @@ _08008A00:
 	bx r0
 _08008A0C:
 	.word 0x03000EBC
-	.incbin "baserom_us.gba", 0x8A10, 0x3C
+
+	thumb_func_start ObjPalettes_MarkFollowFadeDup
+ObjPalettes_MarkFollowFadeDup:
+	push {r4, r5, r6, lr}
+	movs r3, #0
+	ldr r6, _08008A44 @ =gObjPalRefs
+	ldr r4, _08008A48 @ =gObjPalFlags
+	movs r5, #2
+_08008A1A:
+	adds r0, r3, r6
+	ldrb r0, [r0]
+	lsls r0, r0, #0x18
+	asrs r0, r0, #0x18
+	cmp r0, #0
+	beq _08008A38
+	adds r2, r3, r4
+	ldrb r1, [r2]
+	adds r0, r5, #0
+	ands r0, r1
+	cmp r0, #0
+	bne _08008A38
+	movs r0, #1
+	orrs r0, r1
+	strb r0, [r2]
+_08008A38:
+	adds r3, #1
+	cmp r3, #0xf
+	ble _08008A1A
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+_08008A44:
+	.word gObjPalRefs
+_08008A48:
+	.word gObjPalFlags
 
 	thumb_func_start Palette_LoadExpanded
 Palette_LoadExpanded:
@@ -16702,7 +18513,91 @@ _08008A98:
 	bx r0
 _08008AA0:
 	.word 0x03000398
-	.incbin "baserom_us.gba", 0x8AA4, 0x9C
+
+	thumb_func_start Palette_BuildBlendSteps
+Palette_BuildBlendSteps:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	sub sp, #8
+	str r0, [sp]
+	str r1, [sp, #4]
+	adds r4, r2, #0
+	mov r8, r3
+	ldr r0, [sp, #0x28]
+	movs r1, #0x10
+	mov sb, r1
+	cmp r0, #0
+	beq _08008AC8
+	movs r0, #0x80
+	lsls r0, r0, #1
+	mov sb, r0
+_08008AC8:
+	movs r6, #0
+	movs r1, #0x80
+	lsls r1, r1, #1
+	mov r0, r8
+	bl Divide
+	mov sl, r0
+	movs r0, #0
+	cmp r0, r8
+	bge _08008B2E
+_08008ADC:
+	ldr r2, [sp]
+	ldr r3, [sp, #4]
+	adds r1, r6, #0
+	add r1, sl
+	mov ip, r1
+	adds r7, r0, #1
+	mov r0, sb
+	cmp r0, #0
+	beq _08008B26
+	mov r5, sb
+_08008AF0:
+	ldrb r0, [r3]
+	ldrb r1, [r2]
+	subs r0, r0, r1
+	muls r0, r6, r0
+	asrs r0, r0, #8
+	adds r1, r1, r0
+	strb r1, [r4]
+	ldrb r0, [r3, #1]
+	ldrb r1, [r2, #1]
+	subs r0, r0, r1
+	muls r0, r6, r0
+	asrs r0, r0, #8
+	adds r1, r1, r0
+	strb r1, [r4, #1]
+	ldrb r0, [r3, #2]
+	ldrb r1, [r2, #2]
+	subs r0, r0, r1
+	muls r0, r6, r0
+	asrs r0, r0, #8
+	adds r1, r1, r0
+	strb r1, [r4, #2]
+	adds r2, #4
+	adds r3, #4
+	adds r4, #4
+	subs r5, #1
+	cmp r5, #0
+	bne _08008AF0
+_08008B26:
+	mov r6, ip
+	adds r0, r7, #0
+	cmp r0, r8
+	blt _08008ADC
+_08008B2E:
+	add sp, #8
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x8B3E, 0x2
 
 	thumb_func_start DigitCounter_SetValue
 DigitCounter_SetValue:
@@ -16733,7 +18628,7 @@ _08008B66:
 	mov sb, r2
 	cmp r1, #3
 	bhi _08008BB0
-	ldr r0, _08008BC4 @ =0x080DF540
+	ldr r0, _08008BC4 @ =gPowersOfTen
 	mov ip, r0
 	mov sl, ip
 	mov r8, sb
@@ -16779,7 +18674,7 @@ _08008BB6:
 	pop {r0}
 	bx r0
 _08008BC4:
-	.word 0x080DF540
+	.word gPowersOfTen
 
 	thumb_func_start DigitCounter_Init
 DigitCounter_Init:
@@ -16902,7 +18797,38 @@ _08008C9C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x8CAA, 0x3A
+	.incbin "baserom_us.gba", 0x8CAA, 0x2
+
+	thumb_func_start DigitCounter_InitWithValue
+DigitCounter_InitWithValue:
+	push {r4, r5, lr}
+	sub sp, #0xc
+	adds r4, r0, #0
+	adds r5, r1, #0
+	ldr r0, [sp, #0x18]
+	ldr r1, [sp, #0x1c]
+	str r2, [sp]
+	str r0, [sp, #4]
+	str r1, [sp, #8]
+	adds r0, r4, #0
+	movs r1, #0x1c
+	movs r2, #9
+	bl DigitCounter_Init
+	adds r0, r4, #0
+	adds r1, r5, #0
+	bl DigitCounter_SetValue
+	add sp, #0xc
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+
+	thumb_func_start DigitCounter_DrawThunk
+DigitCounter_DrawThunk:
+	push {lr}
+	bl DigitCounter_Draw
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x8CE2, 0x2
 
 	thumb_func_start TimerDisplay_Init
 TimerDisplay_Init:
@@ -17041,7 +18967,7 @@ _08008DD2:
 	cmp r0, sp
 	bge _08008DD2
 	movs r5, #0
-	ldr r6, _08008ECC @ =0x080DF550
+	ldr r6, _08008ECC @ =gFramesPerTimeUnit
 _08008DDE:
 	lsls r2, r5, #2
 	adds r0, r2, r6
@@ -17049,7 +18975,7 @@ _08008DDE:
 	adds r3, r5, #1
 	cmp r4, r0
 	blt _08008E00
-	ldr r5, _08008ECC @ =0x080DF550
+	ldr r5, _08008ECC @ =gFramesPerTimeUnit
 _08008DEC:
 	mov r0, sp
 	adds r1, r0, r2
@@ -17167,7 +19093,7 @@ _08008EB6:
 _08008EC8:
 	.word 0x00C5C0FF
 _08008ECC:
-	.word 0x080DF550
+	.word gFramesPerTimeUnit
 _08008ED0:
 	.word 0x080DF55C
 
@@ -18370,7 +20296,101 @@ _08009766:
 	bx r0
 _0800976C:
 	.word 0x03000FE8
-	.incbin "baserom_us.gba", 0x9770, 0xAC
+
+	thumb_func_start LoopSfx_ClearVibrato
+LoopSfx_ClearVibrato:
+	push {lr}
+	bl LoopSfx_Find
+	adds r1, r0, #0
+	movs r0, #1
+	rsbs r0, r0, #0
+	cmp r1, r0
+	beq _0800978E
+	ldr r0, _08009794 @ =0x03000FE8
+	lsls r1, r1, #5
+	ldr r0, [r0]
+	adds r0, r0, r1
+	movs r1, #0
+	str r1, [r0, #0x14]
+	strb r1, [r0, #0x10]
+_0800978E:
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x9792, 0x2
+_08009794:
+	.word 0x03000FE8
+
+	thumb_func_start LoopSfx_UpdateVibrato
+LoopSfx_UpdateVibrato:
+	push {r4, r5, lr}
+	adds r5, r1, #0
+	adds r4, r2, #0
+	bl LoopSfx_Find
+	adds r2, r0, #0
+	movs r0, #1
+	rsbs r0, r0, #0
+	cmp r2, r0
+	beq _080097CC
+	ldr r0, _080097D4 @ =0x03000FE8
+	lsls r2, r2, #5
+	ldr r1, [r0]
+	adds r1, r1, r2
+	ldrb r0, [r1, #0x10]
+	adds r0, r0, r4
+	strb r0, [r1, #0x10]
+	ldr r2, _080097D8 @ =gSineTable
+	ldrb r0, [r1, #0x10]
+	lsls r0, r0, #1
+	adds r0, r0, r2
+	movs r2, #0
+	ldrsh r0, [r0, r2]
+	muls r0, r5, r0
+	asrs r0, r0, #8
+	str r0, [r1, #0x14]
+_080097CC:
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x97D2, 0x2
+_080097D4:
+	.word 0x03000FE8
+_080097D8:
+	.word gSineTable
+
+	thumb_func_start LoopSfx_ReleaseAndStop
+LoopSfx_ReleaseAndStop:
+	push {r4, lr}
+	bl LoopSfx_Find
+	adds r1, r0, #0
+	movs r2, #1
+	rsbs r2, r2, #0
+	cmp r1, r2
+	beq _0800980E
+	ldr r0, _08009814 @ =0x03000FE8
+	lsls r1, r1, #5
+	ldr r0, [r0]
+	adds r4, r0, r1
+	ldrb r0, [r4]
+	subs r0, #1
+	strb r0, [r4]
+	lsls r0, r0, #0x18
+	cmp r0, #0
+	bne _0800980E
+	ldr r0, [r4, #4]
+	cmp r0, r2
+	beq _0800980A
+	bl Sfx_Stop
+_0800980A:
+	ldr r0, _08009818 @ =0x0000FFFF
+	strh r0, [r4, #2]
+_0800980E:
+	pop {r4}
+	pop {r0}
+	bx r0
+_08009814:
+	.word 0x03000FE8
+_08009818:
+	.word 0x0000FFFF
 
 	thumb_func_start LoopSfx_Release
 LoopSfx_Release:
@@ -18455,7 +20475,26 @@ _080098AA:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x98B0, 0x20
+
+	thumb_func_start LoopSfx_ClearHandles
+LoopSfx_ClearHandles:
+	push {lr}
+	ldr r0, _080098CC @ =0x03000FE8
+	ldr r0, [r0]
+	movs r2, #1
+	rsbs r2, r2, #0
+	movs r1, #4
+_080098BC:
+	str r2, [r0, #4]
+	adds r0, #0x20
+	subs r1, #1
+	cmp r1, #0
+	bge _080098BC
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x98CA, 0x2
+_080098CC:
+	.word 0x03000FE8
 
 	thumb_func_start LoopSfx_Find
 LoopSfx_Find:
@@ -18643,7 +20682,39 @@ _08009A06:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x9A0C, 0x3C
+
+	thumb_func_start GetVolumeNearPlayer
+GetVolumeNearPlayer:
+	push {r4, r5, r6, r7, lr}
+	adds r4, r0, #0
+	adds r5, r1, #0
+	adds r7, r2, #0
+	adds r6, r3, #0
+	ldr r0, _08009A3C @ =gPlayerActor
+	ldr r1, [r0]
+	ldr r0, [r1]
+	subs r0, r0, r4
+	asrs r0, r0, #8
+	ldr r1, [r1, #4]
+	subs r1, r1, r5
+	asrs r1, r1, #8
+	bl ApproxDistance
+	cmp r0, r6
+	bge _08009A40
+	subs r1, r6, r0
+	muls r1, r7, r1
+	adds r0, r6, #0
+	bl Divide
+	adds r1, r0, #0
+	b _08009A42
+_08009A3C:
+	.word gPlayerActor
+_08009A40:
+	movs r0, #0
+_08009A42:
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
 
 	thumb_func_start GetAnimBank
 GetAnimBank:
@@ -18887,7 +20958,27 @@ Sprite_ReturnToPool:
 	.incbin "baserom_us.gba", 0x9C0E, 0x2
 _08009C10:
 	.word gFreeSprites
-	.incbin "baserom_us.gba", 0x9C14, 0x20
+
+	thumb_func_start SpritePool_CountFree
+SpritePool_CountFree:
+	push {lr}
+	movs r1, #0
+	ldr r0, _08009C30 @ =gFreeSprites
+	ldr r0, [r0]
+	cmp r0, #0
+	beq _08009C28
+_08009C20:
+	ldr r0, [r0, #0x30]
+	adds r1, #1
+	cmp r0, #0
+	bne _08009C20
+_08009C28:
+	adds r0, r1, #0
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0x9C2E, 0x2
+_08009C30:
+	.word gFreeSprites
 
 	thumb_func_start Sprite_AllocFromPool
 Sprite_AllocFromPool:
@@ -22249,7 +24340,43 @@ _0800B534:
 	.word gActorFreeze
 _0800B538:
 	.word 0xFFFD3FFF
-	.incbin "baserom_us.gba", 0xB53C, 0x40
+
+	thumb_func_start Sprites_DestroyAll
+Sprites_DestroyAll:
+	push {r4, r5, r6, lr}
+	ldr r0, _0800B574 @ =0x03000324
+	ldr r4, [r0]
+	movs r5, #0
+	ldr r0, _0800B578 @ =0x03000674
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	cmp r5, r0
+	bge _0800B56E
+	movs r6, #1
+	rsbs r6, r6, #0
+_0800B552:
+	movs r1, #0x10
+	ldrsh r0, [r4, r1]
+	cmp r0, r6
+	beq _0800B560
+	adds r0, r4, #0
+	bl Sprite_Destroy
+_0800B560:
+	adds r4, #0x34
+	adds r5, #1
+	ldr r0, _0800B578 @ =0x03000674
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	cmp r5, r0
+	blt _0800B552
+_0800B56E:
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+_0800B574:
+	.word 0x03000324
+_0800B578:
+	.word 0x03000674
 
 	thumb_func_start Sprite_DestroySafe
 Sprite_DestroySafe:
@@ -23245,7 +25372,86 @@ _0800BC88:
 	.word gLoadedAnimBanks
 _0800BC8C:
 	.word gLoadedAnimBankCount
-	.incbin "baserom_us.gba", 0xBC90, 0x94
+
+	thumb_func_start AnimBanks_UnloadAll
+AnimBanks_UnloadAll:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	ldr r0, _0800BD10 @ =0x03000324
+	ldr r4, [r0]
+	movs r5, #0
+	ldr r0, _0800BD14 @ =0x03000674
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	cmp r5, r0
+	bge _0800BCCE
+	movs r6, #1
+	rsbs r6, r6, #0
+_0800BCAA:
+	movs r2, #0x10
+	ldrsh r0, [r4, r2]
+	cmp r0, r6
+	beq _0800BCC0
+	bl AnimBank_NeedsLoading
+	cmp r0, #0
+	beq _0800BCC0
+	adds r0, r4, #0
+	bl Sprite_Destroy
+_0800BCC0:
+	adds r4, #0x34
+	adds r5, #1
+	ldr r0, _0800BD14 @ =0x03000674
+	movs r2, #0
+	ldrsh r0, [r0, r2]
+	cmp r5, r0
+	blt _0800BCAA
+_0800BCCE:
+	movs r5, #0
+	ldr r7, _0800BD18 @ =gLoadedAnimBanks
+	movs r0, #1
+	rsbs r0, r0, #0
+	mov r8, r0
+	ldr r6, _0800BD1C @ =gLoadedAnimBankCount
+_0800BCDA:
+	ldr r0, [r7]
+	lsls r4, r5, #3
+	adds r1, r4, r0
+	movs r2, #0
+	ldrsh r0, [r1, r2]
+	cmp r0, r8
+	beq _0800BD00
+	ldr r0, [r1, #4]
+	cmp r0, #0
+	beq _0800BCF2
+	bl Free
+_0800BCF2:
+	ldr r0, [r7]
+	adds r0, r4, r0
+	ldr r1, _0800BD20 @ =0x0000FFFF
+	strh r1, [r0]
+	ldr r0, [r6]
+	subs r0, #1
+	str r0, [r6]
+_0800BD00:
+	adds r5, #1
+	cmp r5, #0x27
+	ble _0800BCDA
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+_0800BD10:
+	.word 0x03000324
+_0800BD14:
+	.word 0x03000674
+_0800BD18:
+	.word gLoadedAnimBanks
+_0800BD1C:
+	.word gLoadedAnimBankCount
+_0800BD20:
+	.word 0x0000FFFF
 
 	thumb_func_start AnimBank_Unload
 AnimBank_Unload:
@@ -23318,7 +25524,26 @@ _0800BD96:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0xBD9C, 0x24
+
+	thumb_func_start Sprite_GetFrameCount
+Sprite_GetFrameCount:
+	push {r4, lr}
+	adds r4, r0, #0
+	movs r1, #0x10
+	ldrsh r0, [r4, r1]
+	bl GetAnimBank
+	ldrb r2, [r4, #0x1d]
+	lsls r2, r2, #2
+	adds r1, r0, #0
+	adds r1, #8
+	adds r1, r1, r2
+	ldr r1, [r1]
+	adds r0, r0, r1
+	ldrb r0, [r0]
+	pop {r4}
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0xBDBE, 0x2
 
 	thumb_func_start ObjVram_ClearMap
 ObjVram_ClearMap:
@@ -24122,7 +26347,78 @@ _0800C362:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0xC36A, 0x82
+	.incbin "baserom_us.gba", 0xC36A, 0x2
+
+	thumb_func_start Sprite_AdvanceFrameClampRange
+Sprite_AdvanceFrameClampRange:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	adds r4, r0, #0
+	adds r6, r1, #0
+	mov ip, r2
+	ldrh r5, [r4, #0x16]
+	lsls r0, r5, #0x10
+	asrs r0, r0, #0x18
+	mov r8, r0
+	ldr r2, [r4]
+	ldrb r1, [r4, #0x1d]
+	lsls r1, r1, #2
+	adds r0, r2, #0
+	adds r0, #8
+	adds r0, r0, r1
+	ldr r0, [r0]
+	adds r2, r2, r0
+	ldrb r0, [r2]
+	adds r3, #1
+	movs r7, #0
+	cmp r0, #0
+	ble _0800C3C4
+	adds r0, r5, r6
+	strh r0, [r4, #0x16]
+	cmp r6, #0
+	blt _0800C3B4
+	movs r0, #0x16
+	ldrsh r1, [r4, r0]
+	lsls r0, r3, #8
+	cmp r1, r0
+	blt _0800C3C4
+	subs r0, r3, #1
+	lsls r0, r0, #8
+	strh r0, [r4, #0x16]
+	b _0800C3C2
+_0800C3B4:
+	movs r1, #0x16
+	ldrsh r0, [r4, r1]
+	mov r1, ip
+	lsls r2, r1, #8
+	cmp r0, r2
+	bge _0800C3C4
+	strh r2, [r4, #0x16]
+_0800C3C2:
+	movs r7, #1
+_0800C3C4:
+	ldrh r0, [r4, #0x16]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x18
+	cmp r8, r0
+	beq _0800C3DE
+	ldr r0, [r4, #0xc]
+	movs r1, #0x80
+	lsls r1, r1, #7
+	orrs r0, r1
+	movs r1, #0x80
+	lsls r1, r1, #8
+	orrs r0, r1
+	str r0, [r4, #0xc]
+_0800C3DE:
+	adds r0, r7, #0
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0xC3EA, 0x2
 
 	thumb_func_start Sprite_AdvanceFrameLooped
 Sprite_AdvanceFrameLooped:
@@ -24192,7 +26488,85 @@ _0800C460:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0xC466, 0x8E
+	.incbin "baserom_us.gba", 0xC466, 0x2
+
+	thumb_func_start Sprite_AdvanceFrameLoopRange
+Sprite_AdvanceFrameLoopRange:
+	push {r4, r5, r6, r7, lr}
+	adds r4, r0, #0
+	adds r7, r1, #0
+	adds r5, r2, #0
+	ldrh r6, [r4, #0x16]
+	lsls r0, r6, #0x10
+	asrs r0, r0, #0x18
+	mov ip, r0
+	ldr r2, [r4]
+	ldrb r1, [r4, #0x1d]
+	lsls r1, r1, #2
+	adds r0, r2, #0
+	adds r0, #8
+	adds r0, r0, r1
+	ldr r0, [r0]
+	adds r2, r2, r0
+	ldrb r0, [r2]
+	cmp r0, #0
+	ble _0800C4D2
+	adds r1, r6, r7
+	strh r1, [r4, #0x16]
+	cmp r7, #0
+	blt _0800C4B4
+	lsls r0, r1, #0x10
+	asrs r0, r0, #0x18
+	cmp r0, r3
+	ble _0800C4D2
+	subs r0, r3, r5
+	adds r0, #1
+	lsls r2, r0, #8
+_0800C4A4:
+	ldrh r0, [r4, #0x16]
+	subs r0, r0, r2
+	strh r0, [r4, #0x16]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x18
+	cmp r0, r3
+	bgt _0800C4A4
+	b _0800C4D2
+_0800C4B4:
+	lsls r0, r1, #0x10
+	asrs r0, r0, #0x18
+	cmp r0, r5
+	ble _0800C4D2
+	subs r0, r3, r5
+	adds r0, #1
+	lsls r3, r0, #8
+	adds r2, r1, #0
+_0800C4C4:
+	adds r1, r2, r3
+	adds r2, r1, #0
+	lsls r0, r1, #0x10
+	asrs r0, r0, #0x18
+	cmp r0, r5
+	bgt _0800C4C4
+	strh r1, [r4, #0x16]
+_0800C4D2:
+	ldrh r0, [r4, #0x16]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x18
+	cmp ip, r0
+	beq _0800C4EC
+	ldr r0, [r4, #0xc]
+	movs r1, #0x80
+	lsls r1, r1, #7
+	orrs r0, r1
+	movs r1, #0x80
+	lsls r1, r1, #8
+	orrs r0, r1
+	str r0, [r4, #0xc]
+_0800C4EC:
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0xC4F2, 0x2
 
 	thumb_func_start Sprite_AdvanceFramePingPong
 Sprite_AdvanceFramePingPong:
@@ -24263,7 +26637,86 @@ _0800C56A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0xC570, 0x90
+
+	thumb_func_start Sprite_AdvanceFramePingPongRange
+Sprite_AdvanceFramePingPongRange:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	adds r4, r0, #0
+	adds r5, r1, #0
+	mov ip, r2
+	ldrh r7, [r4, #0x16]
+	lsls r0, r7, #0x10
+	asrs r0, r0, #0x18
+	mov r8, r0
+	ldr r2, [r4]
+	ldrb r1, [r4, #0x1d]
+	lsls r1, r1, #2
+	adds r0, r2, #0
+	adds r0, #8
+	adds r0, r0, r1
+	ldr r0, [r0]
+	adds r2, r2, r0
+	ldrb r1, [r2]
+	ldr r2, [r4, #0xc]
+	movs r6, #0x80
+	lsls r6, r6, #1
+	adds r0, r2, #0
+	ands r0, r6
+	cmp r0, #0
+	beq _0800C5A6
+	rsbs r5, r5, #0
+_0800C5A6:
+	adds r3, #1
+	cmp r1, #0
+	ble _0800C5DC
+	adds r0, r7, r5
+	strh r0, [r4, #0x16]
+	cmp r5, #0
+	blt _0800C5C2
+	movs r0, #0x16
+	ldrsh r1, [r4, r0]
+	lsls r0, r3, #8
+	cmp r1, r0
+	blt _0800C5DC
+	subs r0, r3, #1
+	b _0800C5D2
+_0800C5C2:
+	movs r3, #0x16
+	ldrsh r1, [r4, r3]
+	mov r3, ip
+	lsls r0, r3, #8
+	cmp r1, r0
+	bge _0800C5DC
+	mov r0, ip
+	adds r0, #1
+_0800C5D2:
+	lsls r0, r0, #8
+	subs r0, r0, r5
+	strh r0, [r4, #0x16]
+	eors r2, r6
+	str r2, [r4, #0xc]
+_0800C5DC:
+	ldrh r0, [r4, #0x16]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x18
+	cmp r8, r0
+	beq _0800C5F6
+	ldr r0, [r4, #0xc]
+	movs r1, #0x80
+	lsls r1, r1, #7
+	orrs r0, r1
+	movs r1, #0x80
+	lsls r1, r1, #8
+	orrs r0, r1
+	str r0, [r4, #0xc]
+_0800C5F6:
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
 
 	thumb_func_start Oam_AddEntry
 Oam_AddEntry:
@@ -24395,7 +26848,91 @@ _0800C6E4:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0xC6EC, 0x88
+
+	thumb_func_start Sprite_GetAnim
+Sprite_GetAnim:
+	ldr r2, [r0]
+	ldrb r1, [r0, #0x1d]
+	lsls r1, r1, #2
+	adds r0, r2, #0
+	adds r0, #8
+	adds r0, r0, r1
+	ldr r0, [r0]
+	adds r2, r2, r0
+	adds r0, r2, #0
+	bx lr
+
+	thumb_func_start AnimBank_GetAnimDup
+AnimBank_GetAnimDup:
+	ldr r0, [r0]
+	lsls r1, r1, #2
+	adds r2, r0, #0
+	adds r2, #8
+	adds r2, r2, r1
+	ldr r1, [r2]
+	adds r0, r0, r1
+	bx lr
+
+	thumb_func_start Sprite_GetFrameRecord
+Sprite_GetFrameRecord:
+	ldrh r0, [r0, #0x16]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x18
+	lsls r0, r0, #3
+	adds r0, #4
+	adds r1, r1, r0
+	adds r0, r1, #0
+	bx lr
+
+	thumb_func_start Oam_AddEntryWords
+Oam_AddEntryWords:
+	ldr r3, _0800C730 @ =0x030002FC
+	ldr r2, [r3]
+	str r0, [r2]
+	strh r1, [r2, #4]
+	ldr r0, [r3]
+	adds r0, #8
+	str r0, [r3]
+	bx lr
+_0800C730:
+	.word 0x030002FC
+
+	thumb_func_start Sprite_GetScreenPos
+Sprite_GetScreenPos:
+	push {r4, r5, lr}
+	adds r3, r0, #0
+	adds r4, r1, #0
+	adds r5, r2, #0
+	ldr r0, [r3, #0xc]
+	movs r1, #0x80
+	ands r0, r1
+	cmp r0, #0
+	beq _0800C764
+	ldr r0, [r3, #4]
+	asrs r0, r0, #8
+	ldr r2, _0800C760 @ =gBackground
+	ldr r1, [r2]
+	ldr r1, [r1, #0x58]
+	subs r0, r0, r1
+	str r0, [r4]
+	ldr r0, [r3, #8]
+	asrs r0, r0, #8
+	ldr r1, [r2]
+	ldr r1, [r1, #0x5c]
+	subs r0, r0, r1
+	b _0800C76A
+_0800C760:
+	.word gBackground
+_0800C764:
+	ldr r0, [r3, #4]
+	str r0, [r4]
+	ldr r0, [r3, #8]
+_0800C76A:
+	str r0, [r5]
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0xC772, 0x2
 
 	thumb_func_start Anim_CreateSingleFrame
 Anim_CreateSingleFrame:
@@ -24891,7 +27428,32 @@ _0800CAD4:
 	str r0, [r1, #0x34]
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0xCADE, 0x26
+	.incbin "baserom_us.gba", 0xCADE, 0x2
+
+	thumb_func_start AnimChannelList_Init
+AnimChannelList_Init:
+	movs r1, #0
+	str r1, [r0]
+	bx lr
+	.incbin "baserom_us.gba", 0xCAE6, 0x2
+
+	thumb_func_start AnimChannelList_RemoveAll
+AnimChannelList_RemoveAll:
+	push {r4, lr}
+	adds r4, r0, #0
+	b _0800CAF6
+_0800CAEE:
+	ldr r1, [r4]
+	adds r0, r4, #0
+	bl AnimChannel_Remove
+_0800CAF6:
+	ldr r0, [r4]
+	cmp r0, #0
+	bne _0800CAEE
+	pop {r4}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0xCB02, 0x2
 
 	thumb_func_start AnimChannel_Draw
 AnimChannel_Draw:
@@ -25113,7 +27675,67 @@ _0800CC92:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0xCC9A, 0x6E
+	.incbin "baserom_us.gba", 0xCC9A, 0x2
+
+	thumb_func_start AnimChannel_AdvanceClampRange
+AnimChannel_AdvanceClampRange:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	adds r4, r0, #0
+	adds r5, r1, #0
+	adds r7, r2, #0
+	adds r6, r3, #0
+	ldrh r0, [r4, #0x10]
+	muls r0, r5, r0
+	asrs r5, r0, #8
+	movs r1, #6
+	ldrsh r0, [r4, r1]
+	mov r8, r0
+	movs r0, #0xff
+	strb r0, [r4, #2]
+	adds r0, r4, #0
+	bl AnimChannel_GetFrameCount
+	adds r6, #1
+	movs r3, #0
+	ldrh r0, [r4, #6]
+	adds r2, r0, r5
+	strh r2, [r4, #6]
+	cmp r5, #0
+	blt _0800CCDA
+	movs r0, #6
+	ldrsh r1, [r4, r0]
+	lsls r0, r6, #8
+	cmp r1, r0
+	blt _0800CCEA
+	b _0800CCE4
+_0800CCDA:
+	movs r0, #6
+	ldrsh r1, [r4, r0]
+	lsls r0, r7, #8
+	cmp r1, r0
+	bge _0800CCEA
+_0800CCE4:
+	movs r3, #1
+	subs r0, r2, r5
+	strh r0, [r4, #6]
+_0800CCEA:
+	ldrh r0, [r4, #6]
+	lsls r0, r0, #0x10
+	asrs r1, r0, #0x18
+	mov r2, r8
+	asrs r0, r2, #8
+	cmp r1, r0
+	beq _0800CCFA
+	strb r1, [r4, #2]
+_0800CCFA:
+	adds r0, r3, #0
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0xCD06, 0x2
 
 	thumb_func_start AnimChannel_AdvanceLooped
 AnimChannel_AdvanceLooped:
@@ -25175,7 +27797,81 @@ _0800CD6E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0xCD74, 0x88
+
+	thumb_func_start AnimChannel_AdvanceLoopRange
+AnimChannel_AdvanceLoopRange:
+	push {r4, r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	adds r4, r0, #0
+	adds r5, r1, #0
+	adds r7, r2, #0
+	adds r6, r3, #0
+	ldrh r0, [r4, #0x10]
+	muls r0, r5, r0
+	asrs r5, r0, #8
+	movs r1, #6
+	ldrsh r0, [r4, r1]
+	mov r8, r0
+	movs r0, #0xff
+	strb r0, [r4, #2]
+	adds r0, r4, #0
+	bl AnimChannel_GetFrameCount
+	ldrh r0, [r4, #6]
+	adds r1, r0, r5
+	strh r1, [r4, #6]
+	cmp r5, #0
+	blt _0800CDC4
+	lsls r0, r1, #0x10
+	asrs r0, r0, #0x18
+	mov r2, r8
+	asrs r5, r2, #8
+	cmp r0, r6
+	ble _0800CDE6
+	subs r0, r6, r7
+	adds r0, #1
+	lsls r2, r0, #8
+_0800CDB4:
+	ldrh r0, [r4, #6]
+	subs r0, r0, r2
+	strh r0, [r4, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x18
+	cmp r0, r6
+	bgt _0800CDB4
+	b _0800CDE6
+_0800CDC4:
+	lsls r0, r1, #0x10
+	asrs r0, r0, #0x18
+	mov r2, r8
+	asrs r5, r2, #8
+	cmp r0, r7
+	ble _0800CDE6
+	subs r0, r6, r7
+	adds r0, #1
+	lsls r3, r0, #8
+	adds r2, r1, #0
+_0800CDD8:
+	adds r1, r2, r3
+	adds r2, r1, #0
+	lsls r0, r1, #0x10
+	asrs r0, r0, #0x18
+	cmp r0, r7
+	bgt _0800CDD8
+	strh r1, [r4, #6]
+_0800CDE6:
+	ldrh r0, [r4, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x18
+	cmp r0, r5
+	beq _0800CDF2
+	strb r0, [r4, #2]
+_0800CDF2:
+	pop {r3}
+	mov r8, r3
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
 
 	thumb_func_start AnimChannel_AdvancePingPong
 AnimChannel_AdvancePingPong:
@@ -26303,7 +28999,23 @@ _0800D5DC:
 	.word gBackground
 _0800D5E0:
 	.word 0x0300067C
-	.incbin "baserom_us.gba", 0xD5E4, 0x20
+
+	thumb_func_start TextLayer_Shutdown
+TextLayer_Shutdown:
+	push {r4, lr}
+	ldr r4, _0800D600 @ =0x03001010
+	ldr r0, [r4]
+	ldrb r0, [r0]
+	bl DispCnt_DisableBg
+	ldr r0, [r4]
+	bl Free
+	movs r0, #0
+	str r0, [r4]
+	pop {r4}
+	pop {r0}
+	bx r0
+_0800D600:
+	.word 0x03001010
 
 	thumb_func_start TextLayer_SetupRegs
 TextLayer_SetupRegs:
@@ -26398,7 +29110,60 @@ _0800D68A:
 	bx r0
 _0800D6B0:
 	.word 0x0400001C
-	.incbin "baserom_us.gba", 0xD6B4, 0x58
+
+	thumb_func_start DispCnt_DisableBg
+DispCnt_DisableBg:
+	push {lr}
+	cmp r0, #1
+	beq _0800D6DA
+	cmp r0, #1
+	bgt _0800D6C4
+	cmp r0, #0
+	beq _0800D6CE
+	b _0800D708
+_0800D6C4:
+	cmp r0, #2
+	beq _0800D6E6
+	cmp r0, #3
+	beq _0800D6F2
+	b _0800D708
+_0800D6CE:
+	movs r1, #0x80
+	lsls r1, r1, #0x13
+	ldrh r0, [r1]
+	movs r3, #0x80
+	lsls r3, r3, #1
+	b _0800D6FC
+_0800D6DA:
+	movs r1, #0x80
+	lsls r1, r1, #0x13
+	ldrh r0, [r1]
+	movs r3, #0x80
+	lsls r3, r3, #2
+	b _0800D6FC
+_0800D6E6:
+	movs r1, #0x80
+	lsls r1, r1, #0x13
+	ldrh r0, [r1]
+	movs r3, #0x80
+	lsls r3, r3, #3
+	b _0800D6FC
+_0800D6F2:
+	movs r1, #0x80
+	lsls r1, r1, #0x13
+	ldrh r0, [r1]
+	movs r3, #0x80
+	lsls r3, r3, #4
+_0800D6FC:
+	adds r2, r3, #0
+	orrs r0, r2
+	strh r0, [r1]
+	ldrh r0, [r1]
+	eors r0, r2
+	strh r0, [r1]
+_0800D708:
+	pop {r0}
+	bx r0
 
 	thumb_func_start Clamp
 Clamp:
@@ -26906,7 +29671,70 @@ _0800DAE0:
 	.word 0x03001010
 _0800DAE4:
 	.word gBackground
-	.incbin "baserom_us.gba", 0xDAE8, 0x7C
+
+	thumb_func_start Text_CenterInRect
+Text_CenterInRect:
+	push {r4, r5, r6, lr}
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6}
+	sub sp, #4
+	adds r6, r2, #0
+	adds r2, r3, #0
+	ldr r4, [sp, #0x1c]
+	ldr r5, [sp, #0x20]
+	ldr r3, [sp, #0x24]
+	mov r8, r3
+	ldr r3, [sp, #0x28]
+	mov sb, r3
+	subs r4, r4, r6
+	subs r5, r5, r2
+	str r2, [sp]
+	bl MeasureText
+	ldr r0, _0800DB5C @ =0x03001014
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	subs r4, r4, r0
+	lsrs r0, r4, #0x1f
+	adds r4, r4, r0
+	asrs r4, r4, #1
+	adds r4, #8
+	adds r6, r6, r4
+	mov r3, r8
+	str r6, [r3]
+	ldr r0, _0800DB60 @ =0x03001008
+	movs r1, #0
+	ldrsh r0, [r0, r1]
+	subs r5, r5, r0
+	lsrs r0, r5, #0x1f
+	adds r5, r5, r0
+	asrs r5, r5, #1
+	ldr r2, [sp]
+	adds r2, r2, r5
+	mov r3, sb
+	str r2, [r3]
+	mov r1, r8
+	ldr r0, [r1]
+	movs r1, #8
+	rsbs r1, r1, #0
+	ands r0, r1
+	mov r2, r8
+	str r0, [r2]
+	ldr r0, [r3]
+	ands r0, r1
+	str r0, [r3]
+	add sp, #4
+	pop {r3, r4}
+	mov r8, r3
+	mov sb, r4
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0xDB5A, 0x2
+_0800DB5C:
+	.word 0x03001014
+_0800DB60:
+	.word 0x03001008
 
 	thumb_func_start TextFrame_Create
 TextFrame_Create:
@@ -27921,7 +30749,28 @@ _0800E2F0:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0xE2F8, 0x20
+
+	thumb_func_start TextBox_SkipPage
+TextBox_SkipPage:
+	push {lr}
+	adds r2, r0, #0
+	ldr r1, [r2, #0x28]
+	b _0800E308
+_0800E300:
+	adds r1, #1
+	ldr r0, [r2, #0x28]
+	adds r0, #1
+	str r0, [r2, #0x28]
+_0800E308:
+	ldrb r0, [r1]
+	cmp r0, #0
+	beq _0800E312
+	cmp r0, #0xc
+	bne _0800E300
+_0800E312:
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0xE316, 0x2
 
 	thumb_func_start TextBox_NextPage
 TextBox_NextPage:
@@ -28443,7 +31292,366 @@ _0800E6F2:
 	.incbin "baserom_us.gba", 0xE6FA, 0x2
 _0800E6FC:
 	.word 0x04000052
-	.incbin "baserom_us.gba", 0xE700, 0x2A0
+
+	thumb_func_start DialogRect_CreateFromId
+DialogRect_CreateFromId:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	mov sl, r0
+	mov r8, r1
+	mov sb, r2
+	adds r6, r3, #0
+	ldr r4, [sp, #0x24]
+	movs r0, #0x34
+	movs r1, #8
+	bl AllocA
+	adds r7, r0, #0
+	movs r5, #0
+	strh r4, [r7, #4]
+	mov r0, r8
+	str r0, [r7, #0x10]
+	str r6, [r7, #0x18]
+	mov r0, sb
+	str r0, [r7, #0x14]
+	ldr r0, [sp, #0x20]
+	str r0, [r7, #0x1c]
+	mov r0, sl
+	movs r1, #0
+	movs r2, #0
+	adds r3, r4, #0
+	bl TextBox_CreateFromId
+	str r0, [r7, #0x20]
+	movs r0, #1
+	rsbs r0, r0, #0
+	str r0, [r7]
+	str r5, [r7, #8]
+	str r5, [r7, #0xc]
+	str r0, [r7, #0x2c]
+	ldr r0, [sp, #0x28]
+	cmp r0, #0
+	bne _0800E770
+	str r0, [r7, #0x30]
+	ldr r0, [r7, #0x10]
+	ldr r1, [r7, #0x18]
+	ldr r2, [r7, #0x14]
+	ldr r3, [r7, #0x1c]
+	bl TextFrame_Create
+	str r0, [r7, #0x24]
+	movs r1, #0x80
+	lsls r1, r1, #5
+	strh r1, [r7, #0x28]
+	ldr r0, _0800E76C @ =0x04000052
+	strh r1, [r0]
+	b _0800E778
+_0800E76C:
+	.word 0x04000052
+_0800E770:
+	ldr r0, [sp, #0x28]
+	str r0, [r7, #0x24]
+	movs r0, #1
+	str r0, [r7, #0x30]
+_0800E778:
+	adds r0, r7, #0
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
+
+	thumb_func_start DialogRect_Create
+DialogRect_Create:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	mov sb, r0
+	mov sl, r1
+	adds r6, r2, #0
+	mov r8, r3
+	ldr r5, [sp, #0x20]
+	ldr r7, [sp, #0x24]
+	movs r0, #0x34
+	movs r1, #0xc
+	bl AllocA
+	adds r4, r0, #0
+	str r6, [r4, #0x10]
+	str r5, [r4, #0x18]
+	mov r0, r8
+	str r0, [r4, #0x14]
+	str r7, [r4, #0x1c]
+	mov r0, sb
+	mov r1, sl
+	movs r2, #0
+	movs r3, #0
+	bl TextBox_Create
+	str r0, [r4, #0x20]
+	movs r1, #1
+	rsbs r1, r1, #0
+	str r1, [r4]
+	movs r0, #0
+	str r0, [r4, #8]
+	str r0, [r4, #0xc]
+	str r0, [r4, #0x30]
+	str r1, [r4, #0x2c]
+	ldr r0, [r4, #0x10]
+	ldr r1, [r4, #0x18]
+	ldr r2, [r4, #0x14]
+	ldr r3, [r4, #0x1c]
+	bl TextFrame_Create
+	str r0, [r4, #0x24]
+	movs r1, #0x80
+	lsls r1, r1, #5
+	strh r1, [r4, #0x28]
+	ldr r0, _0800E7F8 @ =0x04000052
+	strh r1, [r0]
+	adds r0, r4, #0
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
+_0800E7F8:
+	.word 0x04000052
+
+	thumb_func_start DialogRect_Update
+DialogRect_Update:
+	push {r4, r5, lr}
+	sub sp, #0x18
+	adds r5, r0, #0
+	adds r2, r5, #0
+	adds r2, #0x2a
+	movs r4, #0
+	strb r4, [r2]
+	ldr r1, [r5, #0x2c]
+	ldr r0, [r5, #0x30]
+	cmp r1, r0
+	beq _0800E81A
+	movs r0, #1
+	strb r0, [r2]
+	ldr r0, [r5, #0x30]
+	str r0, [r5, #0x2c]
+_0800E81A:
+	ldr r0, [r5, #0x30]
+	cmp r0, #1
+	beq _0800E87C
+	cmp r0, #1
+	blo _0800E82A
+	cmp r0, #2
+	beq _0800E8FC
+	b _0800E938
+_0800E82A:
+	ldrb r0, [r2]
+	cmp r0, #0
+	beq _0800E858
+	ldr r1, [r5, #0x20]
+	ldr r0, [r1, #0x28]
+	ldr r1, [r1, #0x20]
+	ldr r2, [r5, #0x10]
+	ldr r3, [r5, #0x18]
+	ldr r4, [r5, #0x14]
+	str r4, [sp]
+	ldr r4, [r5, #0x1c]
+	str r4, [sp, #4]
+	add r4, sp, #0x10
+	str r4, [sp, #8]
+	add r4, sp, #0x14
+	str r4, [sp, #0xc]
+	bl Text_CenterInRect
+	ldr r1, [r5, #0x20]
+	ldr r0, [sp, #0x10]
+	str r0, [r1, #8]
+	ldr r0, [sp, #0x14]
+	str r0, [r1, #0xc]
+_0800E858:
+	ldr r0, _0800E874 @ =gFrameCount
+	ldr r0, [r0]
+	movs r2, #1
+	ands r0, r2
+	cmp r0, #0
+	beq _0800E938
+	ldrh r1, [r5, #0x28]
+	movs r0, #0x1f
+	ands r1, r0
+	cmp r1, #8
+	bne _0800E878
+	str r2, [r5, #0x30]
+	b _0800E938
+	.incbin "baserom_us.gba", 0xE872, 0x2
+_0800E874:
+	.word gFrameCount
+_0800E878:
+	adds r1, #1
+	b _0800E92A
+_0800E87C:
+	ldr r0, [r5, #0x20]
+	ldr r1, _0800E894 @ =gKeysNew
+	ldrh r1, [r1]
+	movs r2, #1
+	bl TextBox_Update
+	cmp r0, #0
+	beq _0800E898
+	movs r0, #2
+	str r0, [r5, #0x30]
+	str r4, [r5, #0x20]
+	b _0800E8C6
+_0800E894:
+	.word gKeysNew
+_0800E898:
+	ldr r1, [r5, #0x20]
+	ldr r0, [r1, #0x2c]
+	cmp r0, #0
+	bne _0800E8C6
+	ldr r0, [r1, #0x28]
+	ldr r1, [r1, #0x20]
+	ldr r2, [r5, #0x10]
+	ldr r3, [r5, #0x18]
+	ldr r4, [r5, #0x14]
+	str r4, [sp]
+	ldr r4, [r5, #0x1c]
+	str r4, [sp, #4]
+	add r4, sp, #0x10
+	str r4, [sp, #8]
+	add r4, sp, #0x14
+	str r4, [sp, #0xc]
+	bl Text_CenterInRect
+	ldr r1, [r5, #0x20]
+	ldr r0, [sp, #0x10]
+	str r0, [r1, #8]
+	ldr r0, [sp, #0x14]
+	str r0, [r1, #0xc]
+_0800E8C6:
+	ldr r0, _0800E8F8 @ =gKeysNew
+	ldrh r1, [r0]
+	movs r0, #8
+	ands r0, r1
+	cmp r0, #0
+	beq _0800E938
+	ldr r0, [r5, #0x20]
+	cmp r0, #0
+	beq _0800E8F2
+	ldr r0, [r0, #0x2c]
+	cmp r0, #0
+	beq _0800E8E8
+	bl Sprite_Destroy
+	ldr r1, [r5, #0x20]
+	movs r0, #0
+	str r0, [r1, #0x2c]
+_0800E8E8:
+	ldr r0, [r5, #0x20]
+	bl TextBox_Destroy
+	movs r0, #0
+	str r0, [r5, #0x20]
+_0800E8F2:
+	movs r0, #2
+	str r0, [r5, #0x30]
+	b _0800E938
+_0800E8F8:
+	.word gKeysNew
+_0800E8FC:
+	ldr r0, _0800E924 @ =gFrameCount
+	ldr r0, [r0]
+	movs r1, #1
+	ands r0, r1
+	cmp r0, #0
+	beq _0800E938
+	ldrh r1, [r5, #0x28]
+	movs r0, #0x1f
+	ands r1, r0
+	cmp r1, #0
+	bne _0800E928
+	ldr r0, [r5, #0x24]
+	bl TextFrame_Destroy
+	adds r0, r5, #0
+	bl Free
+	movs r0, #1
+	b _0800E93A
+	.incbin "baserom_us.gba", 0xE922, 0x2
+_0800E924:
+	.word gFrameCount
+_0800E928:
+	subs r1, #1
+_0800E92A:
+	movs r0, #0x10
+	subs r0, r0, r1
+	lsls r0, r0, #8
+	orrs r0, r1
+	strh r0, [r5, #0x28]
+	ldr r1, _0800E944 @ =0x04000052
+	strh r0, [r1]
+_0800E938:
+	movs r0, #0
+_0800E93A:
+	add sp, #0x18
+	pop {r4, r5}
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0xE942, 0x2
+_0800E944:
+	.word 0x04000052
+
+	thumb_func_start Text_GetLengthById
+Text_GetLengthById:
+	push {lr}
+	movs r1, #0
+	bl GetText
+	adds r1, r0, #0
+	movs r2, #0
+	b _0800E958
+_0800E956:
+	adds r2, #1
+_0800E958:
+	ldrb r0, [r1]
+	adds r1, #1
+	cmp r0, #0
+	bne _0800E956
+	adds r0, r2, #0
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0xE966, 0x2
+
+	thumb_func_start Text_GetLineLengthById
+Text_GetLineLengthById:
+	push {r4, lr}
+	adds r4, r1, #0
+	movs r1, #0
+	bl GetText
+	adds r2, r0, #0
+	cmp r4, #0
+	beq _0800E986
+_0800E978:
+	ldrb r0, [r2]
+	cmp r0, #0xa
+	bne _0800E980
+	subs r4, #1
+_0800E980:
+	adds r2, #1
+	cmp r4, #0
+	bne _0800E978
+_0800E986:
+	movs r0, #0
+	b _0800E98E
+_0800E98A:
+	adds r0, #1
+	adds r2, #1
+_0800E98E:
+	ldrb r1, [r2]
+	cmp r1, #0
+	beq _0800E998
+	cmp r1, #0xa
+	bne _0800E98A
+_0800E998:
+	pop {r4}
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0xE99E, 0x2
 
 	thumb_func_start StrReplace
 StrReplace:
@@ -29539,7 +32747,16 @@ _0800F194:
 	.word 0x03001014
 _0800F198:
 	.word 0x03001008
-	.incbin "baserom_us.gba", 0xF19C, 0x10
+
+	thumb_func_start Text_MeasureRecord
+Text_MeasureRecord:
+	push {lr}
+	adds r2, r1, #0
+	ldm r0!, {r1}
+	orrs r1, r2
+	bl MeasureText
+	pop {r0}
+	bx r0
 
 	thumb_func_start TextSprite_PickSize
 TextSprite_PickSize:
@@ -30281,7 +33498,231 @@ _0800F6FC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0xF71A, 0x1C6
+	.incbin "baserom_us.gba", 0xF71A, 0x2
+
+	thumb_func_start TextSprite_CreateChar
+TextSprite_CreateChar:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	sub sp, #8
+	mov sb, r2
+	lsls r0, r0, #0x18
+	lsrs r0, r0, #0x18
+	str r0, [sp, #4]
+	adds r0, r1, #0
+	bl GetFont
+	adds r5, r0, #0
+	movs r0, #1
+	movs r1, #8
+	bl Anim_CreateSingleFrame
+	adds r6, r0, #0
+	mov r0, sb
+	cmp r0, #0
+	beq _0800F756
+	movs r1, #0
+	ldrsh r0, [r5, r1]
+	lsls r0, r0, #1
+	movs r2, #4
+	ldrsh r1, [r5, r2]
+	lsls r1, r1, #1
+	b _0800F75E
+_0800F756:
+	movs r3, #0
+	ldrsh r0, [r5, r3]
+	movs r2, #4
+	ldrsh r1, [r5, r2]
+_0800F75E:
+	bl MulDiv64
+	lsls r0, r0, #0x10
+	lsrs r1, r0, #0x10
+	ldrh r0, [r5, #0x12]
+	strh r0, [r6]
+	lsls r0, r1, #0x10
+	movs r3, #0x80
+	lsls r3, r3, #9
+	adds r0, r0, r3
+	lsrs r0, r0, #0x11
+	strh r0, [r6, #4]
+	adds r0, r6, #0
+	movs r1, #0
+	bl AnimBank_GetAnim
+	adds r4, r0, #0
+	movs r1, #0
+	bl Anim_GetFrameRecord
+	adds r1, r0, #0
+	adds r0, r4, #0
+	bl AnimFrame_GetPieces
+	mov sl, r0
+	adds r0, r6, #0
+	bl Sprite_CreateCustom
+	mov r8, r0
+	ldr r0, [r0, #0xc]
+	movs r1, #0x80
+	lsls r1, r1, #3
+	orrs r0, r1
+	mov r1, r8
+	str r0, [r1, #0xc]
+	mov r0, r8
+	movs r1, #4
+	movs r2, #0
+	bl Sprite_SetOrder
+	mov r2, r8
+	movs r3, #0x14
+	ldrsh r0, [r2, r3]
+	lsls r0, r0, #6
+	ldr r1, _0800F810 @ =0x06010000
+	adds r7, r0, r1
+	ldrh r2, [r6, #4]
+	lsls r2, r2, #6
+	movs r0, #0
+	adds r1, r7, #0
+	bl MemFill32
+	movs r2, #0x10
+	ldrsh r1, [r5, r2]
+	movs r0, #4
+	bl GetResource
+	adds r6, r0, #0
+	ldr r3, [sp, #4]
+	lsls r0, r3, #2
+	subs r0, #0x80
+	ldr r1, [r5, #0x14]
+	adds r4, r1, r0
+	mov r0, sb
+	cmp r0, #0
+	beq _0800F814
+	movs r1, #2
+	ldrsb r1, [r4, r1]
+	rsbs r1, r1, #0
+	asrs r1, r1, #1
+	movs r3, #2
+	ldrsh r2, [r5, r3]
+	rsbs r2, r2, #0
+	asrs r2, r2, #1
+	movs r0, #0
+	ldrsh r3, [r5, r0]
+	lsls r3, r3, #0x11
+	asrs r3, r3, #0x10
+	mov ip, r3
+	movs r3, #4
+	ldrsh r0, [r5, r3]
+	lsls r0, r0, #0x11
+	asrs r0, r0, #0x10
+	str r0, [sp]
+	mov r0, sl
+	mov r3, ip
+	bl AnimPiece_Set
+	b _0800F838
+_0800F810:
+	.word 0x06010000
+_0800F814:
+	movs r1, #2
+	ldrsb r1, [r4, r1]
+	rsbs r1, r1, #0
+	asrs r1, r1, #1
+	movs r0, #2
+	ldrsh r2, [r5, r0]
+	rsbs r2, r2, #0
+	asrs r2, r2, #1
+	movs r0, #0
+	ldrsh r3, [r5, r0]
+	mov ip, r3
+	movs r3, #4
+	ldrsh r0, [r5, r3]
+	str r0, [sp]
+	mov r0, sl
+	mov r3, ip
+	bl AnimPiece_Set
+_0800F838:
+	movs r0, #0
+	ldrsh r1, [r4, r0]
+	movs r2, #4
+	ldrsh r3, [r5, r2]
+	movs r0, #0
+	ldrsh r2, [r5, r0]
+	adds r0, r2, #0
+	cmp r2, #0
+	bge _0800F84C
+	adds r0, r2, #7
+_0800F84C:
+	asrs r0, r0, #3
+	muls r0, r3, r0
+	muls r0, r1, r0
+	lsls r0, r0, #2
+	adds r0, #4
+	adds r6, r6, r0
+	mov r1, sb
+	cmp r1, #0
+	beq _0800F8B0
+	adds r0, r3, #0
+	muls r0, r2, r0
+	cmp r0, #0
+	bge _0800F868
+	adds r0, #0xf
+_0800F868:
+	asrs r2, r0, #4
+	ldr r3, _0800F8AC @ =0x001FFFFF
+	mov sl, r3
+	ands r2, r3
+	movs r0, #0x80
+	lsls r0, r0, #0x13
+	mov sb, r0
+	orrs r2, r0
+	adds r0, r6, #0
+	adds r1, r7, #0
+	bl Bios_CpuSet
+	adds r3, r6, #0
+	adds r3, #0x40
+	adds r4, r7, #0
+	adds r4, #0x80
+	movs r2, #4
+	ldrsh r1, [r5, r2]
+	movs r2, #0
+	ldrsh r0, [r5, r2]
+	muls r0, r1, r0
+	cmp r0, #0
+	bge _0800F898
+	adds r0, #0xf
+_0800F898:
+	asrs r2, r0, #4
+	mov r0, sl
+	ands r2, r0
+	mov r1, sb
+	orrs r2, r1
+	adds r0, r3, #0
+	adds r1, r4, #0
+	bl Bios_CpuSet
+	b _0800F8CC
+_0800F8AC:
+	.word 0x001FFFFF
+_0800F8B0:
+	adds r0, r3, #0
+	muls r0, r2, r0
+	cmp r0, #0
+	bge _0800F8BA
+	adds r0, #7
+_0800F8BA:
+	lsls r2, r0, #8
+	lsrs r2, r2, #0xb
+	movs r0, #0x80
+	lsls r0, r0, #0x13
+	orrs r2, r0
+	adds r0, r6, #0
+	adds r1, r7, #0
+	bl Bios_CpuSet
+_0800F8CC:
+	mov r0, r8
+	add sp, #8
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
+	.incbin "baserom_us.gba", 0xF8DE, 0x2
 
 	thumb_func_start Background_Init
 Background_Init:

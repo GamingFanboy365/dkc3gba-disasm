@@ -2720,7 +2720,7 @@ _0806155C:
 _08061560:
 	.word 0x086F4DA8
 _08061564:
-	.word sub_08061764+1
+	.word SquitterWebPlatform_StateFly+1
 _08061568:
 	.word 0x086F4E18
 _0806156C:
@@ -2870,7 +2870,7 @@ _0806167C:
 _08061680:
 	.word gPlayerData
 _08061684:
-	.word sub_08061764+1
+	.word SquitterWebPlatform_StateFly+1
 _08061688:
 	.word SquitterWebPlatform_StatePlatform+1
 _0806168C:
@@ -2995,8 +2995,8 @@ _08061760:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08061764
-sub_08061764:
+	thumb_func_start SquitterWebPlatform_StateFly
+SquitterWebPlatform_StateFly:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -4119,7 +4119,1393 @@ _08062090:
 	bx r1
 _080620A0:
 	.word 0x00000139
-	.incbin "baserom_jp.gba", 0x620A4, 0x940
+
+	thumb_func_start UnusedDixie_ValidateState
+UnusedDixie_ValidateState:
+	push {lr}
+	ldr r1, [r0, #0x5c]
+	ldr r0, _080623BC @ =0x0803C955
+	cmp r1, r0
+	bne _080620B0
+	b _08062544
+_080620B0:
+	ldr r0, _080623C0 @ =0x0803C241
+	cmp r1, r0
+	bne _080620B8
+	b _08062544
+_080620B8:
+	ldr r0, _080623C4 @ =0x0803CEC9
+	cmp r1, r0
+	bne _080620C0
+	b _08062544
+_080620C0:
+	ldr r0, _080623C8 @ =0x0803E8AD
+	cmp r1, r0
+	bne _080620C8
+	b _08062544
+_080620C8:
+	ldr r0, _080623CC @ =0x0803E525
+	cmp r1, r0
+	bne _080620D0
+	b _08062544
+_080620D0:
+	ldr r0, _080623D0 @ =0x0803D395
+	cmp r1, r0
+	bne _080620D8
+	b _08062544
+_080620D8:
+	ldr r0, _080623D4 @ =0x0803D3B9
+	cmp r1, r0
+	bne _080620E0
+	b _08062544
+_080620E0:
+	ldr r0, _080623D8 @ =0x0803D4BD
+	cmp r1, r0
+	bne _080620E8
+	b _08062544
+_080620E8:
+	ldr r0, _080623DC @ =0x0803D0B9
+	cmp r1, r0
+	bne _080620F0
+	b _08062544
+_080620F0:
+	ldr r0, _080623E0 @ =0x0803BB85
+	cmp r1, r0
+	bne _080620F8
+	b _08062544
+_080620F8:
+	ldr r0, _080623E4 @ =0x0803B7BD
+	cmp r1, r0
+	bne _08062100
+	b _08062544
+_08062100:
+	ldr r0, _080623E8 @ =0x0803B4DD
+	cmp r1, r0
+	bne _08062108
+	b _08062544
+_08062108:
+	ldr r0, _080623EC @ =0x0803B4E9
+	cmp r1, r0
+	bne _08062110
+	b _08062544
+_08062110:
+	ldr r0, _080623F0 @ =0x0803BA01
+	cmp r1, r0
+	bne _08062118
+	b _08062544
+_08062118:
+	ldr r0, _080623F4 @ =0x0803B90D
+	cmp r1, r0
+	bne _08062120
+	b _08062544
+_08062120:
+	ldr r2, _080623F8 @ =0x0803BE41
+	cmp r1, r2
+	bne _08062128
+	b _08062544
+_08062128:
+	ldr r0, _080623FC @ =0x0803BF61
+	cmp r1, r0
+	bne _08062130
+	b _08062544
+_08062130:
+	ldr r0, _08062400 @ =0x0803C1A9
+	cmp r1, r0
+	bne _08062138
+	b _08062544
+_08062138:
+	cmp r1, r2
+	bne _0806213E
+	b _08062544
+_0806213E:
+	ldr r0, _08062404 @ =0x0803C5FD
+	cmp r1, r0
+	bne _08062146
+	b _08062544
+_08062146:
+	ldr r0, _08062408 @ =0x0803E00D
+	cmp r1, r0
+	bne _0806214E
+	b _08062544
+_0806214E:
+	ldr r0, _0806240C @ =0x0803E149
+	cmp r1, r0
+	bne _08062156
+	b _08062544
+_08062156:
+	ldr r0, _08062410 @ =0x0803E479
+	cmp r1, r0
+	bne _0806215E
+	b _08062544
+_0806215E:
+	ldr r0, _08062414 @ =0x0803EF01
+	cmp r1, r0
+	bne _08062166
+	b _08062544
+_08062166:
+	ldr r0, _08062418 @ =0x0803EF75
+	cmp r1, r0
+	bne _0806216E
+	b _08062544
+_0806216E:
+	ldr r0, _0806241C @ =0x0803F91D
+	cmp r1, r0
+	bne _08062176
+	b _08062544
+_08062176:
+	ldr r0, _08062420 @ =0x08048B75
+	cmp r1, r0
+	bne _0806217E
+	b _08062544
+_0806217E:
+	ldr r0, _08062424 @ =0x0803FA91
+	cmp r1, r0
+	bne _08062186
+	b _08062544
+_08062186:
+	ldr r0, _08062428 @ =0x0803FAF1
+	cmp r1, r0
+	bne _0806218E
+	b _08062544
+_0806218E:
+	ldr r0, _0806242C @ =0x0803F1FD
+	cmp r1, r0
+	bne _08062196
+	b _08062544
+_08062196:
+	ldr r0, _08062430 @ =0x0803F455
+	cmp r1, r0
+	bne _0806219E
+	b _08062544
+_0806219E:
+	ldr r0, _08062434 @ =0x0803FD19
+	cmp r1, r0
+	bne _080621A6
+	b _08062544
+_080621A6:
+	ldr r0, _08062438 @ =0x0803F61D
+	cmp r1, r0
+	bne _080621AE
+	b _08062544
+_080621AE:
+	ldr r0, _0806243C @ =0x0803FEE9
+	cmp r1, r0
+	bne _080621B6
+	b _08062544
+_080621B6:
+	ldr r0, _08062440 @ =0x08041019
+	cmp r1, r0
+	bne _080621BE
+	b _08062544
+_080621BE:
+	ldr r0, _08062444 @ =0x08040449
+	cmp r1, r0
+	bne _080621C6
+	b _08062544
+_080621C6:
+	ldr r0, _08062448 @ =0x08041109
+	cmp r1, r0
+	bne _080621CE
+	b _08062544
+_080621CE:
+	ldr r0, _0806244C @ =0x08041635
+	cmp r1, r0
+	bne _080621D6
+	b _08062544
+_080621D6:
+	ldr r0, _08062450 @ =0x08042C85
+	cmp r1, r0
+	bne _080621DE
+	b _08062544
+_080621DE:
+	ldr r0, _08062454 @ =0x08042D11
+	cmp r1, r0
+	bne _080621E6
+	b _08062544
+_080621E6:
+	ldr r0, _08062458 @ =0x080426B1
+	cmp r1, r0
+	bne _080621EE
+	b _08062544
+_080621EE:
+	ldr r0, _0806245C @ =0x080428C5
+	cmp r1, r0
+	bne _080621F6
+	b _08062544
+_080621F6:
+	ldr r0, _08062460 @ =0x08041B29
+	cmp r1, r0
+	bne _080621FE
+	b _08062544
+_080621FE:
+	ldr r0, _08062464 @ =0x08041D11
+	cmp r1, r0
+	bne _08062206
+	b _08062544
+_08062206:
+	ldr r0, _08062468 @ =0x08042229
+	cmp r1, r0
+	bne _0806220E
+	b _08062544
+_0806220E:
+	ldr r0, _0806246C @ =0x08043029
+	cmp r1, r0
+	bne _08062216
+	b _08062544
+_08062216:
+	ldr r0, _08062470 @ =0x080431E1
+	cmp r1, r0
+	bne _0806221E
+	b _08062544
+_0806221E:
+	ldr r0, _08062474 @ =0x08043525
+	cmp r1, r0
+	bne _08062226
+	b _08062544
+_08062226:
+	ldr r0, _08062478 @ =0x0804370D
+	cmp r1, r0
+	bne _0806222E
+	b _08062544
+_0806222E:
+	ldr r0, _0806247C @ =0x08043991
+	cmp r1, r0
+	bne _08062236
+	b _08062544
+_08062236:
+	ldr r0, _08062480 @ =0x080439D9
+	cmp r1, r0
+	bne _0806223E
+	b _08062544
+_0806223E:
+	ldr r0, _08062484 @ =0x08043C11
+	cmp r1, r0
+	bne _08062246
+	b _08062544
+_08062246:
+	ldr r0, _08062488 @ =0x08043D91
+	cmp r1, r0
+	bne _0806224E
+	b _08062544
+_0806224E:
+	ldr r0, _0806248C @ =0x08043FB1
+	cmp r1, r0
+	bne _08062256
+	b _08062544
+_08062256:
+	ldr r0, _08062490 @ =0x080440BD
+	cmp r1, r0
+	bne _0806225E
+	b _08062544
+_0806225E:
+	ldr r0, _08062494 @ =0x0804421D
+	cmp r1, r0
+	bne _08062266
+	b _08062544
+_08062266:
+	ldr r0, _08062498 @ =0x08044419
+	cmp r1, r0
+	bne _0806226E
+	b _08062544
+_0806226E:
+	ldr r0, _0806249C @ =0x0804474D
+	cmp r1, r0
+	bne _08062276
+	b _08062544
+_08062276:
+	ldr r0, _080624A0 @ =0x080449C9
+	cmp r1, r0
+	bne _0806227E
+	b _08062544
+_0806227E:
+	ldr r0, _080624A4 @ =0x08044BD9
+	cmp r1, r0
+	bne _08062286
+	b _08062544
+_08062286:
+	ldr r0, _080624A8 @ =0x08044D61
+	cmp r1, r0
+	bne _0806228E
+	b _08062544
+_0806228E:
+	ldr r0, _080624AC @ =0x08044FBD
+	cmp r1, r0
+	bne _08062296
+	b _08062544
+_08062296:
+	ldr r0, _080624B0 @ =0x080457F1
+	cmp r1, r0
+	bne _0806229E
+	b _08062544
+_0806229E:
+	ldr r0, _080624B4 @ =0x08045251
+	cmp r1, r0
+	bne _080622A6
+	b _08062544
+_080622A6:
+	ldr r0, _080624B8 @ =0x08045461
+	cmp r1, r0
+	bne _080622AE
+	b _08062544
+_080622AE:
+	ldr r0, _080624BC @ =0x080459F1
+	cmp r1, r0
+	bne _080622B6
+	b _08062544
+_080622B6:
+	ldr r0, _080624C0 @ =0x08045AF1
+	cmp r1, r0
+	bne _080622BE
+	b _08062544
+_080622BE:
+	ldr r0, _080624C4 @ =0x08045F25
+	cmp r1, r0
+	bne _080622C6
+	b _08062544
+_080622C6:
+	ldr r0, _080624C8 @ =0x08046485
+	cmp r1, r0
+	bne _080622CE
+	b _08062544
+_080622CE:
+	ldr r0, _080624CC @ =0x08046571
+	cmp r1, r0
+	bne _080622D6
+	b _08062544
+_080622D6:
+	ldr r0, _080624D0 @ =0x08046B45
+	cmp r1, r0
+	bne _080622DE
+	b _08062544
+_080622DE:
+	ldr r0, _080624D4 @ =0x0804670D
+	cmp r1, r0
+	bne _080622E6
+	b _08062544
+_080622E6:
+	ldr r0, _080624D8 @ =0x08046DE9
+	cmp r1, r0
+	bne _080622EE
+	b _08062544
+_080622EE:
+	ldr r0, _080624DC @ =0x080471B1
+	cmp r1, r0
+	bne _080622F6
+	b _08062544
+_080622F6:
+	ldr r0, _080624E0 @ =0x08047359
+	cmp r1, r0
+	bne _080622FE
+	b _08062544
+_080622FE:
+	ldr r0, _080624E4 @ =0x08047165
+	cmp r1, r0
+	bne _08062306
+	b _08062544
+_08062306:
+	ldr r0, _080624E8 @ =0x08047509
+	cmp r1, r0
+	bne _0806230E
+	b _08062544
+_0806230E:
+	ldr r0, _080624EC @ =0x0803D305
+	cmp r1, r0
+	bne _08062316
+	b _08062544
+_08062316:
+	ldr r0, _080624F0 @ =0x0803D34D
+	cmp r1, r0
+	bne _0806231E
+	b _08062544
+_0806231E:
+	ldr r0, _080624F4 @ =0x08047605
+	cmp r1, r0
+	bne _08062326
+	b _08062544
+_08062326:
+	ldr r0, _080624F8 @ =0x080404B1
+	cmp r1, r0
+	bne _0806232E
+	b _08062544
+_0806232E:
+	ldr r0, _080624FC @ =0x0803EA01
+	cmp r1, r0
+	bne _08062336
+	b _08062544
+_08062336:
+	ldr r0, _08062500 @ =0x0803EB51
+	cmp r1, r0
+	bne _0806233E
+	b _08062544
+_0806233E:
+	ldr r0, _08062504 @ =0x08048C25
+	cmp r1, r0
+	bne _08062346
+	b _08062544
+_08062346:
+	ldr r0, _08062508 @ =0x0803D425
+	cmp r1, r0
+	bne _0806234E
+	b _08062544
+_0806234E:
+	ldr r0, _0806250C @ =0x08040939
+	cmp r1, r0
+	bne _08062356
+	b _08062544
+_08062356:
+	ldr r0, _08062510 @ =0x0803EFF5
+	cmp r1, r0
+	bne _0806235E
+	b _08062544
+_0806235E:
+	ldr r0, _08062514 @ =0x08047985
+	cmp r1, r0
+	bne _08062366
+	b _08062544
+_08062366:
+	ldr r0, _08062518 @ =0x08047AD9
+	cmp r1, r0
+	bne _0806236E
+	b _08062544
+_0806236E:
+	ldr r0, _0806251C @ =0x08047D11
+	cmp r1, r0
+	bne _08062376
+	b _08062544
+_08062376:
+	ldr r0, _08062520 @ =0x08048015
+	cmp r1, r0
+	bne _0806237E
+	b _08062544
+_0806237E:
+	ldr r0, _08062524 @ =0x08048279
+	cmp r1, r0
+	bne _08062386
+	b _08062544
+_08062386:
+	ldr r0, _08062528 @ =0x080484E9
+	cmp r1, r0
+	bne _0806238E
+	b _08062544
+_0806238E:
+	ldr r0, _0806252C @ =0x08048479
+	cmp r1, r0
+	bne _08062396
+	b _08062544
+_08062396:
+	ldr r0, _08062530 @ =0x08047E9D
+	cmp r1, r0
+	bne _0806239E
+	b _08062544
+_0806239E:
+	ldr r0, _08062534 @ =0x080486A1
+	cmp r1, r0
+	bne _080623A6
+	b _08062544
+_080623A6:
+	ldr r0, _08062538 @ =0x080487ED
+	cmp r1, r0
+	bne _080623AE
+	b _08062544
+_080623AE:
+	ldr r0, _0806253C @ =0x08048A0D
+	cmp r1, r0
+	bne _080623B6
+	b _08062544
+_080623B6:
+	ldr r0, _08062540 @ =0x08040CB1
+	b _08062544
+	.incbin "baserom_jp.gba", 0x623BA, 0x2
+_080623BC:
+	.word Dixie_StateStand+1
+_080623C0:
+	.word Dixie_StateSwitch+1
+_080623C4:
+	.word Dixie_StateWalk+1
+_080623C8:
+	.word Dixie_StateCrouch+1
+_080623CC:
+	.word Dixie_StateRoll+1
+_080623D0:
+	.word Dixie_StateJumpLow+1
+_080623D4:
+	.word Dixie_StateClimbJump+1
+_080623D8:
+	.word Dixie_StateJump+1
+_080623DC:
+	.word Dixie_StateRun+1
+_080623E0:
+	.word Dixie_StateSwitchSwim+1
+_080623E4:
+	.word Dixie_StateLoseKongToboggan+1
+_080623E8:
+	.word Dixie_StateLoseKong2+1
+_080623EC:
+	.word Dixie_StateLoseKong+1
+_080623F0:
+	.word Dixie_StateWaterLoss+1
+_080623F4:
+	.word Dixie_StateLoseKongPrompt+1
+_080623F8:
+	.word Dixie_StateTagInSwim+1
+_080623FC:
+	.word Dixie_StateTagIn+1
+_08062400:
+	.word Dixie_StateTagInAlt+1
+_08062404:
+	.word Dixie_StateSwim+1
+_08062408:
+	.word Dixie_StateHardFall+1
+_0806240C:
+	.word Dixie_StateStompBounce+1
+_08062410:
+	.word Dixie_StateRollChain+1
+_08062414:
+	.word Dixie_StateInBonus+1
+_08062418:
+	.word Dixie_StateInBarrel28+1
+_0806241C:
+	.word Dixie_StateToAnimal+1
+_08062420:
+	.word Dixie_StateHiddenInObject+1
+_08062424:
+	.word Dixie_StateInBarrel93+1
+_08062428:
+	.word Dixie_StateInBlast+1
+_0806242C:
+	.word Dixie_StateInBarrel33+1
+_08062430:
+	.word Dixie_StateWarpBarrel+1
+_08062434:
+	.word Dixie_StateInBarrel35+1
+_08062438:
+	.word Dixie_StateInBarrel21+1
+_0806243C:
+	.word Dixie_StateBlasted+1
+_08062440:
+	.word Dixie_StateFallInPit+1
+_08062444:
+	.word Dixie_StateToboggan+1
+_08062448:
+	.word Dixie_StateFallInPitToboggan+1
+_0806244C:
+	.word Dixie_StateEllieIdle+1
+_08062450:
+	.word Dixie_StateEllieFall+1
+_08062454:
+	.word Dixie_StateEllieJump+1
+_08062458:
+	.word Dixie_StateEllieWalk+1
+_0806245C:
+	.word Dixie_StateEllieRun+1
+_08062460:
+	.word Dixie_StateEllieInhale+1
+_08062464:
+	.word Dixie_StateEllieDrink+1
+_08062468:
+	.word Dixie_StateEllieSquirt+1
+_0806246C:
+	.word Dixie_StateEllieGrabBarrel+1
+_08062470:
+	.word Dixie_StateEllieBarrelIdle+1
+_08062474:
+	.word Dixie_StateEllieBarrelWalk+1
+_08062478:
+	.word Dixie_StateEllieBarrelSetDown+1
+_0806247C:
+	.word Dixie_StateEllieBarrelFall+1
+_08062480:
+	.word Dixie_StateEllieBarrelJump+1
+_08062484:
+	.word Dixie_StateEllieBarrelThrow+1
+_08062488:
+	.word Dixie_StateEllieScared+1
+_0806248C:
+	.word Dixie_StateEllieHardFall+1
+_08062490:
+	.word Dixie_StateEllieSwim+1
+_08062494:
+	.word Dixie_StateEllieStampedeStart+1
+_08062498:
+	.word Dixie_StateEnguardeIdle+1
+_0806249C:
+	.word Dixie_StateEnguardeMove+1
+_080624A0:
+	.word Dixie_StateEnguardeAttack+1
+_080624A4:
+	.word Dixie_StateEnguardeCharge+1
+_080624A8:
+	.word Dixie_StateEnguardeSuperDash+1
+_080624AC:
+	.word Dixie_StateSquitterIdle+1
+_080624B0:
+	.word Dixie_StateSquitterJump+1
+_080624B4:
+	.word Dixie_StateSquitterWalk+1
+_080624B8:
+	.word Dixie_StateSquitterRun+1
+_080624BC:
+	.word Dixie_StateSquitterHardFall+1
+_080624C0:
+	.word Dixie_StateSquawks+1
+_080624C4:
+	.word Dixie_StateSquawksGrabBarrel+1
+_080624C8:
+	.word Dixie_StateCheckpointStart+1
+_080624CC:
+	.word Dixie_StateBarrelPickUp+1
+_080624D0:
+	.word Dixie_StateBarrelSetDown+1
+_080624D4:
+	.word Dixie_StateBarrelCarryIdle+1
+_080624D8:
+	.word Dixie_StateBarrelCarryWalk+1
+_080624DC:
+	.word Dixie_StateBarrelCarryJump+1
+_080624E0:
+	.word Dixie_StateBarrelThrow+1
+_080624E4:
+	.word Dixie_StateBarrelCarryFall+1
+_080624E8:
+	.word Dixie_StateRideObject+1
+_080624EC:
+	.word Dixie_StateFall+1
+_080624F0:
+	.word Dixie_StateFallAlt+1
+_080624F4:
+	.word Dixie_StateRoomEntry+1
+_080624F8:
+	.word Dixie_StateClimb+1
+_080624FC:
+	.word Dixie_StateDie+1
+_08062500:
+	.word Dixie_StateDieAlt+1
+_08062504:
+	.word Dixie_StateOffstage+1
+_08062508:
+	.word Dixie_StateClimbFall+1
+_0806250C:
+	.word Dixie_StateHang+1
+_08062510:
+	.word Dixie_StateLevelEnd+1
+_08062514:
+	.word Dixie_StateFlagpole+1
+_08062518:
+	.word Dixie_StateWalkOut+1
+_0806251C:
+	.word Dixie_StateTeamUp+1
+_08062520:
+	.word Dixie_StateTeamIdle+1
+_08062524:
+	.word Dixie_StateTeamWalk+1
+_08062528:
+	.word Dixie_StateTeamJump+1
+_0806252C:
+	.word Dixie_StateTeamJumpStart+1
+_08062530:
+	.word Dixie_StateTeamSplit+1
+_08062534:
+	.word Dixie_StateTeamThrow+1
+_08062538:
+	.word Dixie_StateFlyToPartner+1
+_0806253C:
+	.word Dixie_StateTeamHardFall+1
+_08062540:
+	.word Dixie_StateHangHandle+1
+_08062544:
+	pop {r0}
+	bx r0
+
+	thumb_func_start UnusedKiddy_ValidateState
+UnusedKiddy_ValidateState:
+	push {lr}
+	ldr r1, [r0, #0x5c]
+	ldr r0, _08062858 @ =0x0804A79D
+	cmp r1, r0
+	bne _08062554
+	b _080629E0
+_08062554:
+	ldr r0, _0806285C @ =0x0804979D
+	cmp r1, r0
+	bne _0806255C
+	b _080629E0
+_0806255C:
+	ldr r0, _08062860 @ =0x0804AB05
+	cmp r1, r0
+	bne _08062564
+	b _080629E0
+_08062564:
+	ldr r0, _08062864 @ =0x0804C239
+	cmp r1, r0
+	bne _0806256C
+	b _080629E0
+_0806256C:
+	ldr r0, _08062868 @ =0x0804BDB1
+	cmp r1, r0
+	bne _08062574
+	b _080629E0
+_08062574:
+	ldr r0, _0806286C @ =0x0804AFAD
+	cmp r1, r0
+	bne _0806257C
+	b _080629E0
+_0806257C:
+	ldr r0, _08062870 @ =0x0804AFD1
+	cmp r1, r0
+	bne _08062584
+	b _080629E0
+_08062584:
+	ldr r0, _08062874 @ =0x0804B119
+	cmp r1, r0
+	bne _0806258C
+	b _080629E0
+_0806258C:
+	ldr r0, _08062878 @ =0x0804AD19
+	cmp r1, r0
+	bne _08062594
+	b _080629E0
+_08062594:
+	ldr r0, _0806287C @ =0x08049ADD
+	cmp r1, r0
+	bne _0806259C
+	b _080629E0
+_0806259C:
+	ldr r0, _08062880 @ =0x08049AE9
+	cmp r1, r0
+	bne _080625A4
+	b _080629E0
+_080625A4:
+	ldr r0, _08062884 @ =0x08049DC9
+	cmp r1, r0
+	bne _080625AC
+	b _080629E0
+_080625AC:
+	ldr r0, _08062888 @ =0x08049F19
+	cmp r1, r0
+	bne _080625B4
+	b _080629E0
+_080625B4:
+	ldr r0, _0806288C @ =0x08049581
+	cmp r1, r0
+	bne _080625BC
+	b _080629E0
+_080625BC:
+	ldr r0, _08062890 @ =0x08049705
+	cmp r1, r0
+	bne _080625C4
+	b _080629E0
+_080625C4:
+	ldr r0, _08062894 @ =0x08049461
+	cmp r1, r0
+	bne _080625CC
+	b _080629E0
+_080625CC:
+	ldr r0, _08062898 @ =0x0804A191
+	cmp r1, r0
+	bne _080625D4
+	b _080629E0
+_080625D4:
+	ldr r0, _0806289C @ =0x0804A00D
+	cmp r1, r0
+	bne _080625DC
+	b _080629E0
+_080625DC:
+	ldr r0, _080628A0 @ =0x0804A44D
+	cmp r1, r0
+	bne _080625E4
+	b _080629E0
+_080625E4:
+	ldr r0, _080628A4 @ =0x0804B9F9
+	cmp r1, r0
+	bne _080625EC
+	b _080629E0
+_080625EC:
+	ldr r0, _080628A8 @ =0x0804BB35
+	cmp r1, r0
+	bne _080625F4
+	b _080629E0
+_080625F4:
+	ldr r0, _080628AC @ =0x0804BD01
+	cmp r1, r0
+	bne _080625FC
+	b _080629E0
+_080625FC:
+	ldr r0, _080628B0 @ =0x0804C89D
+	cmp r1, r0
+	bne _08062604
+	b _080629E0
+_08062604:
+	ldr r0, _080628B4 @ =0x0804C911
+	cmp r1, r0
+	bne _0806260C
+	b _080629E0
+_0806260C:
+	ldr r0, _080628B8 @ =0x0804D2B9
+	cmp r1, r0
+	bne _08062614
+	b _080629E0
+_08062614:
+	ldr r0, _080628BC @ =0x080557ED
+	cmp r1, r0
+	bne _0806261C
+	b _080629E0
+_0806261C:
+	ldr r0, _080628C0 @ =0x0804D42D
+	cmp r1, r0
+	bne _08062624
+	b _080629E0
+_08062624:
+	ldr r0, _080628C4 @ =0x0804D48D
+	cmp r1, r0
+	bne _0806262C
+	b _080629E0
+_0806262C:
+	ldr r0, _080628C8 @ =0x0804CB99
+	cmp r1, r0
+	bne _08062634
+	b _080629E0
+_08062634:
+	ldr r0, _080628CC @ =0x0804CDF1
+	cmp r1, r0
+	bne _0806263C
+	b _080629E0
+_0806263C:
+	ldr r0, _080628D0 @ =0x0804D6B5
+	cmp r1, r0
+	bne _08062644
+	b _080629E0
+_08062644:
+	ldr r0, _080628D4 @ =0x0804CFB9
+	cmp r1, r0
+	bne _0806264C
+	b _080629E0
+_0806264C:
+	ldr r0, _080628D8 @ =0x0804D885
+	cmp r1, r0
+	bne _08062654
+	b _080629E0
+_08062654:
+	ldr r0, _080628DC @ =0x0804EAA1
+	cmp r1, r0
+	bne _0806265C
+	b _080629E0
+_0806265C:
+	ldr r0, _080628E0 @ =0x0804DDBD
+	cmp r1, r0
+	bne _08062664
+	b _080629E0
+_08062664:
+	ldr r0, _080628E4 @ =0x0804EB91
+	cmp r1, r0
+	bne _0806266C
+	b _080629E0
+_0806266C:
+	ldr r0, _080628E8 @ =0x0804EC01
+	cmp r1, r0
+	bne _08062674
+	b _080629E0
+_08062674:
+	ldr r0, _080628EC @ =0x0804FFE9
+	cmp r1, r0
+	bne _0806267C
+	b _080629E0
+_0806267C:
+	ldr r0, _080628F0 @ =0x08050031
+	cmp r1, r0
+	bne _08062684
+	b _080629E0
+_08062684:
+	ldr r0, _080628F4 @ =0x0804FAC1
+	cmp r1, r0
+	bne _0806268C
+	b _080629E0
+_0806268C:
+	ldr r0, _080628F8 @ =0x0804FCD5
+	cmp r1, r0
+	bne _08062694
+	b _080629E0
+_08062694:
+	ldr r0, _080628FC @ =0x0804F095
+	cmp r1, r0
+	bne _0806269C
+	b _080629E0
+_0806269C:
+	ldr r0, _08062900 @ =0x0804F27D
+	cmp r1, r0
+	bne _080626A4
+	b _080629E0
+_080626A4:
+	ldr r0, _08062904 @ =0x0804F795
+	cmp r1, r0
+	bne _080626AC
+	b _080629E0
+_080626AC:
+	ldr r0, _08062908 @ =0x080502CD
+	cmp r1, r0
+	bne _080626B4
+	b _080629E0
+_080626B4:
+	ldr r0, _0806290C @ =0x0805045D
+	cmp r1, r0
+	bne _080626BC
+	b _080629E0
+_080626BC:
+	ldr r0, _08062910 @ =0x080507A1
+	cmp r1, r0
+	bne _080626C4
+	b _080629E0
+_080626C4:
+	ldr r0, _08062914 @ =0x080509C1
+	cmp r1, r0
+	bne _080626CC
+	b _080629E0
+_080626CC:
+	ldr r0, _08062918 @ =0x08050C45
+	cmp r1, r0
+	bne _080626D4
+	b _080629E0
+_080626D4:
+	ldr r0, _0806291C @ =0x08050C8D
+	cmp r1, r0
+	bne _080626DC
+	b _080629E0
+_080626DC:
+	ldr r0, _08062920 @ =0x08050EC5
+	cmp r1, r0
+	bne _080626E4
+	b _080629E0
+_080626E4:
+	ldr r0, _08062924 @ =0x08051045
+	cmp r1, r0
+	bne _080626EC
+	b _080629E0
+_080626EC:
+	ldr r0, _08062928 @ =0x08051469
+	cmp r1, r0
+	bne _080626F4
+	b _080629E0
+_080626F4:
+	ldr r0, _0806292C @ =0x080511FD
+	cmp r1, r0
+	bne _080626FC
+	b _080629E0
+_080626FC:
+	ldr r0, _08062930 @ =0x08051309
+	cmp r1, r0
+	bne _08062704
+	b _080629E0
+_08062704:
+	ldr r0, _08062934 @ =0x080515C5
+	cmp r1, r0
+	bne _0806270C
+	b _080629E0
+_0806270C:
+	ldr r0, _08062938 @ =0x080517DD
+	cmp r1, r0
+	bne _08062714
+	b _080629E0
+_08062714:
+	ldr r0, _0806293C @ =0x08051AB1
+	cmp r1, r0
+	bne _0806271C
+	b _080629E0
+_0806271C:
+	ldr r0, _08062940 @ =0x08051CC1
+	cmp r1, r0
+	bne _08062724
+	b _080629E0
+_08062724:
+	ldr r0, _08062944 @ =0x08051E49
+	cmp r1, r0
+	bne _0806272C
+	b _080629E0
+_0806272C:
+	ldr r0, _08062948 @ =0x080520A5
+	cmp r1, r0
+	bne _08062734
+	b _080629E0
+_08062734:
+	ldr r0, _0806294C @ =0x080527F9
+	cmp r1, r0
+	bne _0806273C
+	b _080629E0
+_0806273C:
+	ldr r0, _08062950 @ =0x08052339
+	cmp r1, r0
+	bne _08062744
+	b _080629E0
+_08062744:
+	ldr r0, _08062954 @ =0x08052519
+	cmp r1, r0
+	bne _0806274C
+	b _080629E0
+_0806274C:
+	ldr r0, _08062958 @ =0x080529F9
+	cmp r1, r0
+	bne _08062754
+	b _080629E0
+_08062754:
+	ldr r0, _0806295C @ =0x08052AF9
+	cmp r1, r0
+	bne _0806275C
+	b _080629E0
+_0806275C:
+	ldr r0, _08062960 @ =0x08052F2D
+	cmp r1, r0
+	bne _08062764
+	b _080629E0
+_08062764:
+	ldr r0, _08062964 @ =0x08053179
+	cmp r1, r0
+	bne _0806276C
+	b _080629E0
+_0806276C:
+	ldr r0, _08062968 @ =0x0805327D
+	cmp r1, r0
+	bne _08062774
+	b _080629E0
+_08062774:
+	ldr r0, _0806296C @ =0x08053835
+	cmp r1, r0
+	bne _0806277C
+	b _080629E0
+_0806277C:
+	ldr r0, _08062970 @ =0x08053405
+	cmp r1, r0
+	bne _08062784
+	b _080629E0
+_08062784:
+	ldr r0, _08062974 @ =0x08053AAD
+	cmp r1, r0
+	bne _0806278C
+	b _080629E0
+_0806278C:
+	ldr r0, _08062978 @ =0x08053E71
+	cmp r1, r0
+	bne _08062794
+	b _080629E0
+_08062794:
+	ldr r0, _0806297C @ =0x08054015
+	cmp r1, r0
+	bne _0806279C
+	b _080629E0
+_0806279C:
+	ldr r0, _08062980 @ =0x08053E25
+	cmp r1, r0
+	bne _080627A4
+	b _080629E0
+_080627A4:
+	ldr r0, _08062984 @ =0x080541B9
+	cmp r1, r0
+	bne _080627AC
+	b _080629E0
+_080627AC:
+	ldr r0, _08062988 @ =0x0804AF1D
+	cmp r1, r0
+	bne _080627B4
+	b _080629E0
+_080627B4:
+	ldr r0, _0806298C @ =0x0804AF65
+	cmp r1, r0
+	bne _080627BC
+	b _080629E0
+_080627BC:
+	ldr r0, _08062990 @ =0x08054261
+	cmp r1, r0
+	bne _080627C4
+	b _080629E0
+_080627C4:
+	ldr r0, _08062994 @ =0x0804C38D
+	cmp r1, r0
+	bne _080627CC
+	b _080629E0
+_080627CC:
+	ldr r0, _08062998 @ =0x0804C4E5
+	cmp r1, r0
+	bne _080627D4
+	b _080629E0
+_080627D4:
+	ldr r0, _0806299C @ =0x0804DE25
+	cmp r1, r0
+	bne _080627DC
+	b _080629E0
+_080627DC:
+	ldr r0, _080629A0 @ =0x0805589D
+	cmp r1, r0
+	bne _080627E4
+	b _080629E0
+_080627E4:
+	ldr r0, _080629A4 @ =0x0804B03D
+	cmp r1, r0
+	bne _080627EC
+	b _080629E0
+_080627EC:
+	ldr r0, _080629A8 @ =0x0804E2C1
+	cmp r1, r0
+	bne _080627F4
+	b _080629E0
+_080627F4:
+	ldr r0, _080629AC @ =0x0804C991
+	cmp r1, r0
+	bne _080627FC
+	b _080629E0
+_080627FC:
+	ldr r0, _080629B0 @ =0x080545E1
+	cmp r1, r0
+	bne _08062804
+	b _080629E0
+_08062804:
+	ldr r0, _080629B4 @ =0x08054735
+	cmp r1, r0
+	bne _0806280C
+	b _080629E0
+_0806280C:
+	ldr r0, _080629B8 @ =0x0805496D
+	cmp r1, r0
+	bne _08062814
+	b _080629E0
+_08062814:
+	ldr r0, _080629BC @ =0x08054C39
+	cmp r1, r0
+	bne _0806281C
+	b _080629E0
+_0806281C:
+	ldr r0, _080629C0 @ =0x08054EC9
+	cmp r1, r0
+	bne _08062824
+	b _080629E0
+_08062824:
+	ldr r0, _080629C4 @ =0x08055145
+	cmp r1, r0
+	bne _0806282C
+	b _080629E0
+_0806282C:
+	ldr r0, _080629C8 @ =0x080550D5
+	cmp r1, r0
+	bne _08062834
+	b _080629E0
+_08062834:
+	ldr r0, _080629CC @ =0x08054AC1
+	cmp r1, r0
+	bne _0806283C
+	b _080629E0
+_0806283C:
+	ldr r0, _080629D0 @ =0x08055311
+	cmp r1, r0
+	bne _08062844
+	b _080629E0
+_08062844:
+	ldr r0, _080629D4 @ =0x08055449
+	cmp r1, r0
+	bne _0806284C
+	b _080629E0
+_0806284C:
+	ldr r0, _080629D8 @ =0x08055685
+	cmp r1, r0
+	bne _08062854
+	b _080629E0
+_08062854:
+	ldr r0, _080629DC @ =0x0804E6C1
+	b _080629E0
+_08062858:
+	.word Kiddy_StateIdle+1
+_0806285C:
+	.word Kiddy_StateSwapOut+1
+_08062860:
+	.word Kiddy_StateWalk+1
+_08062864:
+	.word Kiddy_StateCrouch+1
+_08062868:
+	.word Kiddy_StateRoll+1
+_0806286C:
+	.word Kiddy_StateJumpLow+1
+_08062870:
+	.word Kiddy_StateClimbJump+1
+_08062874:
+	.word Kiddy_StateJump+1
+_08062878:
+	.word Kiddy_StateRun+1
+_0806287C:
+	.word Kiddy_StateHurt2+1
+_08062880:
+	.word Kiddy_StateHurt+1
+_08062884:
+	.word Kiddy_StateHurtToboggan+1
+_08062888:
+	.word Kiddy_StateHurtHandOver+1
+_0806288C:
+	.word Kiddy_StateTakeOver+1
+_08062890:
+	.word Kiddy_StateTagInAlt+1
+_08062894:
+	.word Kiddy_StateTagInSwim+1
+_08062898:
+	.word Kiddy_StateSwitchSwim+1
+_0806289C:
+	.word Kiddy_StateWaterLoss+1
+_080628A0:
+	.word Kiddy_StateSwim+1
+_080628A4:
+	.word Kiddy_StateHardFall+1
+_080628A8:
+	.word Kiddy_StateStompBounce+1
+_080628AC:
+	.word Kiddy_StateRollChain+1
+_080628B0:
+	.word Kiddy_StateInBonus+1
+_080628B4:
+	.word Kiddy_StateInBarrel28+1
+_080628B8:
+	.word Kiddy_StateToAnimal+1
+_080628BC:
+	.word Kiddy_StateHiddenInObject+1
+_080628C0:
+	.word Kiddy_StateInBarrel93+1
+_080628C4:
+	.word Kiddy_StateInBlast+1
+_080628C8:
+	.word Kiddy_StateInBarrel33+1
+_080628CC:
+	.word Kiddy_StateWarpBarrel+1
+_080628D0:
+	.word Kiddy_StateInBarrel35+1
+_080628D4:
+	.word Kiddy_StateInBarrel21+1
+_080628D8:
+	.word Kiddy_StateBlasted+1
+_080628DC:
+	.word Kiddy_StateFallInPit+1
+_080628E0:
+	.word Kiddy_StateRideToboggan+1
+_080628E4:
+	.word Kiddy_StateFallInPitToboggan+1
+_080628E8:
+	.word Kiddy_StateEllieIdle+1
+_080628EC:
+	.word Kiddy_StateEllieFall+1
+_080628F0:
+	.word Kiddy_StateEllieJump+1
+_080628F4:
+	.word Kiddy_StateEllieWalk+1
+_080628F8:
+	.word Kiddy_StateEllieRun+1
+_080628FC:
+	.word Kiddy_StateEllieInhale+1
+_08062900:
+	.word Kiddy_StateEllieDrink+1
+_08062904:
+	.word Kiddy_StateEllieSquirt+1
+_08062908:
+	.word Kiddy_StateEllieGrabBarrel+1
+_0806290C:
+	.word Kiddy_StateEllieBarrelIdle+1
+_08062910:
+	.word Kiddy_StateEllieBarrelWalk+1
+_08062914:
+	.word Kiddy_StateEllieBarrelSetDown+1
+_08062918:
+	.word Kiddy_StateEllieBarrelFall+1
+_0806291C:
+	.word Kiddy_StateEllieBarrelJump+1
+_08062920:
+	.word Kiddy_StateEllieBarrelThrow+1
+_08062924:
+	.word Kiddy_StateEllieScared+1
+_08062928:
+	.word Kiddy_StateEllieStampedeStart+1
+_0806292C:
+	.word Kiddy_StateEllieHardFall+1
+_08062930:
+	.word Kiddy_StateEllieSwim+1
+_08062934:
+	.word Kiddy_StateEnguardeIdle+1
+_08062938:
+	.word Kiddy_StateEnguardeMove+1
+_0806293C:
+	.word Kiddy_StateEnguardeAttack+1
+_08062940:
+	.word Kiddy_StateEnguardeCharge+1
+_08062944:
+	.word Kiddy_StateEnguardeSuperDash+1
+_08062948:
+	.word Kiddy_StateSquitterIdle+1
+_0806294C:
+	.word Kiddy_StateSquitterJump+1
+_08062950:
+	.word Kiddy_StateSquitterWalk+1
+_08062954:
+	.word Kiddy_StateSquitterRun+1
+_08062958:
+	.word Kiddy_StateSquitterHardFall+1
+_0806295C:
+	.word Kiddy_StateSquawks+1
+_08062960:
+	.word Kiddy_StateSquawksGrabBarrel+1
+_08062964:
+	.word Kiddy_StateCheckpointStart+1
+_08062968:
+	.word Kiddy_StateBarrelPickUp+1
+_0806296C:
+	.word Kiddy_StateBarrelSetDown+1
+_08062970:
+	.word Kiddy_StateBarrelCarryIdle+1
+_08062974:
+	.word Kiddy_StateBarrelCarryWalk+1
+_08062978:
+	.word Kiddy_StateBarrelCarryJump+1
+_0806297C:
+	.word Kiddy_StateBarrelThrow+1
+_08062980:
+	.word Kiddy_StateBarrelCarryFall+1
+_08062984:
+	.word Kiddy_StateRideObject+1
+_08062988:
+	.word Kiddy_StateFall+1
+_0806298C:
+	.word Kiddy_StateFallAlt+1
+_08062990:
+	.word Kiddy_StateRoomEntry+1
+_08062994:
+	.word Kiddy_StateDie+1
+_08062998:
+	.word Kiddy_StateDeath+1
+_0806299C:
+	.word Kiddy_StateClimb+1
+_080629A0:
+	.word Kiddy_StateOffstage+1
+_080629A4:
+	.word Kiddy_StateClimbFall+1
+_080629A8:
+	.word Kiddy_StateHang+1
+_080629AC:
+	.word Kiddy_StateLevelEnd+1
+_080629B0:
+	.word Kiddy_StateFlagpole+1
+_080629B4:
+	.word Kiddy_StateWalkOut+1
+_080629B8:
+	.word Kiddy_StateTeamUp+1
+_080629BC:
+	.word Kiddy_StateTeamIdle+1
+_080629C0:
+	.word Kiddy_StateTeamWalk+1
+_080629C4:
+	.word Kiddy_StateTeamJump+1
+_080629C8:
+	.word Kiddy_StateTeamJumpStart+1
+_080629CC:
+	.word Kiddy_StateTeamSplit+1
+_080629D0:
+	.word Kiddy_StateTeamThrow+1
+_080629D4:
+	.word Kiddy_StateFlyToPartner+1
+_080629D8:
+	.word Kiddy_StateTeamHardFall+1
+_080629DC:
+	.word Kiddy_StateHangHandle+1
+_080629E0:
+	pop {r0}
+	bx r0
 
 	thumb_func_start Partner_WarpToScreenEdge
 Partner_WarpToScreenEdge:
@@ -6769,7 +8155,33 @@ _08063D1C:
 	.word gPartnerActor
 _08063D20:
 	.word DixiePartner_StateRideSquawks+1
-	.incbin "baserom_jp.gba", 0x63D24, 0x28
+
+	thumb_func_start Level_SetBossExitType
+Level_SetBossExitType:
+	push {lr}
+	ldr r1, _08063D38 @ =gGameState
+	ldr r0, [r1, #0x14]
+	cmp r0, #1
+	beq _08063D3C
+	cmp r0, #1
+	blo _08063D48
+	cmp r0, #2
+	beq _08063D42
+	b _08063D48
+_08063D38:
+	.word gGameState
+_08063D3C:
+	adds r1, #0x90
+	movs r0, #2
+	b _08063D46
+_08063D42:
+	adds r1, #0x90
+	movs r0, #3
+_08063D46:
+	str r0, [r1]
+_08063D48:
+	pop {r0}
+	bx r0
 
 	thumb_func_start Player_IsLosingKongOnToboggan
 Player_IsLosingKongOnToboggan:
@@ -7504,7 +8916,35 @@ _080641D0:
 _080641D2:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0x641D6, 0x2E
+	.incbin "baserom_jp.gba", 0x641D6, 0x2
+
+	thumb_func_start Player_IsBarrelCarryJumping
+Player_IsBarrelCarryJumping:
+	push {lr}
+	ldr r0, _080641F0 @ =gPlayerActor
+	ldr r0, [r0]
+	ldr r1, [r0, #0x5c]
+	ldr r0, _080641F4 @ =0x080471B1
+	cmp r1, r0
+	beq _080641EC
+	ldr r0, _080641F8 @ =0x08053E71
+	cmp r1, r0
+	bne _080641FC
+_080641EC:
+	movs r0, #1
+	b _080641FE
+_080641F0:
+	.word gPlayerActor
+_080641F4:
+	.word Dixie_StateBarrelCarryJump+1
+_080641F8:
+	.word Kiddy_StateBarrelCarryJump+1
+_080641FC:
+	movs r0, #0
+_080641FE:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x64202, 0x2
 
 	thumb_func_start Player_IsPuttingDownBarrel
 Player_IsPuttingDownBarrel:
@@ -7844,7 +9284,35 @@ _0806445C:
 _0806445E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0x64462, 0x2E
+	.incbin "baserom_jp.gba", 0x64462, 0x2
+
+	thumb_func_start Player_IsEnguardeSuperDashDup
+Player_IsEnguardeSuperDashDup:
+	push {lr}
+	ldr r0, _0806447C @ =gPlayerActor
+	ldr r0, [r0]
+	ldr r1, [r0, #0x5c]
+	ldr r0, _08064480 @ =0x08044D61
+	cmp r1, r0
+	beq _08064478
+	ldr r0, _08064484 @ =0x08051E49
+	cmp r1, r0
+	bne _08064488
+_08064478:
+	movs r0, #1
+	b _0806448A
+_0806447C:
+	.word gPlayerActor
+_08064480:
+	.word Dixie_StateEnguardeSuperDash+1
+_08064484:
+	.word Kiddy_StateEnguardeSuperDash+1
+_08064488:
+	movs r0, #0
+_0806448A:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x6448E, 0x2
 
 	thumb_func_start Player_IsClearingLevel
 Player_IsClearingLevel:
@@ -8011,10 +9479,38 @@ _080645AC:
 _080645AE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0x645B2, 0x2E
+	.incbin "baserom_jp.gba", 0x645B2, 0x2
 
-	thumb_func_start Player_IsFalling
-Player_IsFalling:
+	thumb_func_start Player_IsLowJumping
+Player_IsLowJumping:
+	push {lr}
+	ldr r0, _080645CC @ =gPlayerActor
+	ldr r0, [r0]
+	ldr r1, [r0, #0x5c]
+	ldr r0, _080645D0 @ =0x0803D395
+	cmp r1, r0
+	beq _080645C8
+	ldr r0, _080645D4 @ =0x0804AFAD
+	cmp r1, r0
+	bne _080645D8
+_080645C8:
+	movs r0, #1
+	b _080645DA
+_080645CC:
+	.word gPlayerActor
+_080645D0:
+	.word Dixie_StateJumpLow+1
+_080645D4:
+	.word Kiddy_StateJumpLow+1
+_080645D8:
+	movs r0, #0
+_080645DA:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x645DE, 0x2
+
+	thumb_func_start Player_IsStompBouncing
+Player_IsStompBouncing:
 	push {lr}
 	ldr r0, _080645F8 @ =gPlayerActor
 	ldr r0, [r0]
@@ -8031,9 +9527,9 @@ _080645F4:
 _080645F8:
 	.word gPlayerActor
 _080645FC:
-	.word Dixie_StateBallJump+1
+	.word Dixie_StateStompBounce+1
 _08064600:
-	.word Kiddy_StateBallJump+1
+	.word Kiddy_StateStompBounce+1
 _08064604:
 	movs r0, #0
 _08064606:
@@ -8252,7 +9748,63 @@ _08064760:
 _08064762:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0x64766, 0x5A
+	.incbin "baserom_jp.gba", 0x64766, 0x2
+
+	thumb_func_start Player_IsTeamSplitting
+Player_IsTeamSplitting:
+	push {lr}
+	ldr r0, _08064780 @ =gPlayerActor
+	ldr r0, [r0]
+	ldr r1, [r0, #0x5c]
+	ldr r0, _08064784 @ =0x08047E9D
+	cmp r1, r0
+	beq _0806477C
+	ldr r0, _08064788 @ =0x08054AC1
+	cmp r1, r0
+	bne _0806478C
+_0806477C:
+	movs r0, #1
+	b _0806478E
+_08064780:
+	.word gPlayerActor
+_08064784:
+	.word Dixie_StateTeamSplit+1
+_08064788:
+	.word Kiddy_StateTeamSplit+1
+_0806478C:
+	movs r0, #0
+_0806478E:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x64792, 0x2
+
+	thumb_func_start Player_IsTeamingUp
+Player_IsTeamingUp:
+	push {lr}
+	ldr r0, _080647AC @ =gPlayerActor
+	ldr r0, [r0]
+	ldr r1, [r0, #0x5c]
+	ldr r0, _080647B0 @ =0x08047D11
+	cmp r1, r0
+	beq _080647A8
+	ldr r0, _080647B4 @ =0x0805496D
+	cmp r1, r0
+	bne _080647B8
+_080647A8:
+	movs r0, #1
+	b _080647BA
+_080647AC:
+	.word gPlayerActor
+_080647B0:
+	.word Dixie_StateTeamUp+1
+_080647B4:
+	.word Kiddy_StateTeamUp+1
+_080647B8:
+	movs r0, #0
+_080647BA:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x647BE, 0x2
 
 	thumb_func_start Player_IsHangingFromHandle
 Player_IsHangingFromHandle:
@@ -8308,7 +9860,35 @@ _08064810:
 _08064812:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0x64816, 0x2E
+	.incbin "baserom_jp.gba", 0x64816, 0x2
+
+	thumb_func_start Player_IsOnSquawks
+Player_IsOnSquawks:
+	push {lr}
+	ldr r0, _08064830 @ =gPlayerActor
+	ldr r0, [r0]
+	ldr r1, [r0, #0x5c]
+	ldr r0, _08064834 @ =0x08052AF9
+	cmp r1, r0
+	beq _0806482C
+	ldr r0, _08064838 @ =0x08045AF1
+	cmp r1, r0
+	bne _0806483C
+_0806482C:
+	movs r0, #1
+	b _0806483E
+_08064830:
+	.word gPlayerActor
+_08064834:
+	.word Kiddy_StateSquawks+1
+_08064838:
+	.word Dixie_StateSquawks+1
+_0806483C:
+	movs r0, #0
+_0806483E:
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x64842, 0x2
 
 	thumb_func_start Player_IsEllieDrinking
 Player_IsEllieDrinking:
@@ -9041,7 +10621,300 @@ _08064D00:
 _08064D02:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0x64D06, 0x286
+	.incbin "baserom_jp.gba", 0x64D06, 0x2
+
+	thumb_func_start Dixie_ResetToIdleState
+Dixie_ResetToIdleState:
+	push {r4, r5, lr}
+	ldr r0, _08064D34 @ =gPlayerData
+	ldr r2, [r0]
+	movs r3, #0xd4
+	lsls r3, r3, #2
+	adds r1, r2, r3
+	ldr r3, [r1]
+	ldr r4, [r3, #0x68]
+	movs r5, #0xd6
+	lsls r5, r5, #2
+	adds r1, r2, r5
+	ldr r1, [r1]
+	adds r5, r0, #0
+	ldr r2, _08064D38 @ =gPlayerActor
+	cmp r1, #0x1a
+	bls _08064D2A
+	b _08064E18
+_08064D2A:
+	lsls r0, r1, #2
+	ldr r1, _08064D3C @ =0x08064D40
+	adds r0, r0, r1
+	ldr r0, [r0]
+	mov pc, r0
+_08064D34:
+	.word gPlayerData
+_08064D38:
+	.word gPlayerActor
+_08064D3C:
+	.word 0x08064D40
+	.word _08064E10
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064E18
+	.word _08064DC8
+	.word _08064DAC
+	.word _08064DE0
+	.word _08064E18
+	.word _08064DF0
+_08064DAC:
+	ldr r2, _08064DC0 @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064DC4 @ =0x0804474D
+	str r0, [r1, #0x5c]
+	ldr r1, [r5]
+	movs r0, #0
+	str r0, [r1, #0x5c]
+	str r0, [r4]
+	b _08064E18
+	.incbin "baserom_jp.gba", 0x64DBE, 0x2
+_08064DC0:
+	.word gPlayerActor
+_08064DC4:
+	.word Dixie_StateEnguardeMove+1
+_08064DC8:
+	ldr r2, _08064DD4 @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064DD8 @ =0x08041635
+	str r0, [r1, #0x5c]
+	ldr r0, _08064DDC @ =0x086F283C
+	b _08064DFA
+_08064DD4:
+	.word gPlayerActor
+_08064DD8:
+	.word Dixie_StateEllieIdle+1
+_08064DDC:
+	.word 0x086F283C
+_08064DE0:
+	ldr r2, _08064DE8 @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064DEC @ =0x08045AF1
+	b _08064E16
+_08064DE8:
+	.word gPlayerActor
+_08064DEC:
+	.word Dixie_StateSquawks+1
+_08064DF0:
+	ldr r2, _08064E04 @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064E08 @ =0x08044FBD
+	str r0, [r1, #0x5c]
+	ldr r0, _08064E0C @ =0x086F291C
+_08064DFA:
+	str r0, [r4]
+	ldr r1, [r3, #0x1c]
+	movs r0, #0
+	str r0, [r1, #0x20]
+	b _08064E18
+_08064E04:
+	.word gPlayerActor
+_08064E08:
+	.word Dixie_StateSquitterIdle+1
+_08064E0C:
+	.word 0x086F291C
+_08064E10:
+	ldr r2, _08064E2C @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064E30 @ =0x0803C955
+_08064E16:
+	str r0, [r1, #0x5c]
+_08064E18:
+	ldr r0, [r2]
+	movs r1, #0
+	str r1, [r0, #0x68]
+	ldr r2, [r0, #0x5c]
+	ldr r1, [r5]
+	bl CallViaR2
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+_08064E2C:
+	.word gPlayerActor
+_08064E30:
+	.word Dixie_StateStand+1
+
+	thumb_func_start Kiddy_ResetToIdleState
+Kiddy_ResetToIdleState:
+	push {r4, r5, lr}
+	ldr r0, _08064E60 @ =gPlayerData
+	ldr r2, [r0]
+	movs r3, #0xd4
+	lsls r3, r3, #2
+	adds r1, r2, r3
+	ldr r3, [r1]
+	ldr r4, [r3, #0x68]
+	movs r5, #0xd6
+	lsls r5, r5, #2
+	adds r1, r2, r5
+	ldr r1, [r1]
+	adds r5, r0, #0
+	ldr r2, _08064E64 @ =gPlayerActor
+	cmp r1, #0x1a
+	bls _08064E56
+	b _08064F44
+_08064E56:
+	lsls r0, r1, #2
+	ldr r1, _08064E68 @ =0x08064E6C
+	adds r0, r0, r1
+	ldr r0, [r0]
+	mov pc, r0
+_08064E60:
+	.word gPlayerData
+_08064E64:
+	.word gPlayerActor
+_08064E68:
+	.word 0x08064E6C
+	.word _08064F3C
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064F44
+	.word _08064EF4
+	.word _08064ED8
+	.word _08064F0C
+	.word _08064F44
+	.word _08064F1C
+_08064ED8:
+	ldr r2, _08064EEC @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064EF0 @ =0x080517DD
+	str r0, [r1, #0x5c]
+	ldr r1, [r5]
+	movs r0, #0
+	str r0, [r1, #0x5c]
+	str r0, [r4]
+	b _08064F44
+	.incbin "baserom_jp.gba", 0x64EEA, 0x2
+_08064EEC:
+	.word gPlayerActor
+_08064EF0:
+	.word Kiddy_StateEnguardeMove+1
+_08064EF4:
+	ldr r2, _08064F00 @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064F04 @ =0x0804EC01
+	str r0, [r1, #0x5c]
+	ldr r0, _08064F08 @ =0x086F283C
+	b _08064F26
+_08064F00:
+	.word gPlayerActor
+_08064F04:
+	.word Kiddy_StateEllieIdle+1
+_08064F08:
+	.word 0x086F283C
+_08064F0C:
+	ldr r2, _08064F14 @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064F18 @ =0x08052AF9
+	b _08064F42
+_08064F14:
+	.word gPlayerActor
+_08064F18:
+	.word Kiddy_StateSquawks+1
+_08064F1C:
+	ldr r2, _08064F30 @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064F34 @ =0x080520A5
+	str r0, [r1, #0x5c]
+	ldr r0, _08064F38 @ =0x086F291C
+_08064F26:
+	str r0, [r4]
+	ldr r1, [r3, #0x1c]
+	movs r0, #0
+	str r0, [r1, #0x20]
+	b _08064F44
+_08064F30:
+	.word gPlayerActor
+_08064F34:
+	.word Kiddy_StateSquitterIdle+1
+_08064F38:
+	.word 0x086F291C
+_08064F3C:
+	ldr r2, _08064F58 @ =gPlayerActor
+	ldr r1, [r2]
+	ldr r0, _08064F5C @ =0x0804A79D
+_08064F42:
+	str r0, [r1, #0x5c]
+_08064F44:
+	ldr r0, [r2]
+	ldr r2, [r0, #0x5c]
+	movs r1, #0
+	str r1, [r0, #0x68]
+	ldr r1, [r5]
+	bl CallViaR2
+	pop {r4, r5}
+	pop {r0}
+	bx r0
+_08064F58:
+	.word gPlayerActor
+_08064F5C:
+	.word Kiddy_StateIdle+1
+
+	thumb_func_start Player_ResetToIdleState
+Player_ResetToIdleState:
+	push {lr}
+	ldr r0, _08064F70 @ =gGameState
+	ldr r0, [r0, #0x14]
+	cmp r0, #2
+	bne _08064F74
+	bl Kiddy_ResetToIdleState
+	b _08064F78
+_08064F70:
+	.word gGameState
+_08064F74:
+	bl Dixie_ResetToIdleState
+_08064F78:
+	ldr r0, _08064F88 @ =gPlayerData
+	ldr r1, [r0]
+	movs r0, #0
+	str r0, [r1, #0x2c]
+	str r0, [r1, #0x30]
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x64F86, 0x2
+_08064F88:
+	.word gPlayerData
 
 	thumb_func_start Player_SetScriptedInput
 Player_SetScriptedInput:
@@ -9065,7 +10938,36 @@ Player_SetScriptedInput:
 	.incbin "baserom_jp.gba", 0x64FAE, 0x2
 _08064FB0:
 	.word gPlayerData
-	.incbin "baserom_jp.gba", 0x64FB4, 0x34
+
+	thumb_func_start PlayerKongs_SetField404
+PlayerKongs_SetField404:
+	push {lr}
+	lsls r0, r0, #0x10
+	lsrs r1, r0, #0x10
+	ldr r0, _08064FD8 @ =gPlayerData
+	ldr r0, [r0]
+	ldr r2, _08064FDC @ =0x00000404
+	adds r0, r0, r2
+	str r1, [r0]
+	ldr r0, _08064FE0 @ =gGameState
+	ldrb r0, [r0, #0x1b]
+	cmp r0, #0
+	beq _08064FD4
+	ldr r0, _08064FE4 @ =gPartnerData
+	ldr r0, [r0]
+	adds r0, r0, r2
+	str r1, [r0]
+_08064FD4:
+	pop {r0}
+	bx r0
+_08064FD8:
+	.word gPlayerData
+_08064FDC:
+	.word 0x00000404
+_08064FE0:
+	.word gGameState
+_08064FE4:
+	.word gPartnerData
 
 	thumb_func_start Player_UpdateHurtFlicker
 Player_UpdateHurtFlicker:
@@ -12105,10 +14007,10 @@ _08066680:
 _08066684:
 	.word 0x086F36DC
 _08066688:
-	.word sub_0806668C+1
+	.word GleaminBream_StateReturnHome+1
 
-	thumb_func_start sub_0806668C
-sub_0806668C:
+	thumb_func_start GleaminBream_StateReturnHome
+GleaminBream_StateReturnHome:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldr r4, [r3, #0x14]
@@ -12329,7 +14231,7 @@ GreenBanana_HandleMessage:
 	bl PlaySfx
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl HudBonusStar_Collect
+	bl HudGreenBanana_Collect
 	adds r0, r4, #0
 	bl Actor_Destroy
 _08066830:
@@ -14852,7 +16754,7 @@ KuchukaBomb_Explode:
 	movs r3, #0x82
 	lsls r3, r3, #1
 	movs r2, #0x7f
-	bl sub_08009C98
+	bl GetVolumeNearPlayer
 	adds r4, r0, #0
 	cmp r4, #0x10
 	ble _08067B60
@@ -17515,7 +19417,45 @@ _080690C4:
 	.word 0x086F4F60
 _080690C8:
 	.word KnikKnak_StateStunned+1
-	.incbin "baserom_jp.gba", 0x690CC, 0x3C
+
+	thumb_func_start KnikKnak_IsCarried
+KnikKnak_IsCarried:
+	push {lr}
+	movs r2, #0
+	ldr r1, [r0, #0x5c]
+	ldr r0, _080690E0 @ =0x08068E19
+	cmp r1, r0
+	bne _080690DA
+	movs r2, #1
+_080690DA:
+	adds r0, r2, #0
+	pop {r1}
+	bx r1
+_080690E0:
+	.word KnikKnak_StateCarried+1
+
+	thumb_func_start KnikKnak_IsStunnedOrPutDown
+KnikKnak_IsStunnedOrPutDown:
+	push {lr}
+	movs r2, #0
+	ldr r1, [r0, #0x5c]
+	ldr r0, _08069100 @ =0x08068D39
+	cmp r1, r0
+	beq _080690F6
+	ldr r0, _08069104 @ =0x08069009
+	cmp r1, r0
+	bne _080690F8
+_080690F6:
+	movs r2, #1
+_080690F8:
+	adds r0, r2, #0
+	pop {r1}
+	bx r1
+	.incbin "baserom_jp.gba", 0x690FE, 0x2
+_08069100:
+	.word KnikKnak_StateStunned+1
+_08069104:
+	.word KnikKnak_StatePutDown+1
 
 	thumb_func_start KnikKnak_OnDropped
 KnikKnak_OnDropped:
@@ -17552,7 +19492,22 @@ KnikKnak_OnThrown:
 	.incbin "baserom_jp.gba", 0x69132, 0x2
 _08069134:
 	.word KnikKnak_StateThrown+1
-	.incbin "baserom_jp.gba", 0x69138, 0x18
+
+	thumb_func_start KnikKnak_IsFlipped
+KnikKnak_IsFlipped:
+	push {lr}
+	movs r2, #0
+	ldr r1, [r0, #0x5c]
+	ldr r0, _0806914C @ =0x08068CCD
+	cmp r1, r0
+	bne _08069146
+	movs r2, #1
+_08069146:
+	adds r0, r2, #0
+	pop {r1}
+	bx r1
+_0806914C:
+	.word KnikKnak_StateFlipped+1
 
 	thumb_func_start KnikKnak_PlayStepSfx
 KnikKnak_PlayStepSfx:
@@ -18183,7 +20138,38 @@ _0806970A:
 	.incbin "baserom_jp.gba", 0x69722, 0x2
 _08069724:
 	.word gPlayerData
-	.incbin "baserom_jp.gba", 0x69728, 0x30
+
+	thumb_func_start Knocka_IsCarried
+Knocka_IsCarried:
+	push {lr}
+	movs r2, #0
+	ldr r1, [r0, #0x5c]
+	ldr r0, _0806973C @ =0x08069A41
+	cmp r1, r0
+	bne _08069736
+	movs r2, #1
+_08069736:
+	adds r0, r2, #0
+	pop {r1}
+	bx r1
+_0806973C:
+	.word Knocka_StateCarried+1
+
+	thumb_func_start Knocka_IsHidden
+Knocka_IsHidden:
+	push {lr}
+	movs r2, #0
+	ldr r1, [r0, #0x5c]
+	ldr r0, _08069754 @ =0x08069971
+	cmp r1, r0
+	bne _0806974E
+	movs r2, #1
+_0806974E:
+	adds r0, r2, #0
+	pop {r1}
+	bx r1
+_08069754:
+	.word Knocka_StateHidden+1
 
 	thumb_func_start Knocka_OnDropped
 Knocka_OnDropped:
@@ -22012,7 +23998,61 @@ _0806B500:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0x6B506, 0x5A
+	.incbin "baserom_jp.gba", 0x6B506, 0x2
+
+	thumb_func_start KongLetter_SpawnCollected
+KongLetter_SpawnCollected:
+	push {lr}
+	adds r3, r1, #0
+	lsls r2, r2, #0x18
+	lsrs r2, r2, #0x18
+	adds r1, r2, #0
+	cmp r2, #0x6b
+	beq _0806B52A
+	cmp r2, #0x6b
+	bgt _0806B520
+	cmp r2, #0x67
+	beq _0806B542
+	b _0806B550
+_0806B520:
+	cmp r1, #0x6e
+	beq _0806B53A
+	cmp r1, #0x6f
+	beq _0806B532
+	b _0806B550
+_0806B52A:
+	asrs r1, r0, #8
+	asrs r2, r3, #8
+	movs r0, #0xa
+	b _0806B548
+_0806B532:
+	asrs r1, r0, #8
+	asrs r2, r3, #8
+	movs r0, #0xb
+	b _0806B548
+_0806B53A:
+	asrs r1, r0, #8
+	asrs r2, r3, #8
+	movs r0, #0xc
+	b _0806B548
+_0806B542:
+	asrs r1, r0, #8
+	asrs r2, r3, #8
+	movs r0, #0xd
+_0806B548:
+	bl Actor_Spawn
+	adds r1, r0, #0
+	b _0806B552
+_0806B550:
+	movs r1, #0
+_0806B552:
+	ldr r0, _0806B55C @ =0x0806B789
+	str r0, [r1, #0x5c]
+	pop {r0}
+	bx r0
+	.incbin "baserom_jp.gba", 0x6B55A, 0x2
+_0806B55C:
+	.word KongLetter_StateCollected+1
 
 	thumb_func_start KongLetterK_Init
 KongLetterK_Init:
@@ -22967,7 +25007,7 @@ _0806BC46:
 	pop {r0}
 	bx r0
 _0806BC64:
-	.word sub_0806BD2C+1
+	.word Kopter_StateFlyStraight+1
 
 	thumb_func_start Kopter_Update
 Kopter_Update:
@@ -23074,8 +25114,8 @@ _0806BD26:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0806BD2C
-sub_0806BD2C:
+	thumb_func_start Kopter_StateFlyStraight
+Kopter_StateFlyStraight:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]

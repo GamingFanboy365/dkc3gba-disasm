@@ -3308,7 +3308,7 @@ _08091A14:
 	thumb_func_start FunkyGame_InitBgTileAnims
 FunkyGame_InitBgTileAnims:
 	push {r4, lr}
-	ldr r4, _08091A44 @ =0x080B9AE0
+	ldr r4, _08091A44 @ =gWorldMapTileAnim
 	adds r0, r4, #0
 	movs r1, #2
 	bl BgTileAnim_SetLayerSet
@@ -3328,7 +3328,7 @@ _08091A2E:
 	pop {r0}
 	bx r0
 _08091A44:
-	.word 0x080B9AE0
+	.word gWorldMapTileAnim
 
 	thumb_func_start FunkyGame_AdvanceBgTileAnims
 FunkyGame_AdvanceBgTileAnims:
@@ -6477,7 +6477,40 @@ _08093282:
 _08093284:
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x93288, 0x3C
+
+	thumb_func_start FunkyMine_IsInStartZone
+FunkyMine_IsInStartZone:
+	push {lr}
+	sub sp, #4
+	ldr r1, _080932B4 @ =0x03000880
+	ldr r2, [r1]
+	ldr r1, _080932B8 @ =0x03000878
+	ldr r1, [r1]
+	ldr r3, [r0]
+	ldr r0, [r0, #4]
+	str r0, [sp]
+	adds r0, r2, #0
+	movs r2, #0x12
+	bl Zones_FindAt
+	cmp r0, #0
+	beq _080932BC
+	movs r1, #0x1a
+	ldrsh r0, [r0, r1]
+	cmp r0, #0
+	bne _080932BC
+	movs r0, #1
+	b _080932BE
+	.incbin "baserom_us.gba", 0x932B2, 0x2
+_080932B4:
+	.word 0x03000880
+_080932B8:
+	.word 0x03000878
+_080932BC:
+	movs r0, #0
+_080932BE:
+	add sp, #4
+	pop {r1}
+	bx r1
 
 	thumb_func_start FunkyMine_IsTowed
 FunkyMine_IsTowed:
@@ -9595,7 +9628,39 @@ _080949F2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x94A04, 0x30
+
+	thumb_func_start Gyrocopter_Damage
+Gyrocopter_Damage:
+	push {lr}
+	adds r2, r0, #0
+	adds r2, #0x9c
+	ldr r0, [r2]
+	subs r0, r0, r1
+	str r0, [r2]
+	cmp r0, #0
+	bge _08094A18
+	movs r0, #0
+	str r0, [r2]
+_08094A18:
+	pop {r0}
+	bx r0
+
+	thumb_func_start Gyrocopter_GetCraft
+Gyrocopter_GetCraft:
+	push {lr}
+	adds r1, r0, #0
+	movs r2, #0x18
+	ldrsh r0, [r1, r2]
+	cmp r0, #0x3e
+	beq _08094A2C
+	movs r0, #0
+	b _08094A30
+_08094A2C:
+	adds r0, r1, #0
+	adds r0, #0xe0
+_08094A30:
+	pop {r1}
+	bx r1
 
 	thumb_func_start Hovercraft_Drive
 Hovercraft_Drive:
@@ -9944,7 +10009,23 @@ Hovercraft_Damage:
 _08094CEC:
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x94CF0, 0x18
+
+	thumb_func_start Hovercraft_GetCraft
+Hovercraft_GetCraft:
+	push {lr}
+	adds r1, r0, #0
+	movs r2, #0x18
+	ldrsh r0, [r1, r2]
+	cmp r0, #0x3d
+	beq _08094D00
+	movs r0, #0
+	b _08094D04
+_08094D00:
+	adds r0, r1, #0
+	adds r0, #0xe0
+_08094D04:
+	pop {r1}
+	bx r1
 
 	thumb_func_start TurboSki_Drive
 TurboSki_Drive:
@@ -10235,7 +10316,23 @@ TurboSki_Damage:
 _08094F54:
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x94F58, 0x18
+
+	thumb_func_start TurboSki_GetCraft
+TurboSki_GetCraft:
+	push {lr}
+	adds r1, r0, #0
+	movs r2, #0x18
+	ldrsh r0, [r1, r2]
+	cmp r0, #0x3c
+	beq _08094F68
+	movs r0, #0
+	b _08094F6C
+_08094F68:
+	adds r0, r1, #0
+	adds r0, #0xe0
+_08094F6C:
+	pop {r1}
+	bx r1
 
 	thumb_func_start Craft_HandleInput
 Craft_HandleInput:
@@ -18020,7 +18117,7 @@ BirdCave_FindActors:
 	ldr r0, [r5]
 	ldr r0, [r0, #0x24]
 	movs r1, #2
-	bl BirdCaveBird_SetAnim
+	bl BirdCavePrison_SetAnim
 _08098A6A:
 	pop {r4, r5}
 	pop {r0}
@@ -19037,7 +19134,7 @@ _080991E4:
 	bne _080992E8
 	ldr r0, [r2, #0x24]
 	movs r1, #2
-	bl BirdCaveBird_SetAnim
+	bl BirdCavePrison_SetAnim
 	movs r4, #0x8c
 	lsls r4, r4, #1
 	adds r0, r4, #0
@@ -19148,8 +19245,8 @@ _080992E8:
 	bx r1
 	.incbin "baserom_us.gba", 0x992F2, 0x2
 
-	thumb_func_start BirdCaveBird_Init
-BirdCaveBird_Init:
+	thumb_func_start BirdCavePrison_Init
+BirdCavePrison_Init:
 	push {lr}
 	ldr r1, [r0, #0x1c]
 	ldr r3, _08099324 @ =0x0000FFD8
@@ -19176,18 +19273,18 @@ BirdCaveBird_Init:
 _08099324:
 	.word 0x0000FFD8
 
-	thumb_func_start BirdCaveBird_Update
-BirdCaveBird_Update:
+	thumb_func_start BirdCavePrison_Update
+BirdCavePrison_Update:
 	bx lr
 	.incbin "baserom_us.gba", 0x9932A, 0x2
 
-	thumb_func_start BirdCaveBird_Destroy
-BirdCaveBird_Destroy:
+	thumb_func_start BirdCavePrison_Destroy
+BirdCavePrison_Destroy:
 	bx lr
 	.incbin "baserom_us.gba", 0x9932E, 0x2
 
-	thumb_func_start BirdCaveBird_SetAnim
-BirdCaveBird_SetAnim:
+	thumb_func_start BirdCavePrison_SetAnim
+BirdCavePrison_SetAnim:
 	ldr r0, [r0, #0x1c]
 	strb r1, [r0, #4]
 	bx lr
@@ -24192,7 +24289,44 @@ NpcBazaarBazooka_Update:
 	thumb_func_start NpcBazaarBazooka_Destroy
 NpcBazaarBazooka_Destroy:
 	bx lr
-	.incbin "baserom_us.gba", 0x9B93A, 0x3A
+	.incbin "baserom_us.gba", 0x9B93A, 0x2
+
+	thumb_func_start NpcBazooka_Init
+NpcBazooka_Init:
+	push {lr}
+	adds r2, r0, #0
+	ldr r0, [r2, #0x14]
+	ldrh r1, [r0]
+	movs r3, #1
+	adds r0, r3, #0
+	ands r0, r1
+	cmp r0, #0
+	bne _0809B954
+	ldr r0, [r2, #0x10]
+	orrs r0, r3
+	str r0, [r2, #0x10]
+_0809B954:
+	ldr r1, [r2, #0x1c]
+	movs r0, #0x80
+	strb r0, [r1]
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x9B95E, 0x2
+
+	thumb_func_start NpcBazooka_Update
+NpcBazooka_Update:
+	push {lr}
+	ldr r0, [r0, #0x1c]
+	movs r1, #0x30
+	bl AnimChannel_AdvanceLooped
+	pop {r0}
+	bx r0
+	.incbin "baserom_us.gba", 0x9B96E, 0x2
+
+	thumb_func_start NpcBazooka_Destroy
+NpcBazooka_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B972, 0x2
 
 	thumb_func_start NpcBenny_Init
 NpcBenny_Init:
