@@ -124,11 +124,135 @@ type 4 (counts 10-30) = probably stars. This still needs confirming in code.
 * Track counts: 9 9 9 8 8 9 9 6 7 5 5 8 10 9 8 7 10 7 7 7 9 8 9 8 4 7 9 8 7 3 9, which is **238 tracks** in total.
   The 238 track pointers are one contiguous list (US `0x0871E354`) pointing to **byte-aligned** streams
   (US `0x08E970ED`-`0x08F2C6CF`).
-* All songs share one table of **1658 x 0x44-byte records** (US `0x08700154`), probably instruments/samples.
+* All songs share one instrument pool, `gInstrumentTable` (US `0x08700154`): a pointer array of 1627 entries
+  (prototype 1618) to 0x44-byte instrument records (see *Sound driver formats* below).
 * The music sequence data is **byte-identical in all three versions**. Only its address changes.
 * An ARM block at US `0x080ADB00` is copied to IWRAM `0x03002A20` by code whose literals also
   hit `SOUNDCNT_H` (`0x04000082`) and `SOUNDBIAS` (`0x04000088`). This is most likely the software mixer.
 * `tools/songs.py` lists the headers.
+
+### Sound driver formats [ROM]
+
+Confirmed from the driver code while writing `tools/extract_audio.py` (US addresses).
+
+#### Driver tables (how they are found, version independent)
+
+* `Snd_Init` (US 0x080AED90, address from symbols/<ver>.sym) stores two ROM pointers: the song header pointer list
+  (into 0x03003D34; US 0x08701AC0 = gSongHeaderPtrs) and the sfx table (into 0x03001370; US 0x08701794). `tools/extract_audio.py`
+  scans Snd_Init's literal pool and keeps the pointer whose target is a list of song headers (`+4 == 480`) and the
+  one whose target is a list of sample records. The counts come from walking the lists (the sfx table ends where the
+  song pointer list starts).
+* `Snd_ProcessSongRequest` (US 0x080AEE82) loads a song header (0x14 bytes):
+  `+0` track count -> 0x03001290, `+4` PPQN (480) -> 0x030013E0, `+8` track pointer list (16 words copied to
+  0x030013A0, the per-track stream pointers), `+0xC` **program map** -> 0x0300129C, `+0x10` **instrument pool**
+  -> 0x03002A10. All songs share the same map and pool.
+* **Correction** (earlier notes said "1658 x 0x44-byte records"): `gInstrumentTable` (US 0x08700154) is a
+  **pointer array** (1627 pointers in retail, 1618 in the prototype) to 0x44-byte instrument records. Programs, the
+  key-split sub-lists (record `+0x20`) and the sfx table are all slices of this one array (US: sub-list of program 0
+  starts at pool index 1203, sfx table at pool index 1424). The header `+0xC` "channel map" is the program map:
+  byte per MIDI program = pool index, 0xFF = unused (programs 0-116 are defined).
+
+#### Sequence (track stream) format: confirmed
+
+`SndArm_UpdateSong` (US 0x080AE314, runs from IWRAM 0x03003234 once per frame): for each track it subtracts the
+per-frame time from the track's 64-bit timer (0x030027D0[track]) and, while the timer is negative, reads an event
+byte and jumps through `gSndSongEventTable` (US 0x080AE3E4, 13 offsets relative to the table). Low nibble = event,
+**high nibble = MIDI channel** (per-channel state: program 0x03001470[ch], volume 0x03001380[ch], bend
+0x03001420[ch], vibrato 0x030012F0[ch], mono 0x030014B0[ch]; voices: 6 per channel at 0x030014C0 + ch*0xF0).
+All multi-byte values are little-endian.
+
+| low nibble | bytes | handler (US) | meaning |
+|---|---|---|---|
+| 0 | 1+3 | SndArm_SongEvTempo 0x080AE084 | microseconds per quarter note (24-bit) -> SndArm_SetTempo |
+| 1 / 2 / 3 | 1+1 / 1+2 / 1+3 | SndArm_SongEvWait8/16/24 | delta time in ticks (480 PPQN); converted to us with the current tempo and added to the track timer |
+| 4 | (1+2) | retail: same handler as 5; prototype: Snd_Error stub | never used in the data |
+| 5 | 1+2 | SndArm_SongEvNoteOn 0x080AE228 | key, velocity (voice volume = velocity + 1) |
+| 6 | 1+2 | SndArm_SongEvNoteOff 0x080AE4F8 | key, velocity: every playing voice of the channel with that key -> release (state 0x12) |
+| 7 | 1+2 | SndArm_SongEvControl 0x080AE550 | controller, value (below) |
+| 8 | 1+1 | SndArm_SongEvProgram 0x080AE680 | program: pool[programMap[p]] -> 0x03001470[ch]; clears the envelope overrides |
+| 9 | 1+1 | SndArm_SongEvSkip1 | skips one byte (never used) |
+| 10 | 1+2 | SndArm_SongEvPitchBend 0x080AE6CC | 14-bit value, centre 0x2000 (stored to 0x03001420[ch]) |
+| 11 | 1 | SndArm_SongEvEndTrack | end of track (counted; when all ended, the song stops) |
+| 12 | 1 | SndArm_SongEvNop | nothing |
+
+Controllers (SndArm_SongEvControl): 1 vibrato depth; 7 channel volume; 0x14/0x15/0x16/0x17 per-channel overrides of
+attack / decay rate / sustain level / release rate (>= 0x80 = use the instrument's value); 0x64 -> 0x030013F0 (never
+used); **0x66 loop start** (saves the stream pointer, per track) and **0x67 loop jump** (restores it; loops forever);
+**0x68 section marker** (no effect while playing; `Snd_SeekToSection` skips each track to the marker whose value is
+gSongSection, used for bonus-room restarts); 0x7E / 0x7F mono on / off. Controller 0x18 occurs (twice) but is ignored.
+`gSongEventLengths` (US 0x080AF67C, used by Snd_SeekToSection) says event 4 is 5 bytes and event 9 is 3 bytes; neither
+occurs in any song, and with the lengths above every one of the 238 (prototype 250) tracks parses to its end event.
+
+Timing: `SndArm_SetTempo` stores the tempo in gSndTempo and sets the per-frame time to 60000000/3600 us (16666.67 us =
+one 60 Hz frame) regardless of tempo; wait events convert ticks to us with the tempo current when they are read. So
+the stream is ordinary MIDI timing (PPQN 480 + tempo), quantised to frames. Only track 0 holds tempo events.
+
+#### Instrument record (0x44 bytes): confirmed
+
+| off | field | evidence |
+|---|---|---|
+| +0x00 | type: 0x20 sample (0x21 same), 0x22 drum kit, 0x23 key split | SndArm_SongEvNoteOn compares 0x20/0x21/0x22/0x23 |
+| +0x04 | loop type: 1/3 one-shot, 2/4 loop (-1 in key maps) | SndArm_StartChannel stores it at voice +1; SndArm_HandleSampleEnd 0x080AEB28 |
+| +0x08 | sample rate in Hz at the base note (13379 for most, 11025/8000/12000/...) | SndArm_CalcChannelStep: step = pitch * (rate * 2^38/mixrate >> 14) >> 24 |
+| +0x0C | base note (MIDI key at which the sample plays at +0x08 Hz) | CalcChannelStep: index = voice note - base + bend; drum kits play every key at the sub-record's base note |
+| +0x10 | sample start (ROM pointer, byte aligned) | SndArm_StartChannel: voice +0xC = position |
+| +0x14 | loop length in bytes; the loop is the last loop_len bytes | HandleSampleEnd: position -= loop_len |
+| +0x18 | sample end (ROM pointer, exclusive) | MixChannelSamples: `cmp pos, [inst+0x18]` |
+| +0x1C | key map (128 bytes: key -> sub-list index, 0xFF none) | NoteOn for 0x22/0x23 |
+| +0x20 | sub-list: pointer into the pool | NoteOn |
+| +0x24..+0x30 | attack, decay, sustain, release (0-99) | SndArm_EnvAttack/Decay/Release 0x080ADE5C.. |
+| +0x34 | fine tune in cents (signed) | CalcChannelStep multiplies by 0x028F5C29 = 2^32/100 |
+| +0x38 | pitch-bend range in semitones (read from the program record) | CalcChannelStep: (bend - 0x2000) * range * 0x80000 |
+| +0x3C | vibrato rate (phase step per frame, 24-bit phase) | Snd_UpdateVibratoPhases 0x080AF074 |
+| +0x40 | vibrato depth scale (100 typical) | CalcChannelStep: (depth+1) * gSndVibratoTable[phase>>16] * scale |
+
+Pitch: semitones = note - base + fine/100 + (bend-0x2000)/0x2000 * range + vibrato; playback rate = rate *
+2^(semitones/12) (gSndPitchTable, entry 64 = 1.0, linearly interpolated between semitones). Mix rate 13379 Hz
+(`Snd_SetMixRate(0x3443)`), 23-bit fractional sample position, linear interpolation.
+
+Envelope (per frame, level 0..0x80000): attack frames = (99-attack)*32/99 (+1); 0 = instant. Decay to sustain level
+sustain/99 at gSndEnvRateTable[decay] (+1) frames; release from the current level to 0 in
+gSndEnvRateTable[release] (+1) frames, the voice stops below 1/128. Almost every record is A=99 D=99 S=99, R=90
+(about 8 frames).
+
+Voice volume: music volume (Snd_SetMusicVolume; Music_GetVolume gives 0x46 for most songs) x (channel volume+1)/128 x
+channel mix factor 0x03001400[ch]/128 x (velocity+1)/128 x envelope; each voice adds sample*vol>>7 to a 16-bit buffer
+that is clipped to 8 bits (SndArm_Mix). Only 8 voices are mixed per frame (Snd_SetMaxMixChannels(8)); the rest only
+advance.
+
+#### Samples
+
+Signed 8-bit PCM, mono, byte aligned, from `+0x10` to `+0x18`. Loop types 2/4 loop the last `+0x14` bytes, 1/3 stop at
+the end (no meaning found for 3/4 vs 1/2: only SndArm_HandleSampleEnd and SndArm_SkipChannelFrame read the field).
+The WAV `smpl` chunk gives unity note = base - fine/100 (as note + fraction) and the loop as
+`[length - loop_len, length - 1]`. The sample data lies at US 0x0871E70C-0x08E970EC (7.9 M points, 1388 samples).
+
+#### Sound effects
+
+Not sequences. `PlaySfx(id, volume, pitch)` (US 0x080AF2F2) -> `Snd_AllocSfxChannel` (0x080AF0D0) takes
+`sfxTable[id]` (an ordinary 0x20 record) and starts a voice at the record's base note (`sb = [rec+0xC]`), so an sfx
+is its sample played at its rate, scaled by the 16.16 pitch argument. 5 sfx voices (0x03003C60, 0x28 bytes each).
+Looping sfx (34 in retail) have loop type 2/4 and are stopped by Sfx_Release / Sfx_Stop.
+
+### Prototype sound data [ROM]
+
+Same formats (header, events, records, samples, sfx); `tools/extract_audio.py` handles it unchanged. Driver differences that do not
+affect the data: debug checks that call `Snd_Error` (event >= 13, event 4, key with map 0xFF, too many notes, ...),
+0x30-byte sfx voices, no track-pan reset, other RAM addresses. Content: 32 songs / 250 tracks, 194 sfx, 1618 pool
+records, 1384 samples. The prototype has no Music Player list, so names come from matching track streams against
+the US ROM (`name_source` in songs/index.json): identical songs anchor the alignment, unmatched songs between two
+anchors are paired in order. Result: 0-5, 7, 9-11, 14-20, 23-26, 28-30 are identical to retail (from 14 on, retail id
+= e3 id - 1); 6, 12, 21, 22, 27, 31 have different data (named "... (proto)"); 13 has no retail counterpart ("Cut song
+13"); this matches docs/notes.md. New detail: song 8 (Boss Boogie) differs in one byte: one note velocity in track 3
+(0x70 in e3, 0x30 in retail).
+
+### Sound: open questions
+
+* Loop types 3/4 vs 1/2 meaning unknown (driver treats them alike).
+* Controller 0x18 is not handled by the driver; 0x64 (stored to 0x030013F0, never used by the songs) has an unknown purpose.
+* MIDI cannot express the driver's "wait uses the tempo at read time" rule; with constant tempos (all songs) it makes
+  no difference.
+
 
 ## Resource archive and compression
 
@@ -526,6 +650,28 @@ Side findings from running the prototype:
       * both scales ≤ 1.0 -> `Sprite_BuildOamAffine`;
       * scaled above 1.0, or `+0x1E` set -> `Sprite_BuildOamAffineBig`.
     * Bank header: `+0` u16 **default palette** (an archive type 0 index), `+4` u16 OBJ VRAM tiles to reserve.
+    * Across all 1788 banks of the four versions a piece's tile count is always w×h/64 and its attr byte only uses
+      bits 0-3: **pieces carry no flip bits**. `Sprite_BuildOam` (US `0x0800A188`) flips the whole sprite from sprite
+      flags bits 0/1, mirroring each piece; `AnimChannel_Draw` (`0x0800CB04`) mirrors the channel offset.
+  * **Animation scripts** (frame timing lives in code-referenced scripts, not in the banks) [ROM]:
+    * 8-byte script `{u16 anim, s16 length, u8 *frames}`, one frame index per step. `AnimChannel_SetScript`
+      (US `0x0800D05C`, stops at the end and returns 1) and `AnimChannel_SetScriptKeepTime` (`0x0800CFD0`, loops)
+      advance the 24.8 script time (channel `+0x20`) by `speed * channel[+0x10] >> 8` once per game frame.
+      `AnimChannel_Init` sets `+0x10` to 0x100, so a step lasts **256/speed frames**; the speed is the call's third
+      argument (commonly 0x20-0x100). Durations are run lengths in `frames`, e.g. `{1, 12, [0,0,0,1,1,1,2,2,2,3,3,3]}`.
+    * 12-byte multi-animation script `{s16 length, s16 length, u8 *frames, u8 *anims}`, played by
+      `AnimChannel_PlayScript` (`0x0800D150`, one-shot) / `AnimChannel_PlayScriptLooped` (`0x0800D0E0`): each step sets
+      both animation and frame (e.g. Dixie's idle with blinks at `0x086EDAB0`, 80 steps).
+    * Without a script, `AnimChannel_Advance*` / `Sprite_AdvanceFrame*` add a speed to the 8.8 frame position (once,
+      looped, ping-pong or over a range).
+    * The scripts sit together at US `0x086EC3F8`-about `0x086F3500`, each frames array just before its struct:
+      521 scripts in US/EU/JP, 519 in the prototype.
+    * The 28 banks without graphics (US 76-103) are the text-sprite canvases listed in `TextSprite_PickSize`'s size
+      table (16-byte entries, bank at `+6`); the glyphs are drawn at run time.
+    * Alternate palettes the code applies with constant ids (examples): red Buzz 167, yellow Knik-Knak 180, Koco
+      182/194, Nibbla 203/204, Lurchin 172/173, extra-life balloons 31/32 on bank 22, green banana 47. Banks 0/1 use
+      palettes 14/15 (`PlayerKong_ApplyKongSprite`); these are the Kongs' own colours, and no Kong colour variants
+      were found.
   * **OBJ palettes.** There are 16 hardware slots, each refcounted by palette id:
     * tables: `gObjPalIds` (u16 id per slot, 0xFFFF = free), `gObjPalRefs`, `gObjPalFlags`;
     * flag bits: 0 = follows fades/tints, 1 = fade-exempt, 2 = dirty;

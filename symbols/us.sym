@@ -516,7 +516,7 @@
 086F3F80 gHitboxDefs                     ; data. 8-byte hitbox definitions
 086F45D4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 086F6EA4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
-08700154 gInstrumentTable                ; data. 1658 x 0x44-byte records shared by all songs
+08700154 gInstrumentTable                ; data. pointer array (1627 entries) to 0x44-byte instrument records; programs, key-split sub-lists and the sfx table (from index 1424) are slices of it
 08701AC0 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
 08701B3C gSongHeaders                    ; data. 31 x 0x14-byte song headers (480 PPQN)
 0871E354 gSongTrackPtrs                  ; data. 238 track stream pointers

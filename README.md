@@ -78,12 +78,31 @@ Regenerate with `python3 tools/symbols.py progress`. *Code area explained* count
 | `tools/mgba_harness/` | Headless mGBA harness (breakpoints, stepping, save states, screenshots) for dynamic analysis |
 | `tools/make_patches.py` | Build the IPS patches in `patches/` |
 | `tools/gen_asm.py <ver>` | Generate the byte-matching disassembly `asm/<ver>/` (recursive descent + validation loop) |
+| `tools/disasm.py <ver> <addr> [len] [--arm]` | Quick Thumb/ARM disassembly with literal-pool annotation (`pip install capstone`) |
+| `tools/extract.py <ver\|all> [--only k,k] [--skip k,k] [--list]` | Extract the game's assets to `extracted/<ver>/<kind>/` (see below) |
+
+## Asset extraction
+
+```bash
+python3 tools/extract.py all
+```
+
+This writes every asset kind for every version under `extracted/<ver>/`. Use `--only sprites,audio` to run some kinds,
+`--list` to see them, and `-o DIR` to change the output root. Each kind is a module `tools/extract_<kind>.py`, which
+also runs on its own (`python3 tools/extract_sprites.py us`). Every output folder has an `index.json` describing its
+files (ids, names, source archive entries, layouts). Needs Pillow.
+
+The output is ROM-derived, so `extracted/` is ignored by git; never commit it.
+
+| Kind | Output |
+|------|--------|
+| `sprites` | Every animation bank: assembled metasprite frames (RGBA PNG on a shared canvas, origin in the JSON), a sheet and a timed GIF per animation, GIFs per animation script, renders in each alternate palette the code uses, and per-frame piece layouts |
+| `audio` | Instrument samples (WAV with loop points), instruments as JSON, songs as MIDI with track names, sound effects, and a SoundFont (`.sf2`) for the MIDI files; `--render` on the module CLI also mixes songs to WAV |
 
 ## Patches
 
 * `patches/proto_poisonous_pipeline_fix.ips`: fixes the prototype's Poisonous Pipeline crash, a stack buffer
   overflow, by applying retail's buffer size. Apply to `A5NE` only.
-| `tools/disasm.py <ver> <addr> [len] [--arm]` | Quick Thumb/ARM disassembly with literal-pool annotation (`pip install capstone`) |
 
 ## Docs
 
