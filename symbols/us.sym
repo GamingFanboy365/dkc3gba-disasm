@@ -1739,10 +1739,10 @@
 080962DC SwankyDash_AddRotation          ; +0x18 += n, wrapped into (-0x10000, 0x10000)
 0809643C SwankyDash_IncPickups           ; +0x2C++ (called when a pickup is collected)
 0809644C SwankyDash_ResetPickups         ; +0x2C = 0
-0809645C SwankyDash_SubtractTime         ; +0x28 -= 3*n (min 0)
+0809645C SwankyDash_SubtractTime         ; +0x28 -= 3*n (min 0); called with 1 per game frame, which is 3 video frames, so the time runs in real 1/60 s
 0809647C SwankyDash_GetTime              ; +0x28
-080968C4 SwankyDash_GetTrackObjects      ; (room) -> 8-byte object list {class, a, b, distance} from 0x086F10C0
-08096930 SwankyDash_SpawnTrackObjects    ; spawns classes 327/329/330 whose distance is within 0x3FF ahead
+080968C4 SwankyDash_GetTrackObjects      ; (room) -> object list of gSwankyCourses[Swanky_GetWorld(room)] (+4)
+08096930 SwankyDash_SpawnTrackObjects    ; (state): spawns the next course objects (stars, spike balls, pillars) whose summed distance is within 0x3FF ahead; +0x20 index, +0x24 summed distance
 08097394 Dojo_FlushVideo                 ; mode 8 per-frame palette/OAM flush
 080973C0 Dojo_Init                       ; mode 8 (Cranky's Dojo): allocates state 0x03001220
 080974C0 Dojo_Update                     ; mode 8 per-frame logic (texts 31-34 "GET READY!/GO!/TRAINING COMPLETE!/OVER!")
@@ -3276,9 +3276,9 @@
 080965A4 SwankySpikeBall_Destroy         ; class 330; 4-byte bx lr stub, missed by generator
 080965A8 SwankySpikeBall_CheckHit        ; node +0x14 (actor +0xA8) == 1 -> effect 0x95 at its position, destroy
 080965EC SwankySpikeBall_SetSize         ; (actor, scale<=0x180): scales the box 0x086F10B0 into +0x8C..+0x92 and Hitbox_Set
-0809664C SwankySpikeBall_Spawn           ; (angle, size, distance): spawns class 330
+0809664C SwankySpikeBall_Spawn           ; (angle, radius, distance): spawns class 330 (+0x68 angle << 8, +0x70 radius from the tunnel axis, +0x6C distance << 8)
 080969DC SwankyDash_Project              ; (x, y, depth, *sx, *sy, *scale): perspective projection around screen centre (120,80); scale capped at 0x280
-080968DC SwankyDash_GetTimeLimit         ; word +0 of the world's track record (0x086F10C0); copied to the time at start
+080968DC SwankyDash_GetTimeLimit         ; (room) -> gSwankyCourses[world] +0: time limit in 1/60 s (2700); copied to the time at start
 080968F4 SwankyDash_CountStars           ; number of class-329 entries in the world's track list (shown with the record)
 0807E740 FrontendFish_Init               ; class 333: small red fish swimming across the FRONTEND / Diddymask Frontend background (anim bank 0x16D) [anim]
 0807E768 FrontendFish_Update             ; class 333: looped anim + Motion_Apply
@@ -3583,7 +3583,7 @@
 080A7F50 ActorFreeze_ApplyRequests       ; per frame: gRoomLeaving, gKongSwapFlag -> gActorFreeze, gActorUnfreezeRequest -> clear [tentative]
 080A7FC8 Level_SetClearedByLeadKong      ; gGameState+0x90 = 2 (Dixie) or 3 (Kiddy) and Room_SetLevelStatus with it (boss classes)
 080A87EC Boss_IsRewardCollected          ; class 68 present: its Bonus Coin bit; else 1 unless a class 69 (Bear Coin) exists [tentative]
-080A925C Swanky_IsPrizeScore             ; (room, score) -> score >= 90% of the stage's pickup total (SwankyDash_CountStars) [tentative]
+080A925C Swanky_IsPrizeScore             ; (room, score) -> ((score << 8) / SwankyDash_CountStars * 100) >> 8 > 89 (about 90% of the stars)
 080A95BC HudAnimalIcon_Clear             ; destroys gGameState+0x58 sprite, clears +0x52/+0x53 [tentative]
 080A95DC HudAnimalIcon_Update            ; animal icon (anim gGameState+0x54) flying 40 frames from +0x5C/+0x60 to a corner [tentative]
 080A9754 HudLives_Update                 ; drains gExtraLifeQueue (Lives_Add1 + sfx 0x24 / Lives_Sub1 + sfx 8) and shows the lives counter [tentative]
@@ -5436,7 +5436,7 @@
 0809F0A0 HutBramble_HasFlowerToGive      ; trade item 9 (red flower) collected and flag 0x21 (handed over) clear
 0809F8B8 HutCranky_InitPrizeIcons        ; (data, score): FlyingIconSeq_Init(+0x38, prizes of table 0x086F3904 whose threshold (5..30) <= score, 45)
 03001218 gFunkyGame                      ; data. pointer: mode 6 (Funky challenge) state: +0 state, +0x2C.. HUD sprites, +0x38 timer, +0x44 timer display, +0x84 challenge score block
-0300121C gSwankyDash                     ; data. pointer: mode 7 state (+0x18 rotation, +0x1C distance, +0x28 time, +0x2C pickups, +0x64 timer display, +0x94/+0x98 pickup HUD)
+0300121C gSwankyDash                     ; data. pointer: mode 7 state, 0xDC bytes (+0 palette fader, +0x18 rotation, +0x1C distance, +0x20/+0x24 course cursor, +0x28 time, +0x2C score, +0xC0 state, +0xCC quit, +0xD0 table, +0xD4 texture, +0xD8 floor code)
 03001220 gDojo                           ; data. pointer: mode 8 state (+0x4C critter spawner 0x24 bytes, +0x70 HUD icon channel, +0xAC counter)
 03001224 gBirdCave                       ; data. pointer: mode 9 (Banana Bird cave) state
 03001228 gCredits                        ; data. pointer: mode 12 (credits) state
@@ -5444,8 +5444,21 @@
 03001230 gEndSequence                    ; data. pointer: mode 11 (End Sequence, room 227) state
 086F1004 gFunkyDestroyCheckpoints        ; data. s32 checkpoint (map object) ids 1-17, -1 terminated: Destroy course (room 0xB7)
 086F104C gFunkyRaceCheckpoints           ; data. s32 checkpoint ids 0-18, -1 terminated: Race course (room 0xEA)
+086F10B0 gSwankySpikeBallBox             ; data. s16 box {-24,24,-24,24}, scaled by the projected size (SwankySpikeBall_SetSize)
+086F10B8 gSwankyStarBox                  ; data. s16 box {-25,25,-40,40} (SwankyStar_Init)
+086F10C0 gSwankyCourses                  ; data. 8 x {s32 time limit (1/60 s, all 2700), ptr object list}, by Swanky_GetWorld (rooms 219-226)
+086F1100 gSwankyCourseObjects            ; data. the 8 object lists back to back: {s16 class (star/spike ball/pillar), u16 angle (256 = turn), u16 radius (balls; 256 = floor), u16 distance from previous}, class -1 ends; 3 distinct courses (worlds 0/4/6, 1/3, 2/5/7)
+086F2E2C gSwankyDixieBoxes               ; data. 3 s16 boxes: run {-12,12,-32,15}, duck {-10,10,-24,0}, jump {-10,10,-40,-12}
 080E211C gBoomerGateFlags                ; data. 5 x s32 game flags 0x51-0x55 (HutBoomer_GetNextGate)
 086F3904 gCrankyPrizeIcons               ; data. 6 x {u32 icon, u8 minimum score} (5, 10, 15, 20, 25, 30) for HutCranky_InitPrizeIcons
+086F3AC4 gSwankyGreetingTexts            ; data. s16 text ids: Swanky's random greetings (15; prototype 16)
+086F3AE2 gSwankyGoodbyeTexts             ; data. s16 text ids x2: player declines
+086F3AE6 gSwankyWinTexts                 ; data. s16 text ids x4: after a win, before the prizes
+086F3AEE gSwankyLoseTexts                ; data. s16 text ids x4: after a loss, before the consolation prize
+086F3AF6 gSwankyNoCoinsTexts             ; data. s16 text ids x8: fewer than 2 Bear Coins
+086F3B08 gSwankyPrizeIcons               ; data. 8 u32 icon lists, 0-terminated (default, map locations 1-7): Bear Coin, red balloon, Bear Coin, banana bunch (prototype: + a third Bear Coin)
+086F3BA8 gSwankyConsolationIcons         ; data. u32 icon list: banana, banana bunch, banana (prototype: banana, Bear Coin, banana)
+086F3BB8 gSwankyHutMenu                  ; data. ChoiceMenu definition + 2 items (Sure! / No thanks!) for HutSwanky_OpenMenu
 0806311C Player_IsRidingObject           ; suggested from the Dixie/Kiddy twin analysis [tentative]
 08063BC4 Player_IsClimbingFuse           ; suggested from the Dixie/Kiddy twin analysis [tentative]
 08011130 BgLayer_StreamRows_L1130        ; local. inside BgLayer_StreamRows (reached by a long bl used as a jump, or not a function start)

@@ -106,7 +106,7 @@
 030012F8 gWorldMapEvent                  ; data. pointer: world-map scripted event state (WorldMapEvent_Init; events 1-8: log, cable car, fuse, Knautilus, uncover, K. Rool escape, cannon, bird flight)
 030012FC gWorldMap                       ; data. pointer: world-map state: +0 state, +8 camera actor, +0xC, +0x10 name panel state, +0xA8 node state array, +0xAC node count
 03001300 gFunkyGame                      ; data. pointer: mode 6 (Funky challenge) state: +0 state, +0x2C.. HUD sprites, +0x38 timer, +0x44 timer display, +0x84 challenge score block
-03001304 gSwankyDash                     ; data. pointer: mode 7 state (+0x18 rotation, +0x1C distance, +0x28 time, +0x2C pickups, +0x64 timer display, +0x94/+0x98 pickup HUD)
+03001304 gSwankyDash                     ; data. pointer: mode 7 state, 0xDC bytes (+0 palette fader, +0x18 rotation, +0x1C distance, +0x20/+0x24 course cursor, +0x28 time, +0x2C score, +0xC0 state, +0xCC quit, +0xD0 table, +0xD4 texture, +0xD8 floor code)
 03001308 gDojo                           ; data. pointer: mode 8 state (+0x4C critter spawner 0x24 bytes, +0x70 HUD icon channel, +0xAC counter)
 0300130C gBirdCave                       ; data. pointer: mode 9 (Banana Bird cave) state
 03001310 gCredits                        ; data. pointer: mode 12 (credits) state
@@ -4634,14 +4634,14 @@
 08091CF4 SwankyDash_DrawHud              ; timer (blinks below 600 frames) and pickup counter (+0x2C)
 08091D70 SwankyDash_IncPickups           ; +0x2C++ (called when a pickup is collected)
 08091D80 SwankyDash_ResetPickups         ; +0x2C = 0
-08091D90 SwankyDash_SubtractTime         ; +0x28 -= 3*n (min 0)
+08091D90 SwankyDash_SubtractTime         ; +0x28 -= 3*n (min 0); called with 1 per game frame, which is 3 video frames, so the time runs in real 1/60 s
 08091DB0 SwankyDash_GetTime              ; +0x28
 08091DBC SwankySpikeBall_Init            ; class 330: spiked metal ball on the Swanky's Dash track (anim bank 0x1A4), collision group 0x7B [anim]
 08091E08 SwankySpikeBall_Update          ; class 330: projects track position like the star, scales hitbox with size
 08091ED8 SwankySpikeBall_Destroy         ; class 330; 4-byte bx lr stub, missed by generator
 08091EDC SwankySpikeBall_CheckHit        ; node +0x14 (actor +0xA8) == 1 -> effect 0x95 at its position, destroy
 08091F20 SwankySpikeBall_SetSize         ; (actor, scale<=0x180): scales the box 0x086F10B0 into +0x8C..+0x92 and Hitbox_Set
-08091F80 SwankySpikeBall_Spawn           ; (angle, size, distance): spawns class 330
+08091F80 SwankySpikeBall_Spawn           ; (angle, radius, distance): spawns class 322 (+0x68 angle << 8, +0x70 radius from the tunnel axis, +0x6C distance << 8)
 08091FAC SwankyStar_Init                 ; class 329: star pickup on the Swanky's Dash track (anim bank 0x1A3 = spinning gold star), collision group 0x7A [anim]
 08092008 SwankyStar_Update               ; class 329
 0809201C SwankyStar_Destroy              ; class 329; 4-byte bx lr stub, missed by generator
@@ -4649,10 +4649,10 @@
 08092050 SwankyStar_StateTrack           ; projects the track position (+0x68 angle, +0x6C distance) to screen; collidable when 0x7800..0x95FE ahead; destroyed when passed
 0809211C SwankyStar_StateCollected       ; sfx 0x22, flies to screen (12,10) shrinking, then SwankyDash_IncPickups and destroy
 080921CC SwankyStar_Spawn                ; (angle, distance): spawns class 329
-080921F8 SwankyDash_GetTrackObjects      ; (room) -> 8-byte object list {class, a, b, distance} from 0x086F10C0
-08092210 SwankyDash_GetTimeLimit         ; word +0 of the world's track record (0x086F10C0); copied to the time at start
+080921F8 SwankyDash_GetTrackObjects      ; (room) -> object list of gSwankyCourses[Swanky_GetWorld(room)] (+4)
+08092210 SwankyDash_GetTimeLimit         ; (room) -> gSwankyCourses[world] +0: time limit in 1/60 s (2700); copied to the time at start
 08092228 SwankyDash_CountStars           ; number of class-329 entries in the world's track list (shown with the record)
-08092264 SwankyDash_SpawnTrackObjects    ; spawns classes 327/329/330 whose distance is within 0x3FF ahead
+08092264 SwankyDash_SpawnTrackObjects    ; (state): spawns the next course objects (stars, spike balls, pillars) whose summed distance is within 0x3FF ahead; +0x20 index, +0x24 summed distance
 08092310 SwankyDash_Project              ; (x, y, depth, *sx, *sy, *scale): perspective projection around screen centre (120,80); scale capped at 0x280
 08092358 SwankyDashPillar_ScaleToFrame   ; (scale, *residual, *frame): picks one of the 8 pre-drawn pillar sizes and the remaining scale factor
 08092388 SwankyDashPillar_Init           ; class 327 [anim: bank 0x1A5 orange pillar in 8 sizes]: Swanky's Dash track object
@@ -5374,7 +5374,7 @@
 080A2F08 Swanky_SetFileBest              ; (room, score)
 080A2F28 Swanky_GetRecord                ; (room) -> global best (gGameState+0x194). Needs the e3 Correction renaming 0x080A2F44 to Swanky_GetFileBest
 080A2F44 Swanky_GetFileBest              ; (room) [corrected: was Swanky_GetRecord]
-080A2F60 Swanky_IsPrizeScore             ; (room, score) -> score >= 90% of the stage's pickup total (SwankyDash_CountStars) [tentative]
+080A2F60 Swanky_IsPrizeScore             ; (room, score) -> ((score << 8) / SwankyDash_CountStars * 100) >> 8 > 89 (about 90% of the stars)
 080A2F8C Hud_Init                        ; allocates every HUD counter block (Bonus Coin, DK Coin, Bear Coin, cogs, bananas, extra lives...)
 080A3178 Hud_Update                      ; per-frame HUD update (skipped while paused/frozen)
 080A3210 Hud_CountActive                 ; -> number of HUD effects still running (used by boss exits) [tentative]
@@ -5776,7 +5776,20 @@
 0872BDFC gMapDataTypeInfo                ; data. 8-byte records per map-data type; +4 = entry size
 0872D770 gFunkyDestroyCheckpoints        ; data. s32 checkpoint (map object) ids 1-17, -1 terminated: Destroy course (room 0xB7)
 0872D7BC gFunkyRaceCheckpoints           ; data. s32 checkpoint ids 0-18, -1 terminated: Race course (room 0xEA)
+0872D81C gSwankySpikeBallBox             ; data. s16 box {-24,24,-24,24}, scaled by the projected size (SwankySpikeBall_SetSize)
+0872D824 gSwankyStarBox                  ; data. s16 box {-25,25,-40,40} (SwankyStar_Init)
+0872D82C gSwankyCourses                  ; data. 8 x {s32 time limit (1/60 s, all 2700), ptr object list}, by Swanky_GetWorld (rooms 219-226)
+0872D86C gSwankyCourseObjects            ; data. the 8 object lists back to back: {s16 class (star/spike ball/pillar), u16 angle (256 = turn), u16 radius (balls; 256 = floor), u16 distance from previous}, class -1 ends; 3 distinct courses (worlds 0/4/6, 1/3, 2/5/7)
+0872F598 gSwankyDixieBoxes               ; data. 3 s16 boxes: run {-12,12,-32,15}, duck {-10,10,-24,0}, jump {-10,10,-40,-12}
 0872FF3C gCrankyPrizeIcons               ; data. 6 x {u32 icon, u8 minimum score} (5, 10, 15, 20, 25, 30) for HutCranky_InitPrizeIcons
+087300E0 gSwankyGreetingTexts            ; data. s16 text ids: Swanky's random greetings (15; prototype 16)
+08730100 gSwankyGoodbyeTexts             ; data. s16 text ids x2: player declines
+08730104 gSwankyWinTexts                 ; data. s16 text ids x4: after a win, before the prizes
+0873010C gSwankyLoseTexts                ; data. s16 text ids x4: after a loss, before the consolation prize
+08730114 gSwankyNoCoinsTexts             ; data. s16 text ids x8: fewer than 2 Bear Coins
+08730124 gSwankyPrizeIcons               ; data. 8 u32 icon lists, 0-terminated (default, map locations 1-7): Bear Coin, red balloon, Bear Coin, banana bunch (prototype: + a third Bear Coin)
+087301E4 gSwankyConsolationIcons         ; data. u32 icon list: banana, banana bunch, banana (prototype: banana, Bear Coin, banana)
+087301F4 gSwankyHutMenu                  ; data. ChoiceMenu definition + 2 items (Sure! / No thanks!) for HutSwanky_OpenMenu
 08730480 gUnusedTourMapEvents            ; data. 13 {map room, event id} pairs; read by UnusedTour_NextMapEvent [tentative]
 08730568 gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
 087305A8 gHitboxDefs                     ; data. 8-byte hitbox definitions

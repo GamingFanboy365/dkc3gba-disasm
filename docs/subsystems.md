@@ -3161,3 +3161,175 @@ Sound helpers (same code in all three versions, unnamed in US)
   moves, so the .sym has 51 + 3 + VBlankCallback_Default = 55 lines.
 - Tentative: the 4 hook stubs, the 3 sound helpers and `__eqdf2`.
 - Plus 7 double-name fixes per version and 6 other corrections to existing eu.sym/jp.sym lines (sections above).
+
+## Swanky's Dash (game mode 7): courses, state, scoring, prizes
+
+All addresses are US unless stated. EU/JP code is the same apart from text ids and fonts (see the end). The prototype
+(e3) differences are listed in their own section.
+
+### Archive type 9 holds no course data
+
+* Type 9 is graphics only: entries 0-7 (prototype 0-6) are 256x256 8bpp floor textures, the last entry is the
+  76800-byte projection table. `SwankyDash_LoadGraphics` (`0x08095E74`) loads the room's texture
+  (`Resource_LoadUnpacked(9, tex)`, not entry `world`) into `gSwankyDash +0xD4`; `SwankyDash_LoadCommonData`
+  (`0x08095F98`) loads the table into `+0xD0`. Both are rendered by `tools/extract_backgrounds.py` (swanky_dash/).
+  `SwankyDash_Init` (`0x08095D38`) loads no resource.
+* Room -> texture / BG palette (switch in `SwankyDash_LoadGraphics`): retail 219->3/0x1DC, 220->2/0x1DD,
+  221->5/0x1DF, 222->4/0x1DE, 223->1/0x1DB, 224->6/0x1E0, 225->7/0x1E1, 226->3/0x1DC. Retail texture 0 is used by no
+  room; it is byte-identical to the prototype's texture 0, which the prototype uses for rooms 220 and 226
+  (prototype: 219->3, 220->0, 221->2, 222->4, 223->1, 224->5, 225->6, 226->0; palettes 0x1CD-0x1D3). Prototype
+  textures 1-6 differ from all retail ones; the projection table is identical in all versions.
+* The projection table and the objects use the same geometry, checked against the table: the depth byte of a
+  pixel at distance rho from the screen centre (120,80) is 8192/rho (e.g. (120,0) -> 102, (0,80) -> 68,
+  (120,140) -> 136), which is the depth at which `SwankyDash_Project` puts the floor (radius 256). The angle byte is
+  128 at the top, 191 right, 255 bottom, 65 left. So an object at distance D lies on texel row D & 255, and an
+  object at angle a on texel column (a + 128) & 255.
+
+### Course data: `gSwankyCourses` (`0x086F10C0`)
+
+* 8 records `{s32 time limit, ptr object list}`, indexed by `Swanky_GetWorld(room)` (rooms 219-226).
+  `SwankyDash_GetTimeLimit` (`0x080968DC`) reads +0, `SwankyDash_GetTrackObjects` (`0x080968C4`) reads +4.
+* Object list (`0x086F1100`-`0x086F2D97`, the 8 lists back to back): 8-byte records
+  `{s16 class, u16 a, u16 b, u16 delta}`, ended by class -1 (`SwankyDash_SpawnTrackObjects` `0x08096930`,
+  `SwankyDash_CountStars` `0x080968F4`).
+  * `delta` = distance from the previous object (first object: from the start). `+0x24` of the state keeps the
+    running sum and `+0x20` the next record index. A record is spawned once `sum - (distance >> 8) <= 0x3FF`.
+    `delta` = 0 places two objects side by side.
+  * class 329 `SwankyStar`: `SwankyStar_Spawn(a, distance)`; a = angle. Stars lie on the floor (radius 256,
+    `SwankyStar_StateTrack` `0x0809671C` multiplies sin/cos by 0x100).
+  * class 330 `SwankySpikeBall`: `SwankySpikeBall_Spawn(a, b, distance)`; a = angle, **b = radius from the tunnel
+    axis** (actor `+0x70`, multiplied with sin/cos in `SwankySpikeBall_Update` `0x080964D4`). It is not a size: the
+    sprite and hitbox scale come from the projection. Every ball in every course has b = 128 (halfway between the
+    floor and the axis).
+  * class 327 `SwankyDashPillar`: `SwankyDashPillar_Spawn(0, a, distance)` (a = angle, b unused). No course uses it
+    in any version. Its Update feeds its own previous screen position back into `SwankyDash_Project` as the
+    offset, so it would drift [tentative: unfinished object].
+  * Angle: 256 = full turn; only a & 255 is used (`lsls #0x18` in the projection), so a = 260 (used by some balls)
+    is 4. On screen an object is at angle `a - (rotation >> 8)`: 0 = top, 64 = right, 128 = bottom.
+    Dixie always stands at the bottom, i.e. at track angle `(rotation >> 8) + 128`; she starts at rotation 0, angle
+    128. Checked in the emulator: running World 1 without touching the d-pad collects exactly the angle-128 stars
+    (distances 1708-1900, 3010, 3970, ...) and the score is reset at the angle-128 balls (3202, 5122).
+* Contents, identical in US/EU/JP/e3 except for the class numbers (prototype 321/322/319):
+  | course | worlds (rooms) | objects | stars | balls | length | min. winning score |
+  |---|---|---|---|---|---|---|
+  | A `0x086F1100` | 0 Lake Orangatanga, 4 K3, 6 Razor Ridge (219, 223, 225) | 104 | 100 | 4 | 9836 | 91 |
+  | B `0x086F1448` | 1 Kremwood Forest, 3 Mekanos (220, 222) | 120 | 112 | 8 | 10480 | 102 |
+  | C `0x086F1810` | 2 Cotton-Top Cove, 5 Pacifica, 7 Kaos Kore (221, 224, 226) | 118 | 108 | 10 | 10512 | 98 |
+
+  Each world has its own copy of the list (byte-identical copies). All time limits are 2700 (45 s). The prototype
+  swaps the names of rooms 224/225 (Razor Ridge / Pacifica) but keeps the lists by room, so Razor Ridge runs
+  course C there and Pacifica course A.
+* Layout: stars come in runs of 4 at 64-unit spacing, often stepping 32 angle units per star (spirals around the
+  tunnel); the extractor's PNG shows them.
+
+### Timing and movement
+
+* The mode-7 loop (`EnterSwankysDash` `0x08095BD4`) runs one game frame per 3 VBlanks (20 Hz): the floor redraw is
+  that slow. Checked in the emulator: the time at `gSwankyDash +0x28` drops by 3 every 3rd video frame.
+* Time is in 1/60 s: `SwankyDash_SubtractTime(1)` (`0x0809645C`) removes 3 per game frame, so 2700 = 45 real
+  seconds = 900 game frames; the HUD timer (`TimerDisplay_Draw`, frames -> min:sec:hundredths via
+  `gFramesPerTimeUnit`) counts real time and blinks below 600 (`SwankyDash_DrawHud` `0x080963C0`).
+* Speed (`SwankyDixie_StateRun` `0x08096C78`, `SwankyDixie_ApplyMotion` `0x08097180`): +0x90 per game frame while
+  time remains, friction 0x18, clamp 0..0xC00, i.e. at most 12 distance units per game frame. Running is
+  automatic; 900 x 12 = 10800, just over the longest course (10512), so a run with no stumble reaches the end with
+  little to spare. The emulator run that stumbled on 3 balls reached about 9600 on course A.
+* Steering: Left/Right add +-0xC0 to the turn rate (clamp +-0x600, friction 0x60); rotation (`+0x18`) is 0x10000
+  per turn, so at most 6 angle units per game frame. Left increases the rotation.
+* Visibility: spawned 0x3FF units ahead; drawn behind Dixie while less than 0x8700 (24.8) ahead; collidable while
+  0x7800..0x95FE ahead (`SwankyStar_StateTrack`, `SwankySpikeBall_Update`); destroyed when 0x43FF or less ahead.
+* Hitboxes `{s16 x0, x1, y0, y1}` [tentative order]: star `0x086F10B8` (-25,25,-40,40), fixed scale; ball
+  `0x086F10B0` (-24,24,-24,24) scaled by the projected size (`SwankySpikeBall_SetSize`, cap 0x180); Dixie
+  `0x086F2E2C` run (-12,12,-32,15), `0x086F2E34` duck (-10,10,-24,0), `0x086F2E3C` jump (-10,10,-40,-12).
+
+### Scoring
+
+* A touched star (group 0x7A) starts `SwankyStar_StateCollected` (`0x080967E8`): it flies to the HUD and calls
+  `SwankyDash_IncPickups` (`+0x2C`++) about 22 game frames later.
+* A touched spike ball (group 0x7B): sfx 0xA, `SwankyDash_ResetPickups` (`+0x2C` = 0) and Dixie stumbles
+  (`SwankyDixie_HandleContacts` `0x08097204`). So the score is the stars collected since the last ball hit. Because
+  the increment is delayed, a star touched just before a ball still counts after the reset (seen in the emulator:
+  reset at the 3202 ball, then +1 from the 3010 star).
+* Retail ignores contacts once the time is 0 (`SwankyDixie_Update` `0x08096BA0` skips HandleContacts and zeroes the
+  keys).
+* Pause: Start in state 4 -> state 5 (dimmed, "Press SELECT to quit." text 6, `gGamePaused` = 1); Start resumes,
+  Select sets `+0xCC` and fades out; `SwankyDash_Exit` (`0x08095E0C`) then forces the score to 0.
+* Exit: `gGameState +0x170` = score. Record mode (`gGameState +0x180`, set by the Extras world select): new global
+  record (`Swanky_IsNewRecord`, > `gGameState +0x19C[world]`) -> frontend screen 48 (name entry), else 47; hut mode
+  -> room 201 (Swanky's hut).
+* Win test `Swanky_IsPrizeScore` (`0x080A925C`): `((score << 8) / stars * 100) >> 8 > 89` (`Divide(stars,
+  score << 8)`), i.e. at least 91/100, 102/112 or 98/108. Not tentative any more.
+
+### `gSwankyDash` (`0x0300121C`, 0xDC bytes, `AllocA` in `EnterSwankysDash`)
+
+| off | meaning |
+|---|---|
+| +0x00..+0x17 | palette fader passed to `PaletteFade_Apply` each frame: +0 flags, +4 s16 level (fade in +0xC/frame to 0x100, pause 0xC0, fade out -0xC), +6 applied level (forced to 0xFFFF each frame so it reapplies) |
+| +0x18 | s32 rotation, 0x10000 per turn, wrapped into (-0x10000, 0x10000) |
+| +0x1C | s32 distance, 24.8 (floor row = distance >> 8) |
+| +0x20 | next object-list index |
+| +0x24 | distance of the last spawned object (running sum of deltas) |
+| +0x28 | time left, 1/60 s |
+| +0x2C | score (pickups since the last ball) |
+| +0x30/+0x34/+0x38 | "GET READY!" (text 35) sprite, width, height |
+| +0x3C/+0x40/+0x44 | "GO!" (text 36) |
+| +0x48/+0x4C/+0x50 | "TIME UP!" (text 37) |
+| +0x54 | pause sprite (bank 0x1E); +0x58/+0x5C/+0x60 "Press SELECT to quit." sprite, width, height |
+| +0x64..+0x93 | TimerDisplay |
+| +0x94 | star icon sprite (bank 0x6E) |
+| +0x98..+0xBF | DigitCounter (score) |
+| +0xC0 | state: 1 fade in, 2 GET READY (20 frames), 3 GO (20 frames, then HUD + `SwankyDixie_Spawn`), 4 run, 5 pause, 6 TIME UP (40 frames), 7 fade out -> Exit |
+| +0xC4 | previous state (first frame of a state = they differ); +0xC8 state timer (+3 per frame) |
+| +0xCC | u8 quit flag |
+| +0xD0 / +0xD4 / +0xD8 | projection table / floor texture / RAM copy of `SwankyDashArm_DrawFloor` |
+
+`SwankyDash_Init` also sets `gGameState +0x17C` = 1 ("back from a game", read and cleared by `HutSwanky_Init`),
+`+0x170` = 0, `+0x174` = 0 (no reader found), `+0x178` = room.
+
+### Swanky's hut (`HutSwanky_Update` `0x080A08B4`)
+
+* States: 0 greeting (text 58 the first time, flag 0x2D; then one of 15 from `0x086F3AC4`, texts 78..63), 1 "Will
+  you give it a try?" (59), 2 menu Sure!/No thanks! (`0x086F3BB8`). Sure: with at least **2 Bear Coins**
+  (`gGameState +0xA4`) take 2 -> 5, else 4. No / B -> 3.
+  3 goodbye (`0x086F3AE2`: 101, 100) and exit; 4 not enough coins (`0x086F3AF6`: 86..79) and exit; 5 rules (61 the
+  first time, flag 0x2E, else 62), `gGameState +0x180` = 0, go to `Swanky_GetRoomForMapLocation(gGameState+0xE4)`.
+* Back from a game (`HutSwanky_Init` `0x080A070C`, `gGameState +0x17C` set): win -> 6, else 8. A new per-file best
+  (`gGameState +0x1A4[world]`) is stored, saved (`SaveGlobalData`) and the BEST SCORE line blinks.
+  * 6: sfx 0x9C, text 87 "You got XX out of YY stars!" (YY = `SwankyDash_CountStars`); the first win (flag 0x4D
+    clear) -> 7: text 88 and state 14 flies the hut's Banana Bird (flag 0x4D) to Dixie; -> 9 (random of 95..92)
+    -> 11: prizes.
+  * 8: text 89 (loss) -> 10 (random of 99..96) -> 12: consolation.
+* Prizes (`HutSwanky_InitPrizeIcons` `0x080A0C8C`, `FlyingIconSeq_Init(list, 45)`), u32 icon kinds 0-terminated
+  (`FlyingIcon_Deliver`: 1 banana, 2 bunch of 10, 3 red balloon = 1 life, 15 Bear Coin):
+  * win: one list per map location 1-7 plus default (`0x086F3B08` + 0x14 * n), all `{15, 3, 15, 2}`: 2 Bear Coins
+    (the stake back), 1 life, 10 bananas.
+  * consolation `0x086F3BA8`: `{1, 2, 1}` = 12 bananas.
+
+### Prototype (e3) differences
+
+* Classes 321 star / 322 ball / 319 pillar; collision groups 0x74/0x75 (retail 0x7A/0x7B); ball-hit effect 0x2E
+  (retail 0x95). Courses, time limits and the prize rule are the same.
+* Textures and room->texture map as above (7 textures).
+* `SwankyDixie_Update` (e3 `0x080924D4`) runs `HandleContacts` even when the time is up.
+* Prizes (e3 `0x08730124` + 0x18 * n): win `{15, 3, 15, 2, 15}` = 3 Bear Coins + life + bunch (net +1 coin);
+  consolation (`0x087301E4`) `{1, 15, 1}` = a Bear Coin and 2 bananas.
+* Hut: 16 greetings (`0x087300E0`, texts 75..60); the menu handles only results 1 and 2, so B (-1) closes the menu
+  without leaving the state [tentative: probably a stuck hut]. Text ids are 3 lower; the gGameState fields are 8
+  lower (+0x168 score, +0x16C, +0x170 room, +0x174 back flag, +0x178 record mode, records +0x194/+0x19C).
+* Anim banks: e3 loads 0x1B1 and 0x86 and shares 0x1B1/0x1B2 (retail loads 0x1A3, 0x7C, 0x95, shares
+  0x1A3/0x1A4); HUD star icon bank 0x75 (retail 0x6E); Dixie's entry sprite bank 0x1B0 (retail 0x1A2).
+* Exit goes to frontend screens 46/45 (retail 48/47).
+
+### EU / JP
+
+* EU: same data and logic (tables at `0x0870ED00`, ...); text ids +2; in `gLanguage` 1 the BEST SCORE text uses
+  font 0. EU/JP `SwankyDash_Update` creates the GET READY/GO/TIME UP sprites with font 1 (US 3) and the pause cursor
+  through `Pause_CreateCursorSprite`. JP `HutSwanky_SayResult` converts the numbers with `Str_ConvertToText16`.
+
+### Still unknown
+
+* `gGameState +0x174`: cleared by `SwankyDash_Init`; no reader found in the Swanky code.
+* Hitbox field order {x0,x1,y0,y1} is inferred from the symmetric boxes; how useful ducking/jumping is against
+  the radius-128 balls was not measured (the ball box seems to overlap the duck box at contact depth) [tentative].
+* The Dixie animation scripts around `0x086F2D90`-`0x086F2E2B` (run `0x086F2DA0`, duck `0x086F2DAC`/`0x086F2DC4`,
+  jump `0x086F2DEC`, `0x086F2E14`) were not decoded.
+* The pillar's intended use (no data uses it).

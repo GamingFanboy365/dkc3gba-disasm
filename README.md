@@ -102,6 +102,7 @@ The output is ROM-derived, so `extracted/` is ignored by git; never commit it.
 | `audio` | Instrument samples (WAV with loop points), instruments as JSON, songs as MIDI with track names, sound effects, and a SoundFont (`.sf2`) for the MIDI files; `--render` on the module CLI also mixes songs to WAV |
 | `text` | Every text bank and language as `.txt` and JSON (control codes, flags, which code uses each id); the credits bank |
 | `levels` | Every room as JSON: record fields, object lists (terrain, zones, camera lines, walls), actor placements, world-map data and nodes, banana layouts and exits |
+| `swanky` | Swanky's Dash: each world's course (stars, spike balls, distances, time limit) as JSON and as a map drawn on the world's floor texture, plus the scoring rules and prizes |
 | `tables` | The data tables named in `symbols/<ver>.sym` (actor classes, frontend screens, cheats, hitboxes, fonts, ...) decoded to JSON, plus a few found through code |
 | `raw` | Every resource-archive entry of all 10 types, decompressed to `.bin`, so nothing is left unexported |
 

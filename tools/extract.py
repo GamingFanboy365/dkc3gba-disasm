@@ -20,7 +20,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 from common import REPO_ROOT, VERSIONS  # noqa: E402
 
-ORDER = ["palettes", "sprites", "backgrounds", "audio", "text", "levels", "tables", "raw"]
+ORDER = ["palettes", "sprites", "backgrounds", "audio", "text", "levels", "swanky", "tables", "raw"]
 
 
 def modules():

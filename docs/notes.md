@@ -334,7 +334,7 @@ in all four versions** (US 1542, EU 1559, JP 1546, prototype 1546 entries). See 
 | 6 | 194/194/194/195 | per-room **actor placement list** (record `+0x0C`; see Actor system) |
 | 7 | 30/31/31/29 | world-map data (record `+0x0E`) |
 | 8 | 2/6/2/2 | **text banks**: entry 0 = main text (EU: one entry per language), entry 1 = secondary bank for ids >= 10000 (see Text) |
-| 9 | 9/9/9/8 | **Swanky's Dash track data**, all LZ77: `SwankyDash_Init` loads entry `world` into `gSwankyDash +0xD4`, `SwankyDash_LoadCommonData` loads the last entry (retail 8, prototype 7) into `+0xD0`. Format not decoded |
+| 9 | 9/9/9/8 | **Swanky's Dash graphics**, all LZ77: 256x256 8bpp floor textures (retail 0-7, prototype 0-6; retail texture 0 is used by no room) and, last, the 76800-byte floor projection table. `SwankyDash_LoadGraphics` picks the texture per room; `SwankyDash_LoadCommonData` loads the table. The courses are a ROM table, `gSwankyCourses` (see docs/subsystems.md) |
 
 ### Room object lists, banana layouts and world-map nodes [ROM]
 
@@ -1264,4 +1264,4 @@ group, class and player-data field numbers) are not listed.
 * ~~Rip and compare the prototype's changed/cut songs.~~ `tools/extract_audio.py` exports them as MIDI (Prototype sound data).
 * After the disassembly is done: MediaWiki articles on the game's subjects and technical topics.
 * ~~Scripts that extract every asset, including metasprites assembled from their tiles.~~ Done: `tools/extract.py`.
-* BG layer block `+0x0A`/`+0x0C`/`+0x10`, 8bpp layers (if any), the Swanky's Dash track format (archive type 9). (The magenta slots are animated tiles, now explained.)
+* BG layer block `+0x0A`/`+0x0C`/`+0x10`, 8bpp layers (if any), (Swanky's Dash courses: decoded, see docs/subsystems.md). (The magenta slots are animated tiles, now explained.)
