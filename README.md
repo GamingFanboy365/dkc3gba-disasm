@@ -90,12 +90,13 @@ python3 tools/extract.py all
 This writes every asset kind for every version under `extracted/<ver>/`. Use `--only sprites,audio` to run some kinds,
 `--list` to see them, and `-o DIR` to change the output root. Each kind is a module `tools/extract_<kind>.py`, which
 also runs on its own (`python3 tools/extract_sprites.py us`). Every output folder has an `index.json` describing its
-files (ids, names, source archive entries, layouts). Needs Pillow.
+files (ids, names, source archive entries, layouts). Needs Pillow; backgrounds and audio rendering also need numpy.
 
 The output is ROM-derived, so `extracted/` is ignored by git; never commit it.
 
 | Kind | Output |
 |------|--------|
+| `backgrounds` | Every room's layers and composite (hardware layer order, animated tiles applied), tilesets, metatile sets, tile-animation strips and GIFs, world-map node overlays, frontend screens, fonts and the Swanky's Dash floors (needs numpy) |
 | `sprites` | Every animation bank: assembled metasprite frames (RGBA PNG on a shared canvas, origin in the JSON), a sheet and a timed GIF per animation, GIFs per animation script, renders in each alternate palette the code uses, and per-frame piece layouts |
 | `palettes` | Every palette (archive type 0) as a PNG swatch, a JASC `.pal` and JSON, named by its first known user |
 | `audio` | Instrument samples (WAV with loop points), instruments as JSON, songs as MIDI with track names, sound effects, and a SoundFont (`.sf2`) for the MIDI files; `--render` on the module CLI also mixes songs to WAV |

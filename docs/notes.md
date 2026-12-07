@@ -388,8 +388,35 @@ Decoded for `tools/extract_levels.py` (US addresses).
 * **Chars** (type 4): plain 4bpp tiles, indices relative to the layer's own chars.
 * Layer blocks 0/1 of levels usually share fours+chars with two different maps (the main play layer and
   a second layer); blocks 2/3 are parallax/backdrop layers. The renderer draws block 3 at the back.
-* Known gaps: animated/cycled palette slots show as their placeholder colour (bright magenta on the world map),
-  sprites (title logo etc.) are not part of BG data, and the layer `+0x06`.. fields (priority/scroll?) are unused.
+* Layer block fields after the three resource ids, from `LoadBackground` (US `0x0800FD98`) and `Background_Init`
+  (`0x0800F8E0`) [ROM]:
+  * `+6` flags, copied to the layer's `+0x2A`: 0x100 text layer, 0x200 off, 0x8 static, 0x40 no scroll-register writes
+    (scroll driven by the room effect);
+  * `+8` u8 **BG priority** (layer `+0x2D`), so layers are drawn by (priority, BG number). Drawing by number alone hid
+    the title screen's islands behind the sea;
+  * `+0xA`, `+0xC`, `+0x10` are copied to `+0x30`, `+0x34`, `+0x38` (meaning not traced).
+* **The magenta on the world map is not a palette cycle**: the chars hold placeholder tiles where tiles are
+  animated, and `BgTileAnim` sets copy the real frames in [ROM]:
+  * set `{u32 n, ptr entry[n]}`, entry `{u16 first tile, u8 tiles, u8 frames, ptr frame[frames]}`, 32 bytes per tile
+    per frame, tile index relative to the layer's chars (`BgTileAnim_Register` `0x08016008`, `_SetFrame`
+    `0x0801609C`, `_Advance` `0x08016128`);
+  * no timing in the data: the code calls `BgTileAnim_Advance(entry, speed, layer)` every frame with an 8.8 speed.
+    Snow 0x80 (`RoomFxSnow_AnimateBg1Tiles`); world maps and Funky's game 0x20 (each entry starts 16 positions later);
+    Ripcurl Reef 0x18-0x3C per entry (`RoomFxRipcurlReef_VBlank`); the Konveyor set's speed comes from the level state
+    (`gLevelState +0x50/+0x52`);
+  * five sets in retail (snow, world map, Ripcurl Reef, Konveyor, and one with no code reference, `gUnusedTileAnim`,
+    4 entries × 9 tiles × 16 frames); the prototype has no Konveyor set.
+* Other palette effects are computed in code, not table-driven: brightness flashes (Lightning Lookout, Floodlit Fish,
+  Stormy Seas), cross-fades (`RoomFxSnow_GetAltPalette` maps US palettes 0x15D/0x18A/0x18E to 0x174/0x18B/0x18F; the
+  Knautilus world-map event fades to 0x1B4), and HDMA gradients (`DepthGradient_Init`, `LogoIntro_InitGradient`).
+* **Swanky's Dash floor** (`SwankyDashArm_DrawFloor` US `0x080DCFE0`): a 240×160 mode-4 tunnel. A 76800-byte table
+  gives `{depth, angle}` per pixel and the texel is `tex[((depth + distance) & 255) * 256 + ((angle + rotation) & 255)]`
+  from the world's 256×256 type-9 texture.
+* **Fonts** (`GetFont` `0x080DD828`, `gFontTable`): descriptor `{s16 glyph w, line h, cell h, accent rows, ?, ?, ?,
+  tiles per glyph; s16 chars id @+0x10; ptr char map @+0x14}`; the char map gives `{u8 glyph, u8 accent, s8 width, 0}`
+  per code from 0x20, the accent glyph ORed over the base. 4 fonts in US/EU/prototype, 6 in JP (4/5 are kana).
+* Known gaps: blending and HDMA are not modelled (shadow and light-ray layers render opaque), parallax layers are
+  not placed at their scroll ratio, and sprites (title logo etc.) are not part of BG data.
 
 Proof for types 2/3/4: the developer log's sizes match exactly. For example, Warning Page layer 0
 (`fours layer 0:1172`, `chars, size:368, 0x2e00`, `map layer 0 size :76`) = type 2 #93 (1172 bytes),
@@ -1233,8 +1260,8 @@ group, class and player-data field numbers) are not listed.
 * Confirm bonus types 1/2/4 in code.
 * Decode the remaining record fields (`+0x08`-`+0x14`, `+0x20`, `+0x2C`-`+0x34`, `+0x3C`).
 * Work out whether `SPRITE GRID` / `Trev's Test Level` can be reached (debug menu? cheat?).
-* Decode the music track stream format and the 0x44-byte instrument records.
-* Rip and compare the prototype's changed/cut songs.
+* ~~Decode the music track stream format and the 0x44-byte instrument records.~~ Done (Sound driver formats).
+* ~~Rip and compare the prototype's changed/cut songs.~~ `tools/extract_audio.py` exports them as MIDI (Prototype sound data).
 * After the disassembly is done: MediaWiki articles on the game's subjects and technical topics.
-* After the disassembly is done: scripts that extract every asset, including metasprites assembled from their tiles.
-* Palette animation (magenta placeholder slots), BG layer `+0x06`.. fields, 8bpp layers (if any).
+* ~~Scripts that extract every asset, including metasprites assembled from their tiles.~~ Done: `tools/extract.py`.
+* BG layer block `+0x0A`/`+0x0C`/`+0x10`, 8bpp layers (if any), the Swanky's Dash track format (archive type 9). (The magenta slots are animated tiles, now explained.)
