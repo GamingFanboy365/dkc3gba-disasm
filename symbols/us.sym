@@ -104,7 +104,7 @@
 08004B84 HeapAlloc
 08004E44 Free
 080056B8 ApproxDistance                  ; octagonal |dx|,|dy| approximation
-080057E0 Room_LoadType7                  ; record +0x0E -> type 7 (world-map data)
+080057E0 Room_LoadType7                  ; record +0x0E -> type 7 data (resource id)
 080062B0 CollectGridCellsInBox           ; appends grid cells covered by a box to a list. NO bounds check
 0800634C CellList_Query0                 ; 0x124-byte stack list (72 cells); prototype had 0x104 (64)
 08006360 CellList_Query1                 ; same
@@ -512,12 +512,16 @@
 080E3A10 gResourceDirectory              ; data. 10 x u32 offsets into the resource archive
 080E3A38 gResourceArchive                ; data. archive base (see GetResource)
 086EBD8C gSineTable                      ; data. s16 sine table used by Sin/Cos
+086EBF8C gTextIconTable                  ; data. 13 x 0x10-byte inline text icons {s16 anim bank (-1 none), s16 animation, s16 control code, s16 width px, u32 animate mode 0-3, s16 speed, pad} (TextIcon_GetWidth, TextIcon_Place, TextIcons_Update)
+086EC05C gTextSpriteSizes                ; data. 28 x 0x10-byte text-sprite canvases {s16 OBJ w, s16 OBJ h, s16 pieces, s16 anim bank (76-103), s16 tile bytes, s16 max text width, s16 max text height, s16 columns}; TextSprite_PickSize takes the smallest that fits
 086EF444 gObjectTypeSizes                ; data. 16-byte record per object type: {id, count fn +4, build fn +8, entry size +0xC, per-point size +0xD}
 086F3F3C gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
 086F3F80 gHitboxDefs                     ; data. 8-byte hitbox definitions
 086F45D4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 086F6EA4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
+087000E8 gIrisWipeKinds                  ; data. 1 x {u16 anim bank, u8 kind, u8 quadrant mirror mode (3 = h, v and hv copies)}; searched by IrisWipe_GetKindAnim / _GetKindMirror
 08700154 gInstrumentTable                ; data. pointer array (1627 entries) to 0x44-byte instrument records; programs, key-split sub-lists and the sfx table (from index 1424) are slices of it
+08701794 gSfxTable                       ; data. 203 pointers to sfx instrument records (loop type 3/4), a slice of gInstrumentTable; ends where gSongHeaderPtrs starts; Snd_Init stores its address in IWRAM
 08701AC0 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
 08701B3C gSongHeaders                    ; data. 31 x 0x14-byte song headers (480 PPQN)
 0871E354 gSongTrackPtrs                  ; data. 238 track stream pointers
@@ -1330,7 +1334,7 @@
 0803E284 Dixie_StateInBarrel28           ; as Dixie_StateInBonus for class 28 (group 41), game mode 2 [tentative]
 0803E304 Dixie_StateLevelEnd             ; walks right (x vel 0x100), camera style 3 [tentative]
 0803E50C Dixie_StateInBarrel33           ; inside barrel of class 33 (group 31)
-0803E764 Dixie_StateWarpBarrel           ; barrel with destination room (placement +0x16 -> gPlayerData+0x34A) [tentative]
+0803E764 Dixie_StateWarpBarrel           ; placement +0x16/+0x18 -> player data +0x34A/+0x34E; unreachable: its contact slot (ResolveContacts sp+0x20) is never set
 0803E92C Dixie_StateInBarrel21           ; inside class 21 barrel (group 44); sine-based aim [tentative]
 0803EC2C Dixie_StateToAnimal             ; inside animal barrel (group 53, EnguardeBarrel); spawns animal, sfx 0x74/0x60
 0803EDA0 Dixie_StateInBarrel93           ; inside barrel of group 93 [tentative]
@@ -1812,6 +1816,7 @@
 0808BD6C PauseScreen_DrawInfo            ; play time (gGameState+8) and the name/title sprites
 0809D090 HutBazaar_Init                  ; hut 0 (Bazaar's General Store) init (table 0x086F3C20)
 0809D138 HutBazaar_Update                ; hut 0 update (table 0x086F3C6C)
+0809D5D8 HutBazaar_Draw                  ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809D5DC HutBazaar_OpenTopicMenu         ; shell / mirror / chocolate / castle / secret caves / nothing (text 200)
 0809D664 HutBazaar_UpdateMenu            ; menu input + draw (all Bazaar menus)
 0809D680 HutBazaar_CloseMenu             ; frees the Bazaar menu
@@ -1822,8 +1827,10 @@
 0809D80C HutBazaar_OpenBuyMirrorMenu     ; Yes / No after the mirror offer (207/208)
 0809E494 HutBlue_Init                    ; hut 1 (Blue's Beach Hut)
 0809E4E4 HutBlue_Update                  ; hut 1
+0809E6C8 HutBlue_Draw                    ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809E6CC HutBlunder_Init                 ; hut 2 (Blunder's Booth)
 0809E6F8 HutBlunder_Update               ; hut 2
+0809E878 HutBlunder_Draw                 ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809E87C HutBoomer_Init                  ; hut 3 (Boomer's Bomb Shelter)
 0809E940 HutBoomer_Update                ; hut 3
 0809ECAC HutBoomer_Draw                  ; hut 3 draw callback (table 0x086F3CB8)
@@ -1832,11 +1839,13 @@
 0809ED68 HutBoomer_CloseMenu             ; frees the menu
 0809DB6C HutBenny_Init                   ; hut 4 (Benny's Chairlift)
 0809DB94 HutBenny_Update                 ; hut 4
+0809DCEC HutBenny_Draw                   ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809DCF0 HutBenny_OpenMenu               ; "Err...okay!" / "I'll walk, thanks." (text 345)
 0809DD28 HutBenny_UpdateMenu             ; menu input + draw (Menu at state +0x14); returns the choice
 0809DD44 HutBenny_CloseMenu              ; frees the menu
 0809DD50 HutBjorn_Init                   ; hut 5 (Bjorn's Chairlift)
 0809DDCC HutBjorn_Update                 ; hut 5
+0809E134 HutBjorn_Draw                   ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809E178 HutBjorn_OpenWrenchMenu         ; "It's yours anyway!" / "Finders keepers, man!" (text 352)
 0809E1B0 HutBjorn_UpdateWrenchMenu       ; menu input + draw (Menu at state +0x14); returns the choice
 0809E1CC HutBjorn_CloseWrenchMenu        ; frees the menu
@@ -1845,6 +1854,7 @@
 0809E22C HutBjorn_CloseRideMenu          ; frees the menu
 0809D86C HutBazooka_Init                 ; hut 6 (Brigadier Bazooka Bear)
 0809D8BC HutBazooka_Update               ; hut 6
+0809DB08 HutBazooka_Draw                 ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809DB0C HutBazooka_OpenMenu             ; "Lock and load, sir!" / "Hold fire, Brigadier!" (text 325)
 0809DB44 HutBazooka_UpdateMenu           ; menu input + draw (Menu at state +0x14); returns the choice
 0809DB60 HutBazooka_CloseMenu            ; frees the menu
@@ -1853,11 +1863,13 @@
 0809F2C0 HutBrash_Draw                   ; hut 7 draw: best Riverside Race time gGameState+0x98, or Brash's 4500 frames while unset (35940)
 0809E238 HutBlizzard_Init                ; hut 8 (Blizzard's Basecamp)
 0809E278 HutBlizzard_Update              ; hut 8
+0809E430 HutBlizzard_Draw                ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809E434 HutBlizzard_OpenMenu            ; "Snow problem!" / "Snow way!" (text 332)
 0809E46C HutBlizzard_UpdateMenu          ; menu input + draw (Menu at state +0x14); returns the choice
 0809E488 HutBlizzard_CloseMenu           ; frees the menu
 0809C2CC HutBaffle_Init                  ; hut 9 (Baffle's Code Room)
 0809C320 HutBaffle_Update                ; hut 9
+0809C500 HutBaffle_Draw                  ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809C504 HutBaffle_OpenMenu              ; "No problem!" / "It's a picture frame!" (text 366)
 0809C53C HutBaffle_UpdateMenu            ; menu input + draw (Menu at state +0x14); returns the choice
 0809C558 HutBaffle_CloseMenu             ; frees the menu
@@ -1871,16 +1883,19 @@
 0809F8AC HutCranky_CloseMenu             ; frees the menu
 0809BEF0 HutBachelor_Init                ; hut 14 (Bachelor Pad)
 0809BFB8 HutBachelor_Update              ; hut 14
+0809C268 HutBachelor_Draw                ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809C26C HutBachelor_OpenMenu            ; "Sure will." / "Nah, I kinda like them." (text 283)
 0809C2A4 HutBachelor_UpdateMenu          ; menu input + draw (Menu at state +0x14); returns the choice
 0809C2C0 HutBachelor_CloseMenu           ; frees the menu
 0809C918 HutBarnacle_Init                ; hut 15 (Barnacle's Island)
 0809C9A8 HutBarnacle_Update              ; hut 15
+0809CB64 HutBarnacle_Draw                ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809CB68 HutBarnacle_OpenMenu            ; "Aarrrr, that I will." / "Nah, I like my shell." (text 291)
 0809CBA0 HutBarnacle_UpdateMenu          ; menu input + draw (Menu at state +0x14); returns the choice
 0809CBBC HutBarnacle_CloseMenu           ; frees the menu
 0809CBC8 HutBarter_Init                  ; hut 16 (Barter's Swap Shop)
 0809CC80 HutBarter_Update                ; hut 16
+0809CFBC HutBarter_Draw                  ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809CFC0 HutBarter_OpenMirrorMenu        ; "Why, certainly!" / "Hands off, buster!" (text 264)
 0809CFF8 HutBarter_OpenWrenchMenu        ; "Well, it is mine!" / "You can keep it." (text 269) [tentative: wrench]
 0809D030 HutBarter_OpenSwapMenu          ; "Yes, you swindler!" / "Take a hike, buster!" (text 272)
@@ -1888,11 +1903,13 @@
 0809D084 HutBarter_CloseMenu             ; frees the menu
 0809ED98 HutBramble_Init                 ; hut 17 (Bramble's Bungalow)
 0809EE54 HutBramble_Update               ; hut 17
+0809F03C HutBramble_Draw                 ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809F040 HutBramble_OpenMenu             ; "Oh, okay then." / "No, I want it!" (text 254)
 0809F078 HutBramble_UpdateMenu           ; menu input + draw (Menu at state +0x14); returns the choice
 0809F094 HutBramble_CloseMenu            ; frees the menu
 0809C564 HutBananaQueen_Init             ; hut 18 (Banana Queen, room 203)
 0809C748 HutBananaQueen_Update           ; hut 18
+0809C914 HutBananaQueen_Draw             ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809B904 NpcBazaarBazooka_Init           ; classes 204 (Bazaar) and 210 (Bazooka) share these callbacks [emu names]
 0809B928 NpcBazaarBazooka_Update         ; classes 204,210
 0809B938 NpcBazaarBazooka_Destroy        ; classes 204,210 (generator-missed 4-byte bx lr stub; class table callback)
@@ -1929,13 +1946,13 @@
 080A78A0 Room_IsBleaksHouse              ; (room) -> record +0x14 bit 11 (only Bleak's House)
 080A7810 Room_IsIcy                      ; (room) -> record +0x14 bit 6: Skidda's Row, Tearaway Toboggan, Lemguin Lunge + their BRs [tentative meaning]
 080A7870 Room_TestFlag80                 ; (room) -> record +0x14 bit 7: Demolition Drainpipe, Surf's Up, Tearaway Toboggan (+BRs)
-080A7888 Room_TestFlag100                ; (room) -> record +0x14 bit 8
-080A78B8 Room_TestFlag2000               ; (room) -> record +0x14 bit 13: Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc (+BRs)
-080A78D0 Room_TestFlag4000               ; (room) -> record +0x14 bit 14
+080A7888 Room_TestFlag100                ; (room) -> record +0x14 bit 8: room has rope/hook grabbing; gates the grab block in PlayerKong_UpdateOnLand and Kiddy_PhysicsLand
+080A78B8 Room_TestFlag2000               ; (room) -> record +0x14 bit 13: rope grab y snaps to the nearest 24-px line (same effect as bit 14): Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc (+BRs)
+080A78D0 Room_TestFlag4000               ; (room) -> record +0x14 bit 14: same as bit 13: Konveyor Rope Klash, Koindozer Klamber, Stampede Sprint (+BRs)
 080A7828 Room_TestFlag20000              ; (room) -> record +0x14 bit 17: same rooms as bit 6 (Skidda's Row, Tearaway Toboggan, Lemguin Lunge)
 080A7840 Room_TestFlag10000              ; (room) -> record +0x14 bit 16: Demolition/Dingy Drainpipe, Low-G Labyrinth, Surf's Up, Poisonous Pipeline (+BRs)
-080A7910 Room_TestFlag40000              ; (room) -> record +0x14 bit 18: Trev's Test Level, Bobbing Barrel Brawl, Tracker Barrel Trek, Squirt's Showdown
-080AC520 Room_TestFlag20                 ; (room) -> record +0x14 bit 5 (used by EnterGameMode3)
+080A7910 Room_TestFlag40000              ; (room) -> record +0x14 bit 18: Ellie can draw and squirt water: Trev's Test Level, Bobbing Barrel Brawl, Tracker Barrel Trek, Squirt's Showdown
+080AC520 Room_TestFlag20                 ; (room) -> record +0x14 bit 5: bonus room keeps the animal buddy (EnterGameMode3: Player_RemountSavedAnimal on entry, Player_SaveRiddenAnimal on return)
 080A8A74 Room_HasPlanes                  ; current room: record +0x14 bit 10 (Rocket Barrel Ride, Tracker Barrel Trek, Barrel Drop Bounce, Squirt's Showdown) [tentative: two depth planes]
 080A7754 Room_GetBonusCoinId             ; (room) -> record +0x2C (bit index into gBonusCoinBits; BR rooms 0..97, some bosses too)
 080A7768 Room_GetDkCoinId                ; (room) -> record +0x28 (DK Coin bit index 0..45, -1 none)
@@ -2064,7 +2081,7 @@
 080AB368 BearCoins_Add1                  ; capped at 99
 080AC564 Bananas_InitForRoom             ; (room): per-room banana layout table -> Bananas_Init
 080AD228 Bananas_Init                    ; (layout): collected-flag array, banana tiles
-080AD270 Banana_GetAnim                  ; (room) -> 0x6E in bonus type 1 rooms, else 0x1A
+080AD270 Banana_GetAnim                  ; (room) -> 0x6E (stars) in bonus type 1 rooms, else 0x1A
 080AD9AC Banana_Collect                  ; (room): bonus type 1 counts gGameState+0x70 down; else +0x6E += 1, at 100 -> ExtraLife_Queue(60, 1)
 080AD9F8 FlyingBanana_Add                ; (x, y, arg): 25 slots at 0x03000FEC, flies to (20,20) in 30 frames
 080ADA74 FlyingBanana_FlushAll           ; collects every banana still flying (mode change)
@@ -2106,7 +2123,7 @@
 080AC404 BonusRoom_Fail                  ; state 4
 080AC440 BonusRoom_StopTimer
 080AC26C BonusIntro_Run                  ; bonus-room intro screen (challenge text with count)
-080AC028 BonusIntro_Init
+080AC028 BonusIntro_Init                 ; bonus type 1 stars / 2 bash / 3 coin / 4 green bananas / 5 level warp -> text id 7 line 2/0/1/4/3, intro room 164/166/165/163/168
 080AC1B4 BonusIntro_Update
 080A5714 Room_LoadActorAnimBanks         ; loads the anim bank of every class in the placement list, plus extras
 080A5974 Placement_HasClass              ; (class) -> 1 if gPlacementList has an entry of that class
@@ -3570,6 +3587,7 @@
 080A1010 HutFunky_ChoiceToMapVehicle     ; (menu value 2-5) -> map vehicle 1/3/2/4, else -1
 080A1144 HutWrinkly_Init                 ; hut 12 init (table 0x086F3C20)
 080A11D4 HutWrinkly_Update               ; hut 12 update; after the Banana Bird text sets gGameState+0x220 = 1 and +0xE4 = 9
+080A12D8 HutWrinkly_Draw                 ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 080A3398 Frontend_BeginFadeOut           ; phase 3 start: OBJ alpha fade if the room stays, else brightness fade (record +5 == 1) or IrisWipe_Start
 080A3418 Frontend_StepFadeOut            ; -> 1 when done
 080A34A0 Frontend_BeginFadeIn            ; phase 1 start (record +4: 1 fade, else iris)
@@ -4309,7 +4327,7 @@
 0804BB98 Kiddy_StateInBarrel28           ; twin of Dixie_StateInBarrel28
 0804BC18 Kiddy_StateLevelEnd             ; twin of Dixie_StateLevelEnd
 0804BE20 Kiddy_StateInBarrel33           ; twin of Dixie_StateInBarrel33
-0804C078 Kiddy_StateWarpBarrel           ; twin of Dixie_StateWarpBarrel
+0804C078 Kiddy_StateWarpBarrel           ; twin of Dixie_StateWarpBarrel (unreachable)
 0804C240 Kiddy_StateInBarrel21           ; twin of Dixie_StateInBarrel21
 0804C540 Kiddy_StateToAnimal             ; twin of Dixie_StateToAnimal
 0804C6B4 Kiddy_StateInBarrel93           ; twin of Dixie_StateInBarrel93
@@ -4709,7 +4727,7 @@
 080A29A8 MenuWidget_PlaceSprites         ; positions a menu sprite list (SpriteWave aware)
 080A5424 Background_ApplyRoomSizeTrim    ; per-room trim of gBackground +0xC/+0x10
 080A56E0 Room_GetNameTextRef             ; room record +0x30 text id (441 world names / 4 hut names), +0x34 line index
-080A65AC IrisWipe_GetKindPalette         ; table 0x087000E8 {u16 anim, u8 kind, u8 3} [tentative]
+080A65AC IrisWipe_GetKindMirror          ; RENAME of IrisWipe_GetKindPalette: returns gIrisWipeKinds +3, the quadrant mirror mode IrisWipe_Update uses for the 4 quarter sprites (1: v pairs, 2: h pairs, 3: h, v, hv)
 080A65D4 IrisWipe_GetKindAnim            ; anim from table 0x087000E8 (0x4B)
 080A78E8 Room_IsKongFusedCliffs          ; rooms 40/121/122
 080A7928 Room_IsRipsawRage               ; rooms 22/91/92
@@ -4946,6 +4964,7 @@
 030011D8 gRoomFxState                    ; data. pointer to a 12-byte holder (RoomFxState_Alloc); its +0 is the current room effect's state block
 030011DC gDepthGradientOn                ; data. u8: DepthGradient_Update draws the gradient when set
 086EF33C gCheatCodes                     ; data. 7 cheat codes, 12-byte records {char code[8], u16 gGameState+4 bit}
+086EF3B8 gSolidHandlers                  ; data. 5 collision callbacks indexed by solid type (+0x24): 0 NULL, 1 Solid_CollideBox, 2 TopLine, 3 TopBox, 4 BoxNoCeiling (Mover_CollideSolids)
 080E1C0C gKeyboardKeys                   ; data. 30 key records of 0x18 bytes: +0 char, +2 s16 text id (-1 = draw the char), +4/+8/+0xC/+0x10 key index for Up/Down/Left/Right (-1 = none)
 030011C4 gObjGroup4Count                 ; data. s32: number of type-2 object-list segments counted (ObjGroup4_Count); also the allocation size of gObjGroup4Segments
 030011C8 gObjGroup4Grid                  ; data. pointer: Grid_Create grid over the type-2 object-list segments (ObjGroup4_BuildGrid); never read, no type-2 data in any version
@@ -4985,7 +5004,7 @@
 08080B9C RoomFxSnow_ShowBg2              ; DISPCNT |= 0x400 (BG2 on)
 08080BB0 RoomFxSnow_HideBg2              ; DISPCNT &= ~0x400 (BG2 off)
 08080BC4 RoomFxSnow_AnimateBg1Tiles      ; BgTileAnim_Advance(entry 0..15, 0x80, layer 1)
-08080C6C RoomFxSnow_GetAltPalette        ; level palette 0x15D/0x18A/0x18E -> alternate BG palette 0x174/0x18B/0x18F, else -1
+08080C6C RoomFxSnow_GetAltPalette        ; level palette 0x173/0x18A/0x18E -> alternate BG palette 0x174/0x18B/0x18F, else -1
 08080CC4 RoomFxSnow_GetLevelPalette      ; level record +8 (BG palette id) of the current room
 08080CE0 RoomFxSnow_InitFromCheckpoint   ; (last trigger command passed, 0-6): sets the palette/BG1/BG2 states the player would have at that point (RoomFxSnow_Init passes the highest class-191 command left of the player)
 08080D8C RoomFxSnow_SetPaletteNow        ; (state, 1 alt / 2 level): BgPalette_Load immediately, palette state = 0
@@ -5480,6 +5499,10 @@
 086F3B08 gSwankyPrizeIcons               ; data. 8 u32 icon lists, 0-terminated (default, map locations 1-7): Bear Coin, red balloon, Bear Coin, banana bunch (prototype: + a third Bear Coin)
 086F3BA8 gSwankyConsolationIcons         ; data. u32 icon list: banana, banana bunch, banana (prototype: banana, Bear Coin, banana)
 086F3BB8 gSwankyHutMenu                  ; data. ChoiceMenu definition + 2 items (Sure! / No thanks!) for HutSwanky_OpenMenu
+086F3C20 gHutInitFuncs                   ; data. 19 Init callbacks indexed by hut (screen data +0xC, from the room in HutScreen_Init)
+086F3C6C gHutUpdateFuncs                 ; data. 19 Update callbacks, same index as gHutInitFuncs
+086F3CB8 gHutDrawFuncs                   ; data. 19 Draw callbacks, same index (most are empty bx lr stubs)
+086F3D04 gHutNpcClasses                  ; data. 19 x s32 NPC actor class per hut (Hut_GetNpcActor)
 0806311C Player_IsRidingObject           ; suggested from the Dixie/Kiddy twin analysis [tentative]
 08063BC4 Player_IsClimbingFuse           ; suggested from the Dixie/Kiddy twin analysis [tentative]
 08011130 BgLayer_StreamRows_L1130        ; local. inside BgLayer_StreamRows (reached by a long bl used as a jump, or not a function start)

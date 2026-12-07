@@ -203,6 +203,65 @@ def composite_index(layers, shape, wrap=False):
     return out
 
 
+# Layer scroll (layer block +0x0A/+0x0C/+0x10 -> gBackground layer +0x30/+0x34/+0x38). Camera_Update (US
+# 0x08000510) sets each layer's scroll every frame to
+#   x = (camera_x * ratio >> 8) + xoff + (layer +0x3C >> 8),  y = (camera_y * ratio >> 8) + yoff + (layer +0x40 >> 8)
+# (camera in pixels; ratio 8.8, 0x100 = moves with the level, 0 = fixed to the screen; +0x3C/+0x40 are offsets set
+# by room effects, 0 here). The camera is clamped to [0, room - screen], room = layer 0 map size (gBackground
+# +0xC/+0x10), and follows the player at screen (120, 80).
+SCREEN_W, SCREEN_H, VIEW_X, VIEW_Y = 240, 160, 120, 80
+# How composites place parallax layers (no single still image matches every camera position):
+#   "anchor": native scale, repeated, phase = what the screen shows with the camera at the room's top-left
+#             (layer pixel = world pixel + offset); exact there and for every layer that moves with the level;
+#   "view":   each pixel shows what the screen shows there with the camera centred on it (clamped to the room):
+#             exact per point, but a layer with ratio r is stretched by 0x100/r across the room;
+#   "tile":   the old placement (no offsets; small layers repeated at native scale).
+PARALLAX_MODES = ("anchor", "view", "tile")
+PARALLAX = "anchor"
+
+
+def layer_scroll(d, rec, n):
+    """(ratio, xoff, yoff) of layer block n of the record at file offset rec."""
+    b = rec + LAYER_OFFS[n]
+    return u16(d, b + 0xA), struct.unpack_from("<i", d, b + 0xC)[0], struct.unpack_from("<i", d, b + 0x10)[0]
+
+
+def scroll_axis(size, room, screen, view, ratio, off, period, mode):
+    """Layer coordinate drawn at each world coordinate 0..size-1."""
+    w = np.arange(size, dtype=np.int64)
+    if mode == "view":
+        cam = np.clip(w - view, 0, max(0, room - screen))
+        return (w - cam + ((cam * ratio) >> 8) + off) % period
+    return (w + off) % period          # anchor: camera at 0 -> scroll = offset
+
+
+def place_scrolled(ix, shape, room, scroll, mode):
+    """Resample a layer image into world space (see PARALLAX). BG maps wrap, so the layer repeats with
+    wrap_period (BgLayer_StreamColumns/Rows wrap the map index)."""
+    H, W = shape
+    h, w = ix.shape
+    ratio, xo, yo = scroll
+    lx = scroll_axis(W, room[1], SCREEN_W, VIEW_X, ratio, xo, wrap_period(w), mode)
+    ly = scroll_axis(H, room[0], SCREEN_H, VIEW_Y, ratio, yo, wrap_period(h), mode)
+    return ix[np.ix_(ly, lx)]
+
+
+def composite_scrolled(layers, shape, room, mode=None):
+    """layers: [((priority, n), index image, layer flags, (ratio, xoff, yoff))]. Layers whose scroll registers
+    the room effect writes (flag 0x40, Background_Update skips them) keep the plain composite_index placement;
+    the others are placed with place_scrolled."""
+    mode = mode or PARALLAX
+    if mode == "tile":
+        return composite_index([x[:3] for x in layers], shape, wrap=True)
+    plain = []
+    for key, ix, flags, scroll in layers:
+        if flags & 0x40:
+            plain.append((key, ix[:shape[0], :shape[1]], flags))
+        else:
+            plain.append((key, place_scrolled(ix, shape, room, scroll, mode), 0))
+    return composite_index(plain, shape, wrap=True)
+
+
 def p_image(ix, pal):
     img = Image.fromarray((ix & 0xFF).astype(np.uint8), "P")
     flat = []
@@ -523,15 +582,24 @@ def extract_rooms(c, out, anim_patch):
                     L.update(file=fn, width_metatiles=cl.w, height_metatiles=cl.h, width_px=cl.w * 24,
                              height_px=cl.h * 24, metatiles=cl.nmeta, tiles=len(ch.tiles),
                              wide_fours=cl.wide, byte_map=cl.bytemap)
-                    imgs.append(((c.prio(i, n), n), ix, x6))
+                    sc = layer_scroll(c.d, r, n)
+                    L.update(scroll_ratio="0x%X" % sc[0], scroll_x=sc[1], scroll_y=sc[2])
+                    imgs.append(((c.prio(i, n), n), ix, x6, sc))
                 except Exception as e:  # noqa: BLE001
                     L["error"] = repr(e)
                     c.log("  room %d layer %d: %r" % (i, n, e))
                 ent["layers"].append(L)
             if imgs:
-                H = max(x[1].shape[0] for x in imgs)
-                W = max(x[1].shape[1] for x in imgs)
-                comp = composite_index(imgs, (H, W), wrap=True)
+                # composite size: the layers that move with the level (ratio 0x100, no offset, not effect-driven)
+                world = [x for x in imgs if x[3] == (0x100, 0, 0) and not x[2] & 0x40] or imgs
+                if PARALLAX == "tile":
+                    world = imgs
+                H = max(x[1].shape[0] for x in world)
+                W = max(x[1].shape[1] for x in world)
+                # camera range: layer 0 map size (Background_Init -> gBackground +0xC/+0x10)
+                l0 = [x for x in imgs if x[0][1] == 0]
+                room = l0[0][1].shape if l0 else (H, W)
+                comp = composite_scrolled(imgs, (H, W), room)
                 fn = c.fname(i) + ".png"
                 p_image(comp, pal).save(os.path.join(out, fn))
                 files += 1
@@ -1017,8 +1085,8 @@ def extract_fonts(c, out):
         cid = struct.unpack_from("<h", c.d, p + 0x10)[0]
         cmap = u32(c.d, p + 0x14)
         e = dict(font=i, addr="0x%08X" % (ROM_BASE + p), glyph_width=gw, line_height=h[1], cell_height=cellh,
-                 accent_rows=h[3], fields_08_0c=list(h[4:7]), tiles_per_glyph=tpg, chars=cid,
-                 field_12=u16(c.d, p + 0x12), charmap="0x%08X" % cmap)
+                 accent_rows=h[3], accent_y_lower=h[4], accent_y_upper=h[5], accent_src_row=h[6],
+                 tiles_per_glyph=tpg, chars=cid, sprite_palette=u16(c.d, p + 0x12), charmap="0x%08X" % cmap)
         used.setdefault(cid, []).append(i)
         try:
             ch = c.chars(cid)
@@ -1058,38 +1126,52 @@ def extract_fonts(c, out):
                     gl, ac, wd = c.d[q], c.d[q + 1], struct.unpack_from("<b", c.d, q + 2)[0]
                     cm.append(dict(code=code, char=bytes([code]).decode("latin1"), glyph=gl, accent=ac, width=wd))
                 e["charmap_entries"] = cm
-                # preview: each code drawn from its glyph (+ accent ORed over it, as TextSprite_DrawChar does)
+                # preview: each code drawn as Text_DrawGlyph does: the base glyph accent_rows px down; the accent
+                # = rows [accent_src_row, accent_src_row + accent_rows) of the accent glyph, drawn at y =
+                # accent_y_lower (CharIsLower: a-z or code > 0xDC) or accent_y_upper (CharIsUpper: A-Z, 0xC0-0xDC)
+                ar_ = max(0, h[3])
                 prow = 16
                 prows = (len(cm) + prow - 1) // prow
-                pv = np.zeros((prows * (gh8 + 2), prow * (gw8 + 2)), np.uint8)
+                ch_ = gh8 + ar_
+                pv = np.zeros((prows * (ch_ + 2), prow * (gw8 + 2)), np.uint8)
                 for k2, m in enumerate(cm):
                     if m["glyph"] >= ng:
                         continue
-                    gi = glyph_img[m["glyph"]].copy()
-                    if m["accent"] and m["accent"] < ng and h[3] > 0:
-                        acc = glyph_img[m["accent"]]
-                        gi = np.where(acc[:gh8] != 0, acc[:gh8], gi) if False else gi
-                        # accent rows sit above the glyph: draw them over the top rows
-                        ar_ = min(h[3], gh8)
-                        top = acc[gh8 - ar_:gh8] if acc[gh8 - ar_:gh8].any() else acc[:ar_]
-                        gi[:ar_] = np.where(top != 0, top, gi[:ar_])
-                    y, x = (k2 // prow) * (gh8 + 2), (k2 % prow) * (gw8 + 2)
-                    pv[y:y + gh8, x:x + gw8] = gi
+                    cell = np.zeros((ch_, gw8), np.uint8)
+                    cell[ar_:ar_ + gh8] = glyph_img[m["glyph"]]
+                    if m["accent"] and m["accent"] < ng and ar_ > 0:
+                        code = m["code"]
+                        if 0x61 <= code <= 0x7A or code > 0xDC:
+                            ay = h[4]
+                        elif 0x41 <= code <= 0x5A or 0xC0 <= code <= 0xDC:
+                            ay = h[5]
+                        else:
+                            ay = 0
+                        src = glyph_img[m["accent"]][h[6]:h[6] + ar_]
+                        y0 = max(0, ay)
+                        src = src[:max(0, min(len(src), ch_ - y0))]
+                        dst = cell[y0:y0 + len(src)]
+                        cell[y0:y0 + len(src)] = np.where(src != 0, src, dst)
+                    y, x = (k2 // prow) * (ch_ + 2), (k2 % prow) * (gw8 + 2)
+                    pv[y:y + ch_, x:x + gw8] = cell
                 rgb = np.array([(24, 40, 88)] + FONT_PAL[1:], np.uint8)[pv]
                 img = Image.fromarray(rgb, "RGB")
                 fn = "font_%d_charmap.png" % i
                 img.resize((img.width * 2, img.height * 2), Image.NEAREST).save(os.path.join(out, fn))
                 files += 1
-                e["charmap_preview"] = dict(file=fn, scale=2, first_code=0x20, per_row=16,
-                                            note="accent glyphs approximated (drawn over the top rows)")
+                e["charmap_preview"] = dict(file=fn, scale=2, first_code=0x20, per_row=16, cell=[gw8 + 2, ch_ + 2],
+                                            note="base glyph drawn accent_rows px down, accent placed as "
+                                                 "Text_DrawGlyph does")
         except Exception as ex:  # noqa: BLE001
             e["error"] = repr(ex)
             c.log("  font %d: %r" % (i, ex))
         fonts.append(e)
         i += 1
     wjson(os.path.join(out, "index.json"), dict(
-        description="Text fonts from gFontTable (GetFont): descriptor {s16 glyph w, line h, cell h, accent rows, ?, "
-                    "?, ?, tiles/glyph; +0x10 chars (type 4) id; +0x14 char map}. Glyph g = tiles "
+        description="Text fonts from gFontTable (GetFont): descriptor {s16 glyph w, line h, cell h, accent rows, "
+                    "accent y over lower-case, accent y over capitals, first row of the accent inside its glyph, "
+                    "tiles/glyph; +0x10 chars (type 4) id; +0x12 palette (type 0) of the text sprite; +0x14 char "
+                    "map} (Text_DrawGlyph, TextSprite_DrawChar, TextSprite_Render). Glyph g = tiles "
                     "[g*tpg, (g+1)*tpg) of the chars, row-major (glyph width/8 tiles per row), as read by "
                     "TextSprite_DrawChar. Colours are a stand-in ramp (index 1 white, 2 dark, 3 mid gray): text is "
                     "drawn into sprites whose palette is chosen at run time. Glyph sheets are RGBA with colour 0 "
@@ -1283,7 +1365,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ver")
     ap.add_argument("-o", default=None)
+    ap.add_argument("--parallax", choices=PARALLAX_MODES, default=PARALLAX,
+                    help="how room composites place parallax layers (default: %(default)s)")
     a = ap.parse_args()
+    globals()["PARALLAX"] = a.parallax
     out = a.o or os.path.join(os.path.dirname(_HERE), "extracted", a.ver, KIND)
     extract(a.ver, out, print)
 

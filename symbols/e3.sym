@@ -4914,23 +4914,28 @@
 08096A18 NpcBlue228_Destroy              ; class 228 [emu]
 08096A1C HutBachelor_Init                ; hut 14 (Bachelor Pad)
 08096AE4 HutBachelor_Update              ; hut 14
+08096D94 HutBachelor_Draw                ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 08096D98 HutBachelor_OpenMenu            ; "Sure will." / "Nah, I kinda like them." (text 283)
 08096DD0 HutBachelor_UpdateMenu          ; menu input + draw (Menu at state +0x14); returns the choice
 08096DEC HutBachelor_CloseMenu           ; frees the menu
 08096DF8 HutBaffle_Init                  ; hut 9 (Baffle's Code Room)
 08096E4C HutBaffle_Update                ; hut 9
+08097018 HutBaffle_Draw                  ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809701C HutBaffle_OpenMenu              ; "No problem!" / "It's a picture frame!" (text 366)
 08097054 HutBaffle_UpdateMenu            ; menu input + draw (Menu at state +0x14); returns the choice
 08097070 HutBaffle_CloseMenu             ; frees the menu
 0809707C HutBananaQueen_Init             ; hut 18 (Banana Queen, room 203)
 0809719C HutBananaQueen_Update           ; hut 18; fixed texts only (no Banana Bird count)
+08097270 HutBananaQueen_Draw             ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 08097274 HutBarnacle_Init                ; hut 15 (Barnacle's Island)
 08097304 HutBarnacle_Update              ; hut 15
+080974B4 HutBarnacle_Draw                ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 080974B8 HutBarnacle_OpenMenu            ; "Aarrrr, that I will." / "Nah, I like my shell." (text 291)
 080974F0 HutBarnacle_UpdateMenu          ; menu input + draw (Menu at state +0x14); returns the choice
 0809750C HutBarnacle_CloseMenu           ; frees the menu
 08097518 HutBarter_Init                  ; hut 16 (Barter's Swap Shop)
 080975D0 HutBarter_Update                ; hut 16
+080978D0 HutBarter_Draw                  ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 080978D4 HutBarter_OpenMirrorMenu        ; "Why, certainly!" / "Hands off, buster!" (text 264)
 0809790C HutBarter_OpenWrenchMenu        ; "Well, it is mine!" / "You can keep it." (text 269) [tentative: wrench]
 08097944 HutBarter_OpenSwapMenu          ; "Yes, you swindler!" / "Take a hike, buster!" (text 272)
@@ -4938,6 +4943,7 @@
 08097998 HutBarter_CloseMenu             ; frees the menu
 080979A4 HutBazaar_Init                  ; hut 0 (Bazaar's General Store) init (table 0x086F3C20)
 08097A3C HutBazaar_Update                ; hut 0 update (table 0x086F3C6C)
+08097EDC HutBazaar_Draw                  ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 08097EE0 HutBazaar_OpenTopicMenu         ; shell / mirror / chocolate / castle / secret caves / nothing (text 200)
 08097F68 HutBazaar_UpdateMenu            ; menu input + draw (all Bazaar menus)
 08097F84 HutBazaar_CloseMenu             ; frees the Bazaar menu
@@ -4958,16 +4964,19 @@
 08098164 HutBazaar_CloseBuyMirrorMenu    ; ChoiceMenu_CloseWindow
 08098170 HutBazooka_Init                 ; hut 6 (Brigadier Bazooka Bear)
 080981C0 HutBazooka_Update               ; hut 6
+080983B8 HutBazooka_Draw                 ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 080983BC HutBazooka_OpenMenu             ; "Lock and load, sir!" / "Hold fire, Brigadier!" (text 325)
 080983F4 HutBazooka_UpdateMenu           ; menu input + draw (Menu at state +0x14); returns the choice
 08098410 HutBazooka_CloseMenu            ; frees the menu
 0809841C HutBenny_Init                   ; hut 4 (Benny's Chairlift)
 08098444 HutBenny_Update                 ; hut 4
+08098568 HutBenny_Draw                   ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809856C HutBenny_OpenMenu               ; "Err...okay!" / "I'll walk, thanks." (text 345)
 080985A4 HutBenny_UpdateMenu             ; menu input + draw (Menu at state +0x14); returns the choice
 080985C0 HutBenny_CloseMenu              ; frees the menu
 080985CC HutBjorn_Init                   ; hut 5 (Bjorn's Chairlift)
 08098648 HutBjorn_Update                 ; hut 5
+08098974 HutBjorn_Draw                   ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 08098978 HutBjorn_MoveNpcUp              ; (hut, y): Bjorn's y -= 1 px until y; 1 when there
 08098998 HutBjorn_MoveNpcDown            ; (hut, y): Bjorn's y += 1 px until y; 1 when there
 080989B8 HutBjorn_OpenWrenchMenu         ; "It's yours anyway!" / "Finders keepers, man!" (text 352)
@@ -4978,13 +4987,16 @@
 08098A6C HutBjorn_CloseRideMenu          ; frees the menu
 08098A78 HutBlizzard_Init                ; hut 8 (Blizzard's Basecamp)
 08098AB8 HutBlizzard_Update              ; hut 8
+08098C60 HutBlizzard_Draw                ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 08098C64 HutBlizzard_OpenMenu            ; "Snow problem!" / "Snow way!" (text 332)
 08098C9C HutBlizzard_UpdateMenu          ; menu input + draw (Menu at state +0x14); returns the choice
 08098CB8 HutBlizzard_CloseMenu           ; frees the menu
 08098CC4 HutBlue_Init                    ; hut 1 (Blue's Beach Hut)
 08098D14 HutBlue_Update                  ; hut 1
+08098EFC HutBlue_Draw                    ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 08098F00 HutBlunder_Init                 ; hut 2 (Blunder's Booth)
 08098F2C HutBlunder_Update               ; hut 2
+080990AC HutBlunder_Draw                 ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 080990B0 HutBoomer_Init                  ; hut 3 (Boomer's Bomb Shelter)
 08099174 HutBoomer_Update                ; hut 3
 080994E8 HutBoomer_Draw                  ; hut 3 draw callback (table 0x086F3CB8)
@@ -4996,6 +5008,7 @@
 080995B0 HutBoomer_UpdateRumble          ; every 15-30 frames a 32-frame screen shake (timer +0x3C)
 080995D4 HutBramble_Init                 ; hut 17 (Bramble's Bungalow)
 08099690 HutBramble_Update               ; hut 17
+08099868 HutBramble_Draw                 ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809986C HutBramble_OpenMenu             ; "Oh, okay then." / "No, I want it!" (text 254)
 080998A4 HutBramble_UpdateMenu           ; menu input + draw (Menu at state +0x14); returns the choice
 080998C0 HutBramble_CloseMenu            ; frees the menu
@@ -5012,6 +5025,7 @@
 0809A0C4 HutCranky_InitPrizeIcons        ; (data, score): FlyingIconSeq_Init(+0x38, prizes of table 0x086F3904 whose threshold (5..30) <= score, 45)
 0809A110 HutFunky_Init                   ; hut 10 (Funky's Rentals hut, room 187)
 0809A1D8 HutFunky_Update                 ; Funky's hut
+0809A984 HutFunky_Draw                   ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs (retail: a real function)
 0809A988 HutFunky_OpenMenu               ; (data): ChoiceMenu at +0x14 with items depending on flags 1, 2, 8, 9, 10
 0809AA28 HutFunky_UpdateMenu             ; ChoiceMenu_Update + Layout -> choice
 0809AA44 HutFunky_CloseMenu              ; ChoiceMenu_CloseWindow
@@ -5043,6 +5057,7 @@
 0809B5A0 NpcFunky_SetPoseFromPlacement   ; pose from the placement
 0809B5D8 HutWrinkly_Init                 ; Wrinkly's hut: Banana Birds flying
 0809B644 HutWrinkly_Update               ; hut 12 update; after the Banana Bird text sets gGameState+0x220 = 1 and +0xE4 = 9
+0809B6F0 HutWrinkly_Draw                 ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809B6F4 Room_IsHut                      ; (room) -> record +0x14 bit 9 (Bear huts, Funky, Wrinkly, Swanky, Cranky, Banana Queen, backdrops)
 0809B70C Hut_GetNpcSpeechPos             ; (npc actor, out x, y, tail): per-class (0xCC..0x122) speech anchor
 0809B9FC Hut_PressedTurnBack             ; -> HutScreen state 3
@@ -5277,7 +5292,7 @@
 080A01EC GlobalSave_Unpack               ; gGlobalSave -> game state
 080A0310 SaveSlot_Unpack                 ; gCurrentSaveSlot -> gGameState (field table in docs/notes.md)
 080A047C SaveSlot_Pack                   ; gGameState -> gCurrentSaveSlot
-080A05F4 IrisWipe_GetKindPalette         ; table 0x087000E8 {u16 anim, u8 kind, u8 3} [tentative]
+080A05F4 IrisWipe_GetKindMirror          ; RENAME of IrisWipe_GetKindPalette: returns gIrisWipeKinds +3, the quadrant mirror mode IrisWipe_Update uses for the 4 quarter sprites (1: v pairs, 2: h pairs, 3: h, v, hv)
 080A061C IrisWipe_GetKindAnim            ; anim from table 0x087000E8 (0x4B)
 080A0644 IrisWipe_Start                  ; (shape, open): four scaled quarter sprites + window at screen centre (0x030011BC)
 080A08C8 IrisWipe_Update                 ; -> 1 when the iris has fully opened/closed (frees the state)
@@ -5531,6 +5546,7 @@
 080A78DC SndArm_SkipFrameSfxChannels     ; arm. missed by generator; reached only through IWRAM 0x03002BD4 [tentative]
 080A78F4 SndArm_SkipFrameMusicChannels   ; arm. missed by generator; reached only through IWRAM 0x03002BEC [tentative]
 080A792C SndArm_SkipChannelFrame         ; arm. advances an unmixed channel's sample position by one frame and handles loop end (types 1/3 stop with state 0x10, 2/4 loop) [tentative]
+080A7AE4 gSndEnvPhaseTable               ; data. 7 x s32 offsets relative to this table (phases 0-1 attack, 2-3 decay, 4 sustain, 5-6 release)
 080A7B00 SndArm_EnvAttack                ; arm. missed by generator. level +0x14 rises to 0x80000 at the instrument attack rate (gSndEnvRateTable; per-track override 0x030023F0)
 080A7C8C SndArm_EnvSustain               ; arm. missed by generator. holds the level
 080A7C9C SndArm_EnvRelease               ; arm. missed by generator. level falls at the release rate; below 0x1000 the channel stops (state 0x10)
@@ -5539,6 +5555,7 @@
 080A7D90 SndArm_SongEvWait8              ; arm. missed by generator. song event: 1-byte delta added to the track's 64-bit timer (0x030027D0)
 080A7DEC SndArm_SongEvWait16             ; arm. missed by generator. song event: 2-byte delta
 080A7E50 SndArm_SongEvWait24             ; arm. missed by generator. song event: 3-byte delta
+080A8190 gSndSongEventTable              ; data. 13 x s32 offsets of the song event handlers, relative to this table (SndArm_UpdateSong)
 080A82E4 SndArm_SongEvNoteOff            ; arm. missed by generator. song event: (key, velocity): matching playing channels -> state 0x12 (release)
 080A833C SndArm_SongEvControl            ; arm. missed by generator. song event: controller: 1 vibrato depth 0x030012F0, 7 volume 0x03001380, 0x64 -> 0x030013F0, 0x66/0x67 loop start/jump (0x030012B0), 0x68 marker, 0x7E/0x7F mono on/off, 0x14-0x17 envelope overrides 0x030023F0
 080A8504 SndArm_SongEvSkip1              ; arm. missed by generator. song event: skips one data byte
@@ -5584,9 +5601,14 @@
 080A957A Snd_ClearTrackBytes             ; zeroes 16 bytes at 0x03001580 in Snd_Init; meaning unknown [tentative]; US counterpart sub_080AF554 (0x030014B0)
 080A9588 Snd_ErrorTooManyNotes           ; prototype only; missed by generator. Entered by bx from the ARM note-on code (0x080A7F6C) when no channel is free: Snd_Error with the per-track polyphony message (table 0x080A95B0, index = channel +6 minus 1), then bx back to ARM 0x080A7F70
 080A96C0 Snd_SeekToSection               ; tracks skip to the marker event whose value is gSongSection
+080A9724 gSongEventLengths               ; data. 16 bytes: event length by low nibble, used by Snd_SeekToSection
+080A9750 gSndPitchTable                  ; data. u32[128] note step multipliers, entry 64 = 0x800000
 080A9950 gSndEnvRateTable                ; data. u8[100] envelope rates indexed by an instrument time value 0-99
+080A99B4 gSndVibratoTable                ; data. s32[257] one sine cycle
+080A9DB8 gSndErrorStrings                ; data. 33 NUL-terminated sound driver error messages; no ROM word points at them
 080AA900 gSnowTileAnim                   ; data. BgTileAnim set: 16 entries x 9 tiles x 8 frames (RoomFxSnow_Init, layer 1); 12 bytes padding follow
 080B3B90 gWorldMapTileAnim               ; data. BgTileAnim set: 16 entries x 9 tiles x 16 frames (RoomFxWorldMap_Init, FunkyGame_InitBgTileAnims); 0x080C01FA-0x080C0464 inside it is currently decoded as code by mistake
+080C6020 gUnusedTileAnim                 ; data. BgTileAnim set: 4 entries x 9 tiles x 16 frames; unreferenced
 080CA950 gRipcurlReefTileAnim            ; data. BgTileAnim set: 6 entries x 4 tiles x 8 frames + 1 entry x 1 tile x 4 frames (RoomFxRipcurlReef_Init)
 080CC2E0 gBananaLayouts                  ; data. 144 banana layouts (Bananas_InitForRoom), 16-byte aligned: {u16 cells, u16 bananas, ptr cell[]}; cell = {s16 x0, x1, y0, y1, n} + n x {u8 dx, u8 dy, u16 index<<1|flag}
 080D6B70 SwankyDashArm_DrawFloor         ; arm. missed by generator (copied to gSwankyDash +0xD8 by SwankyDash_LoadGraphics, called with CallViaR4): (table, distance, rotation, texture) draws the 240x160 mode-4 floor into the back page
@@ -5792,6 +5814,9 @@
 080E1E38 gResourceDirectory              ; data. 10 x u32 offsets into the resource archive
 080E1E60 gResourceArchive                ; data. archive base (see GetResource)
 087286A4 gSineTable                      ; data. s16 sine table used by Sin/Cos
+087288A4 gTextIconTable                  ; data. 10 x 0x10-byte inline text icons {s16 anim bank (-1 none), s16 animation, s16 control code, s16 width px, u32 animate mode 0-3, s16 speed, pad} (TextIcon_GetWidth, TextIcon_Place, TextIcons_Update)
+08728944 gTextSpriteSizes                ; data. 28 x 0x10-byte text-sprite canvases {s16 OBJ w, s16 OBJ h, s16 pieces, s16 anim bank (75-102), s16 tile bytes, s16 max text width, s16 max text height, s16 columns}; TextSprite_PickSize takes the smallest that fits
+0872BB98 gSolidHandlers                  ; data. 5 collision callbacks indexed by solid type (+0x24): 0 NULL, 1 Solid_CollideBox, 2 TopLine, 3 TopBox, 4 BoxNoCeiling (Mover_CollideSolids)
 0872BBAC gObjectListGroups               ; data. 6 x 0x14-byte object-list groups {id, reset +4, alloc +8, finalize +0xC, free +0x10}: 0 empty, 1 terrain, 2 camera lines, 3 zones, 4 type 2, 5 walls
 0872BC24 gObjectTypeSizes                ; data. 16-byte entries; byte +0x0C = object-list entry size
 0872BDFC gMapDataTypeInfo                ; data. 8-byte records per map-data type; +4 = entry size
@@ -5811,11 +5836,21 @@
 08730124 gSwankyPrizeIcons               ; data. 8 u32 icon lists, 0-terminated (default, map locations 1-7): Bear Coin, red balloon, Bear Coin, banana bunch (prototype: + a third Bear Coin)
 087301E4 gSwankyConsolationIcons         ; data. u32 icon list: banana, banana bunch, banana (prototype: banana, Bear Coin, banana)
 087301F4 gSwankyHutMenu                  ; data. ChoiceMenu definition + 2 items (Sure! / No thanks!) for HutSwanky_OpenMenu
+0873025C gHutInitFuncs                   ; data. 19 Init callbacks indexed by hut (screen data +0xC, from the room in HutScreen_Init)
+087302A8 gHutUpdateFuncs                 ; data. 19 Update callbacks, same index as gHutInitFuncs
+087302F4 gHutDrawFuncs                   ; data. 19 Draw callbacks, same index (most are empty bx lr stubs)
+08730340 gHutNpcClasses                  ; data. 19 x s32 NPC actor class per hut (Hut_GetNpcActor)
 08730480 gUnusedTourMapEvents            ; data. 13 {map room, event id} pairs; read by UnusedTour_NextMapEvent [tentative]
 08730568 gBoxShapeTable                  ; data. shapes used by CollectGridCellsInBox (index = hw >> 11)
 087305A8 gHitboxDefs                     ; data. 8-byte hitbox definitions
 08730BE4 gActorClasses                   ; data. 373 x 28 bytes {id, ?, ?, init, update, destroy, u16 placement size, u16 alloc size}
 087333D4 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
+0873C57C gIrisWipeKinds                  ; data. 1 x {u16 anim bank, u8 kind, u8 quadrant mirror mode (3 = h, v and hv copies)}; searched by IrisWipe_GetKindAnim / _GetKindMirror
+0873C5E8 gInstrumentTable                ; data. pointer array (1618 entries) to 0x44-byte instrument records; programs, key-split sub-lists and the sfx table are slices of it
+0873DC28 gSfxTable                       ; data. 194 pointers to sfx instrument records (loop type 3/4), a slice of gInstrumentTable; ends where gSongHeaderPtrs starts; Snd_Init stores its address in IWRAM
+0873DF30 gSongHeaderPtrs                 ; data. 32 pointers to gSongHeaders entries
+0873DFB0 gSongHeaders                    ; data. 32 x 0x14-byte song headers (480 PPQN)
+0875A578 gSongTrackPtrs                  ; data. 250 track stream pointers
 08F53568 gFontTable                      ; data. font descriptors {u16 glyph w, line h, cell h, ..., +0xE tiles/glyph, +0x10 chars resource, +0x12 ?, +0x14 char map}
 080A8544 SndArm_UDiv16                   ; arm. prototype version: starts with an overflow check that hits an undefined instruction (0xE7FFFFFF) as an assert
 080A85FC SndArm_SDiv64                   ; arm. prototype version: overflow and divide-by-zero asserts (undefined instruction 0xE7FFFFFF) before the retail body

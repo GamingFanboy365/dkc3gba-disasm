@@ -56,10 +56,10 @@ Regenerate with `python3 tools/symbols.py progress`. *Code area explained* count
 <!-- progress:start -->
 | Version | Builds byte-identical | Code area decoded | Code area explained | Functions named | Progress (named) |
 |---------|-----------------------|-------------------|---------------------|-----------------|------------------|
-| USA (BDQE) | yes | 78.1% | 98.6% | 5633 / 5633 | 100.00% |
-| Europe (BDQP) | yes | 72.3% | 98.7% | 5644 / 5644 | 100.00% |
-| Japan (BDQJ) | yes | 78.2% | 98.6% | 5645 / 5645 | 100.00% |
-| Prototype 2005-05-06 (A5NE) | yes | 77.2% | 97.6% | 5570 / 5570 | 100.00% |
+| USA (BDQE) | yes | 78.1% | 98.6% | 5647 / 5647 | 100.00% |
+| Europe (BDQP) | yes | 72.3% | 98.7% | 5658 / 5658 | 100.00% |
+| Japan (BDQJ) | yes | 78.2% | 98.6% | 5659 / 5659 | 100.00% |
+| Prototype 2005-05-06 (A5NE) | yes | 77.2% | 97.7% | 5585 / 5585 | 100.00% |
 <!-- progress:end -->
 
 ## Tools
@@ -101,7 +101,7 @@ The output is ROM-derived, so `extracted/` is ignored by git; never commit it.
 | `palettes` | Every palette (archive type 0) as a PNG swatch, a JASC `.pal` and JSON, named by its first known user |
 | `audio` | Instrument samples (WAV with loop points), instruments as JSON, songs as MIDI with track names, sound effects, and a SoundFont (`.sf2`) for the MIDI files; `--render` on the module CLI also mixes songs to WAV |
 | `text` | Every text bank and language as `.txt` and JSON (control codes, flags, which code uses each id); the credits bank |
-| `levels` | Every room as JSON: record fields, object lists (terrain, zones, camera lines, walls), actor placements, world-map data and nodes, banana layouts and exits |
+| `levels` | Every room as JSON: every record field named, object lists (terrain, zones, camera lines, walls) with meanings, actor placements with named fields, world-map data and nodes, banana layouts and exits; collision overlays on the room renders when `backgrounds` ran first |
 | `swanky` | Swanky's Dash: each world's course (stars, spike balls, distances, time limit) as JSON and as a map drawn on the world's floor texture, plus the scoring rules and prizes |
 | `tables` | The data tables named in `symbols/<ver>.sym` (actor classes, frontend screens, cheats, hitboxes, fonts, ...) decoded to JSON, plus a few found through code |
 | `raw` | Every resource-archive entry of all 10 types, decompressed to `.bin`, so nothing is left unexported |

@@ -1491,7 +1491,7 @@ barrels and 0 for these classes.
   0x0807D7xx-0x0807D9xx menus. MenuWidget_FreeSprites frees them.
 - Room_GetNameTextRef: level record +0x30 text id (441 = world names, 4 = hut names), +0x34 line index.
 - IrisWipe table 0x087000E8: one entry {u16 anim 0x4B, u8 0, u8 3}. The meaning of the last byte, which
-  IrisWipe_GetKindPalette returns, is [tentative].
+  IrisWipe_GetKindMirror returns, is [tentative].
 - Bonus_IsChallengeComplete gates BonusCoin_StateHidden. It reads the boss-victory state
   (LevelState_GetBossVictoryState, gLevelState+0x68) in boss rooms and the bonus counters for types 1-4.
 - Sound mixer (all ARM, run from IWRAM):

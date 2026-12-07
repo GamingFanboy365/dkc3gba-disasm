@@ -15293,7 +15293,7 @@ _0800744C:
 	ands r0, r6
 	cmp r0, #0
 	beq _0800749E
-	ldr r1, _080074BC @ =0x086F576C
+	ldr r1, _080074BC @ =gSolidHandlers
 	lsls r0, r2, #2
 	adds r0, r0, r1
 	ldr r4, [r0]
@@ -15335,7 +15335,7 @@ _080074A4:
 _080074B8:
 	.word 0x03000E50
 _080074BC:
-	.word 0x086F576C
+	.word gSolidHandlers
 _080074C0:
 	.word gActorFreeze
 
@@ -29014,7 +29014,7 @@ TextIcon_GetWidth:
 	push {r4, lr}
 	lsls r0, r0, #0x18
 	lsrs r3, r0, #0x18
-	ldr r1, _0800D64C @ =0x086F221C
+	ldr r1, _0800D64C @ =gTextIconTable
 	movs r2, #0
 _0800D63E:
 	movs r4, #4
@@ -29025,7 +29025,7 @@ _0800D63E:
 	ldrsh r0, [r1, r2]
 	b _0800D65A
 _0800D64C:
-	.word 0x086F221C
+	.word gTextIconTable
 _0800D650:
 	adds r1, #0x10
 	adds r2, #1
@@ -29051,7 +29051,7 @@ TextIcon_Place:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	mov r8, r1
-	ldr r4, _0800D6C0 @ =0x086F221C
+	ldr r4, _0800D6C0 @ =gTextIconTable
 	movs r1, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -29088,7 +29088,7 @@ _0800D688:
 	ldrsh r0, [r4, r3]
 	b _0800D6CE
 _0800D6C0:
-	.word 0x086F221C
+	.word gTextIconTable
 _0800D6C4:
 	adds r4, #0x10
 	adds r1, #1
@@ -33766,7 +33766,7 @@ TextSprite_PickSize:
 	adds r6, r0, #0
 	adds r5, r1, #0
 	movs r3, #0
-	ldr r2, _0800F9A0 @ =0x086F232C
+	ldr r2, _0800F9A0 @ =gTextSpriteSizes
 	movs r4, #0
 _0800F96C:
 	movs r1, #0xa
@@ -33798,7 +33798,7 @@ _0800F98E:
 	bx r1
 	.incbin "baserom_jp.gba", 0xF99E, 0x2
 _0800F9A0:
-	.word 0x086F232C
+	.word gTextSpriteSizes
 
 	thumb_func_start Text_DrawGlyph
 Text_DrawGlyph:

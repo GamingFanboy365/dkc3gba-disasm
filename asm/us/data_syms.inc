@@ -197,7 +197,10 @@
 	.set gResourceDirectory, 0x080E3A10
 	.set gResourceArchive, 0x080E3A38
 	.set gSineTable, 0x086EBD8C
+	.set gTextIconTable, 0x086EBF8C
+	.set gTextSpriteSizes, 0x086EC05C
 	.set gCheatCodes, 0x086EF33C
+	.set gSolidHandlers, 0x086EF3B8
 	.set gObjectListGroups, 0x086EF3CC
 	.set gObjectTypeSizes, 0x086EF444
 	.set gMapDataTypeInfo, 0x086EF61C
@@ -217,12 +220,18 @@
 	.set gSwankyPrizeIcons, 0x086F3B08
 	.set gSwankyConsolationIcons, 0x086F3BA8
 	.set gSwankyHutMenu, 0x086F3BB8
+	.set gHutInitFuncs, 0x086F3C20
+	.set gHutUpdateFuncs, 0x086F3C6C
+	.set gHutDrawFuncs, 0x086F3CB8
+	.set gHutNpcClasses, 0x086F3D04
 	.set gUnusedTourMapEvents, 0x086F3E44
 	.set gBoxShapeTable, 0x086F3F3C
 	.set gHitboxDefs, 0x086F3F80
 	.set gActorClasses, 0x086F45D4
 	.set gLevelTable, 0x086F6EA4
+	.set gIrisWipeKinds, 0x087000E8
 	.set gInstrumentTable, 0x08700154
+	.set gSfxTable, 0x08701794
 	.set gSongHeaderPtrs, 0x08701AC0
 	.set gSongHeaders, 0x08701B3C
 	.set gSongTrackPtrs, 0x0871E354

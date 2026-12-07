@@ -748,12 +748,12 @@ _080A04BA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start IrisWipe_GetKindPalette
-IrisWipe_GetKindPalette:
+	thumb_func_start IrisWipe_GetKindMirror
+IrisWipe_GetKindMirror:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
-	ldr r0, _080A0608 @ =0x0873C57C
+	ldr r0, _080A0608 @ =gIrisWipeKinds
 	adds r1, r0, #2
 _080A05FE:
 	ldrb r0, [r1]
@@ -762,7 +762,7 @@ _080A05FE:
 	ldrb r0, [r1, #1]
 	b _080A0616
 _080A0608:
-	.word 0x0873C57C
+	.word gIrisWipeKinds
 _080A060C:
 	adds r1, #4
 	adds r2, #1
@@ -779,7 +779,7 @@ IrisWipe_GetKindAnim:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
-	ldr r1, _080A0630 @ =0x0873C57C
+	ldr r1, _080A0630 @ =gIrisWipeKinds
 _080A0624:
 	ldrb r0, [r1, #2]
 	cmp r0, r3
@@ -788,7 +788,7 @@ _080A0624:
 	ldrsh r0, [r1, r2]
 	b _080A063E
 _080A0630:
-	.word 0x0873C57C
+	.word gIrisWipeKinds
 _080A0634:
 	adds r1, #4
 	adds r2, #1
@@ -818,7 +818,7 @@ IrisWipe_Start:
 	bl IrisWipe_GetKindAnim
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl IrisWipe_GetKindPalette
+	bl IrisWipe_GetKindMirror
 	adds r7, r0, #0
 	ldr r0, [r6]
 	adds r0, #0x26
@@ -16922,10 +16922,10 @@ _080A8D82:
 	stm r0!, {r1, r2, r3}
 	bl WaitForVBlankStart
 	ldr r0, _080A8FC4 @ =0x0300440C
-	ldr r1, _080A8FC8 @ =0x0873DF30
+	ldr r1, _080A8FC8 @ =gSongHeaderPtrs
 	str r1, [r0]
 	ldr r0, _080A8FCC @ =0x03001460
-	ldr r1, _080A8FD0 @ =0x0873DC28
+	ldr r1, _080A8FD0 @ =gSfxTable
 	str r1, [r0]
 	ldr r0, _080A8FD4 @ =0x00003443
 	bl Snd_SetMixRate
@@ -17150,11 +17150,11 @@ _080A8FC0:
 _080A8FC4:
 	.word 0x0300440C
 _080A8FC8:
-	.word 0x0873DF30
+	.word gSongHeaderPtrs
 _080A8FCC:
 	.word 0x03001460
 _080A8FD0:
-	.word 0x0873DC28
+	.word gSfxTable
 _080A8FD4:
 	.word 0x00003443
 _080A8FD8:
@@ -18107,7 +18107,7 @@ Snd_SeekToSection:
 	ldr r2, _080A973C @ =0x03001380
 	ldr r3, [r2]
 	subs r2, r3, #1
-	ldr r4, _080A9740 @ =0x080A9724
+	ldr r4, _080A9740 @ =gSongEventLengths
 	movs r6, #0xb
 	mov sl, r6
 	movs r6, #7
@@ -18159,7 +18159,7 @@ _080A9738:
 _080A973C:
 	.word 0x03001380
 _080A9740:
-	.word 0x080A9724
+	.word gSongEventLengths
 _080A9744:
 	.word 0x080AA8D2
 _080A9748:

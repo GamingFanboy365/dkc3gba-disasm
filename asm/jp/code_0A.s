@@ -551,7 +551,11 @@ _080A0430:
 	bx r0
 _080A0438:
 	.word gGameState
-	.incbin "baserom_jp.gba", 0xA043C, 0x4
+
+	thumb_func_start HutBramble_Draw
+HutBramble_Draw:
+	bx lr
+	.incbin "baserom_jp.gba", 0xA043E, 0x2
 
 	thumb_func_start HutBramble_OpenMenu
 HutBramble_OpenMenu:
@@ -4999,7 +5003,11 @@ _080A2764:
 	.word 0x086F9FC4
 _080A2768:
 	.word gGameState
-	.incbin "baserom_jp.gba", 0xA276C, 0x4
+
+	thumb_func_start HutWrinkly_Draw
+HutWrinkly_Draw:
+	bx lr
+	.incbin "baserom_jp.gba", 0xA276E, 0x2
 
 	thumb_func_start Room_IsHut
 Room_IsHut:
@@ -5366,7 +5374,7 @@ _080A2AA8:
 Hut_GetNpcActor:
 	push {lr}
 	bl Frontend_GetScreenData
-	ldr r1, _080A2AD4 @ =0x086FA0B8
+	ldr r1, _080A2AD4 @ =gHutNpcClasses
 	ldr r0, [r0, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -5383,7 +5391,7 @@ Hut_GetNpcActor:
 	b _080A2ADE
 	.incbin "baserom_jp.gba", 0xA2AD2, 0x2
 _080A2AD4:
-	.word 0x086FA0B8
+	.word gHutNpcClasses
 _080A2AD8:
 	.word gActorList
 _080A2ADC:
@@ -5909,7 +5917,7 @@ _080A2ECC:
 	movs r1, #0
 	bl Player_SetScriptedInput
 	bl Actors_UpdateStreaming
-	ldr r1, _080A2F18 @ =0x086F9FD4
+	ldr r1, _080A2F18 @ =gHutInitFuncs
 	ldr r0, [r7, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -5926,7 +5934,7 @@ _080A2ECC:
 	bx r0
 	.incbin "baserom_jp.gba", 0xA2F16, 0x2
 _080A2F18:
-	.word 0x086F9FD4
+	.word gHutInitFuncs
 _080A2F1C:
 	.word 0x03000234
 _080A2F20:
@@ -6066,7 +6074,7 @@ _080A303A:
 	bl Frontend_LeaveToNextRoom
 	b _080A3050
 _080A3040:
-	ldr r1, _080A3058 @ =0x086FA020
+	ldr r1, _080A3058 @ =gHutUpdateFuncs
 	ldr r0, [r4, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -6079,7 +6087,7 @@ _080A3050:
 	bx r0
 	.incbin "baserom_jp.gba", 0xA3056, 0x2
 _080A3058:
-	.word 0x086FA020
+	.word gHutUpdateFuncs
 
 	thumb_func_start HutScreen_Draw
 HutScreen_Draw:
@@ -6087,7 +6095,7 @@ HutScreen_Draw:
 	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl Hud_Update
-	ldr r1, _080A3084 @ =0x086FA06C
+	ldr r1, _080A3084 @ =gHutDrawFuncs
 	ldr r0, [r4, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -6100,7 +6108,7 @@ HutScreen_Draw:
 	bx r0
 	.incbin "baserom_jp.gba", 0xA3082, 0x2
 _080A3084:
-	.word 0x086FA06C
+	.word gHutDrawFuncs
 
 	thumb_func_start HutScreen_VBlank
 HutScreen_VBlank:
@@ -16130,12 +16138,12 @@ _080A7A92:
 	bx r0
 	.incbin "baserom_jp.gba", 0xA7AFE, 0x2
 
-	thumb_func_start IrisWipe_GetKindPalette
-IrisWipe_GetKindPalette:
+	thumb_func_start IrisWipe_GetKindMirror
+IrisWipe_GetKindMirror:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
-	ldr r0, _080A7B14 @ =0x0870649C
+	ldr r0, _080A7B14 @ =gIrisWipeKinds
 	adds r1, r0, #2
 _080A7B0A:
 	ldrb r0, [r1]
@@ -16144,7 +16152,7 @@ _080A7B0A:
 	ldrb r0, [r1, #1]
 	b _080A7B22
 _080A7B14:
-	.word 0x0870649C
+	.word gIrisWipeKinds
 _080A7B18:
 	adds r1, #4
 	adds r2, #1
@@ -16161,7 +16169,7 @@ IrisWipe_GetKindAnim:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
-	ldr r1, _080A7B3C @ =0x0870649C
+	ldr r1, _080A7B3C @ =gIrisWipeKinds
 _080A7B30:
 	ldrb r0, [r1, #2]
 	cmp r0, r3
@@ -16170,7 +16178,7 @@ _080A7B30:
 	ldrsh r0, [r1, r2]
 	b _080A7B4A
 _080A7B3C:
-	.word 0x0870649C
+	.word gIrisWipeKinds
 _080A7B40:
 	adds r1, #4
 	adds r2, #1
@@ -16200,7 +16208,7 @@ IrisWipe_Start:
 	bl IrisWipe_GetKindAnim
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl IrisWipe_GetKindPalette
+	bl IrisWipe_GetKindMirror
 	adds r7, r0, #0
 	ldr r0, [r6]
 	adds r0, #0x26

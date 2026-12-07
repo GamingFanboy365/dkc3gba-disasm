@@ -14649,7 +14649,11 @@ _08096D88:
 	bx r0
 _08096D90:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x96D94, 0x4
+
+	thumb_func_start HutBachelor_Draw
+HutBachelor_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x96D96, 0x2
 
 	thumb_func_start HutBachelor_OpenMenu
 HutBachelor_OpenMenu:
@@ -14964,7 +14968,11 @@ _0809700A:
 	.incbin "baserom_e3.gba", 0x97012, 0x2
 _08097014:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x97018, 0x4
+
+	thumb_func_start HutBaffle_Draw
+HutBaffle_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x9701A, 0x2
 
 	thumb_func_start HutBaffle_OpenMenu
 HutBaffle_OpenMenu:
@@ -15253,7 +15261,11 @@ _08097264:
 	.incbin "baserom_e3.gba", 0x9726A, 0x2
 _0809726C:
 	.word gActorList
-	.incbin "baserom_e3.gba", 0x97270, 0x4
+
+	thumb_func_start HutBananaQueen_Draw
+HutBananaQueen_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x97272, 0x2
 
 	thumb_func_start HutBarnacle_Init
 HutBarnacle_Init:
@@ -15530,7 +15542,11 @@ _080974A8:
 	.incbin "baserom_e3.gba", 0x974AE, 0x2
 _080974B0:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x974B4, 0x4
+
+	thumb_func_start HutBarnacle_Draw
+HutBarnacle_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x974B6, 0x2
 
 	thumb_func_start HutBarnacle_OpenMenu
 HutBarnacle_OpenMenu:
@@ -16053,7 +16069,11 @@ _080978C2:
 	.incbin "baserom_e3.gba", 0x978CA, 0x2
 _080978CC:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x978D0, 0x4
+
+	thumb_func_start HutBarter_Draw
+HutBarter_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x978D2, 0x2
 
 	thumb_func_start HutBarter_OpenMirrorMenu
 HutBarter_OpenMirrorMenu:
@@ -16822,7 +16842,11 @@ _08097ECE:
 	.incbin "baserom_e3.gba", 0x97ED6, 0x2
 _08097ED8:
 	.word 0x0872FC14
-	.incbin "baserom_e3.gba", 0x97EDC, 0x4
+
+	thumb_func_start HutBazaar_Draw
+HutBazaar_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x97EDE, 0x2
 
 	thumb_func_start HutBazaar_OpenTopicMenu
 HutBazaar_OpenTopicMenu:
@@ -17448,7 +17472,12 @@ _080983B0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x983B6, 0x6
+	.incbin "baserom_e3.gba", 0x983B6, 0x2
+
+	thumb_func_start HutBazooka_Draw
+HutBazooka_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x983BA, 0x2
 
 	thumb_func_start HutBazooka_OpenMenu
 HutBazooka_OpenMenu:
@@ -17667,7 +17696,11 @@ _0809855E:
 	bx r0
 _08098564:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x98568, 0x4
+
+	thumb_func_start HutBenny_Draw
+HutBenny_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x9856A, 0x2
 
 	thumb_func_start HutBenny_OpenMenu
 HutBenny_OpenMenu:
@@ -18181,7 +18214,11 @@ _08098968:
 	.incbin "baserom_e3.gba", 0x9896E, 0x2
 _08098970:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x98974, 0x4
+
+	thumb_func_start HutBjorn_Draw
+HutBjorn_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x98976, 0x2
 
 	thumb_func_start HutBjorn_MoveNpcUp
 HutBjorn_MoveNpcUp:
@@ -18566,7 +18603,11 @@ _08098C58:
 	.word 0x0000014F
 _08098C5C:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x98C60, 0x4
+
+	thumb_func_start HutBlizzard_Draw
+HutBlizzard_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x98C62, 0x2
 
 	thumb_func_start HutBlizzard_OpenMenu
 HutBlizzard_OpenMenu:
@@ -18889,7 +18930,11 @@ _08098EF4:
 	.word 0x0872FE90
 _08098EF8:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x98EFC, 0x4
+
+	thumb_func_start HutBlue_Draw
+HutBlue_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x98EFE, 0x2
 
 	thumb_func_start HutBlunder_Init
 HutBlunder_Init:
@@ -19100,7 +19145,11 @@ _080990A2:
 	bx r0
 _080990A8:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x990AC, 0x4
+
+	thumb_func_start HutBlunder_Draw
+HutBlunder_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x990AE, 0x2
 
 	thumb_func_start HutBoomer_Init
 HutBoomer_Init:
@@ -20093,7 +20142,11 @@ _0809985C:
 	bx r0
 _08099864:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x99868, 0x4
+
+	thumb_func_start HutBramble_Draw
+HutBramble_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x9986A, 0x2
 
 	thumb_func_start HutBramble_OpenMenu
 HutBramble_OpenMenu:
@@ -22217,7 +22270,11 @@ _0809A97C:
 	.word gActorList
 _0809A980:
 	.word gPlayerActor
-	.incbin "baserom_e3.gba", 0x9A984, 0x4
+
+	thumb_func_start HutFunky_Draw
+HutFunky_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x9A986, 0x2
 
 	thumb_func_start HutFunky_OpenMenu
 HutFunky_OpenMenu:
@@ -23967,7 +24024,11 @@ _0809B6E8:
 	.word 0x0873024C
 _0809B6EC:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x9B6F0, 0x4
+
+	thumb_func_start HutWrinkly_Draw
+HutWrinkly_Draw:
+	bx lr
+	.incbin "baserom_e3.gba", 0x9B6F2, 0x2
 
 	thumb_func_start Room_IsHut
 Room_IsHut:
@@ -24336,7 +24397,7 @@ _0809BA38:
 Hut_GetNpcActor:
 	push {lr}
 	bl Frontend_GetScreenData
-	ldr r1, _0809BA64 @ =0x08730340
+	ldr r1, _0809BA64 @ =gHutNpcClasses
 	ldr r0, [r0, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -24353,7 +24414,7 @@ Hut_GetNpcActor:
 	b _0809BA6E
 	.incbin "baserom_e3.gba", 0x9BA62, 0x2
 _0809BA64:
-	.word 0x08730340
+	.word gHutNpcClasses
 _0809BA68:
 	.word gActorList
 _0809BA6C:
@@ -24833,7 +24894,7 @@ _0809BE08:
 	movs r1, #0
 	bl Player_SetScriptedInput
 	bl Actors_UpdateStreaming
-	ldr r1, _0809BE54 @ =0x0873025C
+	ldr r1, _0809BE54 @ =gHutInitFuncs
 	ldr r0, [r6, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -24850,7 +24911,7 @@ _0809BE08:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9BE52, 0x2
 _0809BE54:
-	.word 0x0873025C
+	.word gHutInitFuncs
 _0809BE58:
 	.word 0x030002F4
 _0809BE5C:
@@ -24990,7 +25051,7 @@ _0809BF76:
 	bl Frontend_LeaveToNextRoom
 	b _0809BF8C
 _0809BF7C:
-	ldr r1, _0809BF94 @ =0x087302A8
+	ldr r1, _0809BF94 @ =gHutUpdateFuncs
 	ldr r0, [r4, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -25003,7 +25064,7 @@ _0809BF8C:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9BF92, 0x2
 _0809BF94:
-	.word 0x087302A8
+	.word gHutUpdateFuncs
 
 	thumb_func_start HutScreen_Draw
 HutScreen_Draw:
@@ -25011,7 +25072,7 @@ HutScreen_Draw:
 	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl Hud_Update
-	ldr r1, _0809BFC0 @ =0x087302F4
+	ldr r1, _0809BFC0 @ =gHutDrawFuncs
 	ldr r0, [r4, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -25024,7 +25085,7 @@ HutScreen_Draw:
 	bx r0
 	.incbin "baserom_e3.gba", 0x9BFBE, 0x2
 _0809BFC0:
-	.word 0x087302F4
+	.word gHutDrawFuncs
 
 	thumb_func_start HutScreen_VBlank
 HutScreen_VBlank:

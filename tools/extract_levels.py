@@ -2,7 +2,9 @@
 """Export every level/screen record with its object list, actor placements, map data and banana layout as JSON.
 
 Sources (docs/notes.md, docs/subsystems.md; addresses US):
-  level table      gLevelTable, 0x9C-byte records (tools/levels.py find_table)
+  level table      gLevelTable, 0x9C-byte records (tools/levels.py find_table). Field names and readers: RECORD_FIELDS
+                   below; flag bits: RECORD_FLAGS; bonus types: BONUS_TYPES (BonusIntro_Init 0x080AC030,
+                   Bonus_IsChallengeComplete 0x080AC444, Banana_GetAnim 0x080AD274).
   object list      archive type 5, record +0x0A (Room_LoadObjectList 0x08002EF4 -> ObjectList_Build 0x0808433C):
                    s16 count, `count` entries {u16 type, s16 x, s16 y, s16 points, ...} sized by gObjectTypeSizes
                    (+0xC entry size, +0xD per-point size), then, 4-byte aligned, the points of each entry in order.
@@ -56,12 +58,47 @@ import text as textmod  # noqa: E402
 KIND = "levels"
 
 RECORD_FLAGS = {0x1: "bonus room", 0x2: "boss", 0x4: "level (GameMode_GoToRoom -> mode 1)", 0x8: "water",
-                0x10: "world map", 0x20: "?", 0x40: "snow (with 0x20000)", 0x80: "toboggan rooms (Room_TestFlag80)",
-                0x100: "?", 0x200: "hut / backdrop", 0x400: "barrel/vehicle levels (actor plane code)",
-                0x800: "Bleak's House", 0x1000: "cave (Banana Bird / Brothers Bear caves)", 0x2000: "?",
-                0x4000: "?", 0x8000: "End Sequence", 0x10000: "pipe levels", 0x20000: "snow", 0x40000: "?",
-                0x80000: "credits", 0x100000: "hero page"}
-BONUS_TYPES = {1: "collect bananas", 2: "bash the baddies", 3: "find the coin", 4: "collect stars"}
+                0x10: "world map", 0x20: "bonus room keeps the animal buddy (EnterGameMode3)",
+                0x40: "icy ground (Room_IsIcy; with 0x20000)", 0x80: "toboggan rooms (Room_TestFlag80)",
+                0x100: "rope/hook grabbing on (PlayerKong_UpdateOnLand, Kiddy_PhysicsLand)",
+                0x200: "hut / backdrop", 0x400: "barrel/vehicle levels (actor plane code)",
+                0x800: "Bleak's House", 0x1000: "cave (Banana Bird / Brothers Bear caves)",
+                0x2000: "rope zones (type 7): 1 px hang offset, rounded (same code as 0x4000)",
+                0x4000: "rope zones (type 7): 1 px hang offset, rounded (same code as 0x2000)",
+                0x8000: "End Sequence", 0x10000: "pipe levels", 0x20000: "snow (toboggan spray)",
+                0x40000: "Ellie can drink and squirt water", 0x80000: "credits", 0x100000: "hero page"}
+# record +0x40, confirmed in code: BonusIntro_Init picks text 7 line / background room, Bonus_IsChallengeComplete the
+# win test, BonusRoom_Init the counter (types 1/4 -> gGameState+0x70), Banana_GetAnim draws type-1 bananas as stars
+BONUS_TYPES = {1: "collect stars", 2: "bash the baddies", 3: "find the coin", 4: "collect green bananas",
+               5: "level warp (text and intro only; no record uses it)"}
+BONUS_INTRO_ROOMS = {1: 164, 2: 166, 3: 165, 4: 163, 5: 168}   # BonusIntro_Init: LoadBackground(room)
+RECORD_FIELDS = {
+    "0x00": "index: room id; LoadBackground copies it to gBackground+6 (the 'current room' of most code)",
+    "0x04": "name: developer name (copied by LoadBackground, never read)",
+    "0x08": "bg_palette: type-0 palette id (Background_Init -> BgPalette_Load; RoomFxSnow_Get*Palette)",
+    "0x0A": "object_list: type-5 entry (Room_LoadObjectList), 0xFFFF none",
+    "0x0C": "actor_list: type-6 placement list (Room_LoadType6), 0xFFFF none",
+    "0x0E": "map_data: type-7 entry (Room_LoadType7), 0xFFFF none",
+    "0x10": "bg_stream_mode (byte): 0 = all 4 layers loaded to VRAM; 1 = layer 0 streams tiles from a RAM char "
+            "set; 2 = layers 0 and 1 stream, layer 1 reuses layer 0's metatiles (Background_Init -> gBackground+4)",
+    "0x14": "flags (RECORD_FLAGS)",
+    "0x18": "unused_18: 0, or -1 on SPRITE GRID / SAVE PAGE / WORLDMAP PAUSE / FRONTEND; no reader",
+    "0x1C": "level_number: 2-bit level status index (Room_Get/SetLevelStatus, FindRoomByLevelNumber); -1 none",
+    "0x20": "parent_room: map room of a level / level room of a bonus room (WorldMap_GetAreaOfRoom, "
+            "Room_GetParentMapIndex, WorldMap_GetNodeLevelIndex, CountRoomsInGroup)",
+    "0x24": "unused_24: 1 on the four underwater levels and two Exit rooms; no reader",
+    "0x28": "dk_coin_id: DK Coin bit (Room_GetDkCoinId) = level number without bosses; -1 none",
+    "0x2C": "bonus_coin_id: Bonus Coin bit (Room_GetBonusCoinId; BonusCoin_*, boss rewards, "
+            "CountCollectedBonusCoinsInGroup); -1 none, 4 = filler on screens",
+    "0x30": "name_text: text id of the room name (Room_GetNameTextRef, WorldMap_CreateNameText)",
+    "0x34": "name_line: line of name_text (also the cave / course / world index)",
+    "0x38": "music: song (Room_PlayMusic); -1 none",
+    "0x3C": "sprite_priority: OBJ priority 0-3 for new sprites (gSpriteDefaultOrder; EnterLevel, EnterGameMode3, "
+            "HutScreen_Init)",
+    "0x40": "bonus_type (BONUS_TYPES)", "0x44": "bonus_time: seconds", "0x48": "bonus_target: count",
+    "0x4C": "4 x 0x14 BG layer blocks: +0 fours, +2 chars, +4 map, +6 flags, +8 BG priority (Background_Init "
+            "-> layer +0x2D), +9 pad, +0xA/+0xC/+0x10 copied to layer +0x30/+0x34/+0x38",
+}
 PLACEMENT_FLAGS = {"0x0007": "movement type (Motion_InitFromPlacement)", "0x0008": "done, no respawn "
                    "(Actor_MarkPlacementDone)", "0x0010": "spawned", "0x0020": "group (id at +8) leaves together",
                    "0xF800": "box shape = flags >> 11 (gBoxShapeTable)"}
@@ -163,9 +200,16 @@ def _dir_names(mask):
     return DIR_MASKS.get(mask) or [DIR_CLASSES[b] for b in sorted(DIR_CLASSES) if mask & b]
 # kinds whose record +0x30/+0x34 names the room (other records hold 0 / line 0 there)
 NAMED_KINDS = ("level", "boss", "exit_room", "world_map", "hut", "cave")
-EXIT_CLASSES = {3: "entry marker (+8 id: 0 start, 1/2 bonus returns, 9/99 warp returns)",
-                16: "bonus barrel (+8 = bonus room)", 21: "return barrel", 28: "warp barrel (+8 = target marker id)",
-                48: "exit-room warp (sets the warp room to an Exit room)", 50: "level flagpole (end of level)"}
+EXIT_CLASSES = {3: "entry marker (+8 id: 0 start, 1/2/3 bonus returns, 9/99 warp returns; +0x10/+0x12 camera point, "
+                   "-1 none; +0x16 starting animal 0-4 = class 0x16-0x1A, 5 none; flags bit 0 clear = flipped)",
+                16: "bonus barrel (+8 bonus room -> gGameMode3Room, +0xA return marker id -> gReturnMarkerId, "
+                    "+0xC 1 = back plane, +0xE non-zero = starts hidden)",
+                21: "return barrel", 28: "warp barrel (+8 = target marker id)",
+                48: "exit-room warp (+8 = target room -> player data +0x34A, ExitRoomWarp_HandleMessage)",
+                50: "level flagpole (end of level)"}
+PLACEMENT_FIELDS = {3: {8: "marker_id", 0x10: "camera_x", 0x12: "camera_y", 0x16: "start_animal"},
+                    16: {8: "target_room", 0xA: "return_marker", 0xC: "back_plane", 0xE: "hidden"},
+                    28: {8: "target_marker"}, 48: {8: "target_room"}}
 
 
 def load_syms(ver, by_addr=False):
@@ -608,18 +652,18 @@ def parse_record(d, r):
     f["object_list"] = u16(d, r + 0xA)
     f["actor_list"] = u16(d, r + 0xC)
     f["map_data"] = u16(d, r + 0xE)
-    f["unk_10"] = u32(d, r + 0x10)
+    f["bg_stream_mode"] = d[r + 0x10]          # read as a byte (LoadBackground); bytes +0x11..+0x13 are 0
     f["flags"] = u32(d, r + 0x14)
-    f["unk_18"] = s32(u32(d, r + 0x18))
+    f["unused_18"] = s32(u32(d, r + 0x18))
     f["level_number"] = s32(u32(d, r + 0x1C))
-    f["group_20"] = s32(u32(d, r + 0x20))
-    f["unk_24"] = s32(u32(d, r + 0x24))
-    f["level_number_no_boss"] = s32(u32(d, r + 0x28))
-    f["bonus_coin_bit"] = s32(u32(d, r + 0x2C))
+    f["parent_room"] = s32(u32(d, r + 0x20))
+    f["unused_24"] = s32(u32(d, r + 0x24))
+    f["dk_coin_id"] = s32(u32(d, r + 0x28))
+    f["bonus_coin_id"] = s32(u32(d, r + 0x2C))
     f["name_text"] = s32(u32(d, r + 0x30))
     f["name_line"] = s32(u32(d, r + 0x34))
     f["music"] = s32(u32(d, r + 0x38))
-    f["unk_3c"] = s32(u32(d, r + 0x3C))
+    f["sprite_priority"] = s32(u32(d, r + 0x3C))
     f["bonus_type"] = u32(d, r + 0x40)
     f["bonus_time"] = u32(d, r + 0x44)
     f["bonus_target"] = u32(d, r + 0x48)
@@ -627,7 +671,8 @@ def parse_record(d, r):
     for n, L in enumerate((0x4C, 0x60, 0x74, 0x88)):
         fid, cid, mid, w6 = (u16(d, r + L + k) for k in (0, 2, 4, 6))
         layers.append({"layer": n, "used": fid != 0xFFFF, "fours": fid, "chars": cid, "map": mid,
-                       "unk_06": "0x%04X" % w6, "unk_08_hex": d[r + L + 8:r + L + 0x14].hex()})
+                       "flags": "0x%04X" % w6, "priority": d[r + L + 8], "scroll_ratio": u16(d, r + L + 0xA),
+                       "scroll_x": s32(u32(d, r + L + 0xC)), "scroll_y": s32(u32(d, r + L + 0x10))})
     f["layers"] = layers
     return f
 
@@ -735,6 +780,34 @@ def extract(ver, outdir, log=print):
             if nd["room"] >= 0:
                 entered_from.setdefault(nd["room"], []).append({"map_room": a.get("room"), "area": a["area"],
                                                                 "node": nd["id"]})
+    us_of = (lambda c: cnames.get(c, (None, None))[1]) if ver == "e3" else (lambda c: c)
+    # rooms entered through placements: bonus barrels (class 16 +8) and exit-room warps (class 48 +8)
+    entered_by = {}
+    for i in range(nrec):
+        ents = alists[i][2] if i < len(alists) and alists[i][2] else []
+        for cls, _fl, raw in ents:
+            if us_of(cls) in (16, 48) and len(raw) >= 10:
+                t = s16(u16(raw, 8))
+                if 0 <= t < nrec:
+                    entered_by.setdefault(t, [])
+                    if i not in entered_by[t]:
+                        entered_by[t].append(i)
+
+    def is_level(k):
+        return bool(recs[k]["flags"] & 0x4) and recs[k]["level_number"] >= 0 and not recs[k]["flags"] & 0x1
+
+    def owner_level(k):
+        """Level room a bonus / Exit room belongs to. Bonus rooms: record +0x20 when that is a real level (BR3
+        Stampede Sprint has its own index there). Exit rooms carry the map room at +0x20 like levels (Exit Fish
+        Food Frenzy has 1 = Trev's Test Level), so they use the room whose class-48 placement enters them."""
+        p = recs[k]["parent_room"]
+        if recs[k]["flags"] & 0x1 and 0 <= p < nrec and p != k and is_level(p):
+            return p, "parent_room (+0x20)"
+        src = [r for r in entered_by.get(k, []) if is_level(r)]
+        if src:
+            how = "bonus barrel" if recs[k]["flags"] & 0x1 else "exit-room warp (class 48)"
+            return src[0], "room whose %s enters it (+0x20 = %d)" % (how, p)
+        return None, None
     overview = []
     nfiles = 0
     counts = {"objects": 0, "actors": 0, "map_entries": 0, "rooms_with_bananas": 0}
@@ -747,15 +820,17 @@ def extract(ver, outdir, log=print):
         try:
             kind = room_kind(f)
             fl = f["flags"]
-            # world: levels carry 0x99 + world at +0x20; bonus rooms carry their parent room there
+            # world: levels carry their map room (0x99 + world) at +0x20; bonus rooms carry their level room there
             world = None
             parent = None
-            if fl & 0x1 and 0 <= f["group_20"] < nrec:
-                parent = f["group_20"]
-                g = recs[parent]["group_20"]
+            parent_src = None
+            if fl & 0x1 or kind == "exit_room":
+                parent, parent_src = owner_level(i)
+            if 0x99 <= f["parent_room"] < 0x99 + 16:
+                world = f["parent_room"] - 0x99
+            elif parent is not None:
+                g = recs[parent]["parent_room"]
                 world = g - 0x99 if 0x99 <= g < 0x99 + 16 else None
-            elif 0x99 <= f["group_20"] < 0x99 + 16:
-                world = f["group_20"] - 0x99
             elif kind == "world_map":
                 world = f["name_line"] - 1 if f["name_line"] > 0 else None
             room = {"version": ver, "room": i, "rom_address": "0x%08X" % (ROM_BASE + start + i * REC_SIZE),
@@ -770,10 +845,14 @@ def extract(ver, outdir, log=print):
             if fl & 0x1 and parent is not None:
                 pf = recs[parent]
                 room["display_name"] = _line(strings, pf["name_text"], pf["name_line"])
-                room["display_name_note"] = "name of the parent room (+0x20); bonus rooms carry no own name line"
+                room["display_name_note"] = "name of the level room (%s); bonus rooms carry no own name line" \
+                    % parent_src
+            if parent is not None:
+                room["level_room"] = {"room": parent, "name": recs[parent]["name"], "source": parent_src}
             if fl & 0x1:
                 room["bonus"] = {"type": f["bonus_type"], "type_name": BONUS_TYPES.get(f["bonus_type"]),
-                                 "time_limit_s": f["bonus_time"], "target": f["bonus_target"]}
+                                 "time_limit_s": f["bonus_time"], "target": f["bonus_target"],
+                                 "intro_room": BONUS_INTRO_ROOMS.get(f["bonus_type"])}
             # object list
             if f["object_list"] != 0xFFFF:
                 try:
@@ -832,7 +911,8 @@ def extract(ver, outdir, log=print):
                 ex["parent_room"] = {"room": parent, "name": recs[parent]["name"]}
             if i in entered_from:
                 ex["entered_from_map_nodes"] = entered_from[i]
-            us_of = (lambda c: cnames.get(c, (None, None))[1]) if ver == "e3" else (lambda c: c)
+            if i in entered_by:
+                ex["entered_from_placements"] = [{"room": r, "name": recs[r]["name"]} for r in entered_by[i]]
             trans = []
             for a in room.get("actors", {}).get("entries", []):
                 uc = us_of(a["class"])
@@ -840,7 +920,13 @@ def extract(ver, outdir, log=print):
                     t = {"class": a["class"], "what": EXIT_CLASSES[uc], "x": a["x"], "y": a["y"]}
                     if a["extra_s16"]:
                         t["param_08"] = a["extra_s16"][0]
-                        if uc == 16 and 0 <= t["param_08"] < nrec:
+                        for off, nm in PLACEMENT_FIELDS.get(uc, {}).items():
+                            k = (off - 8) // 2
+                            if k < len(a["extra_s16"]):
+                                t[nm] = a["extra_s16"][k]
+                        if uc == 3 and "marker_id" in t:
+                            t["facing_flipped"] = not (int(a["flags"], 16) & 1)
+                        if uc in (16, 48) and 0 <= t["param_08"] < nrec:
                             t["target_room"] = {"room": t["param_08"], "name": recs[t["param_08"]]["name"]}
                     trans.append(t)
             if trans:
@@ -886,7 +972,11 @@ def extract(ver, outdir, log=print):
                  "terrain_flag_bits": {"0x%04X" % b: v for b, v in TERRAIN_BITS.items()},
                  "wall_flag_bits": {"0x%04X" % b: v for b, v in WALL_BITS.items()}, "wall_types": WALL_TYPES,
                  "map_data_types": {t: dict(v, meaning=MAP_DATA_TYPES.get(t)) for t, v in mtypes.items()},
-                 "placement_flags": PLACEMENT_FLAGS})
+                 "placement_flags": PLACEMENT_FLAGS,
+                 "record_fields": RECORD_FIELDS, "record_flags": {"0x%X" % b: v for b, v in RECORD_FLAGS.items()},
+                 "bonus_types": BONUS_TYPES,
+                 "placement_fields": {str(c): {"0x%X" % o: n for o, n in v.items()}
+                                      for c, v in PLACEMENT_FIELDS.items()}})
     _write_json(os.path.join(outdir, "index.json"),
                 {"version": ver, "kind": KIND,
                  "files": {"levels.json": "overview: room id, name, world, kind, music, list ids",
@@ -895,7 +985,8 @@ def extract(ver, outdir, log=print):
                                                     "nodes, exits",
                            "banana_layouts.json": "every layout reached from Bananas_InitForRoom, by room",
                            "world_map_nodes.json": "WorldMapNode_Find tables per area",
-                           "object_types.json": "gObjectTypeSizes / gMapDataTypeInfo decoded, zone meanings",
+                           "object_types.json": "gObjectTypeSizes / gMapDataTypeInfo decoded, zone meanings, "
+                                                "level-record field / flag / bonus-type names",
                            "overlays/room_<id>_<name>.png": OVERLAY_LEGEND},
                  "rooms": nrec, "counts": counts, "overlays": noverlays, "errors": errors,
                  "data_checks": dict(checks, note="normal = (dy, -dx)/len in 2.14 for every terrain, camera-line "

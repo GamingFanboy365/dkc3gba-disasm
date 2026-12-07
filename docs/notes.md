@@ -58,38 +58,163 @@ Code also uses the end-of-table address (US `0x087000E4`).
 
 ### Record layout (US offsets, same in all versions)
 
-| off | type | meaning | confidence |
-|-----|------|---------|------------|
-| `+0x00` | u32 | record index (0..N-1) | certain |
-| `+0x04` | ptr | internal developer name (ASCII) | certain |
-| `+0x08` | u16 | id shared by a level and its bonus rooms (`0x16F`-`0x1DA`). Trev's Test Level uses `0x172`, the same as Tidal Trouble | unknown purpose |
-| `+0x0A` | u16 | `0xFFFF` on non-gameplay screens; code skips work when it is `0xFFFF` | partial |
-| `+0x0C` | u16 | usually `+0x0A` + 1 | unknown |
-| `+0x0E` | u16 | world-map number `0x11`-`0x1A` on the 10 map screens, else `0xFFFF` | likely |
-| `+0x10` | u32 | 0 / 1 / 2 | unknown |
-| `+0x14` | u32 | flags (`0x100`, `0x4`, `0x8`, `0x40` bits seen) | unknown |
-| `+0x1C` | s32 | level number **including** bosses (Lakeside Limbo 0, Doorstop Dash 1, ... Belcha's Barn 5, Barrel Shield Bust-Up 6); `-1` = none | high |
-| `+0x20` | u32 | `0x99`, `0x9A`, `0x9B`... per world group | unknown |
-| `+0x28` | s32 | level number **excluding** bosses | high |
-| `+0x2C` | s32 | boss-related id (Belcha's Barn = `0xA`); 4 on world maps | unknown |
-| `+0x34` | u32 | another per-level sequence number | unknown |
-| `+0x38` | u32 | **music track**: index into the 31-song table (see Sound) | confirmed |
-| `+0x3C` | u32 | 0-3 | unknown |
-| `+0x40` | u32 | **bonus-room type** (BR rooms only) | confirmed |
-| `+0x44` | u32 | **bonus-room time limit** in seconds (10-60) | high |
-| `+0x48` | u32 | **bonus-room target count** (0 for "find the coin") | high |
-| `+0x4C`, `+0x60`, `+0x74`, `+0x88` | 4 x 0x14 | one block per BG layer: `u16 fours_id` (type 2; `0xFFFF` = layer unused), `u16 chars_id` (type 4), `u16 map_id` (type 3), `u16 ?`, then 12 more bytes | confirmed |
+| off | type | meaning |
+|-----|------|---------|
+| `+0x00` | u32 | record index; copied into gBackground `+6` as the current room |
+| `+0x04` | ptr | internal developer name (ASCII; never read) |
+| `+0x08` | u16 | **BG palette id** (`BgPalette_Load`); a level and its bonus rooms share it |
+| `+0x0A` | u16 | **object list** (archive type 5; `0xFFFF` = none) |
+| `+0x0C` | u16 | **actor placement list** (type 6); not range-checked (see Trev's Test Level) |
+| `+0x0E` | u16 | **map data** (type 7; `0xFFFF` = none) |
+| `+0x10` | u8 | **BG streaming mode**: 0 all layers loaded, 1 layer 0 streamed, 2 layers 0 and 1 streamed |
+| `+0x14` | u32 | **flags** (below) |
+| `+0x18` | s32 | no reader; 0, or -1 on four screens |
+| `+0x1C` | s32 | **level number** including bosses (level-status slot); `-1` = none |
+| `+0x20` | s32 | **parent room**: a level's world-map room (153-162); a bonus/exit room's level |
+| `+0x24` | s32 | no reader; 1 only on the underwater levels and their exit rooms [tentative] |
+| `+0x28` | s32 | **DK Coin id** (level number without bosses; exit rooms share their level's) |
+| `+0x2C` | s32 | **Bonus Coin id** (bosses have ids too) |
+| `+0x30` / `+0x34` | u32 | **name**: text id and line |
+| `+0x38` | u32 | **music track** (index into the 31 songs) |
+| `+0x3C` | s32 | **default OBJ priority** for the room's sprites (`gSpriteDefaultOrder` -> OAM attr2 bits 10-11) |
+| `+0x40` | u32 | **bonus-room type** (below) |
+| `+0x44` | u32 | bonus-room time limit in seconds |
+| `+0x48` | u32 | bonus-room target count |
+| `+0x4C`, `+0x60`, `+0x74`, `+0x88` | 4 x 0x14 | BG layer blocks: `u16 fours, chars, map, flags; u8 priority; u16 scroll ratio (8.8) @+0xA; s32 x offset @+0xC; s32 y offset @+0x10` (see Backgrounds) |
+
+All 58 functions that read the table use the same offsets in all four versions. The full evidence for each field
+is in *Level record: evidence* below.
 
 Evidence for `+0x38` = music: all bosses share 8; all Brothers Bear huts plus Funky, Swanky and Wrinkly share 9;
 all world maps share 2; Cranky's Dojo 1-9 share `0x1B`; the credits and HEROPAGE screens share `0x1E`; mill levels
 (Doorstop Dash, Murky Mill, Squeals on Wheels) share 1; treetop levels share `0xB`. Values range 0-30, which
 matches the 31 song headers exactly.
 
-Bonus types: the prompt text at US `0x08692980` is one newline-separated list:
+Bonus types: the prompt text at US `0x08692980` is one list:
 `BASH THE BADDIES! / FIND THE COIN! / COLLECT XX STARS! / LEVEL WARP! / COLLECT XX BANANAS!`.
-Type **3** always has count 0, so it is **Find the Coin**. Types 1, 2 and 4 are tentative, based on count ranges:
-type 1 (counts 20-90) = probably bananas, type 2 (counts 3-12) = probably bash the baddies,
-type 4 (counts 10-30) = probably stars. This still needs confirming in code.
+Confirmed in code (see *Level record: evidence*): **1 collect stars, 2 bash the baddies, 3 find the coin, 4 collect
+green bananas, 5 level warp** (has an intro but no gameplay, and no room uses it). Earlier notes had 1 and 4 swapped.
+
+### Level record: evidence [ROM]
+
+#### Fields
+
+- `+0x00` room id: LoadBackground `0x0800FD98` copies it into the layer descriptor, and Background_Init `0x0800F8E0` stores it in gBackground+6 (the "current room" that most Room_* helpers read).
+- `+0x04` name string pointer: copied into the descriptor, never read afterwards (only debug value).
+- `+0x08` BG palette id:
+  - Background_Init passes it to BgPalette_Load `0x080086F0`, and RoomFxSnow_GetLevelPalette `0x08080CC4` returns it.
+  - RoomFxSnow_GetAltPalette `0x08080C6C` maps 0x173→0x174, 0x18A→0x18B and 0x18E→0x18F.
+  - A level and its bonus rooms share a palette.
+- `+0x0A` type-5 object list (Room_LoadObjectList `0x08002EF4`).
+- `+0x0C` type-6 actor/placement list (Room_LoadType6 `0x08006654`), read by EnterWorldMap, ReturnToWorldMap, EnterGameMode6, EnterCrankysDojo, EnterLevel, EnterGameMode3 and Frontend_RunFrame. The value is not range-checked: 0xFFFF reaches PlacementList_Load `0x08006478`, which then loops forever (see Trev's below).
+- `+0x0E` type-7 data (Room_LoadType7 `0x080057E0`). Only the map rooms, vehicle levels and Cobra Track have one.
+- `+0x10` background streaming mode. It is read as a **byte** into gBackground+4.
+  - Values: US 0×76, 1×47, 2×117. e3 record 206 has 0xFF.
+  - Mode 0: all 4 layers go through Background_LoadLayer.
+  - Mode 1: layer 0 streams its tiles from the RAM char set at gBackground+0, through Resource_LoadUnpacked and Background_LoadLayerMap.
+  - Mode 2: layers 0 and 1 both stream. LoadBackground copies layer 0's tile-set id to layer 1 (around `0x0800FE60`), and Background_Init sets layer1+0x1C = layer0+0x1C.
+- `+0x14` flags. See the next section.
+- `+0x18` has **no reader** in any version. It is 0, except -1 on SPRITE GRID, SAVE PAGE, WORLDMAP PAUSE and FRONTEND.
+- `+0x1C` level number (status slot): Room_SetLevelStatus `0x080A3DE4`, Room_GetLevelStatus `0x080A3E30`, LevelStatus_SetAll `0x080A3E78` and FindRoomByLevelNumber `0x080A7970` (which returns 0 when nothing matches and is used only by the status counters).
+- `+0x20` parent room. A level holds its world-map room (153-162); a bonus/exit room holds its level's room.
+  - Readers: WorldMap_GetAreaOfRoom `0x0808FC24` (walks the chain up to a map room), Room_GetParentMapIndex `0x0808FCB0`, WorldMap_GetNodeLevelIndex `0x0808FB44` (the first boss record whose +0x20 is the map), CountRoomsInGroup `0x080A779C` and CountCollectedBonusCoinsInGroup `0x080A77D0` (used by Level_AllBonusCoinsCollected).
+  - Data anomaly: Exit Fish Food Frenzy (room 151) has +0x20 = 1 (Trev's Test Level) instead of its level.
+  - Data anomaly: BR3 Stampede Sprint (233) has +0x20 = 233 (itself), so it is never counted for Stampede Sprint (51). WorldMap_GetAreaOfRoom(233) would never end, but the world map is never entered from a bonus room, so it cannot happen.
+- `+0x24` has **no reader**. The value is 1 only on Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish, Exit Fish Food Frenzy and Exit Ripcurl Reef [tentative: marks the underwater levels].
+- `+0x28` DK Coin id (Room_GetDkCoinId `0x080A7768`, Room_IsDkCoinCollected `0x08034EF0`). It equals the level number with bosses skipped; Exit rooms share their parent's id.
+- `+0x2C` Bonus Coin id (Room_GetBonusCoinId `0x080A7754`).
+  - Readers: BonusCoin_*, the Barbos/Belcha/KRoolenstein/Kroctopus reward code, Boss_UpdateVictory and the group counter above.
+  - Bosses also have ids: Belcha 10, Barbos 62, Kroctopus 85, Kastle Kaos 73. Frontend screens hold 4 as filler.
+- `+0x30`/`+0x34` name text id and line (Room_GetNameTextRef `0x080A56E0`, WorldMap_CreateNameText `0x0808F660` → TextSprite_CreateFromLine).
+  - Text ids: 1 levels, 0 maps, 2 bear huts, 3 caves and credits, 4 Funky/Wrinkly and similar, 441 Dojo/Swanky.
+- `+0x38` song (Room_PlayMusic `0x08085B6C`). EnterFrontend also loads `gLevelTable+0x38` directly as a literal (`0x086F6EDC`).
+- `+0x3C` default OBJ priority. It is copied into gSpriteDefaultOrder `0x03000320` (e3 `0x03000428`) by EnterLevel `0x080A6B18` (around `0x080A6D50`), EnterGameMode3 `0x080AB804` and HutScreen_Init `0x080A1818` (around `0x080A1930`).
+  - New sprites copy it into +0x21, and Sprite_Draw `0x0800B190` writes +0x21 into OAM attr2 bits 10-11.
+  - US values: 0×20, 1×190, 2×26, 3×3, -1×1.
+  - 0 on Bleak's House, Buzzer Barrage, Creepy Caverns, Tyrant Twin Tussle and the screens. 3 on Stormy Seas and its 2 bonus rooms. EU adds 5 records with -1 (warning pages).
+- Background layer blocks (4 per record, copied by LoadBackground):
+  - +8: BG priority 0-3, copied to layer +0x2D.
+  - +0xA, +0xC and +0x10: copied to layer +0x30, +0x34 and +0x38. +0xA takes the values 0, 32 … 256 [tentative: parallax/scroll rate].
+
+### Flags (+0x14)
+
+- `0x20` = the bonus room keeps the animal buddy. Room_TestFlag20 `0x080AC520` is called only by EnterGameMode3: on entry it calls Player_RemountSavedAnimal, and on return Player_SaveRiddenAnimal.
+- `0x100` = the room has rope/hook grabbing. It gates the whole grab block in PlayerKong_UpdateOnLand `0x08036564` and Kiddy_PhysicsLand `0x080482B0`. That block covers Zones_IsRopeDropAt (zone type 6, which no version uses), Zones_GetClimbRope (type 5) and type-7 ropes.
+  - 33 of the 35 flagged rooms have type-5/7 zones. Kong-Fused Cliffs and Trev's have the flag but no zones. Krack Shot Kroc has a type-5 zone but no flag.
+- `0x2000` and `0x4000` are always tested together and have the same effect. Readers: PlayerKong_UpdateOnLand, Dixie_StateClimb `0x0803F7B0` (around `0x0803F930`), the Kiddy twins and Zones_GetHangRopeRow `0x08084A20`.
+  - With either flag, the rope grab y (y-27 px) snaps to the nearest 24-px grid line, plus 1. Without them it floors and adds 13.
+  - 0x2000: Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc, and their bonus rooms.
+  - 0x4000: Konveyor Rope Klash, Koindozer Klamber, Stampede Sprint, and their bonus rooms.
+- `0x40000` = Ellie can draw and squirt water (water count +0x14D → Dixie_StateEllieSquirt).
+  - Readers: Ellie idle/walk/run/jump, PlayerKong1_Update and the StateBlasted code.
+  - Rooms: Trev's, Bobbing Barrel Brawl, Tracker Barrel Trek, Squirt's Showdown, BR2 Tracker Barrel Trek.
+- In retail all used flags OR to 0x1FFFFF. e3 record 206 holds 0xFFFFFFFF.
+
+### Bonus types (record +0x40), confirmed in code
+
+- BonusIntro_Init `0x080AC028` switches on the type and picks a line of text id 7 and an intro background room:
+
+  | type | text line | background room | meaning |
+  |---|---|---|---|
+  | 1 | 2 "COLLECT XX STARS" (count from +0x48) | 164 | collect stars |
+  | 2 | 0 "BASH" | 166 | defeat enemies |
+  | 3 | 1 "FIND THE COIN" | 165 | find the coin |
+  | 4 | 4 "COLLECT XX BANANAS" | 163 | collect green bananas |
+  | 5 | 3 "LEVEL WARP" | 168 | level warp |
+
+- Bonus_IsChallengeComplete `0x080AC450`: types 1 and 4 are won when gs+0x70 reaches 0. Type 2 calls BonusRoom_IsEnemyGoalMet. Type 3 always returns true (touching the coin ends the room).
+- BonusRoom_Init `0x080ABB20` sets gs+0x70 = target (+0x48) for types 1 and 4. Type 4 also calls BonusRoom_SpawnNextGreenBanana.
+- Hud_Init shows HudGreenBanana for type 4 and HudEnemyCount for type 2.
+- Banana_GetAnim `0x080AD270` uses anim bank 0x6E (stars, checked by rendering) for type 1, and 0x1A otherwise.
+- Data check: each of the 30 type-1 rooms has target equal to its banana-layout count.
+- Room counts (US): type 1 = 30, type 2 = 16, type 3 = 24, type 4 = 23. No record uses type 5, and nothing else handles it.
+
+### Placement fields for class-specific objects
+
+- Class 48 ExitRoomWarp (ExitRoomWarp_HandleMessage `0x080558D0`, EU `0x08055F78`, JP `0x080566C8`, e3 `0x08055270`): on message 1, placement +8 is copied to player data +0x34A.
+  - PlayerKong1_Update (around `0x080358D2`) then sets gCurrentRoom from it with next mode 1.
+  - The pairs are identical in all 4 versions: room 14→150, 18→151, 36→228 and 41→152 (the four "Exit …" rooms).
+- Class 16 BonusBarrel (BonusBarrel_Init `0x0801E39C`, BonusBarrel_HandleMessage `0x0801E4CC`):
+  - +8: target room, written to gGameMode3Room `0x030003BC`.
+  - +0xA: return marker, written to gReturnMarkerId.
+  - +0xC: 1 = sits on the back plane.
+  - +0xE: non-zero = starts hidden.
+  - With no placement data the defaults are 0xFFFF / -1. Room 0x2B uses 0x80 and room 0x33 uses 0x8C, both with marker 2.
+- Class 3 player start (EnterLevel around `0x080A6ECC`, PlayerKongs_Spawn `0x08061C98`):
+  - +8: marker id.
+  - +0x10/+0x12: camera point. -1 means none; otherwise it goes to player data +0x60/+0x64 with camera style 8.
+  - +0x16: start animal. 0-4 give classes 0x16-0x1A; 5 means none.
+  - Placement flag bit 0 clear = facing flipped.
+  - +0x14: unknown.
+- Dixie_StateWarpBarrel `0x0803E764` and Kiddy_StateWarpBarrel `0x0804C078` would copy placement +0x16/+0x18 into +0x34A/+0x34E, but **nothing can reach them**.
+  - The stack slot they depend on (sp+0x20/+0x24 in PlayerKong_ResolveContacts) is cleared and never set by PlayerKong_ScanSensorHits.
+  - The contact group for Tracker, Ghost and Rocket barrels (0x5D) fills sp+0x40/0x44 instead.
+
+### Reachability: SPRITE GRID (room 0) and Trev's Test Level (room 1)
+
+- Neither room can be reached in normal play, in any version:
+  - No world-map node room is 0 or 1, and no class-16 or class-48 target is 0 or 1.
+  - No call to GameMode_GoToRoom, Frontend_GoToScreen, EnterFrontendScreen, GoToScreenOrMainMenu, PushScreen or SetNextRoom passes a constant 0 or 1 as a room. The SPRITE GRID screen number (0x32; e3 0x30) is never passed either.
+  - The 1 and 2 that GameOverScreen pushes are screen numbers (title: e3 1, US 2).
+  - Cheats lead only to the credits (0xE8), screen 18 and screen 16. The prototype's build-date screen only waits for a key.
+  - The level-slot table at `0x087000EC` lists room 1 last, but only Room_GetLevelSlot `0x080A76F8` reads it, as a lookup.
+- What reaches SPRITE GRID: gCurrentRoom = 0 when the world map exits.
+  - EnterWorldMap `0x0808DA84` calls GameMode_GoToRoom(gCurrentRoom). IsFrontendRoom `0x080A31BC` matches room 0, so screen 50 (e3 48) runs.
+  - Checked in the emulator: a cyan grid with two sprites.
+  - gGameMode3Room = 0 also shows it, as the existing EnterGameMode3 comment says.
+- What reaches Trev's: GameMode_GoToRoom(1) selects mode 1 (EnterLevel), but EnterLevel then hangs.
+  - Record 1 has +0x0C = 0xFFFF, which Room_LoadType6 passes on unchecked, so PlacementList_Load loops on a null list and the screen stays black (checked in the emulator).
+  - Forcing it as a mode-3 room (gGameMode3Room = 1) also gives a black screen: its bonus type is 0, so BonusIntro takes no case and leaves LoadBackground(-1).
+  - To make it playable, record 1 +0x0C would need a real placement list, or EnterLevel would need to skip 0xFFFF.
+
+#### Still unknown
+
+- `+0x18` and `+0x24`: no instruction reads them in any version, so their meaning can only be guessed from the data.
+- Layer block +0xA/+0xC/+0x10: copied to layer +0x30/+0x34/+0x38, but those layer fields' consumers were not traced [tentative: scroll factors].
+- Why 0x2000 and 0x4000 both exist: every reader tests them together with identical effect. They may have differed in an earlier build.
+- Class 3 placement +0x14: no reader found in EnterLevel or PlayerKongs_Spawn.
+- BR2 Ropey Rumpus (128) and BR2 Stampede Sprint (140) have records, but no bonus barrel targets them in any version. Ropey Rumpus has only a barrel to 127; Stampede Sprint has barrels to 139 and 233. These are probably cut rooms, with 233 replacing 140 [tentative].
+- Bonus type 5 (level warp) has intro text and a background but no gameplay handler, and no record uses it.
 
 ### Names
 
@@ -248,8 +373,11 @@ anchors are paired in order. Result: 0-5, 7, 9-11, 14-20, 23-26, 28-30 are ident
 
 ### Sound: open questions
 
-* Loop types 3/4 vs 1/2 meaning unknown (driver treats them alike).
-* Controller 0x18 is not handled by the driver; 0x64 (stored to 0x030013F0, never used by the songs) has an unknown purpose.
+* Loop types 3/4 only mark sound-effect samples (every sfx record has 3 or 4, every music instrument 1 or 2); the
+  driver treats 3 like 1 (no loop) and 4 like 2 (loop).
+* Controller 0x18 falls through `SndArm_SongEvControl` with no effect; only song 2 uses it (tracks 1 and 8, value 100).
+  Controller 0x64 stores to `0x030013F0[channel]` (prototype `0x030014C0`), which nothing in any version reads, and no
+  song uses it. Their intended purposes are unknown.
 * MIDI cannot express the driver's "wait uses the tempo at read time" rule; with constant tempos (all songs) it makes
   no difference.
 
@@ -529,7 +657,13 @@ Decoded for `tools/extract_levels.py` (US addresses).
     (scroll driven by the room effect);
   * `+8` u8 **BG priority** (layer `+0x2D`), so layers are drawn by (priority, BG number). Drawing by number alone hid
     the title screen's islands behind the sea;
-  * `+0xA`, `+0xC`, `+0x10` are copied to `+0x30`, `+0x34`, `+0x38` (meaning not traced).
+  * `+0xA` u16 **scroll ratio** (8.8; 0x100 = moves with the level, 0 = fixed), `+0xC`/`+0x10` s32 **x / y offset**
+    in pixels, copied to `+0x30`/`+0x34`/`+0x38`. Only `Camera_Update` (`0x08000510`) reads them:
+    scroll = (camera × ratio >> 16) + offset + effect offset (`+0x3C`/`+0x40`, set by room effects). Checked in the
+    emulator on Doorstop Dash BG3 and the title screen.
+  * More layer flag bits: 0x2 / 0x4 stream columns / rows, 0x10 / 0x80 select a wide / tall BG size.
+  * No game BG layer is 8bpp (`BgLayer_WriteBgCnt` never sets BGCNT bit 7); the only 8bpp graphics is the
+    Swanky's Dash bitmap floor.
 * **The magenta on the world map is not a palette cycle**: the chars hold placeholder tiles where tiles are
   animated, and `BgTileAnim` sets copy the real frames in [ROM]:
   * set `{u32 n, ptr entry[n]}`, entry `{u16 first tile, u8 tiles, u8 frames, ptr frame[frames]}`, 32 bytes per tile
@@ -542,16 +676,18 @@ Decoded for `tools/extract_levels.py` (US addresses).
   * five sets in retail (snow, world map, Ripcurl Reef, Konveyor, and one with no code reference, `gUnusedTileAnim`,
     4 entries × 9 tiles × 16 frames); the prototype has no Konveyor set.
 * Other palette effects are computed in code, not table-driven: brightness flashes (Lightning Lookout, Floodlit Fish,
-  Stormy Seas), cross-fades (`RoomFxSnow_GetAltPalette` maps US palettes 0x15D/0x18A/0x18E to 0x174/0x18B/0x18F; the
+  Stormy Seas), cross-fades (`RoomFxSnow_GetAltPalette` maps US palettes 0x173/0x18A/0x18E to 0x174/0x18B/0x18F; the
   Knautilus world-map event fades to 0x1B4), and HDMA gradients (`DepthGradient_Init`, `LogoIntro_InitGradient`).
 * **Swanky's Dash floor** (`SwankyDashArm_DrawFloor` US `0x080DCFE0`): a 240×160 mode-4 tunnel. A 76800-byte table
   gives `{depth, angle}` per pixel and the texel is `tex[((depth + distance) & 255) * 256 + ((angle + rotation) & 255)]`
   from the world's 256×256 type-9 texture.
 * **Fonts** (`GetFont` `0x080DD828`, `gFontTable`): descriptor `{s16 glyph w, line h, cell h, accent rows, ?, ?, ?,
-  tiles per glyph; s16 chars id @+0x10; ptr char map @+0x14}`; the char map gives `{u8 glyph, u8 accent, s8 width, 0}`
+  tiles per glyph; s16 chars id @+0x10; s16 text-sprite palette id @+0x12; ptr char map @+0x14}`; `+6` accent rows
+  (an accented base is drawn this much lower), `+8`/`+0xA` accent y over a lower-case / capital base, `+0xC` first row
+  of the accent inside its glyph; the char map gives `{u8 glyph, u8 accent, s8 width, 0}`
   per code from 0x20, the accent glyph ORed over the base. 4 fonts in US/EU/prototype, 6 in JP (4/5 are kana).
-* Known gaps: blending and HDMA are not modelled (shadow and light-ray layers render opaque), parallax layers are
-  not placed at their scroll ratio, and sprites (title logo etc.) are not part of BG data.
+* Known gaps: blending and HDMA are not modelled (shadow and light-ray layers render opaque), parallax composites are placed from the scroll ratio and
+  offsets for one camera position (approximate), and sprites (title logo etc.) are not part of BG data.
 
 Proof for types 2/3/4: the developer log's sizes match exactly. For example, Warning Page layer 0
 (`fours layer 0:1172`, `chars, size:368, 0x2e00`, `map layer 0 size :76`) = type 2 #93 (1172 bytes),
@@ -1389,14 +1525,86 @@ group, class and player-data field numbers) are not listed.
 * The JP ROM contains a partly LZ-compressed `©1996-2005 Nintendo / Game By Rare` string
   near `0x0869DC50`. The `2005` copyright date matches the GBA release.
 
+### Text icons, text-sprite sizes, fonts, animation header, palette 9 [ROM]
+
+### Inline text icons
+
+- `gTextIconTable` at US `0x086EBF8C`, EU `0x08709BC8`, JP `0x086F221C`, e3 `0x087288A4`. The count is checked by `cmp` in `TextIcon_GetWidth` `0x0800D3A8`: 13 entries in US/EU, 17 in JP, 10 in e3.
+- Entry (0x10 bytes): `{s16 anim bank (-1 = none), s16 animation, s16 control code, s16 width px, u32 animate mode, s16 speed (48), s16 0}`. The mode is used by `TextIcons_Update`: 0 none, 1 once, 2 loop, 3 ping-pong.
+- Entries (bank 116, e3 126):
+
+  | code | icon | width |
+  |---|---|---|
+  | 0x01 | A | 12 |
+  | 0x02 | B | 12 |
+  | 0x0B | D-pad | 12 |
+  | 0x07 | Down | 10 |
+  | 0x06 | Up | 10 |
+  | 0x08 | Left | 12 |
+  | 0x09 | Right | 12 |
+  | 0x04 | L | 23 |
+  | 0x05 | R | 23 |
+  | 0x0F-0x12 | no sprite | 0 |
+
+  - JP adds 0xFE0F-0xFE12. They can never match, because the lookup compares one byte.
+  - e3 stops at 0x0F.
+- Users:
+  - `TextBox_RenderPage` `0x0800E2A8` and `TextSprite_Create` send every byte below 0x20 except 0x0A to `TextIcon_Place`.
+  - `Text_MeasureLine` and the text measure helper add the width through `TextIcon_GetWidth`.
+- Text usage:
+  - 0x0F follows "Kiddy Kong" in the US/EU/e3 banks; it draws nothing.
+  - The French bank has 0x09 twice, which would draw a Right-arrow icon inside a sentence (a likely text bug).
+  - No text bank uses the button icons otherwise.
+  - Icon graphics are identical in all versions.
+
+### Text-sprite sizes
+
+- `gTextSpriteSizes` at US `0x086EC05C`, EU `0x08709C98`, JP `0x086F232C`, e3 `0x08728944`. 28 entries x 0x10 bytes: `{s16 OBJ w, s16 OBJ h, s16 pieces, s16 anim bank (76-103, e3 75-102), s16 tile bytes (cleared with MemFill32), s16 max text width, s16 max text height, s16 columns}`. The usable width is columns * (piece w - 8).
+- `TextSprite_PickSize` `0x0800F1A8` picks the entry with the fewest tile bytes whose width and height both fit the text. `TextSprite_Create` then creates the sprite from `+6` with the font's `+0x12` palette.
+- Identical in all versions except the e3 bank ids.
+
+### Font descriptor fields (gFontTable)
+
+- Fields read by `Text_DrawGlyph` and `TextSprite_DrawChar`:
+
+  | offset | meaning |
+  |---|---|
+  | `+0x06` | accent rows: an accented glyph's base is drawn this many px lower |
+  | `+0x08` | accent y over a lower-case base (`CharIsLower`: a-z or code > 0xDC) |
+  | `+0x0A` | accent y over a capital (`CharIsUpper`: A-Z or 0xC0-0xDC) |
+  | `+0x0C` | first row of the accent inside the accent glyph |
+  | `+0x12` | archive type-0 palette id of the text sprite |
+
+- `+0x12` is used by `TextSprite_Render` and `TextSprite_CreateChar`, which store it into the anim-bank header `+0` (the default palette). Values are 8, 9, 11 and 12; palette 8 is transparent/white/gray/black.
+- Examples (`+6,+8,+0xA,+0xC`; `+0x12`):
+
+  | font | +6, +8, +0xA, +0xC | +0x12 |
+  |---|---|---|
+  | font 0 | 4, 2, 1, 0 | 8 |
+  | font 3 | 6, 0, 0, 5 | 12 |
+  | JP font 4 | 4, 0, 0, 4 | 8 |
+  | JP font 5 | 8, 0, 0, 0 | 9 |
+
+### Animation header byte +1 (type-1 banks)
+
+- Always 1 in all 3429 animations of the 4 versions (US 855, EU 858, JP 856, e3 860). Nothing reads it: the callers of `AnimBank_GetAnim`/`AnimBank_GetFrameCount` and the sprite core never load byte +1.
+- In all 1788 banks, bank header byte +3 is always 0xCD and +6/+7 are always 0xCDCD. This looks like uninitialised-memory fill written by the asset tool [tentative].
+
+### Palette archive entry 9
+
+- Entry 9 (offset 0x120; the next entry is at 0x320, so the slot is 512 bytes) is identical in all versions.
+- Row 0 is the OBJ palette for anim bank 117 and for text sprites with font `+0x12` = 9. Menus also call `Palette_SetFadeExempt(9)`.
+- Only 32 bytes are ever loaded (`ObjPalette_LoadSlot` `0x08008764`). `BgPalette_Load` and the cross-fade code are never called with 9.
+- Rows 1-15 are leftover data (mostly 0x7C00 fill plus part of row 1).
+
 ## TODO / open questions
 
-* Identify resource types 0 and 5-9.
-* Confirm bonus types 1/2/4 in code.
-* Decode the remaining record fields (`+0x08`-`+0x14`, `+0x20`, `+0x2C`-`+0x34`, `+0x3C`).
-* Work out whether `SPRITE GRID` / `Trev's Test Level` can be reached (debug menu? cheat?).
-* ~~Decode the music track stream format and the 0x44-byte instrument records.~~ Done (Sound driver formats).
-* ~~Rip and compare the prototype's changed/cut songs.~~ `tools/extract_audio.py` exports them as MIDI (Prototype sound data).
+Done: resource types 0-9, the level record fields, bonus types, music and instrument formats, the prototype songs,
+asset extraction (`tools/extract.py`), Swanky's Dash courses, BG layer scroll fields, room object lists and map data.
+
 * After the disassembly is done: MediaWiki articles on the game's subjects and technical topics.
-* ~~Scripts that extract every asset, including metasprites assembled from their tiles.~~ Done: `tools/extract.py`.
-* BG layer block `+0x0A`/`+0x0C`/`+0x10`, 8bpp layers (if any), (Swanky's Dash courses: decoded, see docs/subsystems.md). (The magenta slots are animated tiles, now explained.)
+* Level record `+0x18` / `+0x24` (no reader), flags 0x2000 vs 0x4000 (same effect), class 3 placement `+0x14`.
+* Zone types 0xC / 0xD / 0x18 and wall type 0x11 (no reader, no data); the type-0x19 map trigger's visible effect.
+* Sound controllers 0x18 / 0x64 (no effect / write-only); text codes 0x0F-0x12 (icons without a sprite).
+* Why BR2 Ropey Rumpus (128) and BR2 Stampede Sprint (140) have records that no barrel leads to [tentative: cut rooms].
+* Review the names still marked [tentative] in the symbol files.

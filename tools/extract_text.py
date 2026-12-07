@@ -40,7 +40,10 @@ FLAG_BITS = {0x100: "centred / dialogue and message text (Text_GetAlignOffset: 0
 CONTROL_LEGEND = {
     "\\n / 0x0A (JP 0xFFFF)": "new line",
     "{PAGE} / 0x0C (JP 0xFFFE)": "new dialogue page (TextBox_RenderPage stops here); JP 0xFFFD ends the string",
-    "{ICON:xx}": "control byte < 0x20: inline animated icon (TextIcons_*, descriptor table of 13 entries)",
+    "{ICON:xx NAME}": "control byte < 0x20 (not 0x0A/0x0C): inline icon (TextBox_RenderPage / TextSprite_Create -> "
+                      "TextIcon_Place) looked up by code in gTextIconTable; NAME = the button picture it shows "
+                      "(sprite bank TextIcons), NONE = a table entry with no sprite and width 0 (codes 0x0F-0x12), "
+                      "UNDEFINED = no table entry (nothing drawn, width 0)",
     "XXXXX": "name token: replaced by the player name, or in hut dialogue by Dixie/Kiddy/Kongs (Text_GetWithKongName)",
     "XX / YY": "number fields filled in by the code (JP codes 0xFE10 / 0xFE12)",
     "{xx} / {xxxx} (JP)": "16-bit code with no known glyph",
@@ -177,6 +180,41 @@ def _write_json(path, obj):
         json.dump(obj, f, indent=1, ensure_ascii=False)
 
 
+# Inline text icons. gTextIconTable (US 0x086EBF8C; 13 x 0x10 bytes, prototype 10):
+#   {s16 anim bank (-1 = no sprite), s16 animation, s16 control code, s16 width in px, u32 animate mode
+#    (0 none, 1 once, 2 loop, 3 ping-pong; TextIcons_Update), s16 speed, s16 pad}.
+# The animations of the TextIcons sprite bank (116; prototype 126) show these button pictures:
+TEXT_ICON_ANIM_NAMES = ("A", "B", "DPAD", "DOWN", "UP", "LEFT", "RIGHT", "L", "R")
+TEXT_ICONS = {}   # control code -> name, filled by load_text_icons(ver, d)
+
+
+def load_text_icons(ver, d):
+    """Read gTextIconTable (or the table TextIcon_GetWidth reads) and return {code: name}."""
+    syms = load_syms(ver)
+    f = syms.get("TextIcon_GetWidth")
+    if f is None:
+        return {}
+    o = f - ROM_BASE
+    tab, count = syms.get("gTextIconTable"), None
+    for k in range(o, o + 0x30, 2):
+        h = u16(d, k)
+        if tab is None and h >> 11 == 0x09:                      # ldr rX, [pc, #imm]
+            tab = u32(d, ((k + 4) & ~3) + (h & 0xFF) * 4)
+        if h >> 8 == 0x2A and count is None:                     # cmp r2, #n: n + 1 entries
+            count = (h & 0xFF) + 1
+    if tab is None or count is None:
+        return {}
+    out = {}
+    for i in range(count):
+        e = tab - ROM_BASE + 0x10 * i
+        bank, anim, code = (u16(d, e + 2 * j) for j in range(3))
+        if bank == 0xFFFF:
+            out[code] = "NONE"
+        else:
+            out[code] = TEXT_ICON_ANIM_NAMES[anim] if anim < len(TEXT_ICON_ANIM_NAMES) else "ANIM%d" % anim
+    return out
+
+
 def _render8(raw):
     out, codes = [], []
     for k, b in enumerate(raw):
@@ -187,8 +225,9 @@ def _render8(raw):
             out.append("{PAGE}\n")
             codes.append({"pos": k, "code": "0x0C", "meaning": "new page"})
         elif b < 0x20:
-            out.append("{ICON:%02X}" % b)
-            codes.append({"pos": k, "code": "0x%02X" % b, "meaning": "inline icon"})
+            name = TEXT_ICONS.get(b, "UNDEFINED")
+            out.append("{ICON:%02X %s}" % (b, name))
+            codes.append({"pos": k, "code": "0x%02X" % b, "meaning": "inline icon", "icon": name})
         else:
             out.append(bytes([b]).decode("latin1"))
     return "".join(out), codes
@@ -340,6 +379,8 @@ def extract(ver, outdir, log=print):
     banks = ar.types[8]
     langs = language_names(d, ar)
     users, rooms = text_users(ver, d)
+    TEXT_ICONS.clear()
+    TEXT_ICONS.update(load_text_icons(ver, d))
     index = {"version": ver, "archive_type": 8, "banks": [], "control_codes": CONTROL_LEGEND,
              "flag_bits": {"0x%X" % k: v for k, v in FLAG_BITS.items()},
              "users_note": "used_by = calls with a constant text id found in asm/%s (heuristic, straight-line code only) "
@@ -384,6 +425,7 @@ def extract(ver, outdir, log=print):
                                "mismatch_vs_tools_text": mism})
         nstr += len(recs)
         log("%s text bank %d (%s): %d strings" % (ver, b, lang, len(recs)))
+    index["text_icons"] = {"0x%02X" % k: v for k, v in sorted(TEXT_ICONS.items())}
     index["ids_with_known_users"] = len(set(users) | set(rooms))
     _write_json(os.path.join(outdir, "index.json"), index)
     return {"banks": len(banks), "strings": nstr, "files": 2 * len(banks) + 1, "ids_with_users": len(set(users) | set(rooms)),

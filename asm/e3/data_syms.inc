@@ -161,9 +161,16 @@
 	.set gSndTempo, 0x03004404
 	.set gEepromType, 0x03004410
 	.set gUnusedArcTanTable, 0x080026B4
+	.set gSndEnvPhaseTable, 0x080A7AE4
+	.set gSndSongEventTable, 0x080A8190
+	.set gSongEventLengths, 0x080A9724
+	.set gSndPitchTable, 0x080A9750
 	.set gSndEnvRateTable, 0x080A9950
+	.set gSndVibratoTable, 0x080A99B4
+	.set gSndErrorStrings, 0x080A9DB8
 	.set gSnowTileAnim, 0x080AA900
 	.set gWorldMapTileAnim, 0x080B3B90
+	.set gUnusedTileAnim, 0x080C6020
 	.set gRipcurlReefTileAnim, 0x080CA950
 	.set gBananaLayouts, 0x080CC2E0
 	.set gTimeFormatStrings, 0x080DD7F4
@@ -178,6 +185,9 @@
 	.set gResourceDirectory, 0x080E1E38
 	.set gResourceArchive, 0x080E1E60
 	.set gSineTable, 0x087286A4
+	.set gTextIconTable, 0x087288A4
+	.set gTextSpriteSizes, 0x08728944
+	.set gSolidHandlers, 0x0872BB98
 	.set gObjectListGroups, 0x0872BBAC
 	.set gObjectTypeSizes, 0x0872BC24
 	.set gMapDataTypeInfo, 0x0872BDFC
@@ -197,9 +207,19 @@
 	.set gSwankyPrizeIcons, 0x08730124
 	.set gSwankyConsolationIcons, 0x087301E4
 	.set gSwankyHutMenu, 0x087301F4
+	.set gHutInitFuncs, 0x0873025C
+	.set gHutUpdateFuncs, 0x087302A8
+	.set gHutDrawFuncs, 0x087302F4
+	.set gHutNpcClasses, 0x08730340
 	.set gUnusedTourMapEvents, 0x08730480
 	.set gBoxShapeTable, 0x08730568
 	.set gHitboxDefs, 0x087305A8
 	.set gActorClasses, 0x08730BE4
 	.set gLevelTable, 0x087333D4
+	.set gIrisWipeKinds, 0x0873C57C
+	.set gInstrumentTable, 0x0873C5E8
+	.set gSfxTable, 0x0873DC28
+	.set gSongHeaderPtrs, 0x0873DF30
+	.set gSongHeaders, 0x0873DFB0
+	.set gSongTrackPtrs, 0x0875A578
 	.set gFontTable, 0x08F53568

@@ -10,7 +10,7 @@ _080B0000:
 	ldr r1, _080B01C0 @ =gSongHeaderPtrs
 	str r1, [r0]
 	ldr r0, _080B01C4 @ =0x03001370
-	ldr r1, _080B01C8 @ =0x0871F644
+	ldr r1, _080B01C8 @ =gSfxTable
 	str r1, [r0]
 	ldr r0, _080B01CC @ =0x00003443
 	bl Snd_SetMixRate
@@ -192,7 +192,7 @@ _080B01C0:
 _080B01C4:
 	.word 0x03001370
 _080B01C8:
-	.word 0x0871F644
+	.word gSfxTable
 _080B01CC:
 	.word 0x00003443
 _080B01D0:

@@ -27617,7 +27617,11 @@ _0809D1C8:
 	.word 0x00000121
 _0809D1CC:
 	.word gGameState
-	.incbin "baserom_eu.gba", 0x9D1D0, 0x4
+
+	thumb_func_start HutBachelor_Draw
+HutBachelor_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9D1D2, 0x2
 
 	thumb_func_start HutBachelor_OpenMenu
 HutBachelor_OpenMenu:
@@ -27943,7 +27947,11 @@ _0809D45A:
 	.incbin "baserom_eu.gba", 0x9D462, 0x2
 _0809D464:
 	.word gGameState
-	.incbin "baserom_eu.gba", 0x9D468, 0x4
+
+	thumb_func_start HutBaffle_Draw
+HutBaffle_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9D46A, 0x2
 
 	thumb_func_start HutBaffle_OpenMenu
 HutBaffle_OpenMenu:
@@ -28436,7 +28444,11 @@ _0809D86C:
 	bx r0
 _0809D878:
 	.word gActorList
-	.incbin "baserom_eu.gba", 0x9D87C, 0x4
+
+	thumb_func_start HutBananaQueen_Draw
+HutBananaQueen_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9D87E, 0x2
 
 	thumb_func_start HutBarnacle_Init
 HutBarnacle_Init:
@@ -28720,7 +28732,11 @@ _0809DAC0:
 	.incbin "baserom_eu.gba", 0x9DAC6, 0x2
 _0809DAC8:
 	.word gGameState
-	.incbin "baserom_eu.gba", 0x9DACC, 0x4
+
+	thumb_func_start HutBarnacle_Draw
+HutBarnacle_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9DACE, 0x2
 
 	thumb_func_start HutBarnacle_OpenMenu
 HutBarnacle_OpenMenu:
@@ -29278,7 +29294,11 @@ _0809DF1C:
 	bx r0
 _0809DF24:
 	.word gGameState
-	.incbin "baserom_eu.gba", 0x9DF28, 0x4
+
+	thumb_func_start HutBarter_Draw
+HutBarter_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9DF2A, 0x2
 
 	thumb_func_start HutBarter_OpenMirrorMenu
 HutBarter_OpenMirrorMenu:
@@ -30106,7 +30126,11 @@ _0809E58E:
 	.incbin "baserom_eu.gba", 0x9E596, 0x2
 _0809E598:
 	.word 0x0871121C
-	.incbin "baserom_eu.gba", 0x9E59C, 0x4
+
+	thumb_func_start HutBazaar_Draw
+HutBazaar_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9E59E, 0x2
 
 	thumb_func_start HutBazaar_OpenTopicMenu
 HutBazaar_OpenTopicMenu:
@@ -30775,7 +30799,11 @@ _0809EAC2:
 	bx r0
 _0809EAC8:
 	.word 0x00000149
-	.incbin "baserom_eu.gba", 0x9EACC, 0x4
+
+	thumb_func_start HutBazooka_Draw
+HutBazooka_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9EACE, 0x2
 
 	thumb_func_start HutBazooka_OpenMenu
 HutBazooka_OpenMenu:
@@ -31019,7 +31047,11 @@ _0809ECA6:
 	bx r0
 _0809ECAC:
 	.word gGameState
-	.incbin "baserom_eu.gba", 0x9ECB0, 0x4
+
+	thumb_func_start HutBenny_Draw
+HutBenny_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9ECB2, 0x2
 
 	thumb_func_start HutBenny_OpenMenu
 HutBenny_OpenMenu:
@@ -31566,7 +31598,11 @@ _0809F0EC:
 	.incbin "baserom_eu.gba", 0x9F0F2, 0x2
 _0809F0F4:
 	.word gGameState
-	.incbin "baserom_eu.gba", 0x9F0F8, 0x4
+
+	thumb_func_start HutBjorn_Draw
+HutBjorn_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9F0FA, 0x2
 
 	thumb_func_start HutBjorn_MoveNpcUp
 HutBjorn_MoveNpcUp:
@@ -31961,7 +31997,11 @@ _0809F3E8:
 	bx r0
 _0809F3F0:
 	.word gGameState
-	.incbin "baserom_eu.gba", 0x9F3F4, 0x4
+
+	thumb_func_start HutBlizzard_Draw
+HutBlizzard_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9F3F6, 0x2
 
 	thumb_func_start HutBlizzard_OpenMenu
 HutBlizzard_OpenMenu:
@@ -32282,7 +32322,11 @@ _0809F684:
 	.word 0x08711498
 _0809F688:
 	.word gGameState
-	.incbin "baserom_eu.gba", 0x9F68C, 0x4
+
+	thumb_func_start HutBlue_Draw
+HutBlue_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9F68E, 0x2
 
 	thumb_func_start HutBlunder_Init
 HutBlunder_Init:
@@ -32493,7 +32537,11 @@ _0809F832:
 	bx r0
 _0809F838:
 	.word gGameState
-	.incbin "baserom_eu.gba", 0x9F83C, 0x4
+
+	thumb_func_start HutBlunder_Draw
+HutBlunder_Draw:
+	bx lr
+	.incbin "baserom_eu.gba", 0x9F83E, 0x2
 
 	thumb_func_start HutBoomer_Init
 HutBoomer_Init:

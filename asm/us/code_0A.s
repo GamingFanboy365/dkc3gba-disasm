@@ -2439,7 +2439,11 @@ _080A12D0:
 	.word 0x086F3C10
 _080A12D4:
 	.word gGameState
-	.incbin "baserom_us.gba", 0xA12D8, 0x4
+
+	thumb_func_start HutWrinkly_Draw
+HutWrinkly_Draw:
+	bx lr
+	.incbin "baserom_us.gba", 0xA12DA, 0x2
 
 	thumb_func_start Room_IsHut
 Room_IsHut:
@@ -2803,7 +2807,7 @@ _080A160C:
 Hut_GetNpcActor:
 	push {lr}
 	bl Frontend_GetScreenData
-	ldr r1, _080A1638 @ =0x086F3D04
+	ldr r1, _080A1638 @ =gHutNpcClasses
 	ldr r0, [r0, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -2820,7 +2824,7 @@ Hut_GetNpcActor:
 	b _080A1642
 	.incbin "baserom_us.gba", 0xA1636, 0x2
 _080A1638:
-	.word 0x086F3D04
+	.word gHutNpcClasses
 _080A163C:
 	.word gActorList
 _080A1640:
@@ -3301,7 +3305,7 @@ _080A19E0:
 	movs r1, #0
 	bl Player_SetScriptedInput
 	bl Actors_UpdateStreaming
-	ldr r1, _080A1A2C @ =0x086F3C20
+	ldr r1, _080A1A2C @ =gHutInitFuncs
 	ldr r0, [r6, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -3318,7 +3322,7 @@ _080A19E0:
 	bx r0
 	.incbin "baserom_us.gba", 0xA1A2A, 0x2
 _080A1A2C:
-	.word 0x086F3C20
+	.word gHutInitFuncs
 _080A1A30:
 	.word 0x03000234
 _080A1A34:
@@ -3458,7 +3462,7 @@ _080A1B4E:
 	bl Frontend_LeaveToNextRoom
 	b _080A1B64
 _080A1B54:
-	ldr r1, _080A1B6C @ =0x086F3C6C
+	ldr r1, _080A1B6C @ =gHutUpdateFuncs
 	ldr r0, [r4, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -3471,7 +3475,7 @@ _080A1B64:
 	bx r0
 	.incbin "baserom_us.gba", 0xA1B6A, 0x2
 _080A1B6C:
-	.word 0x086F3C6C
+	.word gHutUpdateFuncs
 
 	thumb_func_start HutScreen_Draw
 HutScreen_Draw:
@@ -3479,7 +3483,7 @@ HutScreen_Draw:
 	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl Hud_Update
-	ldr r1, _080A1B98 @ =0x086F3CB8
+	ldr r1, _080A1B98 @ =gHutDrawFuncs
 	ldr r0, [r4, #0xc]
 	lsls r0, r0, #2
 	adds r0, r0, r1
@@ -3492,7 +3496,7 @@ HutScreen_Draw:
 	bx r0
 	.incbin "baserom_us.gba", 0xA1B96, 0x2
 _080A1B98:
-	.word 0x086F3CB8
+	.word gHutDrawFuncs
 
 	thumb_func_start HutScreen_VBlank
 HutScreen_VBlank:
@@ -13491,12 +13495,12 @@ _080A6540:
 	pop {r0}
 	bx r0
 
-	thumb_func_start IrisWipe_GetKindPalette
-IrisWipe_GetKindPalette:
+	thumb_func_start IrisWipe_GetKindMirror
+IrisWipe_GetKindMirror:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
-	ldr r0, _080A65C0 @ =0x087000E8
+	ldr r0, _080A65C0 @ =gIrisWipeKinds
 	adds r1, r0, #2
 _080A65B6:
 	ldrb r0, [r1]
@@ -13505,7 +13509,7 @@ _080A65B6:
 	ldrb r0, [r1, #1]
 	b _080A65CE
 _080A65C0:
-	.word 0x087000E8
+	.word gIrisWipeKinds
 _080A65C4:
 	adds r1, #4
 	adds r2, #1
@@ -13522,7 +13526,7 @@ IrisWipe_GetKindAnim:
 	push {lr}
 	adds r3, r0, #0
 	movs r2, #0
-	ldr r1, _080A65E8 @ =0x087000E8
+	ldr r1, _080A65E8 @ =gIrisWipeKinds
 _080A65DC:
 	ldrb r0, [r1, #2]
 	cmp r0, r3
@@ -13531,7 +13535,7 @@ _080A65DC:
 	ldrsh r0, [r1, r2]
 	b _080A65F6
 _080A65E8:
-	.word 0x087000E8
+	.word gIrisWipeKinds
 _080A65EC:
 	adds r1, #4
 	adds r2, #1
@@ -13561,7 +13565,7 @@ IrisWipe_Start:
 	bl IrisWipe_GetKindAnim
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl IrisWipe_GetKindPalette
+	bl IrisWipe_GetKindMirror
 	adds r7, r0, #0
 	ldr r0, [r6]
 	adds r0, #0x26
@@ -30438,7 +30442,7 @@ _080AEE48:
 	ldr r1, _080AF008 @ =gSongHeaderPtrs
 	str r1, [r0]
 	ldr r0, _080AF00C @ =0x03001370
-	ldr r1, _080AF010 @ =0x08701794
+	ldr r1, _080AF010 @ =gSfxTable
 	str r1, [r0]
 	ldr r0, _080AF014 @ =0x00003443
 	bl Snd_SetMixRate
@@ -30620,7 +30624,7 @@ _080AF008:
 _080AF00C:
 	.word 0x03001370
 _080AF010:
-	.word 0x08701794
+	.word gSfxTable
 _080AF014:
 	.word 0x00003443
 _080AF018:
