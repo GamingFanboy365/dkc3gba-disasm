@@ -1,0 +1,17 @@
+<includeonly>{| class="infobox" style="float:right; width:22em; border:1px solid #aaa; background:#f9f9f9; margin:0 0 1em 1em; font-size:90%;"
+|+ '''{{{name|{{PAGENAME}}}}}'''
+|-
+! Kind
+| {{{kind|}}}
+|-
+! Location (US)
+| {{{location|}}}
+|-
+! Read by
+| {{{reader|}}}
+|-
+! Extractor
+| {{{extractor|}}}
+|}[[Category:Technical]]</includeonly><noinclude>
+Infobox for a technical article (data format, subsystem). Parameters: name, kind, location, reader (main function), extractor (tools/ module).
+</noinclude>

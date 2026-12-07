@@ -1,0 +1,24 @@
+<includeonly>{| class="infobox" style="float:right; width:22em; border:1px solid #aaa; background:#f9f9f9; margin:0 0 1em 1em; font-size:90%;"
+|+ '''{{{name|{{PAGENAME}}}}}'''
+{{#if:{{{image|}}}|{{!}} colspan="2" style="text-align:center;" {{!}} [[File:{{{image}}}|250px]]}}
+|-
+! Number
+| {{{number|}}}
+|-
+! Levels
+| {{{levels|}}}
+|-
+! Boss
+| {{{boss|}}}
+|-
+! Huts
+| {{{huts|}}}
+|-
+! Map music
+| {{{music|}}}
+|-
+! Previous / next
+| {{{previous|}}} / {{{next|}}}
+|}[[Category:Worlds]]</includeonly><noinclude>
+Infobox for a world. Parameters: name, image, number, levels, boss, huts, music, previous, next.
+</noinclude>

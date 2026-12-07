@@ -1,0 +1,21 @@
+<includeonly>{| class="infobox" style="float:right; width:22em; border:1px solid #aaa; background:#f9f9f9; margin:0 0 1em 1em; font-size:90%;"
+|+ '''{{{name|{{PAGENAME}}}}}'''
+{{#if:{{{image|}}}|{{!}} colspan="2" style="text-align:center;" {{!}} [[File:{{{image}}}|200px]]}}
+|-
+! Type
+| {{{type|}}}
+|-
+! Defeated by
+| {{{defeat|}}}
+|-
+! Levels
+| {{{levels|}}}
+|-
+! Actor class
+| {{{class|}}}
+|-
+! Sprite bank
+| {{{bank|}}}
+|}[[Category:Enemies]]</includeonly><noinclude>
+Infobox for an enemy or hazard. Parameters: name, image, type, defeat, levels, class, bank.
+</noinclude>

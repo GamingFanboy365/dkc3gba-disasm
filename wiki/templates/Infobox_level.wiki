@@ -1,0 +1,30 @@
+<includeonly>{| class="infobox" style="float:right; width:22em; border:1px solid #aaa; background:#f9f9f9; margin:0 0 1em 1em; font-size:90%;"
+|+ '''{{{name|{{PAGENAME}}}}}'''
+{{#if:{{{image|}}}|{{!}} colspan="2" style="text-align:center;" {{!}} [[File:{{{image}}}|250px]]}}
+|-
+! World
+| {{{world|}}}
+|-
+! Number
+| {{{number|}}}
+|-
+! Type
+| {{{type|}}}
+|-
+! Music
+| {{{music|}}}
+|-
+! Animal friend
+| {{{animal|none}}}
+|-
+! Bonus rooms
+| {{{bonus|}}}
+|-
+! Previous / next
+| {{{previous|}}} / {{{next|}}}
+|-
+! Internal name
+| <code>{{{internal|}}}</code> (record {{{record|}}})
+|}[[Category:Levels]]</includeonly><noinclude>
+Infobox for a level. Parameters: name, image, world, number, type, music, animal, bonus, previous, next, internal (developer record name), record (level-table index).
+</noinclude>

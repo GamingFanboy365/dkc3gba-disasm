@@ -1,0 +1,3 @@
+<includeonly>''<span style="color:#555;">Version note ({{{1}}}): {{{2}}}</span>''</includeonly><noinclude>
+Inline note about one version. Usage: <code><nowiki>{{Version note|EU|text}}</nowiki></code>.
+</noinclude>
