@@ -129,6 +129,17 @@ CLASSES = {
     278: ("BirdCaveCrystal", "anim"), 279: ("BirdCaveCrystal", "anim"), 316: ("StormySeasTrigger", "code"),
     317: ("Bleak", "anim"), 318: ("BleakSnowball", "anim"), 319: ("BleakSnowball", "anim"),
     331: ("DojoKong", "code"), 332: ("DojoCritter", "anim"), 346: ("Banana", "emu"), 348: ("Banana", "emu"),
+    # final round: the last ten classes
+    35: ('RotatableBarrel', 'code'),
+    240: ('WaterSurfaceStub', 'dist'),
+    264: ('KRoolKegDropper', 'emu'),
+    312: ('KastleKaosSwirl', 'anim'),
+    313: ('KnautilusArenaBar', 'emu'),
+    314: ('KnautilusArenaDeco', 'emu'),
+    315: ('KnautilusArenaDeco', 'emu'),
+    357: ('FactoryRoller', 'anim'),
+    365: ('MapCloud', 'anim'),
+    368: ('MapGlow', 'anim'),
 }
 
 SLOTS = ((0x0C, "Init"), (0x10, "Update"), (0x14, "Destroy"))

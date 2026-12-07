@@ -129,7 +129,97 @@ SndArm_CalcChannelStep:
 	ldr r4, [r0, #0x20]
 	ldr r3, [r4, #0x34]
 	ldr r7, _080B0348 @ =0x028F5C29
-	.incbin "baserom_jp.gba", 0xB01D0, 0x15C
+	smull r1, r2, r7, r3
+	push {r1, r2}
+	ldrsb r8, [r0, #6]
+	cmp r8, #0
+	bmi _080B01E8
+	b _080B01FC
+_080B01E8:
+	mov r1, #0
+	mov r2, #0
+	push {r1, r2}
+	push {r1, r2}
+	b _080B02C8
+_080B01FC:
+	mov r7, #4
+	ldr r6, _080B034C @ =0x03001470
+	mla r2, r8, r7, r6
+	ldr r2, [r2]
+	ldr r3, [r2, #0x38]
+	mov r7, #0x80000
+	mul r3, r7, r3
+	ldrsb r7, [r0, #6]
+	ldr r8, _080B0350 @ =0x03001420
+	mov r1, #4
+	mla r8, r7, r1, r8
+	ldr r7, [r8]
+	sub r7, r7, #0x2000
+	smull r1, r2, r7, r3
+	push {r1, r2}
+	ldrsb r8, [r0, #6]
+	mov r7, #4
+	ldr r6, _080B0354 @ =0x03001470
+	mla r2, r8, r7, r6
+	ldr r2, [r2]
+	ldr r2, [r2, #0x40]
+	ldrsb r8, [r0, #6]
+	mov r7, #8
+	ldr sb, _080B0358 @ =gSndTrackVibrato
+	mla r8, r7, r8, sb
+	mov r1, #0
+	mov r2, #0
+	ldr sb, [r8]
+	cmp sb, #0
+	beq _080B02C4
+	ldr r7, [r8, #4]
+	lsr r1, r7, #0x10
+	sub r7, r7, r1, lsl #16
+	ldr r6, _080B035C @ =gSndVibratoTable
+	add r6, r6, r1, lsl #2
+	ldm r6, {r1, r2}
+	sub r2, r2, r1
+	smull r6, r7, r2, r7
+	lsl r7, r7, #0x10
+	add r7, r7, r6, lsr #16
+	add r1, r1, r7
+	add sb, sb, #1
+	mul sb, r1, sb
+	ldrsb r8, [r0, #6]
+	mov r7, #4
+	ldr r6, _080B0360 @ =0x03001470
+	mla r2, r8, r7, r6
+	ldr r2, [r2]
+	ldr r2, [r2, #0x40]
+	smull r1, r2, sb, r2
+_080B02C4:
+	push {r1, r2}
+_080B02C8:
+	pop {r1, r2, r3, r7, r8, sb}
+	adds r1, r1, r3
+	adc r2, r2, r7
+	adds r1, r1, r8
+	adc r2, r2, sb
+	ldr r3, [r4, #0xc]
+	ldrb sb, [r0, #5]
+	sub r3, sb, r3
+	add r3, r3, r2
+	ldr r6, _080B0364 @ =0x080B0DDC
+	add r2, r6, r3, lsl #2
+	ldm r2, {r3, r7}
+	sub r2, r7, r3
+	umull sb, sl, r1, r2
+	add r7, r3, sl
+	ldr r1, _080B0368 @ =0x03001460
+	ldr r1, [r1]
+	ldr r2, [r4, #8]
+	umull r8, sb, r1, r2
+	lsr r8, r8, #0xe
+	add r8, r8, sb, lsl #18
+	umull sl, r4, r7, r8
+	lsr sl, sl, #0x18
+	orr r7, sl, r4, lsl #8
+	bx lr
 _080B032C:
 	.word gSfxVolume
 _080B0330:
@@ -146,7 +236,22 @@ _080B0344:
 	.word 0x03001410
 _080B0348:
 	.word 0x028F5C29
-	.incbin "baserom_jp.gba", 0xB034C, 0x20
+_080B034C:
+	.word 0x03001470
+_080B0350:
+	.word 0x03001420
+_080B0354:
+	.word 0x03001470
+_080B0358:
+	.word gSndTrackVibrato
+_080B035C:
+	.word gSndVibratoTable
+_080B0360:
+	.word 0x03001470
+_080B0364:
+	.word 0x080B0DDC
+_080B0368:
+	.word 0x03001460
 
 	thumb_func_start Snd_RequestSong
 Snd_RequestSong:
@@ -282,12 +387,12 @@ Snd_Init:
 	bl Snd_ClearTrackFlags
 	ldr r1, _080B0628 @ =0x080AF138
 	ldr r2, _080B062C @ =0x03002A20
-	ldr r3, _080B0630 @ =0x080AF134
+	ldr r3, _080B0630 @ =gSndArmCodeSize
 	ldr r3, [r3]
 	ldr r4, _080B0634 @ =0x00001234
 	cmp r3, r4
 	beq _080B0480
-	.incbin "baserom_jp.gba", 0xB047E, 0x2
+	.hword 0xEFFF @ undefined instruction (assert trap)
 _080B0480:
 	lsrs r3, r3, #2
 	ldr r0, _080B0638 @ =0x84000000
@@ -405,7 +510,13 @@ _080B0552:
 	mov lr, r0
 	ldr r0, _080B0690 @ =0x03003234
 	bx r0
-	.incbin "baserom_jp.gba", 0xB0570, 0xE
+_080B0570:
+	bl Snd_UpdateVibratoPhases
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _080B0694 @ =0x03002D10
+	bx r0
 _080B057E:
 	bl Snd_UpdateTimedSfx
 	mov r0, pc
@@ -413,7 +524,38 @@ _080B057E:
 	mov lr, r0
 	ldr r0, _080B0698 @ =0x03002CF4
 	bx r0
-	.incbin "baserom_jp.gba", 0xB058C, 0x38
+_080B058C:
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _080B069C @ =0x03002A64
+	bx r0
+_080B0596:
+	ldr r0, _080B06A0 @ =gSndMusicPaused
+	ldr r1, [r0]
+	cmp r1, #1
+	beq _080B05A8
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _080B06A4 @ =0x03002BEC
+	bx r0
+_080B05A8:
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _080B06A8 @ =0x03002BD4
+	bx r0
+_080B05B2:
+	pop {r3, r4, r5, r6, r7}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	mov fp, r6
+	mov ip, r7
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
 _080B05C4:
 	.word gSongRequest
 _080B05C8:
@@ -469,7 +611,7 @@ _080B0628:
 _080B062C:
 	.word 0x03002A20
 _080B0630:
-	.word 0x080AF134
+	.word gSndArmCodeSize
 _080B0634:
 	.word 0x00001234
 _080B0638:
@@ -518,10 +660,18 @@ _080B068C:
 	.word gCurrentSong
 _080B0690:
 	.word 0x03003234
-	.incbin "baserom_jp.gba", 0xB0694, 0x4
+_080B0694:
+	.word 0x03002D10
 _080B0698:
 	.word 0x03002CF4
-	.incbin "baserom_jp.gba", 0xB069C, 0x10
+_080B069C:
+	.word 0x03002A64
+_080B06A0:
+	.word gSndMusicPaused
+_080B06A4:
+	.word 0x03002BEC
+_080B06A8:
+	.word 0x03002BD4
 
 	thumb_func_start Snd_UpdateVibratoPhases
 Snd_UpdateVibratoPhases:
@@ -648,7 +798,9 @@ _080B0752:
 	mov lr, r0
 	ldr r0, _080B0960 @ =0x03002A20
 	bx r0
-	.incbin "baserom_jp.gba", 0xB077E, 0x4
+_080B077E:
+	pop {r0}
+	pop {r1}
 _080B0782:
 	pop {r2}
 	bx r2
@@ -852,7 +1004,16 @@ Snd_SetTempo:
 	mov lr, r0
 	ldr r0, _080B098C @ =0x03002FCC
 	bx r0
-	.incbin "baserom_jp.gba", 0xB08D4, 0x12
+_080B08D4:
+	pop {r3, r4, r5, r6, r7}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	mov fp, r6
+	mov ip, r7
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
 
 	thumb_func_start Snd_PauseMusic
 Snd_PauseMusic:
@@ -1277,7 +1438,7 @@ _080B0B92:
 	strb r2, [r0, r1]
 	bne _080B0B92
 	bx lr
-	.incbin "baserom_jp.gba", 0xB0B9A, 0x2
+	.hword 0x0000 @ alignment padding
 _080B0B9C:
 	.word gSfxTimers
 _080B0BA0:

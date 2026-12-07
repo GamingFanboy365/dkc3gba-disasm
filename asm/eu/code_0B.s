@@ -116,7 +116,13 @@ _080B00D2:
 	mov lr, r0
 	ldr r0, _080B0210 @ =0x03003234
 	bx r0
-	.incbin "baserom_eu.gba", 0xB00F0, 0xE
+_080B00F0:
+	bl Snd_UpdateVibratoPhases
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _080B0214 @ =0x03002D10
+	bx r0
 _080B00FE:
 	bl Snd_UpdateTimedSfx
 	mov r0, pc
@@ -124,7 +130,38 @@ _080B00FE:
 	mov lr, r0
 	ldr r0, _080B0218 @ =0x03002CF4
 	bx r0
-	.incbin "baserom_eu.gba", 0xB010C, 0x38
+_080B010C:
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _080B021C @ =0x03002A64
+	bx r0
+_080B0116:
+	ldr r0, _080B0220 @ =gSndMusicPaused
+	ldr r1, [r0]
+	cmp r1, #1
+	beq _080B0128
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _080B0224 @ =0x03002BEC
+	bx r0
+_080B0128:
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _080B0228 @ =0x03002BD4
+	bx r0
+_080B0132:
+	pop {r3, r4, r5, r6, r7}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	mov fp, r6
+	mov ip, r7
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
 _080B0144:
 	.word gSongRequest
 _080B0148:
@@ -180,7 +217,7 @@ _080B01A8:
 _080B01AC:
 	.word 0x03002A20
 _080B01B0:
-	.word 0x080AECB4
+	.word gSndArmCodeSize
 _080B01B4:
 	.word 0x00001234
 _080B01B8:
@@ -229,10 +266,18 @@ _080B020C:
 	.word gCurrentSong
 _080B0210:
 	.word 0x03003234
-	.incbin "baserom_eu.gba", 0xB0214, 0x4
+_080B0214:
+	.word 0x03002D10
 _080B0218:
 	.word 0x03002CF4
-	.incbin "baserom_eu.gba", 0xB021C, 0x10
+_080B021C:
+	.word 0x03002A64
+_080B0220:
+	.word gSndMusicPaused
+_080B0224:
+	.word 0x03002BEC
+_080B0228:
+	.word 0x03002BD4
 
 	thumb_func_start Snd_UpdateVibratoPhases
 Snd_UpdateVibratoPhases:
@@ -359,7 +404,9 @@ _080B02D2:
 	mov lr, r0
 	ldr r0, _080B04E0 @ =0x03002A20
 	bx r0
-	.incbin "baserom_eu.gba", 0xB02FE, 0x4
+_080B02FE:
+	pop {r0}
+	pop {r1}
 _080B0302:
 	pop {r2}
 	bx r2
@@ -563,7 +610,16 @@ Snd_SetTempo:
 	mov lr, r0
 	ldr r0, _080B050C @ =0x03002FCC
 	bx r0
-	.incbin "baserom_eu.gba", 0xB0454, 0x12
+_080B0454:
+	pop {r3, r4, r5, r6, r7}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	mov fp, r6
+	mov ip, r7
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
 
 	thumb_func_start Snd_PauseMusic
 Snd_PauseMusic:
@@ -988,7 +1044,7 @@ _080B0712:
 	strb r2, [r0, r1]
 	bne _080B0712
 	bx lr
-	.incbin "baserom_eu.gba", 0xB071A, 0x2
+	.hword 0x0000 @ alignment padding
 _080B071C:
 	.word gSfxTimers
 _080B0720:

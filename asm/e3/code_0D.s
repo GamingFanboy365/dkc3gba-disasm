@@ -544,7 +544,7 @@ GetFont:
 	adds r1, r1, r0
 	ldr r0, [r1]
 	bx lr
-	.incbin "baserom_e3.gba", 0xD73C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080D73C8:
 	.word gFontTable
 
@@ -600,7 +600,7 @@ _080D7434:
 	beq _080D748A
 	movs r0, #5
 	b _080D7472
-	.incbin "baserom_e3.gba", 0xD744E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D7450:
 	.word gCurrentRoom
 _080D7454:
@@ -635,7 +635,7 @@ _080D747A:
 _080D748A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0xD748E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D7490:
 	.word 0x00002710
 
@@ -664,7 +664,7 @@ Bios_DivArmMod:
 	svc #7
 	adds r0, r1, #0
 	bx lr
-	.incbin "baserom_e3.gba", 0xD74AA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bios_HuffUnComp
 Bios_HuffUnComp:
@@ -907,7 +907,7 @@ _080D7632:
 	pop {r4, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0xD764A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start AGBPutcInternal
 AGBPutcInternal:
@@ -1030,7 +1030,7 @@ _080D76EC:
 	pop {r4, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0xD7736, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start AGBPutc
 AGBPutc:
@@ -1104,7 +1104,7 @@ _080D77B4:
 	cmp r1, #0
 	bne _080D77C8
 	b _080D77DA
-	.incbin "baserom_e3.gba", 0xD77BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080D77C0:
 	.word 0x09FE20F8
 _080D77C4:
@@ -1162,7 +1162,7 @@ AGBPrintf:
 	pop {r3}
 	add sp, #0x10
 	bx r3
-	.incbin "baserom_e3.gba", 0xD782E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start AGBPrintTransferDataInternal
 AGBPrintTransferDataInternal:
@@ -1307,16 +1307,18 @@ AGBAssert:
 	str r3, [r7, #0xc]
 	ldr r0, [r7, #0xc]
 	cmp r0, #0
-	beq _080D7950
+	beq AGBAssert_LD7950
 	ldr r0, _080D794C @ =0x080E1A78
 	ldr r2, [r7, #4]
 	ldr r3, [r7, #8]
 	ldr r1, [r7]
 	bl AGBPrintf
 	bl AGBPrintFlush
-	.incbin "baserom_e3.gba", 0xD7948, 0x4
+	.hword 0xEFFF @ undefined instruction (assert trap)
+	.incbin "baserom_e3.gba", 0xD794A, 0x2
 _080D794C:
 	.word 0x080E1A78
+AGBAssert_LD7950:
 _080D7950:
 	ldr r0, _080D7964 @ =0x080E1AAC
 	ldr r2, [r7, #4]
@@ -1366,7 +1368,7 @@ _080D79A0:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0xD79A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080D79A8:
 	.word gEepromType
 _080D79AC:
@@ -1423,7 +1425,7 @@ _080D7A04:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0xD7A0E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D7A10:
 	.word 0x04000208
 _080D7A14:
@@ -1532,7 +1534,7 @@ _080D7AD2:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0xD7ADA, 0x2
+	.hword 0x0000 @ alignment padding
 _080D7ADC:
 	.word gEepromType
 
@@ -1754,7 +1756,7 @@ EEPROMCompare:
 	blo _080D7C78
 	ldr r0, _080D7C74 @ =0x000080FF
 	b _080D7CA2
-	.incbin "baserom_e3.gba", 0xD7C6E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D7C70:
 	.word gEepromType
 _080D7C74:
@@ -1788,7 +1790,7 @@ _080D7CA2:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0xD7CAA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start EEPROMWrite1_check
 EEPROMWrite1_check:
@@ -1824,82 +1826,82 @@ _080D7CE2:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0xD7CEA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start CallViaR0
 CallViaR0:
 	bx r0
-	.incbin "baserom_e3.gba", 0xD7CEE, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR1
 CallViaR1:
 	bx r1
-	.incbin "baserom_e3.gba", 0xD7CF2, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR2
 CallViaR2:
 	bx r2
-	.incbin "baserom_e3.gba", 0xD7CF6, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR3
 CallViaR3:
 	bx r3
-	.incbin "baserom_e3.gba", 0xD7CFA, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR4
 CallViaR4:
 	bx r4
-	.incbin "baserom_e3.gba", 0xD7CFE, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR5
 CallViaR5:
 	bx r5
-	.incbin "baserom_e3.gba", 0xD7D02, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR6
 CallViaR6:
 	bx r6
-	.incbin "baserom_e3.gba", 0xD7D06, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR7
 CallViaR7:
 	bx r7
-	.incbin "baserom_e3.gba", 0xD7D0A, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR8
 CallViaR8:
 	bx r8
-	.incbin "baserom_e3.gba", 0xD7D0E, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR9
 CallViaR9:
 	bx sb
-	.incbin "baserom_e3.gba", 0xD7D12, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR10
 CallViaR10:
 	bx sl
-	.incbin "baserom_e3.gba", 0xD7D16, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR11
 CallViaR11:
 	bx fp
-	.incbin "baserom_e3.gba", 0xD7D1A, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaR12
 CallViaR12:
 	bx ip
-	.incbin "baserom_e3.gba", 0xD7D1E, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaSP
 CallViaSP:
 	bx sp
-	.incbin "baserom_e3.gba", 0xD7D22, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start CallViaLR
 CallViaLR:
 	bx lr
-	.incbin "baserom_e3.gba", 0xD7D26, 0x2
+	.hword 0x46C0 @ alignment padding
 
 	thumb_func_start __pack_d
 __pack_d:
@@ -1925,7 +1927,7 @@ _080D7D40:
 	adds r1, r5, #0
 	orrs r1, r3
 	b _080D7E18
-	.incbin "baserom_e3.gba", 0xD7D52, 0x2
+	.hword 0x0000 @ alignment padding
 _080D7D54:
 	.word 0x000007FF
 _080D7D58:
@@ -1965,7 +1967,7 @@ _080D7D7E:
 	movs r4, #0
 	movs r5, #0
 	b _080D7E0E
-	.incbin "baserom_e3.gba", 0xD7D9A, 0x2
+	.hword 0x0000 @ alignment padding
 _080D7D9C:
 	.word 0xFFFFFC02
 _080D7DA0:
@@ -2154,7 +2156,7 @@ _080D7EE4:
 	movs r0, #4
 	str r0, [r6]
 	b _080D7F38
-	.incbin "baserom_e3.gba", 0xD7EF6, 0x2
+	.hword 0x0000 @ alignment padding
 _080D7EF8:
 	.word 0x000007FF
 _080D7EFC:
@@ -2252,7 +2254,7 @@ _080D7F8E:
 	beq _080D7F68
 	ldr r0, _080D7FA0 @ =0x03000210
 	b _080D81A4
-	.incbin "baserom_e3.gba", 0xD7F9E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D7FA0:
 	.word 0x03000210
 _080D7FA4:
@@ -2488,7 +2490,7 @@ _080D812A:
 	rsbs r2, r2, #0
 	asrs r3, r2, #0x1f
 	b _080D8114
-	.incbin "baserom_e3.gba", 0xD814E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D8150:
 	.word 0x0FFFFFFF
 _080D8154:
@@ -2668,7 +2670,7 @@ _080D8296:
 _080D829A:
 	ldr r0, _080D82A0 @ =0x03000210
 	b _080D84A2
-	.incbin "baserom_e3.gba", 0xD829E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D82A0:
 	.word 0x03000210
 _080D82A4:
@@ -2950,7 +2952,7 @@ _080D84A2:
 	mov sb, r4
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xD84B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080D84B4:
 	.word 0x00000000
 _080D84B8:
@@ -3172,7 +3174,7 @@ _080D8638:
 	bl __pack_d
 	add sp, #0x48
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xD8642, 0x2
+	.hword 0x0000 @ alignment padding
 _080D8644:
 	.word 0x00000000
 _080D8648:
@@ -3333,7 +3335,7 @@ _080D8746:
 	movs r0, #0
 _080D8748:
 	pop {r4, r5, r6, pc}
-	.incbin "baserom_e3.gba", 0xD874A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __cmpdf2
 __cmpdf2:
@@ -3355,7 +3357,7 @@ __cmpdf2:
 	bl __fpcmp_parts_d
 	add sp, #0x38
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD8776, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __eqdf2
 __eqdf2:
@@ -3398,7 +3400,7 @@ _080D87B6:
 _080D87BE:
 	add sp, #0x38
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD87C2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __nedf2
 __nedf2:
@@ -3441,7 +3443,7 @@ _080D8802:
 _080D880A:
 	add sp, #0x38
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD880E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __gtdf2
 __gtdf2:
@@ -3570,7 +3572,7 @@ _080D88E6:
 _080D88EE:
 	add sp, #0x38
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD88F2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __ledf2
 __ledf2:
@@ -3613,7 +3615,7 @@ _080D8932:
 _080D893A:
 	add sp, #0x38
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD893E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __floatsidf
 __floatsidf:
@@ -3641,7 +3643,7 @@ _080D8958:
 	ldr r1, _080D8974 @ =0x00000000
 	ldr r0, _080D8970 @ =0xC1E00000
 	b _080D89B4
-	.incbin "baserom_e3.gba", 0xD896E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D8970:
 	.word 0xC1E00000
 _080D8974:
@@ -3724,7 +3726,7 @@ _080D89F2:
 	beq _080D8A28
 	adds r1, #1
 	b _080D8A28
-	.incbin "baserom_e3.gba", 0xD89FE, 0x2
+	.hword 0x0000 @ alignment padding
 _080D8A00:
 	.word 0x7FFFFFFF
 _080D8A04:
@@ -3752,7 +3754,7 @@ _080D8A28:
 _080D8A2A:
 	add sp, #0x1c
 	pop {pc}
-	.incbin "baserom_e3.gba", 0xD8A2E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __negdf2
 __negdf2:
@@ -3774,7 +3776,7 @@ _080D8A4A:
 	bl __pack_d
 	add sp, #0x1c
 	pop {pc}
-	.incbin "baserom_e3.gba", 0xD8A56, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __make_dp
 __make_dp:
@@ -3796,7 +3798,7 @@ __make_dp:
 	pop {r3}
 	add sp, #4
 	bx r3
-	.incbin "baserom_e3.gba", 0xD8A7E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __truncdfsf2
 __truncdfsf2:
@@ -4013,7 +4015,7 @@ _080D8BE0:
 	str r0, [r3, #0xc]
 _080D8BF4:
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD8BF6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _fpadd_parts_f
 _fpadd_parts_f:
@@ -4209,7 +4211,7 @@ _080D8D2E:
 	cmp r0, r2
 	bls _080D8D2E
 	b _080D8D50
-	.incbin "baserom_e3.gba", 0xD8D42, 0x2
+	.hword 0x0000 @ alignment padding
 _080D8D44:
 	.word 0x3FFFFFFE
 _080D8D48:
@@ -4237,7 +4239,7 @@ _080D8D6C:
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xD8D72, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __addsf3
 __addsf3:
@@ -4357,7 +4359,7 @@ _080D8E4A:
 _080D8E4E:
 	ldr r0, _080D8E54 @ =0x03000228
 	b _080D8F26
-	.incbin "baserom_e3.gba", 0xD8E52, 0x2
+	.hword 0x0000 @ alignment padding
 _080D8E54:
 	.word 0x03000228
 _080D8E58:
@@ -4550,7 +4552,7 @@ _080D8F9A:
 	bne _080D9018
 	ldr r1, _080D8FA8 @ =0x03000228
 	b _080D9018
-	.incbin "baserom_e3.gba", 0xD8FA6, 0x2
+	.hword 0x0000 @ alignment padding
 _080D8FA8:
 	.word 0x03000228
 _080D8FAC:
@@ -4623,7 +4625,7 @@ _080D9018:
 	bl __pack_f
 	add sp, #0x28
 	pop {r4, r5, r6, pc}
-	.incbin "baserom_e3.gba", 0xD9022, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __fpcmp_parts_f
 __fpcmp_parts_f:
@@ -4785,7 +4787,7 @@ __cmpsf2:
 	bl __fpcmp_parts_f
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD912E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __eqsf2
 __eqsf2:
@@ -4826,7 +4828,7 @@ _080D916A:
 _080D9172:
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD9176, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __nesf2
 __nesf2:
@@ -4867,7 +4869,7 @@ _080D91B2:
 _080D91BA:
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD91BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __gtsf2
 __gtsf2:
@@ -4990,7 +4992,7 @@ _080D928A:
 _080D9292:
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD9296, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __lesf2
 __lesf2:
@@ -5031,7 +5033,7 @@ _080D92D2:
 _080D92DA:
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD92DE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __floatsisf
 __floatsisf:
@@ -5086,7 +5088,7 @@ _080D9330:
 _080D9336:
 	add sp, #0x10
 	pop {pc}
-	.incbin "baserom_e3.gba", 0xD933A, 0x2
+	.hword 0x0000 @ alignment padding
 _080D933C:
 	.word 0x3FFFFFFF
 
@@ -5185,7 +5187,7 @@ __make_fp:
 	bl __pack_f
 	add sp, #0x10
 	pop {pc}
-	.incbin "baserom_e3.gba", 0xD93E2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __extendsfdf2
 __extendsfdf2:
@@ -5240,7 +5242,7 @@ _080D943C:
 	adds r0, r3, #0
 _080D9440:
 	pop {r4, r5, r6, pc}
-	.incbin "baserom_e3.gba", 0xD9442, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __muldi3
 __muldi3:
@@ -5316,7 +5318,7 @@ _080D94C2:
 	adds r1, r4, #0
 	adds r0, r3, #0
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD94CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start memcpy
 memcpy:
@@ -5373,7 +5375,7 @@ _080D9518:
 _080D9526:
 	adds r0, r5, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xD952A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start vsprintf
 vsprintf:
@@ -5421,7 +5423,7 @@ _080D9578:
 	movs r0, #0
 _080D957C:
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xD957E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __sbprintf
 __sbprintf:
@@ -5480,7 +5482,7 @@ _080D95E4:
 	lsls r3, r3, #3
 	add sp, r3
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xD95EE, 0x2
+	.hword 0x0000 @ alignment padding
 _080D95F0:
 	.word 0xFFFFFBA8
 
@@ -5683,7 +5685,7 @@ _080D9764:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0xD976E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D9770:
 	.word 0x08F53864
 _080D9774:
@@ -5792,7 +5794,7 @@ _080D98F0:
 	movs r0, #0x20
 	strb r0, [r1]
 	b _080D974E
-	.incbin "baserom_e3.gba", 0xD98F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080D98F8:
 	.word 0x000001C9
 _080D98FC:
@@ -5988,7 +5990,7 @@ _080D9A30:
 _080D9A3E:
 	movs r2, #1
 	b _080D9D2A
-	.incbin "baserom_e3.gba", 0xD9A42, 0x2
+	.hword 0x0000 @ alignment padding
 _080D9A44:
 	.word 0x000001C9
 _080D9A48:
@@ -6041,7 +6043,7 @@ _080D9A9E:
 	mov r8, r2
 	movs r3, #3
 	b _080D9E2E
-	.incbin "baserom_e3.gba", 0xD9AA6, 0x2
+	.hword 0x0000 @ alignment padding
 _080D9AA8:
 	.word 0x00000000
 _080D9AAC:
@@ -6433,7 +6435,7 @@ _080D9D50:
 	bl strlen
 	adds r3, r0, #0
 	b _080D9E2E
-	.incbin "baserom_e3.gba", 0xD9D6A, 0x2
+	.hword 0x0000 @ alignment padding
 _080D9D6C:
 	.word 0x000001C9
 _080D9D70:
@@ -6560,7 +6562,7 @@ _080D9E3C:
 	adds r4, #1
 	str r4, [sp, #0x20c]
 	b _080D9E64
-	.incbin "baserom_e3.gba", 0xD9E4E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D9E50:
 	.word 0x000001C9
 _080D9E54:
@@ -6662,7 +6664,7 @@ _080D9EE4:
 	ldr r0, [sp, #0x1e0]
 	mov r1, sb
 	b _080D9F48
-	.incbin "baserom_e3.gba", 0xD9F0E, 0x2
+	.hword 0x0000 @ alignment padding
 _080D9F10:
 	.word 0x080E1B20
 _080D9F14:
@@ -6850,7 +6852,7 @@ _080DA042:
 _080DA06A:
 	ldr r0, [sp, #0x1e0]
 	b _080DA480
-	.incbin "baserom_e3.gba", 0xDA06E, 0x2
+	.hword 0x0000 @ alignment padding
 _080DA070:
 	.word 0x080E1B30
 _080DA074:
@@ -7091,7 +7093,7 @@ _080DA216:
 	adds r0, #1
 	str r0, [r4, #4]
 	b _080DA478
-	.incbin "baserom_e3.gba", 0xDA232, 0x2
+	.hword 0x0000 @ alignment padding
 _080DA234:
 	.word 0x080E1B94
 _080DA238:
@@ -7309,7 +7311,7 @@ _080DA3AA:
 	subs r0, #1
 	adds r0, r0, r1
 	b _080DA444
-	.incbin "baserom_e3.gba", 0xDA3CE, 0x2
+	.hword 0x0000 @ alignment padding
 _080DA3D0:
 	.word 0x00000000
 _080DA3D4:
@@ -7662,7 +7664,7 @@ _080DA63C:
 	mov sb, r4
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDA652, 0x2
+	.hword 0x0000 @ alignment padding
 _080DA654:
 	.word 0x00000000
 _080DA658:
@@ -7729,7 +7731,7 @@ _080DA6C4:
 	subs r0, r5, r7
 	add sp, #0x134
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDA6CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __swsetup
 __swsetup:
@@ -7763,7 +7765,7 @@ _080DA6EA:
 	movs r0, #1
 	rsbs r0, r0, #0
 	b _080DA776
-	.incbin "baserom_e3.gba", 0xDA706, 0x2
+	.hword 0x0000 @ alignment padding
 _080DA708:
 	.word 0x08F53864
 _080DA70C:
@@ -7919,7 +7921,7 @@ _080DA7CC:
 	bne _080DA83E
 	ldr r4, [sp, #0x10]
 	b _080DA82E
-	.incbin "baserom_e3.gba", 0xDA826, 0x2
+	.hword 0x0000 @ alignment padding
 _080DA828:
 	.word 0x0000FFFF
 _080DA82C:
@@ -7991,7 +7993,7 @@ _080DA860:
 	cmp r0, #0
 	bne _080DA8C6
 	b _080DA8B6
-	.incbin "baserom_e3.gba", 0xDA8AE, 0x2
+	.hword 0x0000 @ alignment padding
 _080DA8B0:
 	.word 0x0000FFFF
 _080DA8B4:
@@ -8097,7 +8099,7 @@ _080DA964:
 	ldr r2, [sp, #0xb0]
 	str r1, [r2]
 	b _080DA9A4
-	.incbin "baserom_e3.gba", 0xDA96A, 0x2
+	.hword 0x0000 @ alignment padding
 _080DA96C:
 	.word 0x7FF00000
 _080DA970:
@@ -8169,7 +8171,7 @@ _080DA9B8:
 	str r0, [sp, #0x58]
 	ldr r6, [sp, #8]
 	b _080DAA68
-	.incbin "baserom_e3.gba", 0xDA9FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080DA9FC:
 	.word 0x000FFFFF
 _080DAA00:
@@ -8539,7 +8541,7 @@ _080DACC0:
 	str r0, [sp, #0x40]
 	str r1, [sp, #0x44]
 	b _080DAD28
-	.incbin "baserom_e3.gba", 0xDACD2, 0x2
+	.hword 0x0000 @ alignment padding
 _080DACD4:
 	.word 0x080E1BF8
 _080DACD8:
@@ -8707,7 +8709,7 @@ _080DADFC:
 	movs r1, #0
 	mov r8, r1
 	b _080DAE58
-	.incbin "baserom_e3.gba", 0xDAE2A, 0x2
+	.hword 0x0000 @ alignment padding
 _080DAE2C:
 	.word 0x080E1BF8
 _080DAE30:
@@ -8775,7 +8777,7 @@ _080DAEAE:
 	cmp r8, r1
 	blt _080DAE38
 	b _080DAFA4
-	.incbin "baserom_e3.gba", 0xDAEBA, 0x2
+	.hword 0x0000 @ alignment padding
 _080DAEBC:
 	.word 0x40240000
 _080DAEC0:
@@ -8879,7 +8881,7 @@ _080DAF82:
 	cmp r3, #0x30
 	beq _080DAF82
 	b _080DB0DE
-	.incbin "baserom_e3.gba", 0xDAF92, 0x2
+	.hword 0x0000 @ alignment padding
 _080DAF94:
 	.word 0x40240000
 _080DAF98:
@@ -8947,7 +8949,7 @@ _080DAFF2:
 	b _080DB326
 _080DB010:
 	b _080DB32E
-	.incbin "baserom_e3.gba", 0xDB012, 0x2
+	.hword 0x0000 @ alignment padding
 _080DB014:
 	.word 0x080E1BF8
 _080DB018:
@@ -9079,7 +9081,7 @@ _080DB0F4:
 	adds r3, r3, r0
 	mov r8, r3
 	b _080DB154
-	.incbin "baserom_e3.gba", 0xDB11A, 0x2
+	.hword 0x0000 @ alignment padding
 _080DB11C:
 	.word 0x00000433
 _080DB120:
@@ -9707,7 +9709,7 @@ _080DB5BE:
 	mov sb, r4
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDB5CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start fflush
 fflush:
@@ -9757,7 +9759,7 @@ _080DB602:
 	bne _080DB63A
 	ldr r0, [r4, #0x14]
 	b _080DB63C
-	.incbin "baserom_e3.gba", 0xDB626, 0x2
+	.hword 0x0000 @ alignment padding
 _080DB628:
 	.word 0x08F53864
 _080DB62C:
@@ -9912,7 +9914,7 @@ _080DB714:
 	adds r0, r2, #0
 _080DB734:
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDB736, 0x2
+	.hword 0x0000 @ alignment padding
 _080DB738:
 	.word 0x0000FFFF
 
@@ -9922,7 +9924,7 @@ _cleanup_r:
 	ldr r1, _080DB748 @ =0x080DB5CD
 	bl _fwalk
 	pop {pc}
-	.incbin "baserom_e3.gba", 0xDB746, 0x2
+	.hword 0x0000 @ alignment padding
 _080DB748:
 	.word fflush+1
 
@@ -10043,7 +10045,7 @@ _080DB826:
 	mov r0, sb
 	bl __malloc_unlock
 	b _080DB972
-	.incbin "baserom_e3.gba", 0xDB82E, 0x2
+	.hword 0x0000 @ alignment padding
 _080DB830:
 	.word 0x08F5387C
 _080DB834:
@@ -10096,7 +10098,7 @@ _080DB868:
 	str r1, [r5, #0xc]
 	str r1, [r5, #8]
 	b _080DB8A0
-	.incbin "baserom_e3.gba", 0xDB892, 0x2
+	.hword 0x0000 @ alignment padding
 _080DB894:
 	.word 0x08F53884
 _080DB898:
@@ -10176,7 +10178,7 @@ _080DB914:
 	adds r4, r0, #0
 	adds r4, #0x7c
 	b _080DB92A
-	.incbin "baserom_e3.gba", 0xDB922, 0x2
+	.hword 0x0000 @ alignment padding
 _080DB924:
 	.word 0x00000554
 _080DB928:
@@ -10196,7 +10198,7 @@ _080DB92A:
 	orrs r0, r1
 	str r0, [r7, #4]
 	b _080DB964
-	.incbin "baserom_e3.gba", 0xDB946, 0x2
+	.hword 0x0000 @ alignment padding
 _080DB948:
 	.word 0x08F5387C
 _080DB94C:
@@ -10228,7 +10230,7 @@ _080DB972:
 	mov r8, r3
 	mov sb, r4
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDB97A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _malloc_trim_r
 _malloc_trim_r:
@@ -10321,7 +10323,7 @@ _080DBA30:
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDBA36, 0x2
+	.hword 0x0000 @ alignment padding
 _080DBA38:
 	.word 0x08F53C98
 
@@ -10625,7 +10627,7 @@ _080DBC5A:
 	mov sb, r4
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDBC66, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _fwalk
 _fwalk:
@@ -10717,7 +10719,7 @@ setlocale:
 	adds r1, r3, #0
 	bl _setlocale_r
 	pop {pc}
-	.incbin "baserom_e3.gba", 0xDBCFE, 0x2
+	.hword 0x0000 @ alignment padding
 _080DBD00:
 	.word 0x08F53864
 
@@ -10790,7 +10792,7 @@ _080DBD62:
 	strh r0, [r4, #0xc]
 	str r6, [r4, #0x4c]
 	b _080DBD94
-	.incbin "baserom_e3.gba", 0xDBD82, 0x2
+	.hword 0x0000 @ alignment padding
 _080DBD84:
 	.word __sseek+1
 _080DBD88:
@@ -10846,7 +10848,7 @@ _080DBDB8:
 _080DBDE6:
 	add sp, #0x3c
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDBDEA, 0x2
+	.hword 0x0000 @ alignment padding
 _080DBDEC:
 	.word _cleanup_r+1
 
@@ -10982,7 +10984,7 @@ _080DBEA4:
 	bhi _080DBEF4
 	str r3, [r5, #4]
 	b _080DBF34
-	.incbin "baserom_e3.gba", 0xDBEEA, 0x2
+	.hword 0x0000 @ alignment padding
 _080DBEEC:
 	.word 0x08F53C98
 _080DBEF0:
@@ -11092,7 +11094,7 @@ _080DBF9A:
 	orrs r0, r1
 	str r0, [r2, #4]
 	b _080DC2F2
-	.incbin "baserom_e3.gba", 0xDBFB6, 0x2
+	.hword 0x0000 @ alignment padding
 _080DBFB8:
 	.word 0x000001F7
 _080DBFBC:
@@ -11149,7 +11151,7 @@ _080DC00A:
 	adds r0, #0x7c
 	mov ip, r0
 	b _080DC024
-	.incbin "baserom_e3.gba", 0xDC01A, 0x2
+	.hword 0x0000 @ alignment padding
 _080DC01C:
 	.word 0x00000554
 _080DC020:
@@ -11231,7 +11233,7 @@ _080DC07E:
 	adds r0, r2, r3
 	str r3, [r0]
 	b _080DC2F2
-	.incbin "baserom_e3.gba", 0xDC0AE, 0x2
+	.hword 0x0000 @ alignment padding
 _080DC0B0:
 	.word 0x08F53884
 _080DC0B4:
@@ -11596,7 +11598,7 @@ _080DC330:
 _080DC332:
 	add sp, #4
 	bx lr
-	.incbin "baserom_e3.gba", 0xDC336, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start memchr
 memchr:
@@ -11652,7 +11654,7 @@ _080DC38A:
 _080DC392:
 	adds r1, r4, #0
 	b _080DC3AC
-	.incbin "baserom_e3.gba", 0xDC396, 0x2
+	.hword 0x0000 @ alignment padding
 _080DC398:
 	.word 0xFEFEFEFF
 _080DC39C:
@@ -11802,17 +11804,17 @@ _080DC486:
 	bne _080DC482
 	adds r0, r5, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDC492, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __malloc_lock
 __malloc_lock:
 	bx lr
-	.incbin "baserom_e3.gba", 0xDC496, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __malloc_unlock
 __malloc_unlock:
 	bx lr
-	.incbin "baserom_e3.gba", 0xDC49A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _Balloc
 _Balloc:
@@ -11863,7 +11865,7 @@ _080DC4E8:
 	adds r0, r1, #0
 _080DC4F0:
 	pop {r4, r5, r6, pc}
-	.incbin "baserom_e3.gba", 0xDC4F2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _Bfree
 _Bfree:
@@ -12030,7 +12032,7 @@ _080DC61E:
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDC626, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __hi0bits
 __hi0bits:
@@ -12077,7 +12079,7 @@ _080DC662:
 	bne _080DC67C
 	movs r0, #0x20
 	b _080DC67E
-	.incbin "baserom_e3.gba", 0xDC676, 0x2
+	.hword 0x0000 @ alignment padding
 _080DC678:
 	.word 0xFFFF0000
 _080DC67C:
@@ -12153,7 +12155,7 @@ _080DC6E2:
 	bne _080DC6FC
 	movs r0, #0x20
 	b _080DC700
-	.incbin "baserom_e3.gba", 0xDC6F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080DC6F8:
 	.word 0x0000FFFF
 _080DC6FC:
@@ -12161,7 +12163,7 @@ _080DC6FC:
 	adds r0, r2, #0
 _080DC700:
 	bx lr
-	.incbin "baserom_e3.gba", 0xDC702, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __i2b
 __i2b:
@@ -12173,7 +12175,7 @@ __i2b:
 	movs r1, #1
 	str r1, [r0, #0x10]
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xDC716, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __multiply
 __multiply:
@@ -12370,7 +12372,7 @@ _080DC86E:
 	mov sb, r4
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDC882, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __pow5mult
 __pow5mult:
@@ -12410,7 +12412,7 @@ _080DC8AE:
 	adds r5, r0, #0
 	str r4, [r5]
 	b _080DC8F0
-	.incbin "baserom_e3.gba", 0xDC8CE, 0x2
+	.hword 0x0000 @ alignment padding
 _080DC8D0:
 	.word 0x080E1BEC
 _080DC8D4:
@@ -12538,7 +12540,7 @@ _080DC9A0:
 	mov sb, r4
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDC9BA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __mcmp
 __mcmp:
@@ -12577,7 +12579,7 @@ _080DC9F2:
 	movs r0, #0
 _080DC9F8:
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDC9FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __mdiff
 __mdiff:
@@ -12830,7 +12832,7 @@ _080DCBA4:
 	subs r5, #4
 	ldr r2, [r5]
 	b _080DCBCE
-	.incbin "baserom_e3.gba", 0xDCBC6, 0x2
+	.hword 0x0000 @ alignment padding
 _080DCBC8:
 	.word 0x3FF00000
 _080DCBCC:
@@ -12910,7 +12912,7 @@ _080DCC32:
 	lsrs r0, r2
 	str r0, [sp, #4]
 	b _080DCC68
-	.incbin "baserom_e3.gba", 0xDCC5A, 0x2
+	.hword 0x0000 @ alignment padding
 _080DCC5C:
 	.word 0x000FFFFF
 _080DCC60:
@@ -12977,7 +12979,7 @@ _080DCCC8:
 	mov sb, r4
 	mov sl, r5
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDCCD6, 0x2
+	.hword 0x0000 @ alignment padding
 _080DCCD8:
 	.word 0xFFFFFBCE
 
@@ -13094,7 +13096,7 @@ isnan:
 	lsrs r3, r3, #0x1f
 	adds r0, r3, #0
 	bx lr
-	.incbin "baserom_e3.gba", 0xDCDA6, 0x2
+	.hword 0x0000 @ alignment padding
 _080DCDA8:
 	.word 0x7FFFFFFF
 _080DCDAC:
@@ -13121,7 +13123,7 @@ _sbrk_r:
 _080DCDD2:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDCDD6, 0x2
+	.hword 0x0000 @ alignment padding
 _080DCDD8:
 	.word 0x03004414
 
@@ -13151,7 +13153,7 @@ _080DCDFE:
 _080DCE06:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDCE0A, 0x2
+	.hword 0x0000 @ alignment padding
 _080DCE0C:
 	.word 0xFFFFEFFF
 
@@ -13185,7 +13187,7 @@ _080DCE32:
 	adds r3, r6, #0
 	bl _write_r
 	pop {r4, r5, r6, pc}
-	.incbin "baserom_e3.gba", 0xDCE4A, 0x2
+	.hword 0x0000 @ alignment padding
 _080DCE4C:
 	.word 0xFFFFEFFF
 
@@ -13223,7 +13225,7 @@ _080DCE7C:
 _080DCE8A:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDCE8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __sclose
 __sclose:
@@ -13288,7 +13290,7 @@ _080DCEF2:
 	subs r0, r2, r3
 _080DCEF8:
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDCEFA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start strlen
 strlen:
@@ -13329,7 +13331,7 @@ _080DCF34:
 	bne _080DCF32
 	subs r0, r1, r5
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDCF3E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start syscalls_findslot
 syscalls_findslot:
@@ -13351,7 +13353,7 @@ _080DCF54:
 _080DCF5A:
 	adds r0, r1, #0
 	bx lr
-	.incbin "baserom_e3.gba", 0xDCF5E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start syscalls_remap_handle
 syscalls_remap_handle:
@@ -13377,7 +13379,7 @@ _080DCF7C:
 	bne _080DCF90
 	ldr r0, _080DCF8C @ =0x03000240
 	b _080DCFA2
-	.incbin "baserom_e3.gba", 0xDCF8A, 0x2
+	.hword 0x0000 @ alignment padding
 _080DCF8C:
 	.word 0x03000240
 _080DCF90:
@@ -13395,7 +13397,7 @@ _080DCFA2:
 	ldr r0, [r0]
 _080DCFA4:
 	bx lr
-	.incbin "baserom_e3.gba", 0xDCFA6, 0x2
+	.hword 0x0000 @ alignment padding
 _080DCFA8:
 	.word 0x03000244
 
@@ -13470,7 +13472,7 @@ syscalls_get_errno:
 	adds r2, r0, #0
 	adds r0, r2, #0
 	pop {r4, pc}
-	.incbin "baserom_e3.gba", 0xDD02E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start syscalls_error
 syscalls_error:
@@ -13517,7 +13519,7 @@ _swiread:
 	adds r0, r2, #0
 	add sp, #0xc
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDD07E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _read
 _read:
@@ -13553,7 +13555,7 @@ _080DD0BE:
 	adds r0, r2, #0
 _080DD0C0:
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDD0C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080DD0C4:
 	.word 0x03000248
 
@@ -13653,7 +13655,7 @@ _swiwrite:
 	adds r0, r2, #0
 	add sp, #0xc
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDD17A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _write
 _write:
@@ -13770,7 +13772,7 @@ _080DD220:
 	adds r0, r3, #0
 	adds r0, #0x20
 	b _080DD25E
-	.incbin "baserom_e3.gba", 0xDD252, 0x2
+	.hword 0x0000 @ alignment padding
 _080DD254:
 	.word 0x03000248
 _080DD258:
@@ -13781,7 +13783,7 @@ _080DD25E:
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_e3.gba", 0xDD266, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _open
 _open:
@@ -13828,7 +13830,49 @@ _close:
 	bl _swiclose
 	bl syscalls_wrap
 	pop {pc}
-	.incbin "baserom_e3.gba", 0xDD2BC, 0x44
+
+	thumb_func_start _kill
+_kill:
+	mov ip, r3
+	mov r3, r8
+	push {r3}
+	mov r3, ip
+	movs r2, #0x18
+	ldr r3, _080DD2D8 @ =0x00020026
+	adds r0, r2, #0
+	adds r1, r3, #0
+	svc #0xab
+	mov r8, r0
+	pop {r3}
+	mov r8, r3
+	bx lr
+	.hword 0x0000 @ alignment padding
+_080DD2D8:
+	.word 0x00020026
+
+	thumb_func_start _exit
+_exit:
+	mov ip, r3
+	mov r3, r8
+	push {r3}
+	mov r3, ip
+	movs r2, #0x18
+	ldr r3, _080DD2F8 @ =0x00020026
+	adds r0, r2, #0
+	adds r1, r3, #0
+	svc #0xab
+	mov r8, r0
+	pop {r3}
+	mov r8, r3
+	bx lr
+	.hword 0x0000 @ alignment padding
+_080DD2F8:
+	.word 0x00020026
+
+	thumb_func_start _getpid
+_getpid:
+	movs r0, #1
+	bx lr
 
 	thumb_func_start _sbrk
 _sbrk:
@@ -13870,7 +13914,19 @@ _fstat:
 	str r0, [r1, #4]
 	movs r0, #0
 	bx lr
-	.incbin "baserom_e3.gba", 0xDD346, 0xE
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start _unlink
+_unlink:
+	movs r0, #1
+	rsbs r0, r0, #0
+	bx lr
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start _raise
+_raise:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _gettimeofday
 _gettimeofday:
@@ -13919,7 +13975,7 @@ _times:
 _080DD39E:
 	adds r0, r3, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDD3A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _write_r
 _write_r:
@@ -13944,7 +14000,7 @@ _write_r:
 _080DD3CA:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDD3CE, 0x2
+	.hword 0x0000 @ alignment padding
 _080DD3D0:
 	.word 0x03004414
 
@@ -14019,7 +14075,7 @@ _close_r:
 _080DD44E:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDD452, 0x2
+	.hword 0x0000 @ alignment padding
 _080DD454:
 	.word 0x03004414
 
@@ -14028,7 +14084,7 @@ __errno:
 	ldr r0, _080DD460 @ =0x08F53864
 	ldr r0, [r0]
 	bx lr
-	.incbin "baserom_e3.gba", 0xDD45E, 0x2
+	.hword 0x0000 @ alignment padding
 _080DD460:
 	.word 0x08F53864
 
@@ -14072,7 +14128,7 @@ abort:
 	pop {r3}
 	mov r8, r3
 	bx lr
-	.incbin "baserom_e3.gba", 0xDD4AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080DD4AC:
 	.word 0x00020022
 
@@ -14080,7 +14136,11 @@ _080DD4AC:
 isatty:
 	movs r0, #1
 	bx lr
-	.incbin "baserom_e3.gba", 0xDD4B4, 0x4
+
+	thumb_func_start isatty_UnusedStub
+isatty_UnusedStub:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _lseek_r
 _lseek_r:
@@ -14105,7 +14165,7 @@ _lseek_r:
 _080DD4DE:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDD4E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080DD4E4:
 	.word 0x03004414
 
@@ -14132,7 +14192,7 @@ _read_r:
 _080DD50E:
 	adds r0, r1, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_e3.gba", 0xDD512, 0x2
+	.hword 0x0000 @ alignment padding
 _080DD514:
 	.word 0x03004414
 
@@ -14223,12 +14283,12 @@ _080DD5A0:
 	bl __div0
 	movs r0, #0
 	pop {pc}
-	.incbin "baserom_e3.gba", 0xDD5AA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __div0
 __div0:
 	mov pc, lr
-	.incbin "baserom_e3.gba", 0xDD5AE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __modsi3
 __modsi3:
@@ -14350,7 +14410,7 @@ _080DD674:
 	bl __div0
 	movs r0, #0
 	pop {pc}
-	.incbin "baserom_e3.gba", 0xDD67E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __udivsi3
 __udivsi3:
@@ -14540,7 +14600,7 @@ _080DD7AE:
 	thumb_func_start Lfsr33Step_FromThumb
 Lfsr33Step_FromThumb:
 	bx pc
-	.incbin "baserom_e3.gba", 0xDD7BA, 0x2
+	.hword 0x46C0 @ alignment padding
 Lfsr33Step_FromThumb_LD7BC:
 _080DD7BC:
 	.arm

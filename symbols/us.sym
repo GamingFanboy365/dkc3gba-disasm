@@ -1339,7 +1339,7 @@
 0803EC2C Dixie_StateToAnimal             ; inside animal barrel (group 53, EnguardeBarrel); spawns animal, sfx 0x74/0x60
 0803EDA0 Dixie_StateInBarrel93           ; inside barrel of group 93 [tentative]
 0803EE00 Dixie_StateInBlast              ; inside a manual barrel cannon (class 32, group 30; fires on A) in 8 directions, speed 0x700 (0x300 in water)
-0803F028 Dixie_StateInBarrel35           ; inside barrel of class 35 (group 32)
+0803F028 Dixie_StateInRotatableBarrel           ; inside barrel of class 35 (group 32)
 0803F1F8 Dixie_StateBlasted              ; flying after being fired from a barrel
 0803F7B0 Dixie_StateClimb                ; vertical rope climb: up -0x1A0 (B -0x250), down 0x210/0x240
 0803FC38 Dixie_StateHang                 ; hand-over-hand horizontal hang (anims 19/20)
@@ -2257,15 +2257,15 @@
 0801B3F0 InvincibilityBarrel_Destroy     ; class 46: bx lr stub (missed by generator)
 0801B3F4 InvincibilityBarrel_HandleMessage ; message 1 (touched): Barrel_SpawnBreakEffects, placement done, destroyed
 08061BDC Player_GrantInvincibility       ; group-54 contact: player data +0x1B8 = placement +0xA * 60/256 frames (800 if 0), message 1 to the barrel
-0801B428 Barrel35_Init                   ; class 35 (not placed in any parsed room list): rotating barrel with overlay sprites; group 32
-0801B498 Barrel35_Update                 ; class 35: message, state; after the shot: Barrel_SpawnBlastSmoke
-0801B4F8 Barrel35_Destroy                ; class 35
-0801B504 Barrel35_ReadPlacement          ; path box, start/target direction, timers from the placement
-0801B5B0 Barrel35_HandleMessage          ; message 4 (Kong entered) -> Barrel35_StateOccupied
-0801B5E0 Barrel35_StateIdle              ; rotates toward its direction; toggles the overlay every 30 frames
-0801B678 Barrel35_StateOccupied          ; Kong inside
-0801B7DC Barrel35_DrawLetterOverlay      ; sprite from bank 0x37 (letter "G") 12 px above the barrel
-0801B834 Barrel35_DrawDigitOverlay       ; sprite from bank 0x43 (digits 1-5) 12 px above the barrel, frame from a countdown
+0801B428 RotatableBarrel_Init                   ; class 35 (not placed in any parsed room list): rotating barrel with overlay sprites; group 32
+0801B498 RotatableBarrel_Update                 ; class 35: message, state; after the shot: Barrel_SpawnBlastSmoke
+0801B4F8 RotatableBarrel_Destroy                ; class 35
+0801B504 RotatableBarrel_ReadPlacement          ; path box, start/target direction, timers from the placement
+0801B5B0 RotatableBarrel_HandleMessage          ; message 4 (Kong entered) -> RotatableBarrel_StateOccupied
+0801B5E0 RotatableBarrel_StateIdle              ; rotates toward its direction; toggles the overlay every 30 frames
+0801B678 RotatableBarrel_StateOccupied          ; Kong inside
+0801B7DC RotatableBarrel_DrawLetterOverlay      ; sprite from bank 0x37 (letter "G") 12 px above the barrel
+0801B834 RotatableBarrel_DrawDigitOverlay       ; sprite from bank 0x43 (digits 1-5) 12 px above the barrel, frame from a countdown
 0801649C Toboggan_Init                   ; class 55 [emu: sled, anim bank 342]: rooms with level flag 0x80 (Demolition Drainpipe, Tearaway Toboggan, Surf's Up); group 0x43
 0801671C Toboggan_Update                 ; class 55: messages, state, tilts the rider's sensors/hitboxes with the sled angle (+0x16C)
 080168F0 Toboggan_Destroy                ; class 55
@@ -2853,9 +2853,9 @@
 0809472C FunkyKong_StateSwim             ; collision group 0x74 inside the safe zone, else 0x73
 08094770 FunkyKong_StateHooking          ; moves 4 px/frame to the tow point; StateTowed when within 4 px
 08094838 FunkyKong_StateTowed            ; follows the holder's tow point
-08094500 Dummy240_Init                   ; class 240: no art (bank -1), never placed; only sets actor flag 0x40 (not drawn) (missed by generator)
-0809450C Dummy240_Update                 ; class 240 (missed by generator: bx lr stub)
-08094510 Dummy240_Destroy                ; class 240 (missed by generator: bx lr stub)
+08094500 WaterSurfaceStub_Init                   ; class 240: no art (bank -1), never placed; only sets actor flag 0x40 (not drawn) (missed by generator)
+0809450C WaterSurfaceStub_Update                 ; class 240 (missed by generator: bx lr stub)
+08094510 WaterSurfaceStub_Destroy                ; class 240 (missed by generator: bx lr stub)
 08028044 SpikedRoller_Init               ; class 247 [anim+dist]: big spiked drum on an axle (bank 221), Belcha's Barn; hurts on touch (group 0x41), looping sfx 0x6E
 080280BC SpikedRoller_Update             ; class 247: loop-sfx volume by distance, looping animation
 080280E4 SpikedRoller_Destroy            ; class 247: releases loop sfx 0x6E
@@ -3429,9 +3429,9 @@
 08087114 MapRockPile_Init                ; class 356: grey rock pile on the main map (bank 0x1A6), static; missed by generator
 08087128 MapRockPile_Update              ; class 356; bx lr stub, missed by generator
 0808712C MapRockPile_Destroy             ; class 356; bx lr stub, missed by generator
-0801A8E0 Decor357_Init                   ; class 357: looping 6-frame metal bar piece (bank 0x124) in Fire-Ball Frenzy / Blazing Bazukas / Krack Shot Kroc; palette 0x9F in some rooms [emu]
-0801A90C Decor357_Update                 ; class 357: AnimChannel_AdvanceLooped 0x30
-0801A91C Decor357_Destroy                ; class 357; bx lr stub, missed by generator
+0801A8E0 FactoryRoller_Init                   ; class 357: looping 6-frame metal bar piece (bank 0x124) in Fire-Ball Frenzy / Blazing Bazukas / Krack Shot Kroc; palette 0x9F in some rooms [emu]
+0801A90C FactoryRoller_Update                 ; class 357: AnimChannel_AdvanceLooped 0x30
+0801A91C FactoryRoller_Destroy                ; class 357; bx lr stub, missed by generator
 0808AF58 KaosKoreSecretLid_Init          ; class 358: wooden cover in Kaos Kore (bank 0x155); gone if flag 0x50
 0808AF8C KaosKoreSecretLid_Update        ; class 358: when flag 0x50 is set (MapEightSecret): sfx 0x2A, puff effect 0x1F, destroy
 0808AFE0 KaosKoreSecretLid_Destroy       ; class 358; bx lr stub, missed by generator
@@ -3446,12 +3446,12 @@
 0808D13C MapSmoke_Init                   ; class 364: smoke column (bank 0x1AF) on the main map and Mekanos; gone if flag 0x68 [anim]
 0808D178 MapSmoke_Update                 ; class 364: looped anim
 0808D188 MapSmoke_Destroy                ; class 364; bx lr stub, missed by generator
-08087EA8 Decor365_Init                   ; class 365: static map sprite (bank 0x1B0), not placed in any room; missed by generator
-08087EC4 Decor365_Update                 ; class 365: looped anim
-08087ED4 Decor365_Destroy                ; class 365; bx lr stub, missed by generator
-08089760 Decor368_Init                   ; class 368: static map sprite (bank 0x1B3), not placed in any room; missed by generator
-0808977C Decor368_Update                 ; class 368: looped anim
-0808978C Decor368_Destroy                ; class 368; bx lr stub, missed by generator
+08087EA8 MapCloud_Init                   ; class 365: static map sprite (bank 0x1B0), not placed in any room; missed by generator
+08087EC4 MapCloud_Update                 ; class 365: looped anim
+08087ED4 MapCloud_Destroy                ; class 365; bx lr stub, missed by generator
+08089760 MapGlow_Init                   ; class 368: static map sprite (bank 0x1B3), not placed in any room; missed by generator
+0808977C MapGlow_Update                 ; class 368: looped anim
+0808978C MapGlow_Destroy                ; class 368; bx lr stub, missed by generator
 0808AFE4 MapSwingHut_Init                ; class 369: hut on an island hanging from chains in Mekanos (bank 0x1B4); missed by generator
 0808B014 MapSwingHut_Update              ; class 369: ping-pong swing anim
 0808B024 MapSwingHut_Destroy             ; class 369; bx lr stub, missed by generator
@@ -3753,9 +3753,9 @@
 0801A8D4 Toboggan_GetGroundAngle         ; returns sled +0x154 (ground angle under the sled)
 0801A930 BonusRoom_IsEnemyGoalMet        ; bonus type 2: 1 when Placements_CountEnemies (defeated) >= the HUD target (gHudEnemyCount +0x7C)
 0801A94C Placements_CountAllEnemies      ; missed by generator; no callers. Placements whose class passes Class_IsDefeatableEnemy
-0801B8D0 Barrel35_UpdatePath             ; moves along its placement box (Barrel35_StepPathX/Y)
-0801B98C Barrel35_StepPathX              ; x step inside the box (+4..+8 limits, speed +0x16 eases by 0x20 at the ends)
-0801BA34 Barrel35_StepPathY              ; y step inside the box (+0xC..+0x10)
+0801B8D0 RotatableBarrel_UpdatePath             ; moves along its placement box (RotatableBarrel_StepPathX/Y)
+0801B98C RotatableBarrel_StepPathX              ; x step inside the box (+4..+8 limits, speed +0x16 eases by 0x20 at the ends)
+0801BA34 RotatableBarrel_StepPathY              ; y step inside the box (+0xC..+0x10)
 0801BE10 Barrel20_HandleHits             ; class 20: sensor hit list (Koin shield, hit effects); breaks via Barrel20_Break
 0801C144 Barrel20_Break                  ; class 20: clears gPlayerData +0x70 if held, Barrel_SpawnBreakEffects, placement done, destroy
 0801C184 Barrel20_StateFloat             ; class 20 in water: floats at the water level as a Solid platform (WaterLevel_Get, Solid_Register)
@@ -4332,7 +4332,7 @@
 0804C540 Kiddy_StateToAnimal             ; twin of Dixie_StateToAnimal
 0804C6B4 Kiddy_StateInBarrel93           ; twin of Dixie_StateInBarrel93
 0804C714 Kiddy_StateInBlast              ; twin of Dixie_StateInBlast
-0804C93C Kiddy_StateInBarrel35           ; twin of Dixie_StateInBarrel35
+0804C93C Kiddy_StateInRotatableBarrel           ; twin of Dixie_StateInRotatableBarrel
 0804CB0C Kiddy_StateBlasted              ; Kiddy counterpart of Dixie_StateBlasted (Player_BlastFromBarrel)
 0804D034 Kiddy_StateRideToboggan         ; riding the toboggan (data +0x1C8 = sled, Toboggan_HandleMessage); twin of 0x0803F748
 0804D09C Kiddy_StateClimb                ; twin of Dixie_StateClimb
@@ -4435,7 +4435,7 @@
 0805A7B8 DixiePartner_StateHiddenToAnimal ; action 0x2C: sets actor flag 0x40; missed by generator
 0805A7C4 DixiePartner_StateHiddenInObject ; action 0x2D: sets flag 0x40; missed by generator
 0805A7D0 DixiePartner_StateHiddenInBlast ; action 0x26: sets flag 0x40; missed by generator
-0805A7DC DixiePartner_StateHiddenInBarrel35 ; action 0x2A: sets flag 0x40; missed by generator
+0805A7DC DixiePartner_StateHiddenInRotatableBarrel ; action 0x2A: sets flag 0x40; missed by generator
 0805A7E8 DixiePartner_StateHiddenInBarrel33 ; action 0x27: sets flag 0x40; missed by generator
 0805A7F4 DixiePartner_StateHiddenInBarrel93 ; action 0x28: sets flag 0x40; missed by generator
 0805A800 DixiePartner_StateHiddenInWarpBarrel ; action 0x29: sets flag 0x40; missed by generator
@@ -4509,7 +4509,7 @@
 0805E80C KiddyPartner_StateHiddenToAnimal ; action 0x2C; missed by generator
 0805E818 KiddyPartner_StateHiddenInObject ; action 0x2D; missed by generator
 0805E824 KiddyPartner_StateHiddenInBlast ; action 0x26; missed by generator
-0805E830 KiddyPartner_StateHiddenInBarrel35 ; action 0x2A; missed by generator
+0805E830 KiddyPartner_StateHiddenInRotatableBarrel ; action 0x2A; missed by generator
 0805E83C KiddyPartner_StateHiddenInBarrel33 ; action 0x27; missed by generator
 0805E848 KiddyPartner_StateHiddenInBarrel93 ; action 0x28; missed by generator
 0805E854 KiddyPartner_StateHiddenInWarpBarrel ; action 0x29; missed by generator
@@ -5519,8 +5519,8 @@
 080158BC AdaptiveHuffman_Rescale_Arm_L58BC ; local. inside AdaptiveHuffman_Rescale_Arm (reached by a long bl used as a jump, or not a function start)
 08015AAC RandomBelow_impl_L5AAC          ; local. inside RandomBelow_impl (reached by a long bl used as a jump, or not a function start)
 08015ABC RandomBelow_impl_L5ABC          ; local. inside RandomBelow_impl (reached by a long bl used as a jump, or not a function start)
-08015C04 Particles_BuildOam_Thumb_L5C04  ; local. inside Particles_BuildOam_Thumb (reached by a long bl used as a jump, or not a function start)
-08015CB4 Particles_BuildOam_L5CB4        ; local. inside Particles_BuildOam (reached by a long bl used as a jump, or not a function start)
+08015C04 Particles_BuildOam_Thumb_L5C04  ; local. arm. ARM half of the bx pc veneer: three zero words (executed as andeq), push, then bx into the Thumb body Particles_BuildOam
+08015CB4 Particles_BuildOam_L5CB4        ; local. arm. ARM tail after the body's bx pc: three zero words (executed as andeq), pop, bx lr
 08037CD2 PlayerKong_ResolveContacts_L7CD2 ; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
 08037D9C PlayerKong_ResolveContacts_L7D9C ; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
 08037E24 PlayerKong_ResolveContacts_L7E24 ; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
@@ -5924,3 +5924,65 @@
 080DF540 gPowersOfTen                    ; data. u32 10000, 1000, 100, 10 [tentative]
 080DF550 gFramesPerTimeUnit              ; data. u32 frames per hour, minute, second (216000, 3600, 60) [tentative]
 080AE534 SndArm_SongEvNoteOff_LE534      ; local. per-channel helper of SndArm_SongEvNoteOff (entered with bleq, rejoins the loop by a computed jump)
+080021FC AlignPad_UnusedArm_CopyWords    ; data. 4 bytes of zero padding (alignment) before UnusedArm_CopyWords
+080022A8 AlignPad_UnusedArm_Sqrt         ; data. 8 bytes of zero padding (alignment) before UnusedArm_Sqrt
+080024C4 AlignPad_UnusedArm_UDiv         ; data. 12 bytes of zero padding (alignment) before UnusedArm_UDiv
+08002510 UnusedArm_UDiv_L2510            ; local. arm. unrolled shift-subtract steps of UnusedArm_UDiv, entered by its computed jump (add pc, pc, r3, lsl #2)
+08002698 AlignPad_UnusedArm_SDiv         ; data. 8 bytes of zero padding (alignment) before UnusedArm_SDiv
+0800502C FreeIfHeapPtr_UnusedStub        ; unreferenced, missed by generator. bx lr stub (between FreeIfHeapPtr and Heap_DebugHook) [auto]
+0800807C BgPalette_UnusedStub            ; unreferenced, missed by generator. bx lr stub (between BgPalette_CrossFadeApply and Palette_ScaleRange) [auto]
+0800C2F4 Sprite_GetFrame                 ; unreferenced, missed by generator. (sprite) -> s16 8.8 frame (+0x16)
+0800C2FC Sprite_GetAnimAlt               ; unreferenced, missed by generator. (sprite) -> anim index (+0x1D), same result as Sprite_GetAnim
+0800FEBC Background_UnusedInitWrapper    ; unreferenced, missed by generator. push, bl Background_Init, pop
+080144E0 ResCache_UnusedReturn0          ; unreferenced, missed by generator. returns 0 (between ResCache_Load and IsVramAddress) [auto]
+080156CC AlignPad_AdaptiveHuffman_InitTree_Arm ; data. 4 bytes of zero padding (alignment) before AdaptiveHuffman_InitTree_Arm
+080156F0 AdaptiveHuffman_InitTree_Arm_L56F0 ; local. arm. ARM tail: pop, bx lr; the Thumb half returns here through bx pc at 0x080156EC
+080158A4 AlignPad_AdaptiveHuffman_Rescale_Arm ; data. 12 bytes of zero padding (alignment) before AdaptiveHuffman_Rescale_Arm
+080158D0 AdaptiveHuffman_Rescale_Arm_L58D0 ; local. arm. ARM tail: pop, bx lr; the Thumb half returns here through bx pc at 0x080158CC
+080158FC AlignPad_AdaptiveHuffman_ReadByte ; data. 4 bytes of zero padding (alignment) before AdaptiveHuffman_ReadByte
+080159C8 AlignPad_StaticHuffman_DecodeHalfwords ; data. 8 bytes of zero padding (alignment) before StaticHuffman_DecodeHalfwords
+08015A64 Vec2_Length_impl_L5A64          ; local. arm. smull part of Vec2_Length_impl (entered by ldr r0, =; bx r0)
+08015A84 Vec2_Length_impl_L5A84          ; local. Thumb tail of Vec2_Length_impl (the ARM part returns with ldr lr, =; bx lr)
+08015A98 AlignPad_RandomBelow_impl       ; data. 8 bytes of zero padding (alignment) before RandomBelow_impl
+08015AC4 AlignPad_RandomBelow_r_impl     ; data. 12 bytes of zero padding (alignment) before RandomBelow_r_impl
+08015B14 AlignPad_FixedMul16_Thumb       ; data. 12 bytes of zero padding (alignment) before FixedMul16_Thumb
+08015B38 FixedMul16_L5B38                ; local. Thumb return path of FixedMul16 (add r2, pc, #1; bx r2): four zero halfwords executed as movs r0, r0, then bx lr
+08015B42 AlignPad_MulHigh32_Thumb        ; data. 14 bytes of zero padding (alignment) before MulHigh32_Thumb
+08015B64 MulHigh32_L5B64                 ; local. Thumb return path of MulHigh32 (add r2, pc, #1; bx r2): four zero halfwords executed as movs r0, r0, then bx lr
+08015B72 AlignPad_Dma_Stop               ; data. 14 bytes of zero padding (alignment) before Dma_Stop
+08015BA4 AlignPad_HDma_Start             ; data. 12 bytes of zero padding (alignment) before HDma_Start
+08015BF8 AlignPad_Particles_BuildOam_Thumb ; data. 8 bytes of zero padding (alignment) before Particles_BuildOam_Thumb
+08015CC8 AlignPad_Grid_Create            ; data. 8 bytes of zero padding (alignment) before Grid_Create
+080161F2 AlignPad_Sprite_BuildOamScaled_Arm ; data. 14 bytes of zero padding (alignment) before Sprite_BuildOamScaled_Arm
+08017EB4 EnguardeBarrel_StateNone        ; empty initial state set by EnguardeBarrel_Init; missed by generator (bx lr)
+0801CC54 ReturnBarrel_UnusedReturn0      ; unreferenced, missed by generator. returns 0 (between ReturnBarrel_BreakStub and ReturnBarrel_ReadPlacement) [auto]
+080207F0 DkBarrel_UnusedReturn0          ; unreferenced, missed by generator. returns 0 (between DkBarrel_Break and DkBarrel_StateIdle) [auto]
+08023BCC Arich_StateLoopMarker           ; empty state; script steps holding it are the markers Arich_RewindToMarker searches for (Arich's step lists at 0x086ECD28..); missed by generator
+08024194 Arich_StateNone                 ; empty initial state set by Arich_Init before Arich_FindAndStartScript; missed by generator
+080256D8 Barbos_StateNone                ; empty initial state set by Barbos_Init before Barbos_StartScript; missed by generator
+08025D68 Barbos_StateDone                ; empty final state: last step of Barbos' list after Barbos_StateDefeated; Barbos_UpdateIdleAnim skips it; missed by generator
+0802AC88 Kaos_StateNone                  ; empty initial state set by Kaos_Init before Kaos_StartScript; missed by generator
+0802E200 KRoolPlatform_StateNone         ; empty state: set by KRoolPlatform_Init and by KRoolPlatform_StateMoveOnce at the path end; missed by generator
+0802FA68 Kroctopus_StateNone             ; empty initial state set by Kroctopus_Init before Kroctopus_ResetSequence; missed by generator
+0803368C FuseFlame_UnusedReturn0         ; unreferenced, missed by generator. returns 0 (between FuseFlame_StateBurnOut and HeldEnemy_SetDropState) [auto]
+08059770 DixiePartner_StateSwapSwim      ; partner state for a swim Kong swap (PlayerKong_CheckSwitchKongs, lead -> Kiddy/Dixie_StateSwitchSwim): zeroes data +0x2C/+0x30/+0x34; EU/JP use DixiePartner_StateSwap there instead; missed by generator
+08059BD0 DixiePartner_UnusedJumpStubA    ; unreferenced, missed by generator. push, bl DixiePartner_StateJump, pop
+08059BE8 DixiePartner_UnusedJumpStubB    ; unreferenced, missed by generator. push, bl DixiePartner_StateJump, pop
+0805A018 DixiePartner_UnusedStub         ; unreferenced, missed by generator. bx lr stub (between DixiePartner_MatchAirAnim and DixiePartner_StateRoll) [auto]
+0805D78C KiddyPartner_StateSwapSwim      ; twin of DixiePartner_StateSwapSwim; missed by generator
+0805DB70 KiddyPartner_UnusedJumpStubA    ; unreferenced, missed by generator. push, bl KiddyPartner_StateJump, pop
+0805DB88 KiddyPartner_UnusedJumpStubB    ; unreferenced, missed by generator. push, bl KiddyPartner_StateJump, pop
+0805DFF8 KiddyPartner_UnusedStub         ; unreferenced, missed by generator. bx lr stub (between KiddyPartner_MatchAirAnim and KiddyPartner_StateRoll) [auto]
+080600AC KiddyPartner_StateOffstage      ; twin of DixiePartner_StateOffstage (sets flag 0x40), used by Partner_ReplaySnapshot; missed by generator
+08064244 Player_UnusedStub               ; unreferenced, missed by generator. bx lr stub (between Player_UpdateInvincibility and Player_BlastFromBarrel) [auto]
+08065C70 DoorHandle_Destroy              ; class 135 destroy callback (bx lr); missed by generator
+0806AB40 KongLetters_UnusedReturn0       ; unreferenced, missed by generator. returns 0 (between KongLetters_RestoreSaved and KongLetter_CollectedHook) [auto]
+08089374 WorldMapPartner_StateNone       ; empty initial state set by WorldMapPartner_Init; missed by generator
+0808C4A8 WorldMapKong_StateNone          ; empty initial state set by WorldMapKong_Init; missed by generator
+080950D4 Craft_UnusedSetField84          ; unreferenced, missed by generator. (craft, value): +0x84 = value
+08099AC8 Room_UnusedReturn236            ; unreferenced, missed by generator. returns 236 (between Room_IsHeroPage and AllTimeGreats_SetDefaults) [auto]
+080A3280 Frontend_UnusedStub             ; unreferenced, missed by generator. bx lr stub (between Frontend_GoToScreen and Frontend_PushScreen) [auto]
+080A8E50 Dojo_UnusedReturn0              ; unreferenced, missed by generator. returns 0 (between Dojo_GetCurrentCourse and Dojo_GetRoomForMapLocation) [auto]
+080A90C4 Swanky_UnusedReturn0            ; unreferenced, missed by generator. returns 0 (between Swanky_GetWorld and Swanky_GetRoomForMapLocation) [auto]
+080ADAFC gSndArmCodeSize                 ; data. u32 0x1234: byte size of the ARM sound code that follows (SndArm_StartChannel up to Snd_RequestSong), DMA-copied to IWRAM 0x03002A20 by Snd_Init, which first compares it with 0x1234 and runs an undefined-instruction trap (0xEFFF) on a mismatch
+080AE37C SndArm_UpdateSong_LE37C         ; local. arm. unreachable: generic continuation after a song event (timer still due -> next event at 0x080AE368, else save the track pointer at 0x080AE39C); every handler jumps to those two addresses itself

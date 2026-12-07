@@ -625,7 +625,7 @@ Most of it is a **player helper library**. It is called mainly from the Kong cod
 
 ### Unidentified / leftovers
 - Class 35: has no placements in the parsed rooms, so it cannot be spawned by the harness. What is known:
-  - It is an occupiable barrel with letter and digit overlays (`Barrel35_DrawLetterOverlay`/`_DrawDigitOverlay`).
+  - It is an occupiable barrel with letter and digit overlays (`RotatableBarrel_DrawLetterOverlay`/`_DrawDigitOverlay`).
   - Its collision group is 32, and its placement fields are read in `_ReadPlacement`.
   - It may be placed only in unparsed rooms (e.g. the test level). Its identity is still unknown, so it is
     named generically.
@@ -3333,3 +3333,203 @@ All addresses are US unless stated. EU/JP code is the same apart from text ids a
 * The Dixie animation scripts around `0x086F2D90`-`0x086F2E2B` (run `0x086F2DA0`, duck `0x086F2DAC`/`0x086F2DC4`,
   jump `0x086F2DEC`, `0x086F2E14`) were not decoded.
 * The pillar's intended use (no data uses it).
+
+## Last actor classes and code-area leftovers (final round)
+
+### Actor classes 35, 240, 264, 312-315, 357, 365, 368
+
+- **Class 35: RotatableBarrel** [code]
+  - Callbacks: `RotatableBarrel_Init` `0x0801B428`, Update `0x0801B498`, Destroy `0x0801B4F8`.
+  - With a Kong inside, Left/Right (gPlayerData +0x50 keys 0x10/0x20) turn it in 1/8-turn steps. A fires it.
+  - `Dixie_StateInRotatableBarrel` `0x0803F028` reads +0x52 bit 1, or the timer flag +0x34.
+  - Its optional countdown is placement +0x18, in frames.
+    - The overlay shows digits 5..1 (bank 0x43, 60-frame bands up to 300), alternating with a curved rotate-arrow icon (bank 0x37) [anim].
+    - The barrel fires itself at 0.
+  - The placement is 0x26 bytes, with the same path-box fields as class 32.
+  - No room places it in any version, including the unreferenced type-6 lists 0 and 18. No code spawns it. It is unused content.
+- **Class 240: WaterSurfaceStub** [dist]
+  - `WaterSurfaceStub_Init` `0x08094500` has no art (bank -1) and only sets actor flag 0x40.
+  - Retail never places it.
+  - The prototype's equivalent class (e3 233) is placed 7 times in e3 Poisonous Pipeline, at y 181-185. Those are exactly the slots that retail fills with class 201 WaterSurface.
+  - e3 WaterSurface (e3 class 194) is never placed in e3.
+- **Class 264: KRoolKegDropper** [emu]
+  - Callbacks: `KRoolKegDropper_*` `0x0802E2A0`.
+  - Spawned at (0xC0, 0x2D) by KRoolCannon_StateKegDropper `0x0802EAA0`, which KRoolCannon reaches after the 6 shots of StateFire.
+  - In the emulator, a cyan sparkle cloud appears around the hatch of the ceiling machine.
+  - Hit code 0xE (actor +0x94) makes it drop a small grey keg (class 265) from (190, 48).
+  - The prototype places it instead: 2 times in Kastle Kaos and 4 times in Knautilus.
+- **Class 312: KastleKaosSwirl** [anim]
+  - A green swirl, bank 0x103.
+  - It has no placement and no spawner in any version, so it is unused.
+  - e3 class 307 is the same class. Its Update/Destroy at e3 `0x0802FCBC`/`0x0802FCC0` were misnamed `KnautilusArenaDeco_Update/_Destroy`; they are now `KastleKaosSwirl_Update/_Destroy`. The prototype has no classes 313-315.
+- **Classes 313/314/315: Knautilus ceiling machine** [emu]
+  - Placed only in room 56 (Knautilus): 313 at (192, 9), and 314 and 315 at (192, 0).
+  - 314 is the orange ceiling machine with the hatch (bank 0x109).
+  - 315 is the dark strip under it (bank 0x10A).
+  - 313 is a yellow bar with a gap (bank 0x108) that jitters by up to 8 px. It is probably the machine's glow strip [tentative].
+  - The existing names `KnautilusArenaBar` / `KnautilusArenaDeco` are kept.
+  - These classes are not in the prototype.
+- **Class 357: FactoryRoller** [anim]
+  - `FactoryRoller_Init` `0x0801A8E0` runs a looping 6-frame roller (bank 0x124).
+  - It sits exactly over the background press roller in the three "Nuts and Bolts" factory levels:
+    - Fire-Ball Frenzy (672, 848)
+    - Blazing Bazukas (1319, 1641)
+    - Krack Shot Kroc (1007, 1280)
+  - It uses palette 0x9F when the background is 0x1D, 0x67 or 0x68.
+  - The prototype has the same three placements, as class 349.
+- **Class 365: MapCloud** [anim, tentative]
+  - `MapCloud_Init` `0x08087EA8` shows a white cloud mound (bank 0x1B0) with actor flag 4.
+  - Only the prototype places it: on its Main World Map at (157, 56), at the top of the cliff (e3 class 357, bank 0x1BE).
+  - Retail dropped that placement. Its map background has a cloud band there.
+- **Class 368: MapGlow** [anim, tentative]
+  - `MapGlow_Init` `0x08089760` shows a soft yellow blob (bank 0x1B3) with flag 4.
+  - No version places it.
+
+`CLASSES` in tools/actor_names.py now names all 373 classes:
+
+```python
+    35: ("RotatableBarrel", "code"), 240: ("WaterSurfaceStub", "dist"), 264: ("KRoolKegDropper", "emu"),
+    312: ("KastleKaosSwirl", "anim"), 313: ("KnautilusArenaBar", "emu"), 314: ("KnautilusArenaDeco", "emu"),
+    315: ("KnautilusArenaDeco", "emu"), 357: ("FactoryRoller", "anim"), 365: ("MapCloud", "anim"),
+    368: ("MapGlow", "anim"),
+```
+
+The callbacks were renamed in all versions:
+
+| Old prefix | New prefix |
+|---|---|
+| `Barrel35_*` | `RotatableBarrel_*` |
+| `*_StateInBarrel35`, `*_StateHiddenInBarrel35` | `*InRotatableBarrel` |
+| `Dummy240_*` | `WaterSurfaceStub_*` |
+| `Decor357_*` | `FactoryRoller_*` |
+| `Decor365_*` | `MapCloud_*` |
+| `Decor368_*` | `MapGlow_*` |
+
+### Code-area bytes: what the raw runs were
+
+- **Alignment padding.** Most runs of 4 or more bytes were zero padding before 4- and 8-aligned ARM or Thumb routines.
+  - They are named `AlignPad_<NextFunc>` (`data.`). Examples: `0x080021FC`, `0x08015A98`, `0x08015CC8`.
+  - Every version has about 5,300 more 2-byte zero halfwords (and the nop halfwords 0x46C0 after the `CallViaR*` veneers), about 10.7 KB. They sit after a Thumb `bx`/`b`/`pop {pc}` and in front of a literal pool or a function. The patched gen_asm now emits these as alignment padding (see below).
+- **Code reached only by a computed jump, a return address or a literal.** It is now decoded, with `local` labels:
+  - `UnusedArm_UDiv_L2510` `0x08002510`: unrolled steps entered by `add pc, pc, r3, lsl #2`.
+  - `Vec2_Length_impl_L5A64` `0x08015A64`: its ARM smull part, entered by `ldr r0, =; bx r0`.
+  - `Vec2_Length_impl_L5A84` `0x08015A84`: its Thumb tail, which the ARM part reaches by `ldr lr, =; bx lr`.
+  - `FixedMul16_L5B38` and `MulHigh32_L5B64`: Thumb return paths.
+  - The ARM tails `AdaptiveHuffman_InitTree_Arm_L56F0` and `AdaptiveHuffman_Rescale_Arm_L58D0`.
+  - `Particles_BuildOam_Thumb_L5C04` and `Particles_BuildOam_L5CB4`: comments changed to `local. arm.`.
+  - `SndArm_UpdateSong_LE37C` `0x080AE37C`: a generic continuation that cannot be reached. The event handlers jump to `0x080AE368` or `0x080AE39C` themselves.
+- **Wrong-mode decode fixed.** `SndArm_SongEvNoteOff_LE534` `0x080AE534` is inside ARM code.
+  - With locals decoded it would have been decoded as Thumb, and that ate `SndArm_SongEvControl`'s branches and literals (`0x080AE538`-`0x080AE97F`).
+  - A local now takes the mode of the function it sits in.
+- **gSndArmCodeSize** `0x080ADAFC` (EU `0x080AECB4`, JP `0x080AF134`, e3 `0x080A7718`).
+  - It is the u32 byte size of the ARM sound blob that follows it, from SndArm_StartChannel up to Snd_RequestSong: 0x1234 in retail, 0x1510 in the prototype.
+  - Snd_Init DMA-copies the blob to IWRAM `0x03002A20`.
+  - Snd_Init first compares the size with the constant. On a mismatch, retail runs the Thumb undefined instruction 0xEFFF at `0x080AEE46`, and the prototype calls Snd_Error.
+- **Empty states and stubs that are referenced but don't start with PUSH**, so gen_asm skipped them:
+  - Empty initial states: `EnguardeBarrel_StateNone` `0x08017EB4`, `Arich_StateNone` `0x08024194`, `Barbos_StateNone` `0x080256D8`, `Kaos_StateNone` `0x0802AC88`, `KRoolPlatform_StateNone` `0x0802E200`, `Kroctopus_StateNone` `0x0802FA68`, `WorldMapPartner_StateNone` `0x08089374`, `WorldMapKong_StateNone` `0x0808C4A8`.
+  - `Arich_StateLoopMarker` `0x08023BCC`: the script marker that Arich_RewindToMarker looks for.
+  - `Barbos_StateDone` `0x08025D68`.
+  - `DoorHandle_Destroy` `0x08065C70`.
+  - `KiddyPartner_StateOffstage` `0x080600AC`.
+  - `DixiePartner_StateSwapSwim` `0x08059770` and `KiddyPartner_StateSwapSwim` `0x0805D78C`:
+    - PlayerKong_CheckSwitchKongs sets these partner states for a swap while swimming; the lead goes to `Kiddy/Dixie_StateSwitchSwim`.
+    - They zero data +0x2C/+0x30/+0x34.
+    - EU/JP use `DixiePartner_StateSwap` there instead, and add `DixiePartner_StateSwapLand` for the land swap.
+  - `Sprite_GetFrame` `0x0800C2F4` (s16 +0x16) and `Sprite_GetAnimAlt` `0x0800C2FC` (+0x1D) are unreferenced getters.
+- **Unreferenced stubs** (unused code, all versions):
+  - `bx lr` stubs: `FreeIfHeapPtr_UnusedStub` `0x0800502C`, `BgPalette_UnusedStub` `0x0800807C`, `DixiePartner_UnusedStub` `0x0805A018`, `KiddyPartner_UnusedStub` `0x0805DFF8`, `Player_UnusedStub` `0x08064244`, `Frontend_UnusedStub` `0x080A3280`.
+  - Stubs that return 0: `ResCache_UnusedReturn0` `0x080144E0`, `ReturnBarrel_UnusedReturn0` `0x0801CC54`, `DkBarrel_UnusedReturn0` `0x080207F0`, `FuseFlame_UnusedReturn0` `0x0803368C`, `KongLetters_UnusedReturn0` `0x0806AB40`, `Dojo_UnusedReturn0` `0x080A8E50`, `Swanky_UnusedReturn0` `0x080A90C4`.
+  - `Room_UnusedReturn236` `0x08099AC8` returns 236.
+  - `Background_UnusedInitWrapper` `0x0800FEBC`.
+  - Wrappers that call the partners' StateJump: `DixiePartner_UnusedJumpStubA/B` `0x08059BD0`/`0x08059BE8` and `KiddyPartner_UnusedJumpStubA/B` `0x0805DB70`/`0x0805DB88`.
+  - `Craft_UnusedSetField84` `0x080950D4`: (craft, value), sets +0x84.
+
+#### EU/JP only
+
+- **`LineIntersect`** (EU `0x0803B994`, JP `0x0803C0E4`): unreferenced.
+  - Arguments: (x1, y1, x2, y2, x3, y3, x4, y4, *outX, *outY).
+  - Computes where two lines cross, using 8.8 slopes from three Divide calls.
+  - Vertical lines are handled separately. Parallel lines give (0, 0).
+  - It is not in US or the prototype.
+- **`BoxShape7_PointInRange`** (EU `0x080A571C`, JP `0x080A5B38`): unreferenced.
+  - Arguments: (x, y). Returns 1 if -40 <= x < room width + 40 and -80 <= y < room height + 80 (gBackground +0xC/+0x10).
+  - It is not in US or the prototype.
+- **`MusicPlayer_UnusedStubB/C/D/F`** (EU `0x08079194`-`0x080791A0`): EU/JP have one `bx lr` stub more than US.
+- **JP `TextCache_FreeAll`** `0x08002E64`: the same routine as EU.
+- **JP `TextBox_SkipPage`** really starts at `0x0800E658`.
+  - The current symbol at `0x0800E688` is the `bhi` of its loop. The symbol was moved.
+  - JP adds a 16-bit text path: if box flag 0x2000 is set, it skips halfwords until 0xFFFD/0xFFFE.
+- **JP libgcc names:**
+  - `0x080DFDA8` is `__eqdf2`, byte-identical to US `0x080DE758`.
+  - `0x080DFDF4`, currently a tentative `__eqdf2`, is `__nedf2`, byte-identical to US `0x080DE7A4`.
+
+#### Prototype (e3) only: unused content
+
+- **Link-cable library** (`0x08015B38`-`0x080173F7`, about 5.5 KB). Nothing references it, apart from `Link_VBlankUpdate`/`Link_ReleaseFrame`, which were already named.
+  - `Link_Create` allocates gLink with the magic 0xC0DEF00D. It also installs `Link_IrqDispatch_Arm` (an ARM interrupt dispatcher with nesting, which uses the handler table `0x03001230`), `Link_OnSerialIrq` and `Link_Checksum`.
+  - Sending and receiving:
+    - `Link_SendPacket` writes 16 bytes plus a checksum.
+    - `Link_ReceivePacket` reads a player's 0x14-byte slot and sets error bit 8 when the checksum is bad.
+    - `Link_AllAgree` and `Link_ExchangeStringA/B` exchange values and ID strings.
+  - Most of the names are [tentative]. Each comment says what was read.
+- **Unused link lobby screen** (`LinkMenu_*` `0x08016744`-`0x08017087`).
+  - It keeps its data at `0x03000208`.
+  - It loads 3 banks and creates 9 sprites plus a text frame.
+  - It exchanges an "XXXX" ID string (`0x080DDCD4`) and the players' keys.
+- **Unused team-select code** (`TeamSelect_*` `0x0807BB6C`-`0x0807BD4F`).
+  - Each player (count at gGameState+0x1F0, keys at `0x03000310`+2*i) moves a sprite left or right to choice -1/0/+1.
+  - Sprite i is drawn at x = 120 + 80 * choice, y = 68 + 25 * i.
+  - `TeamSelect_IsBalanced` is true when the choices sum to 0.
+- **Sound driver asserts.**
+  - The prototype's ARM sound code has assert traps: the undefined instruction 0xE7FFFFFF after a Snd_Error call. Examples: "adsr_acts table exceeded" in `SndArm_StepEnvelope` `0x080A7AAC`, and "midi delta time too big" in Wait24.
+  - Song event 4 (`SndArm_SongEvWait32Error` `0x080A7EF0`) is a "midi delta time of 4 bytes" error, where retail maps event 4 to NoteOn.
+  - Event 12 (`SndArm_SongEvTrap`) is a bare trap, where retail has SndArm_SongEvNop.
+  - `gSndTooManyNotesMsgs` `0x080A95B0`: 16 pointers to the per-channel "too many notes" messages. So a ROM word does point at some of gSndErrorStrings.
+  - `Snd_SeekToSection` traps (Thumb 0xEFFF) when a track has no marker for the section.
+- **More e3 names, matching US code:**
+  - Sound: `SndArm_EnvDecay`, `SndArm_SongEvNoteOn`, `SndArm_UpdateSong`, `SndArm_SongEvProgram`, `SndArm_SongEvEndTrack`, `SndArm_Update{Sfx,Music}Envelopes`.
+  - Destroy callbacks: `Arich_Destroy`, `KaosGlove_Destroy`, `KaosMissile_Destroy`, `BearCoin_Destroy`, `UnusedDkCoin_Destroy`.
+  - `ConveyorRope_Update`: empty in the prototype.
+  - States: `DixiePartner_StateHiddenInBarrel21`, `DixiePartner_StateOffstage`, `KiddyPartner_StateHiddenInBarrel21`, `DixiePartner_StateSwapSwim`/`KiddyPartner_StateSwapSwim`, `Barbos_StateDone`, `WorldMapKong_StateNone`.
+  - Others: `Grid_InsertBox`, `MapBoat_DisableWalls`, `Ripsaw_Halt`, `WorldMapPartner_IsOnCableCar`, `Room_IsBeforeFurthestLevel`, `Room_IsPastSavedCheckpoint`.
+- **Prototype-only unreferenced routines:**
+  - `Player_IsNotIdle`.
+  - `Player_SetField3EC`: sets the lead's and the partner's +0x3EC.
+  - `ReturnBarrel_UnusedStepUp/Down`.
+  - `FunkyRecordB_IsUnset/Set/Get`: a second per-challenge value at gGameState+0x1DC.
+- **libgloss pieces:** `_kill`, `_exit` (semihosting SWI 0xAB, reason 0x18 / 0x20026), `_getpid` (returns 1), `_unlink` (returns -1, [tentative]) and `_raise` (empty, [tentative]).
+- **`AGBAssert_Trap`** `0x080D7948`: its "stop" path is a Thumb 0xEFFF trap.
+
+### tools/gen_asm.py changes (decode only; all four builds still match)
+
+1. **SMULL/SMLAL are no longer rejected** as "smul"/"smla" v5TE forms. Without this fix, `Vec2_Length_impl`, `FixedMul16` and `MulHigh32` stopped decoding.
+2. **`local` symbols are decoding entries.** They stay plain labels.
+   - A local is ARM when its comment has " arm" in its first 12 characters.
+   - Otherwise it takes the mode of the function it sits in, unless its comment says Thumb.
+   - Locals are decoded last, so code that flow reaches keeps its own mode.
+3. **Thumb return addresses are followed.** A Thumb `bx` preceded by `mov lr, rA`, with rA set by `mov rA, pc; adds rA, #k` or by `ldr rA, =ret`, decodes the return address as Thumb.
+4. **ARM return addresses are followed.** An ARM `bx` preceded by `add lr, pc, #n` or `mov lr, pc` decodes the return address as ARM.
+5. **Literal jumps are followed.** `ldr rA, =target; bx rA`, in either mode, decodes the target: Thumb if odd, ARM if 4-aligned. An ARM `ldr pc, =target` decodes an ARM target.
+6. **ARM `add/sub pc, pc, #n` is followed** as a jump.
+7. **The jump-table back-scan is widened** from 24 to 34 bytes. This catches the `Partner_Follow` table at `0x080568A0`.
+8. **Assert traps are emitted and end the flow.**
+   - The ARM trap 0xE7FFFFFF is emitted as `.word 0xE7FFFFFF @ undefined instruction (assert trap)`.
+   - The Thumb trap 0xEFFF is emitted as `.hword 0xEFFF @ ...`. Capstone reads 0xEFFF as the first half of a 32-bit instruction.
+   - Examples: Snd_Init `0x080AEE46`, and the prototype's Snd_* asserts.
+9. **Thumb alignment padding is emitted.** A zero or nop (0x46C0) halfword at a 2 mod 4 address, after a Thumb `bx`/`b`/`pop {pc}`/`mov pc`, and before decoded code, a literal or a symbol, is emitted as `.hword 0x0000 @ alignment padding` (or `0x46C0`).
+   - It is counted as decoded.
+   - There are about 5,300 of these per version, about 10.7 KB. The `CallViaR*` veneers end in nop padding.
+
+
+### Still unknown
+
+- **Raw bytes left:** US 0, JP 0, EU 2, e3 2.
+  - EU `0x080F2C52` is the last halfword of the code area, 0xF663, after `Lfsr33Step_FromThumb_L2C42`.
+  - e3 `0x080A92EE` is a second, unreachable `b` right after the one at `PlaySfx+2`.
+- Many of the e3 link library names are guesses from the registers and fields they touch: `Link_Poll`, `Link_StartTransfer`, `Link_UpdatePlayerFlags`, `Link_ExchangeStringA/B`, and the `LinkMenu_*` step names. Nothing calls them, so they can't be run in the emulator.
+  - The 7 buffers that Link_Create allocates are not mapped field by field.
+  - `Link_IsIdle` and `Link_GetField68` are guesses.
+- `Player_SetField3EC` (e3): the meaning of +0x3EC is unknown.
+- FunkyRecordB (e3 +0x1DC): perhaps a second record per challenge, such as a time next to a score. No caller shows it.
+- Class 313 as the "glow strip" and classes 365/368 as map cloud and glow are based on their art only.
+- e3 `SndArm_UpdateSong` has no counterpart for the US unreachable continuation `SndArm_UpdateSong_LE37C`. Its handlers jump back through `0x080A80EC`/`0x080A8148`.

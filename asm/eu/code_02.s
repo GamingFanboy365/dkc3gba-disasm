@@ -64,7 +64,7 @@ _08020054:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2007A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start TntBarrel_StateThrown
 TntBarrel_StateThrown:
@@ -128,7 +128,7 @@ _080200DC:
 	adds r0, r4, #0
 	bl Actor_Destroy
 	b _0802013C
-	.incbin "baserom_eu.gba", 0x200FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080200FC:
 	.word 0xFFFFFDFF
 _08020100:
@@ -165,7 +165,7 @@ _0802013C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x20142, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start TntBarrel_StateDropped
 TntBarrel_StateDropped:
@@ -190,7 +190,7 @@ TntBarrel_StateDropped:
 	beq _08020174
 	ldr r0, _08020170 @ =0xFFFFFE80
 	b _08020178
-	.incbin "baserom_eu.gba", 0x2016E, 0x2
+	.hword 0x0000 @ alignment padding
 _08020170:
 	.word 0xFFFFFE80
 _08020174:
@@ -258,7 +258,7 @@ _080201DC:
 	cmp r0, r1
 	ble _0802020A
 	b _08020208
-	.incbin "baserom_eu.gba", 0x201F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080201F4:
 	.word 0xFFFFFF00
 _080201F8:
@@ -421,7 +421,7 @@ _08020348:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2034E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DkBarrel_Init
 DkBarrel_Init:
@@ -568,7 +568,7 @@ _08020458:
 	movs r1, #0
 	bl Actor_SetPlaneBack
 	b _08020498
-	.incbin "baserom_eu.gba", 0x2048A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802048C:
 	.word gGameState
 _08020490:
@@ -584,7 +584,7 @@ _080204A4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x204AA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DkBarrel_Update
 DkBarrel_Update:
@@ -656,7 +656,7 @@ _08020532:
 	adds r0, r4, #0
 	bl DkBarrel_Break
 	b _08020664
-	.incbin "baserom_eu.gba", 0x2053A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802053C:
 	.word gPlayerData
 _08020540:
@@ -755,7 +755,7 @@ _080205E4:
 	adds r0, r4, #0
 	bl Actor_ClampToPlaneMarker
 	b _08020614
-	.incbin "baserom_eu.gba", 0x205FE, 0x2
+	.hword 0x0000 @ alignment padding
 _08020600:
 	.word gPlayerData
 _08020604:
@@ -814,7 +814,7 @@ _08020664:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2066A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802066C:
 	.word gPlayerActor
 _08020670:
@@ -907,7 +907,7 @@ DkBarrel_UpdateCallSfx:
 	adds r0, #1
 	strh r0, [r4, #2]
 	b _08020798
-	.incbin "baserom_eu.gba", 0x20716, 0x2
+	.hword 0x0000 @ alignment padding
 _08020718:
 	.word gGameState
 _0802071C:
@@ -1202,7 +1202,7 @@ _08020A20:
 	b _080207F8
 _08020A28:
 	b _08020A6C
-	.incbin "baserom_eu.gba", 0x20A2A, 0x2
+	.hword 0x0000 @ alignment padding
 _08020A2C:
 	.word gPlayerData
 _08020A30:
@@ -1280,7 +1280,11 @@ _08020AB8:
 	.word gPlayerData
 _08020ABC:
 	.word 0xFFFFFDFF
-	.incbin "baserom_eu.gba", 0x20AC0, 0x4
+
+	thumb_func_start DkBarrel_UnusedReturn0
+DkBarrel_UnusedReturn0:
+	movs r0, #0
+	bx lr
 
 	thumb_func_start DkBarrel_StateIdle
 DkBarrel_StateIdle:
@@ -1340,7 +1344,7 @@ _08020B26:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x20B36, 0x2
+	.hword 0x0000 @ alignment padding
 _08020B38:
 	.word 0xFFFFFDFF
 
@@ -1456,7 +1460,7 @@ _08020BFA:
 	ldr r0, _08020C0C @ =0xFFFFFD00
 	str r0, [r5]
 	b _08020C22
-	.incbin "baserom_eu.gba", 0x20C0A, 0x2
+	.hword 0x0000 @ alignment padding
 _08020C0C:
 	.word 0xFFFFFD00
 _08020C10:
@@ -1526,7 +1530,7 @@ _08020C8A:
 	adds r0, r4, #0
 	bl Actor_Destroy
 	b _08020CE2
-	.incbin "baserom_eu.gba", 0x20C92, 0x2
+	.hword 0x0000 @ alignment padding
 _08020C94:
 	.word gCamera
 _08020C98:
@@ -1650,7 +1654,7 @@ _08020D7A:
 	adds r0, r4, #0
 	bl Actor_Destroy
 	b _08020DD4
-	.incbin "baserom_eu.gba", 0x20D82, 0x2
+	.hword 0x0000 @ alignment padding
 _08020D84:
 	.word 0xFFFFFDFF
 _08020D88:
@@ -1667,7 +1671,7 @@ _08020D8C:
 	cmp r0, r1
 	ble _08020DBA
 	b _08020DB8
-	.incbin "baserom_eu.gba", 0x20DA2, 0x2
+	.hword 0x0000 @ alignment padding
 _08020DA4:
 	.word 0xFFFFFF00
 _08020DA8:
@@ -1698,7 +1702,7 @@ _08020DD4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x20DDA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DkBarrel_ReleasePartner
 DkBarrel_ReleasePartner:
@@ -1728,7 +1732,7 @@ _08020E02:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x20E16, 0x2
+	.hword 0x0000 @ alignment padding
 _08020E18:
 	.word 0xFFFFFDFF
 _08020E1C:
@@ -1853,7 +1857,7 @@ _08020F08:
 	adds r0, r7, #0
 	bl Actor_Destroy
 	b _08020F40
-	.incbin "baserom_eu.gba", 0x20F1E, 0x2
+	.hword 0x0000 @ alignment padding
 _08020F20:
 	.word gBackground
 _08020F24:
@@ -1873,7 +1877,7 @@ _08020F40:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x20F46, 0x2
+	.hword 0x0000 @ alignment padding
 _08020F48:
 	.word gGameState
 
@@ -1978,7 +1982,7 @@ _0802100A:
 	adds r0, r4, #0
 	bl Actor_Destroy
 	b _0802101E
-	.incbin "baserom_eu.gba", 0x21012, 0x2
+	.hword 0x0000 @ alignment padding
 _08021014:
 	.word 0xFFFFFDFF
 _08021018:
@@ -2003,7 +2007,7 @@ AnimalBuddy_GetHudIconAnim:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x2103A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802103C:
 	.word 0x08021040
 	.word _08021054
@@ -2052,7 +2056,7 @@ DkBarrel_CanRestorePartner:
 	bne _0802109C
 	movs r0, #1
 	b _0802109E
-	.incbin "baserom_eu.gba", 0x21096, 0x2
+	.hword 0x0000 @ alignment padding
 _08021098:
 	.word gGameState
 _0802109C:
@@ -2060,7 +2064,7 @@ _0802109C:
 _0802109E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x210A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barrel_AnimateRoll
 Barrel_AnimateRoll:
@@ -2096,7 +2100,7 @@ _080210E0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x210E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080210E8:
 	.word gPlayerData
 _080210EC:
@@ -2114,7 +2118,7 @@ Actor_SavePlacementPosition:
 	bl Placement_SetPosition
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x21106, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barrel_InitHeldHitbox
 Barrel_InitHeldHitbox:
@@ -2143,7 +2147,7 @@ _08021128:
 _08021136:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2113A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barrel_UpdateThrownVelX
 Barrel_UpdateThrownVelX:
@@ -2170,7 +2174,7 @@ _0802114E:
 	ble _08021186
 	str r1, [r2]
 	b _08021186
-	.incbin "baserom_eu.gba", 0x2116A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802116C:
 	.word 0xFFFFFD00
 _08021170:
@@ -2188,7 +2192,7 @@ _08021170:
 _08021186:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2118A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802118C:
 	.word 0x000002FF
 
@@ -2216,7 +2220,7 @@ _080211AE:
 _080211B2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x211B6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barrel_SetStateThrown
 Barrel_SetStateThrown:
@@ -2326,7 +2330,7 @@ _08021266:
 	lsls r3, r3, #1
 	ldr r4, _08021278 @ =0xFFFFF9C0
 	b _08021282
-	.incbin "baserom_eu.gba", 0x2126E, 0x2
+	.hword 0x0000 @ alignment padding
 _08021270:
 	.word gPlayerData
 _08021274:
@@ -2346,7 +2350,7 @@ _08021282:
 	rsbs r0, r3, #0
 	str r0, [r2]
 	b _0802129A
-	.incbin "baserom_eu.gba", 0x21292, 0x2
+	.hword 0x0000 @ alignment padding
 _08021294:
 	.word 0xFFFFF800
 _08021298:
@@ -2378,7 +2382,7 @@ _080212B8:
 	movs r3, #0xc0
 	rsbs r3, r3, #0
 	b _080212D6
-	.incbin "baserom_eu.gba", 0x212CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080212CC:
 	.word gGameState
 _080212D0:
@@ -2394,7 +2398,7 @@ _080212D6:
 	rsbs r0, r4, #0
 	str r0, [r2]
 	b _080212EE
-	.incbin "baserom_eu.gba", 0x212E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080212E8:
 	.word 0xFFFFFD00
 _080212EC:
@@ -2407,7 +2411,7 @@ _080212F2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x212FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Actor_IsNearGround
 Actor_IsNearGround:
@@ -2475,7 +2479,7 @@ _08021368:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2136E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DkBarrel_Spawn
 DkBarrel_Spawn:
@@ -2493,7 +2497,7 @@ DkBarrel_Spawn:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x2138E, 0x2
+	.hword 0x0000 @ alignment padding
 _08021390:
 	.word DkBarrel_StateSpawnFall+1
 
@@ -2558,7 +2562,7 @@ Barrel20_Spawn:
 	str r1, [r0, #0x5c]
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x21406, 0x2
+	.hword 0x0000 @ alignment padding
 _08021408:
 	.word Barrel20_StateIdle+1
 
@@ -2574,7 +2578,7 @@ SteelBarrel_Spawn:
 	str r1, [r0, #0x5c]
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x21422, 0x2
+	.hword 0x0000 @ alignment padding
 _08021424:
 	.word SteelBarrel_StateIdle+1
 
@@ -2620,7 +2624,7 @@ SteelBarrel_ThrowLeft:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x21476, 0x2
+	.hword 0x0000 @ alignment padding
 _08021478:
 	.word SteelBarrel_StateThrown+1
 
@@ -2636,7 +2640,7 @@ TntBarrel_Spawn:
 	str r1, [r0, #0x5c]
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x21492, 0x2
+	.hword 0x0000 @ alignment padding
 _08021494:
 	.word TntBarrel_StateIdle+1
 
@@ -2702,7 +2706,7 @@ Barrel_StartBlinkOut:
 	movs r1, #0
 	str r1, [r0, #0x6c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2150A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802150C:
 	.word Barrel_StateBlinkOut+1
 
@@ -2781,12 +2785,12 @@ BazukaUp_Update:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x215A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BazukaUp_Destroy
 BazukaUp_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x215A6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazuka_Init
 Bazuka_Init:
@@ -2829,7 +2833,7 @@ Bazuka_Init:
 	ldr r0, _08021604 @ =0x08021C01
 	str r0, [r6, #0x5c]
 	b _08021664
-	.incbin "baserom_eu.gba", 0x215FE, 0x2
+	.hword 0x0000 @ alignment padding
 _08021600:
 	.word gTerrain
 _08021604:
@@ -2878,7 +2882,7 @@ _08021664:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2166A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802166C:
 	.word Bazuka_StateFire+1
 
@@ -2912,7 +2916,7 @@ Bazuka_Update:
 	thumb_func_start Bazuka_Destroy
 Bazuka_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x216AA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazuka_CheckHit
 Bazuka_CheckHit:
@@ -2932,7 +2936,7 @@ _080216C0:
 	str r0, [r1]
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x216CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080216CC:
 	.word Bazuka_StateDefeated+1
 
@@ -3115,7 +3119,7 @@ _08021814:
 	cmp r0, #0
 	beq _08021832
 	b _08021860
-	.incbin "baserom_eu.gba", 0x21822, 0x2
+	.hword 0x0000 @ alignment padding
 _08021824:
 	.word 0xFFFFFC00
 _08021828:
@@ -3154,7 +3158,7 @@ _08021860:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2186E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazuka_FireForward
 Bazuka_FireForward:
@@ -3179,7 +3183,7 @@ Bazuka_FireForward:
 	ldr r0, [r4]
 	ldr r1, _080218A0 @ =0xFFFFE800
 	b _080218AA
-	.incbin "baserom_eu.gba", 0x2189E, 0x2
+	.hword 0x0000 @ alignment padding
 _080218A0:
 	.word 0xFFFFE800
 _080218A4:
@@ -3209,7 +3213,7 @@ _080218C8:
 	cmp r0, #0
 	beq _080218E2
 	b _08021910
-	.incbin "baserom_eu.gba", 0x218D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080218D8:
 	.word 0xFFFFEC00
 _080218DC:
@@ -3246,7 +3250,7 @@ _08021910:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2191E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BazukaUp_StateWait
 BazukaUp_StateWait:
@@ -3288,7 +3292,7 @@ _08021950:
 	ldr r0, _08021970 @ =0x08021981
 	str r0, [r4, #0x5c]
 	b _08021978
-	.incbin "baserom_eu.gba", 0x2196A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802196C:
 	.word 0x0870A74C
 _08021970:
@@ -3300,7 +3304,7 @@ _08021978:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2197E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BazukaUp_StateFire
 BazukaUp_StateFire:
@@ -3360,7 +3364,7 @@ Bazuka_StateReturn:
 	adds r0, r4, #0
 	bl Motion_SetTargetVelX
 	b _080219FE
-	.incbin "baserom_eu.gba", 0x219EE, 0x2
+	.hword 0x0000 @ alignment padding
 _080219F0:
 	.word 0xFFFFFF00
 _080219F4:
@@ -3469,7 +3473,7 @@ _08021AA2:
 	ldr r0, _08021AC4 @ =0x08021B39
 	str r0, [r4, #0x5c]
 	b _08021ACC
-	.incbin "baserom_eu.gba", 0x21ABE, 0x2
+	.hword 0x0000 @ alignment padding
 _08021AC0:
 	.word 0x0870A760
 _08021AC4:
@@ -3481,7 +3485,7 @@ _08021ACC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x21AD2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazuka_StateWaitUp
 Bazuka_StateWaitUp:
@@ -3525,7 +3529,7 @@ _08021B06:
 	ldr r0, _08021B28 @ =0x08021C01
 	str r0, [r4, #0x5c]
 	b _08021B30
-	.incbin "baserom_eu.gba", 0x21B22, 0x2
+	.hword 0x0000 @ alignment padding
 _08021B24:
 	.word 0x0870A74C
 _08021B28:
@@ -3537,7 +3541,7 @@ _08021B30:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x21B36, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazuka_StateFire
 Bazuka_StateFire:
@@ -3626,7 +3630,7 @@ _08021BEC:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x21BF2, 0x2
+	.hword 0x0000 @ alignment padding
 _08021BF4:
 	.word 0xFFFFFE80
 _08021BF8:
@@ -3741,7 +3745,7 @@ _08021CD8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x21CDE, 0x2
+	.hword 0x0000 @ alignment padding
 _08021CE0:
 	.word 0xFFFFFD00
 _08021CE4:
@@ -3924,7 +3928,7 @@ BazukaBarrel_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x21E76, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BazukaBarrel_Update
 BazukaBarrel_Update:
@@ -3960,12 +3964,12 @@ _08021E98:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x21EC2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BazukaBarrel_Destroy
 BazukaBarrel_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x21EC6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazuka_SpawnTnt
 Bazuka_SpawnTnt:
@@ -4060,7 +4064,7 @@ _08021F5C:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x21F72, 0x2
+	.hword 0x0000 @ alignment padding
 _08021F74:
 	.word 0x08021F78
 	.word _08021FE2
@@ -4221,7 +4225,7 @@ _080220E8:
 	thumb_func_start BazukaTnt_Destroy
 BazukaTnt_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x220EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazuka_SpawnKeg
 Bazuka_SpawnKeg:
@@ -4376,7 +4380,7 @@ _08022224:
 	ble _08022248
 	ldr r0, _08022244 @ =0x08022411
 	b _0802225C
-	.incbin "baserom_eu.gba", 0x2223E, 0x2
+	.hword 0x0000 @ alignment padding
 _08022240:
 	.word gPlayerActor
 _08022244:
@@ -4469,7 +4473,7 @@ _080222EC:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x222FE, 0x2
+	.hword 0x0000 @ alignment padding
 _08022300:
 	.word gBackground
 _08022304:
@@ -4511,14 +4515,14 @@ _08022350:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22356, 0x2
+	.hword 0x0000 @ alignment padding
 _08022358:
 	.word gBackground
 
 	thumb_func_start BazukaKeg_Destroy
 BazukaKeg_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2235E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BazukaKeg_StateRoll
 BazukaKeg_StateRoll:
@@ -4591,7 +4595,7 @@ _080223B0:
 	adds r0, r5, #0
 	bl Actor_Destroy
 	b _08022404
-	.incbin "baserom_eu.gba", 0x223F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080223F8:
 	.word BazukaKeg_KnockRight+1
 _080223FC:
@@ -4603,7 +4607,7 @@ _08022404:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2240A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802240C:
 	.word BazukaKeg_KnockLeft+1
 
@@ -4860,7 +4864,7 @@ _080225DC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x225F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080225F4:
 	.word BazzaSpawner_StateFirstDelay+1
 
@@ -4870,12 +4874,12 @@ BazzaSpawner_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22602, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BazzaSpawner_Destroy
 BazzaSpawner_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x22606, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BazzaSpawner_SpawnFish
 BazzaSpawner_SpawnFish:
@@ -4941,7 +4945,7 @@ _08022672:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22686, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazza_Init
 Bazza_Init:
@@ -4977,7 +4981,7 @@ Bazza_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x226D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080226D4:
 	.word Bazza_StateSwim+1
 
@@ -5008,12 +5012,12 @@ _08022708:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2270E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazza_Destroy
 Bazza_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x22712, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazza_CheckHit
 Bazza_CheckHit:
@@ -5028,7 +5032,7 @@ Bazza_CheckHit:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x2272A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802272C:
 	.word 0x08022730
 	.word _08022790
@@ -5096,7 +5100,7 @@ _080227C6:
 	ldr r0, _080227D4 @ =0x08022821
 	str r0, [r2, #0x5c]
 	b _080227DC
-	.incbin "baserom_eu.gba", 0x227D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080227D4:
 	.word BazzaSpawner_StateSpawn+1
 _080227D8:
@@ -5135,7 +5139,7 @@ _08022806:
 	ldr r0, _08022814 @ =0x08022821
 	str r0, [r2, #0x5c]
 	b _0802281C
-	.incbin "baserom_eu.gba", 0x22812, 0x2
+	.hword 0x0000 @ alignment padding
 _08022814:
 	.word BazzaSpawner_StateSpawn+1
 _08022818:
@@ -5235,7 +5239,7 @@ _080228C4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x228CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bazza_StateSwim
 Bazza_StateSwim:
@@ -5274,7 +5278,7 @@ _080228E2:
 	adds r0, r4, #0
 	bl Actor_Destroy
 	b _0802292E
-	.incbin "baserom_eu.gba", 0x22916, 0x2
+	.hword 0x0000 @ alignment padding
 _08022918:
 	.word 0x0870A774
 _0802291C:
@@ -5344,7 +5348,7 @@ _080229A0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x229A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080229A8:
 	.word 0xFFFFFD00
 _080229AC:
@@ -5400,7 +5404,7 @@ UnusedCritter_InitA:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22A0E, 0x2
+	.hword 0x0000 @ alignment padding
 _08022A10:
 	.word UnusedCritter_StateWalkA+1
 
@@ -5414,7 +5418,7 @@ UnusedCritter_InitB:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22A26, 0x2
+	.hword 0x0000 @ alignment padding
 _08022A28:
 	.word UnusedCritter_StateWalkB+1
 
@@ -5428,7 +5432,7 @@ UnusedCritter_InitC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22A3E, 0x2
+	.hword 0x0000 @ alignment padding
 _08022A40:
 	.word UnusedCritter_StateWalkC+1
 
@@ -5442,7 +5446,7 @@ UnusedCritter_InitD:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22A56, 0x2
+	.hword 0x0000 @ alignment padding
 _08022A58:
 	.word UnusedCritter_StateWalkD+1
 
@@ -5456,7 +5460,7 @@ UnusedCritter_InitE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22A6E, 0x2
+	.hword 0x0000 @ alignment padding
 _08022A70:
 	.word UnusedCritter_StateWalkE+1
 
@@ -5473,12 +5477,12 @@ UnusedCritter_Update:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22A8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedCritter_Destroy
 UnusedCritter_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x22A92, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedCritter_StateWalkD
 UnusedCritter_StateWalkD:
@@ -5537,7 +5541,7 @@ _08022B00:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22B06, 0x2
+	.hword 0x0000 @ alignment padding
 _08022B08:
 	.word 0x0870A7BC
 
@@ -5657,7 +5661,7 @@ _08022BE8:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22BEE, 0x2
+	.hword 0x0000 @ alignment padding
 _08022BF0:
 	.word 0x0870A7A4
 _08022BF4:
@@ -5718,7 +5722,7 @@ _08022C60:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22C66, 0x2
+	.hword 0x0000 @ alignment padding
 _08022C68:
 	.word 0x0870A7D0
 _08022C6C:
@@ -5933,7 +5937,7 @@ _08022E08:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22E0E, 0x2
+	.hword 0x0000 @ alignment padding
 _08022E10:
 	.word 0x0870A818
 _08022E14:
@@ -5977,7 +5981,7 @@ _08022E44:
 	str r0, [r5, #0x10]
 	str r1, [r4]
 	b _08022E78
-	.incbin "baserom_eu.gba", 0x22E5E, 0x2
+	.hword 0x0000 @ alignment padding
 _08022E60:
 	.word 0x0870A7DC
 _08022E64:
@@ -6046,7 +6050,7 @@ _08022EC8:
 	str r0, [r5, #0x10]
 	str r1, [r4]
 	b _08022EFC
-	.incbin "baserom_eu.gba", 0x22EE2, 0x2
+	.hword 0x0000 @ alignment padding
 _08022EE4:
 	.word 0x0870A7FC
 _08022EE8:
@@ -6115,7 +6119,7 @@ _08022F4C:
 	str r0, [r5, #0x10]
 	str r1, [r4]
 	b _08022F80
-	.incbin "baserom_eu.gba", 0x22F66, 0x2
+	.hword 0x0000 @ alignment padding
 _08022F68:
 	.word 0x0870A838
 _08022F6C:
@@ -6171,7 +6175,7 @@ _08022FC6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22FD2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedPatroller_InitA
 UnusedPatroller_InitA:
@@ -6183,7 +6187,7 @@ UnusedPatroller_InitA:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22FE6, 0x2
+	.hword 0x0000 @ alignment padding
 _08022FE8:
 	.word UnusedPatroller_StateA+1
 
@@ -6197,7 +6201,7 @@ UnusedPatroller_InitB:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x22FFE, 0x2
+	.hword 0x0000 @ alignment padding
 _08023000:
 	.word UnusedPatroller_StateB+1
 
@@ -6207,12 +6211,12 @@ UnusedPatroller_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2300E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedPatroller_Destroy
 UnusedPatroller_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x23012, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedPatroller_StateA
 UnusedPatroller_StateA:
@@ -6240,7 +6244,7 @@ _0802302A:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23046, 0x2
+	.hword 0x0000 @ alignment padding
 _08023048:
 	.word 0x0870A860
 
@@ -6270,7 +6274,7 @@ _08023062:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2307E, 0x2
+	.hword 0x0000 @ alignment padding
 _08023080:
 	.word 0x0870A84C
 
@@ -6320,12 +6324,12 @@ UnusedPathCritter_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x230DE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedPathCritter_Destroy
 UnusedPathCritter_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x230E2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedPathCritter_StateFollow
 UnusedPathCritter_StateFollow:
@@ -6345,7 +6349,7 @@ UnusedPathCritter_StateFollow:
 	beq _0802310C
 	ldr r0, _08023108 @ =0x080231A1
 	b _08023148
-	.incbin "baserom_eu.gba", 0x23106, 0x2
+	.hword 0x0000 @ alignment padding
 _08023108:
 	.word UnusedPathCritter_StateDrift+1
 _0802310C:
@@ -6488,7 +6492,7 @@ _08023202:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23212, 0x2
+	.hword 0x0000 @ alignment padding
 _08023214:
 	.word AmbientFish_StateSwim+1
 
@@ -6505,7 +6509,7 @@ AmbientFish_Init:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23232, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start AmbientFish_Update
 AmbientFish_Update:
@@ -6536,7 +6540,7 @@ _0802325E:
 	thumb_func_start AmbientFish_Destroy
 AmbientFish_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x23266, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start AmbientFish_StateSwim
 AmbientFish_StateSwim:
@@ -6616,19 +6620,19 @@ _080232EC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x232FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080232FC:
 	.word gSpriteDefaultOrder
 
 	thumb_func_start UnusedHiddenActor_Update
 UnusedHiddenActor_Update:
 	bx lr
-	.incbin "baserom_eu.gba", 0x23302, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedHiddenActor_Destroy
 UnusedHiddenActor_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x23306, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ActorList_FindNone
 ActorList_FindNone:
@@ -6645,7 +6649,7 @@ _08023318:
 	movs r0, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x2331E, 0x2
+	.hword 0x0000 @ alignment padding
 _08023320:
 	.word gActorList
 
@@ -6741,7 +6745,7 @@ BootyBird125_Init:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x233CE, 0x2
+	.hword 0x0000 @ alignment padding
 _080233D0:
 	.word BootyBird_StateHover+1
 
@@ -6781,7 +6785,7 @@ BootyBird_Update:
 	thumb_func_start BootyBird_Destroy
 BootyBird_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x23416, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BootyBird_CheckHit
 BootyBird_CheckHit:
@@ -6796,7 +6800,7 @@ BootyBird_CheckHit:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x2342E, 0x2
+	.hword 0x0000 @ alignment padding
 _08023430:
 	.word 0x08023434
 	.word _080234B0
@@ -6890,7 +6894,7 @@ _08023500:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x2350A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802350C:
 	.word 0x08023510
 	.word _08023600
@@ -7001,7 +7005,7 @@ _08023600:
 	add sp, #4
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23606, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BootyBird_StatePatrol
 BootyBird_StatePatrol:
@@ -7147,7 +7151,7 @@ _080236FC:
 	str r0, [r5, #0x10]
 	str r1, [r4]
 	b _08023744
-	.incbin "baserom_eu.gba", 0x23716, 0x2
+	.hword 0x0000 @ alignment padding
 _08023718:
 	.word 0x0870A8AC
 _0802371C:
@@ -7186,7 +7190,7 @@ _08023744:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23762, 0x2
+	.hword 0x0000 @ alignment padding
 _08023764:
 	.word BootyBird_StatePatrol+1
 
@@ -7231,7 +7235,7 @@ BootyBird_StateHit:
 	ldr r1, _080237C4 @ =0xFFFFFE00
 	bl Motion_SetVelX
 	b _080237D4
-	.incbin "baserom_eu.gba", 0x237C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080237C4:
 	.word 0xFFFFFE00
 _080237C8:
@@ -7273,7 +7277,7 @@ _08023814:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2381A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802381C:
 	.word 0x0870A8A0
 _08023820:
@@ -7712,7 +7716,7 @@ _08023BB4:
 _08023BB8:
 	.word 0x0870A8CC
 _08023BBC:
-	.word 0x080244C5
+	.word Arich_StateNone+1
 
 	thumb_func_start Arich_Update
 Arich_Update:
@@ -7779,7 +7783,7 @@ _08023C30:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23C46, 0x2
+	.hword 0x0000 @ alignment padding
 _08023C48:
 	.word gFrameCount
 _08023C4C:
@@ -7824,7 +7828,7 @@ Arich_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23CA6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_UpdateSilkThread
 Arich_UpdateSilkThread:
@@ -7888,7 +7892,7 @@ _08023D14:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23D1A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_DeleteSilkThread
 Arich_DeleteSilkThread:
@@ -7916,7 +7920,7 @@ _08023D44:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23D4A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_CheckHits
 Arich_CheckHits:
@@ -7974,7 +7978,7 @@ _08023D9A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23DBA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_FindAndStartScript
 Arich_FindAndStartScript:
@@ -8025,7 +8029,7 @@ Arich_SpawnStartBarrel:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x23E1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08023E1C:
 	.word 0x0870A8BC
 
@@ -8053,7 +8057,7 @@ Arich_RespawnBarrel:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x23E52, 0x2
+	.hword 0x0000 @ alignment padding
 _08023E54:
 	.word gTerrain
 
@@ -8151,7 +8155,11 @@ _08023EF6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x23EFC, 0x4
+
+	thumb_func_start Arich_StateLoopMarker
+Arich_StateLoopMarker:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_StartScript
 Arich_StartScript:
@@ -8181,7 +8189,7 @@ Arich_RunScriptStep:
 	ldr r1, [r1]
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x23F32, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_NextScriptStep
 Arich_NextScriptStep:
@@ -8192,7 +8200,7 @@ Arich_NextScriptStep:
 	adds r1, #4
 	str r1, [r0]
 	bx lr
-	.incbin "baserom_eu.gba", 0x23F42, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_RewindToMarker
 Arich_RewindToMarker:
@@ -8225,7 +8233,7 @@ _08023F66:
 	pop {r0}
 	bx r0
 _08023F78:
-	.word 0x08023EFD
+	.word Arich_StateLoopMarker+1
 
 	thumb_func_start Arich_SkipToNextMarker
 Arich_SkipToNextMarker:
@@ -8258,9 +8266,9 @@ _08023FA0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23FB2, 0x2
+	.hword 0x0000 @ alignment padding
 _08023FB4:
-	.word 0x08023EFD
+	.word Arich_StateLoopMarker+1
 
 	thumb_func_start Arich_AimEyesAtPlayer
 Arich_AimEyesAtPlayer:
@@ -8296,7 +8304,7 @@ Arich_AimEyesAtPlayer:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x23FFA, 0x2
+	.hword 0x0000 @ alignment padding
 _08023FFC:
 	.word gPlayerActor
 
@@ -8439,7 +8447,7 @@ _08024122:
 	adds r0, r5, #0
 	bl Arich_AimEyesAtPlayer
 	b _08024480
-	.incbin "baserom_eu.gba", 0x2412A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802412C:
 	.word 0x0870A8E8
 _08024130:
@@ -8488,7 +8496,7 @@ _08024180:
 	adds r1, r5, r0
 	movs r0, #4
 	b _08024356
-	.incbin "baserom_eu.gba", 0x2418A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802418C:
 	.word 0x0870A90C
 _08024190:
@@ -8531,7 +8539,7 @@ _080241D4:
 	adds r1, r5, r2
 	movs r0, #5
 	b _08024356
-	.incbin "baserom_eu.gba", 0x241DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080241E0:
 	.word 0x0870A90C
 _080241E4:
@@ -8633,7 +8641,7 @@ _0802428E:
 	ldr r0, [r0, #0x30]
 	ldr r1, _080242A8 @ =0x0870A918
 	b _08024340
-	.incbin "baserom_eu.gba", 0x242A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080242A8:
 	.word 0x0870A918
 _080242AC:
@@ -8676,7 +8684,7 @@ _080242F0:
 	adds r1, r5, r2
 	movs r0, #7
 	b _08024356
-	.incbin "baserom_eu.gba", 0x242FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080242FC:
 	.word 0x0870A90C
 _08024300:
@@ -8739,7 +8747,7 @@ _08024356:
 	ands r0, r2
 	str r0, [r1, #0x28]
 	b _08024480
-	.incbin "baserom_eu.gba", 0x24372, 0x2
+	.hword 0x0000 @ alignment padding
 _08024374:
 	.word 0x0870A924
 _08024378:
@@ -8801,7 +8809,7 @@ _08024388:
 	movs r0, #0
 	str r0, [r1]
 	b _08024480
-	.incbin "baserom_eu.gba", 0x243F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080243F8:
 	.word 0x0870A90C
 _080243FC:
@@ -8900,7 +8908,11 @@ _080244BC:
 	.word 0x0870A95C
 _080244C0:
 	.word 0x0870A900
-	.incbin "baserom_eu.gba", 0x244C4, 0x4
+
+	thumb_func_start Arich_StateNone
+Arich_StateNone:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_UpdateBounce
 Arich_UpdateBounce:
@@ -8955,7 +8967,7 @@ Arich_UpdateBounce:
 	adds r0, r5, #0
 	bl Motion_SetVelX
 	b _0802455A
-	.incbin "baserom_eu.gba", 0x2453A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802453C:
 	.word 0x0000AFFF
 _08024540:
@@ -9128,7 +9140,7 @@ _0802468C:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x24692, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_OpBounce4B
 Arich_OpBounce4B:
@@ -9181,7 +9193,7 @@ _080246F8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x246FE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_OpLeapToCenter
 Arich_OpLeapToCenter:
@@ -9203,7 +9215,7 @@ Arich_OpLeapToCenter:
 	movs r1, #0x10
 	bl Motion_SetVelX
 	b _0802473A
-	.incbin "baserom_eu.gba", 0x24726, 0x2
+	.hword 0x0000 @ alignment padding
 _08024728:
 	.word 0x000077FF
 _0802472C:
@@ -9293,7 +9305,7 @@ Arich_StateFlyToCenter:
 	adds r0, r5, #0
 	bl Motion_SetTargetVelX
 	b _080247F2
-	.incbin "baserom_eu.gba", 0x247E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080247E4:
 	.word 0xFFFFFE00
 _080247E8:
@@ -9313,7 +9325,7 @@ _080247F2:
 	ldr r1, _0802480C @ =0xFFFFFE00
 	bl Motion_SetTargetVelY
 	b _0802481C
-	.incbin "baserom_eu.gba", 0x2480A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802480C:
 	.word 0xFFFFFE00
 _08024810:
@@ -9389,7 +9401,7 @@ _080248A4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x248AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080248AC:
 	.word 0x00000222
 
@@ -9419,7 +9431,7 @@ _080248CA:
 	str r0, [r4, #0x5c]
 	movs r0, #0
 	b _080248FE
-	.incbin "baserom_eu.gba", 0x248E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080248E4:
 	.word Arich_StateCounterRider+1
 _080248E8:
@@ -9508,7 +9520,7 @@ _0802497E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x24986, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_OpSpitSlightRight
 Arich_OpSpitSlightRight:
@@ -9542,7 +9554,7 @@ _080249BE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x249C6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_OpSpitFarLeft
 Arich_OpSpitFarLeft:
@@ -9576,7 +9588,7 @@ _080249FE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x24A06, 0x2
+	.hword 0x0000 @ alignment padding
 _08024A08:
 	.word 0xFFFFFE00
 
@@ -9646,7 +9658,7 @@ _08024A84:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x24A8A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_OpWait120
 Arich_OpWait120:
@@ -9755,7 +9767,7 @@ _08024B64:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x24B6A, 0x2
+	.hword 0x0000 @ alignment padding
 _08024B6C:
 	.word 0xFFFFFD00
 
@@ -9787,7 +9799,7 @@ Arich_StateFlyToLeft:
 	adds r0, r5, #0
 	bl Motion_SetTargetVelX
 	b _08024BBA
-	.incbin "baserom_eu.gba", 0x24BAA, 0x2
+	.hword 0x0000 @ alignment padding
 _08024BAC:
 	.word 0xFFFFFE00
 _08024BB0:
@@ -9807,7 +9819,7 @@ _08024BBA:
 	ldr r1, _08024BD4 @ =0xFFFFFE00
 	bl Motion_SetTargetVelY
 	b _08024BE4
-	.incbin "baserom_eu.gba", 0x24BD2, 0x2
+	.hword 0x0000 @ alignment padding
 _08024BD4:
 	.word 0xFFFFFE00
 _08024BD8:
@@ -10058,7 +10070,7 @@ _08024D76:
 	str r4, [sp, #4]
 	bl Arich_SpawnShot
 	b _08024DE4
-	.incbin "baserom_eu.gba", 0x24DBA, 0x2
+	.hword 0x0000 @ alignment padding
 _08024DBC:
 	.word 0xFFFFFE00
 _08024DC0:
@@ -10134,7 +10146,7 @@ _08024E40:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x24E46, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_OpDefeatLeap
 Arich_OpDefeatLeap:
@@ -10345,7 +10357,7 @@ _08025000:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25006, 0x2
+	.hword 0x0000 @ alignment padding
 _08025008:
 	.word Arich_StateDone+1
 
@@ -10355,7 +10367,7 @@ Arich_StateDone:
 	bl Arich_UpdatePose
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25016, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Arich_SpawnShot
 Arich_SpawnShot:
@@ -10401,7 +10413,7 @@ _08025066:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x25072, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ArichShot_Init
 ArichShot_Init:
@@ -10468,7 +10480,7 @@ ArichShot_Update:
 	thumb_func_start ArichShot_Destroy
 ArichShot_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x250FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ArichShot_CheckHit
 ArichShot_CheckHit:
@@ -10489,7 +10501,7 @@ _08025114:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2511E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ArichShot_StateFly
 ArichShot_StateFly:
@@ -10533,7 +10545,7 @@ _08025168:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2516E, 0x2
+	.hword 0x0000 @ alignment padding
 _08025170:
 	.word ArichShot_BounceLeftWall+1
 _08025174:
@@ -10577,7 +10589,7 @@ ArichShot_BounceLeftWall:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x251C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080251C4:
 	.word ArichShot_StateFly+1
 
@@ -10600,7 +10612,7 @@ ArichShot_BounceRightWall:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x251EE, 0x2
+	.hword 0x0000 @ alignment padding
 _080251F0:
 	.word ArichShot_StateFly+1
 
@@ -10623,7 +10635,7 @@ ArichShot_BounceFloor:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2521A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802521C:
 	.word ArichShot_StateFly+1
 
@@ -10684,7 +10696,7 @@ _08025278:
 	str r0, [sp]
 	adds r0, r4, #0
 	b _080252A4
-	.incbin "baserom_eu.gba", 0x25292, 0x2
+	.hword 0x0000 @ alignment padding
 _08025294:
 	.word 0xFFFFFE00
 _08025298:
@@ -10714,7 +10726,7 @@ _080252A8:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x252CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080252CC:
 	.word 0xFFFFFE00
 
@@ -10944,7 +10956,7 @@ _080253AE:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x254B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080254B4:
 	.word 0x0000010D
 _080254B8:
@@ -10956,7 +10968,7 @@ _080254C0:
 _080254C4:
 	.word 0x00000111
 _080254C8:
-	.word 0x08025A15
+	.word Barbos_StateNone+1
 
 	thumb_func_start Barbos_CheckEnguardeHits
 Barbos_CheckEnguardeHits:
@@ -11092,7 +11104,7 @@ _080255CC:
 _080255D0:
 	.word Barbos_StateDefeated+1
 _080255D4:
-	.word 0x080260A5
+	.word Barbos_StateDone+1
 _080255D8:
 	subs r0, #1
 _080255DA:
@@ -11161,7 +11173,7 @@ _08025648:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2564E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_UpdateLurchinGuards
 Barbos_UpdateLurchinGuards:
@@ -11307,14 +11319,14 @@ _0802574A:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25762, 0x2
+	.hword 0x0000 @ alignment padding
 _08025764:
 	.word Barbos_StateDefeated+1
 
 	thumb_func_start Barbos_Destroy
 Barbos_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2576A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_StartScript
 Barbos_StartScript:
@@ -11327,7 +11339,7 @@ Barbos_StartScript:
 	bl Barbos_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25782, 0x2
+	.hword 0x0000 @ alignment padding
 _08025784:
 	.word 0x0000010B
 _08025788:
@@ -11361,7 +11373,7 @@ _080257AE:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x257BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080257C0:
 	.word Barbos_StateHurt+1
 
@@ -11562,7 +11574,7 @@ _080258FE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2592E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_OnLurchinHit
 Barbos_OnLurchinHit:
@@ -11592,7 +11604,7 @@ Barbos_OnLurchinHit:
 	movs r0, #0
 	str r0, [r3]
 	b _08025990
-	.incbin "baserom_eu.gba", 0x25966, 0x2
+	.hword 0x0000 @ alignment padding
 _08025968:
 	.word 0x0000010B
 _0802596C:
@@ -11650,7 +11662,7 @@ Barbos_SpawnReward:
 	movs r2, #0
 	bl BonusCoin_Spawn
 	b _080259F6
-	.incbin "baserom_eu.gba", 0x259DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080259DC:
 	.word gCurrentRoom
 _080259E0:
@@ -11679,7 +11691,12 @@ _080259F6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25A12, 0x6
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start Barbos_StateNone
+Barbos_StateNone:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_OpLoopStart
 Barbos_OpLoopStart:
@@ -11721,7 +11738,7 @@ Barbos_OpSet90:
 	bl Barbos_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25A5E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_OpExtend
 Barbos_OpExtend:
@@ -11809,7 +11826,7 @@ _08025B00:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25B06, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_OpWait
 Barbos_OpWait:
@@ -11970,7 +11987,7 @@ _08025C30:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25C36, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_StateHurt
 Barbos_StateHurt:
@@ -12155,7 +12172,7 @@ _08025DA0:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25DB2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_OpMoveToY
 Barbos_OpMoveToY:
@@ -12260,7 +12277,7 @@ _08025E74:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25E86, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_OpSwimPlayerDown
 Barbos_OpSwimPlayerDown:
@@ -12315,7 +12332,7 @@ Barbos_OpWaitPlayerBelow:
 _08025EE6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25EEA, 0x2
+	.hword 0x0000 @ alignment padding
 _08025EEC:
 	.word gPlayerActor
 
@@ -12359,7 +12376,7 @@ _08025F38:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x25F3E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_OpFireSpines
 Barbos_OpFireSpines:
@@ -12523,7 +12540,11 @@ _0802609A:
 	bx r0
 _080260A0:
 	.word gPlayerData
-	.incbin "baserom_eu.gba", 0x260A4, 0x4
+
+	thumb_func_start Barbos_StateDone
+Barbos_StateDone:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Barbos_OpSetExtendMode
 Barbos_OpSetExtendMode:
@@ -12672,7 +12693,7 @@ BarbosEye_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x261C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080261C4:
 	.word 0x0000FFD8
 _080261C8:
@@ -12684,7 +12705,7 @@ BarbosEye_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x261D6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BarbosEye_Destroy
 BarbosEye_Destroy:
@@ -12703,7 +12724,7 @@ BarbosEye_Blink:
 	ldr r1, _080261F4 @ =0x080262CD
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x261F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080261F4:
 	.word BarbosEye_StateBlink+1
 
@@ -12731,7 +12752,7 @@ BarbosEye_Close:
 	ldr r1, _0802621C @ =0x080263AD
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2621A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802621C:
 	.word BarbosEye_StateClosed+1
 
@@ -12942,7 +12963,7 @@ _08026392:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x263A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080263A8:
 	.word 0x0870A9E4
 
@@ -13056,7 +13077,7 @@ _08026478:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x26482, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BarbosLurchin_Update
 BarbosLurchin_Update:
@@ -13064,19 +13085,19 @@ BarbosLurchin_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2648E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BarbosLurchin_Destroy
 BarbosLurchin_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x26492, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BarbosLurchin_Kill
 BarbosLurchin_Kill:
 	ldr r1, _0802649C @ =0x0802652D
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2649A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802649C:
 	.word BarbosLurchin_StateKilled+1
 
@@ -13154,7 +13175,7 @@ _0802651C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2652A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BarbosLurchin_StateKilled
 BarbosLurchin_StateKilled:
@@ -13192,7 +13213,7 @@ _0802655E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x26576, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MissileShell_Init
 MissileShell_Init:
@@ -13254,7 +13275,7 @@ MissileShell_Init:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x265F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080265F8:
 	.word 0x0000FFD8
 _080265FC:
@@ -13323,7 +13344,7 @@ MissileShell_Update:
 	thumb_func_start MissileShell_Destroy
 MissileShell_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2666A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MissileShell_SteerToPlayer
 MissileShell_SteerToPlayer:
@@ -13422,7 +13443,7 @@ _0802671A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2672A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802672C:
 	.word gPlayerActor
 _08026730:
@@ -13445,7 +13466,7 @@ MissileShell_RotateTowardPlayer:
 	adds r0, #4
 	strb r0, [r1, #3]
 	b _0802676A
-	.incbin "baserom_eu.gba", 0x26752, 0x2
+	.hword 0x0000 @ alignment padding
 _08026754:
 	.word gPlayerActor
 _08026758:
@@ -13461,7 +13482,7 @@ _08026758:
 _0802676A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2676E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MissileShell_UpdateBlink
 MissileShell_UpdateBlink:
@@ -13500,7 +13521,7 @@ MissileShell_UpdateBlink:
 	strb r0, [r1]
 	adds r0, r1, #0
 	b _080267CC
-	.incbin "baserom_eu.gba", 0x267B6, 0x2
+	.hword 0x0000 @ alignment padding
 _080267B8:
 	.word 0x0000FFFF
 _080267BC:
@@ -13625,7 +13646,7 @@ _0802688A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x268A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080268A8:
 	.word MissileShell_StateDash+1
 _080268AC:
@@ -13684,7 +13705,7 @@ _08026914:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x26926, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MissileShell_StateKnockedOut
 MissileShell_StateKnockedOut:
@@ -13743,7 +13764,7 @@ _0802699C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x269A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080269A4:
 	.word 0xFFFFFD00
 
@@ -13806,7 +13827,7 @@ BarbosSpine_Update:
 	thumb_func_start BarbosSpine_Destroy
 BarbosSpine_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x26A1A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BarbosSpine_SetAngle
 BarbosSpine_SetAngle:
@@ -13880,7 +13901,7 @@ InvisibleSolid_Update:
 	thumb_func_start InvisibleSolid_Destroy
 InvisibleSolid_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x26AA2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Belcha_Init
 Belcha_Init:
@@ -14192,7 +14213,7 @@ _08026CB0:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x26D3A, 0x2
+	.hword 0x0000 @ alignment padding
 _08026D3C:
 	.word 0x0000FF9C
 _08026D40:
@@ -14288,7 +14309,7 @@ Belcha_BeginAttack:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x26DFA, 0x2
+	.hword 0x0000 @ alignment padding
 _08026DFC:
 	.word gActorList
 _08026E00:
@@ -14342,7 +14363,7 @@ _08026E44:
 	ldr r0, [r1]
 	bl BelchaKnik_Destroy
 	b _08026E6E
-	.incbin "baserom_eu.gba", 0x26E62, 0x2
+	.hword 0x0000 @ alignment padding
 _08026E64:
 	.word Belcha_StateHurt+1
 _08026E68:
@@ -14457,7 +14478,7 @@ _08026F2C:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x26F32, 0x2
+	.hword 0x0000 @ alignment padding
 _08026F34:
 	.word gActorList
 
@@ -14484,7 +14505,7 @@ _08026F54:
 _08026F56:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x26F5A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BelchaRamp_Step
 BelchaRamp_Step:
@@ -14547,7 +14568,7 @@ _08026FB4:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x26FBE, 0x2
+	.hword 0x0000 @ alignment padding
 _08026FC0:
 	.word 0x08026FC4
 	.word _08026FF4
@@ -14663,7 +14684,7 @@ _08027094:
 	movs r2, #0xa0
 	bl BelchaRamp_SetTarget
 	b _080270E0
-	.incbin "baserom_eu.gba", 0x270A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080270A8:
 	.word 0x080E0F04
 _080270AC:
@@ -14704,7 +14725,7 @@ _080270E8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x270EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Belcha_UpdatePose
 Belcha_UpdatePose:
@@ -14869,7 +14890,7 @@ _0802721C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x27232, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Belcha_SetState
 Belcha_SetState:
@@ -14897,14 +14918,14 @@ _08027258:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2725E, 0x2
+	.hword 0x0000 @ alignment padding
 _08027260:
 	.word 0x000004A4
 
 	thumb_func_start Belcha_StateIdle
 Belcha_StateIdle:
 	bx lr
-	.incbin "baserom_eu.gba", 0x27266, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Belcha_StateHop
 Belcha_StateHop:
@@ -15001,7 +15022,7 @@ _0802731C:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x27326, 0x2
+	.hword 0x0000 @ alignment padding
 _08027328:
 	.word 0x0802732C
 	.word _08027348
@@ -15171,7 +15192,7 @@ _0802747C:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x27482, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Belcha_StateHurt
 Belcha_StateHurt:
@@ -15205,7 +15226,7 @@ _080274B4:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x274BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080274C0:
 	.word 0x080274C4
 	.word _080274E4
@@ -15413,7 +15434,7 @@ _08027650:
 	str r1, [r5]
 	ldr r1, _08027670 @ =0x0802769D
 	b _08027682
-	.incbin "baserom_eu.gba", 0x2766E, 0x2
+	.hword 0x0000 @ alignment padding
 _08027670:
 	.word Belcha_StateDefeated+1
 _08027674:
@@ -15428,7 +15449,7 @@ _08027682:
 	adds r0, r5, #0
 	bl Belcha_SetState
 	b _08027694
-	.incbin "baserom_eu.gba", 0x2768A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802768C:
 	.word Belcha_StateAttack+1
 _08027690:
@@ -15439,7 +15460,7 @@ _08027694:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2769A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Belcha_StateDefeated
 Belcha_StateDefeated:
@@ -15500,7 +15521,7 @@ _08027704:
 	cmp r0, #0
 	beq _08027726
 	b _08027822
-	.incbin "baserom_eu.gba", 0x2771A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802771C:
 	.word gActorList
 _08027720:
@@ -15580,7 +15601,7 @@ _0802774A:
 	movs r0, #2
 	str r0, [r7]
 	b _08027822
-	.incbin "baserom_eu.gba", 0x277C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080277C8:
 	.word 0x00000496
 _080277CC:
@@ -15605,7 +15626,7 @@ _080277CC:
 	adds r0, r4, #0
 	bl Motion_SetVelX
 	b _08027822
-	.incbin "baserom_eu.gba", 0x277FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080277FC:
 	.word 0xFFFFFE04
 _08027800:
@@ -15632,7 +15653,7 @@ _08027828:
 	thumb_func_start Belcha_StateDone
 Belcha_StateDone:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2782E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Belcha_SpawnReward
 Belcha_SpawnReward:
@@ -15688,7 +15709,7 @@ _08027882:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2789E, 0x2
+	.hword 0x0000 @ alignment padding
 _080278A0:
 	.word 0xFFFFFE00
 
@@ -15765,7 +15786,7 @@ BelchaBarrel_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x27946, 0x2
+	.hword 0x0000 @ alignment padding
 _08027948:
 	.word gSpriteDefaultOrder
 _0802794C:
@@ -15942,7 +15963,7 @@ _08027AAE:
 	thumb_func_start BelchaBarrel_Destroy
 BelchaBarrel_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x27AB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BelchaKnik_Init
 BelchaKnik_Init:
@@ -16022,7 +16043,7 @@ BelchaKnik_Init:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x27B62, 0x2
+	.hword 0x0000 @ alignment padding
 _08027B64:
 	.word gSpriteDefaultOrder
 _08027B68:
@@ -16043,7 +16064,7 @@ BelchaKnik_CheckHits:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x27B86, 0x2
+	.hword 0x0000 @ alignment padding
 _08027B88:
 	.word 0x08027B8C
 	.word _08027C4E
@@ -16085,7 +16106,7 @@ _08027BF4:
 	bne _08027C14
 	ldr r0, _08027C10 @ =0x08027F31
 	b _08027C4C
-	.incbin "baserom_eu.gba", 0x27C06, 0x2
+	.hword 0x0000 @ alignment padding
 _08027C08:
 	.word BelchaKnik_StateFall+1
 _08027C0C:
@@ -16227,7 +16248,7 @@ BelchaKnik_Destroy:
 	ldr r1, _08027D1C @ =0x08028001
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x27D1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08027D1C:
 	.word BelchaKnik_Remove+1
 
@@ -16265,7 +16286,7 @@ _08027D60:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x27D66, 0x2
+	.hword 0x0000 @ alignment padding
 _08027D68:
 	.word 0x0870C7D4
 _08027D6C:
@@ -16311,7 +16332,7 @@ _08027DA0:
 	str r0, [r4, #0x10]
 	str r1, [r5]
 	b _08027DD4
-	.incbin "baserom_eu.gba", 0x27DBA, 0x2
+	.hword 0x0000 @ alignment padding
 _08027DBC:
 	.word 0x0870C7C4
 _08027DC0:
@@ -16328,7 +16349,7 @@ _08027DD4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x27DDA, 0x2
+	.hword 0x0000 @ alignment padding
 _08027DDC:
 	.word 0x0870C7C4
 _08027DE0:
@@ -16407,7 +16428,7 @@ _08027E6C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x27E72, 0x2
+	.hword 0x0000 @ alignment padding
 _08027E74:
 	.word 0x0870C7E0
 _08027E78:
@@ -16456,7 +16477,7 @@ _08027EC4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x27ECA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BelchaKnik_StateRecover
 BelchaKnik_StateRecover:
@@ -16598,7 +16619,7 @@ _08027FF0:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x27FF6, 0x2
+	.hword 0x0000 @ alignment padding
 _08027FF8:
 	.word 0xFFFFFD00
 _08027FFC:
@@ -16610,7 +16631,7 @@ BelchaKnik_Remove:
 	bl Actor_Destroy
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2800A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BelchaKnik_StateCarried
 BelchaKnik_StateCarried:
@@ -16893,7 +16914,7 @@ BelchaKnik_StateDropped:
 	adds r0, r4, #0
 	bl Motion_SetTargetVelX
 	b _08028258
-	.incbin "baserom_eu.gba", 0x2823A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802823C:
 	.word 0xFFFFFE80
 _08028240:
@@ -16933,7 +16954,7 @@ _08028258:
 	movs r2, #0xa0
 	bl Hitbox_Init
 	b _080282A6
-	.incbin "baserom_eu.gba", 0x28292, 0x2
+	.hword 0x0000 @ alignment padding
 _08028294:
 	.word gGameState
 _08028298:
@@ -17020,7 +17041,7 @@ _08028328:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x2832E, 0x2
+	.hword 0x0000 @ alignment padding
 _08028330:
 	.word BelchaKnik_StateStunned+1
 _08028334:
@@ -17031,7 +17052,7 @@ BelchaKnik_SetDefeated:
 	ldr r1, _08028340 @ =0x08027F31
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2833E, 0x2
+	.hword 0x0000 @ alignment padding
 _08028340:
 	.word BelchaKnik_StateDefeated+1
 
@@ -17040,7 +17061,7 @@ BelchaKnik_SetCarried:
 	ldr r1, _0802834C @ =0x0802800D
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2834A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802834C:
 	.word BelchaKnik_StateCarried+1
 
@@ -17049,7 +17070,7 @@ BelchaKnik_SetDropped:
 	ldr r1, _08028358 @ =0x08028209
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x28356, 0x2
+	.hword 0x0000 @ alignment padding
 _08028358:
 	.word BelchaKnik_StateDropped+1
 
@@ -17058,7 +17079,7 @@ BelchaKnik_SetThrown:
 	ldr r1, _08028364 @ =0x08028149
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x28362, 0x2
+	.hword 0x0000 @ alignment padding
 _08028364:
 	.word BelchaKnik_StateThrown+1
 
@@ -17130,7 +17151,7 @@ _0802839E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x283F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080283F4:
 	.word gSpriteDefaultOrder
 
@@ -17152,7 +17173,7 @@ SpikedRoller_Update:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2841E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SpikedRoller_Destroy
 SpikedRoller_Destroy:
@@ -17205,7 +17226,7 @@ _0802844E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x28486, 0x2
+	.hword 0x0000 @ alignment padding
 _08028488:
 	.word gSpriteDefaultOrder
 
@@ -17229,7 +17250,7 @@ BelchaFloorPlank_Update:
 	thumb_func_start BelchaFloorPlank_Destroy
 BelchaFloorPlank_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x284AE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_Init
 Bleak_Init:
@@ -17310,12 +17331,12 @@ Bleak_Update:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x28566, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_Destroy
 Bleak_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2856A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_StartScript
 Bleak_StartScript:
@@ -17332,7 +17353,7 @@ Bleak_StartScript:
 	bl Bleak_NextScriptStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2858A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802858C:
 	.word 0x0000013D
 _08028590:
@@ -17363,7 +17384,7 @@ _080285B4:
 _080285B6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x285BA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_ApplyDepth
 Bleak_ApplyDepth:
@@ -17406,7 +17427,7 @@ _080285F0:
 	str r1, [r2, #4]
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x28602, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_UpdateGlowColor
 Bleak_UpdateGlowColor:
@@ -17496,7 +17517,7 @@ _08028696:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x286AE, 0x2
+	.hword 0x0000 @ alignment padding
 _080286B0:
 	.word 0x080E140C
 _080286B4:
@@ -17524,7 +17545,7 @@ _080286D4:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x286DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080286E0:
 	.word 0x080286E4
 	.word _08028700
@@ -17782,7 +17803,7 @@ _08028876:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x288D6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_CheckSnowballHits
 Bleak_CheckSnowballHits:
@@ -17921,7 +17942,7 @@ _080289B2:
 	mov r7, ip
 	str r5, [r7]
 	b _0802897E
-	.incbin "baserom_eu.gba", 0x289D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080289D4:
 	.word 0x0870AA74
 _080289D8:
@@ -17976,7 +17997,7 @@ _08028A20:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x28A3A, 0x2
+	.hword 0x0000 @ alignment padding
 _08028A3C:
 	.word Bleak_OpLoopEnd+1
 _08028A40:
@@ -18048,7 +18069,7 @@ _08028AB2:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x28ABA, 0x2
+	.hword 0x0000 @ alignment padding
 _08028ABC:
 	.word 0x0870AA74
 _08028AC0:
@@ -18069,7 +18090,7 @@ Bleak_SetSubState:
 	movs r0, #0
 	str r0, [r1]
 	bx lr
-	.incbin "baserom_eu.gba", 0x28ADE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_ResetHideOffset
 Bleak_ResetHideOffset:
@@ -18100,7 +18121,7 @@ _08028B04:
 _08028B0A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x28B0E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_SinkStep
 Bleak_SinkStep:
@@ -18265,7 +18286,7 @@ _08028C0E:
 	str r1, [r2]
 	movs r0, #1
 	b _08028C50
-	.incbin "baserom_eu.gba", 0x28C3A, 0x2
+	.hword 0x0000 @ alignment padding
 _08028C3C:
 	.word 0x0870AA00
 _08028C40:
@@ -18282,7 +18303,7 @@ _08028C50:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x28C56, 0x2
+	.hword 0x0000 @ alignment padding
 _08028C58:
 	.word Bleak_SubHurt+1
 
@@ -18463,7 +18484,7 @@ _08028DBA:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x28DCA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_SubHurt
 Bleak_SubHurt:
@@ -18488,7 +18509,7 @@ _08028DE4:
 	bne _08028DFC
 	movs r0, #0
 	b _08028DFE
-	.incbin "baserom_eu.gba", 0x28DF6, 0x2
+	.hword 0x0000 @ alignment padding
 _08028DF8:
 	.word 0x0870AA10
 _08028DFC:
@@ -18496,7 +18517,7 @@ _08028DFC:
 _08028DFE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x28E02, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_SubRiseCenter
 Bleak_SubRiseCenter:
@@ -18538,7 +18559,7 @@ _08028E3C:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x28E4E, 0x2
+	.hword 0x0000 @ alignment padding
 _08028E50:
 	.word 0xFFFFFE00
 _08028E54:
@@ -18576,7 +18597,7 @@ _08028E84:
 _08028E8A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x28E8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_SubThrowVolley
 Bleak_SubThrowVolley:
@@ -18622,7 +18643,7 @@ _08028ED6:
 	ldr r0, _08028EE4 @ =0x0870AA50
 	str r0, [r1]
 	b _08028F0A
-	.incbin "baserom_eu.gba", 0x28EE2, 0x2
+	.hword 0x0000 @ alignment padding
 _08028EE4:
 	.word 0x0870AA50
 _08028EE8:
@@ -18781,7 +18802,7 @@ _08028FF6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29012, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_SubExposed
 Bleak_SubExposed:
@@ -18839,7 +18860,7 @@ _08029054:
 	str r6, [r1]
 	movs r0, #1
 	b _0802909C
-	.incbin "baserom_eu.gba", 0x2907E, 0x2
+	.hword 0x0000 @ alignment padding
 _08029080:
 	.word 0x0870AA6C
 _08029084:
@@ -18859,7 +18880,7 @@ _0802909C:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x290A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080290A4:
 	.word 0x0870AA40
 
@@ -18886,7 +18907,7 @@ _080290C0:
 	bne _080290D8
 	movs r0, #0
 	b _080290DA
-	.incbin "baserom_eu.gba", 0x290D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080290D4:
 	.word 0x0870AA10
 _080290D8:
@@ -18894,22 +18915,22 @@ _080290D8:
 _080290DA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x290DE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_OpLoopStart
 Bleak_OpLoopStart:
 	bx lr
-	.incbin "baserom_eu.gba", 0x290E2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_OpLoopEnd
 Bleak_OpLoopEnd:
 	bx lr
-	.incbin "baserom_eu.gba", 0x290E6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_StateIdle
 Bleak_StateIdle:
 	bx lr
-	.incbin "baserom_eu.gba", 0x290EA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_StatePopUpAttack
 Bleak_StatePopUpAttack:
@@ -18949,7 +18970,7 @@ _08029118:
 	bne _08029140
 	ldr r1, _0802913C @ =0x08028BD5
 	b _08029182
-	.incbin "baserom_eu.gba", 0x29136, 0x2
+	.hword 0x0000 @ alignment padding
 _08029138:
 	.word Bleak_RiseStep+1
 _0802913C:
@@ -18993,7 +19014,7 @@ _08029182:
 	adds r0, r4, #0
 	bl Bleak_SetSubState
 	b _080291E8
-	.incbin "baserom_eu.gba", 0x2918A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802918C:
 	.word Bleak_SubWaitArmed+1
 _08029190:
@@ -19034,7 +19055,7 @@ _080291D0:
 	adds r1, r2, #0
 	bl Bleak_SetSubState
 	b _080291E8
-	.incbin "baserom_eu.gba", 0x291DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080291DC:
 	.word Bleak_SubThrowAtKong+1
 _080291E0:
@@ -19045,7 +19066,7 @@ _080291E8:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x291EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_StateVolleyAttack
 Bleak_StateVolleyAttack:
@@ -19102,7 +19123,7 @@ _08029250:
 	bne _08029264
 	ldr r1, _08029260 @ =0x08028B11
 	b _080292B4
-	.incbin "baserom_eu.gba", 0x2925A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802925C:
 	.word Bleak_SubExposed+1
 _08029260:
@@ -19137,7 +19158,7 @@ _08029296:
 	adds r0, r4, #0
 	bl Bleak_SkipStep
 	b _080292F4
-	.incbin "baserom_eu.gba", 0x2929E, 0x2
+	.hword 0x0000 @ alignment padding
 _080292A0:
 	.word Bleak_SinkStep+1
 _080292A4:
@@ -19185,7 +19206,7 @@ _080292F4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x292FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_StateDefeated
 Bleak_StateDefeated:
@@ -19243,7 +19264,7 @@ _08029364:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2936A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802936C:
 	.word 0x0870AA10
 
@@ -19415,7 +19436,7 @@ _080294BC:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x294C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080294C4:
 	.word 0xFFFFEC00
 _080294C8:
@@ -19491,7 +19512,7 @@ _0802954A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29552, 0x2
+	.hword 0x0000 @ alignment padding
 _08029554:
 	.word 0xFFFFEC00
 _08029558:
@@ -19730,12 +19751,12 @@ BleakSnowball318_Update:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29722, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BleakSnowball318_Destroy
 BleakSnowball318_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x29726, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BleakSnowball319_Init
 BleakSnowball319_Init:
@@ -19806,12 +19827,12 @@ BleakSnowball319_Update:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x297BA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BleakSnowball319_Destroy
 BleakSnowball319_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x297BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_SpawnSnowball318
 Bleak_SpawnSnowball318:
@@ -19845,7 +19866,7 @@ _080297FA:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x29802, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bleak_SpawnSnowball319
 Bleak_SpawnSnowball319:
@@ -19914,7 +19935,7 @@ _08029880:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29886, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BleakSnowball_Setup
 BleakSnowball_Setup:
@@ -19940,7 +19961,7 @@ _080298A2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x298B6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BleakSnowball_StateKnockedAway
 BleakSnowball_StateKnockedAway:
@@ -19983,7 +20004,7 @@ _08029904:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2990A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BleakSnowball_CheckHit
 BleakSnowball_CheckHit:
@@ -20003,7 +20024,7 @@ _08029920:
 	str r0, [r1]
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2992A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802992C:
 	.word BleakSnowball_StateKnockedAway+1
 
@@ -20053,7 +20074,7 @@ KaosJetFlame_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29992, 0x2
+	.hword 0x0000 @ alignment padding
 _08029994:
 	.word gSpriteDefaultOrder
 
@@ -20100,7 +20121,7 @@ _080299D2:
 	bgt _080299E4
 	movs r5, #0xa
 	b _080299EA
-	.incbin "baserom_eu.gba", 0x299DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080299E0:
 	.word gBackground
 _080299E4:
@@ -20130,7 +20151,7 @@ _080299EA:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29A1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08029A1C:
 	.word 0xFFFFFF00
 
@@ -20240,7 +20261,7 @@ KaosHead_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29AF6, 0x2
+	.hword 0x0000 @ alignment padding
 _08029AF8:
 	.word gSpriteDefaultOrder
 _08029AFC:
@@ -20274,7 +20295,7 @@ _08029B30:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29B36, 0x2
+	.hword 0x0000 @ alignment padding
 _08029B38:
 	.word 0x0870CC10
 
@@ -20322,7 +20343,7 @@ _08029B7E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29B8E, 0x2
+	.hword 0x0000 @ alignment padding
 _08029B90:
 	.word 0xFFFFFBFF
 
@@ -20341,7 +20362,7 @@ Kaos_SetPartState:
 	orrs r0, r1
 	str r0, [r2, #0x10]
 	bx lr
-	.incbin "baserom_eu.gba", 0x29BAE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosHead_SpawnReward
 KaosHead_SpawnReward:
@@ -20404,7 +20425,7 @@ _08029BFA:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29C2A, 0x2
+	.hword 0x0000 @ alignment padding
 _08029C2C:
 	.word 0xFFFFFE00
 
@@ -20440,7 +20461,7 @@ KaosHead_StateAttach:
 	adds r1, r1, r2
 	str r1, [r0, #4]
 	bx lr
-	.incbin "baserom_eu.gba", 0x29C66, 0x2
+	.hword 0x0000 @ alignment padding
 _08029C68:
 	.word 0xFFFFD800
 
@@ -20604,7 +20625,7 @@ _08029D9E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x29DAE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosHead_StateBombard
 KaosHead_StateBombard:
@@ -20763,7 +20784,7 @@ _08029ED0:
 	cmp r1, r0
 	beq _08029F54
 	b _08029F6C
-	.incbin "baserom_eu.gba", 0x29EDE, 0x2
+	.hword 0x0000 @ alignment padding
 _08029EE0:
 	.word 0x00000226
 _08029EE4:
@@ -20790,7 +20811,7 @@ _08029EEC:
 	bl RandomBelow
 	adds r5, r0, #0
 	b _08029F24
-	.incbin "baserom_eu.gba", 0x29F16, 0x2
+	.hword 0x0000 @ alignment padding
 _08029F18:
 	.word gPlayerActor
 _08029F1C:
@@ -21027,7 +21048,7 @@ _0802A0F4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A0FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosGroundFlame_Init
 KaosGroundFlame_Init:
@@ -21132,7 +21153,7 @@ _0802A1C4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A1CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosGroundFlame_Destroy
 KaosGroundFlame_Destroy:
@@ -21168,7 +21189,7 @@ _0802A200:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A206, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosPuff_Init
 KaosPuff_Init:
@@ -21207,7 +21228,7 @@ KaosPuff_Init:
 	movs r1, #1
 	orrs r0, r1
 	b _0802A264
-	.incbin "baserom_eu.gba", 0x2A252, 0x2
+	.hword 0x0000 @ alignment padding
 _0802A254:
 	.word gSpriteDefaultOrder
 _0802A258:
@@ -21329,7 +21350,7 @@ KaosPuff_Destroy:
 	bl PlaySfx
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A346, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_ValidatePuffRefs
 Kaos_ValidatePuffRefs:
@@ -21360,7 +21381,7 @@ _0802A378:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A37E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosGlove_Init
 KaosGlove_Init:
@@ -21422,14 +21443,14 @@ _0802A3F4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A3FA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802A3FC:
 	.word 0x0870AC0C
 
 	thumb_func_start KaosGlove_Destroy
 KaosGlove_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2A402, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_ValidateGloveRef
 Kaos_ValidateGloveRef:
@@ -21448,7 +21469,7 @@ _0802A41C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A422, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosFireBurst_Init
 KaosFireBurst_Init:
@@ -21539,12 +21560,12 @@ _0802A4D0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A4D6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosFireBurst_Destroy
 KaosFireBurst_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2A4DA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosMissile_Init
 KaosMissile_Init:
@@ -21609,7 +21630,7 @@ KaosMissile_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A56A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802A56C:
 	.word gSpriteDefaultOrder
 _0802A570:
@@ -21708,7 +21729,7 @@ _0802A61E:
 	thumb_func_start KaosMissile_Destroy
 KaosMissile_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2A626, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosChain_Init
 KaosChain_Init:
@@ -21799,7 +21820,7 @@ _0802A6D0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A6D6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosChain_StateDescend
 KaosChain_StateDescend:
@@ -21856,7 +21877,7 @@ _0802A734:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2A73A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802A73C:
 	.word 0xFFFFFF00
 
@@ -22238,7 +22259,7 @@ _0802A862:
 	cmp r0, #0x32
 	beq _0802AA9C
 	b _0802AAA8
-	.incbin "baserom_eu.gba", 0x2AA7A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802AA7C:
 	.word 0x0000FFD8
 _0802AA80:
@@ -22271,9 +22292,9 @@ _0802AAA8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2AAB6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802AAB8:
-	.word 0x0802AFD9
+	.word Kaos_StateNone+1
 
 	thumb_func_start Kaos_Update
 Kaos_Update:
@@ -22345,7 +22366,7 @@ _0802AB38:
 	ldr r1, [r1]
 	bl Camera_SetOffset
 	b _0802AB6E
-	.incbin "baserom_eu.gba", 0x2AB56, 0x2
+	.hword 0x0000 @ alignment padding
 _0802AB58:
 	.word Kaos_OpBreakApart+1
 _0802AB5C:
@@ -22379,7 +22400,7 @@ _0802AB92:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2AB9A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_Destroy
 Kaos_Destroy:
@@ -22480,7 +22501,7 @@ _0802AC6C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2AC72, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_SkipToHitStep
 Kaos_SkipToHitStep:
@@ -22537,7 +22558,7 @@ _0802ACCC:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x2ACD2, 0x2
+	.hword 0x0000 @ alignment padding
 _0802ACD4:
 	.word Kaos_OpHitBounce+1
 _0802ACD8:
@@ -22556,7 +22577,7 @@ Kaos_IsBeatenInKastle:
 	beq _0802ACF8
 	movs r0, #0
 	b _0802ACFE
-	.incbin "baserom_eu.gba", 0x2ACF2, 0x2
+	.hword 0x0000 @ alignment padding
 _0802ACF4:
 	.word gBackground
 _0802ACF8:
@@ -22565,7 +22586,7 @@ _0802ACF8:
 _0802ACFE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x2AD02, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_GotoStep
 Kaos_GotoStep:
@@ -22629,7 +22650,7 @@ _0802AD4E:
 _0802AD6E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2AD72, 0x2
+	.hword 0x0000 @ alignment padding
 _0802AD74:
 	.word 0x080E19AC
 
@@ -22729,7 +22750,7 @@ _0802AE22:
 	adds r0, #0x98
 	ldr r1, _0802AE2C @ =0x0870AB78
 	b _0802AE42
-	.incbin "baserom_eu.gba", 0x2AE2A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802AE2C:
 	.word 0x0870AB78
 _0802AE30:
@@ -22785,7 +22806,7 @@ _0802AE5C:
 	adds r1, r1, r0
 	str r1, [r4, #4]
 	b _0802AEA4
-	.incbin "baserom_eu.gba", 0x2AE92, 0x2
+	.hword 0x0000 @ alignment padding
 _0802AE94:
 	.word 0x0870ABF4
 _0802AE98:
@@ -22799,7 +22820,7 @@ _0802AEA4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2AEAA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_AimHeadAtPlayer
 Kaos_AimHeadAtPlayer:
@@ -22826,7 +22847,7 @@ Kaos_AimHeadAtPlayer:
 	cmp r0, #3
 	beq _0802AF00
 	b _0802AF3C
-	.incbin "baserom_eu.gba", 0x2AEDA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802AEDC:
 	.word gPlayerActor
 _0802AEE0:
@@ -22945,7 +22966,7 @@ _0802AFAC:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2AFB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_AttachPartY
 Kaos_AttachPartY:
@@ -22964,7 +22985,12 @@ _0802AFD0:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2AFD6, 0x6
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start Kaos_StateNone
+Kaos_StateNone:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_OpDialog
 Kaos_OpDialog:
@@ -23055,7 +23081,7 @@ Kaos_OpLoopEnd:
 	bl Kaos_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2B086, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_OpMoveX
 Kaos_OpMoveX:
@@ -23123,7 +23149,7 @@ _0802B100:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2B106, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_OpMoveY
 Kaos_OpMoveY:
@@ -23241,7 +23267,7 @@ _0802B1E0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2B1E6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_OpFlameBlast
 Kaos_OpFlameBlast:
@@ -23269,7 +23295,7 @@ Kaos_OpFlameBlast:
 	bl Kaos_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2B21A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_OpPuffAndPunch
 Kaos_OpPuffAndPunch:
@@ -23802,7 +23828,7 @@ _0802B60C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2B61E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kaos_OpHeadBombard
 Kaos_OpHeadBombard:
@@ -24175,7 +24201,7 @@ _0802B8E4:
 	adds r0, r4, #0
 	bl Kaos_GotoStep
 	b _0802B90E
-	.incbin "baserom_eu.gba", 0x2B8FA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802B8FC:
 	.word 0xFFFFD800
 _0802B900:
@@ -24207,7 +24233,7 @@ _0802B90E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2B936, 0x2
+	.hword 0x0000 @ alignment padding
 _0802B938:
 	.word 0xFFFFFF00
 
@@ -24238,7 +24264,7 @@ _0802B956:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2B96E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802B970:
 	.word gPlayerActor
 
@@ -24616,7 +24642,7 @@ _0802BC54:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2BC5A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802BC5C:
 	.word 0xFFFFFF00
 _0802BC60:
@@ -24663,7 +24689,7 @@ Kaos_OpSet1A0:
 	bl Kaos_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2BCB2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_Init
 KRoolenstein_Init:
@@ -24678,7 +24704,7 @@ KRoolenstein_Init:
 	cmp r0, #0x38
 	beq _0802BCDA
 	b _0802BCE4
-	.incbin "baserom_eu.gba", 0x2BCCA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802BCCC:
 	.word gBackground
 _0802BCD0:
@@ -24990,7 +25016,7 @@ _0802BF5C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2BF62, 0x2
+	.hword 0x0000 @ alignment padding
 _0802BF64:
 	.word KRoolenstein_UpdateKaosBarrels+1
 
@@ -25018,7 +25044,7 @@ KRoolenstein_Update:
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
 	b _0802BFAC
-	.incbin "baserom_eu.gba", 0x2BF9A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802BF9C:
 	.word 0x0870AC94
 _0802BFA0:
@@ -25070,7 +25096,7 @@ _0802BFDE:
 	adds r0, r0, r6
 	str r0, [r2]
 	b _0802C080
-	.incbin "baserom_eu.gba", 0x2C002, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C004:
 	.word 0x0870AC84
 _0802C008:
@@ -25094,7 +25120,7 @@ _0802C010:
 	rsbs r1, r1, #0
 	bl Camera_SetOffset
 	b _0802C046
-	.incbin "baserom_eu.gba", 0x2C032, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C034:
 	.word KRoolenstein_UpdateKaosBarrels+1
 _0802C038:
@@ -25301,7 +25327,7 @@ _0802C1C4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C1CA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C1CC:
 	.word 0x080E1BC8
 
@@ -25346,7 +25372,7 @@ _0802C1F8:
 	adds r0, r4, #0
 	bl KRoolenstein_OnHit
 	b _0802C236
-	.incbin "baserom_eu.gba", 0x2C21E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C220:
 	.word KRoolenstein_OpMoveTo+1
 _0802C224:
@@ -25368,7 +25394,7 @@ _0802C23A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C246, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_DropBarrel
 KRoolenstein_DropBarrel:
@@ -25394,7 +25420,7 @@ KRoolenstein_DropBarrel:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C276, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_RespawnBarrel
 KRoolenstein_RespawnBarrel:
@@ -25443,7 +25469,7 @@ _0802C2BE:
 _0802C2CE:
 	str r2, [r1]
 	b _0802C2DC
-	.incbin "baserom_eu.gba", 0x2C2D2, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C2D4:
 	.word 0x00000163
 _0802C2D8:
@@ -25453,7 +25479,7 @@ _0802C2DC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C2E2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_HasBarrel
 KRoolenstein_HasBarrel:
@@ -25510,7 +25536,7 @@ _0802C330:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x2C346, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C348:
 	.word 0x0802C34C
 	.word _0802C3E2
@@ -25607,7 +25633,7 @@ KRoolenstein_ApplyBob:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C416, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_SetForwardVelX
 KRoolenstein_SetForwardVelX:
@@ -25634,7 +25660,7 @@ _0802C436:
 _0802C442:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C446, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_RemoveBarrel
 KRoolenstein_RemoveBarrel:
@@ -25654,7 +25680,7 @@ _0802C464:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C46A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_SpawnReward
 KRoolenstein_SpawnReward:
@@ -25687,7 +25713,7 @@ KRoolenstein_SpawnReward:
 	movs r2, #0
 	bl BonusCoin_Spawn
 	b _0802C4C8
-	.incbin "baserom_eu.gba", 0x2C4AE, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C4B0:
 	.word gCurrentRoom
 _0802C4B4:
@@ -25790,7 +25816,7 @@ _0802C556:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x2C56A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C56C:
 	.word 0x0802C570
 	.word _0802C588
@@ -25865,7 +25891,7 @@ _0802C5E6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C5F6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosCurtain_Remove
 KastleKaosCurtain_Remove:
@@ -25896,7 +25922,7 @@ KRoolenstein_StopLoopSfx9E:
 _0802C62A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C62E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_UpdateKaosBarrels
 KRoolenstein_UpdateKaosBarrels:
@@ -25936,7 +25962,7 @@ _0802C674:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C67A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C67C:
 	.word gActorList
 
@@ -25970,7 +25996,7 @@ KRoolenstein_OpLoopEnd:
 	bl KRoolenstein_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C6B6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_OpRaiseHands
 KRoolenstein_OpRaiseHands:
@@ -26003,7 +26029,7 @@ _0802C6D0:
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	b _0802C706
-	.incbin "baserom_eu.gba", 0x2C6F6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C6F8:
 	.word 0x0870AD70
 _0802C6FC:
@@ -26100,7 +26126,7 @@ _0802C7A6:
 	cmp r1, r0
 	ble _0802C7CE
 	b _0802C802
-	.incbin "baserom_eu.gba", 0x2C7BA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C7BC:
 	.word 0xFFFFFD00
 _0802C7C0:
@@ -26162,7 +26188,7 @@ _0802C81E:
 	movs r0, #1
 	str r0, [r6]
 	b _0802C8B4
-	.incbin "baserom_eu.gba", 0x2C832, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C834:
 	.word 0x0870AD60
 _0802C838:
@@ -26225,7 +26251,7 @@ _0802C8B4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2C8BA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C8BC:
 	.word 0x0870AD10
 
@@ -26297,7 +26323,7 @@ _0802C924:
 	movs r2, #0x28
 	bl AnimChannel_SetScriptKeepTime
 	b _0802C95A
-	.incbin "baserom_eu.gba", 0x2C94A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802C94C:
 	.word 0x0870AD20
 _0802C950:
@@ -26561,7 +26587,7 @@ _0802CB2E:
 	ldr r0, [r0]
 	str r0, [r5, #4]
 	b _0802CBC4
-	.incbin "baserom_eu.gba", 0x2CB62, 0x2
+	.hword 0x0000 @ alignment padding
 _0802CB64:
 	.word 0x0870AD94
 _0802CB68:
@@ -26615,7 +26641,7 @@ _0802CBC4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2CBCA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_OpDefeatKastle
 KRoolenstein_OpDefeatKastle:
@@ -26742,7 +26768,7 @@ KRoolenstein_WalkPlayerTo:
 	movs r1, #0x20
 	bl Player_SetScriptedInput
 	b _0802CCE8
-	.incbin "baserom_eu.gba", 0x2CCC6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802CCC8:
 	.word gPlayerActor
 _0802CCCC:
@@ -26815,7 +26841,7 @@ _0802CD48:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x2CD52, 0x2
+	.hword 0x0000 @ alignment padding
 _0802CD54:
 	.word 0x00000131
 _0802CD58:
@@ -26944,7 +26970,7 @@ _0802CE3C:
 	movs r0, #2
 	str r0, [r1]
 	b _0802D0AE
-	.incbin "baserom_eu.gba", 0x2CE76, 0x2
+	.hword 0x0000 @ alignment padding
 _0802CE78:
 	.word 0x0000012F
 _0802CE7C:
@@ -26984,7 +27010,7 @@ _0802CE96:
 	movs r0, #3
 	str r0, [r1]
 	b _0802D0AE
-	.incbin "baserom_eu.gba", 0x2CEC6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802CEC8:
 	.word 0x00000191
 _0802CECC:
@@ -27198,7 +27224,7 @@ _0802D04E:
 	movs r0, #0xa
 	str r0, [r1]
 	b _0802D0AE
-	.incbin "baserom_eu.gba", 0x2D07A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802D07C:
 	.word 0x0870AC74
 _0802D080:
@@ -27226,7 +27252,7 @@ _0802D0AE:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D0B6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802D0B8:
 	.word 0x0870ACE8
 
@@ -27320,7 +27346,7 @@ _0802D14A:
 	movs r2, #0x20
 	bl AnimChannel_SetScript
 	b _0802D17A
-	.incbin "baserom_eu.gba", 0x2D16A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802D16C:
 	.word 0x0870ACDC
 _0802D170:
@@ -27535,7 +27561,7 @@ _0802D2EC:
 	adds r0, r5, r2
 	str r1, [r0]
 	b _0802D43A
-	.incbin "baserom_eu.gba", 0x2D302, 0x2
+	.hword 0x0000 @ alignment padding
 _0802D304:
 	.word 0x0870AD2C
 _0802D308:
@@ -27703,7 +27729,7 @@ _0802D43A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D446, 0x2
+	.hword 0x0000 @ alignment padding
 _0802D448:
 	.word 0x0870AD10
 
@@ -27802,7 +27828,7 @@ _0802D4B6:
 	adds r1, r5, r0
 	movs r0, #0
 	b _0802D55A
-	.incbin "baserom_eu.gba", 0x2D50E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802D510:
 	.word 0x00000163
 _0802D514:
@@ -27853,7 +27879,7 @@ _0802D55C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D572, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_OpRaiseSwitches
 KRoolenstein_OpRaiseSwitches:
@@ -27973,7 +27999,7 @@ KRoolenstein_OpSetSwitchMode:
 	bl KRoolenstein_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D65A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_OpSpawnPlatforms
 KRoolenstein_OpSpawnPlatforms:
@@ -28019,7 +28045,7 @@ _0802D67E:
 	movs r1, #0xa8
 	lsls r1, r1, #1
 	b _0802D718
-	.incbin "baserom_eu.gba", 0x2D6B2, 0x2
+	.hword 0x0000 @ alignment padding
 _0802D6B4:
 	.word gBackground
 _0802D6B8:
@@ -28070,7 +28096,7 @@ _0802D718:
 	adds r0, r5, r1
 	str r4, [r0]
 	b _0802D772
-	.incbin "baserom_eu.gba", 0x2D71E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802D720:
 	.word 0xFFFFFE80
 _0802D724:
@@ -28147,7 +28173,7 @@ KRoolenstein_OpElectricField:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D7BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_OpSetAltBanks
 KRoolenstein_OpSetAltBanks:
@@ -28283,7 +28309,7 @@ KRoolenstein_OpSetNormalBanks:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D8D6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802D8D8:
 	.word 0x0000FFF6
 _0802D8DC:
@@ -28360,7 +28386,7 @@ _0802D954:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D96A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_OpSetCannon8C
 KRoolenstein_OpSetCannon8C:
@@ -28386,7 +28412,7 @@ KRoolenstein_OpSetCannon8C:
 	bl KRoolenstein_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D99A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_OpSetCannonHold
 KRoolenstein_OpSetCannonHold:
@@ -28412,7 +28438,7 @@ KRoolenstein_OpSetCannonHold:
 	bl KRoolenstein_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D9CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_OpCannonSparks
 KRoolenstein_OpCannonSparks:
@@ -28433,7 +28459,7 @@ KRoolenstein_OpCannonSparks:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2D9F2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolenstein_OpDefeatKnautilus
 KRoolenstein_OpDefeatKnautilus:
@@ -28505,7 +28531,7 @@ _0802DA64:
 	movs r0, #1
 	str r0, [r4]
 	b _0802DB36
-	.incbin "baserom_eu.gba", 0x2DA8A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DA8C:
 	.word RoomFx_HdmaVBlank+1
 _0802DA90:
@@ -28559,7 +28585,7 @@ _0802DAD8:
 	movs r0, #0xbe
 	bl GameMode_GoToRoom
 	b _0802DB36
-	.incbin "baserom_eu.gba", 0x2DB02, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DB04:
 	.word gGameState
 _0802DB08:
@@ -28578,7 +28604,7 @@ _0802DB08:
 	movs r0, #0xed
 	bl GameMode_GoToRoom
 	b _0802DB36
-	.incbin "baserom_eu.gba", 0x2DB2A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DB2C:
 	.word gGameState
 _0802DB30:
@@ -28649,7 +28675,7 @@ _0802DBA0:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_eu.gba", 0x2DBAA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DBAC:
 	.word 0x0802DBB0
 	.word _0802DBD0
@@ -28782,7 +28808,7 @@ _0802DC88:
 	movs r0, #3
 	str r0, [r1]
 	b _0802DDCC
-	.incbin "baserom_eu.gba", 0x2DCC6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DCC8:
 	.word 0x00000197
 _0802DCCC:
@@ -28890,7 +28916,7 @@ _0802DD72:
 	movs r0, #7
 	str r0, [r1]
 	b _0802DDCC
-	.incbin "baserom_eu.gba", 0x2DD9E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DDA0:
 	.word 0x0870AC74
 _0802DDA4:
@@ -28937,7 +28963,7 @@ KRoolFx_VBlank:
 _0802DDF6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2DDFA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DDFC:
 	.word 0x04000040
 _0802DE00:
@@ -28954,7 +28980,7 @@ KRoolFx_SplitIrq:
 	orrs r0, r1
 	strh r0, [r2]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2DE16, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DE18:
 	.word 0x04000040
 _0802DE1C:
@@ -28996,7 +29022,7 @@ _0802DE4A:
 	ldr r1, [r2]
 	subs r0, r3, r0
 	b _0802DE6E
-	.incbin "baserom_eu.gba", 0x2DE5E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DE60:
 	.word gCamera
 _0802DE64:
@@ -29016,7 +29042,7 @@ _0802DE6E:
 	ldr r1, [r2]
 	subs r0, r4, r3
 	b _0802DE8C
-	.incbin "baserom_eu.gba", 0x2DE82, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DE84:
 	.word gKRoolFx
 _0802DE88:
@@ -29143,7 +29169,7 @@ _0802DF6E:
 	str r0, [r1]
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2DF76, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DF78:
 	.word gBackground
 _0802DF7C:
@@ -29163,7 +29189,7 @@ KRoolFx_StopHumSfx:
 _0802DF96:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2DF9A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolFx_Update
 KRoolFx_Update:
@@ -29194,7 +29220,7 @@ _0802DFAC:
 	b _0802E0E0
 _0802DFD0:
 	b _0802E104
-	.incbin "baserom_eu.gba", 0x2DFD2, 0x2
+	.hword 0x0000 @ alignment padding
 _0802DFD4:
 	.word gKRoolFx
 _0802DFD8:
@@ -29277,7 +29303,7 @@ _0802E064:
 	cmp r1, #0x38
 	beq _0802E094
 	b _0802E0AA
-	.incbin "baserom_eu.gba", 0x2E076, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E078:
 	.word gBackground
 _0802E07C:
@@ -29324,7 +29350,7 @@ _0802E0AA:
 	movs r0, #3
 	bl KRoolFx_SetMode
 	b _0802E104
-	.incbin "baserom_eu.gba", 0x2E0D6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E0D8:
 	.word gKRoolFx
 _0802E0DC:
@@ -29376,7 +29402,7 @@ KRoolFx_Shutdown:
 	bl SetIrqHandler
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E13A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E13C:
 	.word gKRoolFx
 _0802E140:
@@ -29423,7 +29449,7 @@ KRoolFx_SetTimers:
 	str r0, [r2, #0x20]
 	str r1, [r2, #0x24]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2E186, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E188:
 	.word gKRoolFx
 
@@ -29453,7 +29479,7 @@ KRoolFx_SetWindowX:
 	str r0, [r2, #0x18]
 	str r1, [r2, #0x1c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2E1BA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E1BC:
 	.word gKRoolFx
 
@@ -29551,7 +29577,7 @@ _0802E274:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E282, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolBarrelSwitch_Update
 KRoolBarrelSwitch_Update:
@@ -29567,7 +29593,7 @@ KRoolBarrelSwitch_Update:
 	thumb_func_start KRoolBarrelSwitch_Destroy
 KRoolBarrelSwitch_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2E29A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolBarrelSwitch_StateMove
 KRoolBarrelSwitch_StateMove:
@@ -29640,7 +29666,7 @@ _0802E318:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E31E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E320:
 	.word 0x0870ADB4
 _0802E324:
@@ -29677,7 +29703,7 @@ _0802E35C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E362, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E364:
 	.word KRoolBarrelSwitch_StateMove+1
 
@@ -29704,7 +29730,7 @@ KRoolBarrelSwitch_Spawn:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x2E396, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E398:
 	.word 0x00000103
 
@@ -29838,11 +29864,11 @@ _0802E412:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E49A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E49C:
 	.word gSpriteDefaultOrder
 _0802E4A0:
-	.word 0x0802E551
+	.word KRoolPlatform_StateNone+1
 
 	thumb_func_start KRoolPlatform_Update
 KRoolPlatform_Update:
@@ -29874,7 +29900,7 @@ KRoolPlatform_Update:
 	thumb_func_start KRoolPlatform_Destroy
 KRoolPlatform_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2E4DE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolPlatform_ReachedEnd
 KRoolPlatform_ReachedEnd:
@@ -29914,7 +29940,7 @@ KRoolPlatform_StartMoveOnce:
 	ldr r1, _0802E51C @ =0x0802E52D
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2E51A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E51C:
 	.word KRoolPlatform_StateMoveOnce+1
 
@@ -29923,7 +29949,7 @@ KRoolPlatform_StartShuttle:
 	ldr r1, _0802E528 @ =0x0802E555
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2E526, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E528:
 	.word KRoolPlatform_StateShuttle+1
 
@@ -29945,8 +29971,12 @@ _0802E546:
 	pop {r0}
 	bx r0
 _0802E54C:
-	.word 0x0802E551
-	.incbin "baserom_eu.gba", 0x2E550, 0x4
+	.word KRoolPlatform_StateNone+1
+
+	thumb_func_start KRoolPlatform_StateNone
+KRoolPlatform_StateNone:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolPlatform_StateShuttle
 KRoolPlatform_StateShuttle:
@@ -30030,7 +30060,7 @@ _0802E5E8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E5EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolKegDropper_Init
 KRoolKegDropper_Init:
@@ -30129,7 +30159,7 @@ _0802E6A8:
 	thumb_func_start KRoolKegDropper_Destroy
 KRoolKegDropper_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2E6AE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolKeg_Init
 KRoolKeg_Init:
@@ -30254,7 +30284,7 @@ KRoolKeg_Bounce:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E7BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolKeg_CheckHit
 KRoolKeg_CheckHit:
@@ -30350,12 +30380,12 @@ _0802E86C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E872, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolKeg_Destroy
 KRoolKeg_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2E876, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolSpark_Init
 KRoolSpark_Init:
@@ -30442,7 +30472,7 @@ KRoolSpark_Init:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E92E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E930:
 	.word gSpriteDefaultOrder
 _0802E934:
@@ -30507,7 +30537,7 @@ _0802E994:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2E9A2, 0x2
+	.hword 0x0000 @ alignment padding
 _0802E9A4:
 	.word KRoolSpark_StateShock+1
 
@@ -30617,7 +30647,7 @@ _0802EA5A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2EA66, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolSpark_StateMove
 KRoolSpark_StateMove:
@@ -30722,7 +30752,7 @@ _0802EB0C:
 	adds r0, r4, #0
 	bl Actor_Destroy
 	b _0802EB34
-	.incbin "baserom_eu.gba", 0x2EB2A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802EB2C:
 	.word 0x00000107
 _0802EB30:
@@ -30759,7 +30789,7 @@ _0802EB64:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2EB72, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolCannon_Init
 KRoolCannon_Init:
@@ -30843,7 +30873,7 @@ _0802EC04:
 	thumb_func_start KRoolCannon_Destroy
 KRoolCannon_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2EC12, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolCannon_StepAim
 KRoolCannon_StepAim:
@@ -30888,7 +30918,7 @@ _0802EC4A:
 	strb r0, [r1, #2]
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2EC62, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolCannon_SpawnBarrel
 KRoolCannon_SpawnBarrel:
@@ -30935,7 +30965,7 @@ KRoolCannon_StartAim:
 	ldr r1, _0802ECB0 @ =0x0802ECE1
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2ECAE, 0x2
+	.hword 0x0000 @ alignment padding
 _0802ECB0:
 	.word KRoolCannon_StateAim+1
 
@@ -30948,7 +30978,7 @@ KRoolCannon_StartSparks:
 	ldr r1, _0802ECC4 @ =0x0802EEB5
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2ECC2, 0x2
+	.hword 0x0000 @ alignment padding
 _0802ECC4:
 	.word KRoolCannon_StateSparks+1
 
@@ -31072,7 +31102,7 @@ _0802ED98:
 	ldr r1, _0802EDA4 @ =0xFFFFFE80
 	bl Motion_SetVelX
 	b _0802EDBC
-	.incbin "baserom_eu.gba", 0x2EDA2, 0x2
+	.hword 0x0000 @ alignment padding
 _0802EDA4:
 	.word 0xFFFFFE80
 _0802EDA8:
@@ -31166,7 +31196,7 @@ _0802EE50:
 	ldr r0, _0802EE58 @ =0x0802EE69
 	str r0, [r4, #0x5c]
 	b _0802EE60
-	.incbin "baserom_eu.gba", 0x2EE56, 0x2
+	.hword 0x0000 @ alignment padding
 _0802EE58:
 	.word KRoolCannon_StateKegDropperEnd+1
 _0802EE5C:
@@ -31176,7 +31206,7 @@ _0802EE60:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2EE66, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolCannon_StateKegDropperEnd
 KRoolCannon_StateKegDropperEnd:
@@ -31206,14 +31236,14 @@ _0802EE80:
 	ldr r0, _0802EE9C @ =0x0802ECC9
 	str r0, [r2, #0x5c]
 	b _0802EEB0
-	.incbin "baserom_eu.gba", 0x2EE9A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802EE9C:
 	.word KRoolCannon_StateIdle+1
 _0802EEA0:
 	ldr r0, _0802EEA8 @ =0x0802ED21
 	str r0, [r2, #0x5c]
 	b _0802EEB0
-	.incbin "baserom_eu.gba", 0x2EEA6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802EEA8:
 	.word KRoolCannon_StateFire+1
 _0802EEAC:
@@ -31282,7 +31312,7 @@ _0802EF20:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2EF26, 0x2
+	.hword 0x0000 @ alignment padding
 _0802EF28:
 	.word 0xFFFFFF00
 _0802EF2C:
@@ -31340,7 +31370,7 @@ _0802EF8C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2EF92, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KRoolFireball_Init
 KRoolFireball_Init:
@@ -31514,7 +31544,7 @@ _0802F0F8:
 	thumb_func_start KRoolFireball_Destroy
 KRoolFireball_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F0FE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ElectricOrb_Init
 ElectricOrb_Init:
@@ -31606,7 +31636,7 @@ _0802F1A8:
 	thumb_func_start ElectricOrb_Destroy
 ElectricOrb_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F1AE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ElectricOrb_ShowAll
 ElectricOrb_ShowAll:
@@ -31634,7 +31664,7 @@ _0802F1D4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2F1DA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802F1DC:
 	.word gActorList
 _0802F1E0:
@@ -31665,7 +31695,7 @@ _0802F208:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2F20E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802F210:
 	.word gActorList
 _0802F214:
@@ -31741,12 +31771,12 @@ _0802F290:
 	thumb_func_start KastleKaosArch_Update
 KastleKaosArch_Update:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F296, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosArch_Destroy
 KastleKaosArch_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F29A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosBars_Init
 KastleKaosBars_Init:
@@ -31789,12 +31819,12 @@ _0802F2E4:
 	thumb_func_start KastleKaosBars_Update
 KastleKaosBars_Update:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F2EA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosBars_Destroy
 KastleKaosBars_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F2EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosBars_Show
 KastleKaosBars_Show:
@@ -31836,7 +31866,7 @@ KastleKaosCurtain_Init:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2F33A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802F33C:
 	.word gSpriteDefaultOrder
 _0802F340:
@@ -31848,26 +31878,26 @@ KastleKaosCurtain_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2F34E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosCurtain_Destroy
 KastleKaosCurtain_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F352, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosCurtain_Open
 KastleKaosCurtain_Open:
 	ldr r1, _0802F35C @ =0x0802F365
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F35A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802F35C:
 	.word KastleKaosCurtain_StateRaise+1
 
 	thumb_func_start KastleKaosCurtain_StateIdle
 KastleKaosCurtain_StateIdle:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F362, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosCurtain_StateRaise
 KastleKaosCurtain_StateRaise:
@@ -31965,12 +31995,12 @@ _0802F410:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2F416, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosSpark_Destroy
 KastleKaosSpark_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F41A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosOrb_Init
 KastleKaosOrb_Init:
@@ -32039,12 +32069,12 @@ _0802F48A:
 _0802F48E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2F492, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosOrb_Destroy
 KastleKaosOrb_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F496, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosSwirl_Init
 KastleKaosSwirl_Init:
@@ -32069,12 +32099,12 @@ _0802F4B8:
 	thumb_func_start KastleKaosSwirl_Update
 KastleKaosSwirl_Update:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F4BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KastleKaosSwirl_Destroy
 KastleKaosSwirl_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F4C2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KnautilusArenaBar_Init
 KnautilusArenaBar_Init:
@@ -32147,7 +32177,7 @@ _0802F53C:
 	thumb_func_start KnautilusArenaBar_Destroy
 KnautilusArenaBar_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F542, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KnautilusArenaDeco_Init
 KnautilusArenaDeco_Init:
@@ -32170,7 +32200,7 @@ KnautilusArenaDeco_Init:
 	cmp r1, r0
 	beq _0802F576
 	b _0802F57C
-	.incbin "baserom_eu.gba", 0x2F56A, 0x2
+	.hword 0x0000 @ alignment padding
 _0802F56C:
 	.word gSpriteDefaultOrder
 _0802F570:
@@ -32192,12 +32222,12 @@ _0802F57C:
 	thumb_func_start KnautilusArenaDeco_Update
 KnautilusArenaDeco_Update:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F58A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KnautilusArenaDeco_Destroy
 KnautilusArenaDeco_Destroy:
 	bx lr
-	.incbin "baserom_eu.gba", 0x2F58E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Math_CatmullRom
 Math_CatmullRom:
@@ -32244,7 +32274,7 @@ Math_CatmullRom:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x2F5E6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kroctopus_GetPlayerZone
 Kroctopus_GetPlayerZone:
@@ -32257,7 +32287,7 @@ Kroctopus_GetPlayerZone:
 	bgt _0802F604
 	movs r0, #0
 	b _0802F616
-	.incbin "baserom_eu.gba", 0x2F5FA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802F5FC:
 	.word gPlayerActor
 _0802F600:
@@ -32268,7 +32298,7 @@ _0802F604:
 	ble _0802F614
 	movs r0, #2
 	b _0802F616
-	.incbin "baserom_eu.gba", 0x2F60E, 0x2
+	.hword 0x0000 @ alignment padding
 _0802F610:
 	.word 0x0000EFFF
 _0802F614:
@@ -32276,7 +32306,7 @@ _0802F614:
 _0802F616:
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x2F61A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KroctopusEye_SetMode
 KroctopusEye_SetMode:
@@ -32336,7 +32366,7 @@ _0802F674:
 _0802F676:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2F67A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kroctopus_InitEye
 Kroctopus_InitEye:
@@ -32569,7 +32599,7 @@ _0802F850:
 _0802F854:
 	.word 0x00000266
 _0802F858:
-	.word 0x0802FE01
+	.word Kroctopus_StateNone+1
 
 	thumb_func_start Kroctopus_ClearHitMessage
 Kroctopus_ClearHitMessage:
@@ -32744,7 +32774,7 @@ _0802F956:
 	asrs r0, r0, #7
 	strh r0, [r2, #0xe]
 	b _0802FA1C
-	.incbin "baserom_eu.gba", 0x2F9AA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802F9AC:
 	.word 0xFFFFE600
 _0802F9B0:
@@ -32775,7 +32805,7 @@ _0802F9B8:
 	movs r0, #4
 	strh r0, [r1, #0xe]
 	b _0802FA1C
-	.incbin "baserom_eu.gba", 0x2F9E6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802F9E8:
 	.word 0x00000266
 _0802F9EC:
@@ -32815,7 +32845,7 @@ _0802FA1C:
 	cmp r0, #3
 	beq _0802FACC
 	b _0802FAF0
-	.incbin "baserom_eu.gba", 0x2FA32, 0x2
+	.hword 0x0000 @ alignment padding
 _0802FA34:
 	.word 0x00000266
 _0802FA38:
@@ -32865,7 +32895,7 @@ _0802FA3C:
 	adds r1, #0x76
 	strh r0, [r1]
 	b _0802FAF0
-	.incbin "baserom_eu.gba", 0x2FA96, 0x2
+	.hword 0x0000 @ alignment padding
 _0802FA98:
 	.word gPlayerActor
 _0802FA9C:
@@ -32916,7 +32946,7 @@ _0802FAF0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2FAF6, 0x2
+	.hword 0x0000 @ alignment padding
 _0802FAF8:
 	.word gSineTable
 _0802FAFC:
@@ -32990,7 +33020,7 @@ _0802FB70:
 	ldr r1, [r1, #0xc]
 	bl ObjPaletteFade_Apply
 	b _0802FBEE
-	.incbin "baserom_eu.gba", 0x2FB82, 0x2
+	.hword 0x0000 @ alignment padding
 _0802FB84:
 	.word 0x03000678
 _0802FB88:
@@ -33148,7 +33178,7 @@ Kroctopus_SpawnReward:
 	movs r3, #0
 	bl BonusCoin_Spawn
 	b _0802FCC6
-	.incbin "baserom_eu.gba", 0x2FCAE, 0x2
+	.hword 0x0000 @ alignment padding
 _0802FCB0:
 	.word gCurrentRoom
 _0802FCB4:
@@ -33175,7 +33205,7 @@ _0802FCC6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2FCE2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kroctopus_PlaceTentacles
 Kroctopus_PlaceTentacles:
@@ -33324,10 +33354,14 @@ _0802FDF2:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_eu.gba", 0x2FDFA, 0x2
+	.hword 0x0000 @ alignment padding
 _0802FDFC:
 	.word gPlayerActor
-	.incbin "baserom_eu.gba", 0x2FE00, 0x4
+
+	thumb_func_start Kroctopus_StateNone
+Kroctopus_StateNone:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kroctopus_OpSetLoop
 Kroctopus_OpSetLoop:
@@ -33359,7 +33393,7 @@ Kroctopus_OpLoop:
 	bl Kroctopus_GotoStep
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x2FE3A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kroctopus_StateHurt
 Kroctopus_StateHurt:

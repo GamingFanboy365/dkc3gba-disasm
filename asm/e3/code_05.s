@@ -29,7 +29,7 @@ _08050034:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5003E, 0x2
+	.hword 0x0000 @ alignment padding
 _08050040:
 	.word 0x08728DF4
 
@@ -119,7 +119,7 @@ _080500CA:
 	adds r1, r4, #0
 	bl CallViaR2
 	b _08050146
-	.incbin "baserom_e3.gba", 0x500EA, 0x2
+	.hword 0x0000 @ alignment padding
 _080500EC:
 	.word 0x08728E1C
 _080500F0:
@@ -253,7 +253,7 @@ _080501B4:
 	str r2, [r4, #0x5c]
 	str r1, [r4, #0x68]
 	b _08050256
-	.incbin "baserom_e3.gba", 0x501F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080501F4:
 	.word gPlayerActor
 _080501F8:
@@ -406,7 +406,7 @@ _08050308:
 	movs r0, #2
 	str r0, [r5]
 	b _080503CC
-	.incbin "baserom_e3.gba", 0x5031E, 0x2
+	.hword 0x0000 @ alignment padding
 _08050320:
 	.word 0x08728D74
 _08050324:
@@ -452,7 +452,7 @@ _08050360:
 	movs r0, #4
 	str r0, [r5]
 	b _080503CC
-	.incbin "baserom_e3.gba", 0x50376, 0x2
+	.hword 0x0000 @ alignment padding
 _08050378:
 	.word 0x08728D74
 _0805037C:
@@ -503,7 +503,7 @@ _080503D4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x503DA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateEnguardeIdle
 Kiddy_StateEnguardeIdle:
@@ -567,7 +567,7 @@ _08050448:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _08050488
-	.incbin "baserom_e3.gba", 0x50452, 0x2
+	.hword 0x0000 @ alignment padding
 _08050454:
 	.word Kiddy_StateEnguardeAttack+1
 _08050458:
@@ -582,7 +582,7 @@ _08050458:
 	str r2, [r4, #0x5c]
 	str r1, [r4, #0x68]
 	b _08050488
-	.incbin "baserom_e3.gba", 0x5046E, 0x2
+	.hword 0x0000 @ alignment padding
 _08050470:
 	.word Kiddy_StateEnguardeCharge+1
 _08050474:
@@ -601,7 +601,7 @@ _08050488:
 	adds r1, r5, #0
 	bl CallViaR2
 	b _0805059A
-	.incbin "baserom_e3.gba", 0x50492, 0x2
+	.hword 0x0000 @ alignment padding
 _08050494:
 	.word Kiddy_StateEnguardeMove+1
 _08050498:
@@ -656,7 +656,7 @@ _080504F4:
 	adds r1, r5, #0
 	bl Player_EnguardeAnimSwim
 	b _08050528
-	.incbin "baserom_e3.gba", 0x504FE, 0x2
+	.hword 0x0000 @ alignment padding
 _08050500:
 	.word 0x08728E3C
 _08050504:
@@ -763,7 +763,7 @@ _080505BE:
 _080505C2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x505C6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_EnguardeSlowDownY
 Kiddy_EnguardeSlowDownY:
@@ -787,7 +787,7 @@ _080505E2:
 _080505E6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x505EA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateEnguardeMove
 Kiddy_StateEnguardeMove:
@@ -885,7 +885,7 @@ _08050690:
 	str r2, [r4, #0x5c]
 	str r1, [r4, #0x68]
 	b _08050744
-	.incbin "baserom_e3.gba", 0x506A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080506A4:
 	.word Kiddy_StateEnguardeCharge+1
 _080506A8:
@@ -926,7 +926,7 @@ _080506D8:
 	adds r1, r5, #0
 	bl Kiddy_EnguardeSlowDownY
 	b _08050734
-	.incbin "baserom_e3.gba", 0x506F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080506F8:
 	.word gPlayerData
 _080506FC:
@@ -970,7 +970,7 @@ _08050744:
 	adds r1, r5, #0
 	bl CallViaR2
 	b _0805088E
-	.incbin "baserom_e3.gba", 0x5074E, 0x2
+	.hword 0x0000 @ alignment padding
 _08050750:
 	.word Kiddy_StateEnguardeIdle+1
 _08050754:
@@ -1010,7 +1010,7 @@ _08050786:
 	cmp r0, #0
 	beq _080507BE
 	b _080507C2
-	.incbin "baserom_e3.gba", 0x5079A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805079C:
 	.word 0x08728E34
 _080507A0:
@@ -1051,7 +1051,7 @@ _080507CE:
 	adds r1, r5, #0
 	bl Player_EnguardeAnimSwim
 	b _0805080E
-	.incbin "baserom_e3.gba", 0x507E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080507E4:
 	.word 0x08728E2C
 _080507E8:
@@ -1110,7 +1110,7 @@ _0805083C:
 	movs r2, #0x3d
 	bl Hitbox_Init
 	b _0805086A
-	.incbin "baserom_e3.gba", 0x50856, 0x2
+	.hword 0x0000 @ alignment padding
 _08050858:
 	.word gGameState
 _0805085C:
@@ -1145,7 +1145,7 @@ _0805088E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5089A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateEnguardeAttack
 Kiddy_StateEnguardeAttack:
@@ -1180,7 +1180,7 @@ Kiddy_StateEnguardeAttack:
 	orrs r0, r1
 	str r0, [r5, #0x10]
 	b _08050938
-	.incbin "baserom_e3.gba", 0x508DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080508DC:
 	.word 0x08728E34
 _080508E0:
@@ -1337,7 +1337,7 @@ _080509E8:
 	movs r2, #0x3d
 	bl Hitbox_Init
 	b _08050A16
-	.incbin "baserom_e3.gba", 0x50A02, 0x2
+	.hword 0x0000 @ alignment padding
 _08050A04:
 	.word gGameState
 _08050A08:
@@ -1405,7 +1405,7 @@ Kiddy_StateEnguardeCharge:
 	ldr r0, [r6, #0x10]
 	orrs r0, r1
 	b _08050A90
-	.incbin "baserom_e3.gba", 0x50A82, 0x2
+	.hword 0x0000 @ alignment padding
 _08050A84:
 	.word 0x08728E34
 _08050A88:
@@ -1454,7 +1454,7 @@ _08050AB6:
 	bls _08050AE8
 	ldr r2, _08050AE4 @ =0x08050BC9
 	b _08050AEA
-	.incbin "baserom_e3.gba", 0x50ADA, 0x2
+	.hword 0x0000 @ alignment padding
 _08050ADC:
 	.word 0x08728E4C
 _08050AE0:
@@ -1531,7 +1531,7 @@ _08050B54:
 	movs r2, #0x3d
 	bl Hitbox_Init
 	b _08050B92
-	.incbin "baserom_e3.gba", 0x50B76, 0x2
+	.hword 0x0000 @ alignment padding
 _08050B78:
 	.word 0x08728E4C
 _08050B7C:
@@ -1572,7 +1572,7 @@ _08050BB8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x50BC6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateEnguardeSuperDash
 Kiddy_StateEnguardeSuperDash:
@@ -1609,7 +1609,7 @@ Kiddy_StateEnguardeSuperDash:
 	movs r0, #0xa0
 	lsls r0, r0, #3
 	b _08050C16
-	.incbin "baserom_e3.gba", 0x50C0E, 0x2
+	.hword 0x0000 @ alignment padding
 _08050C10:
 	.word 0x08728E2C
 _08050C14:
@@ -1708,7 +1708,7 @@ _08050CA0:
 	movs r2, #0x3d
 	bl Hitbox_Init
 	b _08050CDE
-	.incbin "baserom_e3.gba", 0x50CCA, 0x2
+	.hword 0x0000 @ alignment padding
 _08050CCC:
 	.word gGameState
 _08050CD0:
@@ -1778,7 +1778,7 @@ _08050D3A:
 	bgt _08050D82
 	str r3, [r2, #0x2c]
 	b _08050D82
-	.incbin "baserom_e3.gba", 0x50D4A, 0x2
+	.hword 0x0000 @ alignment padding
 _08050D4C:
 	.word 0x0000017F
 _08050D50:
@@ -1813,7 +1813,7 @@ _08050D80:
 _08050D82:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x50D86, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_EnguardeAccelY
 Kiddy_EnguardeAccelY:
@@ -1852,7 +1852,7 @@ _08050DBA:
 	bgt _08050E02
 	str r3, [r2, #0x30]
 	b _08050E02
-	.incbin "baserom_e3.gba", 0x50DCA, 0x2
+	.hword 0x0000 @ alignment padding
 _08050DCC:
 	.word 0x000001FF
 _08050DD0:
@@ -1887,7 +1887,7 @@ _08050E00:
 _08050E02:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x50E06, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateSquitterIdle
 Kiddy_StateSquitterIdle:
@@ -1942,7 +1942,7 @@ _08050E50:
 	ble _08050E74
 	ldr r2, _08050E70 @ =0x08051515
 	b _08050EDA
-	.incbin "baserom_e3.gba", 0x50E6E, 0x2
+	.hword 0x0000 @ alignment padding
 _08050E70:
 	.word Kiddy_StateSquitterFall+1
 _08050E74:
@@ -1969,7 +1969,7 @@ _08050E98:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _08050EDE
-	.incbin "baserom_e3.gba", 0x50EA2, 0x2
+	.hword 0x0000 @ alignment padding
 _08050EA4:
 	.word Kiddy_StateSquitterJump+1
 _08050EA8:
@@ -1990,7 +1990,7 @@ _08050EA8:
 	str r2, [r4, #0x5c]
 	str r7, [r4, #0x68]
 	b _08050EDE
-	.incbin "baserom_e3.gba", 0x50ECA, 0x2
+	.hword 0x0000 @ alignment padding
 _08050ECC:
 	.word Kiddy_StateSquitterRun+1
 _08050ED0:
@@ -2034,7 +2034,7 @@ _08050F00:
 	beq _08050F54
 	ldr r0, _08050F28 @ =0x08728E74
 	b _08050F46
-	.incbin "baserom_e3.gba", 0x50F1E, 0x2
+	.hword 0x0000 @ alignment padding
 _08050F20:
 	.word 0x08728E54
 _08050F24:
@@ -2075,7 +2075,7 @@ _08050F5E:
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	b _08050FDE
-	.incbin "baserom_e3.gba", 0x50F6A, 0x2
+	.hword 0x0000 @ alignment padding
 _08050F6C:
 	.word 0x08728E54
 _08050F70:
@@ -2122,7 +2122,7 @@ _08050FB2:
 	mov r0, r8
 	ldr r1, [r0, #0x1c]
 	b _08050FDA
-	.incbin "baserom_e3.gba", 0x50FC6, 0x2
+	.hword 0x0000 @ alignment padding
 _08050FC8:
 	.word 0x08728E74
 _08050FCC:
@@ -2173,7 +2173,7 @@ _08051012:
 	movs r2, #0x19
 	bl Hitbox_Init
 	b _08051040
-	.incbin "baserom_e3.gba", 0x5102A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805102C:
 	.word 0x08728E8C
 _08051030:
@@ -2201,7 +2201,7 @@ _08051054:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x51062, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_SquitterDecelX
 Kiddy_SquitterDecelX:
@@ -2236,7 +2236,7 @@ _08051092:
 _08051096:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5109A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateSquitterWalk
 Kiddy_StateSquitterWalk:
@@ -2296,7 +2296,7 @@ _080510DC:
 	adds r1, r5, #0
 	bl Player_DismountAnimal
 	b _0805126C
-	.incbin "baserom_e3.gba", 0x5110A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805110C:
 	.word 0x08728E5C
 _08051110:
@@ -2343,7 +2343,7 @@ _08051158:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _080511A0
-	.incbin "baserom_e3.gba", 0x51162, 0x2
+	.hword 0x0000 @ alignment padding
 _08051164:
 	.word Kiddy_StateSquitterJump+1
 _08051168:
@@ -2360,7 +2360,7 @@ _08051168:
 	str r2, [r4, #0x5c]
 	str r3, [r4, #0x68]
 	b _080511A0
-	.incbin "baserom_e3.gba", 0x51182, 0x2
+	.hword 0x0000 @ alignment padding
 _08051184:
 	.word Kiddy_StateSquitterRun+1
 _08051188:
@@ -2380,7 +2380,7 @@ _080511A0:
 	adds r1, r5, #0
 	bl CallViaR2
 	b _0805126C
-	.incbin "baserom_e3.gba", 0x511AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080511AC:
 	.word Kiddy_StateSquitterIdle+1
 _080511B0:
@@ -2453,7 +2453,7 @@ _0805121E:
 	movs r2, #0x19
 	bl Hitbox_Init
 	b _08051258
-	.incbin "baserom_e3.gba", 0x5123E, 0x2
+	.hword 0x0000 @ alignment padding
 _08051240:
 	.word 0x08728E6C
 _08051244:
@@ -2483,7 +2483,7 @@ _0805126C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5127A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateSquitterRun
 Kiddy_StateSquitterRun:
@@ -2582,7 +2582,7 @@ _08051328:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _0805135E
-	.incbin "baserom_e3.gba", 0x51332, 0x2
+	.hword 0x0000 @ alignment padding
 _08051334:
 	.word Kiddy_StateSquitterJump+1
 _08051338:
@@ -2595,7 +2595,7 @@ _08051338:
 	bne _08051350
 	ldr r2, _0805134C @ =0x08050E09
 	b _0805135A
-	.incbin "baserom_e3.gba", 0x5134A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805134C:
 	.word Kiddy_StateSquitterIdle+1
 _08051350:
@@ -2687,7 +2687,7 @@ _080513E2:
 	movs r2, #0x19
 	bl Hitbox_Init
 	b _0805141C
-	.incbin "baserom_e3.gba", 0x51402, 0x2
+	.hword 0x0000 @ alignment padding
 _08051404:
 	.word 0x08728E6C
 _08051408:
@@ -2717,7 +2717,7 @@ _08051430:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5143E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_SquitterRunAccelX
 Kiddy_SquitterRunAccelX:
@@ -2767,7 +2767,7 @@ _08051488:
 _0805148A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5148E, 0x2
+	.hword 0x0000 @ alignment padding
 _08051490:
 	.word 0xFFFFFDA0
 
@@ -2808,7 +2808,7 @@ _080514C6:
 	bgt _0805150E
 	str r3, [r2, #0x2c]
 	b _0805150E
-	.incbin "baserom_e3.gba", 0x514D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080514D8:
 	.word 0x0000017F
 _080514DC:
@@ -2843,7 +2843,7 @@ _0805150C:
 _0805150E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x51512, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateSquitterFall
 Kiddy_StateSquitterFall:
@@ -2947,7 +2947,7 @@ _080515AC:
 	adds r1, r4, #0
 	bl Player_DismountAnimal
 	b _08051750
-	.incbin "baserom_e3.gba", 0x515DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080515DC:
 	.word 0x08728E6C
 _080515E0:
@@ -3114,7 +3114,7 @@ _080516FE:
 	movs r2, #0x19
 	bl Hitbox_Init
 	b _0805173C
-	.incbin "baserom_e3.gba", 0x51726, 0x2
+	.hword 0x0000 @ alignment padding
 _08051728:
 	.word 0x08728E74
 _0805172C:
@@ -3140,7 +3140,7 @@ _08051750:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5175A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateSquitterHardFall
 Kiddy_StateSquitterHardFall:
@@ -3241,7 +3241,7 @@ _08051806:
 	lsls r2, r2, #1
 	bl AnimChannel_SetScript
 	b _0805182E
-	.incbin "baserom_e3.gba", 0x5181A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805181C:
 	.word 0x08728E7C
 _08051820:
@@ -3411,7 +3411,7 @@ _0805193E:
 	adds r1, r5, #0
 	bl CallViaR2
 	b _08051C7E
-	.incbin "baserom_e3.gba", 0x51966, 0x2
+	.hword 0x0000 @ alignment padding
 _08051968:
 	.word Kiddy_StateSquawksGrabBarrel+1
 _0805196C:
@@ -3454,7 +3454,7 @@ _080519B2:
 	bne _080519CE
 	ldr r0, _080519BC @ =0x0801D84D
 	b _080519CA
-	.incbin "baserom_e3.gba", 0x519BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080519BC:
 	.word Barrel20_StateIdle+1
 _080519C0:
@@ -3476,7 +3476,7 @@ _080519CE:
 	ands r0, r1
 	str r0, [r4, #0x10]
 	b _08051A58
-	.incbin "baserom_e3.gba", 0x519DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080519E0:
 	.word DkBarrel_StateIdle+1
 _080519E4:
@@ -3506,7 +3506,7 @@ _08051A04:
 	cmp r0, #0x11
 	beq _08051A34
 	b _08051A54
-	.incbin "baserom_e3.gba", 0x51A16, 0x2
+	.hword 0x0000 @ alignment padding
 _08051A18:
 	.word 0xFFFFFF00
 _08051A1C:
@@ -3519,7 +3519,7 @@ _08051A1C:
 	ldr r3, [sp]
 	str r6, [r3]
 	b _08051A54
-	.incbin "baserom_e3.gba", 0x51A2E, 0x2
+	.hword 0x0000 @ alignment padding
 _08051A30:
 	.word Barrel20_StartThrow+1
 _08051A34:
@@ -3530,7 +3530,7 @@ _08051A34:
 	ldr r0, [sp]
 	str r6, [r0]
 	b _08051A54
-	.incbin "baserom_e3.gba", 0x51A42, 0x2
+	.hword 0x0000 @ alignment padding
 _08051A44:
 	.word SteelBarrel_StartThrow+1
 _08051A48:
@@ -3558,7 +3558,7 @@ _08051A58:
 	adds r1, r5, #0
 	bl Player_SquawksFastAccelX
 	b _08051A8E
-	.incbin "baserom_e3.gba", 0x51A76, 0x2
+	.hword 0x0000 @ alignment padding
 _08051A78:
 	.word DkBarrel_StartThrow+1
 _08051A7C:
@@ -3612,7 +3612,7 @@ _08051ACE:
 	adds r1, r5, #0
 	bl Kiddy_SquawksAnimFlap
 	b _08051BA6
-	.incbin "baserom_e3.gba", 0x51AE2, 0x2
+	.hword 0x0000 @ alignment padding
 _08051AE4:
 	.word 0x08728EAC
 _08051AE8:
@@ -3659,7 +3659,7 @@ _08051B14:
 	movs r0, #0
 	str r0, [r1, #0x20]
 	b _08051BA6
-	.incbin "baserom_e3.gba", 0x51B42, 0x2
+	.hword 0x0000 @ alignment padding
 _08051B44:
 	.word 0x08728EAC
 _08051B48:
@@ -3831,7 +3831,7 @@ _08051C7E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x51C8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateSquawksGrabBarrel
 Kiddy_StateSquawksGrabBarrel:
@@ -3874,7 +3874,7 @@ _08051CD0:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _08051DFA
-	.incbin "baserom_e3.gba", 0x51CDA, 0x2
+	.hword 0x0000 @ alignment padding
 _08051CDC:
 	.word 0x08728E94
 _08051CE0:
@@ -3893,7 +3893,7 @@ _08051CE4:
 	ands r0, r1
 	ldr r2, [r4]
 	b _08051D6C
-	.incbin "baserom_e3.gba", 0x51CFE, 0x2
+	.hword 0x0000 @ alignment padding
 _08051D00:
 	.word SteelBarrel_StateThrown+1
 _08051D04:
@@ -3975,7 +3975,7 @@ _08051D6C:
 	cmp r0, #0x11
 	beq _08051DA8
 	b _08051DE8
-	.incbin "baserom_e3.gba", 0x51D96, 0x2
+	.hword 0x0000 @ alignment padding
 _08051D98:
 	.word 0xFFFFF200
 _08051D9C:
@@ -4089,7 +4089,7 @@ _08051E64:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x51E72, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_SquawksAnimFlap
 Kiddy_SquawksAnimFlap:
@@ -4190,7 +4190,7 @@ _08051F06:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x51F2E, 0x2
+	.hword 0x0000 @ alignment padding
 _08051F30:
 	.word gPlayerData
 _08051F34:
@@ -4285,7 +4285,7 @@ _08051FCE:
 	str r2, [r5, #0x5c]
 	str r4, [r5, #0x68]
 	b _08052116
-	.incbin "baserom_e3.gba", 0x51FEA, 0x2
+	.hword 0x0000 @ alignment padding
 _08051FEC:
 	.word 0x0872ACA4
 _08051FF0:
@@ -4335,7 +4335,7 @@ _08052030:
 	cmp r0, #0xf
 	beq _08052090
 	b _080520D4
-	.incbin "baserom_e3.gba", 0x5204A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805204C:
 	.word 0xFFFFFF00
 _08052050:
@@ -4497,7 +4497,7 @@ Kiddy_StateBarrelCarryIdle:
 	str r2, [r4, #0x5c]
 	str r5, [r4, #0x68]
 	b _08052236
-	.incbin "baserom_e3.gba", 0x5217E, 0x2
+	.hword 0x0000 @ alignment padding
 _08052180:
 	.word 0x0872ACA4
 _08052184:
@@ -4536,7 +4536,7 @@ _080521C0:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _08052236
-	.incbin "baserom_e3.gba", 0x521CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080521CC:
 	.word Kiddy_StateBarrelThrow+1
 _080521D0:
@@ -4563,7 +4563,7 @@ _080521F4:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _08052236
-	.incbin "baserom_e3.gba", 0x521FE, 0x2
+	.hword 0x0000 @ alignment padding
 _08052200:
 	.word Kiddy_StateBarrelCarryJump+1
 _08052204:
@@ -4574,7 +4574,7 @@ _08052204:
 	beq _08052218
 	ldr r2, _08052214 @ =0x080527E1
 	b _08052232
-	.incbin "baserom_e3.gba", 0x52212, 0x2
+	.hword 0x0000 @ alignment padding
 _08052214:
 	.word Kiddy_StateBarrelCarryWalk+1
 _08052218:
@@ -4801,7 +4801,7 @@ _08052398:
 	cmp r0, #0xf
 	beq _080523C0
 	b _080523CE
-	.incbin "baserom_e3.gba", 0x523B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080523B4:
 	.word 0x08729230
 _080523B8:
@@ -4850,7 +4850,7 @@ _08052400:
 	cmp r0, #0xf
 	beq _08052440
 	b _0805254C
-	.incbin "baserom_e3.gba", 0x5240E, 0x2
+	.hword 0x0000 @ alignment padding
 _08052410:
 	.word 0x0872ACAC
 _08052414:
@@ -4866,7 +4866,7 @@ _0805241E:
 	ldr r0, [r5, #0x1c]
 	str r6, [r0, #0x20]
 	b _0805252E
-	.incbin "baserom_e3.gba", 0x5242A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805242C:
 	.word 0x087291A0
 _08052430:
@@ -4973,7 +4973,7 @@ _080524C0:
 	cmp r0, #0xf
 	beq _08052524
 	b _0805254C
-	.incbin "baserom_e3.gba", 0x524F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080524F8:
 	.word 0x0872ACC4
 _080524FC:
@@ -5009,7 +5009,7 @@ _0805252E:
 	movs r2, #0
 	bl AnimChannel_SetScriptKeepTime
 	b _0805254C
-	.incbin "baserom_e3.gba", 0x52536, 0x2
+	.hword 0x0000 @ alignment padding
 _08052538:
 	.word 0x08729200
 _0805253C:
@@ -5086,7 +5086,7 @@ _08052594:
 	cmp r0, #0xf
 	beq _080525F4
 	b _08052612
-	.incbin "baserom_e3.gba", 0x525CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080525CC:
 	.word 0x0872AC9C
 _080525D0:
@@ -5099,21 +5099,21 @@ _080525D4:
 	ldr r2, [r5, #0x1c]
 	ldr r1, _080525E4 @ =0x08729198
 	b _08052604
-	.incbin "baserom_e3.gba", 0x525E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080525E4:
 	.word 0x08729198
 _080525E8:
 	ldr r2, [r5, #0x1c]
 	ldr r1, _080525F0 @ =0x087291C8
 	b _08052604
-	.incbin "baserom_e3.gba", 0x525EE, 0x2
+	.hword 0x0000 @ alignment padding
 _080525F0:
 	.word 0x087291C8
 _080525F4:
 	ldr r2, [r5, #0x1c]
 	ldr r1, _080525FC @ =0x087291F8
 	b _08052604
-	.incbin "baserom_e3.gba", 0x525FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080525FC:
 	.word 0x087291F8
 _08052600:
@@ -5151,7 +5151,7 @@ _08052636:
 	cmp r0, r1
 	ble _08052654
 	b _08052652
-	.incbin "baserom_e3.gba", 0x52646, 0x2
+	.hword 0x0000 @ alignment padding
 _08052648:
 	.word 0x08729228
 _0805264C:
@@ -5176,7 +5176,7 @@ _08052654:
 	cmp r0, #0xf
 	beq _0805267C
 	b _08052688
-	.incbin "baserom_e3.gba", 0x52672, 0x2
+	.hword 0x0000 @ alignment padding
 _08052674:
 	.word 0xFFFFFF00
 _08052678:
@@ -5245,7 +5245,7 @@ _080526E4:
 	cmp r0, #0xf
 	beq _08052768
 	b _080527A8
-	.incbin "baserom_e3.gba", 0x526FE, 0x2
+	.hword 0x0000 @ alignment padding
 _08052700:
 	.word 0xFFFFFF00
 _08052704:
@@ -5299,7 +5299,7 @@ _08052748:
 	str r1, [r5, #0x6c]
 	str r4, [r2]
 	b _080527A8
-	.incbin "baserom_e3.gba", 0x52762, 0x2
+	.hword 0x0000 @ alignment padding
 _08052764:
 	.word SteelBarrel_StateIdle+1
 _08052768:
@@ -5330,7 +5330,7 @@ _08052794:
 	str r0, [r5, #0x5c]
 	str r1, [r5, #0x6c]
 	b _080527A8
-	.incbin "baserom_e3.gba", 0x5279A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805279C:
 	.word DkBarrel_StateIdle+1
 _080527A0:
@@ -5365,7 +5365,7 @@ _080527D0:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x527DE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateBarrelCarryWalk
 Kiddy_StateBarrelCarryWalk:
@@ -5394,7 +5394,7 @@ Kiddy_StateBarrelCarryWalk:
 	str r2, [r4, #0x5c]
 	str r5, [r4, #0x68]
 	b _0805293A
-	.incbin "baserom_e3.gba", 0x52816, 0x2
+	.hword 0x0000 @ alignment padding
 _08052818:
 	.word 0x0872ACA4
 _0805281C:
@@ -5485,7 +5485,7 @@ _080528B4:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _0805293A
-	.incbin "baserom_e3.gba", 0x528BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080528C0:
 	.word 0x08729238
 _080528C4:
@@ -5521,7 +5521,7 @@ _080528F8:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _0805293A
-	.incbin "baserom_e3.gba", 0x52902, 0x2
+	.hword 0x0000 @ alignment padding
 _08052904:
 	.word Kiddy_StateBarrelThrow+1
 _08052908:
@@ -5571,7 +5571,7 @@ _08052948:
 	adds r1, r6, #0
 	bl Kiddy_BarrelCarryAnimWalk
 	b _08052976
-	.incbin "baserom_e3.gba", 0x52962, 0x2
+	.hword 0x0000 @ alignment padding
 _08052964:
 	.word 0x0872ACB4
 _08052968:
@@ -5600,7 +5600,7 @@ _08052996:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5299E, 0x2
+	.hword 0x0000 @ alignment padding
 _080529A0:
 	.word 0x0872ACBC
 
@@ -5626,7 +5626,7 @@ _080529BE:
 _080529C2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x529C6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_BarrelCarryAnimWalk
 Kiddy_BarrelCarryAnimWalk:
@@ -5732,7 +5732,7 @@ _08052A82:
 	ldr r0, [r4, #0x1c]
 	str r1, [r0, #0x20]
 	b _08052AC4
-	.incbin "baserom_e3.gba", 0x52A8A, 0x2
+	.hword 0x0000 @ alignment padding
 _08052A8C:
 	.word 0x08729240
 _08052A90:
@@ -5769,7 +5769,7 @@ _08052AC4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x52ACE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_BarrelCarryAccelX
 Kiddy_BarrelCarryAccelX:
@@ -5808,7 +5808,7 @@ _08052B02:
 	bgt _08052B52
 	str r3, [r2, #0x2c]
 	b _08052B52
-	.incbin "baserom_e3.gba", 0x52B12, 0x2
+	.hword 0x0000 @ alignment padding
 _08052B14:
 	.word 0x0000023F
 _08052B18:
@@ -5824,7 +5824,7 @@ _08052B28:
 	adds r0, r0, r1
 	str r0, [r2, #0x2c]
 	b _08052B52
-	.incbin "baserom_e3.gba", 0x52B2E, 0x2
+	.hword 0x0000 @ alignment padding
 _08052B30:
 	.word 0xFFFFFEFC
 _08052B34:
@@ -5848,7 +5848,7 @@ _08052B50:
 _08052B52:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x52B56, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateBarrelCarryFall
 Kiddy_StateBarrelCarryFall:
@@ -5883,7 +5883,7 @@ Kiddy_StateBarrelCarryFall:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x52B9A, 0x2
+	.hword 0x0000 @ alignment padding
 _08052B9C:
 	.word 0x0872ACC4
 _08052BA0:
@@ -5919,7 +5919,7 @@ Kiddy_StateBarrelCarryJump:
 	adds r1, r6, #0
 	bl CallViaR4
 	b _08052D3C
-	.incbin "baserom_e3.gba", 0x52BE2, 0x2
+	.hword 0x0000 @ alignment padding
 _08052BE4:
 	.word 0x0872ABF4
 _08052BE8:
@@ -6099,7 +6099,7 @@ _08052D3C:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x52D42, 0x2
+	.hword 0x0000 @ alignment padding
 _08052D44:
 	.word 0x0872ACCC
 
@@ -6159,7 +6159,7 @@ _08052D88:
 	cmp r0, #0xf
 	beq _08052DE0
 	b _08052E14
-	.incbin "baserom_e3.gba", 0x52DB2, 0x2
+	.hword 0x0000 @ alignment padding
 _08052DB4:
 	.word 0x0872ACD4
 _08052DB8:
@@ -6319,7 +6319,7 @@ Kiddy_TryPickUpBarrel:
 	bl CallViaR2
 	movs r0, #1
 	b _08052EE6
-	.incbin "baserom_e3.gba", 0x52EDE, 0x2
+	.hword 0x0000 @ alignment padding
 _08052EE0:
 	.word Kiddy_StateBarrelPickUp+1
 _08052EE4:
@@ -6468,7 +6468,7 @@ _08052FD0:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x52FF2, 0x2
+	.hword 0x0000 @ alignment padding
 _08052FF4:
 	.word gTerrain
 _08052FF8:
@@ -6520,7 +6520,7 @@ _08053040:
 	ldr r0, [r7, #0x1c]
 	str r1, [r0, #0x20]
 	b _0805307C
-	.incbin "baserom_e3.gba", 0x5305A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805305C:
 	.word 0x08728E94
 _08053060:
@@ -6556,7 +6556,7 @@ _0805307C:
 	movs r0, #0xa0
 	lsls r0, r0, #2
 	b _080530A2
-	.incbin "baserom_e3.gba", 0x5309A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805309C:
 	.word 0x0872AB6C
 _080530A0:
@@ -6589,7 +6589,7 @@ _080530BA:
 	ldr r1, [r1]
 	adds r1, r1, r0
 	b _080530F2
-	.incbin "baserom_e3.gba", 0x530D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080530D8:
 	.word 0xFFFFFD80
 _080530DC:
@@ -6635,7 +6635,7 @@ _08053102:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x5312E, 0x2
+	.hword 0x0000 @ alignment padding
 _08053130:
 	.word 0x08053134
 	.word _08053148
@@ -6649,7 +6649,7 @@ _08053148:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _080531B4
-	.incbin "baserom_e3.gba", 0x53152, 0x2
+	.hword 0x0000 @ alignment padding
 _08053154:
 	.word Kiddy_StateEllieIdle+1
 _08053158:
@@ -6658,7 +6658,7 @@ _08053158:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _080531B4
-	.incbin "baserom_e3.gba", 0x53162, 0x2
+	.hword 0x0000 @ alignment padding
 _08053164:
 	.word Kiddy_StateEnguardeIdle+1
 _08053168:
@@ -6667,7 +6667,7 @@ _08053168:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _080531B4
-	.incbin "baserom_e3.gba", 0x53172, 0x2
+	.hword 0x0000 @ alignment padding
 _08053174:
 	.word Kiddy_StateSquitterIdle+1
 _08053178:
@@ -6676,7 +6676,7 @@ _08053178:
 	movs r0, #0
 	str r0, [r4, #0x68]
 	b _080531B4
-	.incbin "baserom_e3.gba", 0x53182, 0x2
+	.hword 0x0000 @ alignment padding
 _08053184:
 	.word Kiddy_StateSquawks+1
 _08053188:
@@ -6708,7 +6708,7 @@ _080531B4:
 	adds r1, r5, #0
 	bl CallViaR2
 	b _080531D2
-	.incbin "baserom_e3.gba", 0x531BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080531C0:
 	.word Kiddy_StateEnguardeIdle+1
 _080531C4:
@@ -6793,7 +6793,7 @@ _08053258:
 	adds r1, r5, #0
 	bl Kiddy_AnimMove
 	b _08053292
-	.incbin "baserom_e3.gba", 0x53266, 0x2
+	.hword 0x0000 @ alignment padding
 _08053268:
 	.word 0x000200C3
 _0805326C:
@@ -6805,7 +6805,7 @@ _0805326C:
 	adds r1, r5, #0
 	bl Kiddy_AnimRun
 	b _08053292
-	.incbin "baserom_e3.gba", 0x5327E, 0x2
+	.hword 0x0000 @ alignment padding
 _08053280:
 	.word 0x0872AB6C
 _08053284:
@@ -6835,7 +6835,7 @@ _08053292:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x532BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080532BC:
 	.word 0x0872AB74
 _080532C0:
@@ -6875,7 +6875,7 @@ _08053308:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x53312, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateFlagpole
 Kiddy_StateFlagpole:
@@ -6920,7 +6920,7 @@ _0805335C:
 	beq _0805337C
 	ldr r0, _08053378 @ =0x0872AA74
 	b _0805337E
-	.incbin "baserom_e3.gba", 0x5336A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805336C:
 	.word gBackground
 _08053370:
@@ -7093,14 +7093,14 @@ _080534B4:
 	ldr r0, [r7]
 	ldr r1, _080534BC @ =0x08728DEC
 	b _080534D0
-	.incbin "baserom_e3.gba", 0x534BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080534BC:
 	.word 0x08728DEC
 _080534C0:
 	ldr r0, [r7]
 	ldr r1, _080534C8 @ =0x08728E2C
 	b _080534D0
-	.incbin "baserom_e3.gba", 0x534C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080534C8:
 	.word 0x08728E2C
 _080534CC:
@@ -7125,7 +7125,7 @@ _080534DA:
 	adds r0, r0, r5
 	mov r8, r0
 	b _08053534
-	.incbin "baserom_e3.gba", 0x534F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080534F4:
 	.word 0x08728E5C
 _080534F8:
@@ -7136,7 +7136,7 @@ _080534F8:
 	ldr r0, [r5, #0x5c]
 	ldr r1, _08053508 @ =0x0872AB74
 	b _08053520
-	.incbin "baserom_e3.gba", 0x53506, 0x2
+	.hword 0x0000 @ alignment padding
 _08053508:
 	.word 0x0872AB74
 _0805350C:
@@ -7217,7 +7217,7 @@ _08053590:
 	adds r1, r5, #0
 	bl Kiddy_AnimSwimSpeed
 	b _080535D4
-	.incbin "baserom_e3.gba", 0x535A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080535A4:
 	.word gBackground
 _080535A8:
@@ -7303,7 +7303,7 @@ _08053630:
 	cmp r0, #0x16
 	beq _08053662
 	b _08053688
-	.incbin "baserom_e3.gba", 0x53656, 0x2
+	.hword 0x0000 @ alignment padding
 _08053658:
 	.word gBackground
 _0805365C:
@@ -7492,7 +7492,7 @@ _080537BE:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x537CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080537CC:
 	.word gActorUnfreezeRequest
 _080537D0:
@@ -7772,7 +7772,7 @@ _080539E8:
 	movs r0, #0
 	str r0, [r6, #0x68]
 	b _08053A2E
-	.incbin "baserom_e3.gba", 0x539F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080539F4:
 	.word Kiddy_StateTeamJump+1
 _080539F8:
@@ -7785,7 +7785,7 @@ _080539F8:
 	beq _08053A10
 	ldr r2, _08053A0C @ =0x08053BAD
 	b _08053A2A
-	.incbin "baserom_e3.gba", 0x53A0A, 0x2
+	.hword 0x0000 @ alignment padding
 _08053A0C:
 	.word Kiddy_StateTeamWalk+1
 _08053A10:
@@ -7838,7 +7838,7 @@ _08053A52:
 	movs r0, #0
 	str r0, [r1, #0x20]
 	b _08053A84
-	.incbin "baserom_e3.gba", 0x53A6E, 0x2
+	.hword 0x0000 @ alignment padding
 _08053A70:
 	.word 0x0872AAE4
 _08053A74:
@@ -7859,7 +7859,7 @@ _08053A84:
 	adds r1, r7, #0
 	bl Kiddy_TeamAnimWalk
 	b _08053B3C
-	.incbin "baserom_e3.gba", 0x53A96, 0x2
+	.hword 0x0000 @ alignment padding
 _08053A98:
 	.word 0x0872AADC
 _08053A9C:
@@ -7950,7 +7950,7 @@ _08053B44:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x53B4A, 0x2
+	.hword 0x0000 @ alignment padding
 _08053B4C:
 	.word 0x0872AAB0
 _08053B50:
@@ -7977,7 +7977,7 @@ Kiddy_TeamAnimPlay:
 _08053B7A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x53B7E, 0x2
+	.hword 0x0000 @ alignment padding
 _08053B80:
 	.word gPartnerActor
 _08053B84:
@@ -8005,7 +8005,7 @@ _08053BA2:
 _08053BA6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x53BAA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Kiddy_StateTeamWalk
 Kiddy_StateTeamWalk:
@@ -8118,7 +8118,7 @@ _08053C68:
 	str r2, [r4, #0x5c]
 	str r7, [r4, #0x68]
 	b _08053CC2
-	.incbin "baserom_e3.gba", 0x53C82, 0x2
+	.hword 0x0000 @ alignment padding
 _08053C84:
 	.word Kiddy_StateTeamThrow+1
 _08053C88:
@@ -8133,7 +8133,7 @@ _08053C88:
 	str r2, [r4, #0x5c]
 	str r1, [r4, #0x68]
 	b _08053CC2
-	.incbin "baserom_e3.gba", 0x53C9E, 0x2
+	.hword 0x0000 @ alignment padding
 _08053CA0:
 	.word Kiddy_StateTeamIdle+1
 _08053CA4:
@@ -8182,7 +8182,7 @@ _08053CF8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x53CFE, 0x2
+	.hword 0x0000 @ alignment padding
 _08053D00:
 	.word 0x0872AAE4
 
@@ -8217,7 +8217,7 @@ _08053D18:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x53D42, 0x2
+	.hword 0x0000 @ alignment padding
 _08053D44:
 	.word gPartnerActor
 _08053D48:
@@ -8334,7 +8334,7 @@ _08053DDE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x53E12, 0x2
+	.hword 0x0000 @ alignment padding
 _08053E14:
 	.word gPartnerData
 _08053E18:
@@ -8423,7 +8423,7 @@ _08053EA0:
 	str r2, [r5, #0x5c]
 	str r6, [r5, #0x68]
 	b _08053F58
-	.incbin "baserom_e3.gba", 0x53EBE, 0x2
+	.hword 0x0000 @ alignment padding
 _08053EC0:
 	.word Kiddy_StateTeamThrow+1
 _08053EC4:
@@ -8511,7 +8511,7 @@ _08053F58:
 	adds r1, r4, #0
 	bl CallViaR2
 	b _08053FD2
-	.incbin "baserom_e3.gba", 0x53F62, 0x2
+	.hword 0x0000 @ alignment padding
 _08053F64:
 	.word Kiddy_StateTeamIdle+1
 _08053F68:
@@ -8536,7 +8536,7 @@ _08053F72:
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	b _08053FB2
-	.incbin "baserom_e3.gba", 0x53F96, 0x2
+	.hword 0x0000 @ alignment padding
 _08053F98:
 	.word 0x0872AACC
 _08053F9C:
@@ -8659,7 +8659,7 @@ _08054060:
 	bne _080540A8
 	ldr r2, _080540A4 @ =0x08049EE9
 	b _080540AA
-	.incbin "baserom_e3.gba", 0x5408A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805408C:
 	.word 0x0872AAC0
 _08054090:
@@ -8721,7 +8721,7 @@ _080540FA:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54102, 0x2
+	.hword 0x0000 @ alignment padding
 _08054104:
 	.word 0x0872AADC
 
@@ -8969,7 +8969,7 @@ _080542CE:
 	movs r0, #0
 	strb r0, [r1, #0x1e]
 	b _08054314
-	.incbin "baserom_e3.gba", 0x542D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080542D8:
 	.word Kiddy_StateIdle+1
 _080542DC:
@@ -9006,7 +9006,7 @@ _08054314:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54322, 0x2
+	.hword 0x0000 @ alignment padding
 _08054324:
 	.word 0x0872AC34
 
@@ -9064,7 +9064,7 @@ _08054386:
 	beq _080543A8
 	ldr r2, _080543A4 @ =0x08049769
 	b _080543F6
-	.incbin "baserom_e3.gba", 0x54392, 0x2
+	.hword 0x0000 @ alignment padding
 _08054394:
 	.word 0x0872AAB0
 _08054398:
@@ -9125,7 +9125,7 @@ _080543F6:
 	adds r1, r5, #0
 	bl CallViaR2
 	b _08054484
-	.incbin "baserom_e3.gba", 0x54406, 0x2
+	.hword 0x0000 @ alignment padding
 _08054408:
 	.word Kiddy_StateTeamIdle+1
 _0805440C:
@@ -9145,7 +9145,7 @@ _08054416:
 	adds r6, r4, #0
 	adds r6, #0xd8
 	b _08054446
-	.incbin "baserom_e3.gba", 0x5442E, 0x2
+	.hword 0x0000 @ alignment padding
 _08054430:
 	.word 0x0872AAB0
 _08054434:
@@ -9193,7 +9193,7 @@ _08054484:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5448A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805448C:
 	.word 0x0872AAB8
 
@@ -9277,7 +9277,7 @@ _08054510:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5452E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Player_SetRocketHitFlag
 Player_SetRocketHitFlag:
@@ -9301,7 +9301,7 @@ Player_SetRocketCrashFlag:
 	movs r0, #1
 	strb r0, [r1]
 	bx lr
-	.incbin "baserom_e3.gba", 0x54552, 0x2
+	.hword 0x0000 @ alignment padding
 _08054554:
 	.word gPlayerData
 _08054558:
@@ -9331,7 +9331,7 @@ Player_StartFallInPit:
 	ldr r1, [r2]
 	ldr r0, _0805458C @ =0x08040379
 	b _08054596
-	.incbin "baserom_e3.gba", 0x54582, 0x2
+	.hword 0x0000 @ alignment padding
 _08054584:
 	.word gGameState
 _08054588:
@@ -9349,7 +9349,7 @@ _08054596:
 	str r0, [r1, #0x68]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x545A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080545A4:
 	.word gPlayerActor
 _080545A8:
@@ -9437,12 +9437,12 @@ RescuedKong_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54656, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RescuedKong_Destroy
 RescuedKong_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x5465A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RescuedKong_SetDiddy
 RescuedKong_SetDiddy:
@@ -9512,7 +9512,7 @@ RescuedKong_StateStand:
 _080546D2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x546D6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RescuedKong_StateTalk
 RescuedKong_StateTalk:
@@ -9598,12 +9598,12 @@ KaosEndCranky_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5477A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosEndCranky_Destroy
 KaosEndCranky_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x5477E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosEndCranky_StateEnter
 KaosEndCranky_StateEnter:
@@ -9685,7 +9685,7 @@ _08054800:
 	movs r0, #2
 	str r0, [r7]
 	b _08054836
-	.incbin "baserom_e3.gba", 0x5481E, 0x2
+	.hword 0x0000 @ alignment padding
 _08054820:
 	.word 0x0872AF08
 _08054824:
@@ -9702,7 +9702,7 @@ _08054836:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5483E, 0x2
+	.hword 0x0000 @ alignment padding
 _08054840:
 	.word 0x0872AF18
 
@@ -9735,7 +9735,7 @@ _0805486C:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x54876, 0x2
+	.hword 0x0000 @ alignment padding
 _08054878:
 	.word 0x0805487C
 	.word _08054898
@@ -9767,7 +9767,7 @@ _08054898:
 	movs r0, #1
 	str r0, [r6]
 	b _0805497A
-	.incbin "baserom_e3.gba", 0x548C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080548C8:
 	.word gCamera
 _080548CC:
@@ -9804,7 +9804,7 @@ _080548EE:
 	movs r0, #4
 	str r0, [r6]
 	b _0805497A
-	.incbin "baserom_e3.gba", 0x54912, 0x2
+	.hword 0x0000 @ alignment padding
 _08054914:
 	.word 0x0872AF08
 _08054918:
@@ -9847,7 +9847,7 @@ _08054950:
 	movs r0, #0
 	str r0, [r2]
 	b _0805497A
-	.incbin "baserom_e3.gba", 0x54966, 0x2
+	.hword 0x0000 @ alignment padding
 _08054968:
 	.word gKeysNew
 _0805496C:
@@ -9861,7 +9861,7 @@ _0805497A:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54982, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosEndKongBack_Init
 KaosEndKongBack_Init:
@@ -9910,7 +9910,7 @@ KaosEndKongBack_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x549E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080549E8:
 	.word 0x0000FFD8
 _080549EC:
@@ -9922,12 +9922,12 @@ KaosEndKongBack_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x549FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosEndKongBack_Destroy
 KaosEndKongBack_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x549FE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosEndKongBack_SetKiddy
 KaosEndKongBack_SetKiddy:
@@ -10006,7 +10006,7 @@ _08054A86:
 	str r0, [r4, #0x68]
 	ldr r0, _08054A94 @ =0x08054AF1
 	b _08054AB4
-	.incbin "baserom_e3.gba", 0x54A8E, 0x2
+	.hword 0x0000 @ alignment padding
 _08054A90:
 	.word gPartnerActor
 _08054A94:
@@ -10044,7 +10044,7 @@ _08054AC8:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54ACE, 0x2
+	.hword 0x0000 @ alignment padding
 _08054AD0:
 	.word gPartnerActor
 _08054AD4:
@@ -10065,7 +10065,7 @@ KaosEndStandIn_Update:
 	thumb_func_start KaosEndStandIn_Destroy
 KaosEndStandIn_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x54AEE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosEndStandIn_StateDixieTurn
 KaosEndStandIn_StateDixieTurn:
@@ -10084,7 +10084,7 @@ KaosEndStandIn_StateDixieTurn:
 	ldr r0, _08054B10 @ =0x08054BD1
 	str r0, [r4, #0x5c]
 	b _08054B1E
-	.incbin "baserom_e3.gba", 0x54B0E, 0x2
+	.hword 0x0000 @ alignment padding
 _08054B10:
 	.word KaosEndStandIn_StateDixieLeave+1
 _08054B14:
@@ -10126,7 +10126,7 @@ _08054B58:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54B5E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosEndStandIn_StateKiddyTurn
 KaosEndStandIn_StateKiddyTurn:
@@ -10168,7 +10168,7 @@ _08054B8A:
 	eors r0, r6
 	str r0, [r4, #0x10]
 	b _08054BC4
-	.incbin "baserom_e3.gba", 0x54BAA, 0x2
+	.hword 0x0000 @ alignment padding
 _08054BAC:
 	.word KaosEndStandIn_StateKiddyLeave+1
 _08054BB0:
@@ -10185,7 +10185,7 @@ _08054BC4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54BCA, 0x2
+	.hword 0x0000 @ alignment padding
 _08054BCC:
 	.word KaosEndStandIn_StateKiddyLeave+1
 
@@ -10223,7 +10223,7 @@ _08054C08:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54C0E, 0x2
+	.hword 0x0000 @ alignment padding
 _08054C10:
 	.word 0x0872A310
 _08054C14:
@@ -10272,7 +10272,7 @@ _08054C64:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54C6A, 0x2
+	.hword 0x0000 @ alignment padding
 _08054C6C:
 	.word 0x0872AB64
 _08054C70:
@@ -10283,7 +10283,7 @@ _08054C74:
 	thumb_func_start KaosEndStandIn_StateDone
 KaosEndStandIn_StateDone:
 	bx lr
-	.incbin "baserom_e3.gba", 0x54C7A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosEndKongBack_StateWalk
 KaosEndKongBack_StateWalk:
@@ -10484,12 +10484,12 @@ KaosCapsule_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54E12, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosCapsule_Destroy
 KaosCapsule_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x54E16, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosCapsule_SignalKongLeft
 KaosCapsule_SignalKongLeft:
@@ -10505,7 +10505,7 @@ KaosCapsule_SignalKongLeft:
 	str r1, [r0]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x54E32, 0x2
+	.hword 0x0000 @ alignment padding
 _08054E34:
 	.word gActorList
 
@@ -10527,7 +10527,7 @@ KaosCapsule_StateFall:
 	movs r1, #0x20
 	bl Player_SetScriptedInput
 	b _08054E7C
-	.incbin "baserom_e3.gba", 0x54E5A, 0x2
+	.hword 0x0000 @ alignment padding
 _08054E5C:
 	.word gPlayerActor
 _08054E60:
@@ -10615,7 +10615,7 @@ _08054EE4:
 	ldr r0, _08054F18 @ =0x08054F79
 	str r0, [r5, #0x5c]
 	b _08054F3C
-	.incbin "baserom_e3.gba", 0x54F12, 0x2
+	.hword 0x0000 @ alignment padding
 _08054F14:
 	.word 0x0000011B
 _08054F18:
@@ -10767,7 +10767,7 @@ _0805501C:
 	str r0, [r4]
 	movs r0, #1
 	b _08055220
-	.incbin "baserom_e3.gba", 0x5504E, 0x2
+	.hword 0x0000 @ alignment padding
 _08055050:
 	.word RescuedKong_StateTalk+1
 _08055054:
@@ -10805,7 +10805,7 @@ _08055068:
 	str r0, [r4]
 	movs r0, #2
 	b _08055220
-	.incbin "baserom_e3.gba", 0x5509A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805509C:
 	.word RescuedKong_StateStand+1
 _080550A0:
@@ -10841,7 +10841,7 @@ _080550B8:
 	str r0, [r1]
 	movs r0, #3
 	b _08055220
-	.incbin "baserom_e3.gba", 0x550E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080550E4:
 	.word RescuedKong_StateStand+1
 _080550E8:
@@ -10872,7 +10872,7 @@ _080550FC:
 	str r0, [r1]
 	movs r0, #4
 	b _08055220
-	.incbin "baserom_e3.gba", 0x5511E, 0x2
+	.hword 0x0000 @ alignment padding
 _08055120:
 	.word 0x00000197
 _08055124:
@@ -10901,7 +10901,7 @@ _08055128:
 	bl Actor_Spawn
 	ldr r0, _08055164 @ =0x0000011F
 	b _0805517E
-	.incbin "baserom_e3.gba", 0x5515A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805515C:
 	.word gGameState
 _08055160:
@@ -10969,7 +10969,7 @@ _0805519C:
 	str r0, [r1, #0x5c]
 	movs r0, #7
 	b _08055220
-	.incbin "baserom_e3.gba", 0x551E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080551E8:
 	.word 0x0000011D
 _080551EC:
@@ -11006,7 +11006,7 @@ _08055222:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5522A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ExitRoomWarp_Init
 ExitRoomWarp_Init:
@@ -11032,7 +11032,7 @@ ExitRoomWarp_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5525E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ExitRoomWarp_Update
 ExitRoomWarp_Update:
@@ -11040,12 +11040,12 @@ ExitRoomWarp_Update:
 	bl ExitRoomWarp_HandleMessage
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5526A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ExitRoomWarp_Destroy
 ExitRoomWarp_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x5526E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ExitRoomWarp_HandleMessage
 ExitRoomWarp_HandleMessage:
@@ -11071,7 +11071,7 @@ _0805528E:
 	str r0, [r1]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5529A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805529C:
 	.word gPlayerData
 _080552A0:
@@ -11094,12 +11094,12 @@ FlameBurst_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x552BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FlameBurst_Destroy
 FlameBurst_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x552C2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FlameBurst_StateWait
 FlameBurst_StateWait:
@@ -11132,7 +11132,7 @@ _080552F4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x552FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080552FC:
 	.word FlameBurst_StateBurst+1
 
@@ -11166,7 +11166,7 @@ _08055330:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x55336, 0x2
+	.hword 0x0000 @ alignment padding
 _08055338:
 	.word FlameBurst_StateWait+1
 
@@ -11251,7 +11251,7 @@ LevelFlagpole_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x553EA, 0x2
+	.hword 0x0000 @ alignment padding
 _080553EC:
 	.word 0x0000FF98
 _080553F0:
@@ -11399,7 +11399,7 @@ _080554F4:
 	movs r2, #0x54
 	bl Hitbox_Init
 	b _08055526
-	.incbin "baserom_e3.gba", 0x5550E, 0x2
+	.hword 0x0000 @ alignment padding
 _08055510:
 	.word 0x0872AF8C
 _08055514:
@@ -11433,7 +11433,7 @@ LevelFlagpole_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5554E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start LevelFlagpole_UpdateFlag
 LevelFlagpole_UpdateFlag:
@@ -11525,7 +11525,7 @@ _080555F0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x555F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080555F8:
 	.word gObjPalIds
 _080555FC:
@@ -11819,7 +11819,7 @@ _08055834:
 	thumb_func_start BreakableWall_Destroy
 BreakableWall_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x55842, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BreakablePlank_Init
 BreakablePlank_Init:
@@ -11999,12 +11999,12 @@ _080559AE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x559B6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BreakablePlank_Destroy
 BreakablePlank_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x559BA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BreakablePlank_ClearMessage
 BreakablePlank_ClearMessage:
@@ -12076,7 +12076,7 @@ PlayerKong2_Init:
 	ldr r0, _08055A68 @ =0x0805C841
 	str r0, [r5, #0x5c]
 	b _08055AA4
-	.incbin "baserom_e3.gba", 0x55A42, 0x2
+	.hword 0x0000 @ alignment padding
 _08055A44:
 	.word 0x0000040C
 _08055A48:
@@ -12150,7 +12150,7 @@ _08055AB8:
 	ldr r0, _08055AD8 @ =0x08058CA9
 	str r0, [r5, #0x5c]
 	b _08055B14
-	.incbin "baserom_e3.gba", 0x55ACE, 0x2
+	.hword 0x0000 @ alignment padding
 _08055AD0:
 	.word gPlayerActor
 _08055AD4:
@@ -12276,7 +12276,7 @@ _08055BB4:
 	movs r1, #0x4e
 	bl Player_RecordAction
 	b _08055C00
-	.incbin "baserom_e3.gba", 0x55BCA, 0x2
+	.hword 0x0000 @ alignment padding
 _08055BCC:
 	.word gPlayerActor
 _08055BD0:
@@ -12289,7 +12289,7 @@ _08055BD0:
 	movs r1, #0x4f
 	bl Player_RecordAction
 	b _08055C00
-	.incbin "baserom_e3.gba", 0x55BE6, 0x2
+	.hword 0x0000 @ alignment padding
 _08055BE8:
 	.word gPlayerActor
 _08055BEC:
@@ -12397,7 +12397,7 @@ PlayerKong2_Destroy:
 	bl Free
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x55CBE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_UpdateMotion
 Partner_UpdateMotion:
@@ -12491,7 +12491,7 @@ _08055D6A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x55D76, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PlayerHistory_ApplyDelta
 PlayerHistory_ApplyDelta:
@@ -12634,7 +12634,7 @@ _08055E6A:
 	strb r1, [r0]
 	strb r2, [r3]
 	b _08055ED0
-	.incbin "baserom_e3.gba", 0x55E82, 0x2
+	.hword 0x0000 @ alignment padding
 _08055E84:
 	.word gLevelState
 _08055E88:
@@ -12700,7 +12700,7 @@ _08055EFC:
 	movs r3, #0x3c
 	bl Player_RecordActionAtXY
 	b _080562DA
-	.incbin "baserom_e3.gba", 0x55F0E, 0x2
+	.hword 0x0000 @ alignment padding
 _08055F10:
 	.word gPartnerActor
 _08055F14:
@@ -12795,12 +12795,90 @@ _08055FA0:
 	adds r4, #0x74
 	str r4, [sp, #8]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x55FB6, 0x2
+	.hword 0x0000 @ alignment padding
 _08055FB8:
 	.word gPlayerHistoryRead
 _08055FBC:
 	.word 0x08055FC0
-	.incbin "baserom_e3.gba", 0x55FC0, 0x13C
+	.word _080562E6
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _080562E6
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _08056102
+	.word _08056102
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _080562E6
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _080562E6
+	.word _080562E6
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _08056102
+	.word _080562E6
+	.word _08056102
+	.word _080562E6
+	.word _080562E6
 _080560FC:
 	adds r0, r5, #0
 	bl PlayerHistory_ApplyDelta
@@ -12899,7 +12977,7 @@ _080561AA:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _0805627C
-	.incbin "baserom_e3.gba", 0x561BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080561C0:
 	.word 0x000003DF
 _080561C4:
@@ -12919,7 +12997,7 @@ _080561D4:
 	beq _080561EC
 	ldr r0, _080561E8 @ =0x08059DFD
 	b _080562B8
-	.incbin "baserom_e3.gba", 0x561E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080561E4:
 	.word 0x000003DF
 _080561E8:
@@ -12939,7 +13017,7 @@ _080561F8:
 	beq _08056210
 	ldr r0, _0805620C @ =0x08059C5D
 	b _08056256
-	.incbin "baserom_e3.gba", 0x56206, 0x2
+	.hword 0x0000 @ alignment padding
 _08056208:
 	.word 0x000003DF
 _0805620C:
@@ -12957,7 +13035,7 @@ _08056218:
 	beq _08056230
 	ldr r0, _0805622C @ =0x08059745
 	b _08056296
-	.incbin "baserom_e3.gba", 0x56226, 0x2
+	.hword 0x0000 @ alignment padding
 _08056228:
 	.word 0x000003DF
 _0805622C:
@@ -12977,7 +13055,7 @@ _08056238:
 	str r0, [r5, #0x5c]
 	str r2, [r5, #0x68]
 	b _080562DA
-	.incbin "baserom_e3.gba", 0x5624A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805624C:
 	.word 0x000003DF
 _08056250:
@@ -13015,7 +13093,7 @@ _0805627C:
 	adds r2, #0x74
 	str r2, [sp, #8]
 	b Partner_Follow_L62E6
-	.incbin "baserom_e3.gba", 0x5628A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805628C:
 	.word 0x000003DF
 _08056290:
@@ -13053,7 +13131,7 @@ _080562BC:
 	adds r1, #0x74
 	str r1, [sp, #8]
 	b Partner_Follow_L62E6
-	.incbin "baserom_e3.gba", 0x562CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080562CC:
 	.word 0x000003DF
 _080562D0:
@@ -13151,7 +13229,7 @@ _08056374:
 	ldr r0, _08056388 @ =0x08059001
 	str r0, [r5, #0x5c]
 	b _08056446
-	.incbin "baserom_e3.gba", 0x5637E, 0x2
+	.hword 0x0000 @ alignment padding
 _08056380:
 	.word DixiePartner_StateRun+1
 _08056384:
@@ -13252,7 +13330,7 @@ _0805642C:
 	ldr r0, _08056440 @ =0x0805D9CD
 	str r0, [r5, #0x5c]
 	b _08056446
-	.incbin "baserom_e3.gba", 0x5643A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805643C:
 	.word KiddyPartner_StateBarrelJump+1
 _08056440:
@@ -13435,7 +13513,7 @@ _08056588:
 	ldr r0, _0805659C @ =0x0805D9CD
 	str r0, [r5, #0x5c]
 	b _080565C8
-	.incbin "baserom_e3.gba", 0x56596, 0x2
+	.hword 0x0000 @ alignment padding
 _08056598:
 	.word KiddyPartner_StateBarrelJump+1
 _0805659C:
@@ -13559,7 +13637,7 @@ _08056674:
 _08056680:
 	bl PlayerHistory_ReadPrev
 	b _080566DC
-	.incbin "baserom_e3.gba", 0x56686, 0x2
+	.hword 0x0000 @ alignment padding
 _08056688:
 	.word gPlayerHistoryWrite
 _0805668C:
@@ -13618,7 +13696,7 @@ _080566EC:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x566F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080566F8:
 	.word gPlayerHistoryWrite
 _080566FC:
@@ -13768,7 +13846,7 @@ _080568BC:
 	ldr r0, [r5, #0x5c]
 	ldr r1, _080568D0 @ =0x0805C481
 	b _08056F22
-	.incbin "baserom_e3.gba", 0x568CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080568CC:
 	.word gGameState
 _080568D0:
@@ -13777,7 +13855,7 @@ _080568D4:
 	ldr r0, [r5, #0x5c]
 	ldr r1, _080568DC @ =0x080588E9
 	b _08056F22
-	.incbin "baserom_e3.gba", 0x568DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080568DC:
 	.word DixiePartner_StateLeapToLead+1
 _080568E0:
@@ -13919,7 +13997,7 @@ _080569D4:
 	beq _080569EC
 	ldr r0, _080569E8 @ =0x08058D5D
 	b _080569EE
-	.incbin "baserom_e3.gba", 0x569E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080569E4:
 	.word 0x000003DF
 _080569E8:
@@ -14049,7 +14127,7 @@ _08056AC6:
 	str r0, [r5, #0x5c]
 	str r2, [r5, #0x68]
 	b _08056AF2
-	.incbin "baserom_e3.gba", 0x56AE2, 0x2
+	.hword 0x0000 @ alignment padding
 _08056AE4:
 	.word 0x000003DF
 _08056AE8:
@@ -14082,7 +14160,7 @@ _08056B0A:
 	str r1, [r3, #0x30]
 	str r1, [r3, #0x34]
 	b Partner_Follow_L6F44
-	.incbin "baserom_e3.gba", 0x56B1E, 0x2
+	.hword 0x0000 @ alignment padding
 _08056B20:
 	.word KiddyPartner_StateSwim+1
 _08056B24:
@@ -14111,7 +14189,7 @@ _08056B50:
 	cmp r1, r0
 	bne _08056B66
 	b _08056B6A
-	.incbin "baserom_e3.gba", 0x56B5E, 0x2
+	.hword 0x0000 @ alignment padding
 _08056B60:
 	.word gPlayerHistoryRead
 _08056B64:
@@ -14197,7 +14275,7 @@ _08056BE8:
 	strh r2, [r0]
 	ldrh r0, [r1, #0x18]
 	b _08056EF0
-	.incbin "baserom_e3.gba", 0x56C06, 0x2
+	.hword 0x0000 @ alignment padding
 _08056C08:
 	.word gPlayerHistoryRead
 _08056C0C:
@@ -14319,7 +14397,7 @@ _08056CE6:
 	str r0, [r2]
 	bl PlayerHistory_ReadNext
 	b Partner_Follow_L6F44
-	.incbin "baserom_e3.gba", 0x56CF6, 0x2
+	.hword 0x0000 @ alignment padding
 _08056CF8:
 	.word gPlayerHistoryRead
 _08056CFC:
@@ -14346,7 +14424,7 @@ _08056D24:
 	ldr r0, [r5, #0x5c]
 	ldr r1, _08056D2C @ =0x0805C6E1
 	b _08056F3C
-	.incbin "baserom_e3.gba", 0x56D2A, 0x2
+	.hword 0x0000 @ alignment padding
 _08056D2C:
 	.word KiddyPartner_StateCatchUp+1
 _08056D30:
@@ -14394,7 +14472,7 @@ _08056D7A:
 	ldr r0, [r5, #0x5c]
 	ldr r1, _08056D94 @ =0x08058B49
 	b _08056F22
-	.incbin "baserom_e3.gba", 0x56D8A, 0x2
+	.hword 0x0000 @ alignment padding
 _08056D8C:
 	.word gPlayerHistoryRead
 _08056D90:
@@ -14405,7 +14483,7 @@ _08056D98:
 	ldr r0, [r5, #0x5c]
 	ldr r1, _08056DA0 @ =0x0805C6E1
 	b _08056F3C
-	.incbin "baserom_e3.gba", 0x56D9E, 0x2
+	.hword 0x0000 @ alignment padding
 _08056DA0:
 	.word KiddyPartner_StateCatchUp+1
 _08056DA4:
@@ -14485,7 +14563,7 @@ _08056E2E:
 	ldr r0, [r5, #0x5c]
 	ldr r1, _08056E48 @ =0x08058B49
 	b _08056F22
-	.incbin "baserom_e3.gba", 0x56E3E, 0x2
+	.hword 0x0000 @ alignment padding
 _08056E40:
 	.word gPlayerHistoryRead
 _08056E44:
@@ -14496,7 +14574,7 @@ _08056E4C:
 	ldr r0, [r5, #0x5c]
 	ldr r1, _08056E54 @ =0x0805C6E1
 	b _08056F3C
-	.incbin "baserom_e3.gba", 0x56E52, 0x2
+	.hword 0x0000 @ alignment padding
 _08056E54:
 	.word KiddyPartner_StateCatchUp+1
 _08056E58:
@@ -14531,7 +14609,7 @@ _08056E86:
 	ldr r0, _08056E9C @ =0x0805A4A1
 	str r0, [r5, #0x5c]
 	b _08056EE2
-	.incbin "baserom_e3.gba", 0x56E96, 0x2
+	.hword 0x0000 @ alignment padding
 _08056E98:
 	.word 0x000003DF
 _08056E9C:
@@ -14540,7 +14618,7 @@ _08056EA0:
 	ldr r0, _08056EA8 @ =0x0805E045
 	str r0, [r5, #0x5c]
 	b _08056EE2
-	.incbin "baserom_e3.gba", 0x56EA6, 0x2
+	.hword 0x0000 @ alignment padding
 _08056EA8:
 	.word KiddyPartner_StateStill+1
 _08056EAC:
@@ -14614,7 +14692,7 @@ _08056F22:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b Partner_Follow_L6F44
-	.incbin "baserom_e3.gba", 0x56F2E, 0x2
+	.hword 0x0000 @ alignment padding
 _08056F30:
 	.word 0x000003DF
 _08056F34:
@@ -14659,7 +14737,7 @@ _08056F54:
 	ldr r0, [r1]
 	str r0, [r2]
 	b _08057010
-	.incbin "baserom_e3.gba", 0x56F82, 0x2
+	.hword 0x0000 @ alignment padding
 _08056F84:
 	.word KiddyPartner_StateStill+1
 _08056F88:
@@ -14910,7 +14988,7 @@ _08057212:
 	b _0805752C
 _08057220:
 	b _080573F4
-	.incbin "baserom_e3.gba", 0x57222, 0x2
+	.hword 0x0000 @ alignment padding
 _08057224:
 	.word gFrameCount
 _08057228:
@@ -14993,7 +15071,7 @@ _080572B2:
 	b _0805752C
 _080572B8:
 	b _080573F4
-	.incbin "baserom_e3.gba", 0x572BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080572BC:
 	.word gPlayerHistoryRead
 _080572C0:
@@ -15194,7 +15272,7 @@ _0805742C:
 	mov r1, r8
 	bl Partner_ReplaySnapshot
 	b _0805752C
-	.incbin "baserom_e3.gba", 0x57436, 0x2
+	.hword 0x0000 @ alignment padding
 _08057438:
 	.word DixiePartner_StateCatchUp+1
 _0805743C:
@@ -15494,7 +15572,7 @@ _08057728:
 	beq _08057740
 	ldr r0, _0805773C @ =0x08059165
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57736, 0x2
+	.hword 0x0000 @ alignment padding
 _08057738:
 	.word 0x000003DF
 _0805773C:
@@ -15512,7 +15590,7 @@ _08057748:
 	beq _08057760
 	ldr r0, _0805775C @ =0x08059165
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57756, 0x2
+	.hword 0x0000 @ alignment padding
 _08057758:
 	.word 0x000003DF
 _0805775C:
@@ -15530,7 +15608,7 @@ _08057768:
 	beq _08057780
 	ldr r0, _0805777C @ =0x08059165
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57776, 0x2
+	.hword 0x0000 @ alignment padding
 _08057778:
 	.word 0x000003DF
 _0805777C:
@@ -15548,7 +15626,7 @@ _08057788:
 	beq _080577A0
 	ldr r0, _0805779C @ =0x08058CA9
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57796, 0x2
+	.hword 0x0000 @ alignment padding
 _08057798:
 	.word 0x000003DF
 _0805779C:
@@ -15566,7 +15644,7 @@ _080577A8:
 	beq _080577C0
 	ldr r0, _080577BC @ =0x0805914D
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x577B6, 0x2
+	.hword 0x0000 @ alignment padding
 _080577B8:
 	.word 0x000003DF
 _080577BC:
@@ -15584,7 +15662,7 @@ _080577C8:
 	beq _080577E0
 	ldr r0, _080577DC @ =0x08059135
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x577D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080577D8:
 	.word 0x000003DF
 _080577DC:
@@ -15602,7 +15680,7 @@ _080577E8:
 	beq _08057800
 	ldr r0, _080577FC @ =0x08059141
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x577F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080577F8:
 	.word 0x000003DF
 _080577FC:
@@ -15620,7 +15698,7 @@ _08057808:
 	beq _08057820
 	ldr r0, _0805781C @ =0x08059115
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57816, 0x2
+	.hword 0x0000 @ alignment padding
 _08057818:
 	.word 0x000003DF
 _0805781C:
@@ -15638,7 +15716,7 @@ _08057828:
 	beq _08057840
 	ldr r0, _0805783C @ =0x08059121
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57836, 0x2
+	.hword 0x0000 @ alignment padding
 _08057838:
 	.word 0x000003DF
 _0805783C:
@@ -15675,7 +15753,7 @@ _0805786C:
 	beq _08057884
 	ldr r0, _08057880 @ =0x080590FD
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x5787A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805787C:
 	.word 0x000003DF
 _08057880:
@@ -15693,7 +15771,7 @@ _0805788C:
 	beq _080578A4
 	ldr r0, _080578A0 @ =0x08059549
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x5789A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805789C:
 	.word 0x000003DF
 _080578A0:
@@ -15711,7 +15789,7 @@ _080578AC:
 	beq _080578C4
 	ldr r0, _080578C0 @ =0x08059899
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x578BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080578BC:
 	.word 0x000003DF
 _080578C0:
@@ -15729,7 +15807,7 @@ _080578CC:
 	beq _080578E4
 	ldr r0, _080578E0 @ =0x08059645
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x578DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080578DC:
 	.word 0x000003DF
 _080578E0:
@@ -15747,16 +15825,16 @@ _080578EC:
 	beq _08057904
 	ldr r0, _08057900 @ =0x0805B159
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x578FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080578FC:
 	.word 0x000003DF
 _08057900:
-	.word 0x0805B159
+	.word DixiePartner_StateOffstage+1
 _08057904:
 	ldr r0, _08057908 @ =0x0805F001
 	b _08057D26
 _08057908:
-	.word 0x0805F001
+	.word KiddyPartner_StateOffstage+1
 _0805790C:
 	ldr r3, _0805791C @ =0x000003DF
 	adds r0, r5, r3
@@ -15765,7 +15843,7 @@ _0805790C:
 	beq _08057924
 	ldr r0, _08057920 @ =0x08059745
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x5791A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805791C:
 	.word 0x000003DF
 _08057920:
@@ -15783,7 +15861,7 @@ _0805792C:
 	beq _08057944
 	ldr r0, _08057940 @ =0x08059C5D
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x5793A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805793C:
 	.word 0x000003DF
 _08057940:
@@ -15801,7 +15879,7 @@ _0805794C:
 	beq _08057964
 	ldr r0, _08057960 @ =0x080597CD
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x5795A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805795C:
 	.word 0x000003DF
 _08057960:
@@ -15819,7 +15897,7 @@ _0805796C:
 	beq _08057984
 	ldr r0, _08057980 @ =0x08059689
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x5797A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805797C:
 	.word 0x000003DF
 _08057980:
@@ -15837,7 +15915,7 @@ _0805798C:
 	beq _080579A4
 	ldr r0, _080579A0 @ =0x08059841
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x5799A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805799C:
 	.word 0x000003DF
 _080579A0:
@@ -15855,7 +15933,7 @@ _080579AC:
 	beq _080579C4
 	ldr r0, _080579C0 @ =0x08059985
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x579BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080579BC:
 	.word 0x000003DF
 _080579C0:
@@ -15873,7 +15951,7 @@ _080579CC:
 	beq _080579E4
 	ldr r0, _080579E0 @ =0x08059A31
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x579DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080579DC:
 	.word 0x000003DF
 _080579E0:
@@ -15891,7 +15969,7 @@ _080579EC:
 	beq _08057A04
 	ldr r0, _08057A00 @ =0x08059ADD
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x579FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080579FC:
 	.word 0x000003DF
 _08057A00:
@@ -15909,7 +15987,7 @@ _08057A0C:
 	beq _08057A24
 	ldr r0, _08057A20 @ =0x08059B89
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57A1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057A1C:
 	.word 0x000003DF
 _08057A20:
@@ -15927,7 +16005,7 @@ _08057A2C:
 	beq _08057A44
 	ldr r0, _08057A40 @ =0x08059CE5
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57A3A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057A3C:
 	.word 0x000003DF
 _08057A40:
@@ -15945,7 +16023,7 @@ _08057A4C:
 	beq _08057A64
 	ldr r0, _08057A60 @ =0x08059CFD
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57A5A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057A5C:
 	.word 0x000003DF
 _08057A60:
@@ -15963,7 +16041,7 @@ _08057A6C:
 	beq _08057A84
 	ldr r0, _08057A80 @ =0x08059CF1
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57A7A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057A7C:
 	.word 0x000003DF
 _08057A80:
@@ -15981,7 +16059,7 @@ _08057A8C:
 	beq _08057AA4
 	ldr r0, _08057AA0 @ =0x08059D15
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57A9A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057A9C:
 	.word 0x000003DF
 _08057AA0:
@@ -15999,7 +16077,7 @@ _08057AAC:
 	beq _08057AC4
 	ldr r0, _08057AC0 @ =0x08059D21
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57ABA, 0x2
+	.hword 0x0000 @ alignment padding
 _08057ABC:
 	.word 0x000003DF
 _08057AC0:
@@ -16017,7 +16095,7 @@ _08057ACC:
 	beq _08057AE4
 	ldr r0, _08057AE0 @ =0x08059D2D
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57ADA, 0x2
+	.hword 0x0000 @ alignment padding
 _08057ADC:
 	.word 0x000003DF
 _08057AE0:
@@ -16035,16 +16113,16 @@ _08057AEC:
 	beq _08057B04
 	ldr r0, _08057B00 @ =0x08059D09
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57AFA, 0x2
+	.hword 0x0000 @ alignment padding
 _08057AFC:
 	.word 0x000003DF
 _08057B00:
-	.word DixiePartner_StateHiddenInBarrel35+1
+	.word DixiePartner_StateHiddenInRotatableBarrel+1
 _08057B04:
 	ldr r0, _08057B08 @ =0x0805D8D9
 	b _08057D26
 _08057B08:
-	.word KiddyPartner_StateHiddenInBarrel35+1
+	.word KiddyPartner_StateHiddenInRotatableBarrel+1
 _08057B0C:
 	ldr r3, _08057B1C @ =0x000003DF
 	adds r0, r5, r3
@@ -16053,16 +16131,16 @@ _08057B0C:
 	beq _08057B24
 	ldr r0, _08057B20 @ =0x08059D39
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57B1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057B1C:
 	.word 0x000003DF
 _08057B20:
-	.word 0x08059D39
+	.word DixiePartner_StateHiddenInBarrel21+1
 _08057B24:
 	ldr r0, _08057B28 @ =0x0805D909
 	b _08057D26
 _08057B28:
-	.word 0x0805D909
+	.word KiddyPartner_StateHiddenInBarrel21+1
 _08057B2C:
 	ldr r1, _08057B3C @ =0x000003DF
 	adds r0, r5, r1
@@ -16071,7 +16149,7 @@ _08057B2C:
 	beq _08057B44
 	ldr r0, _08057B40 @ =0x08059D51
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57B3A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057B3C:
 	.word 0x000003DF
 _08057B40:
@@ -16089,7 +16167,7 @@ _08057B4C:
 	beq _08057B64
 	ldr r0, _08057B60 @ =0x0805A171
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57B5A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057B5C:
 	.word 0x000003DF
 _08057B60:
@@ -16107,7 +16185,7 @@ _08057B6C:
 	beq _08057B84
 	ldr r0, _08057B80 @ =0x0805A131
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57B7A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057B7C:
 	.word 0x000003DF
 _08057B80:
@@ -16125,7 +16203,7 @@ _08057B8C:
 	beq _08057BA4
 	ldr r0, _08057BA0 @ =0x0805A319
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57B9A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057B9C:
 	.word 0x000003DF
 _08057BA0:
@@ -16143,7 +16221,7 @@ _08057BAC:
 	beq _08057BC4
 	ldr r0, _08057BC0 @ =0x08059165
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57BBA, 0x2
+	.hword 0x0000 @ alignment padding
 _08057BBC:
 	.word 0x000003DF
 _08057BC0:
@@ -16175,7 +16253,7 @@ _08057BE8:
 	beq _08057C04
 	ldr r0, _08057C00 @ =0x08058CA9
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57BF6, 0x2
+	.hword 0x0000 @ alignment padding
 _08057BF8:
 	.word gPlayerData
 _08057BFC:
@@ -16195,7 +16273,7 @@ _08057C0C:
 	beq _08057C24
 	ldr r0, _08057C20 @ =0x0805A501
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57C1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057C1C:
 	.word 0x000003DF
 _08057C20:
@@ -16213,7 +16291,7 @@ _08057C2C:
 	beq _08057C44
 	ldr r0, _08057C40 @ =0x0805A7C5
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57C3A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057C3C:
 	.word 0x000003DF
 _08057C40:
@@ -16231,7 +16309,7 @@ _08057C4C:
 	beq _08057C64
 	ldr r0, _08057C60 @ =0x0805A801
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57C5A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057C5C:
 	.word 0x000003DF
 _08057C60:
@@ -16249,7 +16327,7 @@ _08057C6C:
 	beq _08057C84
 	ldr r0, _08057C80 @ =0x08059D45
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57C7A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057C7C:
 	.word 0x000003DF
 _08057C80:
@@ -16267,7 +16345,7 @@ _08057C8C:
 	beq _08057CA4
 	ldr r0, _08057CA0 @ =0x0805B165
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57C9A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057C9C:
 	.word 0x000003DF
 _08057CA0:
@@ -16285,7 +16363,7 @@ _08057CAC:
 	beq _08057CC4
 	ldr r0, _08057CC0 @ =0x0805A84D
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57CBA, 0x2
+	.hword 0x0000 @ alignment padding
 _08057CBC:
 	.word 0x000003DF
 _08057CC0:
@@ -16303,7 +16381,7 @@ _08057CCC:
 	beq _08057CE4
 	ldr r0, _08057CE0 @ =0x0805A80D
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57CDA, 0x2
+	.hword 0x0000 @ alignment padding
 _08057CDC:
 	.word 0x000003DF
 _08057CE0:
@@ -16321,7 +16399,7 @@ _08057CEC:
 	beq _08057D04
 	ldr r0, _08057D00 @ =0x08058B2D
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57CFA, 0x2
+	.hword 0x0000 @ alignment padding
 _08057CFC:
 	.word 0x000003DF
 _08057D00:
@@ -16339,7 +16417,7 @@ _08057D0C:
 	beq _08057D24
 	ldr r0, _08057D20 @ =0x080587CD
 	b _08057D26
-	.incbin "baserom_e3.gba", 0x57D1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08057D1C:
 	.word 0x000003DF
 _08057D20:
@@ -16353,7 +16431,7 @@ _08057D28:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x57D2E, 0x2
+	.hword 0x0000 @ alignment padding
 _08057D30:
 	.word KiddyPartner_StateFrozen+1
 
@@ -16524,7 +16602,7 @@ _08057E78:
 	ldrh r1, [r6]
 	ldr r0, _08057E8C @ =0x0000FFDF
 	b _08057EE0
-	.incbin "baserom_e3.gba", 0x57E7E, 0x2
+	.hword 0x0000 @ alignment padding
 _08057E80:
 	.word gPlayerActor
 _08057E84:
@@ -16580,7 +16658,7 @@ _08057EE4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x57EEA, 0x2
+	.hword 0x0000 @ alignment padding
 _08057EEC:
 	.word gPlayerActor
 _08057EF0:
@@ -16715,7 +16793,7 @@ _08058090:
 	ldr r4, [r0, #8]
 	str r5, [r1]
 	b _080580B6
-	.incbin "baserom_e3.gba", 0x5809A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805809C:
 	.word gPlayerHistoryRead
 _080580A0:
@@ -16735,7 +16813,7 @@ _080580B6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x580BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080580C0:
 	.word gPlayerHistoryRead
 _080580C4:
@@ -16836,7 +16914,7 @@ _08058162:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x58182, 0x2
+	.hword 0x0000 @ alignment padding
 _08058184:
 	.word 0x000200FF
 
@@ -16937,7 +17015,7 @@ _08058224:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5824E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_HandleContacts
 Partner_HandleContacts:
@@ -17157,7 +17235,7 @@ _080584BE:
 	ldr r0, [r0]
 	str r0, [r1]
 	b _08058732
-	.incbin "baserom_e3.gba", 0x584EA, 0x2
+	.hword 0x0000 @ alignment padding
 _080584EC:
 	.word gPlayerData
 _080584F0:
@@ -17170,7 +17248,7 @@ _080584F0:
 	movs r1, #0x1c
 	str r1, [r0, #0x14]
 	b _08058722
-	.incbin "baserom_e3.gba", 0x58502, 0x2
+	.hword 0x0000 @ alignment padding
 _08058504:
 	.word gPlayerData
 _08058508:
@@ -17192,7 +17270,7 @@ _08058514:
 	movs r1, #2
 	str r1, [r0, #0x14]
 	b _08058722
-	.incbin "baserom_e3.gba", 0x5852A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805852C:
 	.word 0x000003DF
 _08058530:
@@ -17205,7 +17283,7 @@ _08058530:
 	movs r1, #0x1c
 	str r1, [r0, #0x14]
 	b _08058722
-	.incbin "baserom_e3.gba", 0x58542, 0x2
+	.hword 0x0000 @ alignment padding
 _08058544:
 	.word gPlayerData
 _08058548:
@@ -17239,7 +17317,7 @@ _0805856C:
 	movs r1, #0x1c
 	str r1, [r0, #0x14]
 	b _08058722
-	.incbin "baserom_e3.gba", 0x5857E, 0x2
+	.hword 0x0000 @ alignment padding
 _08058580:
 	.word gPlayerData
 _08058584:
@@ -17302,7 +17380,7 @@ _080585BE:
 	movs r1, #0x7f
 	bl PlaySfx
 	b _08058732
-	.incbin "baserom_e3.gba", 0x585F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080585F8:
 	.word gPlayerData
 _080585FC:
@@ -17312,7 +17390,7 @@ _080585FC:
 	adds r2, r4, #0
 	bl Player_GrantInvincibility
 	b _08058732
-	.incbin "baserom_e3.gba", 0x5860A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805860C:
 	.word gPartnerActor
 _08058610:
@@ -17322,7 +17400,7 @@ _08058610:
 	adds r2, r4, #0
 	bl Collision_SendCollectWithEffect
 	b _08058732
-	.incbin "baserom_e3.gba", 0x5861E, 0x2
+	.hword 0x0000 @ alignment padding
 _08058620:
 	.word gPartnerActor
 _08058624:
@@ -17393,7 +17471,7 @@ _0805867E:
 	adds r1, r6, r2
 	strb r0, [r1]
 	b _08058732
-	.incbin "baserom_e3.gba", 0x586A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080586A4:
 	.word 0x000003DF
 _080586A8:
@@ -17492,7 +17570,7 @@ _0805873A:
 	movs r0, #1
 	strb r0, [r1]
 	b _080587B2
-	.incbin "baserom_e3.gba", 0x58756, 0x2
+	.hword 0x0000 @ alignment padding
 _08058758:
 	.word gPlayerData
 _0805875C:
@@ -17532,7 +17610,7 @@ _08058780:
 	str r0, [r5, #0x5c]
 	str r2, [r5, #0x68]
 	b _080587B2
-	.incbin "baserom_e3.gba", 0x587A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080587A4:
 	.word 0x000003DF
 _080587A8:
@@ -17553,7 +17631,7 @@ _080587B2:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x587C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080587C8:
 	.word KiddyPartner_StateReturnToLead+1
 
@@ -17584,7 +17662,7 @@ DixiePartner_StateFrozen:
 	orrs r2, r0
 	str r2, [r4, #0x10]
 	b _08058850
-	.incbin "baserom_e3.gba", 0x587FE, 0x2
+	.hword 0x0000 @ alignment padding
 _08058800:
 	.word gPlayerData
 _08058804:
@@ -17616,7 +17694,7 @@ _08058832:
 	movs r0, #0x1e
 	strb r0, [r1]
 	b _08058850
-	.incbin "baserom_e3.gba", 0x5883A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805883C:
 	.word gGameState
 _08058840:
@@ -17635,7 +17713,7 @@ _08058850:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5885E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateLost
 DixiePartner_StateLost:
@@ -17656,7 +17734,7 @@ DixiePartner_StateLost:
 	movs r0, #0x80
 	lsls r0, r0, #1
 	b _0805888E
-	.incbin "baserom_e3.gba", 0x58882, 0x2
+	.hword 0x0000 @ alignment padding
 _08058884:
 	.word 0x0872A4A8
 _08058888:
@@ -17703,7 +17781,7 @@ _080588C4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x588DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080588DC:
 	.word 0xFFFFFF00
 _080588E0:
@@ -17874,7 +17952,7 @@ _08058A20:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x58A2A, 0x2
+	.hword 0x0000 @ alignment padding
 _08058A2C:
 	.word gKongSwapFlag
 _08058A30:
@@ -17904,7 +17982,7 @@ _08058A64:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _08058AD6
-	.incbin "baserom_e3.gba", 0x58A6E, 0x2
+	.hword 0x0000 @ alignment padding
 _08058A70:
 	.word DixiePartner_StateRideEllie+1
 _08058A74:
@@ -17913,7 +17991,7 @@ _08058A74:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _08058AD6
-	.incbin "baserom_e3.gba", 0x58A7E, 0x2
+	.hword 0x0000 @ alignment padding
 _08058A80:
 	.word DixiePartner_StateRideEnguarde+1
 _08058A84:
@@ -17922,7 +18000,7 @@ _08058A84:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _08058AD6
-	.incbin "baserom_e3.gba", 0x58A8E, 0x2
+	.hword 0x0000 @ alignment padding
 _08058A90:
 	.word DixiePartner_StateRideSquitter+1
 _08058A94:
@@ -17931,7 +18009,7 @@ _08058A94:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _08058AD6
-	.incbin "baserom_e3.gba", 0x58A9E, 0x2
+	.hword 0x0000 @ alignment padding
 _08058AA0:
 	.word DixiePartner_StateRideSquawks+1
 _08058AA4:
@@ -17951,7 +18029,7 @@ _08058AA4:
 	movs r0, #1
 	strb r0, [r1]
 	b _08058B1E
-	.incbin "baserom_e3.gba", 0x58AC6, 0x2
+	.hword 0x0000 @ alignment padding
 _08058AC8:
 	.word DixiePartner_StateIdle+1
 _08058ACC:
@@ -18042,7 +18120,7 @@ DixiePartner_StateCatchUp:
 	movs r0, #0
 	str r0, [r1, #0x20]
 	b _08058B82
-	.incbin "baserom_e3.gba", 0x58B6E, 0x2
+	.hword 0x0000 @ alignment padding
 _08058B70:
 	.word 0x0872A320
 _08058B74:
@@ -18122,7 +18200,7 @@ _08058C00:
 	bge _08058C10
 	ldr r0, _08058C0C @ =0xFFFFFB00
 	b _08058C2A
-	.incbin "baserom_e3.gba", 0x58C0A, 0x2
+	.hword 0x0000 @ alignment padding
 _08058C0C:
 	.word 0xFFFFFB00
 _08058C10:
@@ -18134,7 +18212,7 @@ _08058C16:
 	bge _08058C24
 	ldr r0, _08058C20 @ =0xFFFFFB00
 	b _08058C28
-	.incbin "baserom_e3.gba", 0x58C1E, 0x2
+	.hword 0x0000 @ alignment padding
 _08058C20:
 	.word 0xFFFFFB00
 _08058C24:
@@ -18168,7 +18246,7 @@ _08058C3A:
 	adds r1, r4, #0
 	bl PlayerKong_AnimSwimSpeed
 	b _08058C70
-	.incbin "baserom_e3.gba", 0x58C5A, 0x2
+	.hword 0x0000 @ alignment padding
 _08058C5C:
 	.word 0x0872A320
 _08058C60:
@@ -18189,7 +18267,7 @@ _08058C70:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x58C82, 0x2
+	.hword 0x0000 @ alignment padding
 _08058C84:
 	.word 0x0872A244
 
@@ -18204,7 +18282,15 @@ DixiePartner_StateSwap:
 	bl Mover_ClearSolidTypes
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x58C9C, 0xC
+
+	thumb_func_start DixiePartner_StateSwapSwim
+DixiePartner_StateSwapSwim:
+	movs r0, #0
+	str r0, [r1, #0x2c]
+	str r0, [r1, #0x30]
+	str r0, [r1, #0x34]
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateSwim
 DixiePartner_StateSwim:
@@ -18212,7 +18298,7 @@ DixiePartner_StateSwim:
 	bl DixiePartner_MatchSwimAnim
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x58CB2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_MatchSwimAnim
 DixiePartner_MatchSwimAnim:
@@ -18240,7 +18326,7 @@ _08058CD8:
 	beq _08058CE8
 	movs r0, #0
 	b _08058D0A
-	.incbin "baserom_e3.gba", 0x58CE2, 0x2
+	.hword 0x0000 @ alignment padding
 _08058CE4:
 	.word 0x0872AB7C
 _08058CE8:
@@ -18280,7 +18366,7 @@ DixiePartner_MatchWalkAnim:
 	beq _08058D34
 	movs r0, #0
 	b _08058D52
-	.incbin "baserom_e3.gba", 0x58D2A, 0x2
+	.hword 0x0000 @ alignment padding
 _08058D2C:
 	.word gPlayerHistoryRead
 _08058D30:
@@ -18451,7 +18537,7 @@ _08058E60:
 	adds r1, r4, #0
 	bl PlayerKong_AnimWalk
 	b _08058EEA
-	.incbin "baserom_e3.gba", 0x58E72, 0x2
+	.hword 0x0000 @ alignment padding
 _08058E74:
 	.word 0x0872A310
 _08058E78:
@@ -18556,7 +18642,7 @@ _08058F2C:
 	adds r1, r4, #0
 	bl PlayerKong_AnimTeeter
 	b _08058F5C
-	.incbin "baserom_e3.gba", 0x58F3A, 0x2
+	.hword 0x0000 @ alignment padding
 _08058F3C:
 	.word 0x0872A37C
 _08058F40:
@@ -18601,7 +18687,7 @@ _08058F88:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x58F92, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_MatchIdleAnim
 DixiePartner_MatchIdleAnim:
@@ -18641,7 +18727,7 @@ _08058FCE:
 	bl PlayerKong_AnimIdle
 	movs r0, #1
 	b _08058FFA
-	.incbin "baserom_e3.gba", 0x58FDA, 0x2
+	.hword 0x0000 @ alignment padding
 _08058FDC:
 	.word gPlayerData
 _08058FE0:
@@ -18661,7 +18747,7 @@ _08058FF8:
 _08058FFA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x58FFE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateWalk
 DixiePartner_StateWalk:
@@ -18790,7 +18876,15 @@ _080590E8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x590EE, 0xE
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start DixiePartner_UnusedJumpStubA
+DixiePartner_UnusedJumpStubA:
+	push {lr}
+	bl DixiePartner_StateJump
+	pop {r0}
+	bx r0
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateFallAlt
 DixiePartner_StateFallAlt:
@@ -18798,7 +18892,15 @@ DixiePartner_StateFallAlt:
 	bl DixiePartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x59106, 0xE
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start DixiePartner_UnusedJumpStubB
+DixiePartner_UnusedJumpStubB:
+	push {lr}
+	bl DixiePartner_StateJump
+	pop {r0}
+	bx r0
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateHangDrop
 DixiePartner_StateHangDrop:
@@ -18806,7 +18908,7 @@ DixiePartner_StateHangDrop:
 	bl DixiePartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5911E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateHandleJump
 DixiePartner_StateHandleJump:
@@ -18826,7 +18928,7 @@ DixiePartner_StateClimbJump:
 	bl DixiePartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5913E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateJumpAlt
 DixiePartner_StateJumpAlt:
@@ -18834,7 +18936,7 @@ DixiePartner_StateJumpAlt:
 	bl DixiePartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5914A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateHop
 DixiePartner_StateHop:
@@ -18842,7 +18944,7 @@ DixiePartner_StateHop:
 	bl DixiePartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x59156, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateSwimExit
 DixiePartner_StateSwimExit:
@@ -18850,7 +18952,7 @@ DixiePartner_StateSwimExit:
 	bl DixiePartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x59162, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateJump
 DixiePartner_StateJump:
@@ -18867,7 +18969,7 @@ DixiePartner_StateJump:
 	ldr r0, _08059188 @ =0x0872A394
 	str r0, [r4, #0x5c]
 	b _08059348
-	.incbin "baserom_e3.gba", 0x5917E, 0x2
+	.hword 0x0000 @ alignment padding
 _08059180:
 	.word gPlayerHistoryRead
 _08059184:
@@ -19003,7 +19105,7 @@ _0805926C:
 	bne _08059280
 	ldr r1, _0805927C @ =0x0872A4BC
 	b _08059288
-	.incbin "baserom_e3.gba", 0x59276, 0x2
+	.hword 0x0000 @ alignment padding
 _08059278:
 	.word 0x0872ACF8
 _0805927C:
@@ -19111,7 +19213,7 @@ _08059338:
 	adds r1, r4, #0
 	bl PlayerKong_AnimLanding
 	b _08059364
-	.incbin "baserom_e3.gba", 0x59342, 0x2
+	.hword 0x0000 @ alignment padding
 _08059344:
 	.word 0x0872A3D4
 _08059348:
@@ -19164,7 +19266,7 @@ _08059398:
 	bne _080593AC
 	ldr r0, _080593A8 @ =0x0872A3D4
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x593A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080593A4:
 	.word 0x0872AC2C
 _080593A8:
@@ -19175,7 +19277,7 @@ _080593AC:
 	bne _080593C0
 	ldr r0, _080593BC @ =0x0872A44C
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x593B6, 0x2
+	.hword 0x0000 @ alignment padding
 _080593B8:
 	.word 0x0872AC8C
 _080593BC:
@@ -19186,7 +19288,7 @@ _080593C0:
 	bne _080593D4
 	ldr r0, _080593D0 @ =0x0872A454
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x593CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080593CC:
 	.word 0x0872AC94
 _080593D0:
@@ -19197,7 +19299,7 @@ _080593D4:
 	bne _080593E8
 	ldr r0, _080593E4 @ =0x0872A3BC
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x593DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080593E0:
 	.word 0x0872AC14
 _080593E4:
@@ -19208,7 +19310,7 @@ _080593E8:
 	bne _080593FC
 	ldr r0, _080593F8 @ =0x0872A3C4
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x593F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080593F4:
 	.word 0x0872AC1C
 _080593F8:
@@ -19219,7 +19321,7 @@ _080593FC:
 	bne _08059410
 	ldr r0, _0805940C @ =0x0872A3CC
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x59406, 0x2
+	.hword 0x0000 @ alignment padding
 _08059408:
 	.word 0x0872AC24
 _0805940C:
@@ -19230,7 +19332,7 @@ _08059410:
 	bne _08059424
 	ldr r0, _08059420 @ =0x0872A3A4
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x5941A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805941C:
 	.word 0x0872ABFC
 _08059420:
@@ -19241,7 +19343,7 @@ _08059424:
 	bne _08059438
 	ldr r0, _08059434 @ =0x0872A3AC
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x5942E, 0x2
+	.hword 0x0000 @ alignment padding
 _08059430:
 	.word 0x0872AC04
 _08059434:
@@ -19252,7 +19354,7 @@ _08059438:
 	bne _0805944C
 	ldr r0, _08059448 @ =0x0872A3B4
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x59442, 0x2
+	.hword 0x0000 @ alignment padding
 _08059444:
 	.word 0x0872AC0C
 _08059448:
@@ -19265,7 +19367,7 @@ _0805944C:
 	bne _08059464
 	ldr r0, _08059460 @ =0x0872A2F0
 	b _0805946C
-	.incbin "baserom_e3.gba", 0x5945A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805945C:
 	.word 0x0872AB3C
 _08059460:
@@ -19280,7 +19382,7 @@ _0805946C:
 	adds r0, r3, #0
 	bl Partner_SyncAnimToLead
 	b _080594CA
-	.incbin "baserom_e3.gba", 0x59476, 0x2
+	.hword 0x0000 @ alignment padding
 _08059478:
 	.word 0x0872AB48
 _0805947C:
@@ -19291,7 +19393,7 @@ _08059480:
 	bne _08059494
 	ldr r0, _08059490 @ =0x0872A4B0
 	b _0805949C
-	.incbin "baserom_e3.gba", 0x5948A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805948C:
 	.word 0x0872ACEC
 _08059490:
@@ -19306,7 +19408,7 @@ _0805949C:
 	adds r0, r3, #0
 	bl Partner_SyncAnimToLeadAlt
 	b _080594CA
-	.incbin "baserom_e3.gba", 0x594A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080594A8:
 	.word 0x0872ACF8
 _080594AC:
@@ -19317,7 +19419,7 @@ _080594B0:
 	beq _080594C0
 	movs r0, #0
 	b _080594CC
-	.incbin "baserom_e3.gba", 0x594BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080594BC:
 	.word 0x0872AB34
 _080594C0:
@@ -19331,7 +19433,7 @@ _080594CC:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x594D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080594D4:
 	.word 0x0872A2E8
 
@@ -19394,7 +19496,12 @@ _0805953C:
 _0805953E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x59542, 0x6
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start DixiePartner_UnusedStub
+DixiePartner_UnusedStub:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateRoll
 DixiePartner_StateRoll:
@@ -19509,7 +19616,7 @@ _08059608:
 	adds r1, r4, #0
 	bl PlayerKong_AnimRun
 	b _0805963E
-	.incbin "baserom_e3.gba", 0x5961A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805961C:
 	.word 0x0872A318
 _08059620:
@@ -19593,7 +19700,7 @@ DixiePartner_StateHangHandle:
 	ldr r1, [r0]
 	str r1, [r6]
 	b _080596DA
-	.incbin "baserom_e3.gba", 0x596BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080596BC:
 	.word 0x0872A4C8
 _080596C0:
@@ -19626,7 +19733,7 @@ _080596EC:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x596FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_MatchHandleAnim
 DixiePartner_MatchHandleAnim:
@@ -19707,7 +19814,7 @@ _0805977C:
 	bne _08059790
 	ldr r0, _0805978C @ =0x0872A340
 	b _080597A2
-	.incbin "baserom_e3.gba", 0x59786, 0x2
+	.hword 0x0000 @ alignment padding
 _08059788:
 	.word 0x0872AB94
 _0805978C:
@@ -19718,7 +19825,7 @@ _08059790:
 	beq _080597A0
 	movs r0, #0
 	b _080597C2
-	.incbin "baserom_e3.gba", 0x5979A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805979C:
 	.word 0x0872AB9C
 _080597A0:
@@ -19783,7 +19890,7 @@ _08059804:
 	beq _08059814
 	movs r0, #0
 	b _08059836
-	.incbin "baserom_e3.gba", 0x5980E, 0x2
+	.hword 0x0000 @ alignment padding
 _08059810:
 	.word 0x0872AB5C
 _08059814:
@@ -19936,7 +20043,7 @@ _08059908:
 	adds r1, r4, #0
 	bl CallViaR2
 	b _0805997A
-	.incbin "baserom_e3.gba", 0x5992E, 0x2
+	.hword 0x0000 @ alignment padding
 _08059930:
 	.word 0x0872A37C
 _08059934:
@@ -20026,7 +20133,7 @@ _080599AC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x599DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080599DC:
 	.word 0x0872A42C
 _080599E0:
@@ -20073,7 +20180,7 @@ _08059A28:
 _08059A2A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x59A2E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateRideEnguarde
 DixiePartner_StateRideEnguarde:
@@ -20120,7 +20227,7 @@ _08059A58:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x59A86, 0x2
+	.hword 0x0000 @ alignment padding
 _08059A88:
 	.word 0x0872A42C
 _08059A8C:
@@ -20167,7 +20274,7 @@ _08059AD4:
 _08059AD6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x59ADA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateRideSquitter
 DixiePartner_StateRideSquitter:
@@ -20214,7 +20321,7 @@ _08059B04:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x59B32, 0x2
+	.hword 0x0000 @ alignment padding
 _08059B34:
 	.word 0x0872A42C
 _08059B38:
@@ -20261,7 +20368,7 @@ _08059B80:
 _08059B82:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x59B86, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateRideSquawks
 DixiePartner_StateRideSquawks:
@@ -20287,7 +20394,7 @@ DixiePartner_StateRideSquawks:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x59BB6, 0x2
+	.hword 0x0000 @ alignment padding
 _08059BB8:
 	.word gPlayerActor
 
@@ -20339,7 +20446,7 @@ _08059C0A:
 	movs r2, #0
 	bl AnimChannel_SetScriptKeepTime
 	b _08059C24
-	.incbin "baserom_e3.gba", 0x59C16, 0x2
+	.hword 0x0000 @ alignment padding
 _08059C18:
 	.word 0x0872AB24
 _08059C1C:
@@ -20352,7 +20459,7 @@ _08059C24:
 _08059C26:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x59C2A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_SquawksKongAnim
 DixiePartner_SquawksKongAnim:
@@ -20380,7 +20487,7 @@ _08059C4C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x59C5A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateClimbFuse
 DixiePartner_StateClimbFuse:
@@ -20392,7 +20499,7 @@ DixiePartner_StateClimbFuse:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x59C6E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_MatchClimbFuseAnim
 DixiePartner_MatchClimbFuseAnim:
@@ -20420,7 +20527,7 @@ _08059C94:
 	bne _08059CA8
 	ldr r0, _08059CA4 @ =0x0872A340
 	b _08059CBA
-	.incbin "baserom_e3.gba", 0x59C9E, 0x2
+	.hword 0x0000 @ alignment padding
 _08059CA0:
 	.word 0x0872AB94
 _08059CA4:
@@ -20431,7 +20538,7 @@ _08059CA8:
 	beq _08059CB8
 	movs r0, #0
 	b _08059CDA
-	.incbin "baserom_e3.gba", 0x59CB2, 0x2
+	.hword 0x0000 @ alignment padding
 _08059CB4:
 	.word 0x0872AB9C
 _08059CB8:
@@ -20465,7 +20572,7 @@ DixiePartner_StateHiddenToAnimal:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x59CEE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateHiddenInObject
 DixiePartner_StateHiddenInObject:
@@ -20474,7 +20581,7 @@ DixiePartner_StateHiddenInObject:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x59CFA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateHiddenInBlast
 DixiePartner_StateHiddenInBlast:
@@ -20483,16 +20590,16 @@ DixiePartner_StateHiddenInBlast:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x59D06, 0x2
+	.hword 0x0000 @ alignment padding
 
-	thumb_func_start DixiePartner_StateHiddenInBarrel35
-DixiePartner_StateHiddenInBarrel35:
+	thumb_func_start DixiePartner_StateHiddenInRotatableBarrel
+DixiePartner_StateHiddenInRotatableBarrel:
 	ldr r1, [r0, #0x10]
 	movs r2, #0x40
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x59D12, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateHiddenInBarrel33
 DixiePartner_StateHiddenInBarrel33:
@@ -20501,7 +20608,7 @@ DixiePartner_StateHiddenInBarrel33:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x59D1E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateHiddenInBarrel93
 DixiePartner_StateHiddenInBarrel93:
@@ -20510,7 +20617,7 @@ DixiePartner_StateHiddenInBarrel93:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x59D2A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateHiddenInWarpBarrel
 DixiePartner_StateHiddenInWarpBarrel:
@@ -20519,7 +20626,16 @@ DixiePartner_StateHiddenInWarpBarrel:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x59D36, 0xE
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start DixiePartner_StateHiddenInBarrel21
+DixiePartner_StateHiddenInBarrel21:
+	ldr r1, [r0, #0x10]
+	movs r2, #0x40
+	orrs r1, r2
+	str r1, [r0, #0x10]
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateHiddenInBonus
 DixiePartner_StateHiddenInBonus:
@@ -20528,7 +20644,7 @@ DixiePartner_StateHiddenInBonus:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x59D4E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateBlasted
 DixiePartner_StateBlasted:
@@ -20611,7 +20727,7 @@ _08059DDC:
 _08059DE2:
 	movs r0, #0
 	b _08059DF6
-	.incbin "baserom_e3.gba", 0x59DE6, 0x2
+	.hword 0x0000 @ alignment padding
 _08059DE8:
 	.word 0x08728EB4
 _08059DEC:
@@ -20623,7 +20739,7 @@ _08059DF4:
 _08059DF6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x59DFA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateBarrelIdle
 DixiePartner_StateBarrelIdle:
@@ -20664,7 +20780,7 @@ _08059E30:
 	beq _08059E48
 	ldr r2, _08059E44 @ =0x0805A015
 	b _08059E64
-	.incbin "baserom_e3.gba", 0x59E42, 0x2
+	.hword 0x0000 @ alignment padding
 _08059E44:
 	.word DixiePartner_StateBarrelWalk+1
 _08059E48:
@@ -20690,7 +20806,7 @@ _08059E68:
 	adds r1, r4, #0
 	bl CallViaR2
 	b _0805A008
-	.incbin "baserom_e3.gba", 0x59E72, 0x2
+	.hword 0x0000 @ alignment padding
 _08059E74:
 	.word DixiePartner_StateBarrelFall+1
 _08059E78:
@@ -20739,7 +20855,7 @@ _08059EBE:
 	ldr r0, _08059ED4 @ =0x0872A370
 	str r0, [r4, #0x5c]
 	b _08059F78
-	.incbin "baserom_e3.gba", 0x59ED2, 0x2
+	.hword 0x0000 @ alignment padding
 _08059ED4:
 	.word 0x0872A370
 _08059ED8:
@@ -20754,7 +20870,7 @@ _08059EE4:
 	ldr r0, _08059EF0 @ =0x0872A370
 	str r0, [r4, #0x5c]
 	b _08059F9C
-	.incbin "baserom_e3.gba", 0x59EEE, 0x2
+	.hword 0x0000 @ alignment padding
 _08059EF0:
 	.word 0x0872A370
 _08059EF4:
@@ -20766,7 +20882,7 @@ _08059EF4:
 	adds r1, r4, #0
 	bl PlayerKong_AnimWalk
 	b _08059FA0
-	.incbin "baserom_e3.gba", 0x59F06, 0x2
+	.hword 0x0000 @ alignment padding
 _08059F08:
 	.word 0x0872A310
 _08059F0C:
@@ -20909,7 +21025,7 @@ _0805A008:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5A012, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateBarrelWalk
 DixiePartner_StateBarrelWalk:
@@ -21094,7 +21210,7 @@ DixiePartner_StateBarrelFall:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5A166, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A168:
 	.word 0x0872A394
 _0805A16C:
@@ -21115,7 +21231,7 @@ DixiePartner_StateBarrelJump:
 	bne _0805A190
 	ldr r0, _0805A18C @ =0x0872A3BC
 	b _0805A1B2
-	.incbin "baserom_e3.gba", 0x5A18A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A18C:
 	.word 0x0872A3BC
 _0805A190:
@@ -21180,7 +21296,7 @@ _0805A1DA:
 	movs r0, #1
 	strh r0, [r1]
 	b _0805A21E
-	.incbin "baserom_e3.gba", 0x5A1FE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A200:
 	.word 0x0872A44C
 _0805A204:
@@ -21303,7 +21419,7 @@ _0805A2D4:
 	lsls r2, r2, #1
 	bl AnimChannel_SetScript
 	b _0805A300
-	.incbin "baserom_e3.gba", 0x5A2E6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A2E8:
 	.word 0x0872A44C
 _0805A2EC:
@@ -21324,7 +21440,7 @@ _0805A300:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5A30E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A310:
 	.word 0x0872A3D4
 _0805A314:
@@ -21333,7 +21449,7 @@ _0805A314:
 	thumb_func_start DixiePartner_StateNop36
 DixiePartner_StateNop36:
 	bx lr
-	.incbin "baserom_e3.gba", 0x5A31A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateRoomEntry
 DixiePartner_StateRoomEntry:
@@ -21382,7 +21498,7 @@ _0805A362:
 	movs r0, #0xa0
 	lsls r0, r0, #2
 	b _0805A37E
-	.incbin "baserom_e3.gba", 0x5A372, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A374:
 	.word 0x0872A318
 _0805A378:
@@ -21409,7 +21525,7 @@ _0805A380:
 	ldr r1, [r1]
 	adds r3, r1, r0
 	b _0805A3BE
-	.incbin "baserom_e3.gba", 0x5A3A2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A3A4:
 	.word 0xFFFFFD80
 _0805A3A8:
@@ -21439,7 +21555,7 @@ _0805A3CE:
 	bne _0805A3E0
 	ldr r0, _0805A3DC @ =0x08058D5D
 	b _0805A3E2
-	.incbin "baserom_e3.gba", 0x5A3DA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A3DC:
 	.word DixiePartner_StateIdle+1
 _0805A3E0:
@@ -21523,7 +21639,7 @@ _0805A46C:
 	adds r1, r5, #0
 	bl PlayerKong_AnimRun
 	b _0805A498
-	.incbin "baserom_e3.gba", 0x5A47E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A480:
 	.word 0x000200C3
 _0805A484:
@@ -21540,7 +21656,7 @@ _0805A498:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5A49E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateStill
 DixiePartner_StateStill:
@@ -21590,7 +21706,7 @@ _0805A4DA:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5A4FE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateRejoin
 DixiePartner_StateRejoin:
@@ -21744,7 +21860,7 @@ _0805A618:
 	bne _0805A62C
 	ldr r0, _0805A628 @ =0x0872A424
 	b _0805A748
-	.incbin "baserom_e3.gba", 0x5A622, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A624:
 	.word 0x0872AC74
 _0805A628:
@@ -21755,7 +21871,7 @@ _0805A62C:
 	bne _0805A640
 	ldr r0, _0805A63C @ =0x0872A37C
 	b _0805A748
-	.incbin "baserom_e3.gba", 0x5A636, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A638:
 	.word 0x0872ABDC
 _0805A63C:
@@ -21766,7 +21882,7 @@ _0805A640:
 	bne _0805A654
 	ldr r0, _0805A650 @ =0x0872A384
 	b _0805A748
-	.incbin "baserom_e3.gba", 0x5A64A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A64C:
 	.word 0x0872ABE4
 _0805A650:
@@ -21787,7 +21903,7 @@ _0805A668:
 	adds r1, r4, #0
 	bl PlayerKong_AnimIdle
 	b _0805A7BA
-	.incbin "baserom_e3.gba", 0x5A672, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A674:
 	.word 0x0872AAC0
 _0805A678:
@@ -21798,7 +21914,7 @@ _0805A67C:
 	bne _0805A690
 	ldr r0, _0805A68C @ =0x0872A38C
 	b _0805A748
-	.incbin "baserom_e3.gba", 0x5A686, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A688:
 	.word 0x0872ABEC
 _0805A68C:
@@ -21809,7 +21925,7 @@ _0805A690:
 	bne _0805A6A4
 	ldr r0, _0805A6A0 @ =0x0872A3EC
 	b _0805A748
-	.incbin "baserom_e3.gba", 0x5A69A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A69C:
 	.word 0x0872AC34
 _0805A6A0:
@@ -21827,7 +21943,7 @@ _0805A6A4:
 	ldr r0, _0805A6C8 @ =0x0000FFEC
 	strh r0, [r1, #0xe]
 	b _0805A7BA
-	.incbin "baserom_e3.gba", 0x5A6BE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A6C0:
 	.word 0x0872ACDC
 _0805A6C4:
@@ -21880,7 +21996,7 @@ _0805A718:
 	adds r1, r4, #0
 	bl PlayerKong_AnimRun
 	b _0805A7BA
-	.incbin "baserom_e3.gba", 0x5A722, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A724:
 	.word 0x0872A318
 _0805A728:
@@ -21889,7 +22005,7 @@ _0805A728:
 	bne _0805A73C
 	ldr r0, _0805A738 @ =0x0872A318
 	b _0805A748
-	.incbin "baserom_e3.gba", 0x5A732, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A734:
 	.word 0x0872AB6C
 _0805A738:
@@ -21994,7 +22110,7 @@ _0805A7DE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5A7FA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805A7FC:
 	.word gGameState
 
@@ -22005,7 +22121,7 @@ DixiePartner_StateLeadFallInPitToboggan:
 	str r0, [r1, #0x30]
 	str r0, [r1, #0x34]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5A80A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateLevelEnd
 DixiePartner_StateLevelEnd:
@@ -22268,7 +22384,7 @@ _0805A9FC:
 	movs r0, #0
 	str r0, [r1]
 	b _0805AA52
-	.incbin "baserom_e3.gba", 0x5AA0A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805AA0C:
 	.word 0x0872A2AC
 _0805AA10:
@@ -22325,7 +22441,7 @@ DixiePartner_StateThrown:
 	str r1, [r6, #0x2c]
 	ldr r0, _0805AA7C @ =0xFFFFFA00
 	b _0805AAA4
-	.incbin "baserom_e3.gba", 0x5AA7A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805AA7C:
 	.word 0xFFFFFA00
 _0805AA80:
@@ -22387,7 +22503,7 @@ _0805AAD8:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _0805ABE6
-	.incbin "baserom_e3.gba", 0x5AAEE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805AAF0:
 	.word gPartnerData
 _0805AAF4:
@@ -22494,7 +22610,7 @@ _0805ABB8:
 	bl PlaySfx
 	ldr r2, _0805ABDC @ =0x08059689
 	b _0805ABE2
-	.incbin "baserom_e3.gba", 0x5ABC6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805ABC8:
 	.word gTerrain
 _0805ABCC:
@@ -22570,7 +22686,7 @@ _0805AC30:
 	movs r1, #0x7f
 	bl PlaySfx
 	b _0805AC72
-	.incbin "baserom_e3.gba", 0x5AC5A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805AC5C:
 	.word 0x0872A29C
 _0805AC60:
@@ -22659,7 +22775,7 @@ _0805AD0C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5AD12, 0x2
+	.hword 0x0000 @ alignment padding
 _0805AD14:
 	.word 0x0872A29C
 _0805AD18:
@@ -22684,7 +22800,7 @@ KiddyPartner_ThrownAccelX:
 	bge _0805AD44
 	adds r0, #0x3c
 	b _0805AD46
-	.incbin "baserom_e3.gba", 0x5AD3E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805AD40:
 	.word gPlayerData
 _0805AD44:
@@ -22821,7 +22937,7 @@ _0805AE30:
 	bge _0805AE40
 	ldr r0, _0805AE3C @ =0xFFFFFB00
 	b _0805AE5A
-	.incbin "baserom_e3.gba", 0x5AE3A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805AE3C:
 	.word 0xFFFFFB00
 _0805AE40:
@@ -22833,7 +22949,7 @@ _0805AE46:
 	bge _0805AE54
 	ldr r0, _0805AE50 @ =0xFFFFFB00
 	b _0805AE58
-	.incbin "baserom_e3.gba", 0x5AE4E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805AE50:
 	.word 0xFFFFFB00
 _0805AE54:
@@ -22928,7 +23044,7 @@ _0805AEDC:
 	str r0, [r1, #0x5c]
 	str r2, [r1, #0x68]
 	b _0805AF6C
-	.incbin "baserom_e3.gba", 0x5AEFA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805AEFC:
 	.word gPlayerData
 _0805AF00:
@@ -23114,7 +23230,7 @@ _0805B058:
 	str r0, [r1, #0x5c]
 	str r6, [r1, #0x68]
 	b _0805B092
-	.incbin "baserom_e3.gba", 0x5B06E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B070:
 	.word gPlayerActor
 _0805B074:
@@ -23179,7 +23295,7 @@ _0805B0D4:
 	movs r0, #0x80
 	lsls r0, r0, #1
 	b _0805B0F6
-	.incbin "baserom_e3.gba", 0x5B0EE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B0F0:
 	.word 0xFFFFFA00
 _0805B0F4:
@@ -23227,14 +23343,22 @@ _0805B134:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5B14A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B14C:
 	.word 0xFFFFFF00
 _0805B150:
 	.word 0x0872ACE4
 _0805B154:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x5B158, 0xC
+
+	thumb_func_start DixiePartner_StateOffstage
+DixiePartner_StateOffstage:
+	ldr r1, [r0, #0x10]
+	movs r2, #0x40
+	orrs r1, r2
+	str r1, [r0, #0x10]
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DixiePartner_StateFlagpole
 DixiePartner_StateFlagpole:
@@ -23309,7 +23433,7 @@ _0805B1DC:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5B1EA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B1EC:
 	.word 0x0872A21C
 
@@ -23338,7 +23462,7 @@ _0805B214:
 _0805B216:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B21A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Hitbox_SetRotated
 Hitbox_SetRotated:
@@ -23487,7 +23611,7 @@ _0805B334:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5B33A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Player_SquitterShootWeb
 Player_SquitterShootWeb:
@@ -23653,7 +23777,7 @@ _0805B45C:
 	ldr r0, [r0]
 	str r0, [r6]
 	b _0805B498
-	.incbin "baserom_e3.gba", 0x5B472, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B474:
 	.word 0x0000270F
 _0805B478:
@@ -23692,7 +23816,7 @@ Player_PlayAnimalCrySfx:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x5B4B6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B4B8:
 	.word 0x0805B4BC
 	.word _0805B4D0
@@ -23727,7 +23851,7 @@ _0805B4EE:
 _0805B4FA:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5B4FE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Player_SwapLeftRightKeys
 Player_SwapLeftRightKeys:
@@ -23935,7 +24059,7 @@ Player_RemoveAnimal:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5B682, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B684:
 	.word gPlayerData
 _0805B688:
@@ -24028,7 +24152,7 @@ Partner_SyncAnimToLead:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5B736, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B738:
 	.word gPlayerData
 _0805B73C:
@@ -24057,7 +24181,7 @@ Partner_SyncAnimToLeadAlt:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5B76E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B770:
 	.word gPlayerData
 _0805B774:
@@ -24122,7 +24246,7 @@ Partner_HasFlag400:
 	bne _0805B7E4
 	movs r0, #0
 	b _0805B7E6
-	.incbin "baserom_e3.gba", 0x5B7DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B7E0:
 	.word gPartnerData
 _0805B7E4:
@@ -24130,7 +24254,7 @@ _0805B7E4:
 _0805B7E6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B7EA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsRidingObject
 Partner_IsRidingObject:
@@ -24158,7 +24282,7 @@ _0805B810:
 _0805B812:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B816, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_HasAnimal
 Partner_HasAnimal:
@@ -24173,7 +24297,7 @@ Partner_HasAnimal:
 	bne _0805B834
 	movs r0, #0
 	b _0805B836
-	.incbin "baserom_e3.gba", 0x5B82E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B830:
 	.word gPartnerData
 _0805B834:
@@ -24181,7 +24305,7 @@ _0805B834:
 _0805B836:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B83A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SteelBarrel_IsAnim27
 SteelBarrel_IsAnim27:
@@ -24206,7 +24330,7 @@ _0805B85C:
 _0805B85E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B862, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsCarried
 Partner_IsCarried:
@@ -24234,7 +24358,7 @@ _0805B888:
 _0805B88A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B88E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsThrown
 Partner_IsThrown:
@@ -24262,7 +24386,7 @@ _0805B8B4:
 _0805B8B6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B8BA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsThrownMode13
 Partner_IsThrownMode13:
@@ -24284,7 +24408,7 @@ Partner_IsThrownMode13:
 _0805B8DA:
 	movs r0, #1
 	b _0805B8EE
-	.incbin "baserom_e3.gba", 0x5B8DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805B8E0:
 	.word gPartnerActor
 _0805B8E4:
@@ -24296,7 +24420,7 @@ _0805B8EC:
 _0805B8EE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B8F2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsReturningToLead
 Partner_IsReturningToLead:
@@ -24324,7 +24448,7 @@ _0805B918:
 _0805B91A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B91E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsEnteringRoom
 Partner_IsEnteringRoom:
@@ -24352,7 +24476,7 @@ _0805B944:
 _0805B946:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B94A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsThrownDup
 Partner_IsThrownDup:
@@ -24380,7 +24504,7 @@ _0805B970:
 _0805B972:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B976, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsFrozen
 Partner_IsFrozen:
@@ -24408,7 +24532,7 @@ _0805B99C:
 _0805B99E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B9A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsCatchingUp
 Partner_IsCatchingUp:
@@ -24436,7 +24560,7 @@ _0805B9C8:
 _0805B9CA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B9CE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsSwimming
 Partner_IsSwimming:
@@ -24464,7 +24588,7 @@ _0805B9F4:
 _0805B9F6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5B9FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsRejoining
 Partner_IsRejoining:
@@ -24492,7 +24616,7 @@ _0805BA20:
 _0805BA22:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BA26, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsBlasted
 Partner_IsBlasted:
@@ -24520,7 +24644,7 @@ _0805BA4C:
 _0805BA4E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BA52, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsIdle
 Partner_IsIdle:
@@ -24548,7 +24672,7 @@ _0805BA78:
 _0805BA7A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BA7E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsAtFlagpole
 Partner_IsAtFlagpole:
@@ -24576,7 +24700,7 @@ _0805BAA4:
 _0805BAA6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BAAA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHidden
 Partner_IsHidden:
@@ -24629,7 +24753,7 @@ _0805BB04:
 _0805BB08:
 	.word DixiePartner_StateHiddenInBarrel93+1
 _0805BB0C:
-	.word 0x08059D39
+	.word DixiePartner_StateHiddenInBarrel21+1
 _0805BB10:
 	.word DixiePartner_StateHiddenInWarpBarrel+1
 _0805BB14:
@@ -24637,7 +24761,7 @@ _0805BB14:
 _0805BB18:
 	.word DixiePartner_StateHiddenInObject+1
 _0805BB1C:
-	.word DixiePartner_StateHiddenInBarrel35+1
+	.word DixiePartner_StateHiddenInRotatableBarrel+1
 _0805BB20:
 	ldr r0, _0805BB60 @ =gPartnerActor
 	ldr r0, [r0]
@@ -24672,7 +24796,7 @@ _0805BB56:
 _0805BB5A:
 	movs r0, #1
 	b _0805BB86
-	.incbin "baserom_e3.gba", 0x5BB5E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805BB60:
 	.word gPartnerActor
 _0805BB64:
@@ -24682,7 +24806,7 @@ _0805BB68:
 _0805BB6C:
 	.word KiddyPartner_StateHiddenInBarrel93+1
 _0805BB70:
-	.word 0x0805D909
+	.word KiddyPartner_StateHiddenInBarrel21+1
 _0805BB74:
 	.word KiddyPartner_StateHiddenInWarpBarrel+1
 _0805BB78:
@@ -24690,13 +24814,13 @@ _0805BB78:
 _0805BB7C:
 	.word KiddyPartner_StateHiddenInObject+1
 _0805BB80:
-	.word KiddyPartner_StateHiddenInBarrel35+1
+	.word KiddyPartner_StateHiddenInRotatableBarrel+1
 _0805BB84:
 	movs r0, #0
 _0805BB86:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BB8A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsWalking
 Partner_IsWalking:
@@ -24724,7 +24848,7 @@ _0805BBB0:
 _0805BBB2:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BBB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsCrouching
 Partner_IsCrouching:
@@ -24752,7 +24876,7 @@ _0805BBDC:
 _0805BBDE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BBE2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsRunning
 Partner_IsRunning:
@@ -24780,7 +24904,7 @@ _0805BC08:
 _0805BC0A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BC0E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsBarrelWalking
 Partner_IsBarrelWalking:
@@ -24808,7 +24932,7 @@ _0805BC34:
 _0805BC36:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BC3A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsJumping
 Partner_IsJumping:
@@ -24836,7 +24960,7 @@ _0805BC60:
 _0805BC62:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BC66, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsRolling
 Partner_IsRolling:
@@ -24864,7 +24988,7 @@ _0805BC8C:
 _0805BC8E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BC92, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsCarriedDup
 Partner_IsCarriedDup:
@@ -24892,7 +25016,7 @@ _0805BCB8:
 _0805BCBA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BCBE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHitWhileThrown
 Partner_IsHitWhileThrown:
@@ -24920,7 +25044,7 @@ _0805BCE4:
 _0805BCE6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BCEA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsClimbingFuse
 Partner_IsClimbingFuse:
@@ -24948,7 +25072,7 @@ _0805BD10:
 _0805BD12:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BD16, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHiddenToAnimal
 Partner_IsHiddenToAnimal:
@@ -24976,7 +25100,7 @@ _0805BD3C:
 _0805BD3E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BD42, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHiddenInObject
 Partner_IsHiddenInObject:
@@ -25004,7 +25128,7 @@ _0805BD68:
 _0805BD6A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BD6E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHiddenInBlast
 Partner_IsHiddenInBlast:
@@ -25032,7 +25156,7 @@ _0805BD94:
 _0805BD96:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BD9A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHiddenInBarrel35
 Partner_IsHiddenInBarrel35:
@@ -25052,15 +25176,15 @@ _0805BDB0:
 _0805BDB4:
 	.word gPartnerActor
 _0805BDB8:
-	.word DixiePartner_StateHiddenInBarrel35+1
+	.word DixiePartner_StateHiddenInRotatableBarrel+1
 _0805BDBC:
-	.word KiddyPartner_StateHiddenInBarrel35+1
+	.word KiddyPartner_StateHiddenInRotatableBarrel+1
 _0805BDC0:
 	movs r0, #0
 _0805BDC2:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BDC6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHiddenInBarrel33
 Partner_IsHiddenInBarrel33:
@@ -25088,7 +25212,7 @@ _0805BDEC:
 _0805BDEE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BDF2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHiddenInBarrel93
 Partner_IsHiddenInBarrel93:
@@ -25116,7 +25240,7 @@ _0805BE18:
 _0805BE1A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BE1E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHiddenInWarpBarrel
 Partner_IsHiddenInWarpBarrel:
@@ -25144,7 +25268,7 @@ _0805BE44:
 _0805BE46:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BE4A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsHiddenInBarrel21
 Partner_IsHiddenInBarrel21:
@@ -25164,15 +25288,15 @@ _0805BE60:
 _0805BE64:
 	.word gPartnerActor
 _0805BE68:
-	.word 0x08059D39
+	.word DixiePartner_StateHiddenInBarrel21+1
 _0805BE6C:
-	.word 0x0805D909
+	.word KiddyPartner_StateHiddenInBarrel21+1
 _0805BE70:
 	movs r0, #0
 _0805BE72:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BE76, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsRidingEllie
 Partner_IsRidingEllie:
@@ -25200,7 +25324,7 @@ _0805BE9C:
 _0805BE9E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BEA2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsRidingEnguarde
 Partner_IsRidingEnguarde:
@@ -25228,7 +25352,7 @@ _0805BEC8:
 _0805BECA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BECE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsRidingSquitter
 Partner_IsRidingSquitter:
@@ -25256,7 +25380,7 @@ _0805BEF4:
 _0805BEF6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BEFA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Partner_IsRidingSquawks
 Partner_IsRidingSquawks:
@@ -25284,7 +25408,7 @@ _0805BF20:
 _0805BF22:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5BF26, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PlayerHistory_Init
 PlayerHistory_Init:
@@ -25317,7 +25441,7 @@ _0805BF40:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5BF62, 0x2
+	.hword 0x0000 @ alignment padding
 _0805BF64:
 	.word gPlayerHistory
 _0805BF68:
@@ -25387,7 +25511,7 @@ Player_RecordAction:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5BFDE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805BFE0:
 	.word 0x0000FFFF
 
@@ -25588,7 +25712,7 @@ _0805C146:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5C14E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C150:
 	.word gPlayerHistoryRead
 _0805C154:
@@ -25620,7 +25744,7 @@ PlayerHistory_ReadNext:
 _0805C182:
 	movs r0, #0
 	b _0805C19A
-	.incbin "baserom_e3.gba", 0x5C186, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C188:
 	.word gPlayerHistoryRead
 _0805C18C:
@@ -25667,7 +25791,7 @@ PlayerHistory_Resync:
 	ldr r1, [r1]
 	str r1, [r0]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5C1D2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C1D4:
 	.word gPlayerHistoryRead
 _0805C1D8:
@@ -25768,7 +25892,7 @@ _0805C276:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5C296, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C298:
 	.word 0x000200FF
 
@@ -25869,7 +25993,7 @@ _0805C338:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5C362, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateLost
 KiddyPartner_StateLost:
@@ -25890,7 +26014,7 @@ KiddyPartner_StateLost:
 	movs r0, #0x80
 	lsls r0, r0, #1
 	b _0805C392
-	.incbin "baserom_e3.gba", 0x5C386, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C388:
 	.word 0x0872ACE4
 _0805C38C:
@@ -25937,7 +26061,7 @@ _0805C3C8:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5C3DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C3E0:
 	.word 0xFFFFFF00
 _0805C3E4:
@@ -25972,7 +26096,7 @@ KiddyPartner_StateFrozen:
 	orrs r2, r0
 	str r2, [r4, #0x10]
 	b _0805C470
-	.incbin "baserom_e3.gba", 0x5C41E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C420:
 	.word gPlayerData
 _0805C424:
@@ -26004,7 +26128,7 @@ _0805C452:
 	movs r0, #0x1e
 	strb r0, [r1]
 	b _0805C470
-	.incbin "baserom_e3.gba", 0x5C45A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C45C:
 	.word gGameState
 _0805C460:
@@ -26023,7 +26147,7 @@ _0805C470:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5C47E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateLeapToLead
 KiddyPartner_StateLeapToLead:
@@ -26188,7 +26312,7 @@ _0805C5B8:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x5C5C2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C5C4:
 	.word gKongSwapFlag
 _0805C5C8:
@@ -26218,7 +26342,7 @@ _0805C5FC:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _0805C66E
-	.incbin "baserom_e3.gba", 0x5C606, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C608:
 	.word KiddyPartner_StateRideEllie+1
 _0805C60C:
@@ -26227,7 +26351,7 @@ _0805C60C:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _0805C66E
-	.incbin "baserom_e3.gba", 0x5C616, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C618:
 	.word KiddyPartner_StateRideEnguarde+1
 _0805C61C:
@@ -26236,7 +26360,7 @@ _0805C61C:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _0805C66E
-	.incbin "baserom_e3.gba", 0x5C626, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C628:
 	.word KiddyPartner_StateRideSquitter+1
 _0805C62C:
@@ -26245,7 +26369,7 @@ _0805C62C:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _0805C66E
-	.incbin "baserom_e3.gba", 0x5C636, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C638:
 	.word KiddyPartner_StateRideSquawks+1
 _0805C63C:
@@ -26265,7 +26389,7 @@ _0805C63C:
 	movs r0, #1
 	strb r0, [r1]
 	b _0805C6B6
-	.incbin "baserom_e3.gba", 0x5C65E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C660:
 	.word KiddyPartner_StateIdle+1
 _0805C664:
@@ -26356,7 +26480,7 @@ KiddyPartner_StateCatchUp:
 	movs r0, #0
 	str r0, [r1, #0x20]
 	b _0805C71A
-	.incbin "baserom_e3.gba", 0x5C706, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C708:
 	.word 0x0872AB74
 _0805C70C:
@@ -26436,7 +26560,7 @@ _0805C798:
 	bge _0805C7A8
 	ldr r0, _0805C7A4 @ =0xFFFFFB00
 	b _0805C7C2
-	.incbin "baserom_e3.gba", 0x5C7A2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C7A4:
 	.word 0xFFFFFB00
 _0805C7A8:
@@ -26448,7 +26572,7 @@ _0805C7AE:
 	bge _0805C7BC
 	ldr r0, _0805C7B8 @ =0xFFFFFB00
 	b _0805C7C0
-	.incbin "baserom_e3.gba", 0x5C7B6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C7B8:
 	.word 0xFFFFFB00
 _0805C7BC:
@@ -26482,7 +26606,7 @@ _0805C7D2:
 	adds r1, r4, #0
 	bl Kiddy_AnimSwimSpeed
 	b _0805C808
-	.incbin "baserom_e3.gba", 0x5C7F2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C7F4:
 	.word 0x0872AB74
 _0805C7F8:
@@ -26503,7 +26627,7 @@ _0805C808:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5C81A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C81C:
 	.word 0x0872AAA0
 
@@ -26518,7 +26642,15 @@ KiddyPartner_StateSwap:
 	bl Mover_ClearSolidTypes
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5C834, 0xC
+
+	thumb_func_start KiddyPartner_StateSwapSwim
+KiddyPartner_StateSwapSwim:
+	movs r0, #0
+	str r0, [r1, #0x2c]
+	str r0, [r1, #0x30]
+	str r0, [r1, #0x34]
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateSwim
 KiddyPartner_StateSwim:
@@ -26526,7 +26658,7 @@ KiddyPartner_StateSwim:
 	bl KiddyPartner_MatchSwimAnim
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5C84A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_MatchSwimAnim
 KiddyPartner_MatchSwimAnim:
@@ -26554,7 +26686,7 @@ _0805C870:
 	beq _0805C880
 	movs r0, #0
 	b _0805C8A2
-	.incbin "baserom_e3.gba", 0x5C87A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C87C:
 	.word 0x0872A328
 _0805C880:
@@ -26594,7 +26726,7 @@ KiddyPartner_MatchWalkAnim:
 	beq _0805C8CC
 	movs r0, #0
 	b _0805C8EA
-	.incbin "baserom_e3.gba", 0x5C8C2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C8C4:
 	.word gPlayerHistoryRead
 _0805C8C8:
@@ -26757,7 +26889,7 @@ _0805C9E8:
 	adds r1, r4, #0
 	bl Kiddy_AnimWalk
 	b _0805CA72
-	.incbin "baserom_e3.gba", 0x5C9FA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805C9FC:
 	.word 0x0872AB64
 _0805CA00:
@@ -26783,7 +26915,7 @@ _0805CA14:
 	adds r1, r4, #0
 	bl Kiddy_AnimLanding
 	b _0805CA66
-	.incbin "baserom_e3.gba", 0x5CA2E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CA30:
 	.word 0x0872ABD0
 _0805CA34:
@@ -26796,7 +26928,7 @@ _0805CA38:
 	movs r0, #0
 	str r0, [r7, #0x20]
 	b _0805CA72
-	.incbin "baserom_e3.gba", 0x5CA46, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CA48:
 	.word 0x0872AC34
 _0805CA4C:
@@ -26916,7 +27048,7 @@ _0805CB1C:
 _0805CB1E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5CB22, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateWalk
 KiddyPartner_StateWalk:
@@ -27041,7 +27173,15 @@ _0805CC04:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5CC0A, 0xE
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start KiddyPartner_UnusedJumpStubA
+KiddyPartner_UnusedJumpStubA:
+	push {lr}
+	bl KiddyPartner_StateJump
+	pop {r0}
+	bx r0
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateFallAlt
 KiddyPartner_StateFallAlt:
@@ -27049,7 +27189,15 @@ KiddyPartner_StateFallAlt:
 	bl KiddyPartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5CC22, 0xE
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start KiddyPartner_UnusedJumpStubB
+KiddyPartner_UnusedJumpStubB:
+	push {lr}
+	bl KiddyPartner_StateJump
+	pop {r0}
+	bx r0
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateHangDrop
 KiddyPartner_StateHangDrop:
@@ -27057,7 +27205,7 @@ KiddyPartner_StateHangDrop:
 	bl KiddyPartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5CC3A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateHandleJump
 KiddyPartner_StateHandleJump:
@@ -27077,7 +27225,7 @@ KiddyPartner_StateClimbJump:
 	bl KiddyPartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5CC5A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateJumpAlt
 KiddyPartner_StateJumpAlt:
@@ -27085,7 +27233,7 @@ KiddyPartner_StateJumpAlt:
 	bl KiddyPartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5CC66, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateHop
 KiddyPartner_StateHop:
@@ -27093,7 +27241,7 @@ KiddyPartner_StateHop:
 	bl KiddyPartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5CC72, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateSwimExit
 KiddyPartner_StateSwimExit:
@@ -27101,7 +27249,7 @@ KiddyPartner_StateSwimExit:
 	bl KiddyPartner_StateJump
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5CC7E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateJump
 KiddyPartner_StateJump:
@@ -27129,7 +27277,7 @@ _0805CCA4:
 	bne _0805CCB8
 	ldr r0, _0805CCB4 @ =0x0872AC2C
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CCAE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CCB0:
 	.word 0x0872A3D4
 _0805CCB4:
@@ -27140,7 +27288,7 @@ _0805CCB8:
 	bne _0805CCCC
 	ldr r0, _0805CCC8 @ =0x0872AC8C
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CCC2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CCC4:
 	.word 0x0872A44C
 _0805CCC8:
@@ -27151,7 +27299,7 @@ _0805CCCC:
 	bne _0805CCE0
 	ldr r0, _0805CCDC @ =0x0872AC94
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CCD6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CCD8:
 	.word 0x0872A454
 _0805CCDC:
@@ -27162,7 +27310,7 @@ _0805CCE0:
 	bne _0805CCF4
 	ldr r0, _0805CCF0 @ =0x0872AC14
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CCEA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CCEC:
 	.word 0x0872A3BC
 _0805CCF0:
@@ -27173,7 +27321,7 @@ _0805CCF4:
 	bne _0805CD08
 	ldr r0, _0805CD04 @ =0x0872AC1C
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CCFE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CD00:
 	.word 0x0872A3C4
 _0805CD04:
@@ -27184,7 +27332,7 @@ _0805CD08:
 	bne _0805CD1C
 	ldr r0, _0805CD18 @ =0x0872AC24
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CD12, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CD14:
 	.word 0x0872A3CC
 _0805CD18:
@@ -27195,7 +27343,7 @@ _0805CD1C:
 	bne _0805CD30
 	ldr r0, _0805CD2C @ =0x0872ABFC
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CD26, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CD28:
 	.word 0x0872A3A4
 _0805CD2C:
@@ -27206,7 +27354,7 @@ _0805CD30:
 	bne _0805CD44
 	ldr r0, _0805CD40 @ =0x0872AC04
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CD3A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CD3C:
 	.word 0x0872A3AC
 _0805CD40:
@@ -27217,7 +27365,7 @@ _0805CD44:
 	bne _0805CD58
 	ldr r0, _0805CD54 @ =0x0872AC0C
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CD4E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CD50:
 	.word 0x0872A3B4
 _0805CD54:
@@ -27241,7 +27389,7 @@ _0805CD70:
 	bne _0805CD84
 	ldr r1, _0805CD80 @ =0x0872AB3C
 	b _0805CDA0
-	.incbin "baserom_e3.gba", 0x5CD7A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CD7C:
 	.word 0x0872A2F0
 _0805CD80:
@@ -27252,7 +27400,7 @@ _0805CD84:
 	bne _0805CD98
 	ldr r1, _0805CD94 @ =0x0872ACF8
 	b _0805CDA0
-	.incbin "baserom_e3.gba", 0x5CD8E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CD90:
 	.word 0x0872A4BC
 _0805CD94:
@@ -27285,7 +27433,7 @@ _0805CDC4:
 	bne _0805CDD8
 	ldr r0, _0805CDD4 @ =0x0872AB34
 	b _0805CE76
-	.incbin "baserom_e3.gba", 0x5CDCE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CDD0:
 	.word 0x0872A2E8
 _0805CDD4:
@@ -27313,7 +27461,7 @@ _0805CDE4:
 	beq _0805CE36
 	str r2, [r4, #0x5c]
 	b _0805CE30
-	.incbin "baserom_e3.gba", 0x5CE02, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CE04:
 	.word 0x0872A488
 _0805CE08:
@@ -27367,7 +27515,7 @@ _0805CE5C:
 	adds r1, r4, #0
 	bl Kiddy_AnimLanding
 	b _0805CE94
-	.incbin "baserom_e3.gba", 0x5CE66, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CE68:
 	.word 0x0872AC2C
 _0805CE6C:
@@ -27421,7 +27569,7 @@ KiddyPartner_RejoinAnim:
 	bne _0805CED4
 	ldr r0, _0805CED0 @ =0x0872ABF4
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CEC6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CEC8:
 	.word gPlayerData
 _0805CECC:
@@ -27434,7 +27582,7 @@ _0805CED4:
 	bne _0805CEE8
 	ldr r0, _0805CEE4 @ =0x0872AC2C
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CEDE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CEE0:
 	.word 0x0872A3D4
 _0805CEE4:
@@ -27445,7 +27593,7 @@ _0805CEE8:
 	bne _0805CEFC
 	ldr r0, _0805CEF8 @ =0x0872AC8C
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CEF2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CEF4:
 	.word 0x0872A44C
 _0805CEF8:
@@ -27456,7 +27604,7 @@ _0805CEFC:
 	bne _0805CF10
 	ldr r0, _0805CF0C @ =0x0872AC94
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CF06, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CF08:
 	.word 0x0872A454
 _0805CF0C:
@@ -27467,7 +27615,7 @@ _0805CF10:
 	bne _0805CF24
 	ldr r0, _0805CF20 @ =0x0872AC14
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CF1A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CF1C:
 	.word 0x0872A3BC
 _0805CF20:
@@ -27478,7 +27626,7 @@ _0805CF24:
 	bne _0805CF38
 	ldr r0, _0805CF34 @ =0x0872AC1C
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CF2E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CF30:
 	.word 0x0872A3C4
 _0805CF34:
@@ -27489,7 +27637,7 @@ _0805CF38:
 	bne _0805CF4C
 	ldr r0, _0805CF48 @ =0x0872AC24
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CF42, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CF44:
 	.word 0x0872A3CC
 _0805CF48:
@@ -27500,7 +27648,7 @@ _0805CF4C:
 	bne _0805CF60
 	ldr r0, _0805CF5C @ =0x0872ABFC
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CF56, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CF58:
 	.word 0x0872A3A4
 _0805CF5C:
@@ -27511,7 +27659,7 @@ _0805CF60:
 	bne _0805CF74
 	ldr r0, _0805CF70 @ =0x0872AC04
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CF6A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CF6C:
 	.word 0x0872A3AC
 _0805CF70:
@@ -27522,7 +27670,7 @@ _0805CF74:
 	bne _0805CF88
 	ldr r0, _0805CF84 @ =0x0872AC0C
 	b _0805CFEC
-	.incbin "baserom_e3.gba", 0x5CF7E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CF80:
 	.word 0x0872A3B4
 _0805CF84:
@@ -27535,7 +27683,7 @@ _0805CF88:
 	bne _0805CFA0
 	ldr r0, _0805CF9C @ =0x0872AB48
 	b _0805CFD0
-	.incbin "baserom_e3.gba", 0x5CF96, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CF98:
 	.word 0x0872A2F8
 _0805CF9C:
@@ -27546,7 +27694,7 @@ _0805CFA0:
 	bne _0805CFB4
 	ldr r0, _0805CFB0 @ =0x0872AB3C
 	b _0805CFD0
-	.incbin "baserom_e3.gba", 0x5CFAA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CFAC:
 	.word 0x0872A2F0
 _0805CFB0:
@@ -27557,7 +27705,7 @@ _0805CFB4:
 	bne _0805CFC8
 	ldr r0, _0805CFC4 @ =0x0872ACF8
 	b _0805CFD0
-	.incbin "baserom_e3.gba", 0x5CFBE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805CFC0:
 	.word 0x0872A4BC
 _0805CFC4:
@@ -27682,7 +27830,12 @@ _0805D098:
 _0805D09A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5D09E, 0x6
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start KiddyPartner_UnusedStub
+KiddyPartner_UnusedStub:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateRoll
 KiddyPartner_StateRoll:
@@ -27797,7 +27950,7 @@ _0805D164:
 	adds r1, r4, #0
 	bl Kiddy_AnimRun
 	b _0805D19A
-	.incbin "baserom_e3.gba", 0x5D176, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D178:
 	.word 0x0872AB6C
 _0805D17C:
@@ -27893,7 +28046,7 @@ _0805D210:
 	movs r0, #0
 	str r0, [r1, #0x20]
 	b _0805D240
-	.incbin "baserom_e3.gba", 0x5D22A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D22C:
 	.word 0x0872AD04
 _0805D230:
@@ -28001,7 +28154,7 @@ _0805D2F0:
 	beq _0805D300
 	movs r0, #0
 	b _0805D30A
-	.incbin "baserom_e3.gba", 0x5D2FA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D2FC:
 	.word 0x0872AD0C
 _0805D300:
@@ -28053,7 +28206,7 @@ _0805D348:
 	bne _0805D35C
 	ldr r0, _0805D358 @ =0x0872AB94
 	b _0805D36E
-	.incbin "baserom_e3.gba", 0x5D352, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D354:
 	.word 0x0872A340
 _0805D358:
@@ -28064,7 +28217,7 @@ _0805D35C:
 	beq _0805D36C
 	movs r0, #0
 	b _0805D38E
-	.incbin "baserom_e3.gba", 0x5D366, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D368:
 	.word 0x0872A348
 _0805D36C:
@@ -28137,7 +28290,7 @@ _0805D3E4:
 	beq _0805D3F4
 	movs r0, #0
 	b _0805D418
-	.incbin "baserom_e3.gba", 0x5D3EE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D3F0:
 	.word 0x0872A308
 _0805D3F4:
@@ -28162,7 +28315,7 @@ _0805D418:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5D41E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D420:
 	.word 0x0872AB5C
 _0805D424:
@@ -28294,7 +28447,7 @@ _0805D4F0:
 	adds r1, r4, #0
 	bl CallViaR2
 	b _0805D562
-	.incbin "baserom_e3.gba", 0x5D516, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D518:
 	.word 0x0872ABDC
 _0805D51C:
@@ -28363,7 +28516,7 @@ KiddyPartner_StateRideEllie:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5D59A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D59C:
 	.word gPlayerActor
 
@@ -28412,7 +28565,7 @@ _0805D5EC:
 _0805D5EE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5D5F2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateRideEnguarde
 KiddyPartner_StateRideEnguarde:
@@ -28438,7 +28591,7 @@ KiddyPartner_StateRideEnguarde:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5D622, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D624:
 	.word gPlayerActor
 
@@ -28487,7 +28640,7 @@ _0805D674:
 _0805D676:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5D67A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateRideSquitter
 KiddyPartner_StateRideSquitter:
@@ -28513,7 +28666,7 @@ KiddyPartner_StateRideSquitter:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5D6AA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D6AC:
 	.word gPlayerActor
 
@@ -28562,7 +28715,7 @@ _0805D6FC:
 _0805D6FE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5D702, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_AnimSpeedFromVxA
 KiddyPartner_AnimSpeedFromVxA:
@@ -28634,7 +28787,7 @@ KiddyPartner_StateRideSquawks:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5D786, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D788:
 	.word gPlayerActor
 
@@ -28686,7 +28839,7 @@ _0805D7DA:
 	movs r2, #0
 	bl AnimChannel_SetScriptKeepTime
 	b _0805D7F4
-	.incbin "baserom_e3.gba", 0x5D7E6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D7E8:
 	.word 0x0872A2D8
 _0805D7EC:
@@ -28699,7 +28852,7 @@ _0805D7F4:
 _0805D7F6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5D7FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_SquawksKongAnim
 KiddyPartner_SquawksKongAnim:
@@ -28727,7 +28880,7 @@ _0805D81C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5D82A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateClimbFuse
 KiddyPartner_StateClimbFuse:
@@ -28739,7 +28892,7 @@ KiddyPartner_StateClimbFuse:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5D83E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_MatchClimbFuseAnim
 KiddyPartner_MatchClimbFuseAnim:
@@ -28767,7 +28920,7 @@ _0805D864:
 	bne _0805D878
 	ldr r0, _0805D874 @ =0x0872AB94
 	b _0805D88A
-	.incbin "baserom_e3.gba", 0x5D86E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D870:
 	.word 0x0872A340
 _0805D874:
@@ -28778,7 +28931,7 @@ _0805D878:
 	beq _0805D888
 	movs r0, #0
 	b _0805D8AA
-	.incbin "baserom_e3.gba", 0x5D882, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D884:
 	.word 0x0872A348
 _0805D888:
@@ -28812,7 +28965,7 @@ KiddyPartner_StateHiddenToAnimal:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5D8BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateHiddenInObject
 KiddyPartner_StateHiddenInObject:
@@ -28821,7 +28974,7 @@ KiddyPartner_StateHiddenInObject:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5D8CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateHiddenInBlast
 KiddyPartner_StateHiddenInBlast:
@@ -28830,16 +28983,16 @@ KiddyPartner_StateHiddenInBlast:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5D8D6, 0x2
+	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KiddyPartner_StateHiddenInBarrel35
-KiddyPartner_StateHiddenInBarrel35:
+	thumb_func_start KiddyPartner_StateHiddenInRotatableBarrel
+KiddyPartner_StateHiddenInRotatableBarrel:
 	ldr r1, [r0, #0x10]
 	movs r2, #0x40
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5D8E2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateHiddenInBarrel33
 KiddyPartner_StateHiddenInBarrel33:
@@ -28848,7 +29001,7 @@ KiddyPartner_StateHiddenInBarrel33:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5D8EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateHiddenInBarrel93
 KiddyPartner_StateHiddenInBarrel93:
@@ -28857,7 +29010,7 @@ KiddyPartner_StateHiddenInBarrel93:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5D8FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateHiddenInWarpBarrel
 KiddyPartner_StateHiddenInWarpBarrel:
@@ -28866,7 +29019,16 @@ KiddyPartner_StateHiddenInWarpBarrel:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5D906, 0xE
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start KiddyPartner_StateHiddenInBarrel21
+KiddyPartner_StateHiddenInBarrel21:
+	ldr r1, [r0, #0x10]
+	movs r2, #0x40
+	orrs r1, r2
+	str r1, [r0, #0x10]
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateHiddenInBonus
 KiddyPartner_StateHiddenInBonus:
@@ -28875,7 +29037,7 @@ KiddyPartner_StateHiddenInBonus:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x5D91E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateBlasted
 KiddyPartner_StateBlasted:
@@ -28958,7 +29120,7 @@ _0805D9AC:
 _0805D9B2:
 	movs r0, #0
 	b _0805D9C6
-	.incbin "baserom_e3.gba", 0x5D9B6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805D9B8:
 	.word 0x08728EB4
 _0805D9BC:
@@ -28970,7 +29132,7 @@ _0805D9C4:
 _0805D9C6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5D9CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateBarrelIdle
 KiddyPartner_StateBarrelIdle:
@@ -29012,7 +29174,7 @@ _0805DA04:
 	beq _0805DA1C
 	ldr r2, _0805DA18 @ =0x0805DBB1
 	b _0805DA38
-	.incbin "baserom_e3.gba", 0x5DA16, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DA18:
 	.word KiddyPartner_StateBarrelWalk+1
 _0805DA1C:
@@ -29038,7 +29200,7 @@ _0805DA3C:
 	adds r1, r4, #0
 	bl CallViaR2
 	b _0805DB9E
-	.incbin "baserom_e3.gba", 0x5DA46, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DA48:
 	.word KiddyPartner_StateBarrelFall+1
 _0805DA4C:
@@ -29081,7 +29243,7 @@ _0805DA86:
 	ldr r0, _0805DA9C @ =0x0872ABD0
 	str r0, [r4, #0x5c]
 	b _0805DB34
-	.incbin "baserom_e3.gba", 0x5DA9A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DA9C:
 	.word 0x0872ABD0
 _0805DAA0:
@@ -29092,7 +29254,7 @@ _0805DAA4:
 	ldr r0, _0805DAB0 @ =0x0872ABD0
 	str r0, [r4, #0x5c]
 	b _0805DB58
-	.incbin "baserom_e3.gba", 0x5DAAE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DAB0:
 	.word 0x0872ABD0
 _0805DAB4:
@@ -29104,7 +29266,7 @@ _0805DAB4:
 	adds r1, r4, #0
 	bl Kiddy_AnimWalk
 	b _0805DB5C
-	.incbin "baserom_e3.gba", 0x5DAC6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DAC8:
 	.word 0x0872AB64
 _0805DACC:
@@ -29415,7 +29577,7 @@ KiddyPartner_StateBarrelFall:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5DD02, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DD04:
 	.word 0x0872ABF4
 _0805DD08:
@@ -29436,7 +29598,7 @@ KiddyPartner_StateBarrelJump:
 	bne _0805DD2C
 	ldr r0, _0805DD28 @ =0x0872AC14
 	b _0805DD4E
-	.incbin "baserom_e3.gba", 0x5DD26, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DD28:
 	.word 0x0872AC14
 _0805DD2C:
@@ -29628,7 +29790,7 @@ _0805DE78:
 	lsls r2, r2, #1
 	bl AnimChannel_SetScript
 	b _0805DEA4
-	.incbin "baserom_e3.gba", 0x5DE8A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DE8C:
 	.word 0x0872AC8C
 _0805DE90:
@@ -29649,7 +29811,7 @@ _0805DEA4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5DEB2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DEB4:
 	.word 0x0872AC2C
 _0805DEB8:
@@ -29658,7 +29820,7 @@ _0805DEB8:
 	thumb_func_start KiddyPartner_StateNop36
 KiddyPartner_StateNop36:
 	bx lr
-	.incbin "baserom_e3.gba", 0x5DEBE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateRoomEntry
 KiddyPartner_StateRoomEntry:
@@ -29707,7 +29869,7 @@ _0805DF06:
 	movs r0, #0xa0
 	lsls r0, r0, #2
 	b _0805DF22
-	.incbin "baserom_e3.gba", 0x5DF16, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DF18:
 	.word 0x0872AB6C
 _0805DF1C:
@@ -29734,7 +29896,7 @@ _0805DF24:
 	ldr r1, [r1]
 	adds r3, r1, r0
 	b _0805DF62
-	.incbin "baserom_e3.gba", 0x5DF46, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DF48:
 	.word 0xFFFFFD80
 _0805DF4C:
@@ -29764,7 +29926,7 @@ _0805DF72:
 	bne _0805DF84
 	ldr r0, _0805DF80 @ =0x0805C8F5
 	b _0805DF86
-	.incbin "baserom_e3.gba", 0x5DF7E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805DF80:
 	.word KiddyPartner_StateIdle+1
 _0805DF84:
@@ -29848,7 +30010,7 @@ _0805E010:
 	adds r1, r5, #0
 	bl Kiddy_AnimRun
 	b _0805E03C
-	.incbin "baserom_e3.gba", 0x5E022, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E024:
 	.word 0x000200C3
 _0805E028:
@@ -29865,7 +30027,7 @@ _0805E03C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5E042, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateStill
 KiddyPartner_StateStill:
@@ -29915,7 +30077,7 @@ _0805E07E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5E0A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateRejoin
 KiddyPartner_StateRejoin:
@@ -30037,7 +30199,7 @@ _0805E178:
 	ldr r0, _0805E1A0 @ =0x0872AD04
 	str r0, [r4, #0x5c]
 	b _0805E39E
-	.incbin "baserom_e3.gba", 0x5E18E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E190:
 	.word gPlayerActor
 _0805E194:
@@ -30069,7 +30231,7 @@ _0805E1C0:
 	bne _0805E1D4
 	ldr r0, _0805E1D0 @ =0x0872AC74
 	b _0805E32C
-	.incbin "baserom_e3.gba", 0x5E1CA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E1CC:
 	.word 0x0872A424
 _0805E1D0:
@@ -30080,7 +30242,7 @@ _0805E1D4:
 	bne _0805E1E8
 	ldr r0, _0805E1E4 @ =0x0872ABDC
 	b _0805E32C
-	.incbin "baserom_e3.gba", 0x5E1DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E1E0:
 	.word 0x0872A37C
 _0805E1E4:
@@ -30101,7 +30263,7 @@ _0805E1FC:
 	adds r1, r4, #0
 	bl Kiddy_AnimCrouch
 	b _0805E39E
-	.incbin "baserom_e3.gba", 0x5E206, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E208:
 	.word 0x0872A384
 _0805E20C:
@@ -30144,7 +30306,7 @@ _0805E24C:
 	bne _0805E260
 	ldr r0, _0805E25C @ =0x0872ABEC
 	b _0805E32C
-	.incbin "baserom_e3.gba", 0x5E256, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E258:
 	.word 0x0872A38C
 _0805E25C:
@@ -30155,7 +30317,7 @@ _0805E260:
 	bne _0805E274
 	ldr r0, _0805E270 @ =0x0872AC34
 	b _0805E32C
-	.incbin "baserom_e3.gba", 0x5E26A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E26C:
 	.word 0x0872A3EC
 _0805E270:
@@ -30173,7 +30335,7 @@ _0805E274:
 	ldr r0, _0805E298 @ =0x0000FFEE
 	strh r0, [r1, #0xe]
 	b _0805E39E
-	.incbin "baserom_e3.gba", 0x5E28E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E290:
 	.word 0x0872A4A0
 _0805E294:
@@ -30226,7 +30388,7 @@ _0805E2E8:
 	adds r1, r4, #0
 	bl Kiddy_AnimRun
 	b _0805E39E
-	.incbin "baserom_e3.gba", 0x5E2F2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E2F4:
 	.word 0x0872AB6C
 _0805E2F8:
@@ -30235,7 +30397,7 @@ _0805E2F8:
 	bne _0805E30C
 	ldr r0, _0805E308 @ =0x0872AB84
 	b _0805E32C
-	.incbin "baserom_e3.gba", 0x5E302, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E304:
 	.word 0x0872A330
 _0805E308:
@@ -30248,7 +30410,7 @@ _0805E30C:
 	bne _0805E324
 	ldr r0, _0805E320 @ =0x0872AB6C
 	b _0805E32C
-	.incbin "baserom_e3.gba", 0x5E31A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E31C:
 	.word 0x0872A318
 _0805E320:
@@ -30351,14 +30513,14 @@ _0805E3C2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5E3DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E3E0:
 	.word gGameState
 
 	thumb_func_start KiddyPartner_StateLeadFallInPitToboggan
 KiddyPartner_StateLeadFallInPitToboggan:
 	bx lr
-	.incbin "baserom_e3.gba", 0x5E3E6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateLevelEnd
 KiddyPartner_StateLevelEnd:
@@ -30489,7 +30651,7 @@ _0805E4A8:
 	beq _0805E51A
 	ldr r0, _0805E510 @ =0x0872A394
 	b _0805E51A
-	.incbin "baserom_e3.gba", 0x5E4EA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E4EC:
 	.word 0x0872AB0C
 _0805E4F0:
@@ -30519,7 +30681,7 @@ _0805E51A:
 	movs r0, #0x1e
 	strb r0, [r1]
 	b _0805E5C4
-	.incbin "baserom_e3.gba", 0x5E522, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E524:
 	.word 0x0872AA98
 _0805E528:
@@ -30660,7 +30822,7 @@ _0805E620:
 	cmp r1, r0
 	bne _0805E66E
 	b _0805E648
-	.incbin "baserom_e3.gba", 0x5E632, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E634:
 	.word 0x0872AA98
 _0805E638:
@@ -30805,7 +30967,7 @@ _0805E73C:
 	ldr r0, _0805E74C @ =0xFFFFFA00
 	str r0, [r1, #0x30]
 	b _0805E77A
-	.incbin "baserom_e3.gba", 0x5E746, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E748:
 	.word gPartnerData
 _0805E74C:
@@ -30877,7 +31039,7 @@ _0805E7B8:
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b _0805E86A
-	.incbin "baserom_e3.gba", 0x5E7CE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E7D0:
 	.word gPartnerData
 _0805E7D4:
@@ -30943,7 +31105,7 @@ _0805E844:
 	bl PlaySfx
 	ldr r2, _0805E860 @ =0x0805D1E5
 	b _0805E866
-	.incbin "baserom_e3.gba", 0x5E852, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E854:
 	.word gPlayerActor
 _0805E858:
@@ -30984,7 +31146,7 @@ _0805E878:
 	str r3, [r6, #0x5c]
 	str r1, [r2, #0x20]
 	b _0805E8B8
-	.incbin "baserom_e3.gba", 0x5E89E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E8A0:
 	.word 0x0872AAA8
 _0805E8A4:
@@ -31020,7 +31182,7 @@ _0805E8C6:
 	beq _0805E8E4
 	ldr r7, [r5, #4]
 	b _0805E8F2
-	.incbin "baserom_e3.gba", 0x5E8DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805E8E0:
 	.word 0x7FFFFFFF
 _0805E8E4:
@@ -31195,7 +31357,7 @@ _0805EA26:
 	str r0, [r5, #0x10]
 	rsbs r0, r3, #0
 	b _0805EA72
-	.incbin "baserom_e3.gba", 0x5EA32, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EA34:
 	.word 0xFFFFFF00
 _0805EA38:
@@ -31254,7 +31416,7 @@ _0805EA74:
 	ldr r0, [r2, #0x10]
 	orrs r0, r3
 	b _0805EAB0
-	.incbin "baserom_e3.gba", 0x5EA9E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EAA0:
 	.word gPlayerData
 _0805EAA4:
@@ -31285,7 +31447,7 @@ _0805EAC8:
 	movs r2, #0x80
 	bl AnimChannel_SetScriptKeepTime
 	b _0805EB06
-	.incbin "baserom_e3.gba", 0x5EADA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EADC:
 	.word 0x000003EA
 _0805EAE0:
@@ -31421,7 +31583,7 @@ DixiePartner_ThrownAccelX:
 	bge _0805EBF4
 	adds r0, #0x3c
 	b _0805EBF6
-	.incbin "baserom_e3.gba", 0x5EBEE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EBF0:
 	.word gPlayerData
 _0805EBF4:
@@ -31558,7 +31720,7 @@ _0805ECE0:
 	bge _0805ECF0
 	ldr r0, _0805ECEC @ =0xFFFFFB00
 	b _0805ED0A
-	.incbin "baserom_e3.gba", 0x5ECEA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805ECEC:
 	.word 0xFFFFFB00
 _0805ECF0:
@@ -31570,7 +31732,7 @@ _0805ECF6:
 	bge _0805ED04
 	ldr r0, _0805ED00 @ =0xFFFFFB00
 	b _0805ED08
-	.incbin "baserom_e3.gba", 0x5ECFE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805ED00:
 	.word 0xFFFFFB00
 _0805ED04:
@@ -31665,7 +31827,7 @@ _0805ED8C:
 	str r0, [r1, #0x5c]
 	str r2, [r1, #0x68]
 	b _0805EE18
-	.incbin "baserom_e3.gba", 0x5EDAA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EDAC:
 	.word gPlayerData
 _0805EDB0:
@@ -31696,7 +31858,7 @@ _0805EDDE:
 	ldr r0, [r1, #0x1c]
 	str r2, [r0, #0x20]
 	b _0805EE18
-	.incbin "baserom_e3.gba", 0x5EDE6, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EDE8:
 	.word gPlayerData
 _0805EDEC:
@@ -31734,7 +31896,7 @@ _0805EE18:
 	adds r1, r5, #0
 	bl CallViaR2
 	b _0805EE62
-	.incbin "baserom_e3.gba", 0x5EE32, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EE34:
 	.word 0x0872AB0C
 _0805EE38:
@@ -31849,7 +32011,7 @@ _0805EF00:
 	str r0, [r1, #0x5c]
 	str r6, [r1, #0x68]
 	b _0805EF3A
-	.incbin "baserom_e3.gba", 0x5EF16, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EF18:
 	.word gPlayerActor
 _0805EF1C:
@@ -31914,7 +32076,7 @@ _0805EF7C:
 	movs r0, #0x80
 	lsls r0, r0, #1
 	b _0805EF9E
-	.incbin "baserom_e3.gba", 0x5EF96, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EF98:
 	.word 0xFFFFFA00
 _0805EF9C:
@@ -31962,14 +32124,22 @@ _0805EFDC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5EFF2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805EFF4:
 	.word 0xFFFFFF00
 _0805EFF8:
 	.word 0x0872ACE4
 _0805EFFC:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x5F000, 0xC
+
+	thumb_func_start KiddyPartner_StateOffstage
+KiddyPartner_StateOffstage:
+	ldr r1, [r0, #0x10]
+	movs r2, #0x40
+	orrs r1, r2
+	str r1, [r0, #0x10]
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KiddyPartner_StateLevelClear
 KiddyPartner_StateLevelClear:
@@ -32044,7 +32214,7 @@ _0805F084:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F092, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F094:
 	.word 0x0872AA80
 
@@ -32086,7 +32256,7 @@ PlayerExtraHitbox_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F0EA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F0EC:
 	.word 0x0872AD14
 _0805F0F0:
@@ -32123,7 +32293,7 @@ _0805F128:
 	thumb_func_start PlayerExtraHitbox_Destroy
 PlayerExtraHitbox_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x5F12E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SquitterWeb_Init
 SquitterWeb_Init:
@@ -32262,7 +32432,7 @@ _0805F222:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F242, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F244:
 	.word gPlayerActor
 
@@ -32346,7 +32516,7 @@ _0805F2C4:
 	ldr r0, [r4, #0x1c]
 	str r6, [r0, #0x20]
 	b _0805F2FA
-	.incbin "baserom_e3.gba", 0x5F2E2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F2E4:
 	.word 0x0872B298
 _0805F2E8:
@@ -32366,7 +32536,7 @@ _0805F300:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F306, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F308:
 	.word 0x0872B2A4
 
@@ -32380,7 +32550,7 @@ SquitterWeb_Destroy:
 	bl Free
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F31E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SquitterWeb_HandleHits
 SquitterWeb_HandleHits:
@@ -32519,7 +32689,7 @@ SquitterWebPlatform_Init:
 	lsls r1, r1, #4
 	adds r0, r0, r1
 	b _0805F452
-	.incbin "baserom_e3.gba", 0x5F42E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F430:
 	.word 0x0000FFD8
 _0805F434:
@@ -32587,7 +32757,7 @@ _0805F48E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F4AE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F4B0:
 	.word gPlayerActor
 
@@ -32712,7 +32882,7 @@ _0805F594:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F59A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F59C:
 	.word SquitterWebPlatform_StateShrink+1
 _0805F5A0:
@@ -32761,7 +32931,7 @@ _0805F5E0:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F5F2, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F5F4:
 	.word gPlayerData
 
@@ -32819,7 +32989,7 @@ _0805F63E:
 _0805F64E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F652, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F654:
 	.word 0x0872B31C
 
@@ -32881,7 +33051,7 @@ _0805F6AA:
 	movs r0, #0
 	str r0, [r1, #0x20]
 	b _0805F704
-	.incbin "baserom_e3.gba", 0x5F6CA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F6CC:
 	.word 0x0872B324
 _0805F6D0:
@@ -32913,7 +33083,7 @@ _0805F704:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5F70A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F70C:
 	.word 0x0872B334
 
@@ -32959,7 +33129,7 @@ EllieWaterSquirt_Update:
 	ldr r0, [r4, #0x70]
 	adds r0, #0xa
 	b _0805F76E
-	.incbin "baserom_e3.gba", 0x5F75E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F760:
 	.word 0x0872B358
 _0805F764:
@@ -32990,7 +33160,7 @@ _0805F770:
 	bgt _0805F7AE
 	movs r0, #0x30
 	b _0805F7AC
-	.incbin "baserom_e3.gba", 0x5F796, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F798:
 	.word 0x0872B360
 _0805F79C:
@@ -33020,7 +33190,7 @@ _0805F7BA:
 	adds r0, r4, #0
 	bl Actor_Destroy
 	b _0805F7DA
-	.incbin "baserom_e3.gba", 0x5F7CE, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F7D0:
 	.word 0x0872B360
 _0805F7D4:
@@ -33035,7 +33205,7 @@ _0805F7DA:
 	thumb_func_start EllieWaterSquirt_Destroy
 EllieWaterSquirt_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x5F7E2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start EllieWaterSquirt_HandleHits
 EllieWaterSquirt_HandleHits:
@@ -33109,7 +33279,7 @@ EllieWaterSquirt_Setup:
 	ldr r4, _0805F86C @ =0xFFFFE200
 	movs r2, #0x35
 	b _0805F884
-	.incbin "baserom_e3.gba", 0x5F862, 0x2
+	.hword 0x0000 @ alignment padding
 _0805F864:
 	.word 0x0872B358
 _0805F868:
@@ -33465,7 +33635,7 @@ SquawksEgg_Destroy:
 	bl Free
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5FB1E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SquawksEgg_HandleHits
 SquawksEgg_HandleHits:
@@ -33494,7 +33664,7 @@ _0805FB44:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x5FB4E, 0x2
+	.hword 0x0000 @ alignment padding
 _0805FB50:
 	.word 0x0805FB54
 	.word _0805FBBC
@@ -33629,7 +33799,7 @@ _0805FC70:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x5FC7A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Player_FindBarrelAhead
 Player_FindBarrelAhead:
@@ -33682,7 +33852,7 @@ _0805FCB6:
 	cmp r0, #0xf
 	beq _0805FCF2
 	b _0805FD22
-	.incbin "baserom_e3.gba", 0x5FCDA, 0x2
+	.hword 0x0000 @ alignment padding
 _0805FCDC:
 	.word 0xFFFFE000
 _0805FCE0:
@@ -33705,7 +33875,7 @@ _0805FCFC:
 	ldr r1, [r4, #0x5c]
 	ldr r0, _0805FD04 @ =0x08020569
 	b _0805FD0C
-	.incbin "baserom_e3.gba", 0x5FD02, 0x2
+	.hword 0x0000 @ alignment padding
 _0805FD04:
 	.word SteelBarrel_StateIdle+1
 _0805FD08:
@@ -33715,7 +33885,7 @@ _0805FD0C:
 	cmp r1, r0
 	bne _0805FD22
 	b _0805FD26
-	.incbin "baserom_e3.gba", 0x5FD12, 0x2
+	.hword 0x0000 @ alignment padding
 _0805FD14:
 	.word DkBarrel_StateIdle+1
 _0805FD18:
@@ -33738,7 +33908,7 @@ _0805FD26:
 	ldr r0, [r4]
 	subs r0, r0, r5
 	b _0805FD48
-	.incbin "baserom_e3.gba", 0x5FD3A, 0x2
+	.hword 0x0000 @ alignment padding
 _0805FD3C:
 	.word Barrel20_StateIdle+1
 _0805FD40:
@@ -33764,7 +33934,7 @@ _0805FD5A:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x5FD66, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedDixie_ValidateState
 UnusedDixie_ValidateState:

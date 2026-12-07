@@ -91,7 +91,7 @@ HutBoomer_Draw:
 	bl ScreenShake_Update
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA00B6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutBoomer_GetNextGate
 HutBoomer_GetNextGate:
@@ -112,7 +112,7 @@ _080A00CC:
 	bne _080A00E0
 	ldr r0, [r4]
 	b _080A00EC
-	.incbin "baserom_jp.gba", 0xA00DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A00DC:
 	.word gBoomerGateFlags
 _080A00E0:
@@ -424,7 +424,7 @@ _080A031A:
 	movs r0, #1
 	str r0, [r5]
 	b _080A0418
-	.incbin "baserom_jp.gba", 0xA033A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A033C:
 	.word gPlayerActor
 _080A0340:
@@ -555,7 +555,7 @@ _080A0438:
 	thumb_func_start HutBramble_Draw
 HutBramble_Draw:
 	bx lr
-	.incbin "baserom_jp.gba", 0xA043E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutBramble_OpenMenu
 HutBramble_OpenMenu:
@@ -625,7 +625,7 @@ _080A04BA:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA04C2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutBrash_Init
 HutBrash_Init:
@@ -646,7 +646,7 @@ HutBrash_Init:
 	str r0, [r4]
 	bl WorldMapEvent_Clear
 	b _080A0528
-	.incbin "baserom_jp.gba", 0xA04EA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A04EC:
 	.word gGameState
 _080A04F0:
@@ -662,7 +662,7 @@ _080A04F0:
 	beq _080A0510
 	movs r0, #3
 	b _080A0526
-	.incbin "baserom_jp.gba", 0xA050A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A050C:
 	.word 0x00001193
 _080A0510:
@@ -769,7 +769,7 @@ _080A05D6:
 	movs r0, #5
 	str r0, [r5]
 	b _080A06B4
-	.incbin "baserom_jp.gba", 0xA05E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A05E8:
 	.word 0x086F9CA8
 _080A05EC:
@@ -790,7 +790,7 @@ _080A05F8:
 	movs r0, #1
 	bl Hut_ExitToMap
 	b _080A06B4
-	.incbin "baserom_jp.gba", 0xA0612, 0x2
+	.hword 0x0000 @ alignment padding
 _080A0614:
 	.word 0x00000131
 _080A0618:
@@ -815,7 +815,7 @@ _080A0636:
 	movs r0, #7
 	str r0, [r5]
 	b _080A06B4
-	.incbin "baserom_jp.gba", 0xA0646, 0x2
+	.hword 0x0000 @ alignment padding
 _080A0648:
 	.word 0x086F9CA4
 _080A064C:
@@ -829,7 +829,7 @@ _080A064C:
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	b _080A066E
-	.incbin "baserom_jp.gba", 0xA0662, 0x2
+	.hword 0x0000 @ alignment padding
 _080A0664:
 	.word 0x086F9CB0
 _080A0668:
@@ -870,7 +870,7 @@ _080A06B4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA06BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A06BC:
 	.word gGameState
 
@@ -925,7 +925,7 @@ _080A071A:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA0722, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutCranky_Init
 HutCranky_Init:
@@ -958,7 +958,7 @@ HutCranky_Init:
 	beq _080A0768
 	movs r0, #7
 	b _080A077A
-	.incbin "baserom_jp.gba", 0xA0762, 0x2
+	.hword 0x0000 @ alignment padding
 _080A0764:
 	.word gGameState
 _080A0768:
@@ -994,7 +994,7 @@ _080A077A:
 	bl Dojo_SetFileBest
 	bl SaveGlobalData
 	b _080A07B2
-	.incbin "baserom_jp.gba", 0xA07AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A07AC:
 	.word gGameState
 _080A07B0:
@@ -1163,7 +1163,7 @@ _080A0904:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xA090E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A0910:
 	.word 0x080A0914
 	.word _080A0948
@@ -1226,7 +1226,7 @@ _080A0994:
 	bne _080A09A8
 	movs r0, #0xae
 	b _080A09AA
-	.incbin "baserom_jp.gba", 0xA09A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A09A4:
 	.word gGameState
 _080A09A8:
@@ -1337,7 +1337,7 @@ _080A0A60:
 	bl Dojo_GetRoomForMapLocation
 	bl Hut_ExitToRoom
 	b _080A0BD4
-	.incbin "baserom_jp.gba", 0xA0A7A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A0A7C:
 	.word gGameState
 _080A0A80:
@@ -1660,7 +1660,7 @@ _080A0CDC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA0CFE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A0D00:
 	.word gCrankyPrizeIcons
 
@@ -1686,7 +1686,7 @@ HutFunky_Init:
 	beq _080A0D34
 	movs r0, #0x16
 	b _080A0D36
-	.incbin "baserom_jp.gba", 0xA0D2E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A0D30:
 	.word gGameState
 _080A0D34:
@@ -1700,7 +1700,7 @@ _080A0D36:
 	movs r1, #0
 	str r1, [r0]
 	b _080A0D5A
-	.incbin "baserom_jp.gba", 0xA0D46, 0x2
+	.hword 0x0000 @ alignment padding
 _080A0D48:
 	.word gGameState
 _080A0D4C:
@@ -2040,7 +2040,7 @@ _080A1044:
 	beq _080A1058
 	ldr r4, _080A1054 @ =0x086F9D30
 	b _080A1156
-	.incbin "baserom_jp.gba", 0xA1052, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1054:
 	.word 0x086F9D30
 _080A1058:
@@ -2370,7 +2370,7 @@ _080A12E0:
 _080A12F6:
 	movs r0, #0xb
 	b _080A1336
-	.incbin "baserom_jp.gba", 0xA12FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A12FC:
 	.word gKeysNew
 _080A1300:
@@ -2412,7 +2412,7 @@ _080A1338:
 	movs r0, #1
 	bl Camera_SetStyle
 	b HutFunky_Update_L0326
-	.incbin "baserom_jp.gba", 0xA134E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1350:
 	.word gPlayerActor
 _080A1354:
@@ -2509,7 +2509,7 @@ _080A1404:
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	b _080A1436
-	.incbin "baserom_jp.gba", 0xA141A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A141C:
 	.word 0x086F9D40
 _080A1420:
@@ -2544,7 +2544,7 @@ _080A1452:
 	bl WorldMap_GetRoom
 	bl Hut_ExitToRoom
 	b HutFunky_Update_L0326
-	.incbin "baserom_jp.gba", 0xA145E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1460:
 	.word gGameState
 _080A1464:
@@ -2598,7 +2598,7 @@ _080A14CA:
 _080A14D6:
 	movs r0, #2
 	b _080A1746
-	.incbin "baserom_jp.gba", 0xA14DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A14DC:
 	.word 0x0000FE10
 _080A14E0:
@@ -2723,7 +2723,7 @@ _080A15AC:
 	str r1, [r2]
 	bl Hut_ExitToRoom
 	b HutFunky_Update_L0326
-	.incbin "baserom_jp.gba", 0xA15D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A15D4:
 	.word gGameState
 _080A15D8:
@@ -2754,7 +2754,7 @@ _080A15FC:
 _080A1606:
 	ldr r1, _080A160C @ =0x000001BB
 	b _080A1622
-	.incbin "baserom_jp.gba", 0xA160A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A160C:
 	.word 0x000001BB
 _080A1610:
@@ -2764,7 +2764,7 @@ _080A1610:
 _080A1616:
 	ldr r1, _080A161C @ =0x000001BD
 	b _080A1622
-	.incbin "baserom_jp.gba", 0xA161A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A161C:
 	.word 0x000001BD
 _080A1620:
@@ -2783,7 +2783,7 @@ _080A162E:
 _080A163A:
 	movs r0, #0x18
 	b _080A1746
-	.incbin "baserom_jp.gba", 0xA163E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1640:
 	.word 0x000001C3
 _080A1644:
@@ -2885,7 +2885,7 @@ _080A16F8:
 	beq HutFunky_Update_L0326
 	movs r0, #0x1a
 	b _080A1746
-	.incbin "baserom_jp.gba", 0xA1706, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1708:
 	.word 0x000001C1
 _080A170C:
@@ -3070,7 +3070,7 @@ _080A184C:
 	movs r2, #0
 	bl Sprite_SetOrder
 	b _080A1890
-	.incbin "baserom_jp.gba", 0xA1876, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1878:
 	.word 0x086F9D60
 _080A187C:
@@ -3185,7 +3185,7 @@ _080A1968:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA197E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1980:
 	.word 0x000001BB
 _080A1984:
@@ -3224,7 +3224,7 @@ HutFunky_CloseMenu:
 	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA19C6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutFunky_SetChallengeWon
 HutFunky_SetChallengeWon:
@@ -3243,7 +3243,7 @@ HutFunky_SetChallengeWon:
 	cmp r0, #0xb8
 	beq _080A19FE
 	b _080A1A1C
-	.incbin "baserom_jp.gba", 0xA19E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A19E8:
 	.word gGameState
 _080A19EC:
@@ -3321,7 +3321,7 @@ HutFunky_InitPrizeIcons:
 	cmp r0, #0xb8
 	beq _080A1A90
 	b _080A1AAA
-	.incbin "baserom_jp.gba", 0xA1A76, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1A78:
 	.word gGameState
 _080A1A7C:
@@ -3333,7 +3333,7 @@ _080A1A7C:
 _080A1A86:
 	ldr r1, _080A1A8C @ =0x086F9DEC
 	b _080A1AAA
-	.incbin "baserom_jp.gba", 0xA1A8A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1A8C:
 	.word 0x086F9DEC
 _080A1A90:
@@ -3411,7 +3411,7 @@ _080A1AFC:
 _080A1AFE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA1B02, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutFunky_WalkPlayerTo
 HutFunky_WalkPlayerTo:
@@ -3436,7 +3436,7 @@ _080A1B24:
 _080A1B26:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA1B2A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutSwanky_Init
 HutSwanky_Init:
@@ -3474,7 +3474,7 @@ HutSwanky_Init:
 	beq _080A1B7C
 	movs r0, #6
 	b _080A1B7E
-	.incbin "baserom_jp.gba", 0xA1B76, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1B78:
 	.word gGameState
 _080A1B7C:
@@ -3620,7 +3620,7 @@ _080A1C36:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA1CBE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1CC0:
 	.word gGameState
 _080A1CC4:
@@ -3655,7 +3655,7 @@ _080A1CF0:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xA1CFA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1CFC:
 	.word 0x080A1D00
 	.word _080A1D3C
@@ -3690,7 +3690,7 @@ _080A1D42:
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	b _080A1D66
-	.incbin "baserom_jp.gba", 0xA1D5E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1D60:
 	.word gSwankyGreetingTexts
 _080A1D64:
@@ -3753,7 +3753,7 @@ _080A1DC0:
 	movs r0, #5
 	str r0, [r5]
 	b _080A1FDC
-	.incbin "baserom_jp.gba", 0xA1DD6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1DD8:
 	.word gGameState
 _080A1DDC:
@@ -3770,7 +3770,7 @@ _080A1DE8:
 	ldr r4, _080A1DF4 @ =gSwankyGoodbyeTexts
 	movs r0, #2
 	b _080A1E00
-	.incbin "baserom_jp.gba", 0xA1DF2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1DF4:
 	.word gSwankyGoodbyeTexts
 _080A1DF8:
@@ -3839,7 +3839,7 @@ _080A1E68:
 	bl Swanky_GetRoomForMapLocation
 	bl Hut_ExitToRoom
 	b _080A1FDC
-	.incbin "baserom_jp.gba", 0xA1E82, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1E84:
 	.word gGameState
 _080A1E88:
@@ -3894,7 +3894,7 @@ _080A1EE4:
 	movs r0, #9
 	str r0, [r5]
 	b _080A1FDC
-	.incbin "baserom_jp.gba", 0xA1EF2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1EF4:
 	.word gPlayerActor
 _080A1EF8:
@@ -3919,7 +3919,7 @@ _080A1F08:
 	str r0, [r5, #0x10]
 	movs r0, #0xb
 	b _080A1F48
-	.incbin "baserom_jp.gba", 0xA1F26, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1F28:
 	.word gSwankyWinTexts
 _080A1F2C:
@@ -3945,7 +3945,7 @@ _080A1F4A:
 	ldr r0, [r5, #8]
 	str r0, [r5]
 	b _080A1FDC
-	.incbin "baserom_jp.gba", 0xA1F5A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1F5C:
 	.word gSwankyLoseTexts
 _080A1F60:
@@ -3959,7 +3959,7 @@ _080A1F60:
 	adds r0, r5, #0
 	movs r2, #0
 	b _080A1F90
-	.incbin "baserom_jp.gba", 0xA1F76, 0x2
+	.hword 0x0000 @ alignment padding
 _080A1F78:
 	.word gGameState
 _080A1F7C:
@@ -4133,7 +4133,7 @@ _080A20BC:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xA20CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A20CC:
 	.word 0x080A20D0
 	.word _080A2128
@@ -4264,7 +4264,7 @@ _080A2150:
 	bl Hut_Say
 	adds r7, r0, #0
 	b _080A2286
-	.incbin "baserom_jp.gba", 0xA21DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A21E0:
 	.word gGameState
 _080A21E4:
@@ -4456,7 +4456,7 @@ NpcFunky226_Init:
 	movs r2, #0
 	bl AnimChannel_New
 	b _080A2390
-	.incbin "baserom_jp.gba", 0xA2376, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2378:
 	.word gGameState
 _080A237C:
@@ -4496,7 +4496,7 @@ _080A2390:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA23CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A23CC:
 	.word 0x00000195
 
@@ -4525,7 +4525,7 @@ NpcFunky226_Update:
 	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA23FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start NpcFunky223_Destroy
 NpcFunky223_Destroy:
@@ -4545,7 +4545,7 @@ _080A240C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA241A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutFunky_ReleaseVehicleSprite
 HutFunky_ReleaseVehicleSprite:
@@ -4566,7 +4566,7 @@ HutFunky_ReleaseVehicleSprite:
 _080A243A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA243E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutFunky_FindVehicleActor
 HutFunky_FindVehicleActor:
@@ -4617,7 +4617,7 @@ _080A248C:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA2492, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2494:
 	.word gActorList
 
@@ -4655,7 +4655,7 @@ _080A24C2:
 _080A24C6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA24CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start NpcFunky_CheckUnlocked
 NpcFunky_CheckUnlocked:
@@ -4723,7 +4723,7 @@ _080A2550:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA2556, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start NpcFunky_ShowIfUnlocked
 NpcFunky_ShowIfUnlocked:
@@ -4793,7 +4793,7 @@ _080A25BE:
 	strh r0, [r1, #6]
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA25CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutWrinkly_Init
 HutWrinkly_Init:
@@ -4864,7 +4864,7 @@ _080A2650:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA265A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutWrinkly_Update
 HutWrinkly_Update:
@@ -4903,7 +4903,7 @@ _080A2682:
 	movs r1, #0
 	ldrsh r4, [r0, r1]
 	b _080A26BA
-	.incbin "baserom_jp.gba", 0xA26A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A26A4:
 	.word 0x086F9FA4
 _080A26A8:
@@ -4967,7 +4967,7 @@ _080A2716:
 	movs r0, #8
 	bl Hut_ExitToMap
 	b _080A275C
-	.incbin "baserom_jp.gba", 0xA271E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2720:
 	.word gGameState
 _080A2724:
@@ -4998,7 +4998,7 @@ _080A275C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA2762, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2764:
 	.word 0x086F9FC4
 _080A2768:
@@ -5007,7 +5007,7 @@ _080A2768:
 	thumb_func_start HutWrinkly_Draw
 HutWrinkly_Draw:
 	bx lr
-	.incbin "baserom_jp.gba", 0xA276E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Room_IsHut
 Room_IsHut:
@@ -5042,7 +5042,7 @@ _080A279C:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xA27A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A27A8:
 	.word 0x080A27AC
 	.word _080A2908
@@ -5389,7 +5389,7 @@ Hut_GetNpcActor:
 	ldr r1, [r1]
 	bl FindActorByClass
 	b _080A2ADE
-	.incbin "baserom_jp.gba", 0xA2AD2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2AD4:
 	.word gHutNpcClasses
 _080A2AD8:
@@ -5399,7 +5399,7 @@ _080A2ADC:
 _080A2ADE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA2AE2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Hut_SayById
 Hut_SayById:
@@ -5449,7 +5449,7 @@ Hut_Say:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA2B46, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Hut_SayText
 Hut_SayText:
@@ -5477,7 +5477,7 @@ Hut_SayString:
 	bl Hut_Say
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA2B7A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Hut_SetState
 Hut_SetState:
@@ -5505,7 +5505,7 @@ Hut_PlaceKongAtMarker:
 	str r0, [r2, #4]
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA2BAA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2BAC:
 	.word gPlayerActor
 
@@ -5526,7 +5526,7 @@ Hut_WalkKongToMarker:
 	movs r1, #0x10
 	bl Player_SetScriptedInput
 	b _080A2BE4
-	.incbin "baserom_jp.gba", 0xA2BD2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2BD4:
 	.word gPlayerActor
 _080A2BD8:
@@ -5548,7 +5548,7 @@ _080A2BE4:
 	ble _080A2C04
 	movs r0, #0
 	b _080A2C06
-	.incbin "baserom_jp.gba", 0xA2BFE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2C00:
 	.word gPlayerActor
 _080A2C04:
@@ -5566,7 +5566,7 @@ Hut_SetReturnOnExit:
 	strb r1, [r0, #0x10]
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA2C1A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Hut_ExitToRoom
 Hut_ExitToRoom:
@@ -5640,7 +5640,7 @@ _080A2C9A:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA2CB2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutScreen_Init
 HutScreen_Init:
@@ -5863,7 +5863,7 @@ _080A2E74:
 	movs r0, #0
 	bl Placement_FindClass3ById
 	b _080A2EC4
-	.incbin "baserom_jp.gba", 0xA2E8E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2E90:
 	.word gGameState
 _080A2E94:
@@ -5890,7 +5890,7 @@ _080A2EAC:
 	beq _080A2EC4
 	movs r0, #1
 	b _080A2EC6
-	.incbin "baserom_jp.gba", 0xA2EBE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2EC0:
 	.word gGameState
 _080A2EC4:
@@ -5932,7 +5932,7 @@ _080A2ECC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA2F16, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2F18:
 	.word gHutInitFuncs
 _080A2F1C:
@@ -6008,7 +6008,7 @@ _080A2F92:
 	movs r0, #2
 	str r0, [r4]
 	b _080A3050
-	.incbin "baserom_jp.gba", 0xA2FBE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A2FC0:
 	.word gPlayerActor
 _080A2FC4:
@@ -6060,7 +6060,7 @@ _080A300C:
 	bl WorldMap_GetRoom
 	bl Hut_ExitToRoom
 	b _080A3050
-	.incbin "baserom_jp.gba", 0xA3026, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3028:
 	.word gGameState
 _080A302C:
@@ -6085,7 +6085,7 @@ _080A3050:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3056, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3058:
 	.word gHutUpdateFuncs
 
@@ -6106,7 +6106,7 @@ HutScreen_Draw:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3082, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3084:
 	.word gHutDrawFuncs
 
@@ -6116,7 +6116,7 @@ HutScreen_VBlank:
 	bl IrqVBlank
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3092, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutScreen_Exit
 HutScreen_Exit:
@@ -6125,7 +6125,7 @@ HutScreen_Exit:
 	bl Free
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA30A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HutBuildFx_SpawnSpark
 HutBuildFx_SpawnSpark:
@@ -6174,7 +6174,7 @@ HutBuildFx_SpawnSpark:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3106, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3108:
 	.word 0xFFFFFE00
 _080A310C:
@@ -6231,7 +6231,7 @@ HutBuildFx_SpawnChips:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA317A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A317C:
 	.word 0x00000901
 _080A3180:
@@ -6379,7 +6379,7 @@ _080A3270:
 _080A3276:
 	ldr r0, _080A327C @ =0x080A32F9
 	b _080A328A
-	.incbin "baserom_jp.gba", 0xA327A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A327C:
 	.word NpcSwanky_StateIdleB+1
 _080A3280:
@@ -6395,7 +6395,7 @@ _080A328C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3292, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3294:
 	.word NpcSwanky_StateIdleA+1
 
@@ -6405,12 +6405,12 @@ NpcSwanky_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA32A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start NpcSwanky_Destroy
 NpcSwanky_Destroy:
 	bx lr
-	.incbin "baserom_jp.gba", 0xA32A6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start NpcSwanky_StateIdleA
 NpcSwanky_StateIdleA:
@@ -6440,7 +6440,7 @@ _080A32BE:
 	beq _080A32E8
 	ldr r0, _080A32E4 @ =0x080A32F9
 	b _080A32EA
-	.incbin "baserom_jp.gba", 0xA32DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A32E0:
 	.word 0x086FA170
 _080A32E4:
@@ -6453,7 +6453,7 @@ _080A32EC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA32F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A32F4:
 	.word NpcSwanky_StateIdleC+1
 
@@ -6485,7 +6485,7 @@ _080A330E:
 	beq _080A3338
 	ldr r0, _080A3334 @ =0x080A3349
 	b _080A333A
-	.incbin "baserom_jp.gba", 0xA332E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3330:
 	.word 0x086FA134
 _080A3334:
@@ -6498,7 +6498,7 @@ _080A333C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3342, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3344:
 	.word NpcSwanky_StateIdleA+1
 
@@ -6530,7 +6530,7 @@ _080A335E:
 	beq _080A3388
 	ldr r0, _080A3384 @ =0x080A32F9
 	b _080A338A
-	.incbin "baserom_jp.gba", 0xA337E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3380:
 	.word 0x086FA110
 _080A3384:
@@ -6543,7 +6543,7 @@ _080A338C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3392, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3394:
 	.word NpcSwanky_StateIdleA+1
 
@@ -6567,7 +6567,7 @@ _080A33B0:
 	strb r0, [r1]
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA33BA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start NpcWrinkly216_Update
 NpcWrinkly216_Update:
@@ -6577,12 +6577,12 @@ NpcWrinkly216_Update:
 	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA33CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start NpcWrinkly216_Destroy
 NpcWrinkly216_Destroy:
 	bx lr
-	.incbin "baserom_jp.gba", 0xA33CE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ChoiceMenu_Init
 ChoiceMenu_Init:
@@ -6640,7 +6640,7 @@ _080A3416:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA343E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3440:
 	.word 0x04000052
 _080A3444:
@@ -6947,7 +6947,7 @@ _080A367C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3686, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ChoiceMenu_CloseWindow
 ChoiceMenu_CloseWindow:
@@ -7013,7 +7013,7 @@ _080A36E2:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA36FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ChoiceMenu_SetCursor
 ChoiceMenu_SetCursor:
@@ -7035,7 +7035,7 @@ _080A3714:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3722, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SavePrompt_SetLayout
 SavePrompt_SetLayout:
@@ -7083,7 +7083,7 @@ _080A3770:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA377A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SavePrompt_UpdateYesNo
 SavePrompt_UpdateYesNo:
@@ -7229,7 +7229,7 @@ _080A38A0:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA38A6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SavePrompt_EraseFrame
 SavePrompt_EraseFrame:
@@ -7283,7 +7283,7 @@ _080A38F8:
 _080A3902:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3906, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3908:
 	.word 0x086FA178
 
@@ -7359,7 +7359,7 @@ _080A398C:
 	bne _080A39A0
 	ldr r0, _080A399C @ =0x086FA1B8
 	b _080A39A2
-	.incbin "baserom_jp.gba", 0xA399A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A399C:
 	.word 0x086FA1B8
 _080A39A0:
@@ -7397,7 +7397,7 @@ _080A39B8:
 _080A39DE:
 	str r0, [r4]
 	b _080A3ACC
-	.incbin "baserom_jp.gba", 0xA39E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A39E4:
 	.word 0x086FA178
 _080A39E8:
@@ -7446,7 +7446,7 @@ _080A3A2C:
 	bne _080A3A40
 	ldr r0, _080A3A3C @ =0x086FA1B8
 	b _080A3A42
-	.incbin "baserom_jp.gba", 0xA3A3A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3A3C:
 	.word 0x086FA1B8
 _080A3A40:
@@ -7465,7 +7465,7 @@ _080A3A4C:
 	bne _080A3A60
 	ldr r0, _080A3A5C @ =0x086FA1B8
 	b _080A3A62
-	.incbin "baserom_jp.gba", 0xA3A5A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3A5C:
 	.word 0x086FA1B8
 _080A3A60:
@@ -7535,7 +7535,7 @@ _080A3ACE:
 	thumb_func_start PauseScreen_EmptyHook
 PauseScreen_EmptyHook:
 	bx lr
-	.incbin "baserom_jp.gba", 0xA3AD6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ChoiceMenuItem_CreateSprite
 ChoiceMenuItem_CreateSprite:
@@ -7595,7 +7595,7 @@ _080A3B44:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3B4A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A3B4C:
 	.word 0x03001014
 _080A3B50:
@@ -7653,7 +7653,7 @@ ChoiceMenu_UnhighlightCursor:
 _080A3BAE:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3BB2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ChoiceMenu_AnimateCursor
 ChoiceMenu_AnimateCursor:
@@ -7674,7 +7674,7 @@ ChoiceMenu_AnimateCursor:
 _080A3BD2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3BD6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuList_Clear
 MenuList_Clear:
@@ -7793,7 +7793,7 @@ _080A3C98:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA3CB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuList_Draw
 MenuList_Draw:
@@ -7883,7 +7883,7 @@ _080A3D48:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3D4E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuList_SetFocus
 MenuList_SetFocus:
@@ -7922,7 +7922,7 @@ MenuList_GetNext:
 _080A3D8A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA3D8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuList_FocusNext
 MenuList_FocusNext:
@@ -7948,7 +7948,7 @@ MenuList_FocusNextNoWrap:
 _080A3DB6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3DBA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuList_GetPrev
 MenuList_GetPrev:
@@ -7964,7 +7964,7 @@ MenuList_GetPrev:
 _080A3DCE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA3DD2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuList_FocusPrev
 MenuList_FocusPrev:
@@ -7990,7 +7990,7 @@ MenuList_FocusPrevNoWrap:
 _080A3DFA:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3DFE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuList_FocusById
 MenuList_FocusById:
@@ -8056,7 +8056,7 @@ _080A3E64:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3E6E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuSpriteList_Alloc
 MenuSpriteList_Alloc:
@@ -8088,7 +8088,7 @@ _080A3E9A:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA3EA2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuWidget_PlaceSprites
 MenuWidget_PlaceSprites:
@@ -8129,7 +8129,7 @@ _080A3EE4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3EEA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MenuItem_SendEvent
 MenuItem_SendEvent:
@@ -8256,7 +8256,7 @@ TextMenu_Draw:
 	bl MenuList_Draw
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3FBE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start TextMenu_HandleInput
 TextMenu_HandleInput:
@@ -8264,7 +8264,7 @@ TextMenu_HandleInput:
 	bl MenuList_HandleInput
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3FCA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start TextMenu_FocusById
 TextMenu_FocusById:
@@ -8272,7 +8272,7 @@ TextMenu_FocusById:
 	bl MenuList_FocusById
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA3FD6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start TextMenuItem_Handler
 TextMenuItem_Handler:
@@ -8344,7 +8344,7 @@ _080A4028:
 	movs r3, #0x40
 	bl Sprite_SetPosition
 	b _080A4134
-	.incbin "baserom_jp.gba", 0xA407E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4080:
 	.word 0x03001014
 _080A4084:
@@ -8438,7 +8438,7 @@ _080A4134:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA413E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start GetFrontendScreen
 GetFrontendScreen:
@@ -8449,7 +8449,7 @@ GetFrontendScreen:
 	ldr r1, _080A4150 @ =gFrontendScreens
 	adds r0, r0, r1
 	bx lr
-	.incbin "baserom_jp.gba", 0xA414E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4150:
 	.word gFrontendScreens
 
@@ -8461,7 +8461,7 @@ FrontendScreen_GetRoom:
 	ldrsh r0, [r0, r1]
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA4162, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FrontendScreen_GetByte2
 FrontendScreen_GetByte2:
@@ -8556,7 +8556,7 @@ _080A41C0:
 	ldrsh r0, [r0, r1]
 	bl Room_PlayMusic
 	b _080A423A
-	.incbin "baserom_jp.gba", 0xA421E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4220:
 	.word gGameState
 _080A4224:
@@ -8734,7 +8734,7 @@ _080A439C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA43AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A43AC:
 	.word gLevelTable
 _080A43B0:
@@ -8838,7 +8838,7 @@ _080A445E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA449A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A449C:
 	.word gFrontend
 _080A44A0:
@@ -8863,7 +8863,7 @@ Frontend_Alloc:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA44CA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A44CC:
 	.word gFrontend
 
@@ -8961,7 +8961,7 @@ _080A4588:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA458E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4590:
 	.word gFrontend
 
@@ -8991,7 +8991,7 @@ _080A45AE:
 	cmp r0, #1
 	beq _080A45CE
 	b _080A4640
-	.incbin "baserom_jp.gba", 0xA45C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A45C4:
 	.word gFrontend
 _080A45C8:
@@ -9056,7 +9056,7 @@ _080A4640:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA4646, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4648:
 	.word gNextGameMode
 _080A464C:
@@ -9073,7 +9073,7 @@ Frontend_IsFadingIn:
 	beq _080A4668
 	movs r0, #0
 	b _080A466A
-	.incbin "baserom_jp.gba", 0xA4662, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4664:
 	.word gFrontend
 _080A4668:
@@ -9081,7 +9081,7 @@ _080A4668:
 _080A466A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA466E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Frontend_IsLeaving
 Frontend_IsLeaving:
@@ -9094,7 +9094,7 @@ Frontend_IsLeaving:
 	beq _080A4688
 	movs r0, #0
 	b _080A468A
-	.incbin "baserom_jp.gba", 0xA4682, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4684:
 	.word gFrontend
 _080A4688:
@@ -9102,7 +9102,7 @@ _080A4688:
 _080A468A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA468E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FindFrontendScreenByRoom
 FindFrontendScreenByRoom:
@@ -9152,7 +9152,7 @@ _080A46D8:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA46DE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Frontend_SetNextRoom
 Frontend_SetNextRoom:
@@ -9249,7 +9249,11 @@ _080A4774:
 	.word gGameState
 _080A4778:
 	.word gFrontend
-	.incbin "baserom_jp.gba", 0xA477C, 0x4
+
+	thumb_func_start Frontend_UnusedStub
+Frontend_UnusedStub:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Frontend_PushScreen
 Frontend_PushScreen:
@@ -9270,7 +9274,7 @@ Frontend_PushScreen:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA47A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A47A4:
 	.word gGameState
 
@@ -9350,7 +9354,7 @@ Frontend_ScreenRoomNotLoaded:
 	beq _080A482C
 	adds r0, r1, #0
 	b _080A4836
-	.incbin "baserom_jp.gba", 0xA4826, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4828:
 	.word gGameState
 _080A482C:
@@ -9401,7 +9405,7 @@ Frontend_ScreenRoomChanged:
 	orrs r0, r1
 	lsrs r0, r0, #0x1f
 	b _080A488E
-	.incbin "baserom_jp.gba", 0xA4886, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4888:
 	.word gGameState
 _080A488C:
@@ -9473,7 +9477,7 @@ _080A490C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA4912, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Frontend_StepFadeOut
 Frontend_StepFadeOut:
@@ -9520,7 +9524,7 @@ _080A494C:
 	bgt _080A497E
 	str r4, [r2, #0x14]
 	b _080A497C
-	.incbin "baserom_jp.gba", 0xA496A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A496C:
 	.word gFrontend
 _080A4970:
@@ -9546,7 +9550,7 @@ _080A498C:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA4996, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4998:
 	.word gFrontend
 
@@ -9582,7 +9586,7 @@ _080A49CC:
 	movs r0, #0
 	str r0, [r2, #0x14]
 	b _080A49F0
-	.incbin "baserom_jp.gba", 0xA49DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A49E0:
 	.word gFrontend
 _080A49E4:
@@ -9698,7 +9702,7 @@ Frontend_SetFadeLevel:
 	str r0, [r1, #0x14]
 	strh r0, [r1, #4]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA4AAA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4AAC:
 	.word gFrontend
 
@@ -9716,7 +9720,7 @@ Frontend_GoToScreenOrMainMenu:
 	movs r0, #3
 	bl Frontend_GoToScreen
 	b _080A4AD6
-	.incbin "baserom_jp.gba", 0xA4ACA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4ACC:
 	.word gGameState
 _080A4AD0:
@@ -9725,7 +9729,7 @@ _080A4AD0:
 _080A4AD6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA4ADA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SpriteWave_Init
 SpriteWave_Init:
@@ -9764,7 +9768,7 @@ _080A4B02:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA4B26, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4B28:
 	.word gSpriteWave
 _080A4B2C:
@@ -9929,7 +9933,7 @@ SpriteWave_GetLineRange:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA4C5A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SpriteWave_AddSprite
 SpriteWave_AddSprite:
@@ -10074,7 +10078,7 @@ _080A4D36:
 	movs r0, #1
 	strh r0, [r6]
 	b _080A4D7A
-	.incbin "baserom_jp.gba", 0xA4D6A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4D6C:
 	.word gSpriteWave
 _080A4D70:
@@ -10096,7 +10100,7 @@ _080A4D82:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA4D8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SpriteWave_SetSpritePosition
 SpriteWave_SetSpritePosition:
@@ -10241,7 +10245,7 @@ IrqSafeList_Append:
 	str r2, [r3]
 	str r0, [r2, #0xc]
 	b _080A4EA8
-	.incbin "baserom_jp.gba", 0xA4E9A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A4E9C:
 	.word 0x04000208
 _080A4EA0:
@@ -10490,7 +10494,7 @@ _080A4FEE:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA5076, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5078:
 	.word gGameState
 _080A507C:
@@ -10525,7 +10529,7 @@ GlobalState_SetDefaults:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA50BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A50C0:
 	.word gGameState
 _080A50C4:
@@ -10566,7 +10570,7 @@ Cheats_Apply:
 	ldrh r0, [r4, #0x18]
 	adds r0, #0xa
 	b _080A5114
-	.incbin "baserom_jp.gba", 0xA5102, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5104:
 	.word gGameState
 _080A5108:
@@ -10688,7 +10692,7 @@ _080A51F0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA51F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A51F8:
 	.word 0x03000234
 _080A51FC:
@@ -10806,7 +10810,7 @@ _080A52D6:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA52DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A52E0:
 	.word gGameState
 
@@ -10846,7 +10850,7 @@ _080A530E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA5326, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5328:
 	.word gLevelTable
 _080A532C:
@@ -10886,7 +10890,7 @@ _080A5358:
 	lsrs r0, r0, #0x18
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA536E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5370:
 	.word gLevelTable
 _080A5374:
@@ -10899,7 +10903,7 @@ LevelStatus_SetAll:
 	ldr r5, _080A5384 @ =gLevelTable
 	movs r4, #0
 	b _080A539E
-	.incbin "baserom_jp.gba", 0xA5382, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5384:
 	.word gLevelTable
 _080A5388:
@@ -10946,7 +10950,7 @@ _080A53C8:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA53D6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedTour_ResetRoomIndex
 UnusedTour_ResetRoomIndex:
@@ -10985,7 +10989,7 @@ _080A5410:
 _080A5412:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5416, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start UnusedTour_Start
 UnusedTour_Start:
@@ -11021,7 +11025,7 @@ _080A544A:
 	cmp r0, #1
 	beq _080A546A
 	b _080A547C
-	.incbin "baserom_jp.gba", 0xA5456, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5458:
 	.word 0x030002D8
 _080A545C:
@@ -11094,7 +11098,7 @@ UnusedTour_NextMapEvent:
 	str r5, [r0]
 	movs r0, #0
 	b _080A54EA
-	.incbin "baserom_jp.gba", 0xA54D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A54D8:
 	.word gUnusedTourMapEvents
 _080A54DC:
@@ -11296,7 +11300,7 @@ _080A55E0:
 _080A5622:
 	movs r0, #0
 	b _080A562E
-	.incbin "baserom_jp.gba", 0xA5626, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5628:
 	.word gBackground
 _080A562C:
@@ -11369,7 +11373,7 @@ _080A565C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA56AA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape11_PlacementInRange
 BoxShape11_PlacementInRange:
@@ -11394,7 +11398,7 @@ BoxShape11_PlacementInRange:
 	movs r0, #0xa
 	ldrsh r4, [r3, r0]
 	b _080A56E0
-	.incbin "baserom_jp.gba", 0xA56D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A56D8:
 	.word gBackground
 _080A56DC:
@@ -11551,7 +11555,7 @@ _080A57DC:
 _080A57DE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA57E2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape12_ActorInRange
 BoxShape12_ActorInRange:
@@ -11586,7 +11590,7 @@ _080A5818:
 _080A581A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA581E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape12_GetBounds
 BoxShape12_GetBounds:
@@ -11708,7 +11712,7 @@ _080A58E8:
 _080A58EA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA58EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start View_PointInRange150
 View_PointInRange150:
@@ -11739,7 +11743,7 @@ _080A591C:
 _080A591E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5922, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape2_GetBounds
 BoxShape2_GetBounds:
@@ -11768,7 +11772,7 @@ BoxShape2_GetBounds:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA5956, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape3_PlacementInRange
 BoxShape3_PlacementInRange:
@@ -11803,7 +11807,7 @@ _080A598C:
 _080A598E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5992, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape3_ActorInRange
 BoxShape3_ActorInRange:
@@ -11838,7 +11842,7 @@ _080A59C8:
 _080A59CA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA59CE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape3_GetBounds
 BoxShape3_GetBounds:
@@ -11867,7 +11871,7 @@ BoxShape3_GetBounds:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA5A02, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape6_PlacementInRange
 BoxShape6_PlacementInRange:
@@ -11898,7 +11902,7 @@ _080A5A30:
 _080A5A32:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5A36, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape6_ActorInRange
 BoxShape6_ActorInRange:
@@ -11929,7 +11933,7 @@ _080A5A64:
 _080A5A66:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5A6A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start View_PointVisible
 View_PointVisible:
@@ -11956,7 +11960,7 @@ _080A5A90:
 _080A5A92:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5A96, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape6_GetBounds
 BoxShape6_GetBounds:
@@ -11985,7 +11989,7 @@ BoxShape6_GetBounds:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA5ACA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape7_PlacementInRange
 BoxShape7_PlacementInRange:
@@ -12011,7 +12015,7 @@ BoxShape7_PlacementInRange:
 _080A5AF2:
 	movs r0, #0
 	b _080A5AFE
-	.incbin "baserom_jp.gba", 0xA5AF6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5AF8:
 	.word gBackground
 _080A5AFC:
@@ -12019,7 +12023,7 @@ _080A5AFC:
 _080A5AFE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5B02, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape7_ActorInRange
 BoxShape7_ActorInRange:
@@ -12043,7 +12047,7 @@ BoxShape7_ActorInRange:
 _080A5B26:
 	movs r0, #0
 	b _080A5B32
-	.incbin "baserom_jp.gba", 0xA5B2A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5B2C:
 	.word gBackground
 _080A5B30:
@@ -12051,7 +12055,41 @@ _080A5B30:
 _080A5B32:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5B36, 0x3A
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start BoxShape7_PointInRange
+BoxShape7_PointInRange:
+	push {lr}
+	adds r3, r0, #0
+	movs r0, #0x28
+	rsbs r0, r0, #0
+	cmp r3, r0
+	blt _080A5B60
+	ldr r0, _080A5B64 @ =gBackground
+	ldr r2, [r0]
+	ldr r0, [r2, #0xc]
+	adds r0, #0x28
+	cmp r3, r0
+	bge _080A5B60
+	movs r0, #0x50
+	rsbs r0, r0, #0
+	cmp r1, r0
+	blt _080A5B60
+	ldr r0, [r2, #0x10]
+	adds r0, #0x50
+	cmp r1, r0
+	blt _080A5B68
+_080A5B60:
+	movs r0, #0
+	b _080A5B6A
+_080A5B64:
+	.word gBackground
+_080A5B68:
+	movs r0, #1
+_080A5B6A:
+	pop {r1}
+	bx r1
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape7_GetBounds
 BoxShape7_GetBounds:
@@ -12072,7 +12110,7 @@ BoxShape7_GetBounds:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA5B92, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5B94:
 	.word gBackground
 
@@ -12095,7 +12133,7 @@ _080A5BB0:
 _080A5BB2:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5BB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape13_ActorInRange
 BoxShape13_ActorInRange:
@@ -12116,7 +12154,7 @@ _080A5BD0:
 _080A5BD2:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5BD6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Level_IsYAboveBottom
 Level_IsYAboveBottom:
@@ -12135,12 +12173,12 @@ _080A5BEC:
 _080A5BEE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5BF2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape13_GetBounds
 BoxShape13_GetBounds:
 	bx lr
-	.incbin "baserom_jp.gba", 0xA5BF6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape5_PlacementInRange
 BoxShape5_PlacementInRange:
@@ -12179,7 +12217,7 @@ _080A5C34:
 _080A5C36:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5C3A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape5_ActorInRange
 BoxShape5_ActorInRange:
@@ -12218,7 +12256,7 @@ _080A5C78:
 _080A5C7A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5C7E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape5_GetBounds
 BoxShape5_GetBounds:
@@ -12251,7 +12289,7 @@ BoxShape5_GetBounds:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA5CBA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5CBC:
 	.word 0xFFFFFED4
 
@@ -12290,7 +12328,7 @@ _080A5CF8:
 _080A5CFA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5CFE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape16_ActorInRange
 BoxShape16_ActorInRange:
@@ -12327,7 +12365,7 @@ _080A5D38:
 _080A5D3A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5D3E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape16_GetBounds
 BoxShape16_GetBounds:
@@ -12395,7 +12433,7 @@ _080A5DB0:
 _080A5DB2:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5DB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape4_ActorInRange
 BoxShape4_ActorInRange:
@@ -12430,7 +12468,7 @@ _080A5DEC:
 _080A5DEE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5DF2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape4_GetBounds
 BoxShape4_GetBounds:
@@ -12459,7 +12497,7 @@ BoxShape4_GetBounds:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA5E26, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape10_PlacementInRange
 BoxShape10_PlacementInRange:
@@ -12484,7 +12522,7 @@ _080A5E48:
 _080A5E4A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5E4E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape10_ActorInRange
 BoxShape10_ActorInRange:
@@ -12509,7 +12547,7 @@ _080A5E70:
 _080A5E72:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5E76, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape10_GetBounds
 BoxShape10_GetBounds:
@@ -12567,7 +12605,7 @@ _080A5ED4:
 _080A5ED6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5EDA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape9_ActorInRange
 BoxShape9_ActorInRange:
@@ -12592,7 +12630,7 @@ _080A5EFC:
 _080A5EFE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA5F02, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape9_GetBounds
 BoxShape9_GetBounds:
@@ -12656,7 +12694,7 @@ BoxShape14_PlacementInRange:
 	movs r4, #0xc
 	ldrsh r0, [r2, r4]
 	b _080A5F84
-	.incbin "baserom_jp.gba", 0xA5F76, 0x2
+	.hword 0x0000 @ alignment padding
 _080A5F78:
 	.word gBackground
 _080A5F7C:
@@ -12802,7 +12840,7 @@ _080A603A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA6076, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BoxShape15_PlacementInRange
 BoxShape15_PlacementInRange:
@@ -12833,7 +12871,7 @@ BoxShape15_PlacementInRange:
 	movs r4, #0xc
 	ldrsh r0, [r2, r4]
 	b _080A60BC
-	.incbin "baserom_jp.gba", 0xA60AE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A60B0:
 	.word gBackground
 _080A60B4:
@@ -12975,7 +13013,7 @@ _080A616A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA61A6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_InitFromPlacement
 Motion_InitFromPlacement:
@@ -13029,7 +13067,7 @@ Motion_Reset:
 	bl Motion_SetSpeedScale
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA6206, 0x2
+	.hword 0x0000 @ alignment padding
 _080A6208:
 	.word 0x0000FFFF
 
@@ -13042,7 +13080,7 @@ Motion_InitType5:
 	movs r1, #5
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA621A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_Init
 Motion_Init:
@@ -13289,7 +13327,7 @@ _080A63E0:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA63E6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_StepCounter
 Motion_StepCounter:
@@ -13326,7 +13364,7 @@ _080A6420:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA6426, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_UpdatePatrol
 Motion_UpdatePatrol:
@@ -13588,7 +13626,7 @@ _080A6620:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA6626, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_GetSpeedRatio
 Motion_GetSpeedRatio:
@@ -13612,7 +13650,7 @@ _080A664C:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA6652, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_GetVelXRatio
 Motion_GetVelXRatio:
@@ -13636,7 +13674,7 @@ _080A6678:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA667E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_GetVelYRatio
 Motion_GetVelYRatio:
@@ -13660,7 +13698,7 @@ _080A66A4:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA66AA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_ScaleBySpeedRatio
 Motion_ScaleBySpeedRatio:
@@ -13672,7 +13710,7 @@ Motion_ScaleBySpeedRatio:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA66BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_ScaleByVelXRatio
 Motion_ScaleByVelXRatio:
@@ -13684,7 +13722,7 @@ Motion_ScaleByVelXRatio:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA66D2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_ScaleByVelYRatio
 Motion_ScaleByVelYRatio:
@@ -13696,7 +13734,7 @@ Motion_ScaleByVelYRatio:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA66E6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_ApplyGravity
 Motion_ApplyGravity:
@@ -13733,7 +13771,7 @@ _080A6720:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA6726, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_Reverse
 Motion_Reverse:
@@ -13784,7 +13822,7 @@ _080A6770:
 	strh r0, [r2, #6]
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA6782, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_SetPatrolAccel
 Motion_SetPatrolAccel:
@@ -13852,14 +13890,14 @@ Motion_SetVelX:
 	strh r1, [r0, #0x2c]
 	strh r1, [r0, #0x28]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA67EA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_SetVelY
 Motion_SetVelY:
 	strh r1, [r0, #0x2e]
 	strh r1, [r0, #0x2a]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA67F2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_SetTargetVelX
 Motion_SetTargetVelX:
@@ -13876,7 +13914,7 @@ Motion_SetAccel:
 	strh r1, [r0, #0x24]
 	strh r2, [r0, #0x26]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA6802, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Motion_SetSpeedScale
 Motion_SetSpeedScale:
@@ -13887,7 +13925,7 @@ Motion_SetSpeedScale:
 	asrs r1, r1, #8
 	strh r1, [r0, #0x36]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA6812, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SineOffset_Init
 SineOffset_Init:
@@ -14591,7 +14629,7 @@ _080A6EA4:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA6EAA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start GameLoop
 GameLoop:
@@ -14660,7 +14698,7 @@ _080A6F08:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xA6F4E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A6F50:
 	.word gNextGameMode
 _080A6F54:
@@ -15042,7 +15080,7 @@ GameMode_EnterFrontendScreen:
 	adds r1, r1, r2
 	strh r0, [r1]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA7262, 0x2
+	.hword 0x0000 @ alignment padding
 _080A7264:
 	.word gNextGameMode
 _080A7268:
@@ -15075,7 +15113,7 @@ _080A7284:
 	adds r1, #0xe4
 	str r0, [r1]
 	b _080A734A
-	.incbin "baserom_jp.gba", 0xA72A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A72A4:
 	.word gNextGameMode
 _080A72A8:
@@ -15116,7 +15154,7 @@ _080A72E4:
 	movs r0, #0xc
 	str r0, [r1]
 	b _080A734A
-	.incbin "baserom_jp.gba", 0xA72F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A72F8:
 	.word gNextGameMode
 _080A72FC:
@@ -15128,7 +15166,7 @@ _080A72FC:
 	movs r0, #0xd
 	str r0, [r1]
 	b _080A734A
-	.incbin "baserom_jp.gba", 0xA730E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A7310:
 	.word gNextGameMode
 _080A7314:
@@ -15304,7 +15342,7 @@ LoadAllSaves:
 	bl GlobalSave_Unpack
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA747E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start GlobalSave_Pack
 GlobalSave_Pack:
@@ -15491,7 +15529,7 @@ _080A75AC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA75EE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A75F0:
 	.word 0x03000450
 _080A75F4:
@@ -15968,7 +16006,7 @@ _080A7996:
 	movs r0, #5
 	strb r0, [r5, #0x11]
 	b _080A79B2
-	.incbin "baserom_jp.gba", 0xA79A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A79A8:
 	.word gPlayerName
 _080A79AC:
@@ -16136,7 +16174,7 @@ _080A7A92:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA7AFE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start IrisWipe_GetKindMirror
 IrisWipe_GetKindMirror:
@@ -16162,7 +16200,7 @@ _080A7B18:
 _080A7B22:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA7B26, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start IrisWipe_GetKindAnim
 IrisWipe_GetKindAnim:
@@ -16188,7 +16226,7 @@ _080A7B40:
 _080A7B4A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA7B4E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start IrisWipe_Start
 IrisWipe_Start:
@@ -16295,7 +16333,7 @@ _080A7C28:
 	cmp r7, #0
 	beq _080A7C46
 	b _080A7D26
-	.incbin "baserom_jp.gba", 0xA7C36, 0x2
+	.hword 0x0000 @ alignment padding
 _080A7C38:
 	.word gIrisWipe
 _080A7C3C:
@@ -16498,7 +16536,7 @@ _080A7D9E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA7DC2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A7DC4:
 	.word gIrisWipe
 _080A7DC8:
@@ -16724,7 +16762,7 @@ _080A7F70:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA7F7A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start IrisWipe_ApplyWindow
 IrisWipe_ApplyWindow:
@@ -16791,7 +16829,7 @@ _080A7FEC:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA7FF2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A7FF4:
 	.word gIrisWipe
 _080A7FF8:
@@ -16808,7 +16846,7 @@ IrisWipe_IsActive:
 	bne _080A8014
 	movs r0, #0
 	b _080A8016
-	.incbin "baserom_jp.gba", 0xA800E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8010:
 	.word gIrisWipe
 _080A8014:
@@ -16816,7 +16854,7 @@ _080A8014:
 _080A8016:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA801A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Room_IsBobbingBarrelBrawl
 Room_IsBobbingBarrelBrawl:
@@ -16857,7 +16895,7 @@ Level_AllocState:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA805E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8060:
 	.word gLevelState
 _080A8064:
@@ -16964,7 +17002,7 @@ _080A8116:
 	movs r0, #1
 	mov sl, r0
 	b _080A81A0
-	.incbin "baserom_jp.gba", 0xA813E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8140:
 	.word gLevelState
 _080A8144:
@@ -17018,7 +17056,7 @@ _080A81A0:
 	ldr r0, _080A81B4 @ =0x0000FFFF
 	strh r0, [r1]
 	b _080A81BC
-	.incbin "baserom_jp.gba", 0xA81B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A81B4:
 	.word 0x0000FFFF
 _080A81B8:
@@ -17215,7 +17253,7 @@ _080A8308:
 	ldr r1, [r0]
 	ldr r0, _080A8360 @ =0x08046485
 	b _080A836E
-	.incbin "baserom_jp.gba", 0xA834A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A834C:
 	.word gLevelTable
 _080A8350:
@@ -17253,7 +17291,7 @@ _080A8384:
 	orrs r0, r1
 	strh r0, [r5]
 	b _080A849A
-	.incbin "baserom_jp.gba", 0xA838E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8390:
 	.word gPlayerActor
 _080A8394:
@@ -17410,7 +17448,7 @@ _080A849A:
 	ldr r1, [r0]
 	ldr r0, _080A84EC @ =0x08046485
 	b _080A84FA
-	.incbin "baserom_jp.gba", 0xA84CE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A84D0:
 	.word gGameMode
 _080A84D4:
@@ -17449,7 +17487,7 @@ _080A84FC:
 	ldr r0, [r0]
 	str r0, [r1]
 	b _080A852C
-	.incbin "baserom_jp.gba", 0xA8516, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8518:
 	.word gPlayerActor
 _080A851C:
@@ -17480,7 +17518,7 @@ _080A8550:
 	bl BgTileAnim_Reset
 	bl RoomFx_Init
 	b _080A85F0
-	.incbin "baserom_jp.gba", 0xA855A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A855C:
 	.word gGameState
 _080A8560:
@@ -17508,7 +17546,7 @@ _080A856C:
 	bl Camera_Update
 	bl FrameHook_Run
 	b _080A85B8
-	.incbin "baserom_jp.gba", 0xA85AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A85AC:
 	.word gGamePaused
 _080A85B0:
@@ -17762,7 +17800,7 @@ _080A879C:
 	ldr r1, [r4]
 	movs r0, #0x60
 	b _080A87CA
-	.incbin "baserom_jp.gba", 0xA87BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A87C0:
 	.word gBackground
 _080A87C4:
@@ -17785,7 +17823,7 @@ _080A87D0:
 	movs r0, #1
 	strb r0, [r1, #1]
 	b _080A8882
-	.incbin "baserom_jp.gba", 0xA87EA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A87EC:
 	.word gLevelState
 _080A87F0:
@@ -17818,7 +17856,7 @@ _080A8814:
 	movs r1, #0
 	bl IrisWipe_Start
 	b _080A883C
-	.incbin "baserom_jp.gba", 0xA882E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8830:
 	.word gGameState
 _080A8834:
@@ -17837,7 +17875,7 @@ _080A884C:
 	strh r0, [r1, #4]
 	bl Level_CommitNextMode
 	b _080A8882
-	.incbin "baserom_jp.gba", 0xA8856, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8858:
 	.word gLevelState
 _080A885C:
@@ -18000,7 +18038,7 @@ _080A8984:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA898A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ScreenShake_Start
 ScreenShake_Start:
@@ -18060,7 +18098,7 @@ _080A89E6:
 _080A89EA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA89EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start GameMode_IsPhaseZero
 GameMode_IsPhaseZero:
@@ -18087,7 +18125,7 @@ _080A8A14:
 _080A8A16:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA8A1A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Level_IsLeaving
 Level_IsLeaving:
@@ -18108,7 +18146,7 @@ _080A8A34:
 _080A8A36:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA8A3A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Level_IsPhaseZero
 Level_IsPhaseZero:
@@ -18127,7 +18165,7 @@ _080A8A50:
 _080A8A52:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA8A56, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Checkpoint_ClearForLevel
 Checkpoint_ClearForLevel:
@@ -18172,7 +18210,7 @@ _080A8AA4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA8AAA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8AAC:
 	.word gGameState
 _080A8AB0:
@@ -18205,7 +18243,7 @@ PlayTime_Tick:
 _080A8ADA:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA8ADE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8AE0:
 	.word gGameState
 _080A8AE4:
@@ -18228,7 +18266,7 @@ Room_IsPastFurthestLevel:
 	bgt _080A8B14
 	movs r0, #0
 	b _080A8B16
-	.incbin "baserom_jp.gba", 0xA8B0A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8B0C:
 	.word gCurrentRoom
 _080A8B10:
@@ -18326,7 +18364,7 @@ Checkpoint_IsSavedStale:
 	ble _080A8BC8
 	movs r0, #1
 	b _080A8BCA
-	.incbin "baserom_jp.gba", 0xA8BC2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8BC4:
 	.word gGameState
 _080A8BC8:
@@ -18346,7 +18384,7 @@ Level_QuitToMap:
 	bl Level_ExitToMap
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA8BE2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8BE4:
 	.word gGameState
 
@@ -18359,7 +18397,7 @@ Level_ExitToMap:
 	movs r0, #1
 	str r0, [r1, #0x1c]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA8BF6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8BF8:
 	.word gLevelState
 
@@ -18383,7 +18421,7 @@ _080A8C14:
 	bl Level_ExitToMap
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA8C1E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Level_FinishToMap
 Level_FinishToMap:
@@ -18395,7 +18433,7 @@ Level_FinishToMap:
 	bl Level_ExitToMap
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA8C32, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8C34:
 	.word gGameState
 
@@ -18429,7 +18467,7 @@ _080A8C60:
 	movs r3, #0
 	ldr r4, _080A8C68 @ =0x087064A0
 	b _080A8C6E
-	.incbin "baserom_jp.gba", 0xA8C66, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8C68:
 	.word 0x087064A0
 _080A8C6C:
@@ -18466,7 +18504,7 @@ Room_GetBonusCoinId:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA8CA2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8CA4:
 	.word gLevelTable
 
@@ -18479,7 +18517,7 @@ Room_GetDkCoinId:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bx lr
-	.incbin "baserom_jp.gba", 0xA8CB6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8CB8:
 	.word gLevelTable
 
@@ -18527,7 +18565,7 @@ _080A8CFE:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA8D06, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8D08:
 	.word gLevelTable
 _080A8D0C:
@@ -18581,7 +18619,7 @@ Room_IsIcy:
 	movs r1, #0x40
 	ands r0, r1
 	bx lr
-	.incbin "baserom_jp.gba", 0xA8D62, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8D64:
 	.word gLevelTable
 
@@ -18626,7 +18664,7 @@ Room_IsLevel:
 	movs r1, #4
 	ands r0, r1
 	bx lr
-	.incbin "baserom_jp.gba", 0xA8DAA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8DAC:
 	.word gLevelTable
 
@@ -18641,7 +18679,7 @@ Room_TestFlag80:
 	movs r1, #0x80
 	ands r0, r1
 	bx lr
-	.incbin "baserom_jp.gba", 0xA8DC2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8DC4:
 	.word gLevelTable
 
@@ -18721,7 +18759,7 @@ Room_IsKongFusedCliffs:
 _080A8E3E:
 	movs r0, #1
 	b _080A8E4A
-	.incbin "baserom_jp.gba", 0xA8E42, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8E44:
 	.word gBackground
 _080A8E48:
@@ -18729,7 +18767,7 @@ _080A8E48:
 _080A8E4A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA8E4E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Room_TestFlag40000
 Room_TestFlag40000:
@@ -18764,7 +18802,7 @@ Room_IsRipsawRage:
 _080A8E82:
 	movs r0, #1
 	b _080A8E8E
-	.incbin "baserom_jp.gba", 0xA8E86, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8E88:
 	.word gBackground
 _080A8E8C:
@@ -18772,7 +18810,7 @@ _080A8E8C:
 _080A8E8E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA8E92, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Room_IsLevelCleared
 Room_IsLevelCleared:
@@ -18810,7 +18848,7 @@ _080A8EC2:
 	movs r1, #0
 	ldrsh r0, [r2, r1]
 	b _080A8EE2
-	.incbin "baserom_jp.gba", 0xA8ECE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A8ED0:
 	.word gLevelTable
 _080A8ED4:
@@ -18993,7 +19031,7 @@ LevelPause_Update:
 	ldr r0, [r0]
 	strb r1, [r0, #0x18]
 	b _080A9058
-	.incbin "baserom_jp.gba", 0xA9022, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9024:
 	.word 0x03000898
 _080A9028:
@@ -19014,7 +19052,7 @@ _080A902C:
 	movs r1, #1
 	eors r0, r1
 	b _080A9056
-	.incbin "baserom_jp.gba", 0xA904A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A904C:
 	.word gLevelState
 _080A9050:
@@ -19102,7 +19140,7 @@ _080A90D0:
 	cmp r0, #2
 	beq _080A910C
 	b _080A9110
-	.incbin "baserom_jp.gba", 0xA90F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A90F4:
 	.word 0x03001250
 _080A90F8:
@@ -19143,7 +19181,7 @@ _080A9136:
 _080A913A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA913E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9140:
 	.word 0x03000898
 _080A9144:
@@ -19432,7 +19470,7 @@ _080A9370:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA9376, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9378:
 	.word gPlayerData
 
@@ -19464,7 +19502,7 @@ LevelPause_Close:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA93BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A93C0:
 	.word gLevelPauseMenu
 _080A93C4:
@@ -19476,7 +19514,7 @@ LevelPause_StepOpen:
 	bl LevelPause_Open
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA93D2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start LevelPause_StepRun
 LevelPause_StepRun:
@@ -19484,7 +19522,7 @@ LevelPause_StepRun:
 	bl LevelPause_Run
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA93DE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start LevelPause_StepClose
 LevelPause_StepClose:
@@ -19493,7 +19531,7 @@ LevelPause_StepClose:
 	bl Player_ReleaseLoopSfx
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA93EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start CobraPause_Open
 CobraPause_Open:
@@ -19609,7 +19647,7 @@ _080A94CC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA94D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A94D4:
 	.word gKeysNew
 _080A94D8:
@@ -19642,7 +19680,7 @@ CobraPause_Close:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA951A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A951C:
 	.word gLevelPauseMenu
 _080A9520:
@@ -19725,7 +19763,7 @@ Level_SetClearedByLeadKong:
 	adds r1, #0x90
 	movs r0, #3
 	b _080A95BA
-	.incbin "baserom_jp.gba", 0xA95AE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A95B0:
 	.word gGameState
 _080A95B4:
@@ -19744,7 +19782,7 @@ _080A95BA:
 	bl Room_SetLevelStatus
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA95D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080A95D4:
 	.word gBackground
 
@@ -19796,7 +19834,7 @@ _080A9616:
 	ldr r1, [r1]
 	bl Room_SetLevelStatus
 	b _080A9664
-	.incbin "baserom_jp.gba", 0xA962E, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9630:
 	.word gBackground
 _080A9634:
@@ -19870,7 +19908,7 @@ Boss_InitRoom:
 	movs r0, #0xd6
 	bl AnimBank_Load
 	b _080A96DA
-	.incbin "baserom_jp.gba", 0xA96B6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A96B8:
 	.word 0x03001258
 _080A96BC:
@@ -20017,7 +20055,7 @@ _080A97BE:
 	movs r0, #6
 	str r0, [r1, #0x70]
 	b _080A9874
-	.incbin "baserom_jp.gba", 0xA97DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A97E0:
 	.word gActorList
 _080A97E4:
@@ -20062,7 +20100,7 @@ _080A97F2:
 	movs r0, #5
 	str r0, [r3, #0x70]
 	b _080A9874
-	.incbin "baserom_jp.gba", 0xA9836, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9838:
 	.word gBackground
 _080A983C:
@@ -20117,7 +20155,7 @@ _080A9894:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xA989A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A989C:
 	.word gLevelState
 _080A98A0:
@@ -20191,7 +20229,7 @@ _080A9912:
 	beq _080A9930
 	bl BleakKong_FindLead
 	b _080A9934
-	.incbin "baserom_jp.gba", 0xA9926, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9928:
 	.word 0x03001258
 _080A992C:
@@ -20262,7 +20300,7 @@ _080A998A:
 	adds r4, r0, #0
 	adds r4, #0x20
 	b _080A9A3E
-	.incbin "baserom_jp.gba", 0xA99AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A99AC:
 	.word gCamera
 _080A99B0:
@@ -20304,7 +20342,7 @@ _080A99E4:
 	ldr r2, [r2, #0x10]
 	lsls r2, r2, #7
 	b _080A9A38
-	.incbin "baserom_jp.gba", 0xA99F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A99F8:
 	.word gCamera
 _080A99FC:
@@ -20356,7 +20394,7 @@ _080A9A3E:
 	adds r2, r5, #0
 	bl Actor_Spawn
 	b _080A9A76
-	.incbin "baserom_jp.gba", 0xA9A5A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9A5C:
 	.word gCamera
 _080A9A60:
@@ -20383,7 +20421,7 @@ _080A9A7C:
 	beq _080A9A98
 	bl NpcCranky215_Find
 	b _080A9A9C
-	.incbin "baserom_jp.gba", 0xA9A92, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9A94:
 	.word gBackground
 _080A9A98:
@@ -20415,7 +20453,7 @@ _080A9AA8:
 	movs r1, #0xc0
 	lsls r1, r1, #5
 	b _080A9B0C
-	.incbin "baserom_jp.gba", 0xA9ACE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9AD0:
 	.word gBackground
 _080A9AD4:
@@ -20478,7 +20516,7 @@ _080A9B32:
 	ldr r1, [r0]
 	movs r0, #1
 	b _080A9D88
-	.incbin "baserom_jp.gba", 0xA9B42, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9B44:
 	.word 0x03001258
 _080A9B48:
@@ -20589,7 +20627,7 @@ _080A9C0A:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xA9C26, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9C28:
 	.word gBackground
 _080A9C2C:
@@ -20798,12 +20836,12 @@ _080A9DC4:
 _080A9DC6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA9DCA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BossVictory_EmptyHook
 BossVictory_EmptyHook:
 	bx lr
-	.incbin "baserom_jp.gba", 0xA9DCE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start LevelState_GetBossVictoryState
 LevelState_GetBossVictoryState:
@@ -20825,7 +20863,7 @@ Room_IsBoss:
 	movs r1, #2
 	ands r0, r1
 	bx lr
-	.incbin "baserom_jp.gba", 0xA9DEE, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9DF0:
 	.word gLevelTable
 
@@ -20861,7 +20899,7 @@ _080A9E2C:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA9E32, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9E34:
 	.word gBackground
 
@@ -20953,7 +20991,7 @@ _080A9EB4:
 	ldr r0, [r0, #0x4c]
 	bl Sfx_SetVolume
 	b _080A9EE2
-	.incbin "baserom_jp.gba", 0xA9ED6, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9ED8:
 	.word gCamera
 _080A9EDC:
@@ -20978,7 +21016,7 @@ WaterLevel_IsSubmerged:
 	blt _080A9F08
 	movs r0, #1
 	b _080A9F0A
-	.incbin "baserom_jp.gba", 0xA9F02, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9F04:
 	.word gLevelState
 _080A9F08:
@@ -21003,7 +21041,7 @@ Room_HasWater:
 	movs r1, #8
 	ands r0, r1
 	bx lr
-	.incbin "baserom_jp.gba", 0xA9F2A, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9F2C:
 	.word gLevelTable
 _080A9F30:
@@ -21051,7 +21089,7 @@ _080A9F66:
 	ldr r0, [r4, #0x10]
 	orrs r0, r5
 	b _080A9FA0
-	.incbin "baserom_jp.gba", 0xA9F82, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9F84:
 	.word gLevelState
 _080A9F88:
@@ -21073,7 +21111,7 @@ _080A9FA2:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xA9FAA, 0x2
+	.hword 0x0000 @ alignment padding
 _080A9FAC:
 	.word 0xFFFFDFFF
 
@@ -21158,7 +21196,7 @@ WaterLevel_SetTarget:
 	lsls r0, r0, #8
 	str r0, [r1, #0x40]
 	bx lr
-	.incbin "baserom_jp.gba", 0xAA04A, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA04C:
 	.word gLevelState
 
@@ -21264,7 +21302,7 @@ _080AA0E6:
 _080AA0F2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA0F6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Actor_SetPlaneFront
 Actor_SetPlaneFront:
@@ -21299,7 +21337,7 @@ Actor_SetPlaneFromTerrain:
 	adds r1, r5, #0
 	bl Actor_SetPlaneBack
 	b _080AA140
-	.incbin "baserom_jp.gba", 0xAA132, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA134:
 	.word gTerrain
 _080AA138:
@@ -21310,7 +21348,7 @@ _080AA140:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA146, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Actor_UpdatePlane
 Actor_UpdatePlane:
@@ -21424,7 +21462,7 @@ _080AA218:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA21E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA220:
 	.word gSpriteDefaultOrder
 
@@ -21487,7 +21525,7 @@ _080AA292:
 	beq _080AA2A0
 	subs r6, #1
 	b _080AA2A2
-	.incbin "baserom_jp.gba", 0xAA29A, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA29C:
 	.word 0x7FFFFFFF
 _080AA2A0:
@@ -21504,7 +21542,7 @@ _080AA2A8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA2B6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start IsDojoRoom
 IsDojoRoom:
@@ -21537,7 +21575,7 @@ Dojo_GetRoom:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xAA2E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA2E8:
 	.word 0x080AA2EC
 	.word _080AA310
@@ -21578,7 +21616,7 @@ _080AA330:
 _080AA332:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAA336, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Dojo_GetCourse
 Dojo_GetCourse:
@@ -21593,7 +21631,7 @@ Dojo_GetCourse:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xAA34E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA350:
 	.word 0x080AA354
 	.word _080AA418
@@ -21688,7 +21726,11 @@ Dojo_GetCurrentCourse:
 	bx r1
 _080AA454:
 	.word gGameState
-	.incbin "baserom_jp.gba", 0xAA458, 0x4
+
+	thumb_func_start Dojo_UnusedReturn0
+Dojo_UnusedReturn0:
+	movs r0, #0
+	bx lr
 
 	thumb_func_start Dojo_GetRoomForMapLocation
 Dojo_GetRoomForMapLocation:
@@ -21740,7 +21782,7 @@ _080AA4B4:
 _080AA4B6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAA4BA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start DojoRecords_Clear
 DojoRecords_Clear:
@@ -21758,7 +21800,7 @@ _080AA4C8:
 	bge _080AA4C8
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA4D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA4D8:
 	.word gGameState
 _080AA4DC:
@@ -21803,7 +21845,7 @@ _080AA51A:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAA522, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA524:
 	.word gGameState
 _080AA528:
@@ -21887,7 +21929,7 @@ Dojo_SetFileBest:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA5BA, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA5BC:
 	.word gGameState
 
@@ -21919,7 +21961,7 @@ Dojo_GetFileBest:
 	ldrb r0, [r0]
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAA5F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA5F4:
 	.word gGameState
 
@@ -21951,7 +21993,7 @@ Swanky_GetRoom:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xAA622, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA624:
 	.word 0x080AA628
 	.word _080AA648
@@ -21988,7 +22030,7 @@ _080AA664:
 _080AA666:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAA66A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Swanky_GetWorld
 Swanky_GetWorld:
@@ -22003,7 +22045,7 @@ Swanky_GetWorld:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xAA682, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA684:
 	.word 0x080AA688
 	.word _080AA6A8
@@ -22041,7 +22083,11 @@ _080AA6C6:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAA6CC, 0x4
+
+	thumb_func_start Swanky_UnusedReturn0
+Swanky_UnusedReturn0:
+	movs r0, #0
+	bx lr
 
 	thumb_func_start Swanky_GetRoomForMapLocation
 Swanky_GetRoomForMapLocation:
@@ -22089,7 +22135,7 @@ _080AA720:
 _080AA722:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAA726, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SwankyRecords_Clear
 SwankyRecords_Clear:
@@ -22107,7 +22153,7 @@ _080AA734:
 	bge _080AA734
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA742, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA744:
 	.word gGameState
 _080AA748:
@@ -22129,7 +22175,7 @@ _080AA758:
 	bge _080AA758
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA766, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA768:
 	.word gGameState
 _080AA76C:
@@ -22193,7 +22239,7 @@ _080AA7BE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA7DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA7DC:
 	.word gGameState
 _080AA7E0:
@@ -22236,7 +22282,7 @@ Swanky_SetFileBest:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAA826, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA828:
 	.word gGameState
 
@@ -22252,7 +22298,7 @@ Swanky_GetRecord:
 	ldrb r0, [r0]
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAA842, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA844:
 	.word gGameState
 
@@ -22268,7 +22314,7 @@ Swanky_GetFileBest:
 	ldrb r0, [r0]
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAA85E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA860:
 	.word gGameState
 
@@ -22440,7 +22486,7 @@ _080AA980:
 	cmp r0, #4
 	beq _080AAA3C
 	b _080AAA72
-	.incbin "baserom_jp.gba", 0xAA9E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AA9E4:
 	.word gFlyingBananas
 _080AA9E8:
@@ -22549,7 +22595,7 @@ Hud_Update:
 	beq _080AAAD4
 	movs r0, #3
 	b _080AAAD2
-	.incbin "baserom_jp.gba", 0xAAAC2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AAAC4:
 	.word gGamePaused
 _080AAAC8:
@@ -22577,7 +22623,7 @@ _080AAAD4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAAB0E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Hud_CountActive
 Hud_CountActive:
@@ -22668,7 +22714,7 @@ _080AAB96:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAABA6, 0x2
+	.hword 0x0000 @ alignment padding
 _080AABA8:
 	.word gHudBonusCoin
 _080AABAC:
@@ -22758,7 +22804,7 @@ _080AAC24:
 	movs r6, #0x10
 	movs r7, #0x96
 	b _080AAC5C
-	.incbin "baserom_jp.gba", 0xAAC4E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AAC50:
 	.word gGameState
 _080AAC54:
@@ -22828,7 +22874,7 @@ _080AAC9A:
 	movs r0, #0x28
 	strh r0, [r5]
 	b _080AAD0C
-	.incbin "baserom_jp.gba", 0xAACDA, 0x2
+	.hword 0x0000 @ alignment padding
 _080AACDC:
 	.word gGameState
 _080AACE0:
@@ -23070,7 +23116,7 @@ _080AAE92:
 	ldr r0, _080AAEB0 @ =gGameState
 	mov r8, r0
 	b _080AAEE8
-	.incbin "baserom_jp.gba", 0xAAEA6, 0x2
+	.hword 0x0000 @ alignment padding
 _080AAEA8:
 	.word gExtraLifeQueue
 _080AAEAC:
@@ -23310,7 +23356,7 @@ _080AB05E:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAB066, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudPanel_Init
 HudPanel_Init:
@@ -23326,7 +23372,7 @@ HudPanel_Init:
 	bl HudPanel_Reset
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB082, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudPanel_IsPinned
 HudPanel_IsPinned:
@@ -23434,7 +23480,7 @@ _080AB140:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB146, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudPanel_Reset
 HudPanel_Reset:
@@ -23471,7 +23517,7 @@ HudPanel_AttachIcon:
 	movs r0, #0
 	str r0, [r1, #0x14]
 	bx lr
-	.incbin "baserom_jp.gba", 0xAB182, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudPanel_DrawText
 HudPanel_DrawText:
@@ -23622,7 +23668,7 @@ _080AB28C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB29A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudFly_PlaceSprite
 HudFly_PlaceSprite:
@@ -23643,7 +23689,7 @@ HudFly_PlaceSprite:
 _080AB2BA:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB2BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudItems_Show
 HudItems_Show:
@@ -23659,7 +23705,7 @@ HudItems_Show:
 	bl HudItems_CreateFlySprite
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB2DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB2DC:
 	.word gHudItems
 
@@ -23670,7 +23716,7 @@ HudItems_SlideOut:
 	movs r0, #3
 	str r0, [r1, #0x4c]
 	bx lr
-	.incbin "baserom_jp.gba", 0xAB2EA, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB2EC:
 	.word gHudItems
 
@@ -23703,7 +23749,7 @@ _080AB320:
 	str r0, [r1, #0x20]
 	movs r0, #0x10
 	b _080AB348
-	.incbin "baserom_jp.gba", 0xAB332, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB334:
 	.word gHudItems
 _080AB338:
@@ -23720,7 +23766,7 @@ _080AB348:
 _080AB34A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB34E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB350:
 	.word gHudItems
 
@@ -23768,7 +23814,7 @@ _080AB3A0:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAB3A6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudItems_GetSlot
 HudItems_GetSlot:
@@ -23796,7 +23842,7 @@ _080AB3CC:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAB3D2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudItems_Collect
 HudItems_Collect:
@@ -23852,7 +23898,7 @@ HudItems_Collect:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB442, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB444:
 	.word gHudItems
 _080AB448:
@@ -23928,7 +23974,7 @@ _080AB4C8:
 _080AB4CA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAB4CE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudItems_Update
 HudItems_Update:
@@ -23943,7 +23989,7 @@ HudItems_Update:
 	cmp r0, #2
 	beq _080AB504
 	b _080AB526
-	.incbin "baserom_jp.gba", 0xAB4E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB4E8:
 	.word gHudItems
 _080AB4EC:
@@ -24039,7 +24085,7 @@ _080AB5A4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB5AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB5AC:
 	.word gHudItems
 
@@ -24190,7 +24236,7 @@ _080AB6C4:
 _080AB6C6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAB6CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudBonusCoin_Show
 HudBonusCoin_Show:
@@ -24240,7 +24286,7 @@ _080AB720:
 	str r0, [r1, #0x20]
 	movs r0, #0x20
 	b _080AB760
-	.incbin "baserom_jp.gba", 0xAB732, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB734:
 	.word gHudBonusCoin
 _080AB738:
@@ -24272,7 +24318,7 @@ _080AB760:
 _080AB762:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB766, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB768:
 	.word gHudBonusCoin
 
@@ -24283,7 +24329,7 @@ HudBonusCoin_SetCountMode:
 	adds r1, #0x98
 	str r0, [r1]
 	bx lr
-	.incbin "baserom_jp.gba", 0xAB776, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB778:
 	.word gHudBonusCoin
 
@@ -24372,7 +24418,7 @@ _080AB800:
 	cmp r0, #2
 	beq _080AB87A
 	b _080AB888
-	.incbin "baserom_jp.gba", 0xAB826, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB828:
 	.word gHudBonusCoin
 _080AB82C:
@@ -24476,7 +24522,7 @@ _080AB8F4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB8FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudDkCoin_SetCountMode
 HudDkCoin_SetCountMode:
@@ -24485,7 +24531,7 @@ HudDkCoin_SetCountMode:
 	adds r1, #0x98
 	str r0, [r1]
 	bx lr
-	.incbin "baserom_jp.gba", 0xAB906, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB908:
 	.word gHudDkCoin
 
@@ -24520,7 +24566,7 @@ _080AB944:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB94A, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB94C:
 	.word gHudDkCoin
 
@@ -24554,7 +24600,7 @@ _080AB984:
 	str r0, [r1, #0x20]
 	movs r0, #0x20
 	b _080AB9B8
-	.incbin "baserom_jp.gba", 0xAB996, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB998:
 	.word gHudDkCoin
 _080AB99C:
@@ -24579,7 +24625,7 @@ _080AB9B8:
 _080AB9BA:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAB9BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080AB9C0:
 	.word gHudDkCoin
 
@@ -24633,7 +24679,7 @@ _080AB9F4:
 	mov r1, sb
 	str r1, [r0]
 	b _080ABA38
-	.incbin "baserom_jp.gba", 0xABA26, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABA28:
 	.word gHudDkCoin
 _080ABA2C:
@@ -24651,7 +24697,7 @@ _080ABA38:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xABA46, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudDkCoin_Update
 HudDkCoin_Update:
@@ -24787,7 +24833,7 @@ _080ABB4C:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xABB5A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudBearCoin_Show
 HudBearCoin_Show:
@@ -24805,7 +24851,7 @@ HudBearCoin_Show:
 	bl HudBearCoin_AnimateIcon
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xABB7A, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABB7C:
 	.word gHudBearCoin
 
@@ -24818,7 +24864,7 @@ HudBearCoin_Hide:
 	adds r0, #0xfd
 	str r0, [r1, #0x64]
 	bx lr
-	.incbin "baserom_jp.gba", 0xABB8E, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABB90:
 	.word gHudBearCoin
 
@@ -24852,7 +24898,7 @@ _080ABBC8:
 	str r0, [r1, #0x50]
 	movs r0, #0x18
 	b _080ABBFC
-	.incbin "baserom_jp.gba", 0xABBDA, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABBDC:
 	.word gHudBearCoin
 _080ABBE0:
@@ -24877,7 +24923,7 @@ _080ABBFC:
 _080ABBFE:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xABC02, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABC04:
 	.word gHudBearCoin
 
@@ -25007,7 +25053,7 @@ _080ABCF0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xABCFE, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABD00:
 	.word gHudBearCoin
 _080ABD04:
@@ -25040,7 +25086,7 @@ _080ABD38:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xABD3E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudBananaBird_Show
 HudBananaBird_Show:
@@ -25067,7 +25113,7 @@ HudBananaBird_Hide:
 	adds r0, #0xfd
 	str r0, [r1, #0x34]
 	bx lr
-	.incbin "baserom_jp.gba", 0xABD6A, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABD6C:
 	.word gHudBananaBird
 
@@ -25088,7 +25134,7 @@ HudBananaBird_Init:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xABD8E, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABD90:
 	.word gHudBananaBird
 _080ABD94:
@@ -25152,7 +25198,7 @@ _080ABE08:
 _080ABE0A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xABE0E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudBananaBird_Collect
 HudBananaBird_Collect:
@@ -25204,7 +25250,7 @@ _080ABE40:
 	mov r1, sb
 	str r1, [r0]
 	b _080ABE84
-	.incbin "baserom_jp.gba", 0xABE72, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABE74:
 	.word gHudBananaBird
 _080ABE78:
@@ -25222,7 +25268,7 @@ _080ABE84:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xABE92, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudBananaBird_Update
 HudBananaBird_Update:
@@ -25346,7 +25392,7 @@ _080ABF78:
 	beq _080ABF88
 	movs r0, #1
 	b _080ABF92
-	.incbin "baserom_jp.gba", 0xABF82, 0x2
+	.hword 0x0000 @ alignment padding
 _080ABF84:
 	.word gHudBananaBird
 _080ABF88:
@@ -25358,7 +25404,7 @@ _080ABF88:
 _080ABF92:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xABF96, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudCog_Show
 HudCog_Show:
@@ -25408,7 +25454,7 @@ _080ABFEC:
 	str r0, [r1, #0x20]
 	movs r0, #0x20
 	b _080AC020
-	.incbin "baserom_jp.gba", 0xABFFE, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC000:
 	.word gHudCog
 _080AC004:
@@ -25433,7 +25479,7 @@ _080AC020:
 _080AC022:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC026, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC028:
 	.word gHudCog
 
@@ -25487,7 +25533,7 @@ _080AC05C:
 	mov r1, sb
 	str r1, [r0]
 	b _080AC0A0
-	.incbin "baserom_jp.gba", 0xAC08E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC090:
 	.word gHudCog
 _080AC094:
@@ -25505,7 +25551,7 @@ _080AC0A0:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC0AE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudCog_Update
 HudCog_Update:
@@ -25585,7 +25631,7 @@ _080AC144:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC152, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC154:
 	.word gHudCog
 
@@ -25616,7 +25662,7 @@ _080AC188:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC18E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudGreenBanana_Show
 HudGreenBanana_Show:
@@ -25730,7 +25776,7 @@ _080AC24C:
 	beq _080AC25C
 	movs r0, #1
 	b _080AC266
-	.incbin "baserom_jp.gba", 0xAC256, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC258:
 	.word gHudGreenBanana
 _080AC25C:
@@ -25742,7 +25788,7 @@ _080AC25C:
 _080AC266:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAC26A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudGreenBanana_Update
 HudGreenBanana_Update:
@@ -25849,7 +25895,7 @@ _080AC338:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC33E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC340:
 	.word gHudGreenBanana
 
@@ -25877,7 +25923,7 @@ _080AC36C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC372, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudBananas_Update
 HudBananas_Update:
@@ -25902,7 +25948,7 @@ HudBananas_Update:
 	adds r2, r1, #0
 	ldr r7, _080AC3A8 @ =gBackground
 	b _080AC3C0
-	.incbin "baserom_jp.gba", 0xAC39E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC3A0:
 	.word gGameState
 _080AC3A4:
@@ -26333,7 +26379,7 @@ _080AC6EA:
 	strh r0, [r4, #2]
 	str r5, [r4, #0x44]
 	b _080AC8B0
-	.incbin "baserom_jp.gba", 0xAC6FE, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC700:
 	.word gKongLetters
 _080AC704:
@@ -26350,7 +26396,7 @@ _080AC714:
 	movs r0, #5
 	strh r0, [r1, #2]
 	b _080AC8B0
-	.incbin "baserom_jp.gba", 0xAC71A, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC71C:
 	.word gKongLetters
 _080AC720:
@@ -26389,7 +26435,7 @@ _080AC74A:
 	strh r0, [r1]
 	strh r0, [r1, #2]
 	b _080AC8B0
-	.incbin "baserom_jp.gba", 0xAC762, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC764:
 	.word gKongLetters
 _080AC768:
@@ -26437,7 +26483,7 @@ _080AC7AA:
 	cmp r5, #0
 	bge _080AC7AA
 	b _080AC8B0
-	.incbin "baserom_jp.gba", 0xAC7B6, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC7B8:
 	.word gKongLetters
 _080AC7BC:
@@ -26553,7 +26599,7 @@ _080AC856:
 	movs r0, #0
 	strh r0, [r5]
 	b _080AC896
-	.incbin "baserom_jp.gba", 0xAC88E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC890:
 	.word gKongLetters
 _080AC894:
@@ -26623,7 +26669,7 @@ _080AC902:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC90E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC910:
 	.word gKongLetters
 
@@ -26653,7 +26699,7 @@ _080AC938:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC93E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start ExtraLife_FlushQueue
 ExtraLife_FlushQueue:
@@ -26682,7 +26728,7 @@ _080AC968:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC96E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC970:
 	.word gExtraLifeQueue
 
@@ -26704,7 +26750,7 @@ BearCoins_Add1:
 _080AC98E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC992, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC994:
 	.word gGameState
 
@@ -26722,7 +26768,7 @@ Lives_Add1:
 _080AC9AA:
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAC9AE, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC9B0:
 	.word gGameState
 
@@ -26733,7 +26779,7 @@ Lives_Sub1:
 	subs r0, #1
 	strh r0, [r1, #0x18]
 	bx lr
-	.incbin "baserom_jp.gba", 0xAC9BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080AC9C0:
 	.word gGameState
 
@@ -26787,7 +26833,7 @@ _080AC9DC:
 	mov r0, sb
 	str r0, [r4, #0x20]
 	b _080ACA34
-	.incbin "baserom_jp.gba", 0xACA22, 0x2
+	.hword 0x0000 @ alignment padding
 _080ACA24:
 	.word gFlyingIcons
 _080ACA28:
@@ -26912,7 +26958,7 @@ _080ACB14:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xACB1A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FlyingIcon_AllDone
 FlyingIcon_AllDone:
@@ -26926,7 +26972,7 @@ _080ACB24:
 	beq _080ACB34
 	movs r0, #0
 	b _080ACB3E
-	.incbin "baserom_jp.gba", 0xACB2E, 0x2
+	.hword 0x0000 @ alignment padding
 _080ACB30:
 	.word gFlyingIcons
 _080ACB34:
@@ -26938,7 +26984,7 @@ _080ACB34:
 _080ACB3E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xACB42, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FlyingIcon_Update
 FlyingIcon_Update:
@@ -27219,7 +27265,7 @@ _080ACD62:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xACD6A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start HudEnemyCount_Init
 HudEnemyCount_Init:
@@ -27254,7 +27300,7 @@ HudEnemyCount_Show:
 	movs r0, #2
 	str r0, [r1, #0x30]
 	bx lr
-	.incbin "baserom_jp.gba", 0xACDA2, 0x2
+	.hword 0x0000 @ alignment padding
 _080ACDA4:
 	.word gHudEnemyCount
 
@@ -27295,7 +27341,7 @@ _080ACDE6:
 	ldr r0, [r4]
 	bl HudPanel_DrawText
 	b _080ACDFE
-	.incbin "baserom_jp.gba", 0xACDF6, 0x2
+	.hword 0x0000 @ alignment padding
 _080ACDF8:
 	.word gHudEnemyCount
 _080ACDFC:
@@ -27473,7 +27519,7 @@ _080ACF58:
 	bl Camera_Update
 	bl FrameHook_Run
 	b _080ACFCC
-	.incbin "baserom_jp.gba", 0xACF96, 0x2
+	.hword 0x0000 @ alignment padding
 _080ACF98:
 	.word gGameMode3Room
 _080ACF9C:
@@ -27621,7 +27667,7 @@ _080AD0C4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAD0DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD0E0:
 	.word gGameMode3Room
 _080AD0E4:
@@ -27683,7 +27729,7 @@ BonusRoom_Init:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xAD15A, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD15C:
 	.word gBonusRoom
 _080AD160:
@@ -27711,7 +27757,7 @@ _080AD180:
 	strh r0, [r1, #0x14]
 	ldr r0, [r5]
 	b _080AD1BC
-	.incbin "baserom_jp.gba", 0xAD19E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD1A0:
 	.word gBackground
 _080AD1A4:
@@ -27745,7 +27791,7 @@ _080AD1CC:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAD1DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD1E0:
 	.word gBonusRoom
 _080AD1E4:
@@ -27776,7 +27822,7 @@ _080AD208:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xAD212, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD214:
 	.word gBonusRoom
 _080AD218:
@@ -27815,7 +27861,7 @@ _080AD24E:
 	movs r0, #1
 	str r0, [r2]
 	b _080AD322
-	.incbin "baserom_jp.gba", 0xAD26E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD270:
 	.word gBonusRoom
 _080AD274:
@@ -27883,7 +27929,7 @@ _080AD2E4:
 	movs r1, #0
 	bl IrisWipe_Start
 	b _080AD308
-	.incbin "baserom_jp.gba", 0xAD2FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD2FC:
 	.word gGameState
 _080AD300:
@@ -28000,7 +28046,7 @@ _080AD3B8:
 	movs r1, #0x7f
 	bl PlaySfx
 	b _080AD3FE
-	.incbin "baserom_jp.gba", 0xAD3DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD3E0:
 	.word gGamePaused
 _080AD3E4:
@@ -28127,7 +28173,7 @@ _080AD4C6:
 	movs r3, #0x40
 	bl Sprite_SetPosition
 	b _080AD510
-	.incbin "baserom_jp.gba", 0xAD4DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD4DC:
 	.word gGamePaused
 _080AD4E0:
@@ -28158,7 +28204,7 @@ _080AD510:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAD516, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BonusRoom_SpawnNextGreenBanana
 BonusRoom_SpawnNextGreenBanana:
@@ -28329,7 +28375,7 @@ _080AD658:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_jp.gba", 0xAD662, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD664:
 	.word 0x03001280
 _080AD668:
@@ -28439,7 +28485,7 @@ _080AD700:
 	adds r0, r5, #0
 	bl Free
 	b _080AD7C6
-	.incbin "baserom_jp.gba", 0xAD762, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD764:
 	.word gLevelTable
 _080AD768:
@@ -28561,7 +28607,7 @@ _080AD83C:
 	movs r0, #2
 	str r0, [r2]
 	b _080AD86E
-	.incbin "baserom_jp.gba", 0xAD84E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD850:
 	.word gKeysNew
 _080AD854:
@@ -28650,7 +28696,7 @@ _080AD8F8:
 	beq _080AD930
 	bl SpriteGfx_FlushCpu
 	b _080AD934
-	.incbin "baserom_jp.gba", 0xAD922, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD924:
 	.word gGameMode3Room
 _080AD928:
@@ -28707,7 +28753,7 @@ _080AD998:
 _080AD99A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAD99E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BonusRoom_IsLeaving
 BonusRoom_IsLeaving:
@@ -28720,7 +28766,7 @@ BonusRoom_IsLeaving:
 	bls _080AD9B8
 	movs r0, #0
 	b _080AD9BA
-	.incbin "baserom_jp.gba", 0xAD9B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD9B4:
 	.word gBonusRoom
 _080AD9B8:
@@ -28728,7 +28774,7 @@ _080AD9B8:
 _080AD9BA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAD9BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BonusRoom_IsFailed
 BonusRoom_IsFailed:
@@ -28755,7 +28801,7 @@ BonusRoom_IsFailed:
 	bhi _080AD9FC
 	movs r0, #1
 	b _080AD9FE
-	.incbin "baserom_jp.gba", 0xAD9EE, 0x2
+	.hword 0x0000 @ alignment padding
 _080AD9F0:
 	.word gBackground
 _080AD9F4:
@@ -28767,7 +28813,7 @@ _080AD9FC:
 _080AD9FE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xADA02, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BonusRoom_WinEx
 BonusRoom_WinEx:
@@ -28802,7 +28848,7 @@ BonusRoom_Win:
 	movs r0, #2
 	str r0, [r1]
 	bx lr
-	.incbin "baserom_jp.gba", 0xADA36, 0x2
+	.hword 0x0000 @ alignment padding
 _080ADA38:
 	.word gBonusRoom
 
@@ -28813,7 +28859,7 @@ BonusRoom_Fail:
 	movs r0, #4
 	str r0, [r1]
 	bx lr
-	.incbin "baserom_jp.gba", 0xADA46, 0x2
+	.hword 0x0000 @ alignment padding
 _080ADA48:
 	.word gBonusRoom
 
@@ -28828,7 +28874,7 @@ BonusRoom_Exit:
 	ldr r1, [r0]
 	movs r0, #6
 	b _080ADA6E
-	.incbin "baserom_jp.gba", 0xADA5E, 0x2
+	.hword 0x0000 @ alignment padding
 _080ADA60:
 	.word 0x03000238
 _080ADA64:
@@ -28851,7 +28897,7 @@ BonusRoom_StopTimer:
 	movs r0, #0
 	strh r0, [r1, #0x14]
 	bx lr
-	.incbin "baserom_jp.gba", 0xADA82, 0x2
+	.hword 0x0000 @ alignment padding
 _080ADA84:
 	.word gBonusRoom
 
@@ -28939,7 +28985,7 @@ Room_GetBonusType:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB2A, 0x2
+	.hword 0x0000 @ alignment padding
 _080ADB2C:
 	.word gLevelTable
 
@@ -28952,7 +28998,7 @@ Room_GetBonusTime:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB3E, 0x2
+	.hword 0x0000 @ alignment padding
 _080ADB40:
 	.word gLevelTable
 
@@ -28965,7 +29011,7 @@ Room_GetBonusTarget:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB52, 0x2
+	.hword 0x0000 @ alignment padding
 _080ADB54:
 	.word gLevelTable
 
@@ -28980,7 +29026,7 @@ Room_TestFlag20:
 	movs r1, #0x20
 	ands r0, r1
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB6A, 0x2
+	.hword 0x0000 @ alignment padding
 _080ADB6C:
 	.word gLevelTable
 
@@ -28995,34 +29041,34 @@ Room_IsBonusRoom:
 	movs r1, #1
 	ands r0, r1
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB82, 0x2
+	.hword 0x0000 @ alignment padding
 _080ADB84:
 	.word gLevelTable
 
 	thumb_func_start Level_EnterRoomHook
 Level_EnterRoomHook:
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB8A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PlayerKong_ChainResetHook
 PlayerKong_ChainResetHook:
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start LevelHook_Unused
 LevelHook_Unused:
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB92, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Enemy_DefeatedHook
 Enemy_DefeatedHook:
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB96, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Level_FrameEndHook
 Level_FrameEndHook:
 	bx lr
-	.incbin "baserom_jp.gba", 0xADB9A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bananas_InitForRoom
 Bananas_InitForRoom:
@@ -29525,7 +29571,7 @@ _080AE14C:
 	ldr r1, _080AE154 @ =0x03000FF8
 	ldr r0, _080AE158 @ =0x080D67C0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE152, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE154:
 	.word 0x03000FF8
 _080AE158:
@@ -29534,7 +29580,7 @@ _080AE15C:
 	ldr r1, _080AE164 @ =0x03000FF8
 	ldr r0, _080AE168 @ =0x080D6C00
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE162, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE164:
 	.word 0x03000FF8
 _080AE168:
@@ -29543,7 +29589,7 @@ _080AE16C:
 	ldr r1, _080AE174 @ =0x03000FF8
 	ldr r0, _080AE178 @ =0x080D6CA0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE172, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE174:
 	.word 0x03000FF8
 _080AE178:
@@ -29552,7 +29598,7 @@ _080AE17C:
 	ldr r1, _080AE184 @ =0x03000FF8
 	ldr r0, _080AE188 @ =0x080D6CF0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE182, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE184:
 	.word 0x03000FF8
 _080AE188:
@@ -29561,7 +29607,7 @@ _080AE18C:
 	ldr r1, _080AE194 @ =0x03000FF8
 	ldr r0, _080AE198 @ =0x080D6D30
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE192, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE194:
 	.word 0x03000FF8
 _080AE198:
@@ -29570,7 +29616,7 @@ _080AE19C:
 	ldr r1, _080AE1A4 @ =0x03000FF8
 	ldr r0, _080AE1A8 @ =0x080D6D40
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE1A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE1A4:
 	.word 0x03000FF8
 _080AE1A8:
@@ -29579,7 +29625,7 @@ _080AE1AC:
 	ldr r1, _080AE1B4 @ =0x03000FF8
 	ldr r0, _080AE1B8 @ =0x080D6D50
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE1B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE1B4:
 	.word 0x03000FF8
 _080AE1B8:
@@ -29588,7 +29634,7 @@ _080AE1BC:
 	ldr r1, _080AE1C4 @ =0x03000FF8
 	ldr r0, _080AE1C8 @ =0x080D6D60
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE1C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE1C4:
 	.word 0x03000FF8
 _080AE1C8:
@@ -29597,7 +29643,7 @@ _080AE1CC:
 	ldr r1, _080AE1D4 @ =0x03000FF8
 	ldr r0, _080AE1D8 @ =0x080D6D70
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE1D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE1D4:
 	.word 0x03000FF8
 _080AE1D8:
@@ -29606,7 +29652,7 @@ _080AE1DC:
 	ldr r1, _080AE1E4 @ =0x03000FF8
 	ldr r0, _080AE1E8 @ =0x080D70B0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE1E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE1E4:
 	.word 0x03000FF8
 _080AE1E8:
@@ -29615,7 +29661,7 @@ _080AE1EC:
 	ldr r1, _080AE1F4 @ =0x03000FF8
 	ldr r0, _080AE1F8 @ =0x080D7130
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE1F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE1F4:
 	.word 0x03000FF8
 _080AE1F8:
@@ -29624,7 +29670,7 @@ _080AE1FC:
 	ldr r1, _080AE204 @ =0x03000FF8
 	ldr r0, _080AE208 @ =0x080D7360
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE202, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE204:
 	.word 0x03000FF8
 _080AE208:
@@ -29633,7 +29679,7 @@ _080AE20C:
 	ldr r1, _080AE214 @ =0x03000FF8
 	ldr r0, _080AE218 @ =0x080D7720
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE212, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE214:
 	.word 0x03000FF8
 _080AE218:
@@ -29642,7 +29688,7 @@ _080AE21C:
 	ldr r1, _080AE224 @ =0x03000FF8
 	ldr r0, _080AE228 @ =0x080D7B80
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE222, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE224:
 	.word 0x03000FF8
 _080AE228:
@@ -29651,7 +29697,7 @@ _080AE22C:
 	ldr r1, _080AE234 @ =0x03000FF8
 	ldr r0, _080AE238 @ =0x080D7B90
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE232, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE234:
 	.word 0x03000FF8
 _080AE238:
@@ -29660,7 +29706,7 @@ _080AE23C:
 	ldr r1, _080AE244 @ =0x03000FF8
 	ldr r0, _080AE248 @ =0x080D7BA0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE242, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE244:
 	.word 0x03000FF8
 _080AE248:
@@ -29669,7 +29715,7 @@ _080AE24C:
 	ldr r1, _080AE254 @ =0x03000FF8
 	ldr r0, _080AE258 @ =0x080D7BB0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE252, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE254:
 	.word 0x03000FF8
 _080AE258:
@@ -29678,7 +29724,7 @@ _080AE25C:
 	ldr r1, _080AE264 @ =0x03000FF8
 	ldr r0, _080AE268 @ =0x080D7BC0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE262, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE264:
 	.word 0x03000FF8
 _080AE268:
@@ -29687,7 +29733,7 @@ _080AE26C:
 	ldr r1, _080AE274 @ =0x03000FF8
 	ldr r0, _080AE278 @ =0x080D7BD0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE272, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE274:
 	.word 0x03000FF8
 _080AE278:
@@ -29696,7 +29742,7 @@ _080AE27C:
 	ldr r1, _080AE284 @ =0x03000FF8
 	ldr r0, _080AE288 @ =0x080D7D90
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE282, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE284:
 	.word 0x03000FF8
 _080AE288:
@@ -29705,7 +29751,7 @@ _080AE28C:
 	ldr r1, _080AE294 @ =0x03000FF8
 	ldr r0, _080AE298 @ =0x080D7E80
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE292, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE294:
 	.word 0x03000FF8
 _080AE298:
@@ -29714,7 +29760,7 @@ _080AE29C:
 	ldr r1, _080AE2A4 @ =0x03000FF8
 	ldr r0, _080AE2A8 @ =0x080D8120
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE2A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE2A4:
 	.word 0x03000FF8
 _080AE2A8:
@@ -29723,7 +29769,7 @@ _080AE2AC:
 	ldr r1, _080AE2B4 @ =0x03000FF8
 	ldr r0, _080AE2B8 @ =0x080D81C0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE2B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE2B4:
 	.word 0x03000FF8
 _080AE2B8:
@@ -29732,7 +29778,7 @@ _080AE2BC:
 	ldr r1, _080AE2C4 @ =0x03000FF8
 	ldr r0, _080AE2C8 @ =0x080D8210
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE2C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE2C4:
 	.word 0x03000FF8
 _080AE2C8:
@@ -29741,7 +29787,7 @@ _080AE2CC:
 	ldr r1, _080AE2D4 @ =0x03000FF8
 	ldr r0, _080AE2D8 @ =0x080D85B0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE2D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE2D4:
 	.word 0x03000FF8
 _080AE2D8:
@@ -29750,7 +29796,7 @@ _080AE2DC:
 	ldr r1, _080AE2E4 @ =0x03000FF8
 	ldr r0, _080AE2E8 @ =0x080D8890
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE2E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE2E4:
 	.word 0x03000FF8
 _080AE2E8:
@@ -29759,7 +29805,7 @@ _080AE2EC:
 	ldr r1, _080AE2F4 @ =0x03000FF8
 	ldr r0, _080AE2F8 @ =0x080D8C20
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE2F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE2F4:
 	.word 0x03000FF8
 _080AE2F8:
@@ -29768,7 +29814,7 @@ _080AE2FC:
 	ldr r1, _080AE304 @ =0x03000FF8
 	ldr r0, _080AE308 @ =0x080D8C30
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE302, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE304:
 	.word 0x03000FF8
 _080AE308:
@@ -29777,7 +29823,7 @@ _080AE30C:
 	ldr r1, _080AE314 @ =0x03000FF8
 	ldr r0, _080AE318 @ =0x080D8C40
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE312, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE314:
 	.word 0x03000FF8
 _080AE318:
@@ -29786,7 +29832,7 @@ _080AE31C:
 	ldr r1, _080AE324 @ =0x03000FF8
 	ldr r0, _080AE328 @ =0x080D8C50
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE322, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE324:
 	.word 0x03000FF8
 _080AE328:
@@ -29795,7 +29841,7 @@ _080AE32C:
 	ldr r1, _080AE334 @ =0x03000FF8
 	ldr r0, _080AE338 @ =0x080D8C90
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE332, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE334:
 	.word 0x03000FF8
 _080AE338:
@@ -29804,7 +29850,7 @@ _080AE33C:
 	ldr r1, _080AE344 @ =0x03000FF8
 	ldr r0, _080AE348 @ =0x080D8CA0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE342, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE344:
 	.word 0x03000FF8
 _080AE348:
@@ -29813,7 +29859,7 @@ _080AE34C:
 	ldr r1, _080AE354 @ =0x03000FF8
 	ldr r0, _080AE358 @ =0x080D8CB0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE352, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE354:
 	.word 0x03000FF8
 _080AE358:
@@ -29822,7 +29868,7 @@ _080AE35C:
 	ldr r1, _080AE364 @ =0x03000FF8
 	ldr r0, _080AE368 @ =0x080D8F30
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE362, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE364:
 	.word 0x03000FF8
 _080AE368:
@@ -29831,7 +29877,7 @@ _080AE36C:
 	ldr r1, _080AE374 @ =0x03000FF8
 	ldr r0, _080AE378 @ =0x080D9100
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE372, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE374:
 	.word 0x03000FF8
 _080AE378:
@@ -29840,7 +29886,7 @@ _080AE37C:
 	ldr r1, _080AE384 @ =0x03000FF8
 	ldr r0, _080AE388 @ =0x080D92A0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE382, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE384:
 	.word 0x03000FF8
 _080AE388:
@@ -29849,7 +29895,7 @@ _080AE38C:
 	ldr r1, _080AE394 @ =0x03000FF8
 	ldr r0, _080AE398 @ =0x080D92B0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE392, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE394:
 	.word 0x03000FF8
 _080AE398:
@@ -29858,7 +29904,7 @@ _080AE39C:
 	ldr r1, _080AE3A4 @ =0x03000FF8
 	ldr r0, _080AE3A8 @ =0x080D92C0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE3A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE3A4:
 	.word 0x03000FF8
 _080AE3A8:
@@ -29867,7 +29913,7 @@ _080AE3AC:
 	ldr r1, _080AE3B4 @ =0x03000FF8
 	ldr r0, _080AE3B8 @ =0x080D9360
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE3B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE3B4:
 	.word 0x03000FF8
 _080AE3B8:
@@ -29876,7 +29922,7 @@ _080AE3BC:
 	ldr r1, _080AE3C4 @ =0x03000FF8
 	ldr r0, _080AE3C8 @ =0x080D9370
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE3C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE3C4:
 	.word 0x03000FF8
 _080AE3C8:
@@ -29885,7 +29931,7 @@ _080AE3CC:
 	ldr r1, _080AE3D4 @ =0x03000FF8
 	ldr r0, _080AE3D8 @ =0x080D9400
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE3D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE3D4:
 	.word 0x03000FF8
 _080AE3D8:
@@ -29894,7 +29940,7 @@ _080AE3DC:
 	ldr r1, _080AE3E4 @ =0x03000FF8
 	ldr r0, _080AE3E8 @ =0x080D9410
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE3E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE3E4:
 	.word 0x03000FF8
 _080AE3E8:
@@ -29903,7 +29949,7 @@ _080AE3EC:
 	ldr r1, _080AE3F4 @ =0x03000FF8
 	ldr r0, _080AE3F8 @ =0x080D9420
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE3F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE3F4:
 	.word 0x03000FF8
 _080AE3F8:
@@ -29912,7 +29958,7 @@ _080AE3FC:
 	ldr r1, _080AE404 @ =0x03000FF8
 	ldr r0, _080AE408 @ =0x080D9750
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE402, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE404:
 	.word 0x03000FF8
 _080AE408:
@@ -29921,7 +29967,7 @@ _080AE40C:
 	ldr r1, _080AE414 @ =0x03000FF8
 	ldr r0, _080AE418 @ =0x080D9AE0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE412, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE414:
 	.word 0x03000FF8
 _080AE418:
@@ -29930,7 +29976,7 @@ _080AE41C:
 	ldr r1, _080AE424 @ =0x03000FF8
 	ldr r0, _080AE428 @ =0x080D9FA0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE422, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE424:
 	.word 0x03000FF8
 _080AE428:
@@ -29939,7 +29985,7 @@ _080AE42C:
 	ldr r1, _080AE434 @ =0x03000FF8
 	ldr r0, _080AE438 @ =0x080D9FD0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE432, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE434:
 	.word 0x03000FF8
 _080AE438:
@@ -29948,7 +29994,7 @@ _080AE43C:
 	ldr r1, _080AE444 @ =0x03000FF8
 	ldr r0, _080AE448 @ =0x080DA0E0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE442, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE444:
 	.word 0x03000FF8
 _080AE448:
@@ -29957,7 +30003,7 @@ _080AE44C:
 	ldr r1, _080AE454 @ =0x03000FF8
 	ldr r0, _080AE458 @ =0x080DA0F0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE452, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE454:
 	.word 0x03000FF8
 _080AE458:
@@ -29966,7 +30012,7 @@ _080AE45C:
 	ldr r1, _080AE464 @ =0x03000FF8
 	ldr r0, _080AE468 @ =0x080DA100
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE462, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE464:
 	.word 0x03000FF8
 _080AE468:
@@ -29975,7 +30021,7 @@ _080AE46C:
 	ldr r1, _080AE474 @ =0x03000FF8
 	ldr r0, _080AE478 @ =0x080DA110
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE472, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE474:
 	.word 0x03000FF8
 _080AE478:
@@ -29984,7 +30030,7 @@ _080AE47C:
 	ldr r1, _080AE484 @ =0x03000FF8
 	ldr r0, _080AE488 @ =0x080DA180
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE482, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE484:
 	.word 0x03000FF8
 _080AE488:
@@ -29993,7 +30039,7 @@ _080AE48C:
 	ldr r1, _080AE494 @ =0x03000FF8
 	ldr r0, _080AE498 @ =0x080DA190
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE492, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE494:
 	.word 0x03000FF8
 _080AE498:
@@ -30002,7 +30048,7 @@ _080AE49C:
 	ldr r1, _080AE4A4 @ =0x03000FF8
 	ldr r0, _080AE4A8 @ =0x080DA470
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE4A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE4A4:
 	.word 0x03000FF8
 _080AE4A8:
@@ -30011,7 +30057,7 @@ _080AE4AC:
 	ldr r1, _080AE4B4 @ =0x03000FF8
 	ldr r0, _080AE4B8 @ =0x080DA670
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE4B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE4B4:
 	.word 0x03000FF8
 _080AE4B8:
@@ -30020,7 +30066,7 @@ _080AE4BC:
 	ldr r1, _080AE4C4 @ =0x03000FF8
 	ldr r0, _080AE4C8 @ =0x080DA740
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE4C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE4C4:
 	.word 0x03000FF8
 _080AE4C8:
@@ -30029,7 +30075,7 @@ _080AE4CC:
 	ldr r1, _080AE4D4 @ =0x03000FF8
 	ldr r0, _080AE4D8 @ =0x080DA750
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE4D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE4D4:
 	.word 0x03000FF8
 _080AE4D8:
@@ -30038,7 +30084,7 @@ _080AE4DC:
 	ldr r1, _080AE4E4 @ =0x03000FF8
 	ldr r0, _080AE4E8 @ =0x080DA760
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE4E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE4E4:
 	.word 0x03000FF8
 _080AE4E8:
@@ -30047,7 +30093,7 @@ _080AE4EC:
 	ldr r1, _080AE4F4 @ =0x03000FF8
 	ldr r0, _080AE4F8 @ =0x080DA770
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE4F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE4F4:
 	.word 0x03000FF8
 _080AE4F8:
@@ -30056,7 +30102,7 @@ _080AE4FC:
 	ldr r1, _080AE504 @ =0x03000FF8
 	ldr r0, _080AE508 @ =0x080DA780
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE502, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE504:
 	.word 0x03000FF8
 _080AE508:
@@ -30065,7 +30111,7 @@ _080AE50C:
 	ldr r1, _080AE514 @ =0x03000FF8
 	ldr r0, _080AE518 @ =0x080DA790
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE512, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE514:
 	.word 0x03000FF8
 _080AE518:
@@ -30074,7 +30120,7 @@ _080AE51C:
 	ldr r1, _080AE524 @ =0x03000FF8
 	ldr r0, _080AE528 @ =0x080DA7E0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE522, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE524:
 	.word 0x03000FF8
 _080AE528:
@@ -30083,7 +30129,7 @@ _080AE52C:
 	ldr r1, _080AE534 @ =0x03000FF8
 	ldr r0, _080AE538 @ =0x080DA970
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE532, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE534:
 	.word 0x03000FF8
 _080AE538:
@@ -30092,7 +30138,7 @@ _080AE53C:
 	ldr r1, _080AE544 @ =0x03000FF8
 	ldr r0, _080AE548 @ =0x080DAC80
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE542, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE544:
 	.word 0x03000FF8
 _080AE548:
@@ -30101,7 +30147,7 @@ _080AE54C:
 	ldr r1, _080AE554 @ =0x03000FF8
 	ldr r0, _080AE558 @ =0x080DAD50
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE552, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE554:
 	.word 0x03000FF8
 _080AE558:
@@ -30110,7 +30156,7 @@ _080AE55C:
 	ldr r1, _080AE564 @ =0x03000FF8
 	ldr r0, _080AE568 @ =0x080DAD60
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE562, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE564:
 	.word 0x03000FF8
 _080AE568:
@@ -30119,7 +30165,7 @@ _080AE56C:
 	ldr r1, _080AE574 @ =0x03000FF8
 	ldr r0, _080AE578 @ =0x080DAD70
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE572, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE574:
 	.word 0x03000FF8
 _080AE578:
@@ -30128,7 +30174,7 @@ _080AE57C:
 	ldr r1, _080AE584 @ =0x03000FF8
 	ldr r0, _080AE588 @ =0x080DAD80
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE582, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE584:
 	.word 0x03000FF8
 _080AE588:
@@ -30137,7 +30183,7 @@ _080AE58C:
 	ldr r1, _080AE594 @ =0x03000FF8
 	ldr r0, _080AE598 @ =0x080DAE40
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE592, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE594:
 	.word 0x03000FF8
 _080AE598:
@@ -30146,7 +30192,7 @@ _080AE59C:
 	ldr r1, _080AE5A4 @ =0x03000FF8
 	ldr r0, _080AE5A8 @ =0x080DAE50
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE5A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE5A4:
 	.word 0x03000FF8
 _080AE5A8:
@@ -30155,7 +30201,7 @@ _080AE5AC:
 	ldr r1, _080AE5B4 @ =0x03000FF8
 	ldr r0, _080AE5B8 @ =0x080DAFC0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE5B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE5B4:
 	.word 0x03000FF8
 _080AE5B8:
@@ -30164,7 +30210,7 @@ _080AE5BC:
 	ldr r1, _080AE5C4 @ =0x03000FF8
 	ldr r0, _080AE5C8 @ =0x080DB240
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE5C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE5C4:
 	.word 0x03000FF8
 _080AE5C8:
@@ -30173,7 +30219,7 @@ _080AE5CC:
 	ldr r1, _080AE5D4 @ =0x03000FF8
 	ldr r0, _080AE5D8 @ =0x080DB620
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE5D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE5D4:
 	.word 0x03000FF8
 _080AE5D8:
@@ -30182,7 +30228,7 @@ _080AE5DC:
 	ldr r1, _080AE5E4 @ =0x03000FF8
 	ldr r0, _080AE5E8 @ =0x080DBA80
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE5E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE5E4:
 	.word 0x03000FF8
 _080AE5E8:
@@ -30191,7 +30237,7 @@ _080AE5EC:
 	ldr r1, _080AE5F4 @ =0x03000FF8
 	ldr r0, _080AE5F8 @ =0x080DBD70
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE5F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE5F4:
 	.word 0x03000FF8
 _080AE5F8:
@@ -30200,7 +30246,7 @@ _080AE5FC:
 	ldr r1, _080AE604 @ =0x03000FF8
 	ldr r0, _080AE608 @ =0x080DBD80
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE602, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE604:
 	.word 0x03000FF8
 _080AE608:
@@ -30209,7 +30255,7 @@ _080AE60C:
 	ldr r1, _080AE614 @ =0x03000FF8
 	ldr r0, _080AE618 @ =0x080DBE40
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE612, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE614:
 	.word 0x03000FF8
 _080AE618:
@@ -30218,7 +30264,7 @@ _080AE61C:
 	ldr r1, _080AE624 @ =0x03000FF8
 	ldr r0, _080AE628 @ =0x080DBE70
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE622, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE624:
 	.word 0x03000FF8
 _080AE628:
@@ -30227,7 +30273,7 @@ _080AE62C:
 	ldr r1, _080AE634 @ =0x03000FF8
 	ldr r0, _080AE638 @ =0x080DBE80
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE632, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE634:
 	.word 0x03000FF8
 _080AE638:
@@ -30236,7 +30282,7 @@ _080AE63C:
 	ldr r1, _080AE644 @ =0x03000FF8
 	ldr r0, _080AE648 @ =0x080DBE90
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE642, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE644:
 	.word 0x03000FF8
 _080AE648:
@@ -30245,7 +30291,7 @@ _080AE64C:
 	ldr r1, _080AE654 @ =0x03000FF8
 	ldr r0, _080AE658 @ =0x080DBEA0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE652, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE654:
 	.word 0x03000FF8
 _080AE658:
@@ -30254,7 +30300,7 @@ _080AE65C:
 	ldr r1, _080AE664 @ =0x03000FF8
 	ldr r0, _080AE668 @ =0x080DBF10
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE662, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE664:
 	.word 0x03000FF8
 _080AE668:
@@ -30263,7 +30309,7 @@ _080AE66C:
 	ldr r1, _080AE674 @ =0x03000FF8
 	ldr r0, _080AE678 @ =0x080DBF20
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE672, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE674:
 	.word 0x03000FF8
 _080AE678:
@@ -30272,7 +30318,7 @@ _080AE67C:
 	ldr r1, _080AE684 @ =0x03000FF8
 	ldr r0, _080AE688 @ =0x080DBF30
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE682, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE684:
 	.word 0x03000FF8
 _080AE688:
@@ -30281,7 +30327,7 @@ _080AE68C:
 	ldr r1, _080AE694 @ =0x03000FF8
 	ldr r0, _080AE698 @ =0x080DBFA0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE692, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE694:
 	.word 0x03000FF8
 _080AE698:
@@ -30290,7 +30336,7 @@ _080AE69C:
 	ldr r1, _080AE6A4 @ =0x03000FF8
 	ldr r0, _080AE6A8 @ =0x080DC300
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE6A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE6A4:
 	.word 0x03000FF8
 _080AE6A8:
@@ -30299,7 +30345,7 @@ _080AE6AC:
 	ldr r1, _080AE6B4 @ =0x03000FF8
 	ldr r0, _080AE6B8 @ =0x080DC460
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE6B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE6B4:
 	.word 0x03000FF8
 _080AE6B8:
@@ -30308,7 +30354,7 @@ _080AE6BC:
 	ldr r1, _080AE6C4 @ =0x03000FF8
 	ldr r0, _080AE6C8 @ =0x080DC490
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE6C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE6C4:
 	.word 0x03000FF8
 _080AE6C8:
@@ -30317,7 +30363,7 @@ _080AE6CC:
 	ldr r1, _080AE6D4 @ =0x03000FF8
 	ldr r0, _080AE6D8 @ =0x080DC870
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE6D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE6D4:
 	.word 0x03000FF8
 _080AE6D8:
@@ -30326,7 +30372,7 @@ _080AE6DC:
 	ldr r1, _080AE6E4 @ =0x03000FF8
 	ldr r0, _080AE6E8 @ =0x080DCD40
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE6E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE6E4:
 	.word 0x03000FF8
 _080AE6E8:
@@ -30335,7 +30381,7 @@ _080AE6EC:
 	ldr r1, _080AE6F4 @ =0x03000FF8
 	ldr r0, _080AE6F8 @ =0x080DD0C0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE6F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE6F4:
 	.word 0x03000FF8
 _080AE6F8:
@@ -30344,7 +30390,7 @@ _080AE6FC:
 	ldr r1, _080AE704 @ =0x03000FF8
 	ldr r0, _080AE708 @ =0x080DD240
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE702, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE704:
 	.word 0x03000FF8
 _080AE708:
@@ -30353,7 +30399,7 @@ _080AE70C:
 	ldr r1, _080AE714 @ =0x03000FF8
 	ldr r0, _080AE718 @ =0x080DD250
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE712, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE714:
 	.word 0x03000FF8
 _080AE718:
@@ -30362,7 +30408,7 @@ _080AE71C:
 	ldr r1, _080AE724 @ =0x03000FF8
 	ldr r0, _080AE728 @ =0x080DD310
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE722, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE724:
 	.word 0x03000FF8
 _080AE728:
@@ -30371,7 +30417,7 @@ _080AE72C:
 	ldr r1, _080AE734 @ =0x03000FF8
 	ldr r0, _080AE738 @ =0x080DD320
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE732, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE734:
 	.word 0x03000FF8
 _080AE738:
@@ -30380,7 +30426,7 @@ _080AE73C:
 	ldr r1, _080AE744 @ =0x03000FF8
 	ldr r0, _080AE748 @ =0x080DD330
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE742, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE744:
 	.word 0x03000FF8
 _080AE748:
@@ -30389,7 +30435,7 @@ _080AE74C:
 	ldr r1, _080AE754 @ =0x03000FF8
 	ldr r0, _080AE758 @ =0x080DD3D0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE752, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE754:
 	.word 0x03000FF8
 _080AE758:
@@ -30398,7 +30444,7 @@ _080AE75C:
 	ldr r1, _080AE764 @ =0x03000FF8
 	ldr r0, _080AE768 @ =0x080DD820
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE762, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE764:
 	.word 0x03000FF8
 _080AE768:
@@ -30407,7 +30453,7 @@ _080AE76C:
 	ldr r1, _080AE774 @ =0x03000FF8
 	ldr r0, _080AE778 @ =0x080DDC50
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE772, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE774:
 	.word 0x03000FF8
 _080AE778:
@@ -30416,7 +30462,7 @@ _080AE77C:
 	ldr r1, _080AE784 @ =0x03000FF8
 	ldr r0, _080AE788 @ =0x080DDD30
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE782, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE784:
 	.word 0x03000FF8
 _080AE788:
@@ -30425,7 +30471,7 @@ _080AE78C:
 	ldr r1, _080AE794 @ =0x03000FF8
 	ldr r0, _080AE798 @ =0x080DDE50
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE792, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE794:
 	.word 0x03000FF8
 _080AE798:
@@ -30434,7 +30480,7 @@ _080AE79C:
 	ldr r1, _080AE7A4 @ =0x03000FF8
 	ldr r0, _080AE7A8 @ =0x080DDF40
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE7A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE7A4:
 	.word 0x03000FF8
 _080AE7A8:
@@ -30443,7 +30489,7 @@ _080AE7AC:
 	ldr r1, _080AE7B4 @ =0x03000FF8
 	ldr r0, _080AE7B8 @ =0x080DE020
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE7B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE7B4:
 	.word 0x03000FF8
 _080AE7B8:
@@ -30452,7 +30498,7 @@ _080AE7BC:
 	ldr r1, _080AE7C4 @ =0x03000FF8
 	ldr r0, _080AE7C8 @ =0x080DE100
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE7C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE7C4:
 	.word 0x03000FF8
 _080AE7C8:
@@ -30461,7 +30507,7 @@ _080AE7CC:
 	ldr r1, _080AE7D4 @ =0x03000FF8
 	ldr r0, _080AE7D8 @ =0x080DE2C0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE7D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE7D4:
 	.word 0x03000FF8
 _080AE7D8:
@@ -30470,7 +30516,7 @@ _080AE7DC:
 	ldr r1, _080AE7E4 @ =0x03000FF8
 	ldr r0, _080AE7E8 @ =0x080DE2D0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE7E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE7E4:
 	.word 0x03000FF8
 _080AE7E8:
@@ -30479,7 +30525,7 @@ _080AE7EC:
 	ldr r1, _080AE7F4 @ =0x03000FF8
 	ldr r0, _080AE7F8 @ =0x080DE350
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE7F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE7F4:
 	.word 0x03000FF8
 _080AE7F8:
@@ -30488,7 +30534,7 @@ _080AE7FC:
 	ldr r1, _080AE804 @ =0x03000FF8
 	ldr r0, _080AE808 @ =0x080DE480
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE802, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE804:
 	.word 0x03000FF8
 _080AE808:
@@ -30497,7 +30543,7 @@ _080AE80C:
 	ldr r1, _080AE814 @ =0x03000FF8
 	ldr r0, _080AE818 @ =0x080DE5C0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE812, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE814:
 	.word 0x03000FF8
 _080AE818:
@@ -30506,7 +30552,7 @@ _080AE81C:
 	ldr r1, _080AE824 @ =0x03000FF8
 	ldr r0, _080AE828 @ =0x080DE5D0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE822, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE824:
 	.word 0x03000FF8
 _080AE828:
@@ -30515,7 +30561,7 @@ _080AE82C:
 	ldr r1, _080AE834 @ =0x03000FF8
 	ldr r0, _080AE838 @ =0x080DE5E0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE832, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE834:
 	.word 0x03000FF8
 _080AE838:
@@ -30524,7 +30570,7 @@ _080AE83C:
 	ldr r1, _080AE844 @ =0x03000FF8
 	ldr r0, _080AE848 @ =0x080DE5F0
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE842, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE844:
 	.word 0x03000FF8
 _080AE848:
@@ -30533,7 +30579,7 @@ _080AE84C:
 	ldr r1, _080AE854 @ =0x03000FF8
 	ldr r0, _080AE858 @ =0x080DE600
 	b Bananas_Init
-	.incbin "baserom_jp.gba", 0xAE852, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE854:
 	.word 0x03000FF8
 _080AE858:
@@ -30576,7 +30622,7 @@ _080AE888:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAE8A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080AE8A4:
 	.word 0x03001000
 
@@ -30598,7 +30644,7 @@ _080AE8C2:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_jp.gba", 0xAE8CA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Bananas_ShowInRect
 Bananas_ShowInRect:
@@ -30800,7 +30846,7 @@ _080AEA2E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAEA3E, 0x2
+	.hword 0x0000 @ alignment padding
 _080AEA40:
 	.word 0x03000FF8
 _080AEA44:
@@ -30869,7 +30915,7 @@ _080AEAB0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAEAC6, 0x2
+	.hword 0x0000 @ alignment padding
 _080AEAC8:
 	.word 0x03000FF0
 _080AEACC:
@@ -31284,7 +31330,7 @@ _080AEDB4:
 	adds r1, r5, #0
 	bl Oam_AddEntry
 	b _080AEE82
-	.incbin "baserom_jp.gba", 0xAEDE6, 0x2
+	.hword 0x0000 @ alignment padding
 _080AEDE8:
 	.word 0x000001FF
 _080AEDEC:
@@ -31343,7 +31389,7 @@ _080AEE38:
 	movs r0, #1
 	strb r0, [r1]
 	b _080AEE82
-	.incbin "baserom_jp.gba", 0xAEE56, 0x2
+	.hword 0x0000 @ alignment padding
 _080AEE58:
 	.word 0x03001000
 _080AEE5C:
@@ -31436,7 +31482,7 @@ _080AEEF2:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAEF02, 0x2
+	.hword 0x0000 @ alignment padding
 _080AEF04:
 	.word 0x000001FF
 _080AEF08:
@@ -31643,7 +31689,7 @@ _080AF084:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAF08E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start BananaBunchCollected_Spawn
 BananaBunchCollected_Spawn:
@@ -31688,7 +31734,7 @@ _080AF0D4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAF0DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080AF0DC:
 	.word gFlyingBananas
 _080AF0E0:
@@ -31700,7 +31746,7 @@ SoundInit:
 	bl Snd_Init
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAF0EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SoundVBlank
 SoundVBlank:
@@ -31708,7 +31754,7 @@ SoundVBlank:
 	bl Snd_VBlankSwapBuffers
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAF0FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SoundVCount
 SoundVCount:
@@ -31716,7 +31762,7 @@ SoundVCount:
 	bl Snd_ProcessSongRequest
 	pop {r0}
 	bx r0
-	.incbin "baserom_jp.gba", 0xAF106, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PlaySong
 PlaySong:
@@ -31983,6 +32029,7 @@ _080AF440:
 	bleq SndArm_StepEnvelope
 	cmp r2, #0x12
 	bleq SndArm_StepEnvelope
+_080AF454:
 	subs fp, fp, #0x28
 	bgt _080AF440
 	ldm sp!, {lr}
@@ -32374,13 +32421,30 @@ _080AF968:
 	ldr fp, _080AFB1C @ =0x030013A0
 	ldr r0, [sp]
 	ldr fp, [fp, r0, lsl #2]
+_080AF99C:
 	add ip, pc, #0x78
+_080AF9A0:
 	ldrb r0, [fp], #1
 	lsr r1, r0, #4
 	bic r0, r0, #0xf0
 	ldr r0, [ip, r0, lsl #2]
 	add pc, r0, ip
-	.incbin "baserom_jp.gba", 0xAF9B4, 0x2C
+SndArm_UpdateSong_LE37C:
+_080AF9B4:
+	ldr r0, [sp]
+	ldr r1, _080AFB20 @ =0x030027D4
+	ldr r1, [r1, r0, lsl #3]
+	cmp r1, #0
+	bmi _080AF9CC
+	b _080AF9D0
+_080AF9CC:
+	b _080AF99C
+_080AF9D0:
+	mov r0, r0
+_080AF9D4:
+	ldr r0, [sp]
+	ldr r2, _080AFB24 @ =0x030013A0
+	str fp, [r2, r0, lsl #2]
 _080AF9E0:
 	ldr r1, _080AFB28 @ =0x03001290
 	ldr r1, [r1]
@@ -32503,7 +32567,10 @@ _080AFB18:
 	.word 0x03001390
 _080AFB1C:
 	.word 0x030013A0
-	.incbin "baserom_jp.gba", 0xAFB20, 0x8
+_080AFB20:
+	.word 0x030027D4
+_080AFB24:
+	.word 0x030013A0
 _080AFB28:
 	.word 0x03001290
 _080AFB2C:

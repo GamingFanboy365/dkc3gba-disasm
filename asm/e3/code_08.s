@@ -14,7 +14,7 @@ _08080014:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8001A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start StormyWaves_Sort
 StormyWaves_Sort:
@@ -194,7 +194,7 @@ _08080120:
 	movs r0, #2
 	strb r0, [r5, #0x18]
 	b _08080244
-	.incbin "baserom_e3.gba", 0x80172, 0x2
+	.hword 0x0000 @ alignment padding
 _08080174:
 	.word gSineTable
 _08080178:
@@ -287,7 +287,7 @@ _08080208:
 	movs r0, #5
 	strb r0, [r5, #0x18]
 	b _08080244
-	.incbin "baserom_e3.gba", 0x80226, 0x2
+	.hword 0x0000 @ alignment padding
 _08080228:
 	.word 0xFFFFFCC0
 _0808022C:
@@ -317,7 +317,7 @@ _0808024C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8025E, 0x2
+	.hword 0x0000 @ alignment padding
 _08080260:
 	.word 0xFFFFFDC0
 
@@ -340,7 +340,7 @@ RoomFxStormySeas_SpawnSplashes:
 	cmp r0, #0x21
 	beq _08080292
 	b _080802AC
-	.incbin "baserom_e3.gba", 0x80286, 0x2
+	.hword 0x0000 @ alignment padding
 _08080288:
 	.word gBackground
 _0808028C:
@@ -357,7 +357,7 @@ _0808029C:
 	ldr r5, _080802A4 @ =0x080E01F8
 	movs r4, #8
 	b _080802AC
-	.incbin "baserom_e3.gba", 0x802A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080802A4:
 	.word 0x080E01F8
 _080802A8:
@@ -434,7 +434,7 @@ RoomFxStormySeas_DrawBubbles:
 	bl Bubbles_Draw
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x80336, 0x2
+	.hword 0x0000 @ alignment padding
 _08080338:
 	.word gRoomFxState
 
@@ -501,7 +501,7 @@ RoomFxUnderwater_Init:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x803C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080803C8:
 	.word 0x04000010
 _080803CC:
@@ -544,7 +544,7 @@ RoomFxUnderwater_Frame:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8041E, 0x2
+	.hword 0x0000 @ alignment padding
 _08080420:
 	.word gRoomFxState
 
@@ -561,7 +561,7 @@ RoomFxUnderwater_VBlank:
 	bl HDma_FrameUpdate
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8043E, 0x2
+	.hword 0x0000 @ alignment padding
 _08080440:
 	.word gRoomFxState
 
@@ -632,7 +632,7 @@ RoomFxRipcurlReef_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x804DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080804DC:
 	.word gRoomFxState
 _080804E0:
@@ -678,7 +678,7 @@ RoomFxRipcurlReef_Frame:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8053A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808053C:
 	.word gRoomFxState
 
@@ -754,7 +754,7 @@ _08080594:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x805C6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RoomFxRipcurlReef_VBlank
 RoomFxRipcurlReef_VBlank:
@@ -801,7 +801,7 @@ RoomFxUnderwater_DrawBubbles:
 	bl Bubbles_Draw
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8062A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808062C:
 	.word gRoomFxState
 
@@ -816,7 +816,7 @@ WaterWave_Init:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x80642, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WaterWave_UpdateAnyMask
 WaterWave_UpdateAnyMask:
@@ -1155,7 +1155,7 @@ WaterLineFx_Update:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x808C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080808C4:
 	.word gRoomFxState
 _080808C8:
@@ -1168,7 +1168,7 @@ WaterLineFx_GetOffset:
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bx lr
-	.incbin "baserom_e3.gba", 0x808D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080808D8:
 	.word gRoomFxState
 
@@ -1179,14 +1179,14 @@ WaterLineFx_GetSecondOffset:
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	bx lr
-	.incbin "baserom_e3.gba", 0x808E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080808E8:
 	.word gRoomFxState
 
 	thumb_func_start WaterLineFx_Nullsub
 WaterLineFx_Nullsub:
 	bx lr
-	.incbin "baserom_e3.gba", 0x808EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WaterLineFx_Draw
 WaterLineFx_Draw:
@@ -1238,7 +1238,7 @@ _08080948:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8094E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WaterLineFx_DrawBelow
 WaterLineFx_DrawBelow:
@@ -1605,7 +1605,7 @@ RoomFxWorldMap_AnimateTiles:
 	bl BgTileAnim_Advance
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x80C1A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start CameraLines_Reset
 CameraLines_Reset:
@@ -1653,7 +1653,7 @@ CameraLines_Count:
 	adds r0, r0, r1
 	str r0, [r2]
 	bx lr
-	.incbin "baserom_e3.gba", 0x80C6E, 0x2
+	.hword 0x0000 @ alignment padding
 _08080C70:
 	.word gCameraLineCountPass
 _08080C74:
@@ -1688,7 +1688,7 @@ _08080CA8:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x80CAE, 0x2
+	.hword 0x0000 @ alignment padding
 _08080CB0:
 	.word gCameraLineCountPass
 _08080CB4:
@@ -1774,7 +1774,7 @@ _08080D16:
 	bne _08080D64
 	str r0, [r4, #0x10]
 	b _08080D78
-	.incbin "baserom_e3.gba", 0x80D52, 0x2
+	.hword 0x0000 @ alignment padding
 _08080D54:
 	.word gCameraLines
 _08080D58:
@@ -1822,7 +1822,7 @@ _08080D9E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x80DAE, 0x2
+	.hword 0x0000 @ alignment padding
 _08080DB0:
 	.word gObjectTypeSizes
 
@@ -1932,7 +1932,7 @@ CameraLines_Free:
 _08080E7E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x80E82, 0x2
+	.hword 0x0000 @ alignment padding
 _08080E84:
 	.word gCameraLineSegments
 _08080E88:
@@ -2420,7 +2420,7 @@ _0808122E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8123E, 0x2
+	.hword 0x0000 @ alignment padding
 _08081240:
 	.word gObjectTypeSizes
 
@@ -2542,7 +2542,7 @@ WallList_Free:
 _08081322:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x81326, 0x2
+	.hword 0x0000 @ alignment padding
 _08081328:
 	.word gMapSurfaceEdges
 _0808132C:
@@ -3012,7 +3012,7 @@ _080816A4:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x816AA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Terrain_DirMatchesMask
 Terrain_DirMatchesMask:
@@ -3034,7 +3034,7 @@ _080816C8:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x816CE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start TerrainList_Reset
 TerrainList_Reset:
@@ -3154,7 +3154,7 @@ _080817A4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x817AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080817AC:
 	.word gTerrainPolygonCountPass
 _080817B0:
@@ -3286,7 +3286,7 @@ _0808187C:
 	orrs r1, r0
 	strh r1, [r4, #0x1c]
 	b _080818DC
-	.incbin "baserom_e3.gba", 0x818B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080818B4:
 	.word gTerrainPolygons
 _080818B8:
@@ -3441,7 +3441,7 @@ TerrainList_Free:
 _080819D6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x819DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080819DC:
 	.word gTerrainSegments
 _080819E0:
@@ -3476,7 +3476,7 @@ _080819FE:
 	beq _08081A28
 	movs r0, #1
 	b _08081A36
-	.incbin "baserom_e3.gba", 0x81A1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08081A1C:
 	.word gTerrainPolygons
 _08081A20:
@@ -3661,7 +3661,7 @@ _08081B58:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x81B66, 0x2
+	.hword 0x0000 @ alignment padding
 _08081B68:
 	.word gObjectListGroups
 
@@ -3753,7 +3753,7 @@ ObjGroup4_Alloc:
 _08081C06:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x81C0A, 0x2
+	.hword 0x0000 @ alignment padding
 _08081C0C:
 	.word gObjGroup4Count
 _08081C10:
@@ -3997,7 +3997,7 @@ ObjGroup4_Free:
 _08081DDE:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x81DE2, 0x2
+	.hword 0x0000 @ alignment padding
 _08081DE4:
 	.word gObjGroup4Segments
 _08081DE8:
@@ -4045,7 +4045,7 @@ ZoneList_Count:
 	adds r0, r0, r1
 	str r0, [r2]
 	bx lr
-	.incbin "baserom_e3.gba", 0x81E36, 0x2
+	.hword 0x0000 @ alignment padding
 _08081E38:
 	.word gZoneCountPass
 _08081E3C:
@@ -4186,7 +4186,7 @@ _08081F06:
 	bne _08081F54
 	str r0, [r4, #0x10]
 	b _08081F6A
-	.incbin "baserom_e3.gba", 0x81F42, 0x2
+	.hword 0x0000 @ alignment padding
 _08081F44:
 	.word gZones
 _08081F48:
@@ -4242,7 +4242,7 @@ ZoneList_Free:
 _08081FA6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x81FAA, 0x2
+	.hword 0x0000 @ alignment padding
 _08081FAC:
 	.word gZoneEdges
 
@@ -4308,7 +4308,7 @@ _08082008:
 _0808200A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8200E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Zones_GetGridPhase
 Zones_GetGridPhase:
@@ -4440,7 +4440,7 @@ _080820FA:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8210A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808210C:
 	.word gZoneCount
 _08082110:
@@ -4542,7 +4542,7 @@ Zones_HasTypeAt:
 	bne _080821C8
 	movs r0, #0
 	b _080821CA
-	.incbin "baserom_e3.gba", 0x821BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080821C0:
 	.word gZones
 _080821C4:
@@ -4554,7 +4554,7 @@ _080821CA:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x821D2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RoomFxPotHole_Init
 RoomFxPotHole_Init:
@@ -4756,7 +4756,7 @@ RoomFxPotHole_InitBg2Cnt:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8237A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808237C:
 	.word gRoomFxPotHole
 _08082380:
@@ -5008,7 +5008,7 @@ _0808256C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x82572, 0x2
+	.hword 0x0000 @ alignment padding
 _08082574:
 	.word gBackground
 
@@ -5019,7 +5019,7 @@ RoomFxFloodlitFish_SetLightPos:
 	str r0, [r2]
 	str r1, [r2, #4]
 	bx lr
-	.incbin "baserom_e3.gba", 0x82582, 0x2
+	.hword 0x0000 @ alignment padding
 _08082584:
 	.word gRoomFxFloodlitFish
 
@@ -5105,7 +5105,7 @@ _080825FC:
 	adds r1, r1, r2
 	bl Camera_SetTarget
 	b _08082668
-	.incbin "baserom_e3.gba", 0x82622, 0x2
+	.hword 0x0000 @ alignment padding
 _08082624:
 	.word gPlayerActor
 _08082628:
@@ -5156,7 +5156,7 @@ _08082688:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8268E, 0x2
+	.hword 0x0000 @ alignment padding
 _08082690:
 	.word gPlayerActor
 _08082694:
@@ -5189,7 +5189,7 @@ _080826BC:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x826C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080826C4:
 	.word gRoomFxKongFused
 
@@ -5200,7 +5200,7 @@ RoomFxKongFused_Stop:
 	movs r0, #2
 	str r0, [r1]
 	bx lr
-	.incbin "baserom_e3.gba", 0x826D2, 0x2
+	.hword 0x0000 @ alignment padding
 _080826D4:
 	.word gRoomFxKongFused
 
@@ -5211,7 +5211,7 @@ KongFusedScrollStop_Init:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x826E2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KongFusedScrollStop_Update
 KongFusedScrollStop_Update:
@@ -5234,7 +5234,7 @@ _08082702:
 	thumb_func_start KongFusedScrollStop_Destroy
 KongFusedScrollStop_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8270A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RoomFx_Init
 RoomFx_Init:
@@ -5558,7 +5558,7 @@ _08082B4E:
 	ldr r1, _08082B7C @ =0x0807EFE9
 	bl FrameHooks_Set
 	b RoomFx_Init_L587A
-	.incbin "baserom_e3.gba", 0x82B66, 0x2
+	.hword 0x0000 @ alignment padding
 _08082B68:
 	.word 0x0400000C
 _08082B6C:
@@ -5651,7 +5651,7 @@ _08082C24:
 	bl FrameHooks_Set
 	bl RoomFxFloodlitFish_Init
 	b RoomFx_Init_L587A
-	.incbin "baserom_e3.gba", 0x82C3E, 0x2
+	.hword 0x0000 @ alignment padding
 _08082C40:
 	.word RoomFxUnderwater_VBlank+1
 _08082C44:
@@ -5699,7 +5699,7 @@ _08082C74:
 	bl FlushHook_Set
 	ldr r0, _08082CB8 @ =0x08080A75
 	b _08082E6A
-	.incbin "baserom_e3.gba", 0x82CAE, 0x2
+	.hword 0x0000 @ alignment padding
 _08082CB0:
 	.word 0x0400001E
 _08082CB4:
@@ -5730,7 +5730,7 @@ _08082CBC:
 	bl FlushHook_Set
 	ldr r0, _08082D08 @ =0x080837D5
 	b _08082E6A
-	.incbin "baserom_e3.gba", 0x82CF2, 0x2
+	.hword 0x0000 @ alignment padding
 _08082CF4:
 	.word 0x04000050
 _08082CF8:
@@ -5750,7 +5750,7 @@ _08082D12:
 	bl RoomFxDingyDrainpipe_Init
 	ldr r0, _08082D1C @ =0x08082481
 	b _08082E26
-	.incbin "baserom_e3.gba", 0x82D1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08082D1C:
 	.word RoomFxDingyDrainpipe_Frame+1
 _08082D20:
@@ -5814,7 +5814,7 @@ _08082D86:
 	movs r1, #0xc
 	bl Blend_SetSecondTarget
 	b RoomFx_Init_L587A
-	.incbin "baserom_e3.gba", 0x82DA2, 0x2
+	.hword 0x0000 @ alignment padding
 _08082DA4:
 	.word RoomFxWorldMap_Frame+1
 _08082DA8:
@@ -5881,7 +5881,7 @@ _08082E2E:
 	movs r0, #0
 	bl FlushHook_Set
 	b RoomFx_Init_L587A
-	.incbin "baserom_e3.gba", 0x82E36, 0x2
+	.hword 0x0000 @ alignment padding
 _08082E38:
 	.word RoomFxLowG_Frame+1
 _08082E3C:
@@ -5907,7 +5907,7 @@ _08082E6A:
 	movs r1, #0
 	bl FrameHooks_Set
 	b RoomFx_Init_L587A
-	.incbin "baserom_e3.gba", 0x82E72, 0x2
+	.hword 0x0000 @ alignment padding
 _08082E74:
 	.word RoomFx_HdmaVBlank+1
 _08082E78:
@@ -5928,7 +5928,7 @@ _08082E96:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x82E9E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RoomFx_Update
 RoomFx_Update:
@@ -6171,7 +6171,7 @@ RoomFx_HdmaVBlank:
 	bl HDma_FrameUpdate
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83152, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Room_PlayMusic
 Room_PlayMusic:
@@ -6330,7 +6330,7 @@ _080832AC:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x832B6, 0x2
+	.hword 0x0000 @ alignment padding
 _080832B8:
 	.word gRoomFxLightning
 _080832BC:
@@ -6533,7 +6533,7 @@ Lightning_IsPlayerInSafeZone:
 	movs r0, #0xbd
 	bl FindActorByClass
 	b _08083494
-	.incbin "baserom_e3.gba", 0x8345A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808345C:
 	.word gActorList
 _08083460:
@@ -6556,7 +6556,7 @@ _08083460:
 	ble _0808348C
 	movs r0, #1
 	b _0808349C
-	.incbin "baserom_e3.gba", 0x83486, 0x2
+	.hword 0x0000 @ alignment padding
 _08083488:
 	.word gPlayerActor
 _0808348C:
@@ -6572,7 +6572,7 @@ _0808349C:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x834A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RoomFxLightning_RandomDelay
 RoomFxLightning_RandomDelay:
@@ -6646,7 +6646,7 @@ _08083510:
 	bl BgPalettes_SetBrightness
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83526, 0x2
+	.hword 0x0000 @ alignment padding
 _08083528:
 	.word 0x03000764
 _0808352C:
@@ -6675,7 +6675,7 @@ _08083542:
 	bl BgPalettes_SetBrightness
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8355A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808355C:
 	.word 0x03000764
 _08083560:
@@ -6704,7 +6704,7 @@ _08083576:
 	bl BgPalettes_SetBrightness
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8358E, 0x2
+	.hword 0x0000 @ alignment padding
 _08083590:
 	.word 0x03000764
 _08083594:
@@ -6733,7 +6733,7 @@ _080835AA:
 	bl BgPalettes_SetBrightness
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x835C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080835C4:
 	.word 0x03000764
 _080835C8:
@@ -6779,7 +6779,7 @@ RoomFxLightning_AimAhead:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8361A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808361C:
 	.word gBackground
 _08083620:
@@ -6829,7 +6829,7 @@ _08083672:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8367A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808367C:
 	.word gTerrain
 
@@ -6842,7 +6842,7 @@ RoomFxLightning_SetBlend:
 	orrs r1, r0
 	str r1, [r2, #0x54]
 	bx lr
-	.incbin "baserom_e3.gba", 0x8368E, 0x2
+	.hword 0x0000 @ alignment padding
 _08083690:
 	.word gRoomFxLightning
 
@@ -6881,7 +6881,7 @@ LightningStrike_Spawn:
 	bl Actor_Spawn
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x836CE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start LightningStrike_Init
 LightningStrike_Init:
@@ -6979,7 +6979,7 @@ _08083780:
 	thumb_func_start LightningStrike_Destroy
 LightningStrike_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8378E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start LightningSafeZone_Init
 LightningSafeZone_Init:
@@ -6988,17 +6988,17 @@ LightningSafeZone_Init:
 	orrs r1, r2
 	str r1, [r0, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x8379A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start LightningSafeZone_Update
 LightningSafeZone_Update:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8379E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start LightningSafeZone_Destroy
 LightningSafeZone_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x837A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RoomFxMurkyMill_Init
 RoomFxMurkyMill_Init:
@@ -7071,7 +7071,7 @@ RoomFxMurkyMill_SetAnchor:
 	str r0, [r2, #0x14]
 	str r1, [r2, #0x18]
 	bx lr
-	.incbin "baserom_e3.gba", 0x83826, 0x2
+	.hword 0x0000 @ alignment padding
 _08083828:
 	.word gRoomFxMurkyMill
 
@@ -7157,14 +7157,14 @@ RoomFxLowG_Frame:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x838E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080838E4:
 	.word gRoomFxLowG
 
 	thumb_func_start RoomFxLowG_Nullsub
 RoomFxLowG_Nullsub:
 	bx lr
-	.incbin "baserom_e3.gba", 0x838EA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RoomFxLowG_DrawBg3
 RoomFxLowG_DrawBg3:
@@ -7289,7 +7289,7 @@ RoomFxRipsawRage_Update:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x839DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080839DC:
 	.word gActorList
 _080839E0:
@@ -7304,7 +7304,7 @@ RoomFxRipsawRage_UpdateCamera:
 	bl Camera_Update
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x839F6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RiversideRace_Init
 RiversideRace_Init:
@@ -7493,7 +7493,7 @@ _08083B48:
 	adds r0, #0x98
 	ldr r0, [r0]
 	b _08083ADC
-	.incbin "baserom_e3.gba", 0x83B7A, 0x2
+	.hword 0x0000 @ alignment padding
 _08083B7C:
 	.word 0x030010BC
 _08083B80:
@@ -7535,7 +7535,7 @@ _08083BB6:
 _08083BCE:
 	str r0, [r4]
 	b _08083C6E
-	.incbin "baserom_e3.gba", 0x83BD2, 0x2
+	.hword 0x0000 @ alignment padding
 _08083BD4:
 	.word 0x030010BC
 _08083BD8:
@@ -7585,7 +7585,7 @@ _08083C28:
 	adds r0, r4, #0
 	bl RiversideRace_DrawRecord
 	b _08083C6E
-	.incbin "baserom_e3.gba", 0x83C36, 0x2
+	.hword 0x0000 @ alignment padding
 _08083C38:
 	.word 0x00001194
 _08083C3C:
@@ -7617,7 +7617,7 @@ _08083C6E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83C76, 0x2
+	.hword 0x0000 @ alignment padding
 _08083C78:
 	.word gGameState
 _08083C7C:
@@ -7634,7 +7634,7 @@ RiversideRace_Draw:
 	cmp r0, #1
 	bhs _08083CA4
 	b _08083C9C
-	.incbin "baserom_e3.gba", 0x83C92, 0x2
+	.hword 0x0000 @ alignment padding
 _08083C94:
 	.word gRiversideRaceHud
 _08083C98:
@@ -7653,7 +7653,7 @@ _08083CB0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83CB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RiversideRace_TickTimer
 RiversideRace_TickTimer:
@@ -7671,7 +7671,7 @@ RiversideRace_TickTimer:
 _08083CCE:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83CD2, 0x2
+	.hword 0x0000 @ alignment padding
 _08083CD4:
 	.word gGameState
 _08083CD8:
@@ -7759,7 +7759,7 @@ RiversideRace_HasBeatenBrash:
 	ble _08083D7C
 	movs r0, #0
 	b _08083D7E
-	.incbin "baserom_e3.gba", 0x83D72, 0x2
+	.hword 0x0000 @ alignment padding
 _08083D74:
 	.word gGameState
 _08083D78:
@@ -7769,7 +7769,7 @@ _08083D7C:
 _08083D7E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x83D82, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RiversideRace_SplitTime
 RiversideRace_SplitTime:
@@ -7781,7 +7781,7 @@ RiversideRace_SplitTime:
 	beq _08083D9C
 	movs r0, #1
 	b _08083D9E
-	.incbin "baserom_e3.gba", 0x83D96, 0x2
+	.hword 0x0000 @ alignment padding
 _08083D98:
 	.word gRiversideRaceHud
 _08083D9C:
@@ -7797,7 +7797,7 @@ _08083D9E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83DB2, 0x2
+	.hword 0x0000 @ alignment padding
 _08083DB4:
 	.word gGameState
 
@@ -7819,7 +7819,7 @@ RiversideRace_Finish:
 	bge _08083DFC
 	movs r0, #6
 	b _08083DFE
-	.incbin "baserom_e3.gba", 0x83DDA, 0x2
+	.hword 0x0000 @ alignment padding
 _08083DDC:
 	.word gRiversideRaceHud
 _08083DE0:
@@ -7844,7 +7844,7 @@ _08083DFE:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83E06, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start SneekWheelGate_UnlockTrapdoors
 SneekWheelGate_UnlockTrapdoors:
@@ -7853,7 +7853,7 @@ SneekWheelGate_UnlockTrapdoors:
 	bl Banana348_SetAllBoxShape
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83E16, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RoomFxSunkenSpruce_Init
 RoomFxSunkenSpruce_Init:
@@ -7907,7 +7907,7 @@ RoomFxSunkenSpruce_Init:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83E92, 0x2
+	.hword 0x0000 @ alignment padding
 _08083E94:
 	.word gRoomFxSunkenSpruce
 _08083E98:
@@ -7994,7 +7994,7 @@ _08083F38:
 _08083F3E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83F42, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start RoomFxSunkenSpruce_Bg3Top
 RoomFxSunkenSpruce_Bg3Top:
@@ -8086,7 +8086,7 @@ _08083FD0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x83FE2, 0x2
+	.hword 0x0000 @ alignment padding
 _08083FE4:
 	.word 0x0400001E
 
@@ -8118,12 +8118,12 @@ _0808400C:
 	thumb_func_start MapRockPile_Update
 MapRockPile_Update:
 	bx lr
-	.incbin "baserom_e3.gba", 0x84012, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapRockPile_Destroy
 MapRockPile_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x84016, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapBoat_Spawn
 MapBoat_Spawn:
@@ -8150,7 +8150,7 @@ MapBoat_Spawn:
 	ldr r1, [r1]
 	bl Craft_SetHeading
 	b _08084072
-	.incbin "baserom_e3.gba", 0x8404A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808404C:
 	.word gGameState
 _08084050:
@@ -8173,7 +8173,7 @@ _08084072:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8407A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808407C:
 	.word gGameState
 
@@ -8273,7 +8273,7 @@ MapBoat_Init:
 	movs r2, #0xad
 	bl AnimChannel_InitAppend
 	b _08084164
-	.incbin "baserom_e3.gba", 0x84142, 0x2
+	.hword 0x0000 @ alignment padding
 _08084144:
 	.word gGameState
 _08084148:
@@ -8417,7 +8417,7 @@ _08084268:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8426E, 0x2
+	.hword 0x0000 @ alignment padding
 _08084270:
 	.word 0x002000FF
 _08084274:
@@ -8496,7 +8496,7 @@ MapBoat_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8430E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapBoat_UpdateEngineSfx
 MapBoat_UpdateEngineSfx:
@@ -8598,7 +8598,7 @@ _080843C8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x843CE, 0x2
+	.hword 0x0000 @ alignment padding
 _080843D0:
 	.word 0xFFFFFF00
 
@@ -8618,7 +8618,7 @@ MapBoat_UpdateSprites:
 	ldr r1, [r1]
 	bl AnimChannel_SetFrameFromAngle
 	b _080844F2
-	.incbin "baserom_e3.gba", 0x843F2, 0x2
+	.hword 0x0000 @ alignment padding
 _080843F4:
 	.word gGameState
 _080843F8:
@@ -8788,7 +8788,7 @@ MapBoat_StartDriving:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84542, 0x2
+	.hword 0x0000 @ alignment padding
 _08084544:
 	.word MapBoat_StateDrive+1
 
@@ -8800,7 +8800,7 @@ MapBoat_ReturnToDock:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84556, 0x2
+	.hword 0x0000 @ alignment padding
 _08084558:
 	.word MapBoat_StateReturnToDock+1
 
@@ -8831,12 +8831,44 @@ _08084584:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8458A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808458C:
 	.word gMapSurfaces
 _08084590:
 	.word gMapSurfaceCount
-	.incbin "baserom_e3.gba", 0x84594, 0x38
+
+	thumb_func_start MapBoat_DisableWalls
+MapBoat_DisableWalls:
+	push {r4, r5, r6, lr}
+	ldr r0, _080845C4 @ =gMapSurfaces
+	ldr r4, [r0]
+	movs r5, #0
+	ldr r1, _080845C8 @ =gMapSurfaceCount
+	ldr r0, [r1]
+	cmp r5, r0
+	bge _080845BC
+	adds r6, r1, #0
+_080845A6:
+	ldr r0, [r4, #0xc]
+	cmp r0, #0x14
+	bne _080845B2
+	adds r0, r4, #0
+	bl MapSurface_Disable
+_080845B2:
+	adds r4, #0x38
+	adds r5, #1
+	ldr r0, [r6]
+	cmp r5, r0
+	blt _080845A6
+_080845BC:
+	pop {r4, r5, r6}
+	pop {r0}
+	bx r0
+	.hword 0x0000 @ alignment padding
+_080845C4:
+	.word gMapSurfaces
+_080845C8:
+	.word gMapSurfaceCount
 
 	thumb_func_start MapBoat_StateParked
 MapBoat_StateParked:
@@ -8864,7 +8896,7 @@ MapBoat_StateParked:
 _080845F6:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x845FA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapBoat_StateWaitPartner
 MapBoat_StateWaitPartner:
@@ -8894,7 +8926,7 @@ MapBoat_StateWaitPartner:
 _0808462A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8462E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapBoat_StateDrive
 MapBoat_StateDrive:
@@ -9068,7 +9100,7 @@ _08084770:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84776, 0x2
+	.hword 0x0000 @ alignment padding
 _08084778:
 	.word gGameState
 _0808477C:
@@ -9152,7 +9184,7 @@ _080847FE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84822, 0x2
+	.hword 0x0000 @ alignment padding
 _08084824:
 	.word MapCableCar_StateMove+1
 
@@ -9162,12 +9194,12 @@ MapCableCar_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84832, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCableCar_Destroy
 MapCableCar_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x84836, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCableCar_StepPath
 MapCableCar_StepPath:
@@ -9207,7 +9239,7 @@ _08084878:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8487E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCableCar_FaceNextNode
 MapCableCar_FaceNextNode:
@@ -9233,7 +9265,7 @@ _080848A4:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x848AA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCableCar_StateWaitUnlock
 MapCableCar_StateWaitUnlock:
@@ -9288,7 +9320,7 @@ _080848E8:
 _0808490E:
 	ldr r0, _08084914 @ =0x08084941
 	b _08084932
-	.incbin "baserom_e3.gba", 0x84912, 0x2
+	.hword 0x0000 @ alignment padding
 _08084914:
 	.word MapCableCar_StateStop+1
 _08084918:
@@ -9312,7 +9344,7 @@ _08084934:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8493A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808493C:
 	.word MapCableCar_StateSwing2+1
 
@@ -9388,7 +9420,7 @@ _080849C0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x849C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080849C8:
 	.word MapCableCar_StateMove+1
 
@@ -9424,7 +9456,7 @@ _08084A00:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84A06, 0x2
+	.hword 0x0000 @ alignment padding
 _08084A08:
 	.word MapCableCar_StateMove+1
 
@@ -9452,7 +9484,7 @@ _08084A34:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84A3A, 0x2
+	.hword 0x0000 @ alignment padding
 _08084A3C:
 	.word MapCircleSecret_StateWait+1
 
@@ -9462,12 +9494,12 @@ MapCircleSecret_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84A4A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCircleSecret_Destroy
 MapCircleSecret_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x84A4E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCircleSecret_StateWait
 MapCircleSecret_StateWait:
@@ -9482,7 +9514,7 @@ _08084A60:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84A66, 0x2
+	.hword 0x0000 @ alignment padding
 _08084A68:
 	.word MapCircleSecret_StateTrack+1
 
@@ -9618,7 +9650,7 @@ _08084B66:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84B76, 0x2
+	.hword 0x0000 @ alignment padding
 _08084B78:
 	.word 0x00000707
 _08084B7C:
@@ -9731,10 +9763,10 @@ _08084C34:
 _08084C36:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x84C3A, 0x2
+	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Decor365_Init
-Decor365_Init:
+	thumb_func_start MapCloud_Init
+MapCloud_Init:
 	ldr r2, [r0, #0x1c]
 	ldr r1, _08084C54 @ =gSpriteDefaultOrder
 	ldr r1, [r1]
@@ -9750,20 +9782,20 @@ Decor365_Init:
 _08084C54:
 	.word gSpriteDefaultOrder
 
-	thumb_func_start Decor365_Update
-Decor365_Update:
+	thumb_func_start MapCloud_Update
+MapCloud_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84C66, 0x2
+	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Decor365_Destroy
-Decor365_Destroy:
+	thumb_func_start MapCloud_Destroy
+MapCloud_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x84C6A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapEvent_Init
 WorldMapEvent_Init:
@@ -9823,7 +9855,7 @@ _08084CE4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84CEA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapEvent_Update
 WorldMapEvent_Update:
@@ -9902,7 +9934,7 @@ WorldMapEvent_StartCannon:
 	bl Camera_Init
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84D8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapEvent_UpdateCannon
 WorldMapEvent_UpdateCannon:
@@ -9964,7 +9996,7 @@ WorldMapEvent_StartUncover:
 	bl Camera_Init
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84E0A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapEvent_UpdateUncover
 WorldMapEvent_UpdateUncover:
@@ -10052,7 +10084,7 @@ WorldMapEvent_UpdateLog:
 _08084EB2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84EB6, 0x2
+	.hword 0x0000 @ alignment padding
 _08084EB8:
 	.word gWorldMapEvent
 
@@ -10074,7 +10106,7 @@ WorldMapEvent_StartCableCar:
 	bl Camera_Init
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x84EDE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapEvent_UpdateCableCar
 WorldMapEvent_UpdateCableCar:
@@ -10144,7 +10176,7 @@ WorldMapEvent_UpdateFuse:
 	subs r0, #1
 	str r0, [r1, #0x10]
 	b _08084F7A
-	.incbin "baserom_e3.gba", 0x84F5E, 0x2
+	.hword 0x0000 @ alignment padding
 _08084F60:
 	.word gWorldMapEvent
 _08084F64:
@@ -10226,7 +10258,7 @@ WorldMapEvent_UpdateKnautilus:
 	cmp r4, #1
 	beq _08085030
 	b _08085056
-	.incbin "baserom_e3.gba", 0x84FFE, 0x2
+	.hword 0x0000 @ alignment padding
 _08085000:
 	.word gWorldMapEvent
 _08085004:
@@ -10336,7 +10368,7 @@ WorldMapEvent_EndKnautilus:
 	bl WorldMap_EnterRoom
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x850D6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapEvent_StartKRoolEscape
 WorldMapEvent_StartKRoolEscape:
@@ -10366,7 +10398,7 @@ WorldMapEvent_StartKRoolEscape:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85116, 0x2
+	.hword 0x0000 @ alignment padding
 _08085118:
 	.word gWorldMapEvent
 _0808511C:
@@ -10400,7 +10432,7 @@ WorldMapEvent_EndKRoolEscape:
 	bl GameMode_GoToRoom
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85152, 0x2
+	.hword 0x0000 @ alignment padding
 _08085154:
 	.word gNextGameMode
 
@@ -10543,7 +10575,7 @@ _0808523E:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8524A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapNode_Get
 WorldMapNode_Get:
@@ -10555,7 +10587,7 @@ WorldMapNode_Get:
 	bl WorldMapNode_Find
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8525E, 0x2
+	.hword 0x0000 @ alignment padding
 _08085260:
 	.word gGameState
 
@@ -10574,7 +10606,7 @@ WorldMapNode_GetByIndex:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x8527E, 0x2
+	.hword 0x0000 @ alignment padding
 _08085280:
 	.word gGameState
 _08085284:
@@ -10849,12 +10881,12 @@ _0808547C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85482, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCover_Destroy
 MapCover_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x85486, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCover_GetFlag
 MapCover_GetFlag:
@@ -10960,7 +10992,7 @@ _0808555C:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x85562, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCover_SetFlag
 MapCover_SetFlag:
@@ -10969,7 +11001,7 @@ MapCover_SetFlag:
 	bl SetGameFlag
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85572, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCover_IsCleared
 MapCover_IsCleared:
@@ -11028,7 +11060,7 @@ MapCover_SpawnPuff:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x855E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080855E4:
 	.word gSpriteDefaultOrder
 
@@ -11076,12 +11108,12 @@ KremwoodMapLog_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85636, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KremwoodMapLog_Destroy
 KremwoodMapLog_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8563A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KremwoodMapLog_StateHidden
 KremwoodMapLog_StateHidden:
@@ -11107,7 +11139,7 @@ _08085660:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85666, 0x2
+	.hword 0x0000 @ alignment padding
 _08085668:
 	.word KremwoodMapLog_StateMoveIn+1
 
@@ -11144,7 +11176,7 @@ _080856A4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x856AA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KremwoodMapLog_StateMoveIn
 KremwoodMapLog_StateMoveIn:
@@ -11187,7 +11219,7 @@ _080856F2:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x856FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080856FC:
 	.word KremwoodMapLog_StateInPlace+1
 
@@ -11201,7 +11233,7 @@ KremwoodMapLog_Find:
 	movs r0, #0x3f
 	bl FindActorByClass
 	b _0808571A
-	.incbin "baserom_e3.gba", 0x85712, 0x2
+	.hword 0x0000 @ alignment padding
 _08085714:
 	.word gActorList
 _08085718:
@@ -11209,7 +11241,7 @@ _08085718:
 _0808571A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8571E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KremwoodMapLog_IsInPlace
 KremwoodMapLog_IsInPlace:
@@ -11256,7 +11288,7 @@ _08085768:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8576E, 0x2
+	.hword 0x0000 @ alignment padding
 _08085770:
 	.word MapEightSecret_StateWait+1
 
@@ -11266,12 +11298,12 @@ MapEightSecret_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8577E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapEightSecret_Destroy
 MapEightSecret_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x85782, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapEightSecret_StateWait
 MapEightSecret_StateWait:
@@ -11286,7 +11318,7 @@ _08085794:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8579A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808579C:
 	.word MapEightSecret_StateTrack+1
 
@@ -11438,7 +11470,7 @@ _080858BE:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x858CE, 0x2
+	.hword 0x0000 @ alignment padding
 _080858D0:
 	.word 0x000004AF
 _080858D4:
@@ -11597,7 +11629,7 @@ _080859E0:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x859E6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapEightSecret_SetupLines
 MapEightSecret_SetupLines:
@@ -11701,7 +11733,7 @@ _08085AA6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85AB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapEightSecret_PushCrossing
 MapEightSecret_PushCrossing:
@@ -11788,7 +11820,7 @@ _08085B46:
 	thumb_func_start MapFish_Destroy
 MapFish_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x85B4E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapPartner_Init
 WorldMapPartner_Init:
@@ -11838,7 +11870,7 @@ _08085B6C:
 _08085BA8:
 	.word 0x00000135
 _08085BAC:
-	.word 0x08086091
+	.word WorldMapPartner_StateNone+1
 
 	thumb_func_start WorldMapPartner_Update
 WorldMapPartner_Update:
@@ -11867,12 +11899,12 @@ _08085BE4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85BEA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapPartner_Destroy
 WorldMapPartner_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x85BEE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapPartner_StartCannon
 WorldMapPartner_StartCannon:
@@ -11907,7 +11939,7 @@ WorldMapPartner_IsRoaming:
 _08085C26:
 	movs r0, #1
 	b _08085C3A
-	.incbin "baserom_e3.gba", 0x85C2A, 0x2
+	.hword 0x0000 @ alignment padding
 _08085C2C:
 	.word gActorList
 _08085C30:
@@ -11919,7 +11951,7 @@ _08085C38:
 _08085C3A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x85C3E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapPartner_IsInVehicle
 WorldMapPartner_IsInVehicle:
@@ -11943,7 +11975,7 @@ _08085C60:
 _08085C62:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x85C66, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapPartner_IsInCraft
 WorldMapPartner_IsInCraft:
@@ -11959,7 +11991,7 @@ WorldMapPartner_IsInCraft:
 	bhi _08085C88
 	movs r0, #1
 	b _08085C8A
-	.incbin "baserom_e3.gba", 0x85C82, 0x2
+	.hword 0x0000 @ alignment padding
 _08085C84:
 	.word gGameState
 _08085C88:
@@ -11967,7 +11999,31 @@ _08085C88:
 _08085C8A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x85C8E, 0x2A
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start WorldMapPartner_IsOnCableCar
+WorldMapPartner_IsOnCableCar:
+	push {lr}
+	ldr r0, _08085CA8 @ =gActorList
+	ldr r1, [r0]
+	movs r0, #0x39
+	bl FindActorByClass
+	ldr r1, [r0, #0x5c]
+	ldr r0, _08085CAC @ =0x080863ED
+	cmp r1, r0
+	beq _08085CB0
+	movs r0, #0
+	b _08085CB2
+_08085CA8:
+	.word gActorList
+_08085CAC:
+	.word WorldMapPartner_StateCableCar+1
+_08085CB0:
+	movs r0, #1
+_08085CB2:
+	pop {r1}
+	bx r1
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapPartner_IsInHopZone
 WorldMapPartner_IsInHopZone:
@@ -12080,7 +12136,7 @@ _08085D74:
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	b _08085E82
-	.incbin "baserom_e3.gba", 0x85D92, 0x2
+	.hword 0x0000 @ alignment padding
 _08085D94:
 	.word gSineTable
 _08085D98:
@@ -12099,7 +12155,7 @@ _08085D98:
 	movs r1, #0xe0
 	lsls r1, r1, #1
 	b _08085E82
-	.incbin "baserom_e3.gba", 0x85DB6, 0x2
+	.hword 0x0000 @ alignment padding
 _08085DB8:
 	.word gSineTable
 _08085DBC:
@@ -12118,7 +12174,7 @@ _08085DBC:
 	movs r1, #0
 	ldrsh r0, [r2, r1]
 	b _08085E88
-	.incbin "baserom_e3.gba", 0x85DDA, 0x2
+	.hword 0x0000 @ alignment padding
 _08085DDC:
 	.word gSineTable
 _08085DE0:
@@ -12137,7 +12193,7 @@ _08085DE0:
 	movs r1, #0x3c
 	ldrsh r0, [r2, r1]
 	b _08085E88
-	.incbin "baserom_e3.gba", 0x85DFE, 0x2
+	.hword 0x0000 @ alignment padding
 _08085E00:
 	.word gSineTable
 _08085E04:
@@ -12154,7 +12210,7 @@ _08085E04:
 	movs r1, #0
 	ldrsh r0, [r2, r1]
 	b _08085E88
-	.incbin "baserom_e3.gba", 0x85E1E, 0x2
+	.hword 0x0000 @ alignment padding
 _08085E20:
 	.word gSineTable
 _08085E24:
@@ -12173,7 +12229,7 @@ _08085E24:
 	movs r1, #0
 	ldrsh r0, [r2, r1]
 	b _08085E88
-	.incbin "baserom_e3.gba", 0x85E42, 0x2
+	.hword 0x0000 @ alignment padding
 _08085E44:
 	.word gSineTable
 _08085E48:
@@ -12222,7 +12278,7 @@ _08085E94:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85E9A, 0x2
+	.hword 0x0000 @ alignment padding
 _08085E9C:
 	.word gSineTable
 
@@ -12250,7 +12306,7 @@ _08085EC6:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x85ECE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapPartner_IsFarFromKong
 WorldMapPartner_IsFarFromKong:
@@ -12293,7 +12349,7 @@ WorldMapPartner_SetWait:
 _08085F16:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85F1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08085F1C:
 	.word gActorList
 _08085F20:
@@ -12319,7 +12375,7 @@ WorldMapPartner_BoardVehicle:
 	cmp r0, #1
 	beq _08085F5E
 	b _08085F74
-	.incbin "baserom_e3.gba", 0x85F4A, 0x2
+	.hword 0x0000 @ alignment padding
 _08085F4C:
 	.word gActorList
 _08085F50:
@@ -12348,7 +12404,7 @@ _08085F78:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85F7E, 0x2
+	.hword 0x0000 @ alignment padding
 _08085F80:
 	.word WorldMapPartner_StateInVehicle+1
 
@@ -12367,7 +12423,7 @@ WorldMapPartner_SetRoamIdle:
 _08085F9A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85F9E, 0x2
+	.hword 0x0000 @ alignment padding
 _08085FA0:
 	.word gActorList
 _08085FA4:
@@ -12396,7 +12452,7 @@ _08085FCC:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x85FD2, 0x2
+	.hword 0x0000 @ alignment padding
 _08085FD4:
 	.word gActorList
 _08085FD8:
@@ -12430,7 +12486,7 @@ _0808600C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86012, 0x2
+	.hword 0x0000 @ alignment padding
 _08086014:
 	.word gActorList
 _08086018:
@@ -12493,12 +12549,16 @@ WorldMapPartner_StateOnSwingHut:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86086, 0x2
+	.hword 0x0000 @ alignment padding
 _08086088:
 	.word 0xFFFFFA00
 _0808608C:
 	.word 0xFFFFFC00
-	.incbin "baserom_e3.gba", 0x86090, 0x4
+
+	thumb_func_start WorldMapPartner_StateNone
+WorldMapPartner_StateNone:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapPartner_StateFollow
 WorldMapPartner_StateFollow:
@@ -12565,7 +12625,7 @@ _0808610C:
 	beq _08086120
 	ldr r0, _0808611C @ =0x080861A5
 	b _08086196
-	.incbin "baserom_e3.gba", 0x8611A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808611C:
 	.word WorldMapPartner_StateWait+1
 _08086120:
@@ -12730,7 +12790,7 @@ _0808624E:
 _0808625E:
 	ldr r0, _08086264 @ =0x080861A5
 	b _08086276
-	.incbin "baserom_e3.gba", 0x86262, 0x2
+	.hword 0x0000 @ alignment padding
 _08086264:
 	.word WorldMapPartner_StateWait+1
 _08086268:
@@ -12873,7 +12933,7 @@ _0808636E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86376, 0x2
+	.hword 0x0000 @ alignment padding
 _08086378:
 	.word WorldMapPartner_StateFollow+1
 
@@ -12936,7 +12996,7 @@ _080863E0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x863E6, 0x2
+	.hword 0x0000 @ alignment padding
 _080863E8:
 	.word WorldMapPartner_StateWait+1
 
@@ -12963,12 +13023,12 @@ _08086410:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86416, 0x2
+	.hword 0x0000 @ alignment padding
 _08086418:
 	.word WorldMapPartner_StateWait+1
 
-	thumb_func_start Decor368_Init
-Decor368_Init:
+	thumb_func_start MapGlow_Init
+MapGlow_Init:
 	ldr r2, [r0, #0x1c]
 	ldr r1, _08086434 @ =gSpriteDefaultOrder
 	ldr r1, [r1]
@@ -12984,20 +13044,20 @@ Decor368_Init:
 _08086434:
 	.word gSpriteDefaultOrder
 
-	thumb_func_start Decor368_Update
-Decor368_Update:
+	thumb_func_start MapGlow_Update
+MapGlow_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86446, 0x2
+	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Decor368_Destroy
-Decor368_Destroy:
+	thumb_func_start MapGlow_Destroy
+MapGlow_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8644A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapGyrocopter_Spawn
 MapGyrocopter_Spawn:
@@ -13024,7 +13084,7 @@ MapGyrocopter_Spawn:
 	ldr r1, [r1]
 	bl Craft_SetHeading
 	b _080864A6
-	.incbin "baserom_e3.gba", 0x8647E, 0x2
+	.hword 0x0000 @ alignment padding
 _08086480:
 	.word gGameState
 _08086484:
@@ -13047,7 +13107,7 @@ _080864A6:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x864AE, 0x2
+	.hword 0x0000 @ alignment padding
 _080864B0:
 	.word gGameState
 
@@ -13150,7 +13210,7 @@ MapGyrocopter_Init:
 	movs r2, #0xad
 	bl AnimChannel_InitAppend
 	b _080865A4
-	.incbin "baserom_e3.gba", 0x8657E, 0x2
+	.hword 0x0000 @ alignment padding
 _08086580:
 	.word 0x00000215
 _08086584:
@@ -13354,7 +13414,7 @@ _08086710:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8671E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapGyrocopter_Destroy
 MapGyrocopter_Destroy:
@@ -13385,7 +13445,7 @@ MapGyrocopter_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8675E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapGyrocopter_UpdateEngineSfx
 MapGyrocopter_UpdateEngineSfx:
@@ -13417,7 +13477,7 @@ _0808677A:
 	bl Sfx_Release
 	str r6, [r4]
 	b _080867BA
-	.incbin "baserom_e3.gba", 0x86796, 0x2
+	.hword 0x0000 @ alignment padding
 _08086798:
 	.word MapGyrocopter_StateFly+1
 _0808679C:
@@ -13482,7 +13542,7 @@ _0808680C:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86812, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapGyrocopter_UpdateSprites
 MapGyrocopter_UpdateSprites:
@@ -13528,7 +13588,7 @@ MapGyrocopter_UpdateSprites:
 	ldr r1, [r5]
 	bl AnimChannel_SetFrameFromAngle
 	b _08086990
-	.incbin "baserom_e3.gba", 0x86872, 0x2
+	.hword 0x0000 @ alignment padding
 _08086874:
 	.word gGameState
 _08086878:
@@ -13668,7 +13728,7 @@ _08086990:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86996, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapGyrocopter_Find
 MapGyrocopter_Find:
@@ -13714,7 +13774,7 @@ MapGyrocopter_StartFlying:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x869E2, 0x2
+	.hword 0x0000 @ alignment padding
 _080869E4:
 	.word MapGyrocopter_StateTakeOff+1
 
@@ -13726,7 +13786,7 @@ MapGyrocopter_Park:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x869F6, 0x2
+	.hword 0x0000 @ alignment padding
 _080869F8:
 	.word MapGyrocopter_StateParked+1
 
@@ -13738,7 +13798,7 @@ MapGyrocopter_LandAndEnter:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86A0A, 0x2
+	.hword 0x0000 @ alignment padding
 _08086A0C:
 	.word MapGyrocopter_StateLandAndEnter+1
 
@@ -13768,7 +13828,7 @@ MapGyrocopter_StateParked:
 _08086A3A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86A3E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapGyrocopter_StateWaitPartner
 MapGyrocopter_StateWaitPartner:
@@ -13798,7 +13858,7 @@ MapGyrocopter_StateWaitPartner:
 _08086A6E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86A72, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapGyrocopter_StateTakeOff
 MapGyrocopter_StateTakeOff:
@@ -13841,7 +13901,7 @@ _08086AA8:
 _08086ABA:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86ABE, 0x2
+	.hword 0x0000 @ alignment padding
 _08086AC0:
 	.word gGameState
 _08086AC4:
@@ -13866,7 +13926,7 @@ MapGyrocopter_StateFly:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86AEE, 0x2
+	.hword 0x0000 @ alignment padding
 _08086AF0:
 	.word gKeysNew
 _08086AF4:
@@ -13894,7 +13954,7 @@ MapGyrocopter_StateLandAndEnter:
 _08086B1E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86B22, 0x2
+	.hword 0x0000 @ alignment padding
 _08086B24:
 	.word gGameState
 
@@ -13923,7 +13983,7 @@ MapHovercraft_Spawn:
 	ldr r1, [r1]
 	bl Craft_SetHeading
 	b _08086B82
-	.incbin "baserom_e3.gba", 0x86B5A, 0x2
+	.hword 0x0000 @ alignment padding
 _08086B5C:
 	.word gGameState
 _08086B60:
@@ -13946,7 +14006,7 @@ _08086B82:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x86B8A, 0x2
+	.hword 0x0000 @ alignment padding
 _08086B8C:
 	.word gGameState
 
@@ -14195,7 +14255,7 @@ _08086D84:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86D8A, 0x2
+	.hword 0x0000 @ alignment padding
 _08086D8C:
 	.word 0x002000FF
 _08086D90:
@@ -14293,7 +14353,7 @@ MapHovercraft_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86E52, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapHovercraft_UpdateEngineSfx
 MapHovercraft_UpdateEngineSfx:
@@ -14391,7 +14451,7 @@ _08086F04:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x86F0A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapHovercraft_UpdateSprites
 MapHovercraft_UpdateSprites:
@@ -14409,7 +14469,7 @@ MapHovercraft_UpdateSprites:
 	ldr r1, [r1]
 	bl AnimChannel_SetFrameFromAngle
 	b _0808702A
-	.incbin "baserom_e3.gba", 0x86F2A, 0x2
+	.hword 0x0000 @ alignment padding
 _08086F2C:
 	.word gGameState
 _08086F30:
@@ -14579,7 +14639,7 @@ MapHovercraft_StartDriving:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8707A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808707C:
 	.word MapHovercraft_StateDrive+1
 
@@ -14591,7 +14651,7 @@ MapHovercraft_ReturnToDock:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8708E, 0x2
+	.hword 0x0000 @ alignment padding
 _08087090:
 	.word MapHovercraft_StateReturnToDock+1
 
@@ -14622,7 +14682,7 @@ _080870BC:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x870C2, 0x2
+	.hword 0x0000 @ alignment padding
 _080870C4:
 	.word gMapSurfaces
 _080870C8:
@@ -14655,7 +14715,7 @@ _080870F4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x870FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080870FC:
 	.word gMapSurfaces
 _08087100:
@@ -14687,7 +14747,7 @@ MapHovercraft_StateParked:
 _0808712E:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87132, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapHovercraft_StateWaitPartner
 MapHovercraft_StateWaitPartner:
@@ -14717,7 +14777,7 @@ MapHovercraft_StateWaitPartner:
 _08087162:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87166, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapHovercraft_StateDrive
 MapHovercraft_StateDrive:
@@ -14891,7 +14951,7 @@ _080872A8:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x872AE, 0x2
+	.hword 0x0000 @ alignment padding
 _080872B0:
 	.word gGameState
 _080872B4:
@@ -14922,7 +14982,7 @@ MapTurboSki_Spawn:
 	ldr r1, [r1]
 	bl Craft_SetHeading
 	b _08087312
-	.incbin "baserom_e3.gba", 0x872EA, 0x2
+	.hword 0x0000 @ alignment padding
 _080872EC:
 	.word gGameState
 _080872F0:
@@ -14945,7 +15005,7 @@ _08087312:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8731A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808731C:
 	.word gGameState
 
@@ -15041,7 +15101,7 @@ MapTurboSki_Init:
 	movs r2, #0xad
 	bl AnimChannel_InitAppend
 	b _080873FC
-	.incbin "baserom_e3.gba", 0x873DA, 0x2
+	.hword 0x0000 @ alignment padding
 _080873DC:
 	.word gGameState
 _080873E0:
@@ -15182,7 +15242,7 @@ _080874F8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x874FE, 0x2
+	.hword 0x0000 @ alignment padding
 _08087500:
 	.word 0x002000FF
 _08087504:
@@ -15264,7 +15324,7 @@ _0808758A:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8759E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapTurboSki_Destroy
 MapTurboSki_Destroy:
@@ -15290,7 +15350,7 @@ MapTurboSki_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x875D2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapTurboSki_UpdateEngineSfx
 MapTurboSki_UpdateEngineSfx:
@@ -15410,7 +15470,7 @@ MapTurboSki_UpdateSprites:
 	ldr r1, [r1]
 	bl AnimChannel_SetFrameFromAngle
 	b _080877B2
-	.incbin "baserom_e3.gba", 0x876B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080876B4:
 	.word gGameState
 _080876B8:
@@ -15580,7 +15640,7 @@ MapTurboSki_StartDriving:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87802, 0x2
+	.hword 0x0000 @ alignment padding
 _08087804:
 	.word MapTurboSki_StateDrive+1
 
@@ -15592,7 +15652,7 @@ MapTurboSki_ReturnToDock:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87816, 0x2
+	.hword 0x0000 @ alignment padding
 _08087818:
 	.word MapTurboSki_StateReturnToDock+1
 
@@ -15622,7 +15682,7 @@ MapTurboSki_StateParked:
 _08087846:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8784A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapTurboSki_StateWaitPartner
 MapTurboSki_StateWaitPartner:
@@ -15652,7 +15712,7 @@ MapTurboSki_StateWaitPartner:
 _0808787A:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8787E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapTurboSki_StateDrive
 MapTurboSki_StateDrive:
@@ -15826,7 +15886,7 @@ _080879C0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x879C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080879C8:
 	.word gGameState
 _080879CC:
@@ -15855,7 +15915,7 @@ _080879F8:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x879FE, 0x2
+	.hword 0x0000 @ alignment padding
 _08087A00:
 	.word gSpriteDefaultOrder
 
@@ -15893,12 +15953,12 @@ _08087A44:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87A4A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start KaosKoreSecretLid_Destroy
 KaosKoreSecretLid_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x87A4E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapSwingHut_Init
 MapSwingHut_Init:
@@ -15921,12 +15981,12 @@ MapSwingHut_Update:
 	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87A72, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapSwingHut_Destroy
 MapSwingHut_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x87A76, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapSwingHut_GetFrame
 MapSwingHut_GetFrame:
@@ -15969,12 +16029,12 @@ MapCannon_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87ABE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCannon_Destroy
 MapCannon_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x87AC2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCannon_Find
 MapCannon_Find:
@@ -15998,14 +16058,14 @@ MapCannon_StartFiring:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87AEA, 0x2
+	.hword 0x0000 @ alignment padding
 _08087AEC:
 	.word MapCannon_StateDelay+1
 
 	thumb_func_start MapCannon_StateIdle
 MapCannon_StateIdle:
 	bx lr
-	.incbin "baserom_e3.gba", 0x87AF2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapCannon_StateDelay
 MapCannon_StateDelay:
@@ -16061,7 +16121,7 @@ _08087B48:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87B4E, 0x2
+	.hword 0x0000 @ alignment padding
 _08087B50:
 	.word 0x0872D608
 _08087B54:
@@ -16219,7 +16279,7 @@ PauseScreen_Init:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87CA2, 0x2
+	.hword 0x0000 @ alignment padding
 _08087CA4:
 	.word 0x030002F4
 _08087CA8:
@@ -16276,7 +16336,7 @@ _08087CF2:
 	cmp r4, r0
 	beq _08087D4E
 	b _08087DA4
-	.incbin "baserom_e3.gba", 0x87D0E, 0x2
+	.hword 0x0000 @ alignment padding
 _08087D10:
 	.word gKeysNew
 _08087D14:
@@ -16347,7 +16407,7 @@ _08087D82:
 	adds r0, r0, r1
 	strh r4, [r0]
 	b _08087DA4
-	.incbin "baserom_e3.gba", 0x87D9A, 0x2
+	.hword 0x0000 @ alignment padding
 _08087D9C:
 	.word gGameState
 _08087DA0:
@@ -16358,7 +16418,7 @@ _08087DA4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87DAA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PauseScreen_Draw
 PauseScreen_Draw:
@@ -16380,12 +16440,12 @@ PauseScreen_VBlank:
 	bl IrqVBlank
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87DD6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PauseScreen_Exit
 PauseScreen_Exit:
 	bx lr
-	.incbin "baserom_e3.gba", 0x87DDA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PauseScreen_PlaySfx
 PauseScreen_PlaySfx:
@@ -16429,12 +16489,12 @@ PauseScreen_UpdateQuitConfirm:
 	bl SavePrompt_UpdateYesNo
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x87E2A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PauseScreen_CloseQuitConfirm
 PauseScreen_CloseQuitConfirm:
 	bx lr
-	.incbin "baserom_e3.gba", 0x87E2E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PauseScreen_CreateMenu
 PauseScreen_CreateMenu:
@@ -16503,7 +16563,7 @@ PauseScreen_DestroyMenu:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x87EBA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PauseScreen_CreateSprites
 PauseScreen_CreateSprites:
@@ -16647,7 +16707,7 @@ _08087FC0:
 	mov r2, sl
 	str r0, [r2]
 	b _08088014
-	.incbin "baserom_e3.gba", 0x87FF6, 0x2
+	.hword 0x0000 @ alignment padding
 _08087FF8:
 	.word 0x00000187
 _08087FFC:
@@ -16686,7 +16746,7 @@ _08088014:
 	mov r2, sb
 	str r0, [r2]
 	b _08088068
-	.incbin "baserom_e3.gba", 0x8804A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808804C:
 	.word 0x00000187
 _08088050:
@@ -16762,7 +16822,7 @@ _080880B8:
 	adds r1, r5, r2
 	str r0, [r1]
 	b _08088102
-	.incbin "baserom_e3.gba", 0x880EE, 0x2
+	.hword 0x0000 @ alignment padding
 _080880F0:
 	.word 0x00000187
 _080880F4:
@@ -16828,7 +16888,7 @@ _0808814A:
 	adds r1, r5, r2
 	str r0, [r1]
 	b _08088196
-	.incbin "baserom_e3.gba", 0x8817E, 0x2
+	.hword 0x0000 @ alignment padding
 _08088180:
 	.word 0x00000187
 _08088184:
@@ -17506,7 +17566,7 @@ _08088720:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x88726, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start PauseScreen_CreateNameSprite
 PauseScreen_CreateNameSprite:
@@ -17579,7 +17639,7 @@ PauseScreen_CreateNameSprite:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x887C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080887C8:
 	.word 0x00000181
 _080887CC:
@@ -17650,7 +17710,7 @@ PauseScreen_DrawInfo:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x88856, 0x2
+	.hword 0x0000 @ alignment padding
 _08088858:
 	.word gGameState
 
@@ -17668,7 +17728,7 @@ WorldMapKong_Init:
 	movs r0, #0x9b
 	lsls r0, r0, #1
 	b _08088880
-	.incbin "baserom_e3.gba", 0x88876, 0x2
+	.hword 0x0000 @ alignment padding
 _08088878:
 	.word gGameState
 _0808887C:
@@ -17725,7 +17785,7 @@ _080888E8:
 _080888EC:
 	.word 0x0872D69C
 _080888F0:
-	.word 0x08088E81
+	.word WorldMapKong_StateNone+1
 
 	thumb_func_start WorldMapKong_Update
 WorldMapKong_Update:
@@ -17760,12 +17820,12 @@ _0808892E:
 	thumb_func_start WorldMapKong_Destroy
 WorldMapKong_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x88936, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapKong_Nullsub
 WorldMapKong_Nullsub:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8893A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapKong_UpdateLayer
 WorldMapKong_UpdateLayer:
@@ -17811,7 +17871,7 @@ WorldMapKong_Find:
 	bne _08088990
 	movs r0, #0
 	b _08088996
-	.incbin "baserom_e3.gba", 0x8898A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808898C:
 	.word gActorList
 _08088990:
@@ -17820,7 +17880,7 @@ _08088990:
 _08088996:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8899A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapKong_StartCannonFlight
 WorldMapKong_StartCannonFlight:
@@ -17830,7 +17890,7 @@ WorldMapKong_StartCannonFlight:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x889AA, 0x2
+	.hword 0x0000 @ alignment padding
 _080889AC:
 	.word WorldMapKong_StateCannonFlight+1
 
@@ -17847,7 +17907,7 @@ WorldMapKong_BoardVehicle:
 	cmp r0, #1
 	beq _080889D6
 	b _080889EC
-	.incbin "baserom_e3.gba", 0x889C6, 0x2
+	.hword 0x0000 @ alignment padding
 _080889C8:
 	.word gGameState
 _080889CC:
@@ -17884,7 +17944,7 @@ _080889EC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x88A12, 0x2
+	.hword 0x0000 @ alignment padding
 _08088A14:
 	.word gActorList
 _08088A18:
@@ -17912,7 +17972,7 @@ _08088A3C:
 _08088A3E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x88A42, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapKong_IsRoaming
 WorldMapKong_IsRoaming:
@@ -17931,7 +17991,7 @@ WorldMapKong_IsRoaming:
 _08088A5E:
 	movs r0, #1
 	b _08088A72
-	.incbin "baserom_e3.gba", 0x88A62, 0x2
+	.hword 0x0000 @ alignment padding
 _08088A64:
 	.word gActorList
 _08088A68:
@@ -17943,7 +18003,7 @@ _08088A70:
 _08088A72:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x88A76, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_IsBHeld
 WorldMap_IsBHeld:
@@ -17978,7 +18038,7 @@ _08088AA8:
 _08088AAA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x88AAE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapKong_IsInWaterVehicle
 WorldMapKong_IsInWaterVehicle:
@@ -17994,7 +18054,7 @@ WorldMapKong_IsInWaterVehicle:
 	bhi _08088AD0
 	movs r0, #1
 	b _08088AD2
-	.incbin "baserom_e3.gba", 0x88ACA, 0x2
+	.hword 0x0000 @ alignment padding
 _08088ACC:
 	.word gGameState
 _08088AD0:
@@ -18002,7 +18062,7 @@ _08088AD0:
 _08088AD2:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x88AD6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapKong_IsOnCableCar
 WorldMapKong_IsOnCableCar:
@@ -18026,7 +18086,7 @@ _08088AF8:
 _08088AFA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x88AFE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_IsInHopZone
 WorldMap_IsInHopZone:
@@ -18073,7 +18133,7 @@ WorldMapKong_IsAtNodeOrOnHut:
 _08088B4A:
 	movs r0, #1
 	b _08088B5E
-	.incbin "baserom_e3.gba", 0x88B4E, 0x2
+	.hword 0x0000 @ alignment padding
 _08088B50:
 	.word gActorList
 _08088B54:
@@ -18085,7 +18145,7 @@ _08088B5C:
 _08088B5E:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x88B62, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapKong_IsWalkingPath
 WorldMapKong_IsWalkingPath:
@@ -18104,7 +18164,7 @@ WorldMapKong_IsWalkingPath:
 _08088B7E:
 	movs r0, #1
 	b _08088B92
-	.incbin "baserom_e3.gba", 0x88B82, 0x2
+	.hword 0x0000 @ alignment padding
 _08088B84:
 	.word gActorList
 _08088B88:
@@ -18116,7 +18176,7 @@ _08088B90:
 _08088B92:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x88B96, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_ZoneIndexToNode
 WorldMap_ZoneIndexToNode:
@@ -18129,7 +18189,7 @@ WorldMap_ZoneIndexToNode:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x88BAA, 0x2
+	.hword 0x0000 @ alignment padding
 _08088BAC:
 	.word 0x08088BB0
 	.word _08088BF0
@@ -18230,7 +18290,7 @@ _08088C60:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x88C66, 0x2
+	.hword 0x0000 @ alignment padding
 _08088C68:
 	.word gMapSurfaces
 _08088C6C:
@@ -18263,7 +18323,7 @@ _08088C98:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x88C9E, 0x2
+	.hword 0x0000 @ alignment padding
 _08088CA0:
 	.word gMapSurfaces
 _08088CA4:
@@ -18289,7 +18349,7 @@ WorldMapKong_PlaceRoaming:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x88CCE, 0x2
+	.hword 0x0000 @ alignment padding
 _08088CD0:
 	.word gActorList
 _08088CD4:
@@ -18357,7 +18417,7 @@ _08088D4C:
 	str r0, [r5, #0x5c]
 	bl WorldMapPartner_SetRoamIdle
 	b _08088D82
-	.incbin "baserom_e3.gba", 0x88D5E, 0x2
+	.hword 0x0000 @ alignment padding
 _08088D60:
 	.word WorldMapKong_StateRoamIdle+1
 _08088D64:
@@ -18411,7 +18471,7 @@ _08088DC0:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x88DC6, 0x2
+	.hword 0x0000 @ alignment padding
 _08088DC8:
 	.word gActorList
 _08088DCC:
@@ -18488,7 +18548,7 @@ _08088E50:
 _08088E52:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x88E56, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapKong_IsLeavingHut
 WorldMapKong_IsLeavingHut:
@@ -18512,7 +18572,12 @@ _08088E78:
 _08088E7A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x88E7E, 0x6
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start WorldMapKong_StateNone
+WorldMapKong_StateNone:
+	bx lr
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMapKong_StateWalkToNode
 WorldMapKong_StateWalkToNode:
@@ -18582,7 +18647,7 @@ _08088F02:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x88F0A, 0x2
+	.hword 0x0000 @ alignment padding
 _08088F0C:
 	.word WorldMapKong_StateHop+1
 _08088F10:
@@ -18652,7 +18717,7 @@ _08088F60:
 	bl WorldMapKong_BoardVehicle
 	ldr r0, _08088F9C @ =0x08089711
 	b _08088FAE
-	.incbin "baserom_e3.gba", 0x88F96, 0x2
+	.hword 0x0000 @ alignment padding
 _08088F98:
 	.word gGameState
 _08088F9C:
@@ -18974,7 +19039,7 @@ _080891E4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x89226, 0x2
+	.hword 0x0000 @ alignment padding
 _08089228:
 	.word gGameState
 _0808922C:
@@ -19038,7 +19103,7 @@ _0808929A:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x892A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080892A4:
 	.word WorldMapKong_StateWalkFromHut+1
 
@@ -19116,7 +19181,7 @@ _08089336:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8933E, 0x2
+	.hword 0x0000 @ alignment padding
 _08089340:
 	.word gGameState
 _08089344:
@@ -19326,7 +19391,7 @@ _080894B0:
 	adds r1, #0x9c
 	movs r0, #6
 	b _0808950E
-	.incbin "baserom_e3.gba", 0x894DE, 0x2
+	.hword 0x0000 @ alignment padding
 _080894E0:
 	.word gSineTable
 _080894E4:
@@ -19425,7 +19490,7 @@ _0808955E:
 	ldr r0, _080895BC @ =0x08088E85
 	str r0, [r5, #0x5c]
 	b _080895EE
-	.incbin "baserom_e3.gba", 0x895B2, 0x2
+	.hword 0x0000 @ alignment padding
 _080895B4:
 	.word gZones
 _080895B8:
@@ -19460,7 +19525,7 @@ _080895EE:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x895FA, 0x2
+	.hword 0x0000 @ alignment padding
 _080895FC:
 	.word gKeysNew
 
@@ -19560,7 +19625,7 @@ _08089688:
 	str r0, [r1]
 	bl WorldMap_OpenNamePanel
 	b _080896D6
-	.incbin "baserom_e3.gba", 0x896BE, 0x2
+	.hword 0x0000 @ alignment padding
 _080896C0:
 	.word 0x002000FF
 _080896C4:
@@ -19597,7 +19662,7 @@ _08089704:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8970A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808970C:
 	.word gKeysNew
 
@@ -19728,7 +19793,7 @@ _080897B4:
 	bl WorldMapNode_GetRoom
 	bl WorldMap_EnterRoom
 	b _0808989E
-	.incbin "baserom_e3.gba", 0x89816, 0x2
+	.hword 0x0000 @ alignment padding
 _08089818:
 	.word gKeysNew
 _0808981C:
@@ -19795,7 +19860,7 @@ _0808989E:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x898A6, 0x2
+	.hword 0x0000 @ alignment padding
 _080898A8:
 	.word gZones
 _080898AC:
@@ -19929,7 +19994,7 @@ _0808999C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x899A2, 0x2
+	.hword 0x0000 @ alignment padding
 _080899A4:
 	.word gSpriteDefaultOrder
 _080899A8:
@@ -19945,17 +20010,17 @@ MapRock_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x899BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapRock_Destroy
 MapRock_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x899C2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapRock_StateIdle
 MapRock_StateIdle:
 	bx lr
-	.incbin "baserom_e3.gba", 0x899C6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapRock_StateVanish
 MapRock_StateVanish:
@@ -19991,7 +20056,7 @@ MapRock_StateGone:
 _080899FA:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x899FE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapRock_FindByIndex
 MapRock_FindByIndex:
@@ -20007,7 +20072,7 @@ MapRock_FindByIndex:
 	adds r1, r2, #0
 	bl FindActorByClass
 	b _08089A28
-	.incbin "baserom_e3.gba", 0x89A1A, 0x2
+	.hword 0x0000 @ alignment padding
 _08089A1C:
 	.word gActorList
 _08089A20:
@@ -20064,7 +20129,7 @@ MapRock_Vanish:
 	ldr r1, _08089A80 @ =0x080899C9
 	str r1, [r0, #0x5c]
 	bx lr
-	.incbin "baserom_e3.gba", 0x89A7E, 0x2
+	.hword 0x0000 @ alignment padding
 _08089A80:
 	.word MapRock_StateVanish+1
 
@@ -20133,12 +20198,12 @@ MapSmoke_Update:
 	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x89AFA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapSmoke_Destroy
 MapSmoke_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x89AFE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapVehicle_IsAgainstShore
 MapVehicle_IsAgainstShore:
@@ -20153,7 +20218,7 @@ MapVehicle_IsAgainstShore:
 	cmp r4, #1
 	beq _08089B22
 	b _08089B82
-	.incbin "baserom_e3.gba", 0x89B16, 0x2
+	.hword 0x0000 @ alignment padding
 _08089B18:
 	.word gGameState
 _08089B1C:
@@ -20214,7 +20279,7 @@ _08089B84:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x89B8A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapVehicle_Find
 MapVehicle_Find:
@@ -20229,7 +20294,7 @@ MapVehicle_Find:
 	cmp r0, #1
 	beq _08089BB2
 	b _08089BCA
-	.incbin "baserom_e3.gba", 0x89BA2, 0x2
+	.hword 0x0000 @ alignment padding
 _08089BA4:
 	.word gGameState
 _08089BA8:
@@ -20269,7 +20334,7 @@ MapVehicle_GetDirection:
 	cmp r0, #1
 	beq _08089BF6
 	b _08089C20
-	.incbin "baserom_e3.gba", 0x89BE6, 0x2
+	.hword 0x0000 @ alignment padding
 _08089BE8:
 	.word gGameState
 _08089BEC:
@@ -20306,7 +20371,7 @@ _08089C20:
 _08089C22:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x89C26, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_IsAtVehicleDock
 WorldMap_IsAtVehicleDock:
@@ -20335,7 +20400,7 @@ _08089C50:
 _08089C52:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x89C56, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapVehicle_Dock
 MapVehicle_Dock:
@@ -20422,7 +20487,7 @@ _08089CE6:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x89CEE, 0x2
+	.hword 0x0000 @ alignment padding
 _08089CF0:
 	.word gZones
 _08089CF4:
@@ -20515,12 +20580,12 @@ MapVolcano_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x89D96, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapVolcano_Destroy
 MapVolcano_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x89D9A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapVolcano_StateHidden
 MapVolcano_StateHidden:
@@ -20538,7 +20603,7 @@ MapVolcano_StateHidden:
 _08089DB2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x89DB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapVolcano_StateRise
 MapVolcano_StateRise:
@@ -20592,7 +20657,7 @@ _08089E18:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x89E1E, 0x2
+	.hword 0x0000 @ alignment padding
 _08089E20:
 	.word gLevelState
 _08089E24:
@@ -20632,7 +20697,7 @@ MapVolcano_Find:
 	bl FindActorByClass
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x89E62, 0x2
+	.hword 0x0000 @ alignment padding
 _08089E64:
 	.word gActorList
 
@@ -20644,7 +20709,7 @@ MapVolcano_StartRise:
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x89E76, 0x2
+	.hword 0x0000 @ alignment padding
 _08089E78:
 	.word MapVolcano_StateRise+1
 
@@ -20664,7 +20729,7 @@ _08089E8C:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x89E96, 0x2
+	.hword 0x0000 @ alignment padding
 _08089E98:
 	.word 0x08089E9C
 	.word _08089ECC
@@ -20683,7 +20748,7 @@ _08089ECC:
 	ldr r1, [r6, #0x1c]
 	ldr r0, _08089ED4 @ =0x00000141
 	b _0808A046
-	.incbin "baserom_e3.gba", 0x89ED2, 0x2
+	.hword 0x0000 @ alignment padding
 _08089ED4:
 	.word 0x00000141
 _08089ED8:
@@ -20722,7 +20787,7 @@ _08089ED8:
 	movs r0, #0x4e
 	strh r0, [r1, #0xe]
 	b _0808A048
-	.incbin "baserom_e3.gba", 0x89F22, 0x2
+	.hword 0x0000 @ alignment padding
 _08089F24:
 	.word 0x00000147
 _08089F28:
@@ -20767,7 +20832,7 @@ _08089F34:
 	movs r0, #0x61
 	strh r0, [r1, #0xe]
 	b _0808A048
-	.incbin "baserom_e3.gba", 0x89F7E, 0x2
+	.hword 0x0000 @ alignment padding
 _08089F80:
 	.word 0x00000149
 _08089F84:
@@ -20818,7 +20883,7 @@ _08089FDC:
 	ldr r1, [r6, #0x1c]
 	ldr r0, _08089FE4 @ =0x0000014D
 	b _0808A046
-	.incbin "baserom_e3.gba", 0x89FE2, 0x2
+	.hword 0x0000 @ alignment padding
 _08089FE4:
 	.word 0x0000014D
 _08089FE8:
@@ -20830,7 +20895,7 @@ _08089FF0:
 	ldr r1, [r6, #0x1c]
 	ldr r0, _08089FF8 @ =0x0000014F
 	b _0808A046
-	.incbin "baserom_e3.gba", 0x89FF6, 0x2
+	.hword 0x0000 @ alignment padding
 _08089FF8:
 	.word 0x0000014F
 _08089FFC:
@@ -20852,7 +20917,7 @@ _08089FFC:
 	movs r0, #0x17
 	strh r0, [r1, #0xe]
 	b _0808A048
-	.incbin "baserom_e3.gba", 0x8A022, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A024:
 	.word 0x00000151
 _0808A028:
@@ -20866,7 +20931,7 @@ _0808A034:
 	ldr r1, [r6, #0x1c]
 	ldr r0, _0808A03C @ =0x00000153
 	b _0808A046
-	.incbin "baserom_e3.gba", 0x8A03A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A03C:
 	.word 0x00000153
 _0808A040:
@@ -20909,7 +20974,7 @@ _0808A070:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8A086, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A088:
 	.word 0x0000FFF6
 _0808A08C:
@@ -20961,7 +21026,7 @@ _0808A0DC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8A0E2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapWindmill_Init
 MapWindmill_Init:
@@ -20984,12 +21049,12 @@ MapWindmill_Update:
 	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8A106, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MapWindmill_Destroy
 MapWindmill_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8A10A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_ClearState
 WorldMap_ClearState:
@@ -21092,7 +21157,7 @@ _0808A148:
 	mov r1, sb
 	strh r0, [r1]
 	b _0808A262
-	.incbin "baserom_e3.gba", 0x8A1F2, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A1F4:
 	.word 0x030002F4
 _0808A1F8:
@@ -21290,7 +21355,7 @@ _0808A3A6:
 	cmp r0, #0x1f
 	beq _0808A41A
 	b _0808A42A
-	.incbin "baserom_e3.gba", 0x8A3FA, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A3FC:
 	.word gWorldMap
 _0808A400:
@@ -21329,7 +21394,7 @@ _0808A432:
 	str r0, [r1]
 	bl WorldMapEvent_Clear
 	b _0808A45C
-	.incbin "baserom_e3.gba", 0x8A43E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A440:
 	.word gGameState
 _0808A444:
@@ -21348,7 +21413,7 @@ _0808A45C:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8A462, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A464:
 	.word gCurrentRoom
 
@@ -21484,7 +21549,7 @@ _0808A560:
 _0808A56E:
 	movs r0, #3
 	b _0808A580
-	.incbin "baserom_e3.gba", 0x8A572, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A574:
 	.word 0x030002F4
 _0808A578:
@@ -21495,7 +21560,7 @@ _0808A580:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8A586, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_Init
 WorldMap_Init:
@@ -21628,7 +21693,7 @@ _0808A6A0:
 	ldrsh r0, [r0, r1]
 	bl MapBoat_Spawn
 	b _0808A6E8
-	.incbin "baserom_e3.gba", 0x8A6AE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A6B0:
 	.word gGameState
 _0808A6B4:
@@ -21638,7 +21703,7 @@ _0808A6B4:
 	ldrsh r0, [r0, r2]
 	bl MapHovercraft_Spawn
 	b _0808A6E8
-	.incbin "baserom_e3.gba", 0x8A6C2, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A6C4:
 	.word gGameState
 _0808A6C8:
@@ -21648,7 +21713,7 @@ _0808A6C8:
 	ldrsh r0, [r0, r3]
 	bl MapTurboSki_Spawn
 	b _0808A6E8
-	.incbin "baserom_e3.gba", 0x8A6D6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A6D8:
 	.word gGameState
 _0808A6DC:
@@ -21668,7 +21733,7 @@ _0808A6F0:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x8A6FA, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A6FC:
 	.word gGameState
 _0808A700:
@@ -21727,7 +21792,7 @@ _0808A756:
 	ldrsh r0, [r4, r1]
 	bl WorldMap_OpenUnlockedNodes
 	b _0808A866
-	.incbin "baserom_e3.gba", 0x8A78E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A790:
 	.word 0x030002F4
 _0808A794:
@@ -21764,7 +21829,7 @@ _0808A7C0:
 	ldrsh r0, [r1, r2]
 	bl WorldMapKong_PlaceAtNode
 	b _0808A866
-	.incbin "baserom_e3.gba", 0x8A7DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A7E0:
 	.word 0x030002F4
 _0808A7E4:
@@ -21841,7 +21906,7 @@ _0808A866:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8A876, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_Update
 WorldMap_Update:
@@ -21865,7 +21930,7 @@ _0808A88C:
 	cmp r0, #2
 	beq _0808A908
 	b _0808A934
-	.incbin "baserom_e3.gba", 0x8A89E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A8A0:
 	.word gWorldMap
 _0808A8A4:
@@ -21982,7 +22047,7 @@ _0808A990:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8A996, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A998:
 	.word gWorldMap
 _0808A99C:
@@ -22012,7 +22077,7 @@ _0808A9B8:
 	cmp r0, #2
 	beq _0808AA18
 	b _0808AA44
-	.incbin "baserom_e3.gba", 0x8A9CA, 0x2
+	.hword 0x0000 @ alignment padding
 _0808A9CC:
 	.word gWorldMap
 _0808A9D0:
@@ -22079,7 +22144,7 @@ _0808AA4C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8AA52, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_GetAreaMainMapNode
 WorldMap_GetAreaMainMapNode:
@@ -22193,7 +22258,7 @@ _0808AB10:
 	adds r0, r2, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8AB16, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_IsNodeShown
 WorldMap_IsNodeShown:
@@ -22301,7 +22366,7 @@ _0808ABD8:
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8ABDE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_OpenPath
 WorldMap_OpenPath:
@@ -22440,7 +22505,7 @@ _0808ACF4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8ACFE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_RevealPath
 WorldMap_RevealPath:
@@ -22581,7 +22646,7 @@ _0808AE10:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8AE1A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_RevealUnlockedNodes
 WorldMap_RevealUnlockedNodes:
@@ -22979,7 +23044,7 @@ _0808B1C4:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8B1CA, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B1CC:
 	.word gGameState
 _0808B1D0:
@@ -23018,7 +23083,7 @@ _0808B208:
 _0808B20A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8B20E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_BuildNodes
 WorldMap_BuildNodes:
@@ -23089,7 +23154,7 @@ WorldMap_UpdateNodeStates:
 	movs r1, #0
 	mov r8, r1
 	b _0808B624
-	.incbin "baserom_e3.gba", 0x8B296, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B298:
 	.word gWorldMap
 _0808B29C:
@@ -23127,7 +23192,7 @@ _0808B2CC:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x8B2D6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B2D8:
 	.word 0x0808B2DC
 	.word _0808B378
@@ -23230,7 +23295,7 @@ _0808B3E4:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x8B3EE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B3F0:
 	.word 0x0808B3F4
 	.word _0808B5EC
@@ -23349,7 +23414,7 @@ _0808B51C:
 	adds r0, r4, #0
 	bl Level_AllBonusCoinsCollected
 	b _0808B55C
-	.incbin "baserom_e3.gba", 0x8B546, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B548:
 	.word 0x0000013D
 _0808B54C:
@@ -23426,7 +23491,7 @@ _0808B5CC:
 	movs r2, #0
 	bl Sprite_SetAnimFrame
 	b _0808B61A
-	.incbin "baserom_e3.gba", 0x8B5E6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B5E8:
 	.word 0x0000013D
 _0808B5EC:
@@ -23446,7 +23511,7 @@ _0808B5FE:
 	lsls r1, r1, #8
 	bl Sprite_SetFrame
 	b _0808B61A
-	.incbin "baserom_e3.gba", 0x8B60E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B610:
 	.word 0x00000137
 _0808B614:
@@ -23499,7 +23564,7 @@ _0808B65C:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x8B666, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B668:
 	.word 0x0808B66C
 	.word _0808B7CA
@@ -23616,7 +23681,7 @@ _0808B788:
 	movs r3, #0x80
 	bl Sprite_SetPosition
 	b _0808B7F2
-	.incbin "baserom_e3.gba", 0x8B7BA, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B7BC:
 	.word gSpriteDefaultOrder
 _0808B7C0:
@@ -23659,7 +23724,7 @@ _0808B804:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8B80A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B80C:
 	.word gGameState
 _0808B810:
@@ -23678,7 +23743,7 @@ WorldMap_ResetNamePanel:
 	movs r0, #1
 	str r0, [r1, #0x10]
 	bx lr
-	.incbin "baserom_e3.gba", 0x8B82A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B82C:
 	.word gWorldMap
 
@@ -23706,7 +23771,7 @@ _0808B854:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8B85A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B85C:
 	.word gWorldMap
 
@@ -23734,7 +23799,7 @@ _0808B884:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8B88A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B88C:
 	.word gWorldMap
 
@@ -23760,7 +23825,7 @@ _0808B8A4:
 	cmp r0, #1
 	beq _0808B8E4
 	b _0808B93E
-	.incbin "baserom_e3.gba", 0x8B8B6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B8B8:
 	.word gWorldMap
 _0808B8BC:
@@ -23781,7 +23846,7 @@ _0808B8C6:
 	ldrsh r1, [r1, r2]
 	bl WorldMap_CreateNameText
 	b _0808B93E
-	.incbin "baserom_e3.gba", 0x8B8DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B8E0:
 	.word gGameState
 _0808B8E4:
@@ -23922,7 +23987,7 @@ WorldMap_SavePositions:
 	rsbs r0, r0, #0
 	strh r0, [r1]
 	b _0808BA5A
-	.incbin "baserom_e3.gba", 0x8B9F2, 0x2
+	.hword 0x0000 @ alignment padding
 _0808B9F4:
 	.word gGameState
 _0808B9F8:
@@ -24026,7 +24091,7 @@ _0808BABC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8BAC2, 0x2
+	.hword 0x0000 @ alignment padding
 _0808BAC4:
 	.word gWorldMap
 _0808BAC8:
@@ -24113,7 +24178,7 @@ _0808BB6A:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8BB72, 0x2
+	.hword 0x0000 @ alignment padding
 _0808BB74:
 	.word gGameState
 
@@ -24180,7 +24245,7 @@ _0808BBFC:
 _0808BBFE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8BC02, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_IsStateZero
 WorldMap_IsStateZero:
@@ -24196,7 +24261,7 @@ _0808BC14:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8BC1A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808BC1C:
 	.word gWorldMap
 
@@ -24214,7 +24279,7 @@ _0808BC30:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8BC36, 0x2
+	.hword 0x0000 @ alignment padding
 _0808BC38:
 	.word gWorldMap
 
@@ -24251,7 +24316,7 @@ WorldMapEvent_IsPending:
 _0808BC6A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8BC6E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808BC70:
 	.word gGameState
 
@@ -24316,7 +24381,7 @@ _0808BCD8:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8BCDE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808BCE0:
 	.word gMapSurfaces
 _0808BCE4:
@@ -24340,7 +24405,7 @@ WorldMap_IsAreaEntryNode:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x8BD0A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808BD0C:
 	.word 0x0808BD10
 	.word _0808BDA6
@@ -24387,7 +24452,7 @@ _0808BD9C:
 _0808BDA6:
 	movs r0, #1
 	b _0808BDB2
-	.incbin "baserom_e3.gba", 0x8BDAA, 0x2
+	.hword 0x0000 @ alignment padding
 _0808BDAC:
 	.word gGameState
 _0808BDB0:
@@ -24530,7 +24595,7 @@ _0808BEE8:
 _0808BEEA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8BEEE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_IsZoneNodeShown
 WorldMap_IsZoneNodeShown:
@@ -24580,7 +24645,7 @@ Room_IsWorldMap:
 	movs r1, #0x10
 	ands r0, r1
 	bx lr
-	.incbin "baserom_e3.gba", 0x8BF42, 0x2
+	.hword 0x0000 @ alignment padding
 _0808BF44:
 	.word gLevelTable
 
@@ -24624,7 +24689,7 @@ _0808BF88:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8BF8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_IsNodeCleared
 WorldMap_IsNodeCleared:
@@ -24710,7 +24775,7 @@ _0808C020:
 _0808C022:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8C026, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start WorldMap_GetAreaOfRoom
 WorldMap_GetAreaOfRoom:
@@ -24806,7 +24871,7 @@ Room_GetParentMapIndex:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x8C0D2, 0x2
+	.hword 0x0000 @ alignment padding
 _0808C0D4:
 	.word gLevelTable
 _0808C0D8:
@@ -24889,7 +24954,7 @@ _0808C168:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8C16E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyRaiderBoat_CountPlacements
 FunkyRaiderBoat_CountPlacements:
@@ -24912,7 +24977,7 @@ _0808C18E:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8C196, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyRaiderBoat_Init
 FunkyRaiderBoat_Init:
@@ -25102,7 +25167,7 @@ FunkyRaiderBoat_Update:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8C32A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyRaiderBoat_Destroy
 FunkyRaiderBoat_Destroy:
@@ -25123,7 +25188,7 @@ FunkyRaiderBoat_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8C352, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyKong_FindHeldBy
 FunkyKong_FindHeldBy:
@@ -25262,7 +25327,7 @@ FunkyKong_FindNearestFree:
 	movs r0, #0xe6
 	bl FindActorByClass
 	b _0808C484
-	.incbin "baserom_e3.gba", 0x8C452, 0x2
+	.hword 0x0000 @ alignment padding
 _0808C454:
 	.word 0x00271000
 _0808C458:
@@ -25296,7 +25361,7 @@ _0808C484:
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8C496, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyRaiderBoat_StateSeek
 FunkyRaiderBoat_StateSeek:
@@ -25362,7 +25427,7 @@ _0808C50C:
 	movs r0, #0
 	str r0, [r4, #0x58]
 	b _0808C570
-	.incbin "baserom_e3.gba", 0x8C512, 0x2
+	.hword 0x0000 @ alignment padding
 _0808C514:
 	.word FunkyRaiderBoat_StateWrecked+1
 _0808C518:
@@ -25411,7 +25476,7 @@ _0808C570:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8C576, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyRaiderBoat_StateFlee
 FunkyRaiderBoat_StateFlee:
@@ -25523,7 +25588,7 @@ _0808C658:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8C65E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808C660:
 	.word FunkyRaiderBoat_StateWrecked+1
 _0808C664:
@@ -25765,7 +25830,7 @@ FunkyThiefBoat_Update:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8C856, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyThiefBoat_Destroy
 FunkyThiefBoat_Destroy:
@@ -25786,7 +25851,7 @@ FunkyThiefBoat_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8C87E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyThiefBoat_HandleHits
 FunkyThiefBoat_HandleHits:
@@ -25961,7 +26026,7 @@ FunkyThiefBoat_StateReturnMine:
 	movs r0, #0xe2
 	bl FindActorByClass
 	b _0808C9E4
-	.incbin "baserom_e3.gba", 0x8C9D6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808C9D8:
 	.word gActorList
 _0808C9DC:
@@ -26017,7 +26082,7 @@ _0808CA40:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8CA46, 0x2
+	.hword 0x0000 @ alignment padding
 _0808CA48:
 	.word FunkyThiefBoat_StateChase+1
 
@@ -26087,7 +26152,7 @@ FunkyEnemyBoat234_Init:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8CACE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyEnemyBoat239_Init
 FunkyEnemyBoat239_Init:
@@ -26142,7 +26207,7 @@ _0808CB2C:
 	adds r0, r6, #0
 	bl Actor_Destroy
 	b _0808CC7E
-	.incbin "baserom_e3.gba", 0x8CB3E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808CB40:
 	.word gActorList
 _0808CB44:
@@ -26316,7 +26381,7 @@ FunkyEnemyBoat_Update:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8CCAA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyEnemyBoat_Destroy
 FunkyEnemyBoat_Destroy:
@@ -26337,7 +26402,7 @@ FunkyEnemyBoat_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8CCD2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyEnemyBoat_SyncWake
 FunkyEnemyBoat_SyncWake:
@@ -26438,7 +26503,7 @@ _0808CD86:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8CD8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyEnemyBoat_ShouldStop
 FunkyEnemyBoat_ShouldStop:
@@ -26476,7 +26541,7 @@ _0808CDC4:
 _0808CDC6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8CDCA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyEnemyBoat_StateFollowPath
 FunkyEnemyBoat_StateFollowPath:
@@ -26527,7 +26592,7 @@ _0808CE28:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8CE2E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808CE30:
 	.word FunkyEnemyBoat_StateWrecked+1
 _0808CE34:
@@ -26577,7 +26642,7 @@ _0808CE88:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8CE8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyEnemyBoat_StateWrecked
 FunkyEnemyBoat_StateWrecked:
@@ -26627,7 +26692,7 @@ _0808CEF0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8CEF6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyEnemyBoat_Drive
 FunkyEnemyBoat_Drive:
@@ -26860,7 +26925,7 @@ _0808D0D0:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x8D0DA, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D0DC:
 	.word 0x0808D0E0
 	.word _0808D0FC
@@ -26966,7 +27031,7 @@ _0808D180:
 	str r2, [r4]
 	str r2, [r4, #4]
 	b _0808D204
-	.incbin "baserom_e3.gba", 0x8D1AE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D1B0:
 	.word 0x0872D750
 _0808D1B4:
@@ -26992,7 +27057,7 @@ _0808D1D8:
 	movs r0, #1
 	str r0, [r4]
 	b _0808D204
-	.incbin "baserom_e3.gba", 0x8D1DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D1E0:
 	.word 0x0872D764
 _0808D1E4:
@@ -27055,7 +27120,7 @@ _0808D248:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8D24E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyEnemyBoat_Damage
 FunkyEnemyBoat_Damage:
@@ -27105,7 +27170,7 @@ _0808D2A0:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8D2A6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyShot_Spawn
 FunkyShot_Spawn:
@@ -27135,7 +27200,7 @@ FunkyShot_Spawn:
 	rsbs r6, r0, #0
 	ldr r4, _0808D2E4 @ =0xFFFFC000
 	b _0808D30E
-	.incbin "baserom_e3.gba", 0x8D2E2, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D2E4:
 	.word 0xFFFFC000
 _0808D2E8:
@@ -27265,7 +27330,7 @@ FunkyShot_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8D3F6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D3F8:
 	.word 0x002000FF
 
@@ -27340,14 +27405,14 @@ _0808D484:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8D48A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D48C:
 	.word 0xFFFFF800
 
 	thumb_func_start FunkyShot_Destroy
 FunkyShot_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8D492, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyShot_CheckHit
 FunkyShot_CheckHit:
@@ -27606,7 +27671,7 @@ _0808D5D6:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8D6E6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D6E8:
 	.word gFunkyGame
 _0808D6EC:
@@ -27625,7 +27690,7 @@ FunkyGame_Quit:
 	movs r0, #9
 	str r0, [r1, #8]
 	bx lr
-	.incbin "baserom_e3.gba", 0x8D706, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D708:
 	.word gFunkyGame
 
@@ -27654,7 +27719,7 @@ _0808D72C:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
-	.incbin "baserom_e3.gba", 0x8D736, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D738:
 	.word gFunkyGame
 _0808D73C:
@@ -27735,7 +27800,7 @@ _0808D7DA:
 	movs r1, #7
 	str r1, [r0, #8]
 	b _0808DB6E
-	.incbin "baserom_e3.gba", 0x8D7E6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D7E8:
 	.word gLevelState
 _0808D7EC:
@@ -27891,7 +27956,7 @@ _0808D910:
 	subs r0, r2, #1
 	strh r0, [r1]
 	b _0808DB6E
-	.incbin "baserom_e3.gba", 0x8D916, 0x2
+	.hword 0x0000 @ alignment padding
 _0808D918:
 	.word gFunkyGame
 _0808D91C:
@@ -28164,7 +28229,7 @@ _0808DB06:
 	movs r0, #0x2b
 	bl GameMode_EnterFrontendScreen
 	b _0808DB6E
-	.incbin "baserom_e3.gba", 0x8DB3A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808DB3C:
 	.word gGameState
 _0808DB40:
@@ -28185,7 +28250,7 @@ _0808DB5A:
 	movs r0, #0x2a
 	bl GameMode_EnterFrontendScreen
 	b _0808DB6E
-	.incbin "baserom_e3.gba", 0x8DB62, 0x2
+	.hword 0x0000 @ alignment padding
 _0808DB64:
 	.word gGameState
 _0808DB68:
@@ -28203,7 +28268,7 @@ _0808DB6E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8DB8A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808DB8C:
 	.word gFunkyGame
 
@@ -28301,7 +28366,7 @@ FunkyGame_AdvanceBgTileAnims:
 	bl BgTileAnim_Advance
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8DC66, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGame_DrawHud
 FunkyGame_DrawHud:
@@ -28570,7 +28635,7 @@ _0808DEB8:
 _0808DEBA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8DEBE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGame_SetTimer
 FunkyGame_SetTimer:
@@ -28604,7 +28669,7 @@ FunkyGame_CountUp:
 _0808DEEA:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8DEEE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808DEF0:
 	.word gFunkyGame
 _0808DEF4:
@@ -28702,7 +28767,7 @@ _0808DF88:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8DF8E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyRecords_Reset
 FunkyRecords_Reset:
@@ -28755,7 +28820,7 @@ _0808DFD8:
 	bge _0808DFD8
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8DFE6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808DFE8:
 	.word gGameState
 
@@ -28783,7 +28848,7 @@ _0808E010:
 _0808E012:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8E016, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyRecord_Set
 FunkyRecord_Set:
@@ -28810,10 +28875,53 @@ FunkyRecord_Set:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E04A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808E04C:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x8E050, 0x4C
+
+	thumb_func_start FunkyRecordB_IsUnset
+FunkyRecordB_IsUnset:
+	push {lr}
+	bl FunkyRoom_GetChallenge
+	ldr r1, _0808E070 @ =gGameState
+	lsls r0, r0, #2
+	movs r2, #0xee
+	lsls r2, r2, #1
+	adds r1, r1, r2
+	adds r0, r0, r1
+	ldr r1, [r0]
+	movs r0, #1
+	rsbs r0, r0, #0
+	cmp r1, r0
+	bne _0808E074
+	movs r0, #1
+	b _0808E076
+_0808E070:
+	.word gGameState
+_0808E074:
+	movs r0, #0
+_0808E076:
+	pop {r1}
+	bx r1
+	.hword 0x0000 @ alignment padding
+
+	thumb_func_start FunkyRecordB_Set
+FunkyRecordB_Set:
+	push {r4, lr}
+	adds r4, r1, #0
+	bl FunkyRoom_GetChallenge
+	ldr r1, _0808E098 @ =gGameState
+	lsls r0, r0, #2
+	movs r2, #0xee
+	lsls r2, r2, #1
+	adds r1, r1, r2
+	adds r0, r0, r1
+	str r4, [r0]
+	pop {r4}
+	pop {r0}
+	bx r0
+_0808E098:
+	.word gGameState
 
 	thumb_func_start FunkyRecord_Get
 FunkyRecord_Get:
@@ -28830,7 +28938,22 @@ FunkyRecord_Get:
 	bx r1
 _0808E0B4:
 	.word gGameState
-	.incbin "baserom_e3.gba", 0x8E0B8, 0x1C
+
+	thumb_func_start FunkyRecordB_Get
+FunkyRecordB_Get:
+	push {lr}
+	bl FunkyRoom_GetChallenge
+	ldr r1, _0808E0D0 @ =gGameState
+	lsls r0, r0, #2
+	movs r2, #0xee
+	lsls r2, r2, #1
+	adds r1, r1, r2
+	adds r0, r0, r1
+	ldr r0, [r0]
+	pop {r1}
+	bx r1
+_0808E0D0:
+	.word gGameState
 
 	thumb_func_start FunkyGame_GetScoreBlock
 FunkyGame_GetScoreBlock:
@@ -28839,7 +28962,7 @@ FunkyGame_GetScoreBlock:
 	adds r0, #0x84
 	ldr r0, [r0]
 	bx lr
-	.incbin "baserom_e3.gba", 0x8E0DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808E0E0:
 	.word gFunkyGame
 
@@ -28890,7 +29013,7 @@ _0808E112:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8E142, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyBoat_Init
 FunkyBoat_Init:
@@ -29052,7 +29175,7 @@ FunkyBoat_Update:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E292, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyBoat_Destroy
 FunkyBoat_Destroy:
@@ -29073,7 +29196,7 @@ FunkyBoat_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E2BA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyBoat_IsWrecked
 FunkyBoat_IsWrecked:
@@ -29114,7 +29237,7 @@ FunkyBoat_GetLaps:
 	ldr r0, [r0]
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8E2FE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyBoat_CrossedFinishLine
 FunkyBoat_CrossedFinishLine:
@@ -29156,7 +29279,7 @@ _0808E346:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8E34E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyBoat_AddLap
 FunkyBoat_AddLap:
@@ -29167,7 +29290,7 @@ FunkyBoat_AddLap:
 	adds r1, #1
 	str r1, [r0]
 	bx lr
-	.incbin "baserom_e3.gba", 0x8E35E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyBoat_FindTowedMine
 FunkyBoat_FindTowedMine:
@@ -29250,7 +29373,7 @@ _0808E3E6:
 	movs r0, #0xe2
 	bl FindActorByClass
 	b _0808E404
-	.incbin "baserom_e3.gba", 0x8E3F6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808E3F8:
 	.word gActorList
 _0808E3FC:
@@ -29299,7 +29422,7 @@ _0808E452:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E45A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyBoat_StateDrive
 FunkyBoat_StateDrive:
@@ -29376,7 +29499,7 @@ _0808E4F4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E4FA, 0x2
+	.hword 0x0000 @ alignment padding
 _0808E4FC:
 	.word gKeysNew
 _0808E500:
@@ -29446,7 +29569,7 @@ _0808E584:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E58A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808E58C:
 	.word FunkyBoat_StateWrecked+1
 
@@ -29474,7 +29597,7 @@ _0808E5B8:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E5BE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGyrocopter_SpawnById
 FunkyGyrocopter_SpawnById:
@@ -29523,7 +29646,7 @@ _0808E5EE:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8E61E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGyrocopter_Init
 FunkyGyrocopter_Init:
@@ -29668,7 +29791,7 @@ FunkyGyrocopter_Init:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E74E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGyrocopter_Update
 FunkyGyrocopter_Update:
@@ -29701,7 +29824,7 @@ FunkyGyrocopter_Update:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E792, 0x2
+	.hword 0x0000 @ alignment padding
 _0808E794:
 	.word gKeysNew
 _0808E798:
@@ -29731,7 +29854,7 @@ FunkyGyrocopter_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8E7CE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGyrocopter_Find
 FunkyGyrocopter_Find:
@@ -29807,7 +29930,7 @@ _0808E826:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8E856, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyHovercraft_Init
 FunkyHovercraft_Init:
@@ -30056,7 +30179,7 @@ FunkyHovercraft_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8EA5E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyHovercraft_Find
 FunkyHovercraft_Find:
@@ -30233,7 +30356,7 @@ _0808EB7E:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8EBAE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyTurboSki_Init
 FunkyTurboSki_Init:
@@ -30373,7 +30496,7 @@ FunkyTurboSki_Init:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8ECD6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808ECD8:
 	.word 0x002000FF
 
@@ -30415,7 +30538,7 @@ _0808ED28:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8ED2E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808ED30:
 	.word gKeysNew
 _0808ED34:
@@ -30440,7 +30563,7 @@ FunkyTurboSki_Destroy:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8ED5E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyTurboSki_GetLaps
 FunkyTurboSki_GetLaps:
@@ -30452,7 +30575,7 @@ FunkyTurboSki_GetLaps:
 	ldr r0, [r0]
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8ED72, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyTurboSki_GetPlace
 FunkyTurboSki_GetPlace:
@@ -30569,7 +30692,7 @@ FunkyTurboSki_AddLap:
 	adds r1, #1
 	str r1, [r0]
 	bx lr
-	.incbin "baserom_e3.gba", 0x8EE46, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyTurboSki_HandleHits
 FunkyTurboSki_HandleHits:
@@ -30625,7 +30748,7 @@ _0808EEA6:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8EEAE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyMine_Init
 FunkyMine_Init:
@@ -30660,7 +30783,7 @@ FunkyMine_Init:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8EEF2, 0x2
+	.hword 0x0000 @ alignment padding
 _0808EEF4:
 	.word FunkyMine_StateIdle+1
 
@@ -30695,7 +30818,7 @@ FunkyMine_Update:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8EF3A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808EF3C:
 	.word gZones
 _0808EF40:
@@ -30704,7 +30827,7 @@ _0808EF40:
 	thumb_func_start FunkyMine_Destroy
 FunkyMine_Destroy:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8EF46, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyMine_CheckHit
 FunkyMine_CheckHit:
@@ -30724,7 +30847,7 @@ _0808EF5C:
 	str r0, [r1]
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8EF66, 0x2
+	.hword 0x0000 @ alignment padding
 _0808EF68:
 	.word FunkyMine_StateHooking+1
 
@@ -30739,7 +30862,7 @@ FunkyMine_AttachTo:
 	ldr r0, _0808EF80 @ =0x0808F0A9
 	str r0, [r2, #0x5c]
 	bx lr
-	.incbin "baserom_e3.gba", 0x8EF7E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808EF80:
 	.word FunkyMine_StateHooking+1
 
@@ -30777,7 +30900,7 @@ _0808EFB4:
 _0808EFB6:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8EFBA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyMine_IsHeldByThief
 FunkyMine_IsHeldByThief:
@@ -30820,7 +30943,7 @@ FunkyMine_IsInStartZone:
 	bne _0808F00C
 	movs r0, #1
 	b _0808F00E
-	.incbin "baserom_e3.gba", 0x8F002, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F004:
 	.word gZones
 _0808F008:
@@ -30841,7 +30964,7 @@ FunkyMine_IsTowed:
 	beq _0808F028
 	movs r0, #0
 	b _0808F02A
-	.incbin "baserom_e3.gba", 0x8F022, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F024:
 	.word FunkyMine_StateTowed+1
 _0808F028:
@@ -30849,7 +30972,7 @@ _0808F028:
 _0808F02A:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8F02E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyMine_GetTowPoint
 FunkyMine_GetTowPoint:
@@ -30912,7 +31035,7 @@ FunkyMine_StateIdle:
 _0808F0A2:
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8F0A6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyMine_StateHooking
 FunkyMine_StateHooking:
@@ -30935,7 +31058,7 @@ FunkyMine_StateHooking:
 _0808F0CA:
 	ldr r0, _0808F0D0 @ =0x0808F089
 	b _0808F13E
-	.incbin "baserom_e3.gba", 0x8F0CE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F0D0:
 	.word FunkyMine_StateIdle+1
 _0808F0D4:
@@ -31029,7 +31152,7 @@ _0808F184:
 	ldr r0, _0808F18C @ =0x0808F089
 	str r0, [r4, #0x5c]
 	b _0808F19A
-	.incbin "baserom_e3.gba", 0x8F18A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F18C:
 	.word FunkyMine_StateIdle+1
 _0808F190:
@@ -31059,7 +31182,7 @@ _0808F19A:
 	bl Polygon_GetCentroid
 	ldr r0, _0808F1C8 @ =0x0808F1E9
 	b _0808F1DC
-	.incbin "baserom_e3.gba", 0x8F1C6, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F1C8:
 	.word FunkyMine_StateToZoneCenter+1
 _0808F1CC:
@@ -31133,7 +31256,7 @@ _0808F250:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8F256, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F258:
 	.word 0x000003FF
 _0808F25C:
@@ -31212,7 +31335,7 @@ _0808F2EC:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8F2F2, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F2F4:
 	.word 0x000003FF
 _0808F2F8:
@@ -31232,7 +31355,7 @@ FunkyMine_StateDisarmed:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8F31A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGame_SpawnPlayer
 FunkyGame_SpawnPlayer:
@@ -31251,7 +31374,7 @@ FunkyGame_SpawnPlayer:
 	cmp r0, #0xb8
 	beq _0808F352
 	b _0808F36A
-	.incbin "baserom_e3.gba", 0x8F33A, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F33C:
 	.word gGameState
 _0808F340:
@@ -31299,7 +31422,7 @@ FunkyGame_FindPlayer:
 	cmp r0, #0xb8
 	beq _0808F3A4
 	b _0808F3B6
-	.incbin "baserom_e3.gba", 0x8F38E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F390:
 	.word gGameState
 _0808F394:
@@ -31343,7 +31466,7 @@ FunkyGame_GetPlayerHp:
 	cmp r0, #0xb8
 	beq _0808F3F4
 	b _0808F40E
-	.incbin "baserom_e3.gba", 0x8F3DA, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F3DC:
 	.word gGameState
 _0808F3E0:
@@ -31395,7 +31518,7 @@ FunkyGame_InitChallenge:
 	cmp r0, #0xb8
 	beq _0808F448
 	b _0808F460
-	.incbin "baserom_e3.gba", 0x8F432, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F434:
 	.word gBackground
 _0808F438:
@@ -31424,7 +31547,7 @@ _0808F460:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8F466, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGame_TickChallenge
 FunkyGame_TickChallenge:
@@ -31443,7 +31566,7 @@ FunkyGame_TickChallenge:
 	cmp r0, #0xb8
 	beq _0808F49E
 	b _0808F4BC
-	.incbin "baserom_e3.gba", 0x8F486, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F488:
 	.word gBackground
 _0808F48C:
@@ -31492,7 +31615,7 @@ FunkyGame_DrawChallengeHud:
 	cmp r0, #0xb8
 	beq _0808F4F6
 	b _0808F514
-	.incbin "baserom_e3.gba", 0x8F4DE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F4E0:
 	.word gBackground
 _0808F4E4:
@@ -31783,7 +31906,7 @@ FunkyGame_CheckFailed:
 	cmp r0, #0xb8
 	beq _0808F73E
 	b _0808F786
-	.incbin "baserom_e3.gba", 0x8F70E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F710:
 	.word gBackground
 _0808F714:
@@ -31846,7 +31969,7 @@ _0808F788:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8F78E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGame_CheckWon
 FunkyGame_CheckWon:
@@ -31865,7 +31988,7 @@ FunkyGame_CheckWon:
 	cmp r0, #0xb8
 	beq _0808F7CE
 	b _0808F802
-	.incbin "baserom_e3.gba", 0x8F7AE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F7B0:
 	.word gBackground
 _0808F7B4:
@@ -31914,7 +32037,7 @@ _0808F804:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8F80A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGame_GetResult
 FunkyGame_GetResult:
@@ -31935,7 +32058,7 @@ FunkyGame_GetResult:
 	cmp r0, #0xb8
 	beq _0808F842
 	b _0808F84E
-	.incbin "baserom_e3.gba", 0x8F82E, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F830:
 	.word gBackground
 _0808F834:
@@ -31988,7 +32111,7 @@ FunkyGame_ClearResult:
 	movs r1, #0
 	str r1, [r0]
 	bx lr
-	.incbin "baserom_e3.gba", 0x8F886, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F888:
 	.word gGameState
 
@@ -32005,7 +32128,7 @@ FunkyGame_HasGuns:
 	blt _0808F8A8
 	movs r0, #1
 	b _0808F8AA
-	.incbin "baserom_e3.gba", 0x8F8A2, 0x2
+	.hword 0x0000 @ alignment padding
 _0808F8A4:
 	.word gBackground
 _0808F8A8:
@@ -32013,7 +32136,7 @@ _0808F8A8:
 _0808F8AA:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8F8AE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGame_AddDestroyed
 FunkyGame_AddDestroyed:
@@ -32044,7 +32167,7 @@ FunkyDestroy_InitChallenge:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8F8E6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyDestroy_TickChallenge
 FunkyDestroy_TickChallenge:
@@ -32052,7 +32175,7 @@ FunkyDestroy_TickChallenge:
 	bl FunkyGame_CountDown
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8F8F2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyDestroy_DrawHud
 FunkyDestroy_DrawHud:
@@ -32191,7 +32314,7 @@ _0808F9FC:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8FA0A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGame_CountKongs
 FunkyGame_CountKongs:
@@ -32216,7 +32339,7 @@ _0808FA28:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8FA36, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGame_CountSafeKongs
 FunkyGame_CountSafeKongs:
@@ -32247,7 +32370,7 @@ _0808FA60:
 	pop {r4, r5}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8FA6E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyProtect_InitChallenge
 FunkyProtect_InitChallenge:
@@ -32371,7 +32494,7 @@ _0808FB78:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8FB8A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyProtect_TickChallenge
 FunkyProtect_TickChallenge:
@@ -32535,7 +32658,7 @@ _0808FCCC:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8FCDA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyDisarm_InitChallenge
 FunkyDisarm_InitChallenge:
@@ -32574,7 +32697,7 @@ FunkyDisarm_TickChallenge:
 	bl FunkyGame_CountDown
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8FD26, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyDisarm_DrawHud
 FunkyDisarm_DrawHud:
@@ -32704,7 +32827,7 @@ FunkyRace_InitChallenge:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8FE36, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyRace_TickChallenge
 FunkyRace_TickChallenge:
@@ -32712,7 +32835,7 @@ FunkyRace_TickChallenge:
 	bl FunkyGame_CountUp
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8FE42, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyRace_DrawHud
 FunkyRace_DrawHud:
@@ -32886,12 +33009,12 @@ FunkyGyrocopter_TickChallenge:
 	bl FunkyGame_CountDown
 	pop {r0}
 	bx r0
-	.incbin "baserom_e3.gba", 0x8FFB2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyGyrocopter_DrawHud
 FunkyGyrocopter_DrawHud:
 	bx lr
-	.incbin "baserom_e3.gba", 0x8FFB6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start FunkyCheckpoints_GetList
 FunkyCheckpoints_GetList:
@@ -32906,7 +33029,7 @@ FunkyCheckpoints_GetList:
 	cmp r0, #0xea
 	beq _0808FFDC
 	b _0808FFDE
-	.incbin "baserom_e3.gba", 0x8FFCE, 0x2
+	.hword 0x0000 @ alignment padding
 _0808FFD0:
 	.word gBackground
 _0808FFD4:

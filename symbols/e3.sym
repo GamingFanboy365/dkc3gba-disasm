@@ -855,9 +855,9 @@
 08016004 Link_VBlankUpdate               ; prototype only: link-cable library, per-VBlank step called by IrqVBlank when gLinkEnabled: with IME off collects the 4 players' receive counters, copies received packets, queues the next send packet; then starts timer 3 (reload 0xA4FB, IRQ) and SIO multi-player send (SIOMLT_SEND 0xF001, SIOCNT start); returns the status byte +0xE4
 080163E0 Link_ReleaseFrame               ; prototype only: gLink +0xE5 = 0 (lets Link_VBlankUpdate latch the next exchange); called once per frame by the level loop while linked [tentative]
 08017400 Particles_BuildOam_Thumb        ; [tentative] Thumb-to-ARM veneer for routine at 0x08015C04
-08017404 Particles_BuildOam_Thumb_L5C04  ; local. inside Particles_BuildOam_Thumb (reached by a long bl used as a jump, or not a function start)
+08017404 Particles_BuildOam_Thumb_L5C04  ; local. arm. ARM half of the bx pc veneer: three zero words (executed as andeq), push, then bx into the Thumb body Particles_BuildOam
 0801741C Particles_BuildOam              ; Thumb body entered from the ARM wrapper at 0x08015C10 (Particles_BuildOam_Thumb): emitter particles -> OAM (attr0 +0x38, attr1 +0x3A, priority +0x3C, size +0x40)
-080174B4 Particles_BuildOam_L5CB4        ; local. inside Particles_BuildOam (reached by a long bl used as a jump, or not a function start)
+080174B4 Particles_BuildOam_L5CB4        ; local. arm. ARM tail after the body's bx pc: three zero words (executed as andeq), pop, bx lr
 080174D0 Grid_Create                     ; (x0, y0, x1, y1, xshift, yshift): allocates the grid header + cell heads
 0801752C Grid_FreeNode                   ; (grid, node): pushes the node on the free list +0x20
 08017538 Grid_AllocNode                  ; (grid) -> node popped from the free list +0x20
@@ -1004,9 +1004,9 @@
 0801BEC4 Toboggan_GetMoveAngle           ; ArcTan2(-vy, vx)
 0801BEEC Toboggan_GetSpeed               ; sqrt(vx^2 + vy^2) >> 4
 0801BF18 Toboggan_GetGroundAngle         ; returns sled +0x154 (ground angle under the sled)
-0801BF24 Decor357_Init                   ; class 357: looping 6-frame metal bar piece (bank 0x124) in Fire-Ball Frenzy / Blazing Bazukas / Krack Shot Kroc; palette 0x9F in some rooms [emu]
-0801BF50 Decor357_Update                 ; class 357: AnimChannel_AdvanceLooped 0x30
-0801BF60 Decor357_Destroy                ; class 357; bx lr stub, missed by generator
+0801BF24 FactoryRoller_Init                   ; class 357: looping 6-frame metal bar piece (bank 0x124) in Fire-Ball Frenzy / Blazing Bazukas / Krack Shot Kroc; palette 0x9F in some rooms [emu]
+0801BF50 FactoryRoller_Update                 ; class 357: AnimChannel_AdvanceLooped 0x30
+0801BF60 FactoryRoller_Destroy                ; class 357; bx lr stub, missed by generator
 0801BF64 DrainpipeDecor_Init             ; class 192: static pipe sprite, priority 0xFC; missed by generator
 0801BF6C DrainpipeDecor_Update           ; class 192; bx lr stub, missed by generator
 0801BF70 DrainpipeDecor_Destroy          ; class 192; bx lr stub, missed by generator
@@ -1044,18 +1044,18 @@
 0801C9C4 InvincibilityBarrel_Update      ; class 46
 0801C9D8 InvincibilityBarrel_Destroy     ; class 46: bx lr stub (missed by generator)
 0801C9DC InvincibilityBarrel_HandleMessage; message 1 (touched): Barrel_SpawnBreakEffects, placement done, destroyed
-0801CA10 Barrel35_Init                   ; class 35 (not placed in any parsed room list): rotating barrel with overlay sprites; group 32
-0801CA80 Barrel35_Update                 ; class 35: message, state; after the shot: Barrel_SpawnBlastSmoke
-0801CAE0 Barrel35_Destroy                ; class 35
-0801CAEC Barrel35_ReadPlacement          ; path box, start/target direction, timers from the placement
-0801CB98 Barrel35_HandleMessage          ; message 4 (Kong entered) -> Barrel35_StateOccupied
-0801CBC8 Barrel35_StateIdle              ; rotates toward its direction; toggles the overlay every 30 frames
-0801CC60 Barrel35_StateOccupied          ; Kong inside
-0801CDC4 Barrel35_DrawLetterOverlay      ; sprite from bank 0x37 (letter "G") 12 px above the barrel
-0801CE1C Barrel35_DrawDigitOverlay       ; sprite from bank 0x43 (digits 1-5) 12 px above the barrel, frame from a countdown
-0801CEB8 Barrel35_UpdatePath             ; moves along its placement box (Barrel35_StepPathX/Y)
-0801CF74 Barrel35_StepPathX              ; x step inside the box (+4..+8 limits, speed +0x16 eases by 0x20 at the ends)
-0801D01C Barrel35_StepPathY              ; y step inside the box (+0xC..+0x10)
+0801CA10 RotatableBarrel_Init                   ; class 35 (not placed in any parsed room list): rotating barrel with overlay sprites; group 32
+0801CA80 RotatableBarrel_Update                 ; class 35: message, state; after the shot: Barrel_SpawnBlastSmoke
+0801CAE0 RotatableBarrel_Destroy                ; class 35
+0801CAEC RotatableBarrel_ReadPlacement          ; path box, start/target direction, timers from the placement
+0801CB98 RotatableBarrel_HandleMessage          ; message 4 (Kong entered) -> RotatableBarrel_StateOccupied
+0801CBC8 RotatableBarrel_StateIdle              ; rotates toward its direction; toggles the overlay every 30 frames
+0801CC60 RotatableBarrel_StateOccupied          ; Kong inside
+0801CDC4 RotatableBarrel_DrawLetterOverlay      ; sprite from bank 0x37 (letter "G") 12 px above the barrel
+0801CE1C RotatableBarrel_DrawDigitOverlay       ; sprite from bank 0x43 (digits 1-5) 12 px above the barrel, frame from a countdown
+0801CEB8 RotatableBarrel_UpdatePath             ; moves along its placement box (RotatableBarrel_StepPathX/Y)
+0801CF74 RotatableBarrel_StepPathX              ; x step inside the box (+4..+8 limits, speed +0x16 eases by 0x20 at the ends)
+0801D01C RotatableBarrel_StepPathY              ; y step inside the box (+0xC..+0x10)
 0801D0C4 Barrel20_Init                   ; class 20 [emu]
 0801D1C8 Barrel20_Update                 ; class 20 [emu]
 0801D3B8 Barrel20_Destroy                ; class 20 [emu]
@@ -1734,8 +1734,8 @@
 0802FC64 KastleKaosOrb_Update            ; classes 310/311: every 3 frames ObjPalette_SetBrightnessRange(palette, 3, 14, -1) (glow cycling)
 0802FC94 KastleKaosOrb_Destroy           ; classes 310/311; empty bx lr stub, missed by generator
 0802FC98 KastleKaosSwirl_Init            ; class 312 (no placements): green swirl [anim: bank 0x103]
-0802FCBC KnautilusArenaDeco_Update       ; classes 314/315; empty bx lr stub, missed by generator
-0802FCC0 KnautilusArenaDeco_Destroy      ; classes 314/315; empty bx lr stub, missed by generator
+0802FCBC KastleKaosSwirl_Update          ; RENAME of KnautilusArenaDeco_Update: prototype class 307 (retail 312) Update slot; the prototype has no classes 313-315. Empty bx lr stub, missed by generator
+0802FCC0 KastleKaosSwirl_Destroy         ; RENAME of KnautilusArenaDeco_Destroy: prototype class 307 (retail 312) Destroy slot. Empty bx lr stub, missed by generator
 0802FCC4 Math_CatmullRom                 ; (p0, p1, p2, p3, t 8.8): Catmull-Rom interpolation; used by KroctopusTentacle_PlaceSegments
 0802FD1C Kroctopus_GetPlayerZone         ; player x < 0x5A px -> 0, > 0xEF px -> 2, else 1 (selects the tentacle)
 0802FD50 KroctopusEye_SetMode            ; (eye, mode): -1 none, 0 aim, 1 aim visible, 2 wobble, 3 hidden (old mode saved in +4)
@@ -2107,7 +2107,7 @@
 0803ED14 Dixie_StateToAnimal             ; inside animal barrel (group 53, EnguardeBarrel); spawns animal, sfx 0x74/0x60
 0803EE88 Dixie_StateInBarrel93           ; inside barrel of group 93 [tentative]
 0803EEE8 Dixie_StateInBlast              ; inside Barrel32 (group 30); fires in 8 directions, speed 0x700 (0x300 in water)
-0803F110 Dixie_StateInBarrel35           ; inside barrel of class 35 (group 32)
+0803F110 Dixie_StateInRotatableBarrel           ; inside barrel of class 35 (group 32)
 0803F2E0 Dixie_StateBlasted              ; flying after being fired from a barrel
 0803F830 Dixie_StateToboggan             ; riding the toboggan (camera style, hitbox, anim); checked by Player_IsRidingToboggan
 0803F898 Dixie_StateClimb                ; vertical rope climb
@@ -2282,7 +2282,7 @@
 0804C208 Kiddy_StateToAnimal             ; twin of Dixie_StateToAnimal
 0804C370 Kiddy_StateInBarrel93           ; twin of Dixie_StateInBarrel93
 0804C3D0 Kiddy_StateInBlast              ; twin of Dixie_StateInBlast
-0804C5F8 Kiddy_StateInBarrel35           ; twin of Dixie_StateInBarrel35
+0804C5F8 Kiddy_StateInRotatableBarrel           ; twin of Dixie_StateInRotatableBarrel
 0804C7C8 Kiddy_StateBlasted              ; Kiddy counterpart of Dixie_StateBlasted (Player_BlastFromBarrel)
 0804CCF0 Kiddy_StateRideToboggan         ; riding the toboggan (data +0x1C8 = sled, Toboggan_HandleMessage); twin of 0x0803F748
 0804CD58 Kiddy_StateClimb                ; twin of Dixie_StateClimb
@@ -2495,7 +2495,7 @@
 08059CE4 DixiePartner_StateHiddenToAnimal; action 0x2C: sets actor flag 0x40; missed by generator
 08059CF0 DixiePartner_StateHiddenInObject; action 0x2D: sets flag 0x40; missed by generator
 08059CFC DixiePartner_StateHiddenInBlast ; action 0x26: sets flag 0x40; missed by generator
-08059D08 DixiePartner_StateHiddenInBarrel35; action 0x2A: sets flag 0x40; missed by generator
+08059D08 DixiePartner_StateHiddenInRotatableBarrel; action 0x2A: sets flag 0x40; missed by generator
 08059D14 DixiePartner_StateHiddenInBarrel33; action 0x27: sets flag 0x40; missed by generator
 08059D20 DixiePartner_StateHiddenInBarrel93; action 0x28: sets flag 0x40; missed by generator
 08059D2C DixiePartner_StateHiddenInWarpBarrel; action 0x29: sets flag 0x40; missed by generator
@@ -2637,7 +2637,7 @@
 0805D8B4 KiddyPartner_StateHiddenToAnimal; action 0x2C; missed by generator
 0805D8C0 KiddyPartner_StateHiddenInObject; action 0x2D; missed by generator
 0805D8CC KiddyPartner_StateHiddenInBlast ; action 0x26; missed by generator
-0805D8D8 KiddyPartner_StateHiddenInBarrel35; action 0x2A; missed by generator
+0805D8D8 KiddyPartner_StateHiddenInRotatableBarrel; action 0x2A; missed by generator
 0805D8E4 KiddyPartner_StateHiddenInBarrel33; action 0x27; missed by generator
 0805D8F0 KiddyPartner_StateHiddenInBarrel93; action 0x28; missed by generator
 0805D8FC KiddyPartner_StateHiddenInWarpBarrel; action 0x29; missed by generator
@@ -4128,9 +4128,9 @@
 08084B80 MapCircleSecret_IsKongInRing    ; map Kong (class 57) in a water vehicle (sub_0808C09C) and 20..90 px away
 08084BE4 MapSecret_LineSide353           ; (x, y, line): 1 if (x,y) is on the non-negative side of the line
 08084C00 MapCircleSecret_IsNextCrossing  ; (previous line, line): crossing order check for the circle
-08084C3C Decor365_Init                   ; class 365: static map sprite (bank 0x1B0), not placed in any room; missed by generator
-08084C58 Decor365_Update                 ; class 365: looped anim
-08084C68 Decor365_Destroy                ; class 365; bx lr stub, missed by generator
+08084C3C MapCloud_Init                   ; class 365: static map sprite (bank 0x1B0), not placed in any room; missed by generator
+08084C58 MapCloud_Update                 ; class 365: looped anim
+08084C68 MapCloud_Destroy                ; class 365; bx lr stub, missed by generator
 08084C6C WorldMapEvent_Init              ; allocates 0x03001210 and starts scripted event gGameState+0x108 (1-8)
 08084CEC WorldMapEvent_Update            ; per-frame dispatch of the running world-map event
 08084D58 WorldMapEvent_Free              ; unreferenced, missed by generator
@@ -4223,9 +4223,9 @@
 0808637C WorldMapPartner_StateRoamIdle   ; -> StateRoamMove when far from the Kong
 080863A8 WorldMapPartner_StateInVehicle  ; follows the vehicle; -> StateWait when the Kong left it
 080863EC WorldMapPartner_StateCableCar   ; follows the cable car; -> StateWait when the Kong got off
-0808641C Decor368_Init                   ; class 368: static map sprite (bank 0x1B3), not placed in any room; missed by generator
-08086438 Decor368_Update                 ; class 368: looped anim
-08086448 Decor368_Destroy                ; class 368; bx lr stub, missed by generator
+0808641C MapGlow_Init                   ; class 368: static map sprite (bank 0x1B3), not placed in any room; missed by generator
+08086438 MapGlow_Update                 ; class 368: looped anim
+08086448 MapGlow_Destroy                ; class 368; bx lr stub, missed by generator
 0808644C MapGyrocopter_Spawn             ; spawns class 62 (gGameState+0xCC == 4)
 080864B4 MapGyrocopter_Init              ; class 62 world-map vehicle 4
 080866D4 MapGyrocopter_Update            ; class 62
@@ -4579,9 +4579,9 @@
 0808FFE8 FunkyCheckpoints_GetNext        ; (id) -> following id in the list, wrapping to the first
 08090014 FunkyCheckpoints_GetLast        ; last id of the list (the finish line), -1 if none
 08090040 FunkyCheckpoints_GetSecondLast  ; id before the last one, -1 if none
-0809006C Dummy240_Init                   ; class 240: no art (bank -1), never placed; only sets actor flag 0x40 (not drawn) (missed by generator)
-08090078 Dummy240_Update                 ; class 240 (missed by generator: bx lr stub)
-0809007C Dummy240_Destroy                ; class 240 (missed by generator: bx lr stub)
+0809006C WaterSurfaceStub_Init                   ; class 240: no art (bank -1), never placed; only sets actor flag 0x40 (not drawn) (missed by generator)
+08090078 WaterSurfaceStub_Update                 ; class 240 (missed by generator: bx lr stub)
+0809007C WaterSurfaceStub_Destroy                ; class 240 (missed by generator: bx lr stub)
 08090080 FunkyGyrocopter_CheckWon        ; returns 0 (unused fifth challenge)
 08090084 FunkyKong_Init                  ; class 237 [anim]: swimming Kong to protect in challenge Protect (Cobra Track 1); placement +8 selects one of nine Kong anim banks 0xAB-0xB3
 0809016C FunkyKong_Update                ; class 237: bobbing (SineOffset at +0xD0)
@@ -5856,3 +5856,168 @@
 080A85FC SndArm_SDiv64                   ; arm. prototype version: overflow and divide-by-zero asserts (undefined instruction 0xE7FFFFFF) before the retail body
 080A8320 SndArm_SongEvNoteOff_L8320      ; local. per-channel helper of SndArm_SongEvNoteOff (entered with bleq, rejoins the loop by a computed jump)
 08085C40 WorldMapPartner_IsInVehicle     ; partner (class 57) is in WorldMapPartner_StateInVehicle
+08000004 gRomHeader                      ; data. cartridge header after the entry branch: logo, title, game/maker codes, checksum; words in it that look like pointers are coincidences
+08002278 AlignPad_UnusedArm_Sqrt         ; data. 8 bytes of zero padding (alignment) before UnusedArm_Sqrt
+08002494 AlignPad_UnusedArm_UDiv         ; data. 12 bytes of zero padding (alignment) before UnusedArm_UDiv
+080024E0 UnusedArm_UDiv_L2510            ; local. arm. unrolled shift-subtract steps of UnusedArm_UDiv, entered by its computed jump (add pc, pc, r3, lsl #2)
+08002668 AlignPad_UnusedArm_SDiv         ; data. 8 bytes of zero padding (alignment) before UnusedArm_SDiv
+08003150 Grid_InsertBox                  ; missed by generator; no callers. (grid, record): Grid_PushValue(record) into every cell of its box (as US 0x08003180)
+08004FFC FreeIfHeapPtr_UnusedStub        ; unreferenced, missed by generator. bx lr stub (between FreeIfHeapPtr and Heap_DebugHook) [auto]
+08008040 BgPalette_UnusedStub            ; unreferenced, missed by generator. bx lr stub (between BgPalette_CrossFadeApply and Palette_ScaleRange); as US 0x0800807C
+0800C240 Sprite_GetFrame                 ; unreferenced, missed by generator. (sprite) -> s16 8.8 frame (+0x16)
+0800C248 Sprite_GetAnimAlt               ; unreferenced, missed by generator. (sprite) -> anim index (+0x1D), same result as Sprite_GetAnim
+0800FE20 Background_UnusedInitWrapper    ; unreferenced, missed by generator. push, bl Background_Init, pop
+08014424 ResCache_UnusedReturn0          ; unreferenced, missed by generator. returns 0 (between ResCache_Load and IsVramAddress) [auto]
+08015518 AlignPad_AdaptiveHuffman_DecodeBytes ; data. 8 bytes of zero padding (alignment) before AdaptiveHuffman_DecodeBytes
+0801560C AlignPad_AdaptiveHuffman_InitTree_Arm ; data. 4 bytes of zero padding (alignment) before AdaptiveHuffman_InitTree_Arm
+08015630 AdaptiveHuffman_InitTree_Arm_L56F0 ; local. arm. ARM tail: pop, bx lr; the Thumb half returns here through bx pc at 0x080156EC
+080157E4 AlignPad_AdaptiveHuffman_Rescale_Arm ; data. 12 bytes of zero padding (alignment) before AdaptiveHuffman_Rescale_Arm
+08015810 AdaptiveHuffman_Rescale_Arm_L58D0 ; local. arm. ARM tail: pop, bx lr; the Thumb half returns here through bx pc at 0x080158CC
+0801583C AlignPad_AdaptiveHuffman_ReadByte ; data. 4 bytes of zero padding (alignment) before AdaptiveHuffman_ReadByte
+08015894 gNibbleBitReverse               ; data. 16-byte nibble bit-reverse table used by AdaptiveHuffman_ReadByte (followed by 12 bytes of zero padding)
+08015908 AlignPad_StaticHuffman_DecodeHalfwords ; data. 8 bytes of zero padding (alignment) before StaticHuffman_DecodeHalfwords
+080159A4 Vec2_Length_impl_L5A64          ; local. arm. smull part of Vec2_Length_impl (entered by ldr r0, =; bx r0)
+080159C4 Vec2_Length_impl_L5A84          ; local. Thumb tail of Vec2_Length_impl (the ARM part returns with ldr lr, =; bx lr)
+080159D8 AlignPad_RandomBelow_impl       ; data. 8 bytes of zero padding (alignment) before RandomBelow_impl
+08015A04 AlignPad_RandomBelow_r_impl     ; data. 12 bytes of zero padding (alignment) before RandomBelow_r_impl
+08015A54 AlignPad_FixedMul16_Thumb       ; data. 12 bytes of zero padding (alignment) before FixedMul16_Thumb
+08015A78 FixedMul16_L5B38                ; local. Thumb return path of FixedMul16 (add r2, pc, #1; bx r2): four zero halfwords executed as movs r0, r0, then bx lr
+08015A82 AlignPad_MulHigh32_Thumb        ; data. 14 bytes of zero padding (alignment) before MulHigh32_Thumb
+08015AA4 MulHigh32_L5B64                 ; local. Thumb return path of MulHigh32 (add r2, pc, #1; bx r2): four zero halfwords executed as movs r0, r0, then bx lr
+08015AB2 AlignPad_Dma_Stop               ; data. 14 bytes of zero padding (alignment) before Dma_Stop
+08015AE4 AlignPad_HDma_Start             ; data. 12 bytes of zero padding (alignment) before HDma_Start
+08015B38 Link_Start                      ; prototype only, unreferenced link-cable library, missed by generator. Sets gLink magic 0xC0DEF00D, IME off, 4 players, clears the ring buffers, installs its IRQ vectors and programs RCNT/SIOCNT for multi-player mode [tentative]
+08015C40 Link_ClearFrameState            ; prototype only, unreferenced link-cable library, missed by generator. Zeroes gLink +0xE0, +0x50, +0xD4, +0xE5, +0xE4
+08015C64 Link_Create                     ; prototype only, unreferenced link-cable library, missed by generator. Allocates gLink (0x100 bytes, magic 0xC0DEF00D) and its buffers, copies the IRQ code 0x08017090-0x080173F8 to RAM [tentative]
+08015D3C Link_Destroy                    ; prototype only, unreferenced link-cable library, missed by generator. Frees the 7 buffers and gLink
+08015DCC Link_SetIrqHandler              ; prototype only, unreferenced link-cable library, missed by generator. (irq, handler) -> old: table 0x03001230 indexed through the byte map 0x080DDC94
+08015DE8 Link_IsCreated                  ; prototype only, unreferenced link-cable library, missed by generator. gLink != NULL
+08015E04 Link_Poll                       ; prototype only, unreferenced link-cable library, missed by generator. Reads SIOCNT (player id to +0xE7, error bit), updates the connection flags +0xF0/+0x50 per player [tentative]
+08015F48 Link_SetPlayerCount             ; prototype only, unreferenced link-cable library, missed by generator. (n): +0x2C = n, keeps only the first n connected bits of +0xF0
+08015F74 Link_IsIdle                     ; prototype only, unreferenced link-cable library, missed by generator. (+0xD4 & 0x30) == 0 [tentative]
+08015F98 Link_IsPlayerConnected          ; prototype only, unreferenced link-cable library, missed by generator. (player): +0xF0 bit (0x10 << player)
+08015FBC Link_GetPacketSize              ; prototype only, unreferenced link-cable library, missed by generator. returns 0x10 [tentative]
+08015FC0 Link_GetPlayerCount             ; prototype only, unreferenced link-cable library, missed by generator. gLink +0x2C
+08015FCC Link_RestoreIrq                 ; prototype only, unreferenced link-cable library, missed by generator. IME off, restores the IRQ vector 0x03007FFC (+0xD8) and IE (+0xDC), IME on
+08016000 Link_UnusedStub                 ; prototype only, unreferenced link-cable library, missed by generator. bx lr
+08016314 Link_ReceivePacket              ; prototype only, unreferenced link-cable library, missed by generator. (dst, size, player): copies the player's 0x14-byte slot (+0x80) and checks its checksum; a bad packet from a connected player sets error bit 8 in +0x50
+08016380 Link_SendPacket                 ; prototype only, unreferenced link-cable library, missed by generator. (src): copies 16 bytes to +0x6C and stores their Link_Checksum at +0x7C
+080163B0 Link_GetField68                 ; prototype only, unreferenced link-cable library, missed by generator. gLink byte +0x68 [tentative]
+080163C0 Link_GetPlayerId                ; prototype only, unreferenced link-cable library, missed by generator. gLink byte +0xE7 (SIOCNT id bits saved by Link_Poll)
+080163D0 Link_GetStatusFlags             ; prototype only, unreferenced link-cable library, missed by generator. gLink +0xD4
+080163F4 Link_BeginFrame                 ; prototype only, unreferenced link-cable library, missed by generator. +0xE0 = 1 (calls Link_ReleaseFrame first if it was 0)
+08016418 Link_EndFrame                   ; prototype only, unreferenced link-cable library, missed by generator. +0xE0 = 0 (calls Link_ReleaseFrame if it was set)
+0801643C Link_InFrame                    ; prototype only, unreferenced link-cable library, missed by generator. gLink +0xE0
+0801644C Link_AllAgree                   ; prototype only, unreferenced link-cable library, missed by generator. (value): sends it, returns 1 if players 0 and 1 both sent the same value [tentative]
+08016490 Link_ExchangeStringA            ; prototype only, unreferenced link-cable library, missed by generator. sends a string (StrLen/StrCpy) and compares the received ones with StrCmp [tentative]
+08016528 Link_ExchangeStringB            ; prototype only, unreferenced link-cable library, missed by generator. variant of Link_ExchangeStringA [tentative]
+080165E4 Link_EnableSerialIrq            ; prototype only, unreferenced link-cable library, missed by generator. IME off, IE serial/timer bits, TM3CNT_H, IME on [tentative]
+08016634 Link_UnusedStubB                ; prototype only, unreferenced link-cable library, missed by generator. bx lr
+08016638 Link_VerifyChecksum             ; prototype only, unreferenced link-cable library, missed by generator. (buf, size, sum) -> 1 if Link_Checksum(buf, size) == sum
+08016658 Link_StartTransfer              ; prototype only, unreferenced link-cable library, missed by generator. [tentative]
+080166C0 Link_UpdatePlayerFlags          ; prototype only, unreferenced link-cable library, missed by generator. (player): bit masks from 0x080DDCB4/0x080DDCC4 against +0xF0/+0x50 [tentative]
+08016744 LinkMenu_Init                   ; prototype only, unreferenced link (multi-player) lobby screen, missed by generator: allocates its data (pointer 0x03000208), loads 3 anim banks, creates 9 sprites, a text layer and a text frame [tentative]
+080169A4 LinkMenu_Update                 ; prototype only, unreferenced lobby screen. Runs the 5 lobby steps [tentative]
+080169F0 LinkMenu_Destroy                ; prototype only, unreferenced lobby screen. Destroys the 8 sprites, unloads the bank, frees the data
+08016A50 LinkMenu_DrawText               ; prototype only, unreferenced lobby screen. TextBox_CreateFromId / Text_CenterInRect by Link_GetPlayerId [tentative]
+08016B30 LinkMenu_HandleInput            ; prototype only, unreferenced lobby screen. Link_Poll, Link_IsPlayerConnected, sfx [tentative]
+08016BF0 LinkMenu_IsSlotSet              ; prototype only, unreferenced lobby screen. (n): bit n of data +0x5C [tentative]
+08016C08 LinkMenu_GetField               ; prototype only, unreferenced lobby screen [tentative]
+08016C2C LinkMenu_DrawSprites            ; prototype only, unreferenced lobby screen. Places, scales and frames the player sprites (sine wave) [tentative]
+08016E98 LinkMenu_UpdatePlayers          ; prototype only, unreferenced lobby screen [tentative]
+08016EEC LinkMenu_Handshake              ; prototype only, unreferenced lobby screen. Waits for the fade, exchanges the 'XXXX' id string (0x080DDCD4) [tentative]
+08016FD0 LinkMenu_CheckId                ; prototype only, unreferenced lobby screen. StrCmp on the received id [tentative]
+08017008 LinkMenu_ExchangeKeys           ; prototype only, unreferenced lobby screen. Sends gKeysHeld and receives the 4 players' keys [tentative]
+08017084 AlignPad_Particles_BuildOam_Thumb ; data. 12 bytes of zero padding (alignment) before Particles_BuildOam_Thumb
+08017090 Link_IrqDispatch_Arm            ; arm. prototype only, unreferenced link-cable library, missed by generator. Interrupt dispatcher (copied to RAM by Link_Create): reads IE&IF, picks the first pending source in a fixed priority order, acknowledges it and calls its handler from 0x03001230 with IME nesting [tentative]
+080171C8 Link_Checksum                   ; prototype only, unreferenced link-cable library, missed by generator. (buf, n <= 16) -> 8-bit sum of the bytes, unrolled loop entered by a computed jump
+080171D4 Link_Checksum_L71D4             ; local. Thumb unrolled body of Link_Checksum (add pc target)
+0801721C AlignPad_Particles_BuildOam_ThumbB ; data. 4 bytes of zero padding (alignment) before Particles_BuildOam_Thumb
+08017220 Link_OnSerialIrq                ; prototype only, unreferenced link-cable library, missed by generator. Serial/timer interrupt handler: SIOMULTI0-3 into the receive slots, SIOMLT_SEND 0xF001 handshake, TM3CNT [tentative]
+080173F8 AlignPad_Particles_BuildOam_ThumbC ; data. 8 bytes of zero padding (alignment) before Particles_BuildOam_Thumb
+080174C8 AlignPad_Grid_Create            ; data. 8 bytes of zero padding (alignment) before Grid_Create
+080179F2 AlignPad_Sprite_BuildOamScaled_Arm ; data. 14 bytes of zero padding (alignment) before Sprite_BuildOamScaled_Arm
+08017C5C gObjShapeWidths                 ; data. 12 bytes: OBJ width in pixels per shape/size
+08017C68 gObjShapeHeights                ; data. 12 bytes: OBJ height in pixels per shape/size
+08019608 EnguardeBarrel_StateNone        ; empty initial state set by EnguardeBarrel_Init; missed by generator (bx lr)
+0801E1C0 ReturnBarrel_UnusedStepUp       ; prototype only; unreferenced, missed by generator. ReturnBarrel_UnusedStub(r0, 1) [tentative]
+0801E1CC ReturnBarrel_UnusedStepDown     ; prototype only; unreferenced, missed by generator. ReturnBarrel_UnusedStub(r0, -1) [tentative]
+0801E1E0 ReturnBarrel_UnusedReturn0      ; unreferenced, missed by generator. returns 0 (between ReturnBarrel_UnusedStub and ReturnBarrel_ReadPlacement) [auto]
+08021B2C DkBarrel_UnusedReturn0          ; unreferenced, missed by generator. returns 0 (between DkBarrel_Break and DkBarrel_StateIdle) [auto]
+08024B80 Arich_Destroy                   ; class Destroy slot: empty bx lr stub; missed by generator
+08024DD8 Arich_StateLoopMarker           ; empty state; script steps holding it are the markers Arich_RewindToMarker searches for (Arich's step lists at 0x086ECD28..); missed by generator
+080253A0 Arich_StateNone                 ; empty initial state set by Arich_Init before Arich_FindAndStartScript; missed by generator
+08026890 Barbos_StateNone                ; empty initial state set by Barbos_Init before Barbos_StartScript; missed by generator
+08026EFC Barbos_StateDone                ; empty final state: last step of Barbos' list after Barbos_StateDefeated; Barbos_UpdateIdleAnim skips it; missed by generator
+0802B174 KaosGlove_Destroy               ; empty bx lr stub (class Destroy slot); missed by generator
+0802B394 KaosMissile_Destroy             ; empty bx lr stub (class Destroy slot); missed by generator
+0802BCF8 Kaos_StateNone                  ; empty initial state set by Kaos_Init before Kaos_StartScript; missed by generator
+0802EDB4 KRoolPlatform_StateNone         ; empty state: set by KRoolPlatform_Init and by KRoolPlatform_StateMoveOnce at the path end; missed by generator
+080304FC Kroctopus_StateNone             ; empty initial state set by Kroctopus_Init before Kroctopus_ResetSequence; missed by generator
+08033FC8 FuseFlame_UnusedReturn0         ; unreferenced, missed by generator. returns 0 (between FuseFlame_StateBurnOut and HeldEnemy_SetDropState) [auto]
+08034EFC UnusedDkCoin_Destroy            ; class 70: empty bx lr stub (class table slot), missed by generator
+0803540C BearCoin_Destroy                ; empty bx lr stub (class Destroy slot); missed by generator
+080359D0 ConveyorRope_Update             ; prototype: empty bx lr stub in the class Update slot (retail Update stores placement +0x10 in gLevelState +0x50); missed by generator
+08058C9C DixiePartner_StateSwapSwim      ; partner state for a swim Kong swap (PlayerKong_CheckSwitchKongs, lead -> Kiddy/Dixie_StateSwitchSwim): zeroes data +0x2C/+0x30/+0x34; EU/JP use DixiePartner_StateSwap there instead; missed by generator
+080590F0 DixiePartner_UnusedJumpStubA    ; unreferenced, missed by generator. push, bl DixiePartner_StateJump, pop
+08059108 DixiePartner_UnusedJumpStubB    ; unreferenced, missed by generator. push, bl DixiePartner_StateJump, pop
+08059544 DixiePartner_UnusedStub         ; unreferenced, missed by generator. bx lr stub (between DixiePartner_MatchAirAnim and DixiePartner_StateRoll) [auto]
+08059D38 DixiePartner_StateHiddenInBarrel21 ; action 0x2B: sets flag 0x40; missed by generator
+0805B158 DixiePartner_StateOffstage      ; actions 0x58/0x59: sets flag 0x40; missed by generator
+0805C834 KiddyPartner_StateSwapSwim      ; twin of DixiePartner_StateSwapSwim; missed by generator
+0805CC0C KiddyPartner_UnusedJumpStubA    ; unreferenced, missed by generator. push, bl KiddyPartner_StateJump, pop
+0805CC24 KiddyPartner_UnusedJumpStubB    ; unreferenced, missed by generator. push, bl KiddyPartner_StateJump, pop
+0805D0A0 KiddyPartner_UnusedStub         ; unreferenced, missed by generator. bx lr stub (between KiddyPartner_MatchAirAnim and KiddyPartner_StateRoll) [auto]
+0805D908 KiddyPartner_StateHiddenInBarrel21 ; action 0x2B; missed by generator
+0805F000 KiddyPartner_StateOffstage      ; twin of DixiePartner_StateOffstage (sets flag 0x40), used by Partner_ReplaySnapshot; missed by generator
+08061F94 Player_IsNotIdle                ; prototype only; unreferenced, missed by generator. !Player_IsIdle() [tentative]
+08062AD0 Player_SetField3EC              ; prototype only; unreferenced, missed by generator. (u16 value): gPlayerData +0x3EC = value, and gPartnerData +0x3EC too when gGameState +0x1B (partner present) is set [tentative]
+08062C7C Player_UnusedStub               ; unreferenced, missed by generator. bx lr stub (between Player_UpdateInvincibility and Player_BlastFromBarrel) [auto]
+08064630 DoorHandle_Destroy              ; class 135 destroy callback (bx lr); missed by generator
+0806919C KongLetters_UnusedReturn0       ; unreferenced, missed by generator. returns 0 (between KongLetters_RestoreSaved and KongLetter_CollectedHook) [auto]
+0806ED4C Ripsaw_Halt                     ; sets the saw to StateHalted; unreferenced, missed by generator (as US 0x08070934)
+080764CC MainMenu_UnusedStub             ; unreferenced, missed by generator. bx lr stub (between MainMenu_UnusedStubD and MainMenu_Init) [auto]
+0807BB6C TeamSelect_Init                 ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. (data, ?): loads anim bank 0x76 and creates one sprite per player [tentative]
+0807BBE8 TeamSelect_StepChoice           ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. (keys, *choice): Left lowers the choice to -1, Right raises it to +1 [tentative]
+0807BC14 TeamSelect_IsBalanced           ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. 1 when the players' choices sum to 0 [tentative]
+0807BC48 TeamSelect_Update               ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. TeamSelect_StepChoice for each player, counts the players who picked a side, sfx [tentative]
+0807BD04 TeamSelect_Draw                 ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. player i's sprite at x = 120 + 80 * choice, y = 68 + 25 * i [tentative]
+08084594 MapBoat_DisableWalls            ; unreferenced, missed by generator; MapSurface_Disable on the wall records (US 0x080876E0) [tentative]
+08085C90 WorldMapPartner_IsOnCableCar    ; unreferenced, missed by generator (as US 0x08088F6C)
+08086090 WorldMapPartner_StateNone       ; empty initial state set by WorldMapPartner_Init; missed by generator
+08088E80 WorldMapKong_StateNone          ; empty initial state (bx lr), literal in WorldMapKong_Init; missed by generator
+0808E050 FunkyRecordB_IsUnset            ; prototype only; unreferenced, missed by generator. (room) -> 1 if gGameState+0x1DC[FunkyRoom_GetChallenge] is -1; a second per-challenge value next to the records at +0x1C8 [tentative]
+0808E07C FunkyRecordB_Set                ; prototype only; unreferenced, missed by generator. (room, value): gGameState+0x1DC[challenge] = value [tentative]
+0808E0B8 FunkyRecordB_Get                ; prototype only; unreferenced, missed by generator. (room) -> gGameState+0x1DC[challenge] [tentative]
+080952B0 Room_UnusedReturn236            ; unreferenced, missed by generator. returns 236 (between Room_IsHeroPage and AllTimeGreats_Init) [auto]
+0809D688 Frontend_UnusedStub             ; unreferenced, missed by generator. bx lr stub (between Frontend_GoToScreen and Frontend_PushScreen) [auto]
+080A15A4 Room_IsBeforeFurthestLevel      ; missed by generator; no callers. Same code shape as US 0x080A75DC [tentative]
+080A15E0 Room_IsPastSavedCheckpoint      ; missed by generator; no callers. Same code shape as US 0x080A7618 [tentative]
+080A2B8C Dojo_UnusedReturn0              ; unreferenced, missed by generator. returns 0 (between Dojo_GetCurrentCourse and Dojo_GetRoomForMapLocation) [auto]
+080A2DE0 Swanky_UnusedReturn0            ; unreferenced, missed by generator. returns 0 (between Swanky_GetWorld and Swanky_GetRoomForMapLocation) [auto]
+080A61A8 PlayerContact_UnusedStub        ; unreferenced, missed by generator. bx lr stub (between PlayerContact_Nullsub and EnemyHit_Nullsub) [auto]
+080A7718 gSndArmCodeSize                 ; data. u32 0x1510: byte size of the ARM sound code that follows (SndArm_StartChannel up to Snd_RequestSong), DMA-copied to IWRAM 0x03002A20 by Snd_Init (prototype: a mismatch calls Snd_Error)
+080A7A54 SndArm_UpdateSfxEnvelopes       ; arm. missed by generator. envelope step (SndArm_StepEnvelope) for the sfx channels in state 0x11/0x12 (as US 0x080ADDD4)
+080A7A70 SndArm_UpdateMusicEnvelopes     ; arm. missed by generator. envelope step for the music channels 0x03001590 (as US 0x080ADDF0)
+080A7AAC SndArm_StepEnvelope             ; arm. missed by generator. prototype: asserts phase (+4) < 7 ('adsr_acts table exceeded' via Snd_Error, then trap 0xE7FFFFFF), then jumps through gSndEnvPhaseTable
+080A7BA0 SndArm_EnvDecay                 ; arm. missed by generator. level falls to the sustain level (as US 0x080ADEFC)
+080A7EF0 SndArm_SongEvWait32Error        ; arm. prototype only; song event 4 (4-byte delta): Snd_Error('midi delta time of 4 bytes...') then trap 0xE7FFFFFF; retail points event 4 at SndArm_SongEvNoteOn
+080A7F0C SndArm_SongEvNoteOn             ; arm. missed by generator. song event 5: (key, velocity); in mono mode (gSndTrackMono) reuses the track's channel; no free channel -> Snd_ErrorTooManyNotes, which returns to 0x080A7F70
+080A7FCC SndArm_SongEvNoteOn_L7FCC       ; local. arm. unreachable: cleanup after the 'bad instrument pointer' assert trap (pops and skips the event)
+080A8098 SndArm_UpdateSong               ; arm. missed by generator. per track, subtract the tick rate and run due events through gSndSongEventTable (as US 0x080AE314)
+080A8124 SndArm_UpdateSong_L8124         ; local. arm. undefined-instruction trap word after the computed jump on the event number
+080A849C SndArm_SongEvProgram            ; arm. missed by generator. song event: program change (as US 0x080AE680)
+080A8528 SndArm_SongEvEndTrack           ; arm. missed by generator. song event: end of track (as US 0x080AE6E8)
+080A853C SndArm_SongEvTrap               ; arm. missed by generator. prototype: song event 12 is an undefined-instruction trap (0xE7FFFFFF) followed by ldr pc back into SndArm_UpdateSong (0x080A80EC); retail event 12 is SndArm_SongEvNop
+080A8540 SndArm_SongEvTrap_L8540         ; local. arm. unreachable after the trap: ldr pc back into SndArm_UpdateSong (0x080A80EC)
+080A95B0 gSndTooManyNotesMsgs            ; data. 16 pointers to the 'AUDIO ERROR, too many notes on channel N' messages in gSndErrorStrings (0x83 bytes apart), indexed by the channel byte +6 minus 1 in Snd_ErrorTooManyNotes
+080A9704 Snd_SeekToSection_Trap          ; data. prototype: Thumb 0xEFFF undefined-instruction trap and bx lr, hit when a track has no marker for gSongSection
+080A9708 Snd_SeekToSection_L9708         ; local. per-track marker test after the trap
+080D7948 AGBAssert_Trap                  ; data. Thumb 0xEFFF (undefined instruction: the stop path) and a branch to the epilogue; gen_asm cannot decode the trap
+080D7950 AGBAssert_LD7950                ; local. message-only path of AGBAssert (stop == 0)
+080DD2BC _kill                           ; prototype only (ARM libgloss); unreferenced, missed by generator: semihosting SWI 0xAB, reason 0x18 (ReportException) with 0x20026 (application exit) [tentative which of _kill/_exit]
+080DD2DC _exit                           ; prototype only (ARM libgloss); unreferenced, missed by generator: same semihosting exit call as _kill [tentative]
+080DD2FC _getpid                         ; prototype only (ARM libgloss); unreferenced, missed by generator: returns 1
+080DD348 _unlink                         ; prototype only (ARM libgloss); unreferenced, missed by generator: returns -1 [tentative]
+080DD350 _raise                          ; prototype only (ARM libgloss); unreferenced, missed by generator: empty [tentative]
+080DD4B4 isatty_UnusedStub               ; unreferenced, missed by generator. bx lr stub (between isatty and _lseek_r) [auto]

@@ -40,6 +40,11 @@ ARM_BAD_PREFIX = ("movw", "movt", "ldrd", "strd", "blx", "clz", "q", "pld", "bkp
                   "dmb", "dsb", "isb", "wfi", "wfe", "sev", "yield", "nop", "cps", "srs", "rfe", "setend",
                   "uadd", "usub", "sadd", "ssub", "uqadd", "smmul", "smmla", "usad", "hvc", "smc", "eret",
                   "lda", "stl", "crc", "aes", "sha", "it")
+# the sound code's asserts are the permanently undefined ARM instruction 0xE7FFFFFF
+ARM_TRAP = 0xE7FFFFFF
+THUMB_TRAP = 0xEFFF     # undefined in Thumb (ARMv4T); capstone reads it as the first half of a 32-bit instruction
+# SMULL/SMLAL (ARMv4 long multiplies, valid on the ARM7TDMI) share the "smul"/"smla" prefixes of the v5TE forms
+ARM_LONG_MUL = re.compile(r"^(smull|smlal)s?(eq|ne|cs|hs|cc|lo|mi|pl|vs|vc|hi|ls|ge|lt|gt|le)?$")
 CONDS = ("eq", "ne", "cs", "hs", "cc", "lo", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "al")
 
 
@@ -54,11 +59,12 @@ class Disasm:
         self.th = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
         self.arm = Cs(CS_ARCH_ARM, CS_MODE_ARM)
         self.insn = {}          # offset -> (size, mode, mnemonic, op_str)
-        self.words = {}         # offset -> ("lit"|"table", value)
+        self.words = {}         # offset -> ("lit"|"table"|"trap", value)
         self.labels = {}        # offset -> name
         self.funcs = set()      # offsets of function entries
         self.lit_labels = set() # literal words referenced by PC-relative loads
         self.forced_raw = set() # offsets that must be emitted raw
+        self.thumb_traps = set() # offsets of Thumb 0xEFFF assert traps
         allsyms = read_syms(ver)
         self.data_syms = {a: n for a, n, c in allsyms if c.startswith("data")}   # absolute value -> name
         # 'local.' symbols name an address inside a function (an epilogue or label reached by a long bl used
@@ -67,6 +73,19 @@ class Disasm:
         self.syms = {a - ROM_BASE: n for a, n, c in allsyms
                      if not c.startswith("data") and not c.startswith("local")}
         self.arm_syms = {a - ROM_BASE for a, n, c in allsyms if c.startswith("arm")}
+        # a 'local. arm.' symbol is ARM code; local symbols are decoded too (code reached only by a computed jump
+        # or a return address), but stay plain labels
+        # A local without 'arm' or 'Thumb' in its comment takes the mode of the function it sits in.
+        self.local_arm = set()
+        owner_arm = False
+        for a, n, c in sorted(allsyms):
+            if c.startswith("data"):
+                continue
+            if not c.startswith("local"):
+                owner_arm = c.startswith("arm")
+                continue
+            if " arm" in c[:12] or (owner_arm and "thumb" not in c.lower()):
+                self.local_arm.add(a - ROM_BASE)
 
     # ---------------------------------------------------------------- decoding
     def decode(self, off, mode):
@@ -81,7 +100,8 @@ class Disasm:
                 if i.mnemonic in THUMB_BAD or i.mnemonic.startswith("it"):
                     return None
             else:
-                if i.mnemonic.startswith(ARM_BAD_PREFIX) and not i.mnemonic.startswith(("ldrsb", "ldrsh")):
+                if i.mnemonic.startswith(ARM_BAD_PREFIX) and not i.mnemonic.startswith(("ldrsb", "ldrsh")) \
+                        and not ARM_LONG_MUL.match(i.mnemonic):
                     return None
             return (i.size, mode, i.mnemonic, i.op_str)
         return None
@@ -95,6 +115,10 @@ class Disasm:
                     break
                 r = self.decode(off, mode)
                 if r is None:
+                    if mode == "a" and off % 4 == 0 and u32(self.d, off) == ARM_TRAP:
+                        self.words[off] = ("trap", ARM_TRAP)          # assert: undefined instruction, no fall-through
+                    elif mode == "t" and u16(self.d, off) == THUMB_TRAP:
+                        self.thumb_traps.add(off)                     # Thumb assert trap
                     break
                 size, _, mn, ops = r
                 self.insn[off] = r
@@ -143,6 +167,11 @@ class Disasm:
             self.add_literal(((off + 4) & ~3) + imm, work, "t")
             return False
         if mn == "bx":
+            ret = self.thumb_return_addr(off)
+            if ret is not None:
+                self.labels.setdefault(ret, None)
+                work.append((ret, "t"))
+            self.literal_jump(off - 2, ops.strip(), work)          # ldr rA, =target ; bx rA
             if ops.strip() == "pc":                          # Thumb -> ARM veneer
                 a = (off + 4) & ~3
                 self.funcs.add(a)
@@ -156,10 +185,50 @@ class Disasm:
             return True
         return False
 
+    def literal_jump(self, at, reg, work):
+        """the instruction at 'at' is 'ldr reg, [pc, #n]' and a bx reg follows: the literal is a jump target
+        (odd: Thumb, 4-aligned: ARM) and is decoded as a label."""
+        p = self.insn.get(at)
+        if not p or p[2] != "ldr" or not p[3].startswith(reg + ", [pc, #"):
+            return
+        imm = int(p[3].split("#")[1].rstrip("]"), 0)
+        lit = ((at + 4) & ~3) + imm if p[1] == "t" else at + 8 + imm
+        if not 0 <= lit < len(self.d) - 3:
+            return
+        v = u32(self.d, lit)
+        if not ROM_BASE <= v < ROM_BASE + CODE_LIMIT:
+            return
+        if v & 1:
+            self.labels.setdefault((v & ~1) - ROM_BASE, None)
+            work.append(((v & ~1) - ROM_BASE, "t"))
+        elif not v & 3:
+            self.labels.setdefault(v - ROM_BASE, None)
+            work.append((v - ROM_BASE, "a"))
+
+    def thumb_return_addr(self, off):
+        """bx at off preceded by 'mov rA, pc; adds rA, #k; mov lr, rA' or 'ldr rA, =ret; mov lr, rA' (other
+        instructions may sit between mov lr and the bx): the call returns there (Thumb)."""
+        for back in range(2, 10, 2):
+            r = self.insn.get(off - back)
+            if r and r[2] == "mov" and re.match(r"lr, r\d+$", r[3]):
+                ra = r[3].split(", ")[1]
+                a = self.insn.get(off - back - 2)
+                m = self.insn.get(off - back - 4)
+                if a and m and a[2] == "adds" and re.match(ra + r", #", a[3]) and m[2] == "mov" and m[3] == ra + ", pc":
+                    k = int(a[3].split("#")[1], 0)
+                    return ((off - back - 4) + 4 + k) & ~1
+                if a and a[2] == "ldr" and a[3].startswith(ra + ", [pc, #"):          # ldr rA, =ret ; mov lr, rA
+                    lit = ((off - back - 2 + 4) & ~3) + int(a[3].split("#")[1].rstrip("]"), 0)
+                    v = u32(self.d, lit)
+                    if ROM_BASE <= v < ROM_BASE + CODE_LIMIT:
+                        return (v & ~1) - ROM_BASE
+                return None
+        return None
+
     def jump_table(self, off, work):
         """cmp rN,#K ... ldr rM,[pc,#] (=T) ... mov pc, rX  ->  K+1 words at T."""
         k = table = None
-        for back in range(2, 24, 2):
+        for back in range(2, 34, 2):
             r = self.insn.get(off - back)
             if not r:
                 continue
@@ -204,11 +273,29 @@ class Disasm:
             if m:
                 self.add_literal(off + 8 + int(m.group(1), 0), work, "a")
             if ops.startswith("pc"):
+                if m:
+                    v = u32(self.d, off + 8 + int(m.group(1), 0)) if 0 <= off + 8 + int(m.group(1), 0) < len(self.d) - 3 else 0
+                    if ROM_BASE <= v < ROM_BASE + CODE_LIMIT and not v & 3:     # ARM jump target (ldr pc, =label)
+                        self.labels.setdefault(v - ROM_BASE, None)
+                        work.append((v - ROM_BASE, "a"))
                 return base == "ldr"
             return False
         if base.startswith("bx"):
+            for back in (4, 8):                                       # add lr, pc, #n / mov lr, pc before the call
+                p = self.insn.get(off - back)
+                if p and p[1] == "a" and p[2] == "add" and p[3].startswith("lr, pc, #"):
+                    ret = off - back + 8 + int(p[3].split("#")[1], 0)
+                    self.labels.setdefault(ret, None)
+                    work.append((ret, "a"))
+                    break
+                if p and p[1] == "a" and p[2] == "mov" and p[3] == "lr, pc":
+                    ret = off - back + 8
+                    self.labels.setdefault(ret, None)
+                    work.append((ret, "a"))
+                    break
             prev = self.insn.get(off - 4)
             reg = ops.strip()
+            self.literal_jump(off - 4, reg, work)                   # ldr rA, =target ; bx rA
             if prev and prev[2] == "add" and prev[3].startswith(reg + ", pc, #"):
                 imm = int(prev[3].split("#")[1], 0)
                 dst = off - 4 + 8 + imm
@@ -219,6 +306,11 @@ class Disasm:
         if (base in ("pop", "ldm", "ldmia", "ldmfd") or base.startswith(("pop", "ldm"))) and "pc" in ops:
             return base in ("pop", "ldm", "ldmia", "ldmfd")
         if base in ("mov", "movs", "add", "sub") and ops.startswith("pc,"):
+            m = re.match(r"pc, pc, #(0x[0-9a-f]+|\d+)$", ops)
+            if m and base in ("add", "sub"):                          # add/sub pc, pc, #n: a plain jump
+                t = off + 8 + (1 if base == "add" else -1) * int(m.group(1), 0)
+                self.labels.setdefault(t, None)
+                work.append((t, "a"))
             return True
         return False
 
@@ -246,6 +338,9 @@ class Disasm:
                 if (u16(d, t) & 0xFF00) == 0xB500 and not in_data(t):   # PUSH {.., lr}
                     entries.append((t, "t"))
                     self.funcs.add(t)
+        # locals go first in the list, so they are decoded last: code that flow reaches keeps its own mode
+        entries[:0] = [(off, "a" if off in self.local_arm else "t") for off in sorted(self.local_syms)
+                       if off < CODE_LIMIT]
         self.explore(entries)
         self.funcs -= set(self.local_syms)
         for off, name in self.local_syms.items():
@@ -260,6 +355,19 @@ class Disasm:
         if off in self.funcs:
             return ("arm_" if off in self.arm_syms else "sub_") + "%08X" % (ROM_BASE + off)
         return "_%08X" % (ROM_BASE + off)
+
+    def is_pad(self, off):
+        """a zero (or nop 0x46C0) halfword that 4-aligns what follows a Thumb jump/return: alignment padding"""
+        if off % 4 != 2 or off in self.insn or off in self.forced_raw or u16(self.d, off) not in (0, 0x46C0):
+            return False
+        p = self.insn.get(off - 2)
+        if not p or p[1] != "t" or off - 2 in self.forced_raw:
+            return False
+        mn, ops = p[2], p[3]
+        if not (mn in ("bx", "b") or (mn == "pop" and "pc" in ops) or (mn in ("mov", "add") and ops.startswith("pc"))):
+            return False
+        nxt = off + 2
+        return nxt in self.words or nxt in self.insn or nxt in self.funcs or nxt in self.syms
 
     def layout(self):
         """Walk the code area; return list of items (off, kind, size, payload)."""
@@ -285,6 +393,13 @@ class Disasm:
                     raw_start = None
                 items.append((off, "word", 4, self.words[off]))
                 off += 4
+                continue
+            if self.is_pad(off) or (off in self.thumb_traps and off not in self.insn):
+                if raw_start is not None:
+                    items.append((raw_start, "raw", off - raw_start, None))
+                    raw_start = None
+                items.append((off, "pad", 2, u16(self.d, off)))
+                off += 2
                 continue
             if off in self.forced_raw and off in self.insn:
                 if raw_start is not None:
@@ -386,6 +501,12 @@ class Disasm:
                     self.line_map[(fname, len(lines) + 1)] = off
                     lines.append("\t%s" % text)
                     continue
+            if kind == "pad":
+                if payload == THUMB_TRAP:
+                    lines.append("\t.hword 0x%04X @ undefined instruction (assert trap)" % payload)
+                else:
+                    lines.append("\t.hword 0x%04X @ alignment padding" % payload)
+                continue
             if kind == "forced":
                 if size == 2:
                     lines.append("\t.hword 0x%04X" % u16(self.d, off))
@@ -398,7 +519,9 @@ class Disasm:
             if kind == "word":
                 v = payload[1]
                 t = (v & ~1) - ROM_BASE
-                if payload[0] == "table" and 0 <= t < CODE_LIMIT and t in self.boundaries and not v & 1:
+                if payload[0] == "trap":
+                    lines.append("\t.word 0x%08X @ undefined instruction (assert trap)" % v)
+                elif payload[0] == "table" and 0 <= t < CODE_LIMIT and t in self.boundaries and not v & 1:
                     lines.append("\t.word _%08X" % (ROM_BASE + t))
                 elif v & 1 and 0 <= t < CODE_LIMIT and t in self.boundaries and t in self.funcs:
                     lines.append("\t.word %s+1" % self.label_name(t))
@@ -486,7 +609,7 @@ def main():
     ok = hashlib.sha1(data).hexdigest() == hashlib.sha1(g.d).hexdigest()
     ninsn = sum(1 for it in g.items if it[1] == "insn")
     nraw_insn = sum(1 for it in g.items if it[1] == "forced")
-    code_bytes = sum(it[2] for it in g.items if it[1] in ("insn", "word", "forced"))
+    code_bytes = sum(it[2] for it in g.items if it[1] in ("insn", "word", "forced", "pad"))
     print("%s: %s  sha1 %s" % (ver, "MATCH" if ok else "MISMATCH", hashlib.sha1(data).hexdigest()))
     import json
     outdir = os.path.join(REPO_ROOT, "asm", ver)

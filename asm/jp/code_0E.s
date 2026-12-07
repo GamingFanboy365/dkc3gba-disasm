@@ -26,7 +26,7 @@ _080E0022:
 	beq _080E0058
 	adds r1, #1
 	b _080E0058
-	.incbin "baserom_jp.gba", 0xE002E, 0x2
+	.hword 0x0000 @ alignment padding
 _080E0030:
 	.word 0x7FFFFFFF
 _080E0034:
@@ -54,7 +54,7 @@ _080E0058:
 _080E005A:
 	add sp, #0x1c
 	pop {pc}
-	.incbin "baserom_jp.gba", 0xE005E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __negdf2
 __negdf2:
@@ -76,7 +76,7 @@ _080E007A:
 	bl __pack_d
 	add sp, #0x1c
 	pop {pc}
-	.incbin "baserom_jp.gba", 0xE0086, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __make_dp
 __make_dp:
@@ -98,7 +98,7 @@ __make_dp:
 	pop {r3}
 	add sp, #4
 	bx r3
-	.incbin "baserom_jp.gba", 0xE00AE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __truncdfsf2
 __truncdfsf2:
@@ -315,7 +315,7 @@ _080E0210:
 	str r0, [r3, #0xc]
 _080E0224:
 	pop {r4, pc}
-	.incbin "baserom_jp.gba", 0xE0226, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start _fpadd_parts_f
 _fpadd_parts_f:
@@ -511,7 +511,7 @@ _080E035E:
 	cmp r0, r2
 	bls _080E035E
 	b _080E0380
-	.incbin "baserom_jp.gba", 0xE0372, 0x2
+	.hword 0x0000 @ alignment padding
 _080E0374:
 	.word 0x3FFFFFFE
 _080E0378:
@@ -539,7 +539,7 @@ _080E039C:
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7, pc}
-	.incbin "baserom_jp.gba", 0xE03A2, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __addsf3
 __addsf3:
@@ -659,7 +659,7 @@ _080E047A:
 _080E047E:
 	ldr r0, _080E0484 @ =0x03000218
 	b _080E0556
-	.incbin "baserom_jp.gba", 0xE0482, 0x2
+	.hword 0x0000 @ alignment padding
 _080E0484:
 	.word 0x03000218
 _080E0488:
@@ -852,7 +852,7 @@ _080E05CA:
 	bne _080E0648
 	ldr r1, _080E05D8 @ =0x03000218
 	b _080E0648
-	.incbin "baserom_jp.gba", 0xE05D6, 0x2
+	.hword 0x0000 @ alignment padding
 _080E05D8:
 	.word 0x03000218
 _080E05DC:
@@ -925,7 +925,7 @@ _080E0648:
 	bl __pack_f
 	add sp, #0x28
 	pop {r4, r5, r6, pc}
-	.incbin "baserom_jp.gba", 0xE0652, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __fpcmp_parts_f
 __fpcmp_parts_f:
@@ -1087,7 +1087,7 @@ __cmpsf2:
 	bl __fpcmp_parts_f
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_jp.gba", 0xE075E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __eqsf2
 __eqsf2:
@@ -1128,7 +1128,7 @@ _080E079A:
 _080E07A2:
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_jp.gba", 0xE07A6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __nesf2
 __nesf2:
@@ -1169,7 +1169,7 @@ _080E07E2:
 _080E07EA:
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_jp.gba", 0xE07EE, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __gtsf2
 __gtsf2:
@@ -1292,7 +1292,7 @@ _080E08BA:
 _080E08C2:
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_jp.gba", 0xE08C6, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __lesf2
 __lesf2:
@@ -1333,7 +1333,7 @@ _080E0902:
 _080E090A:
 	add sp, #0x28
 	pop {r4, pc}
-	.incbin "baserom_jp.gba", 0xE090E, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __floatsisf
 __floatsisf:
@@ -1388,7 +1388,7 @@ _080E0960:
 _080E0966:
 	add sp, #0x10
 	pop {pc}
-	.incbin "baserom_jp.gba", 0xE096A, 0x2
+	.hword 0x0000 @ alignment padding
 _080E096C:
 	.word 0x3FFFFFFF
 
@@ -1487,7 +1487,7 @@ __make_fp:
 	bl __pack_f
 	add sp, #0x10
 	pop {pc}
-	.incbin "baserom_jp.gba", 0xE0A12, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __extendsfdf2
 __extendsfdf2:
@@ -1542,7 +1542,7 @@ _080E0A6C:
 	adds r0, r3, #0
 _080E0A70:
 	pop {r4, r5, r6, pc}
-	.incbin "baserom_jp.gba", 0xE0A72, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start __muldi3
 __muldi3:
@@ -1618,7 +1618,7 @@ _080E0AF2:
 	adds r1, r4, #0
 	adds r0, r3, #0
 	pop {r4, pc}
-	.incbin "baserom_jp.gba", 0xE0AFA, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start memcpy
 memcpy:
@@ -1675,12 +1675,12 @@ _080E0B48:
 _080E0B56:
 	adds r0, r5, #0
 	pop {r4, r5, pc}
-	.incbin "baserom_jp.gba", 0xE0B5A, 0x2
+	.hword 0x0000 @ alignment padding
 
 	thumb_func_start Lfsr33Step_FromThumb
 Lfsr33Step_FromThumb:
 	bx pc
-	.incbin "baserom_jp.gba", 0xE0B5E, 0x2
+	.hword 0x46C0 @ alignment padding
 Lfsr33Step_FromThumb_LF510:
 _080E0B60:
 	.arm

@@ -1361,6 +1361,15 @@ EU and JP share the same code apart from text handling, which fits JP being buil
 
 ## Unused and leftover content
 
+* **Unused actor classes** [ROM]: class 35 **RotatableBarrel** (turn with Left/Right in 1/8 steps, fire with A, with
+  an optional 5-to-1 countdown that fires it automatically), class 312 **KastleKaosSwirl** (a green swirl) and class
+  368 **MapGlow** (a yellow glow) are never placed or spawned in any version. Class 240 is a placeholder with no art:
+  the prototype puts it where retail puts the Poisonous Pipeline water surface. Class 365 (a cloud on the main world
+  map's cliff) is placed only in the prototype. Details in docs/subsystems.md, "Last actor classes".
+* **Unreferenced code** [ROM]: empty or return-0 stubs in many subsystems (all versions); EU/JP add `LineIntersect`
+  and `BoxShape7_PointInRange`, which nothing calls. The prototype has an unreferenced **link-cable library** (about
+  5.5 KB, with a link lobby screen that exchanges player IDs) and an unreferenced **team-select screen** where each
+  player moves a sprite left or right until the teams balance, which suggests planned multiplayer.
 * **SPRITE GRID** (record 0) and **Trev's Test Level** (record 1) [ROM]. Reported behaviour:
   * Both can be reached by forcing a level number into `0x03000050` (32-bit, US) and then picking any stage.
     Use value 0 for SPRITE GRID and 1 for Trev's Test Level.
@@ -1368,6 +1377,9 @@ EU and JP share the same code apart from text handling, which fits JP being buil
     [ROM, emulator] It is frontend screen 50, an **animation tester**: A/B pick a step, Up/Down the animation,
     Left/Right the frame, Start plays the sequence (see "Frontend screens").
   * Trev's Test Level: enter a bonus game first; when it ends, you land in a test map that shows only a broken background.
+  * [ROM, emulator] Nothing in any version leads to either room, cheats included. Entering Trev's Test Level as a
+    level hangs on a black screen: its placement list is `0xFFFF`, which `PlacementList_Load` does not check (see
+    *Level record: evidence*).
   * "Trev" is presumably programmer Trevor Attwood.
 * **Cut Funky challenge 5, "Slalom"** [ROM, prototype text]: the prototype lists five Funky challenges, the fifth a
   timed target course ("hit the red ones going forward, blue ones in reverse"). Retail removed it from the menu and

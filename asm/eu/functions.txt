@@ -162,6 +162,7 @@
 080050E8 thumb Heap_ReleaseUnkept
 0800517C thumb Heap_ReleaseAllUnkept
 080051A0 thumb FreeIfHeapPtr
+080051DC thumb FreeIfHeapPtr_UnusedStub
 080051E0 thumb Heap_DebugHook
 080051E4 thumb Heap_GetFreeTotalIwram
 08005214 thumb Heap_GetFreeTotalEwram
@@ -333,6 +334,7 @@
 080080F0 thumb BgPalette_CrossFadeStep
 08008118 thumb BgPalette_CrossFadeStepTo
 0800814C thumb BgPalette_CrossFadeApply
+08008288 thumb BgPalette_UnusedStub
 0800828C thumb Palette_ScaleRange
 0800832C thumb BgPalette_SetBrightnessRange
 08008360 thumb ObjPalette_SetBrightnessRange
@@ -486,6 +488,8 @@
 0800C470 thumb Sprite_SetAnimFrame
 0800C49C thumb Sprite_SetFrame
 0800C4C0 thumb Sprite_SetPalette
+0800C500 thumb Sprite_GetFrame
+0800C508 thumb Sprite_GetAnimAlt
 0800C50C thumb Sprite_AdvanceFrame
 0800C578 thumb Sprite_AdvanceFrameClampRange
 0800C5F8 thumb Sprite_AdvanceFrameLooped
@@ -591,6 +595,7 @@
 0800F924 thumb TextSprite_CreateChar
 0800FAE8 thumb Background_Init
 0800FFA0 thumb LoadBackground
+080100C4 thumb Background_UnusedInitWrapper
 080100D0 thumb BgLayer_RedrawAll
 080101D4 thumb BgLayer_WriteBgCnt
 08010210 thumb Background_Free
@@ -611,6 +616,7 @@
 08014574 thumb ResCache_FreeUnused
 080145E0 thumb ResCache_Purge
 08014618 thumb ResCache_Load
+080146E8 thumb ResCache_UnusedReturn0
 080146EC thumb IsVramAddress
 0801470C thumb HDma_Nullsub
 08014710 thumb WaitScanlines
@@ -747,6 +753,7 @@
 08017FB4 thumb EnguardeBarrel_Update
 0801806C thumb EnguardeBarrel_Destroy
 0801807C thumb EnguardeBarrel_HandleMessage
+080180B4 thumb EnguardeBarrel_StateNone
 080180B8 thumb EnguardeBarrel_StateEntered
 0801814C thumb NoAnimalSign_Init
 080181E4 thumb NoAnimalSign_Update
@@ -828,9 +835,9 @@
 0801AA84 thumb Toboggan_GetMoveAngle
 0801AAAC thumb Toboggan_GetSpeed
 0801AAD8 thumb Toboggan_GetGroundAngle
-0801AAE4 thumb Decor357_Init
-0801AB10 thumb Decor357_Update
-0801AB20 thumb Decor357_Destroy
+0801AAE4 thumb FactoryRoller_Init
+0801AB10 thumb FactoryRoller_Update
+0801AB20 thumb FactoryRoller_Destroy
 0801AB24 thumb DrainpipeDecor_Init
 0801AB2C thumb DrainpipeDecor_Update
 0801AB30 thumb DrainpipeDecor_Destroy
@@ -869,18 +876,18 @@
 0801B5E0 thumb InvincibilityBarrel_Update
 0801B5F4 thumb InvincibilityBarrel_Destroy
 0801B5F8 thumb InvincibilityBarrel_HandleMessage
-0801B62C thumb Barrel35_Init
-0801B69C thumb Barrel35_Update
-0801B6FC thumb Barrel35_Destroy
-0801B708 thumb Barrel35_ReadPlacement
-0801B7B4 thumb Barrel35_HandleMessage
-0801B7E4 thumb Barrel35_StateIdle
-0801B87C thumb Barrel35_StateOccupied
-0801B9E0 thumb Barrel35_DrawLetterOverlay
-0801BA38 thumb Barrel35_DrawDigitOverlay
-0801BAD4 thumb Barrel35_UpdatePath
-0801BB90 thumb Barrel35_StepPathX
-0801BC38 thumb Barrel35_StepPathY
+0801B62C thumb RotatableBarrel_Init
+0801B69C thumb RotatableBarrel_Update
+0801B6FC thumb RotatableBarrel_Destroy
+0801B708 thumb RotatableBarrel_ReadPlacement
+0801B7B4 thumb RotatableBarrel_HandleMessage
+0801B7E4 thumb RotatableBarrel_StateIdle
+0801B87C thumb RotatableBarrel_StateOccupied
+0801B9E0 thumb RotatableBarrel_DrawLetterOverlay
+0801BA38 thumb RotatableBarrel_DrawDigitOverlay
+0801BAD4 thumb RotatableBarrel_UpdatePath
+0801BB90 thumb RotatableBarrel_StepPathX
+0801BC38 thumb RotatableBarrel_StepPathY
 0801BCE0 thumb Barrel20_Init
 0801BE04 thumb Barrel20_Update
 0801BFF4 thumb Barrel20_Destroy
@@ -906,6 +913,7 @@
 0801CDB4 thumb ReturnBarrel_Update
 0801CE38 thumb ReturnBarrel_Destroy
 0801CE54 thumb ReturnBarrel_BreakStub
+0801CE58 thumb ReturnBarrel_UnusedReturn0
 0801CE5C thumb ReturnBarrel_ReadPlacement
 0801CEA0 thumb ReturnBarrel_UpdateFireTimer
 0801CECC thumb ReturnBarrel_ClearMessage
@@ -988,6 +996,7 @@
 080207B8 thumb DkBarrel_Destroy
 080207DC thumb DkBarrel_CheckHits
 08020A80 thumb DkBarrel_Break
+08020AC0 thumb DkBarrel_UnusedReturn0
 08020AC4 thumb DkBarrel_StateIdle
 08020B3C thumb DkBarrel_StateHeld
 08020B74 thumb DkBarrel_StartThrow
@@ -1141,6 +1150,7 @@
 08023E58 thumb Arich_SpawnBarrelSmoke
 08023E84 thumb Arich_IsPlayerAtRight
 08023EC4 thumb Arich_IsPlayerOnTop
+08023EFC thumb Arich_StateLoopMarker
 08023F00 thumb Arich_StartScript
 08023F24 thumb Arich_RunScriptStep
 08023F34 thumb Arich_NextScriptStep
@@ -1148,6 +1158,7 @@
 08023F7C thumb Arich_SkipToNextMarker
 08023FB8 thumb Arich_AimEyesAtPlayer
 08024000 thumb Arich_UpdatePose
+080244C4 thumb Arich_StateNone
 080244C8 thumb Arich_UpdateBounce
 08024580 thumb Arich_OpBounceA
 080245D4 thumb Arich_OpBounceB
@@ -1199,6 +1210,7 @@
 080258A8 thumb Barbos_SetExtension
 08025930 thumb Barbos_OnLurchinHit
 0802599C thumb Barbos_SpawnReward
+08025A14 thumb Barbos_StateNone
 08025A18 thumb Barbos_OpLoopStart
 08025A34 thumb Barbos_OpLoopEnd
 08025A44 thumb Barbos_OpSet90
@@ -1214,6 +1226,7 @@
 08025EF0 thumb Barbos_OpSpawnShell
 08025F40 thumb Barbos_OpFireSpines
 08026030 thumb Barbos_StateDefeated
+080260A4 thumb Barbos_StateDone
 080260A8 thumb Barbos_OpSetExtendMode
 080260E0 thumb Barbos_OpRemoveBarrier
 0802612C thumb BarbosEye_Init
@@ -1406,6 +1419,7 @@
 0802AEAC thumb Kaos_AimHeadAtPlayer
 0802AF80 thumb Kaos_CheckHits
 0802AFB8 thumb Kaos_AttachPartY
+0802AFD8 thumb Kaos_StateNone
 0802AFDC thumb Kaos_OpDialog
 0802B050 thumb Kaos_OpLoopStart
 0802B074 thumb Kaos_OpLoopEnd
@@ -1507,6 +1521,7 @@
 0802E514 thumb KRoolPlatform_StartMoveOnce
 0802E520 thumb KRoolPlatform_StartShuttle
 0802E52C thumb KRoolPlatform_StateMoveOnce
+0802E550 thumb KRoolPlatform_StateNone
 0802E554 thumb KRoolPlatform_StateShuttle
 0802E578 thumb KRoolPlatform_UpdateBob
 0802E5F0 thumb KRoolKegDropper_Init
@@ -1598,6 +1613,7 @@
 0802FCE4 thumb Kroctopus_PlaceTentacles
 0802FD74 thumb Kroctopus_UpdateWaterLevel
 0802FDB8 thumb Kroctopus_IsPlayerBetweenTentacles
+0802FE00 thumb Kroctopus_StateNone
 0802FE04 thumb Kroctopus_OpSetLoop
 0802FE28 thumb Kroctopus_OpLoop
 0802FE3C thumb Kroctopus_StateHurt
@@ -1756,6 +1772,7 @@
 08033910 thumb FuseFlame_UpdateColumn
 0803398C thumb FuseFlame_StateBurn
 08033A30 thumb FuseFlame_StateBurnOut
+08033A88 thumb FuseFlame_UnusedReturn0
 08033A8C thumb HeldEnemy_SetDropState
 08033AC0 thumb HeldEnemy_SetHeldState
 08033AF4 thumb HeldEnemy_SetReleasedState
@@ -1882,6 +1899,7 @@
 0803B434 thumb Dixie_StateSwitchSwim
 0803B6F0 thumb Dixie_StateTagInSwim
 0803B810 thumb Dixie_StateTagIn
+0803B994 thumb LineIntersect
 0803BA58 thumb Dixie_StateTagInAlt
 0803BAF0 thumb Dixie_StateSwitch
 0803BE28 thumb PlayerKong_ApplyKongSprite
@@ -1942,7 +1960,7 @@
 0803F1CC thumb Dixie_StateToAnimal
 0803F340 thumb Dixie_StateInBarrel93
 0803F3A0 thumb Dixie_StateInBlast
-0803F5C8 thumb Dixie_StateInBarrel35
+0803F5C8 thumb Dixie_StateInRotatableBarrel
 0803F798 thumb Dixie_StateBlasted
 0803FCF8 thumb Dixie_StateToboggan
 0803FD60 thumb Dixie_StateClimb
@@ -2117,7 +2135,7 @@
 0804CB68 thumb Kiddy_StateToAnimal
 0804CCDC thumb Kiddy_StateInBarrel93
 0804CD3C thumb Kiddy_StateInBlast
-0804CF64 thumb Kiddy_StateInBarrel35
+0804CF64 thumb Kiddy_StateInRotatableBarrel
 0804D134 thumb Kiddy_StateBlasted
 0804D66C thumb Kiddy_StateRideToboggan
 0804D6D4 thumb Kiddy_StateClimb
@@ -2296,7 +2314,9 @@
 08059F34 thumb DixiePartner_StateIdle
 0805A16C thumb DixiePartner_MatchIdleAnim
 0805A1D8 thumb DixiePartner_StateWalk
+0805A2C8 thumb DixiePartner_UnusedJumpStubA
 0805A2D4 thumb DixiePartner_StateFallAlt
+0805A2E0 thumb DixiePartner_UnusedJumpStubB
 0805A2EC thumb DixiePartner_StateHangDrop
 0805A2F8 thumb DixiePartner_StateHandleJump
 0805A30C thumb DixiePartner_StateClimbJump
@@ -2306,6 +2326,7 @@
 0805A33C thumb DixiePartner_StateJump
 0805A544 thumb DixiePartner_RejoinAnim
 0805A6A4 thumb DixiePartner_MatchAirAnim
+0805A710 thumb DixiePartner_UnusedStub
 0805A714 thumb DixiePartner_StateRoll
 0805A758 thumb DixiePartner_StateRun
 0805A82C thumb DixiePartner_StateBallJump
@@ -2331,7 +2352,7 @@
 0805AEC4 thumb DixiePartner_StateHiddenToAnimal
 0805AED0 thumb DixiePartner_StateHiddenInObject
 0805AEDC thumb DixiePartner_StateHiddenInBlast
-0805AEE8 thumb DixiePartner_StateHiddenInBarrel35
+0805AEE8 thumb DixiePartner_StateHiddenInRotatableBarrel
 0805AEF4 thumb DixiePartner_StateHiddenInBarrel33
 0805AF00 thumb DixiePartner_StateHiddenInBarrel93
 0805AF0C thumb DixiePartner_StateHiddenInWarpBarrel
@@ -2440,7 +2461,9 @@
 0805DFA4 thumb KiddyPartner_StateIdle
 0805E174 thumb KiddyPartner_MatchIdleAnim
 0805E1D4 thumb KiddyPartner_StateWalk
+0805E2BC thumb KiddyPartner_UnusedJumpStubA
 0805E2C8 thumb KiddyPartner_StateFallAlt
+0805E2D4 thumb KiddyPartner_UnusedJumpStubB
 0805E2E0 thumb KiddyPartner_StateHangDrop
 0805E2EC thumb KiddyPartner_StateHandleJump
 0805E300 thumb KiddyPartner_StateClimbJump
@@ -2450,6 +2473,7 @@
 0805E330 thumb KiddyPartner_StateJump
 0805E554 thumb KiddyPartner_RejoinAnim
 0805E6D8 thumb KiddyPartner_MatchAirAnim
+0805E744 thumb KiddyPartner_UnusedStub
 0805E748 thumb KiddyPartner_StateRoll
 0805E78C thumb KiddyPartner_StateRun
 0805E860 thumb KiddyPartner_StateBallJump
@@ -2477,7 +2501,7 @@
 0805EF6C thumb KiddyPartner_StateHiddenToAnimal
 0805EF78 thumb KiddyPartner_StateHiddenInObject
 0805EF84 thumb KiddyPartner_StateHiddenInBlast
-0805EF90 thumb KiddyPartner_StateHiddenInBarrel35
+0805EF90 thumb KiddyPartner_StateHiddenInRotatableBarrel
 0805EF9C thumb KiddyPartner_StateHiddenInBarrel33
 0805EFA8 thumb KiddyPartner_StateHiddenInBarrel93
 0805EFB4 thumb KiddyPartner_StateHiddenInWarpBarrel
@@ -2502,6 +2526,7 @@
 08060390 thumb DixiePartner_ThrownAccelX
 080603EC thumb KiddyPartner_StateReturnToLead
 08060674 thumb KiddyPartner_StateHitWhileThrown
+0806080C thumb KiddyPartner_StateOffstage
 08060818 thumb KiddyPartner_StateLevelClear
 080608C4 thumb PlayerExtraHitbox_Init
 08060920 thumb PlayerExtraHitbox_Update
@@ -2644,6 +2669,7 @@
 08064864 thumb PlayerKongs_SetField404
 08064898 thumb Player_UpdateHurtFlicker
 08064930 thumb Player_UpdateInvincibility
+08064A28 thumb Player_UnusedStub
 08064A2C thumb Player_BlastFromBarrel
 08064C38 thumb Player_EnterHiddenState
 08064C70 thumb Player_StartJump
@@ -2698,6 +2724,7 @@
 08066388 thumb Door_StateClosing
 08066448 thumb DoorHandle_Init
 080664A8 thumb DoorHandle_Update
+08066518 thumb DoorHandle_Destroy
 0806651C thumb GrabHandle_GetHangOffsetY
 08066574 thumb Door_IsHandleHeld
 080665B4 thumb DoorHandle_StateLinked
@@ -2878,6 +2905,7 @@
 0806B2F4 thumb KongLetters_SnapshotSaved
 0806B320 thumb KongLetters_RestoreCheckpoint
 0806B370 thumb KongLetters_RestoreSaved
+0806B3C0 thumb KongLetters_UnusedReturn0
 0806B3C4 thumb KongLetter_CollectedHook
 0806B3C8 thumb Kopter_InitCommon
 0806B438 thumb Kopter_Init
@@ -3501,6 +3529,10 @@
 0807912C thumb MainMenu_Exit
 08079150 thumb MainMenu_OnItemEvent
 08079190 thumb MusicPlayer_UnusedStubA
+08079194 thumb MusicPlayer_UnusedStubB
+08079198 thumb MusicPlayer_UnusedStubC
+0807919C thumb MusicPlayer_UnusedStubD
+080791A0 thumb MusicPlayer_UnusedStubF
 080791A4 thumb MusicPlayer_PlayTrack
 080791C0 thumb MusicPlayer_UnusedStubE
 080791C4 thumb MusicPlayer_Init
@@ -4024,9 +4056,9 @@
 08088A00 thumb MapCircleSecret_IsKongInRing
 08088A64 thumb MapSecret_LineSide353
 08088A80 thumb MapCircleSecret_IsNextCrossing
-08088ABC thumb Decor365_Init
-08088AD8 thumb Decor365_Update
-08088AE8 thumb Decor365_Destroy
+08088ABC thumb MapCloud_Init
+08088AD8 thumb MapCloud_Update
+08088AE8 thumb MapCloud_Destroy
 08088AEC thumb WorldMapEvent_Init
 08088B74 thumb WorldMapEvent_Update
 08088BEC thumb WorldMapEvent_Free
@@ -4115,6 +4147,7 @@
 08089ED4 thumb WorldMapPartner_PlaceNearKong
 08089F18 thumb WorldMapPartner_StateCannonRide
 08089F60 thumb WorldMapPartner_StateOnSwingHut
+08089F88 thumb WorldMapPartner_StateNone
 08089F8C thumb WorldMapPartner_StateFollow
 0808A09C thumb WorldMapPartner_StateWait
 0808A0F8 thumb WorldMapPartner_StateHop
@@ -4122,9 +4155,9 @@
 0808A284 thumb WorldMapPartner_StateRoamIdle
 0808A2B0 thumb WorldMapPartner_StateInVehicle
 0808A2F4 thumb WorldMapPartner_StateCableCar
-0808A374 thumb Decor368_Init
-0808A390 thumb Decor368_Update
-0808A3A0 thumb Decor368_Destroy
+0808A374 thumb MapGlow_Init
+0808A390 thumb MapGlow_Update
+0808A3A0 thumb MapGlow_Destroy
 0808A3A4 thumb MapGyrocopter_Spawn
 0808A40C thumb MapGyrocopter_Init
 0808A630 thumb MapGyrocopter_Update
@@ -4235,6 +4268,7 @@
 0808CFC8 thumb WorldMapKong_ResumeWalk
 0808D008 thumb WorldMapKong_IsBlockedAhead
 0808D090 thumb WorldMapKong_IsLeavingHut
+0808D0B8 thumb WorldMapKong_StateNone
 0808D0BC thumb WorldMapKong_StateWalkToNode
 0808D148 thumb WorldMapKong_StateHop
 0808D1F4 thumb WorldMapKong_StateAtNode
@@ -4499,9 +4533,9 @@
 0809525C thumb FunkyCheckpoints_GetPrev
 08095288 thumb FunkyCheckpoints_GetLast
 080952B4 thumb FunkyCheckpoints_GetSecondLast
-080952E0 thumb Dummy240_Init
-080952EC thumb Dummy240_Update
-080952F0 thumb Dummy240_Destroy
+080952E0 thumb WaterSurfaceStub_Init
+080952EC thumb WaterSurfaceStub_Update
+080952F0 thumb WaterSurfaceStub_Destroy
 080952F4 thumb FunkyGyrocopter_CheckWon
 080952F8 thumb FunkyKong_Init
 080953E0 thumb FunkyKong_Update
@@ -4534,6 +4568,7 @@
 08095D84 thumb Craft_HandleInput
 08095EA8 thumb Craft_InitEngineSound
 08095ECC thumb Craft_StopEngineSound
+08095EE8 thumb Craft_UnusedSetField84
 08095EF0 thumb Craft_UpdateEngineSound
 08095F78 thumb Craft_GetSlipAngle
 08095FB4 thumb Craft_TurnVelocity
@@ -4721,6 +4756,7 @@
 0809A8DC thumb Credits_PositionRows
 0809A93C thumb Credits_Scroll
 0809A9C4 thumb Room_IsHeroPage
+0809A9DC thumb Room_UnusedReturn236
 0809A9E0 thumb AllTimeGreats_SetDefaults
 0809AA7C thumb AllTimeGreats_Init
 0809AAD4 thumb EnterAllTimeGreats
@@ -5109,6 +5145,7 @@
 080A432C thumb Frontend_GetScreenData
 080A4338 thumb Frontend_SetNextGameMode
 080A4344 thumb Frontend_GoToScreen
+080A4360 thumb Frontend_UnusedStub
 080A4364 thumb Frontend_PushScreen
 080A438C thumb Frontend_PopScreen
 080A43AC thumb Frontend_PushWords
@@ -5179,6 +5216,7 @@
 080A567C thumb BoxShape6_GetBounds
 080A56B0 thumb BoxShape7_PlacementInRange
 080A56E8 thumb BoxShape7_ActorInRange
+080A571C thumb BoxShape7_PointInRange
 080A5754 thumb BoxShape7_GetBounds
 080A577C thumb BoxShape13_PlacementInRange
 080A579C thumb BoxShape13_ActorInRange
@@ -5354,6 +5392,7 @@
 080A9E7C thumb Dojo_GetRoom
 080A9EE4 thumb Dojo_GetCourse
 080A9FEC thumb Dojo_GetCurrentCourse
+080AA004 thumb Dojo_UnusedReturn0
 080AA008 thumb Dojo_GetRoomForMapLocation
 080AA068 thumb DojoRecords_Clear
 080AA08C thumb DojoFileBests_Clear
@@ -5366,6 +5405,7 @@
 080AA1A4 thumb IsSwankyRoom
 080AA1B8 thumb Swanky_GetRoom
 080AA218 thumb Swanky_GetWorld
+080AA278 thumb Swanky_UnusedReturn0
 080AA27C thumb Swanky_GetRoomForMapLocation
 080AA2D4 thumb SwankyRecords_Clear
 080AA2F8 thumb SwankyFileBests_Clear

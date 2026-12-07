@@ -485,7 +485,7 @@ def _first_data_literal(c, func, limit=0x60):
         h = u16(c.d, a - ROM_BASE)
         if h & 0xF800 == 0x4800:
             v = u32(c.d, ((a + 4) & ~3) + (h & 0xFF) * 4 - ROM_BASE)
-            if c.is_rom(v) and v >= ROM_BASE + 0x100000 and v not in c.by_addr:
+            if c.is_rom(v) and v >= ROM_BASE + 0x100000 and (v not in c.by_addr or c.by_addr[v].startswith("g")):
                 return v
     return None
 

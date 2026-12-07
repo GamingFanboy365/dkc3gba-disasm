@@ -160,9 +160,35 @@
 	.set gSfxChannels, 0x03004310
 	.set gSndTempo, 0x03004404
 	.set gEepromType, 0x03004410
+	.set gRomHeader, 0x08000004
+	.set AlignPad_UnusedArm_Sqrt, 0x08002278
+	.set AlignPad_UnusedArm_UDiv, 0x08002494
+	.set AlignPad_UnusedArm_SDiv, 0x08002668
 	.set gUnusedArcTanTable, 0x080026B4
+	.set AlignPad_AdaptiveHuffman_DecodeBytes, 0x08015518
+	.set AlignPad_AdaptiveHuffman_InitTree_Arm, 0x0801560C
+	.set AlignPad_AdaptiveHuffman_Rescale_Arm, 0x080157E4
+	.set AlignPad_AdaptiveHuffman_ReadByte, 0x0801583C
+	.set gNibbleBitReverse, 0x08015894
+	.set AlignPad_StaticHuffman_DecodeHalfwords, 0x08015908
+	.set AlignPad_RandomBelow_impl, 0x080159D8
+	.set AlignPad_RandomBelow_r_impl, 0x08015A04
+	.set AlignPad_FixedMul16_Thumb, 0x08015A54
+	.set AlignPad_MulHigh32_Thumb, 0x08015A82
+	.set AlignPad_Dma_Stop, 0x08015AB2
+	.set AlignPad_HDma_Start, 0x08015AE4
+	.set AlignPad_Particles_BuildOam_Thumb, 0x08017084
+	.set AlignPad_Particles_BuildOam_ThumbB, 0x0801721C
+	.set AlignPad_Particles_BuildOam_ThumbC, 0x080173F8
+	.set AlignPad_Grid_Create, 0x080174C8
+	.set AlignPad_Sprite_BuildOamScaled_Arm, 0x080179F2
+	.set gObjShapeWidths, 0x08017C5C
+	.set gObjShapeHeights, 0x08017C68
+	.set gSndArmCodeSize, 0x080A7718
 	.set gSndEnvPhaseTable, 0x080A7AE4
 	.set gSndSongEventTable, 0x080A8190
+	.set gSndTooManyNotesMsgs, 0x080A95B0
+	.set Snd_SeekToSection_Trap, 0x080A9704
 	.set gSongEventLengths, 0x080A9724
 	.set gSndPitchTable, 0x080A9750
 	.set gSndEnvRateTable, 0x080A9950
@@ -173,6 +199,7 @@
 	.set gUnusedTileAnim, 0x080C6020
 	.set gRipcurlReefTileAnim, 0x080CA950
 	.set gBananaLayouts, 0x080CC2E0
+	.set AGBAssert_Trap, 0x080D7948
 	.set gTimeFormatStrings, 0x080DD7F4
 	.set gPowersOfTen, 0x080DD820
 	.set gFramesPerTimeUnit, 0x080DD830
