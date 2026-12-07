@@ -1,0 +1,45 @@
+{{Infobox item
+|name=Barrel
+|image=Barrel.gif
+|type=Carryable object
+|effect=Thrown to defeat enemies; breaks on impact
+|total=32 placed, plus 30 spawners (US)
+|class=20 (spawner 186)
+}}
+The ordinary wooden '''Barrel''' can be picked up, carried and thrown. A thrown barrel rolls or flies until it hits something and breaks, defeating most enemies on the way. It is the basic weapon against foes that cannot be jumped on, such as [[Bristles]] or the [[Krumple]].
+
+== How it works ==
+Class 20 has a state for each thing that can happen to it:
+* resting or falling (<code>Barrel20_StateIdle</code>), slowed by ground friction (<code>Barrel_GroundFriction</code>);
+* carried (<code>Barrel20_StateHeld</code>: collision group 45);
+* thrown (<code>Barrel20_StartThrow</code>, <code>Barrel20_StateThrown</code>), with a looping rolling sound 0x6E while it is on the ground;
+* floating on water as a platform the Kongs can stand on (<code>Barrel20_StateFloat</code>).
+<code>Barrel_SetThrowVelocity</code> sets the throw: holding Up gives a high throw whose speed depends on who throws it ([[Dixie Kong]], [[Kiddy Kong]] or [[Ellie]]); otherwise the barrel goes forward at ±0x420. When it hits something, <code>Barrel20_Break</code> plays sound 0x14, spawns smoke and wooden pieces (<code>Barrel_SpawnBreakEffects</code>), marks the placement as done and removes the barrel.
+
+The same code also serves the [[TNT Barrel]] (15), the [[Steel Barrel]] (17) and the [[DK Barrel]] (18) for carrying and gravity.
+
+== Sources ==
+* 32 placed barrels in the US version, 10 of them in [[Bobbing Barrel Brawl]].
+* Barrel spawners (classes 186-188) are invisible actors that create a barrel when they come near the view and replace it 30 frames after it is gone (<code>BarrelSpawner_StateSingle</code>). Class 186 makes plain barrels (30 placements: [[Lightning Lookout]] 11, [[Buzzer Barrage]] 9, [[Murky Mill]] 6 and a few more), class 187 [[Steel Barrel|Steel Barrels]] and class 188 TNT barrels. With placement +8 set, a spawner keeps a list of up to four barrels (<code>BarrelSpawner_StateMulti</code>); when the list is full, the oldest one blinks out (<code>Barrel_StateBlinkOut</code>).
+* A [[Knocka]] leaves a barrel when it breaks, and [[Booty Bird|Booty Birds]] can drop one (drop type 13).
+
+== Version differences ==
+* In [[Low-G Labyrinth]] the US version has a barrel spawner (class 186) where EU and JP place an ordinary barrel instead, so EU and JP have 33 placed barrels and one spawner fewer. {{Version note|EU|Low-G Labyrinth: placed barrel instead of a spawner (same in JP).}}
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] a multi-barrel spawner simply stops when its list is full instead of retiring the oldest barrel.
+
+== Unused content ==
+<code>Barrel20_StateRoll</code> rolls a barrel at ±0x180 until it leaves the view, but it is only set by <code>Barrel_SetStateRoll</code>, which nothing calls.
+
+== Technical details ==
+* <code>Barrel20_Init</code> <code>0x0801BADC</code>, <code>Barrel20_Update</code> <code>0x0801BC00</code>, <code>Barrel20_HandleHits</code> <code>0x0801BE10</code>, <code>Barrel20_Break</code> <code>0x0801C144</code>, <code>Barrel20_StateThrown</code> <code>0x0801C474</code>.
+* <code>Barrel_SetThrowVelocity</code> <code>0x08020F64</code>, <code>Barrel_SpawnBreakEffects</code> <code>0x0801C754</code>.
+* <code>BarrelSpawner_Init</code> <code>0x08070174</code>, <code>BarrelSpawner_SpawnBarrel</code> <code>0x08070388</code>, <code>BarrelSpawner_StateMulti</code> <code>0x08070480</code>.
+* Class 32 is also named <code>Barrel</code> in the class list, but it is a barrel cannon; see [[Barrel Cannon]].
+
+== See also ==
+* [[Steel Barrel]]
+* [[TNT Barrel]]
+* [[DK Barrel]]
+* [[Kong moves]]
+
+[[Category:Barrels]] [[Category:Regional differences]] [[Category:Unused content]]

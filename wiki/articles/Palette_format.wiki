@@ -1,0 +1,66 @@
+{{Infobox format
+|name=Palette format
+|kind=Colour palettes (archive type 0)
+|location=Resource archive type 0; US 482 entries from 0x080E3A38
+|reader=<code>BgPalette_Load</code> (US 0x080086F0), <code>ObjPalette_LoadSlot</code> (US 0x08008764)
+|extractor=<code>tools/extract_palettes.py</code> (kind <code>palettes</code>)
+}}
+The '''palette format''' covers type 0 of the [[Resource archive]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]'': the colour palettes for backgrounds and sprites. Unlike the other types, type 0 entries have no compression header of their own; what an entry is depends on its directory value.
+
+[[File:Palette_Skiddas_Row.png|thumb|The 256-colour background palette of Skidda's Row (entry 371), exported as a swatch.]]
+== Entry kinds ==
+Each directory value of type 0 is one of three things:
+{| class="wikitable"
+! Kind !! Directory value !! Contents !! US count
+|-
+| Plain || offset into the archive || 32 bytes = one 16-colour bank (sprite palettes). Entry 9 is the only 512-byte plain entry. || 367
+|-
+| Packed set || offset into the archive || an entry with a normal compression header whose unpacked size is a multiple of 512: N 256-colour palettes || 8
+|-
+| Reference || <code>0x80000000 &#124; set &lt;&lt; 8 &#124; n</code> || 256-colour sub-palette n (512 bytes) of the packed set at entry <code>set</code> || 107
+|}
+Colours are 15-bit BGR555: bits 0-4 red, 5-9 green, 10-14 blue. Colour 0 of each 16-colour bank is transparent on the GBA.
+
+=== Packed sets ===
+In US the eight packed sets are entries 367, 384, 400, 416, 432, 448 and 464 (16 palettes each) and 480 (2 palettes); the entries after each set are references to its sub-palettes 1-15. A set entry used directly means sub-palette 0. For example, entry <code>0x16F</code> (367) is an LZ77 set of 16 palettes: SPRITE GRID uses <code>0x16F</code> (sub-palette 0), Lakeside Limbo uses <code>0x170</code>, whose value is <code>0x80016F01</code> (sub-palette 1), and Doorstop Dash uses <code>0x171</code> (sub-palette 2). Entry 383 points again at sub-palette 1 of set 367. The prototype has seven packed sets (355 plain entries, 106 references).
+
+== Users ==
+* '''Backgrounds''': the [[Level table]] record's <code>+0x08</code> is the type-0 id of the room's 256-colour BG palette, loaded by <code>BgPalette_Load</code>.
+* '''Sprites''': each [[Animation bank format|animation bank]] names a default 16-colour palette at <code>+0</code>; sprites can request another one with <code>Sprite_SetPalette</code> (US <code>0x0800C2B4</code>).
+* '''OBJ palette slots''': the 16 hardware OBJ palettes are shared by reference count. <code>ObjPalette_Acquire</code> (US <code>0x0800884C</code>) reuses a slot that already holds the id or loads a free one (-1 if all are busy); <code>ObjPalette_Release</code> frees it at count 0. The slot tables are <code>gObjPalRefs</code> (<code>0x030002C0</code>, u8[16]), <code>gObjPalIds</code> (<code>0x03000300</code>, u16[16], <code>0xFFFF</code> = free) and <code>gObjPalFlags</code> (<code>0x03000330</code>: bit 0 follows tint and fades, bit 1 fade-exempt, bit 2 dirty). Prototype: <code>0x03000380</code>, <code>0x030003C0</code> and <code>0x03000440</code>.
+* Text sprites use the palette named by their font's <code>+0x12</code> field (see [[Fonts]]).
+
+== Working colours and effects ==
+* Loaded colours are expanded to <code>0x00BBGGRR</code> words in a work buffer; <code>Color_Pack</code> (US <code>0x080083CC</code>) turns them back into BGR555. BG work buffer <code>0x0300067C</code> (0x400), BG output <code>0x03000694</code> (0x200), dirty flag <code>0x03000680</code>.
+* Tints and brightness (<code>ObjPalettes_SetTint</code>, <code>BgPalettes_SetBrightness</code>, ...) scale the work colours; the current tint is at <code>0x03000EB0</code>/<code>B4</code>/<code>B8</code>. Palettes marked with <code>Palette_SetFadeExempt</code> keep full brightness.
+* BG cross-fades (<code>BgPalette_StartCrossFade</code>, state at <code>0x03000678</code>, 0x818 bytes) blend to a new palette; snowy rooms use <code>RoomFxSnow_GetAltPalette</code> to map US palettes <code>0x173</code>/<code>0x18A</code>/<code>0x18E</code> to <code>0x174</code>/<code>0x18B</code>/<code>0x18F</code>, and the Knautilus world-map event fades to <code>0x1B4</code>.
+* Other effects are computed in code rather than stored as data: brightness flashes (Lightning Lookout, Floodlit Fish, Stormy Seas) and HDMA gradients (<code>DepthGradient_Init</code>, <code>LogoIntro_InitGradient</code>). The magenta tiles on the world maps are not a palette cycle but placeholder tiles replaced by [[Tile animations]].
+
+== Entry 9 ==
+Entry 9 (archive offset <code>0x120</code>; the next entry is at <code>0x320</code>, so the slot is 512 bytes) is the same in all versions. Its row 0 is the OBJ palette for animation bank 117 and for text sprites whose font uses palette 9; menus mark it fade-exempt. Only its first 32 bytes are ever loaded; rows 1-15 are leftover data, mostly <code>0x7C00</code> fill (see [[Unused content]]).
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>BgPalette_Load</code> || <code>0x080086F0</code> || <code>0x080088FC</code> || <code>0x0800897C</code> || <code>0x080086B4</code>
+|-
+| <code>ObjPalette_LoadSlot</code> || <code>0x08008764</code> || <code>0x08008970</code> || <code>0x080089F0</code> || <code>0x08008728</code>
+|-
+| <code>ObjPalette_Release</code> || <code>0x08008904</code> || <code>0x08008B10</code> || <code>0x08008B90</code> || <code>0x080088C8</code>
+|-
+| <code>Palette_SetFadeExempt</code> || <code>0x08007C9C</code> || <code>0x08007EA8</code> || <code>0x08007F28</code> || <code>0x08007C60</code>
+|-
+| <code>Color_Pack</code> || <code>0x080083CC</code> || <code>0x080085D8</code> || <code>0x08008658</code> || <code>0x08008390</code>
+|-
+| <code>RoomFxSnow_GetAltPalette</code> || <code>0x08080C6C</code> || <code>0x08081870</code> || <code>0x08081D14</code> || <code>0x0807E9D8</code>
+|}
+<code>Palette_GetResource</code> (US <code>0x08002C14</code>) resolves the bit-31 references [tentative].
+
+== Versions ==
+US, EU and JP all have 482 entries (367 plain, 8 packed sets, 107 references). The prototype has 468 (355 plain, 7 packed sets, 106 references).
+
+== Tools ==
+<code>tools/extract_palettes.py</code> exports every entry as a PNG swatch (16 colours per row), a JASC <code>.pal</code> and JSON (BGR555 and RGB), with the users of each palette: level records, the animation banks that use it as default (and their actor classes) and code calls with a constant id. US: 99 palettes have no known user. <code>tools/render_bg.py</code> uses the same palette reader to render rooms. See [[Asset extraction]].
+
+[[Category:Data formats]]

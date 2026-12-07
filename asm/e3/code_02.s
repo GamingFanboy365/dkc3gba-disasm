@@ -22271,8 +22271,8 @@ _0802AB32:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KaosHead_StateBombard
-KaosHead_StateBombard:
+	thumb_func_start KaosHead_StateLaser
+KaosHead_StateLaser:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -22822,8 +22822,8 @@ _0802AF7C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KaosPuff_Init
-KaosPuff_Init:
+	thumb_func_start KaosBlade_Init
+KaosBlade_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x1c]
@@ -22895,8 +22895,8 @@ _0802AFDC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start KaosPuff_Update
-KaosPuff_Update:
+	thumb_func_start KaosBlade_Update
+KaosBlade_Update:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -22969,8 +22969,8 @@ _0802B0A4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start KaosPuff_Destroy
-KaosPuff_Destroy:
+	thumb_func_start KaosBlade_Destroy
+KaosBlade_Destroy:
 	push {lr}
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -22981,8 +22981,8 @@ KaosPuff_Destroy:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Kaos_ValidatePuffRefs
-Kaos_ValidatePuffRefs:
+	thumb_func_start Kaos_ValidateBladeRefs
+Kaos_ValidateBladeRefs:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -23096,8 +23096,8 @@ _0802B18E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start KaosFireBurst_Init
-KaosFireBurst_Init:
+	thumb_func_start KaosLaserImpact_Init
+KaosLaserImpact_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -23134,8 +23134,8 @@ KaosFireBurst_Init:
 _0802B1DC:
 	.word gSpriteDefaultOrder
 
-	thumb_func_start KaosFireBurst_Update
-KaosFireBurst_Update:
+	thumb_func_start KaosLaserImpact_Update
+KaosLaserImpact_Update:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r1, r5, #0
@@ -23187,8 +23187,8 @@ _0802B240:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KaosFireBurst_Destroy
-KaosFireBurst_Destroy:
+	thumb_func_start KaosLaserImpact_Destroy
+KaosLaserImpact_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -23959,7 +23959,7 @@ _0802B866:
 	bl Kaos_RunPartState
 _0802B876:
 	adds r0, r5, #0
-	bl Kaos_ValidatePuffRefs
+	bl Kaos_ValidateBladeRefs
 	adds r0, r5, #0
 	bl Kaos_ValidateGloveRef
 	ldr r0, [r5, #0x5c]
@@ -24878,8 +24878,8 @@ Kaos_OpFlameBlast:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Kaos_OpPuffAndPunch
-Kaos_OpPuffAndPunch:
+	thumb_func_start Kaos_OpBladesAndPunch
+Kaos_OpBladesAndPunch:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -25381,8 +25381,8 @@ _0802C2E8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Kaos_OpHeadBombard
-Kaos_OpHeadBombard:
+	thumb_func_start Kaos_OpHeadLaser
+Kaos_OpHeadLaser:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -25398,7 +25398,7 @@ _0802C314:
 	pop {r0}
 	bx r0
 _0802C318:
-	.word KaosHead_StateBombard+1
+	.word KaosHead_StateLaser+1
 
 	thumb_func_start Kaos_OpHeadDefeated
 Kaos_OpHeadDefeated:

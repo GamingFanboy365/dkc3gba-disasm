@@ -1,0 +1,28 @@
+{{Infobox item
+|name=Invincibility Barrel
+|image=Invincibility_Barrel.gif
+|type=Power-up barrel
+|effect=Makes the Kongs invincible for a time; enemies they touch are defeated
+|total=4 (US)
+|class=46
+}}
+The '''Invincibility Barrel''' is a barrel marked with a "!". Touching it breaks it and makes the Kongs invincible for a while: enemies cannot hurt them, and any enemy they touch is defeated. It is one of the few ways to get rid of a red [[Buzz]].
+
+== How it works ==
+* The barrel registers collision group 54 (<code>InvincibilityBarrel_Init</code>). It is hidden when placement +8 is set.
+* On contact, <code>Player_GrantInvincibility</code> sets the invincibility timer in the player data (+0x1B8) to placement +0xA × 60/256 frames, or 800 frames if that field is 0, and sends message 1 to the barrel.
+* The barrel then breaks (<code>InvincibilityBarrel_HandleMessage</code>: break effects, placement marked as done).
+* While the timer is running, contacts do not hurt the Kong, and enemies receive message 0x16, which defeats them.
+
+== Appearances ==
+4 in the US version: [[Riverside Race]], [[Low-G Labyrinth]], and [[Ripsaw Rage]] (one in the level and one in a bonus room).
+
+== Technical details ==
+* <code>InvincibilityBarrel_Init</code> <code>0x0801B398</code>, <code>InvincibilityBarrel_HandleMessage</code> <code>0x0801B3F4</code>, <code>Player_GrantInvincibility</code> <code>0x08061BDC</code>.
+* Sprite bank 53.
+
+== See also ==
+* [[Buzz]]
+* [[Barrel]]
+
+[[Category:Barrels]]

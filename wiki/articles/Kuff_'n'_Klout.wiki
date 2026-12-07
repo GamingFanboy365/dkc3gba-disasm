@@ -1,0 +1,41 @@
+{{Infobox enemy
+|name=Kuff 'n' Klout
+|image=Kuff_n_Klout.gif
+|type=Pair of large Kremlings
+|defeat=Thrown barrels, or Squitter's webs
+|levels=[[Stampede Sprint]], [[Criss Kross Cliffs]], [[Tyrant Twin Tussle]]
+|class=150-157 (placed: 152, 154, 156)
+|bank=144
+}}
+'''Kuff 'n' Klout''' are a pair of heavy Kremlings who always work together. They walk, jump over each other and charge at the Kongs. They appear only in [[Krematoa]].
+
+== Behaviour ==
+Only one of each pair is placed in a level. Its Init routine spawns the partner (the next odd class) with <code>KuffNKlout_SpawnPartnerA</code>, and the two keep links to each other (+0x118/+0x11C). The pair coordinate:
+* They walk a patrol (<code>KuffNKlout_StateWalk</code>) and turn (<code>KuffNKlout_StateTurn</code>).
+* One waits for the other before carrying on (<code>KuffNKlout_StateWait</code>, <code>KuffNKlout_StateWaitPartner</code>).
+* They crouch, jump and land (<code>KuffNKlout_StateCrouch</code>, <code>KuffNKlout_StateJump</code>, <code>KuffNKlout_StateLand</code> with sound 0x42).
+* <code>KuffNKlout_Update</code> removes both together when one goes out of range, so a pair never gets split up.
+The four pairs of classes (150/151, 152/153, 154/155, 156/157) differ in their movement settings.
+
+== Defeating it ==
+<code>KuffNKlout_HandleMessage</code> plays sound 0x90 and sends the hit member to <code>KuffNKlout_StateDefeated</code>. Each member has to be beaten separately. Reportedly they fall to barrels or to [[Squitter]]'s webs.
+
+== Appearances ==
+27 placed leaders in the US version (so 54 Kremlings in all): [[Stampede Sprint]] (8), [[Criss Kross Cliffs]] (2) and [[Tyrant Twin Tussle]] (14, plus 3 in its bonus rooms). By class: 152 ×13, 154 ×12, 156 ×2; class 150 is not placed.
+
+== Colour variants ==
+None (bank 144, palette 177).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the placed classes are 147, 149 and 151, and a defeated member falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* Leaders: <code>KuffNKlout150_Init</code> <code>0x0806C334</code>, <code>KuffNKlout152_Init</code> <code>0x0806C374</code>, <code>KuffNKlout154_Init</code> <code>0x0806C3C0</code>, <code>KuffNKlout156_Init</code> <code>0x0806C4C0</code>.
+* Partners: <code>KuffNKlout151_Init</code> <code>0x0806C510</code>, <code>KuffNKlout153_Init</code> <code>0x0806C530</code>, <code>KuffNKlout155_Init</code> <code>0x0806C550</code>, <code>KuffNKlout157_Init</code> <code>0x0806C59C</code>.
+* <code>KuffNKlout_InitCommon</code> <code>0x0806C2BC</code>, <code>KuffNKlout_HandleMessage</code> <code>0x0806C644</code>, <code>KuffNKlout_SpawnPartnerA</code> <code>0x0806C6EC</code>, <code>KuffNKlout_PartnerIsValid</code> <code>0x0806CAA0</code>.
+
+== See also ==
+* [[Squitter]]
+* [[Krematoa]]
+
+[[Category:Krematoa]]

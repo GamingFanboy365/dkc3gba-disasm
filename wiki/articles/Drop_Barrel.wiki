@@ -1,0 +1,30 @@
+{{Infobox item
+|name=Drop Barrel
+|image=Drop_Barrel.gif
+|type=Falling barrel platform
+|effect=Barrels that fall in columns; the Kongs ride them down
+|total=23 column spawners (US)
+|class=170 (spawner), 171 (barrel)
+}}
+'''Drop Barrels''' are barrels that tumble down in columns in [[Barrel Drop Bounce]] in [[K3]]. They act as moving platforms that the Kongs ride downwards.
+
+== How it works ==
+* Each column is an invisible spawner (class 170). When it starts, it fills the column with the barrels that would already be on their way down (<code>DropBarrelSpawner_StateFill</code>). After that it adds a new barrel at the top every placement +0x10 × 15/64 frames, while the top is off screen (<code>DropBarrelSpawner_StateRun</code>).
+* A spawner removes itself if a barrel from another group is still live, so that columns do not overlap.
+* Each barrel (class 171) is a solid platform with a looping sound 0x95. It falls at its set speed, carries the Kongs standing on it, and is removed when it lands or leaves the view (<code>DropBarrel_Update</code>).
+
+== Appearances ==
+23 spawners, all in [[Barrel Drop Bounce]]: 19 in the level and 4 in its bonus rooms.
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the falling barrel has no harmful collision node.
+
+== Technical details ==
+* <code>DropBarrelSpawner_Init</code> <code>0x08075FAC</code>, <code>DropBarrelSpawner_StateFill</code> <code>0x08076010</code>, <code>DropBarrelSpawner_StateRun</code> <code>0x080760AC</code>.
+* <code>DropBarrel_Spawn</code> <code>0x08076108</code>, <code>DropBarrel_Init</code> <code>0x08076140</code>, <code>DropBarrel_Update</code> <code>0x080761E4</code>, <code>DropBarrel_Destroy</code> <code>0x08076294</code>.
+* Sprite bank 153.
+
+== See also ==
+* [[Barrel Drop Bounce]]
+
+[[Category:Barrels]] [[Category:K3]] [[Category:Prototype]]

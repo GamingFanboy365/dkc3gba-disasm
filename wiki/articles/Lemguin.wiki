@@ -1,0 +1,35 @@
+{{Infobox enemy
+|name=Lemguin
+|image=Lemguin.gif
+|type=Penguin that slides down slopes
+|defeat=Jump on it or throw a barrel; rolling into it does not work
+|levels=[[Lemguin Lunge]]
+|class=148 (spawner), 149
+|bank=143
+}}
+'''Lemguin''' is a penguin that slides on its belly down the icy slopes of [[Lemguin Lunge]] in [[K3]]. They come in a steady stream from spawn points. Their beak stops a Kong's roll.
+
+== Behaviour ==
+Lemguins are not placed one by one. A spawner (class 148, <code>LemguinSpawner_Update</code>) creates a new Lemguin (class 149) every placement +0xE × 15/64 frames. Each Lemguin slides along the ground with sounds 0xA1 and 0x83 (<code>Lemguin_StateSlide</code>), and its sprite tilts to match the slope, or the angle of its flight when it is in the air (<code>Lemguin_UpdateRotation</code>). It is removed when it falls below the bottom of the room.
+
+== Defeating it ==
+<code>Lemguin_HandleMessage</code> sends it to <code>Lemguin_StateDefeated</code> for its hit codes. A spawner keeps producing new Lemguins.
+
+== Appearances ==
+10 spawners, all in [[Lemguin Lunge]] (8 in the level, 2 in its bonus rooms).
+
+== Colour variants ==
+None (bank 143, palette 189).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the spawner is class 143. The prototype Lemguin lacks a counter (+0x118) and the x slow-down used by the retail versions, and falls at up to 0x400 when knocked out instead of 0x600.
+
+== Technical details ==
+* <code>LemguinSpawner_Init</code> <code>0x0806D688</code>, <code>LemguinSpawner_Update</code> <code>0x0806D694</code>, <code>Lemguin_Spawn</code> <code>0x0806D2B4</code>.
+* <code>Lemguin_Init</code> <code>0x0806D2F4</code>, <code>Lemguin_Update</code> <code>0x0806D394</code>, <code>Lemguin_HandleMessage</code> <code>0x0806D3F0</code>, <code>Lemguin_UpdateRotation</code> <code>0x0806D494</code>, <code>Lemguin_StateSlide</code> <code>0x0806D4F0</code>.
+
+== See also ==
+* [[Skidda]]
+* [[Lemguin Lunge]]
+
+[[Category:K3]]

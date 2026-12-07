@@ -1,0 +1,32 @@
+{{Infobox item
+|name=DK Coin
+|image=DK_Coin.gif
+|type=Collectable (one per normal level)
+|effect=All 46 are needed for Funky's Gyrocopter
+|total=46
+|class=held by the Koin (115); unused class 70
+}}
+'''DK Coins''' are large coins with the DK logo. There is one in each of the 46 normal levels (the SNES game had 41), and each is held as a shield by a [[Koin]]. Collecting all of them lets [[Funky Kong]] build the Gyrocopter in [[Funky's Rentals]].
+
+== How it works ==
+A DK Coin is not a separate actor: it is part of the Koin's sprite (bank 134). When the Koin is defeated, <code>HudDkCoin_Collect</code> starts the coin's flight to the HUD, and on arrival <code>HudDkCoin_Update</code> sets the coin's bit in <code>gDkCoinBits</code> (6 bytes, one bit per coin, ids 0-45) and shows the count. <code>DkCoins_Count</code> counts the set bits.
+
+To get a coin the Koin must be hit from behind, usually by a [[Steel Barrel]] bounced off a wall. See [[Koin]] for the list of levels.
+
+== Gyrocopter ==
+Funky's hut menu offers the Gyrocopter once all DK Coins are collected. In EU and JP the check is simply whether all 46 coins are held. The US version also requires that a particular hut speech (game flag 7) has been seen. {{Version note|EU|Gyrocopter needs only the 46 coins (same in JP).}}
+
+== Unused content ==
+Class 70 (<code>UnusedDkCoin</code>) has the DK Coin art in sprite bank 107, but its Init, Update and Destroy routines are empty and it is never placed or spawned.
+
+== Technical details ==
+* <code>DkCoin_SetCollected</code> <code>0x08034EB8</code>, <code>DkCoin_IsCollected</code> <code>0x08034ED4</code>, <code>DkCoins_Count</code> <code>0x08034F10</code>.
+* <code>HudDkCoin_Collect</code> <code>0x080AA3B8</code>, <code>HudDkCoin_Update</code> <code>0x080AA43C</code>.
+* <code>gDkCoinBits</code> at <code>0x030004F2</code>.
+
+== See also ==
+* [[Koin]]
+* [[Funky's Rentals]]
+* [[Changes from the SNES version]]
+
+[[Category:Unused content]] [[Category:Regional differences]]

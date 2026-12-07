@@ -1,0 +1,35 @@
+{{Infobox enemy
+|name=Kracka
+|image=Kracka.gif
+|type=Kremling hiding in a TNT barrel
+|defeat=Throw it, or let it blow up on contact
+|levels=[[Stormy Seas]]
+|class=162
+|bank=147 (barrel), 0x93 (body)
+}}
+'''Kracka''' is a [[Knocka]] that hides in a [[TNT Barrel]] instead of a plain one. It is new to the Game Boy Advance version and appears only in [[Stormy Seas]] in [[Pacifica]].
+
+== Behaviour ==
+The Kracka runs on the Knocka's code: it shares <code>Knocka_InitCommon</code>, <code>Knocka_Update</code> and all of the Knocka states. It waits disguised as a barrel, pops out when a Kong comes near, and chases them. The only differences are the graphics and what it leaves behind.
+
+== Defeating it ==
+Like a Knocka it can be carried and thrown. When it breaks (<code>Knocka_Break</code>) it leaves a TNT barrel (class 15) instead of a plain barrel, so it explodes. Touching it also sets it off.
+
+== Appearances ==
+10 placements, all in [[Stormy Seas]].
+
+== Colour variants ==
+The barrel disguise is bank 147, and the revealed body uses bank 0x93 with palette 174, which is also the [[Klasp]]'s palette.
+
+== Version differences ==
+The class is 157 in the [[Prototype (2005-05-06)|prototype (2005-05-06)]], with the same Knocka differences (slower drop, no fall-away state).
+
+== Technical details ==
+* <code>Kracka_Init</code> <code>0x080682B4</code>; all other routines are the Knocka's (see [[Knocka]]).
+
+== See also ==
+* [[Knocka]]
+* [[TNT Barrel]]
+* [[Changes from the SNES version]]
+
+[[Category:Pacifica]]

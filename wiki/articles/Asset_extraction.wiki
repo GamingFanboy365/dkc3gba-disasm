@@ -1,0 +1,118 @@
+{{Infobox format
+|name=Asset extraction
+|kind=Extraction tool set
+|location=<code>tools/extract.py</code> and <code>tools/extract_&lt;kind&gt;.py</code>; output in <code>extracted/&lt;ver&gt;/</code>
+|reader=the game's own data tables, located through <code>symbols/&lt;ver&gt;.sym</code>
+|extractor=<code>tools/extract.py</code>
+}}
+'''Asset extraction''' is the part of the [[Disassembly project]] that exports the data of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' to ordinary files: PNG and GIF images, WAV, MIDI and SoundFont audio, and JSON for everything else. It works on all four builds (US, EU, JP and the prototype (2005-05-06)) and finds every table through the symbol files and the code, so no address is hard-coded per version. Most images on this wiki come from its output.
+
+== Usage ==
+<pre>
+python3 tools/extract.py <ver|all> [-o DIR] [--only kind,kind] [--skip kind,kind] [--list]
+</pre>
+* <code>&lt;ver&gt;</code> is <code>us</code>, <code>eu</code>, <code>jp</code>, <code>e3</code> or <code>all</code>.
+* The output goes to <code>extracted/&lt;ver&gt;/&lt;kind&gt;/</code> (<code>-o</code> changes the root).
+* <code>--only</code> and <code>--skip</code> choose kinds; <code>--list</code> prints them.
+* Each kind is a module <code>tools/extract_&lt;kind&gt;.py</code> with a <code>KIND</code> name and an <code>extract(ver, outdir, log)</code> function that returns a summary. <code>extract.py</code> finds the modules by itself, runs them in a fixed order (palettes, sprites, backgrounds, audio, text, levels, swanky, tables, raw), and writes the summaries to <code>extracted/&lt;ver&gt;/index.json</code>. One failing kind is recorded as an error and the others still run.
+* Every module also runs on its own, for example <code>python3 tools/extract_sprites.py us</code>.
+* Every output folder has an <code>index.json</code> that describes its files.
+The tools need Pillow; background rendering and audio mixdown also use numpy. The output is derived from the ROM and is never committed.
+
+== Kinds ==
+{| class="wikitable"
+! Kind !! Module !! Output !! Format articles
+|-
+| <code>palettes</code> || <code>extract_palettes.py</code> || every archive type-0 palette as a PNG swatch, a JASC <code>.pal</code> and JSON, named after its first known user || [[Palette format]]
+|-
+| <code>sprites</code> || <code>extract_sprites.py</code> || every animation bank: each frame as an RGBA PNG on a canvas shared by the animation, a sheet and a timed GIF per animation, GIFs per animation script, renders in the alternate palettes the code uses, per-frame piece layouts || [[Animation bank format]], [[Animation scripts]]
+|-
+| <code>backgrounds</code> || <code>extract_backgrounds.py</code> || every room's layers and composite, tile sets, metatile sets, tile-animation strips and GIFs, world-map path overlays, frontend screens, font sheets, and the Swanky's Dash floors || [[Background format]], [[Tile animations]], [[Map data]], [[Fonts]]
+|-
+| <code>audio</code> || <code>extract_audio.py</code> || samples as WAV with loop points, the instrument pool as JSON, songs as MIDI, sound effects as WAV, a SoundFont 2 || [[Sound driver]], [[Instrument format]]
+|-
+| <code>text</code> || <code>extract_text.py</code> || every text bank and language as <code>.txt</code> and JSON, with control codes, flags and the code that uses each id; the credits bank || [[Text format]]
+|-
+| <code>levels</code> || <code>extract_levels.py</code> || every room as JSON: all record fields, object lists, actor placements, map data, banana layouts and exits; collision overlays on the room images || [[Level table]], [[Room object lists]], [[Actor system]], [[Banana layouts]]
+|-
+| <code>swanky</code> || <code>extract_swanky.py</code> || each Swanky world's course as JSON and as a map on the floor texture, plus the scoring rules and prizes || [[Swanky's Dash data]]
+|-
+| <code>tables</code> || <code>extract_tables.py</code> || every ROM data symbol as JSON (decoded where the format is known, otherwise raw bytes plus a <code>.bin</code>), and a few unnamed tables reached through code || [[ROM map]]
+|-
+| <code>raw</code> || <code>extract_raw.py</code> || every entry of all 10 archive types, decompressed to <code>.bin</code>, so nothing in the archive is left unexported || [[Resource archive]], [[Compression]]
+|}
+
+== Output folders ==
+{| class="wikitable"
+! Folder !! Main files
+|-
+| <code>palettes/</code> || <code>pal_&lt;index&gt;[_&lt;user&gt;].{png,pal,json}</code>
+|-
+| <code>sprites/</code> || <code>bank_&lt;id&gt;_&lt;Name&gt;/anim_&lt;NN&gt;/frame_&lt;FF&gt;.png</code>, <code>sheet.png</code>, <code>anim.gif</code>, <code>script_&lt;addr&gt;.gif</code>, <code>sheet_pal&lt;P&gt;.png</code>
+|-
+| <code>backgrounds/</code> || <code>rooms/</code>, <code>tilesets/</code>, <code>metatiles/</code>, <code>tile_anims/</code>, <code>mapdata/</code>, <code>frontend/</code>, <code>fonts/</code>, <code>swanky_dash/</code>
+|-
+| <code>audio/</code> || <code>samples/sample_NNNN_&lt;addr&gt;.wav</code>, <code>instruments/index.json</code>, <code>sfx/sfx_NNN_&lt;addr&gt;.wav</code>, <code>songs/song_NN_&lt;name&gt;.mid</code>, <code>soundfont/dkc3_&lt;ver&gt;.sf2</code>, optional <code>render/</code>
+|-
+| <code>text/</code> || <code>bank_&lt;b&gt;_&lt;language&gt;.txt</code> and <code>.json</code>
+|-
+| <code>levels/</code> || <code>levels.json</code>, <code>room_&lt;id&gt;_&lt;name&gt;.json</code>, <code>banana_layouts.json</code>, <code>object_types.json</code>, <code>overlays/</code>
+|-
+| <code>swanky/</code> || <code>course_&lt;room&gt;_&lt;name&gt;.json</code> and <code>.png</code>
+|-
+| <code>tables/</code> || <code>&lt;symbol&gt;.json</code> (+ <code>.bin</code>)
+|-
+| <code>raw/</code> || <code>type_&lt;t&gt;/&lt;i&gt;.bin</code>; text banks also as <code>&lt;i&gt;_group_&lt;g&gt;.bin</code>
+|}
+
+== Module options ==
+* <code>extract_audio.py &lt;ver&gt; [--render] [--songs 0,5,12] [--rate 22050]</code>: <code>--render</code> also mixes the songs to WAV (slow and large), <code>--songs</code> limits it to some songs, and <code>--rate</code> sets the output rate (default 22050 Hz).
+* <code>extract_backgrounds.py &lt;ver&gt; [--parallax anchor|view|tile]</code>: how the room composites place parallax layers (default <code>anchor</code>).
+* Every module takes <code>-o</code> for its output folder.
+
+== Results ==
+Summary counts from <code>extracted/&lt;ver&gt;/index.json</code>:
+{| class="wikitable"
+! Count !! US !! EU !! JP !! Prototype
+|-
+| Palettes || 482 || 482 || 482 || 468
+|-
+| Animation banks || 444 || 444 || 444 || 456
+|-
+| Animations / frames || 855 / 5312 || 858 / 5315 || 856 / 5313 || 860 / 5389
+|-
+| Animation scripts || 521 || 521 || 521 || 519
+|-
+| Rooms rendered || 240 || 244 || 240 || 239
+|-
+| Font files || 8 || 8 || 12 || 8
+|-
+| Tile-animation sets || 5 || 5 || 5 || 4
+|-
+| Songs / tracks || 31 / 238 || 31 / 238 || 31 / 238 || 32 / 250
+|-
+| Samples / sound effects || 1388 / 203 || 1388 / 203 || 1388 / 203 || 1384 / 194
+|-
+| Text banks / strings || 2 / 455 || 6 / 2281 || 2 / 455 || 2 / 448
+|-
+| Object-list entries || 5060 || 5102 || 5102 || 5216
+|-
+| Actor placements || 5440 || 5444 || 5444 || 5418
+|-
+| Map-data entries || 998 || 1002 || 1002 || 942
+|-
+| Rooms with bananas || 145 || 145 || 145 || 144
+|-
+| Swanky courses / objects || 3 / 906 || 3 / 906 || 3 / 906 || 3 / 906
+|-
+| Data tables (symbols / decoded) || 87 / 45 || 88 / 45 || 88 / 45 || 90 / 43
+|-
+| Archive entries dumped || 2024 || 2041 || 2028 || 2014
+|}
+Every kind finishes with no errors in all four builds.
+
+== Related tools ==
+* <code>tools/wiki_images.py</code> copies the images that the wiki's articles name (listed in <code>wiki/images.json</code> as a file name, a version and a path inside <code>extracted/&lt;ver&gt;/</code>) into one folder for uploading. Run <code>extract.py</code> first.
+* The older single-purpose tools <code>decompress.py</code>, <code>anims.py</code>, <code>render_bg.py</code>, <code>text.py</code>, <code>levels.py</code> and <code>actors.py</code> are reused as libraries by the extraction modules; see [[Disassembly project]].
+
+[[Category:Subsystems]]

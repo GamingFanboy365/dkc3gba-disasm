@@ -1,0 +1,104 @@
+{{Infobox format
+|name=Background format
+|kind=Tiled backgrounds (archive types 2, 3 and 4)
+|location=Resource archive types 2 (fours), 3 (maps) and 4 (chars); four layer blocks per level record
+|reader=<code>LoadBackground</code> (US 0x0800FD98), <code>Background_Init</code> (US 0x0800F8E0)
+|extractor=<code>tools/render_bg.py</code>, <code>tools/extract_backgrounds.py</code> (kind <code>backgrounds</code>)
+}}
+The '''background format''' describes how ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' stores the tiled background layers of its levels, world maps and menu screens. Each room in the [[Level table]] has four layer blocks; each layer is built from three [[Resource archive]] entries: '''chars''' (tile graphics), '''fours''' (metatiles of 3x3 tiles) and a '''map''' of metatile indices. The palette comes from the record's <code>+0x08</code> field (see [[Palette format]]).
+
+[[File:Background_Lakeside_Limbo.png|thumb|Lakeside Limbo (record 2): all four layers composited by the renderer.]]
+== Layer blocks ==
+The four blocks sit at <code>+0x4C</code>, <code>+0x60</code>, <code>+0x74</code> and <code>+0x88</code> of the level record, 0x14 bytes each:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0x00</code> || u16 || fours id (type 2)
+|-
+| <code>+0x02</code> || u16 || chars id (type 4)
+|-
+| <code>+0x04</code> || u16 || map id (type 3)
+|-
+| <code>+0x06</code> || u16 || flags, copied to the layer's <code>+0x2A</code> (below)
+|-
+| <code>+0x08</code> || u8 || BG priority 0-3, copied to the layer's <code>+0x2D</code>
+|-
+| <code>+0x0A</code> || u16 || scroll ratio, 8.8 fixed point (<code>0x100</code> = moves with the level, 0 = fixed); values 0, 32 ... 256
+|-
+| <code>+0x0C</code> || s32 || x offset in pixels
+|-
+| <code>+0x10</code> || s32 || y offset in pixels
+|}
+Layer flags: <code>0x2</code> / <code>0x4</code> stream columns / rows, <code>0x8</code> static, <code>0x10</code> / <code>0x80</code> select a wide / tall BG size, <code>0x40</code> no scroll-register writes (the room effect drives the scroll), <code>0x100</code> text layer, <code>0x200</code> off.
+
+Only <code>Camera_Update</code> (US <code>0x08000510</code>) reads the scroll fields: scroll = (camera x ratio &gt;&gt; 16) + offset + the room effect's offset (layer <code>+0x3C</code>/<code>+0x40</code>). Layers are drawn by (priority, BG number); sorting by BG number alone hides, for example, the title screen's islands behind the sea. In levels, blocks 0 and 1 usually share fours and chars with two different maps (the main play layer and a second layer), and blocks 2 and 3 are parallax or backdrop layers. No game layer is 8bpp: <code>BgLayer_WriteBgCnt</code> never sets the 256-colour bit; the only 8bpp graphics in the game is the [[Swanky's Dash data|Swanky's Dash]] floor.
+
+== Chars (type 4) ==
+Plain 4bpp tiles, 32 bytes each. Tile indices in the fours are relative to the layer's own chars.
+
+== Fours (type 2) ==
+A metatile is 3x3 tiles (24x24 pixels). The entry starts with a u16 header: <code>flags &lt;&lt; 14 | count</code>. The two flag bits are independent:
+{| class="wikitable"
+! Flag !! Meaning !! Layout
+|-
+| none || normal || <code>count x 9</code> GBA tile entries (u16: tile 0-9, h-flip bit 10, v-flip bit 11, palette bits 12-15)
+|-
+| <code>0x8000</code> || wide || <code>u16 tile[count*9]</code>, then <code>u8 attr[count*9]</code> (the high byte of a GBA entry: h-flip <code>0x04</code>, v-flip <code>0x08</code>, palette <code>0xF0</code>). Used when a layer has more than 1024 tiles, for example the streamed Main World Map (6233 tiles) and full-screen art such as <code>HEROPAGE 1-3</code> (1793 tiles)
+|-
+| <code>0x4000</code> || byte map || the map uses 1-byte metatile indices
+|}
+
+== Maps (type 3) ==
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u16 || width in metatiles
+|-
+| <code>+2</code> || u16 || height in metatiles
+|-
+| <code>+4</code> || u8 or u16 [w*h] || metatile indices, row-major; bytes when the fours have flag <code>0x4000</code>. The size is rounded up to 4 bytes
+|}
+
+== Streaming ==
+Level record <code>+0x10</code> is the streaming mode, read as a byte into <code>gBackground+4</code>:
+{| class="wikitable"
+! Mode !! US records !! Meaning
+|-
+| 0 || 76 || all four layers loaded by <code>Background_LoadLayer</code>
+|-
+| 1 || 47 || layer 0 streams its tiles from a RAM char set at <code>gBackground+0</code> (through <code>Resource_LoadUnpacked</code> and <code>Background_LoadLayerMap</code>)
+|-
+| 2 || 117 || layers 0 and 1 both stream; <code>LoadBackground</code> copies layer 0's tile-set id to layer 1
+|}
+The prototype's record 206 has <code>0xFF</code>. Separate row and column streamers exist for map-only layers and for layers that also stream tiles.
+
+== Runtime state ==
+<code>gBackground</code> (<code>0x030002DC</code>, prototype <code>0x0300039C</code>) points to: <code>+0</code> shared chars, <code>+4</code> mode, <code>+6</code> record (the "current room" most room helpers read), <code>+8</code> palette id, <code>+0xC</code>/<code>+0x10</code> size in pixels, and per-layer blocks of <code>0x54</code> bytes. In a layer block: <code>+0</code> first tile, <code>+4</code> map data, <code>+0x28</code> char base, <code>+0x2A</code> flags, <code>+0x2C</code> size, <code>+0x2D</code> priority, <code>+0x2E</code> screen base, <code>+0x30</code>-<code>+0x38</code> scroll ratio and offsets, <code>+0x44</code>/<code>+0x48</code> scroll.
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>LoadBackground</code> || <code>0x0800FD98</code> || <code>0x0800FFA0</code> || <code>0x080106F0</code> || <code>0x0800FCFC</code>
+|-
+| <code>Background_Init</code> || <code>0x0800F8E0</code> || <code>0x0800FAE8</code> || <code>0x08010238</code> || <code>0x0800F844</code>
+|-
+| <code>Background_LoadLayer</code> || <code>0x08010104</code> || <code>0x0801030C</code> || <code>0x08010A5C</code> || <code>0x08010058</code>
+|-
+| <code>Background_LoadLayerMap</code> || <code>0x08010244</code> || <code>0x0801044C</code> || <code>0x08010B9C</code> || <code>0x08010198</code>
+|-
+| <code>BgLayer_WriteBgCnt</code> || <code>0x0800FFCC</code> || <code>0x080101D4</code> || <code>0x08010924</code> || <code>0x0800FF20</code>
+|-
+| <code>Camera_Update</code> || <code>0x08000510</code> || <code>0x08000510</code> || <code>0x08000510</code> || <code>0x0800065C</code>
+|}
+
+== Versions ==
+EU has four more fours, four more maps and four more chars entries than US, matching its four extra Warning Page records (one per added language); JP has one more map and two more chars. 41 EU records have layer blocks that differ from US. Some entries are not named by any record's layer blocks (they may still be loaded by code): US maps 29, 84, 86, 245, 311, 326, 335 and 392, fours 51, 64, 73 and 101, and chars 4, 55, 69, 78 and 104 (chars used by fonts excluded). The debug log in the US and EU images confirms the format: its "fours", "chars" and "map" sizes match these entries exactly (see [[Debug features]]). Some huts hide earlier map art in their layers (see [[Unused content]]).
+
+== Tools ==
+* <code>tools/render_bg.py &lt;ver&gt; &lt;record|name|--all&gt; [-o dir]</code> renders every layer of a record and a composite to PNG.
+* <code>tools/extract_backgrounds.py</code> (kind <code>backgrounds</code>) writes per-room layers and composites (US: 240 rooms, 953 files), chars sheets, assembled metatile sheets, the [[Tile animations]], [[Map data]] overlays, the frontend screens, the [[Fonts]] and the Swanky floor. It needs Pillow and uses numpy when available.
+* Known gaps: blending and HDMA are not modelled (shadow and light-ray layers render opaque), parallax composites use one camera position, and sprites such as the title logo are not part of the background data.
+See [[Asset extraction]].
+
+[[Category:Data formats]]

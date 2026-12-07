@@ -1,0 +1,180 @@
+{{Infobox format
+|name=Prototype (2005-05-06)
+|kind=ROM version (prototype build)
+|location=Game code <code>A5NE</code>; level table <code>0x087333D4</code>
+|reader=<code>tools/funcmatch.py us e3</code>
+|extractor=<code>tools/extract.py e3</code>
+}}
+The '''prototype (2005-05-06)''' is an early build of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' whose cartridge is dated 6 May 2005 and labelled "v0.6". It may be the build shown at E3 2005 (held 18-20 May 2005), but that is not confirmed. The repository calls it <code>e3</code>; its game code is <code>A5NE</code> (the retail US game is <code>BDQE</code>) and its SHA-1 is <code>6e4855197b7deffd089dfde46875bebdc4739fa2</code>.
+
+This article collects every known difference between the prototype and the retail versions. Items marked '''[ROM]''' were verified in the ROM data or code; items marked '''(reported)''' come from outside reports and have not been checked in the disassembly.
+
+== Overview ==
+* Same crt0 as retail, with <code>main</code> also at <code>0x08000260</code>, but the compiler allocated registers differently, so only about 46% of functions match retail by exact fingerprint (<code>tools/funcmatch.py us e3</code>), against about 80% between the retail versions [ROM].
+* The disassembly finds 5710 functions in it, the most of the four builds, because it still contains debugging and C library code that retail drops [ROM].
+* It has the same debugger monitor module at <code>0x09FE0000</code> as retail, but its AGBPrint log buffer holds no debug log [ROM].
+* Resource archive: same format and compression methods (directory <code>0x080E1E38</code>, base <code>0x080E1E60</code>); every entry decompresses correctly [ROM].
+
+== Hidden build-date screen ==
+Holding '''A+SELECT+L''' at power-on shows the game title and the build date and time, "May 6 2005 15:23", and waits for a key. <code>GameMain</code> calls <code>BuildDateScreen</code> (<code>0x080002C0</code>) before <code>GameLoop</code>; retail goes straight to the game loop. The prototype's <code>GameMain</code> also clears <code>gLanguage</code> explicitly [ROM].
+
+== Content counts ==
+{| class="wikitable"
+! Item !! Prototype !! Retail US
+|-
+| Level table records || 239 || 240
+|-
+| Songs / tracks || 32 / 250 || 31 / 238
+|-
+| Sound effects || 194 || 203
+|-
+| Instrument pool records || 1618 || 1627
+|-
+| Samples || 1384 || 1388
+|-
+| Actor classes || 365 || 373
+|-
+| Box shapes (actor streaming) || 16 || 17
+|-
+| Frontend screens || 49 || 51
+|-
+| Animation scripts || 519 || 521
+|-
+| Swanky's Dash floor textures || 7 || 8
+|-
+| Text icon table entries || 10 || 13
+|-
+| Bananas in all layouts || 5523 || 5532
+|}
+
+== Levels and rooms ==
+* '''Level table: 239 records''' [ROM]. Record 206 is called <code>NOT USED</code>; retail reuses it as <code>Warning Page</code>. Record 206 also holds <code>0xFF</code> as its streaming mode and <code>0xFFFFFFFF</code> as its flags.
+* '''Cranky's Dojo 9 does not exist yet''' [ROM]. The Dojo code handles map locations 1-7 and keeps 8 records (retail: 8 locations, 9 records).
+* <code>BR2 Barrel Shield Bust Up</code> asks for 15 items in the prototype and 10 in retail [ROM].
+* '''Banana layouts''' differ in seven rooms [ROM] (prototype count first, US second): Creepy Caverns BR1 51 / 50, Rocket Rush 119 / 129 (a different number of cells), Stampede Sprint (differs by one cell), Koindozer Klamber BR1 31 / 30, Murky Mill (same count, other positions), Bobbing Barrel Brawl 73 / 72 and Ripsaw Rage 153 / 155. See [[Banana layouts]].
+* '''Map data''': Kaos Kore has 27 type-0 path points instead of 29, and Cobra Track 3 has 83 checkpoint points instead of 89 [ROM].
+* '''Object lists''' (prototype counts): 3309 terrain entries, 220 horizontal-rope zones, 1261 camera zones, 36 world-map hop zones, 36 sprite-layer zones, 5 world-map triggers and 125 walls [ROM].
+* The prototype puts a placeholder actor (prototype class 233, retail class 240) at the seven water-surface positions of Poisonous Pipeline where retail places the visible water surface (class 201) [ROM].
+* A cloud on the main world map's cliff (retail class 365, <code>MapCloud</code>) is placed only in the prototype, at (157, 56) [ROM].
+
+== The Poisonous Pipeline crash ==
+[[Poisonous Pipeline]] crashes the prototype as soon as it loads. The cause is a stack buffer overflow, found with <code>tools/mgba_harness</code> [ROM]:
+# <code>Room_LoadType6</code> (prototype <code>0x08006624</code>, US <code>0x08006654</code>) loads the room's placement list (121 entries in this level). <code>Room_BuildCellLists</code> (<code>0x08006398</code>, US <code>0x080063C8</code>) then calls <code>CellList_Query0</code> (<code>0x0800631C</code>, US <code>0x0800634C</code>) for every entry.
+# <code>CellList_Query*</code> reserves a stack list of <code>0x104</code> bytes: a u32 count plus '''64''' cell pointers.
+# <code>CollectGridCellsInBox</code> (<code>0x08006280</code>, US <code>0x080062B0</code>) fills that list from the entry's box shape and never checks its size.
+# Seven entries in the list each cover '''72''' grid cells (shape 1, data <code>0800 00E9 xxxx 00B9</code>). The 65th pointer overwrites the saved return address with an EWRAM cell pointer, so the function "returns" into EWRAM in ARM mode and runs data as code.
+Retail fixed it twice: all three <code>CellList_Query*</code> buffers became <code>0x124</code> bytes (exactly 72 entries), and the seven entries were changed to shape 2. The patch <code>patches/proto_poisonous_pipeline_fix.ips</code> (built by <code>tools/make_patches.py</code>) applies the retail buffer size to the prototype; in the harness the level then loads without crashing. A full playthrough with the patch has not been tested.
+
+== Actors ==
+* '''365 classes instead of 373.''' US classes 328-372 are prototype classes 320-364, with the same callbacks, placement sizes and allocation sizes, so the 8 retail-only classes all sit below US 320 [ROM]. Other examples of the shift: Bonus Coin 65 (US 68), Cog 68 (71), Bristles 71-73 (74-76), Kaos 250 (249), Kroctopus 292-294 (294-296), Squirt 315-317 (323-325). See [[Actor system]].
+* '''Eight extra classes (prototype 237-244)''' hold the "unused critter", "unused patroller" and "unused path critter" code that retail keeps without class entries. No room places them [ROM].
+* '''16 box shapes instead of 17.''' Retail added shape 16, a wide activation range used only by the "No Animal" signs (class 43, 34 entries). The prototype lists use no shape-6 or shape-16 entries and 60 more always-active entries [ROM].
+* '''Knocked-away enemies fall more slowly''': the maximum fall speed is <code>0x400</code>; retail raised it to <code>0x600</code> [ROM].
+* [[Kroctopus]]: its bombs appear in place, blink for the last 60 frames of the fuse and explode; in retail they fall and bounce with a fuse sound. Its tentacles are not destroyed when it is defeated [ROM]. Reported: Kroctopus drops TNT barrels.
+* Arich's shots also bounce off ceilings and start 8 px higher [ROM].
+* Krimp has no plane switching; Knocka has no fall-away state and drops at <code>0x80</code> (retail <code>0xC0</code>) [ROM].
+* A multi-barrel spawner simply stops when full (retail removes the oldest barrel) [ROM].
+* Only one green-banana class and one Karbine fireball class exist [ROM].
+* In green-banana bonus rooms, bananas appear only at visible placements of class <code>0x75</code>; retail uses class <code>0x79</code> placements plus a second marker class, <code>0x7A</code> [ROM].
+* Positional sound volume is measured from the lead Kong (<code>GetPlayerDistanceVolume</code>, <code>0x08009934</code>) for Buzz and Belcha's barrels; retail measures from the screen centre [ROM].
+* Several sounds, collision nodes and checks are missing in the toboggan, steel barrel, No Animal sign, Ellie crate, breakable wall (which never spawns debris), flagpole and player/partner states [ROM].
+* The level flagpole is coloured by the status of the current room rather than a room id stored in the actor [ROM].
+* Animation bank ids are shifted in places: prototype = US + 4 for banks <code>0x13D</code>-<code>0x155</code>, US + <code>0xE</code> for <code>0x1A6</code>-<code>0x1B7</code>, and US + 5 for the intro banks <code>0x176</code>-<code>0x179</code> [ROM].
+* The player data block from about <code>+0x330</code> up sits <code>0x18</code> bytes lower, and the camera reads <code>+0xA4</code> where retail reads <code>+0xB0</code> [ROM].
+
+== Bosses and endgame ==
+* After K. Rool's defeat on the [[Knautilus]] the prototype always goes to the Banana Queen room (203). Retail sets game flag <code>0x69</code> and picks the Banana Queen, Wrinkly (190) or HEROPAGE 2/3 (237/238) room from progress [ROM].
+* Retail also sets flag <code>0x68</code> when Kaos's head is defeated; the prototype does not [ROM].
+* The K. Rool escape event on the world map goes straight to the End Sequence without an iris wipe; the End Sequence only opens the iris and has no A/START exit; the All-Time Greats screen has no ranking code [ROM].
+* The ski-boat, "The End" sign and world-map Banana Bird classes do not exist yet, and the Banana Queen's dialogue has no Banana Bird count [ROM].
+* K. Roolenstein's fireball rises and bounces instead of falling and exploding; Barbos does not spawn retail's two companion actors [ROM].
+
+== Minigames ==
+* '''[[Funky's challenges]]''': five records instead of four; the record name entry appears only the first time a challenge is completed; the hovercraft, gyrocopter and turbo ski have no state machines; the race has no placing; disarmed mines play no sound and are not counted [ROM].
+* '''Cut fifth challenge, "Slalom".''' The prototype's text lists "Challenge 5 - Slalom", a timed target course ("hit the red ones going forward, blue ones in reverse"). <code>FunkyChallenge_GetRoom</code> (<code>0x0808DF10</code>) has a fifth case returning room <code>0xEB</code> (Cobra Track 4). The menu still draws only four lines; forcing challenge 4 in the emulator loads an empty grass field with a 4:00:00 timer that ends at once with "MISSION COMPLETE!" [ROM, emulator]. Retail removed it (see [[Unused content]]).
+* '''[[Swanky's Dash]]''': classes 321 star / 322 ball / 319 pillar; only 7 floor textures, with texture 0 used for rooms 220 and 226; the room names of 224/225 (Razor Ridge / Pacifica) are swapped but the courses stay by room, so Razor Ridge runs course C and Pacifica course A; Dixie still collides after the time runs out; a win pays 3 Bear Coins, a life and a bunch (net +1 coin), a loss a Bear Coin and 2 bananas; Swanky's menu ignores B, which probably leaves the hut stuck [ROM]. See [[Swanky's Dash data]].
+* '''[[Cranky's Dojo]]''': 7 map locations and 8 records [ROM]. Reported: bigger rewards.
+* Reported: in Swanky's Dash Dixie is faster.
+
+== Sound ==
+* '''32 songs and 250 tracks''' (retail 31 and 238) [ROM]. Prototype song 13 (12 tracks) was cut and is used by no level, so every song from 14 up moves down by one in retail.
+* Songs 6, 12, 21, 22, 27 and 31 have different sequence data from their retail counterparts; song 8 (Boss Boogie) differs in one note velocity in track 3 (<code>0x70</code> in the prototype, <code>0x30</code> in retail) [ROM]. Reported: the boss theme has a stuck instrument.
+* Stampede Sprint uses prototype song 27 from the start; retail uses song 10 and starts the chase theme (song <code>0x1A</code>) together with Ellie's trumpet from Ellie's start state [ROM]. Reported: the Chase theme starts immediately and does not loop.
+* Cobra Track 0-4 and the End Sequence have no music (<code>-1</code>) [ROM]. Reported: no minigame music or sound effects; the Brothers Bear theme continues.
+* Reported: Enchanted Riverbank is one long track that plays the land and water halves in sequence.
+* '''Older sound driver''': no per-track pan, a simpler sound FIFO restart, <code>0x30</code>-byte sfx voices, and a different ARM code size (<code>0x1510</code> bytes; retail <code>0x1234</code>) [ROM]. Event 4 is a "delta time of 4 bytes" error and event 12 an assert trap [ROM]. See [[Sound driver]].
+* A Bear Coin delivered by a flying icon is silent [ROM].
+
+== Debug and library code ==
+About 17 KB at <code>0x080D74DC</code>-<code>0x080DD7B7</code> that retail drops [ROM]:
+* Nintendo's '''AGBPrint''' debug-print library, writing to the IS-AGB debugger's log buffer;
+* '''newlib''' stdio and stdlib with floating-point printf (<code>vsprintf</code>, <code>_dtoa_r</code>, the mprec routines, the FILE machinery, malloc and string functions);
+* '''ARM libgloss semihosting''' syscalls (<code>swi 0xAB</code>) and libgcc integer division.
+The only way into this code is the prototype-only sound error reporter <code>Snd_Error</code> (<code>0x080A9474</code>). It prints an "AUDIO ERROR ..." line and stops with <code>swi 0xFF</code> on six checks: bad tune number, more than 16 tracks, frequency too high, RAM code size, bad sfx number and start point not found. Retail keeps only one <code>swi 0xFF</code> in <code>Snd_Init</code>. newlib's writable data is linked into the cartridge area, so it could presumably only have worked on RAM-backed development hardware (inference). See [[Debug features]].
+
+== Link-cable code ==
+* A Rare '''link-cable library''' for up to four players, driven from the VBlank interrupt (timer 3 starts each transfer; its state block carries the magic value <code>0xC0DEF00D</code>), about 5.5 KB at <code>0x08015B38</code>-<code>0x080173F7</code>. Only two entry points are called (<code>Link_VBlankUpdate</code> <code>0x08016004</code> and <code>Link_ReleaseFrame</code> <code>0x080163E0</code>), and nothing found sets their enable flag (byte <code>0x030002F8</code>), so it is probably unreachable [ROM; tentative].
+* An unreferenced '''link lobby screen''' (<code>LinkMenu_*</code>, <code>0x08016744</code>-<code>0x08017087</code>) that exchanges an "XXXX" ID string and the players' keys [ROM].
+* An unreferenced '''team-select screen''' (<code>TeamSelect_*</code>, <code>0x0807BB6C</code>-<code>0x0807BD4F</code>) where each player moves a sprite to the left, middle or right; <code>TeamSelect_IsBalanced</code> is true when the choices sum to zero [ROM]. See [[Multiplayer]].
+
+== Text, menus and boot ==
+* '''No health and safety screen''': record 206 is "NOT USED" and the frontend screen table has no warning screen [ROM]. Frontend screens 1-15 are numbered one lower than in retail, and there is no separate save-result screen: the Dojo, Funky and Swanky save messages reuse the game-over save prompt, and Swanky's uses room 199 "Cranky Interior" [ROM].
+* '''No cheats''': <code>Cheat_IsValid</code> always returns 0 and <code>Cheat_Enter</code> is empty; no cheat strings exist [ROM]. See [[Cheat codes]].
+* The Extras menu says "Funky's Challenge" instead of "Funky's Rentals" [ROM, emulator].
+* No Music Player strings; "SELECT to quit" (retail "Press SELECT to quit."); "Saving game, do not turn off."; "Lap: " (retail "L ") [ROM].
+* The Race briefing asks you to "beat my time of XX.XX"; Funky's results are generic ("Challenge complete." / "Challenge failed.") [ROM].
+* Cranky's Dojo and Swanky's Dash list 8 worlds with Razor Ridge before Pacifica and no Krematoa [ROM].
+* The All-Time Greats ranks are listed best first (retail: worst first) [ROM].
+* Lines that later use the player's name say "my friends" or "hombres"; the Banana Queen's ending speech is one string with "00 of my children"; Bachelor says "I would have pulled for sure."; Blue says "post" instead of "mail"; "Brash's Cabin" instead of "Brash's Stadium" [ROM].
+* The Kong-name strings are text ids 419-422 (retail 423-426) [ROM].
+* Reported: the title opens with an iris instead of a fade; Main Game and Extras are unlocked from the start; a thinner pause-menu font, also used for "BEST SCORE"; the Bonus Coin total (98) is shown on pickup; a wrong count of Brothers Bear icon squares; many small grammar fixes later on.
+
+=== Credits ===
+The credits text (secondary text bank, string 10000; the prototype splits it into 10000 and 10001) differs [ROM]:
+{| class="wikitable"
+! Item !! Prototype !! Retail
+|-
+| Sprites || Keri Wood || Keri Gunn
+|-
+| Design heading || DESIGN || GAME DESIGN
+|-
+| Manual credit || Leigh Loveday || none
+|-
+| NCL / NOA staff || initials; translation by K. Nakamichi || full names; translation by Norihide Sasaki
+|-
+| Producer || S. Miyamoto || Kensuke Tanabe
+|-
+| Copyright line || "(c) 1996, 2005" || "(c) 1996-2005"
+|}
+
+== World map (reported unless noted) ==
+* Belcha's Barn has no flag; level flags are always pink (Dixie's colour); Arich's flag never changes; Krematoa's flag is hidden by the volcano.
+* The Kremwood Forest level order matches the SNES game (Barrel Shield Bust-Up first).
+* Smaller Bounty Bay opening; Benny's chairlift quirks; you cannot swim down Kaos Kore's waterfall; Barbos's Barrier and Kroctopus Krush are marked with banana peels.
+* [ROM] The map vehicles are prototype classes 58-61 (retail 59-62) and lack several predicates; the cable car has no pylon classes; the volcano walls also open every path of node <code>0x2E</code>.
+
+== Levels (reported unless noted) ==
+* Fire-Ball Frenzy: the Karbines lag behind their platform.
+* Waterfall misalignment in Rocket Barrel Ride and Tracker Barrel Trek.
+* Squirt's Showdown has memory problems.
+* [[Konveyor Rope Klash]]: the game crashes if a defeated Koin touches the Kongs. [ROM] The prototype's <code>Koin_StateDefeated</code> never unregisters the Koin's solid platform box, which retail does; this is a likely cause (tentative link).
+* Lightning Lookout BR2: a static lightning sprite on a red background, and the stage is glitched afterwards.
+* [[Stampede Sprint]]: the Ellie barrel can be bypassed and the three Sneeks are missing.
+* [[Floodlit Fish]]: the Gleamin' Breams are always lit. [ROM] The room is never darkened (fixed blend, full-brightness palettes) and hitting a bream does not trigger the light.
+* Funky: challenges 2 and 3 are swapped; challenge 4 (Race) crashes, so Funky's Banana Bird cannot be obtained; bullets are white.
+
+== Code that retail added later ==
+* The unreferenced room effect <code>RoomFxUnused</code> (retail <code>0x08086C70</code>-<code>0x080870F8</code>) is not in the prototype: there is nothing between <code>RoomFxSunkenSpruce_DrawBubbles</code> and <code>MapRockPile_Init</code>, so it was added after this build [ROM].
+* Retail's per-track pan in the mixer, the Stampede Sprint music start, the Knautilus ending branches and the bigger fall speed of knocked-away enemies are all later additions (see the sections above) [ROM].
+
+== Tools ==
+* <code>tools/funcmatch.py us e3</code> matches functions between retail and the prototype; <code>tools/symbols.py port us e3</code> carries names over.
+* <code>tools/extract.py e3</code> extracts all its assets; the audio extractor names its songs by matching track streams against the US ROM (<code>name_source</code> in <code>songs/index.json</code>).
+* <code>tools/mgba_harness/</code> was used to reproduce the crash.
+
+== See also ==
+* [[Game versions]]
+* [[Unused content]]
+* [[Regional differences]]
+
+[[Category:Prototype]] [[Category:Unused content]]

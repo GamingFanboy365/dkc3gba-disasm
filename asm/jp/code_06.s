@@ -23446,8 +23446,8 @@ _0806B064:
 _0806B068:
 	.word Koindozer_StateGuard+1
 
-	thumb_func_start KocoGreen_HandleMessage
-KocoGreen_HandleMessage:
+	thumb_func_start Koco_HandleMessage
+Koco_HandleMessage:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x94
@@ -23498,7 +23498,7 @@ _0806B108:
 	ldr r0, _0806B10C @ =0x0806B401
 	b _0806B112
 _0806B10C:
-	.word KocoGreen_StateDefeated+1
+	.word Koco_StateDefeated+1
 _0806B110:
 	ldr r0, _0806B120 @ =0x0806B4C5
 _0806B112:
@@ -23511,10 +23511,10 @@ _0806B114:
 	pop {r0}
 	bx r0
 _0806B120:
-	.word KocoGreen_StateEaten+1
+	.word Koco_StateEaten+1
 
-	thumb_func_start KocoGreen_InitCommon
-KocoGreen_InitCommon:
+	thumb_func_start Koco_InitCommon
+Koco_InitCommon:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x14]
@@ -23566,11 +23566,11 @@ _0806B13C:
 _0806B18C:
 	.word 0x0000FFFF
 
-	thumb_func_start KocoGreen132_Init
-KocoGreen132_Init:
+	thumb_func_start KocoRed132_Init
+KocoRed132_Init:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl KocoGreen_InitCommon
+	bl Koco_InitCommon
 	adds r0, r4, #0
 	adds r0, #0x98
 	bl Motion_Reset
@@ -23583,13 +23583,13 @@ KocoGreen132_Init:
 	pop {r0}
 	bx r0
 _0806B1B0:
-	.word KocoGreen_StateFacePlayer+1
+	.word Koco_StateFacePlayer+1
 
 	thumb_func_start KocoGreen133_Init
 KocoGreen133_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
-	bl KocoGreen_InitCommon
+	bl Koco_InitCommon
 	ldr r5, [r4, #0x14]
 	adds r6, r4, #0
 	adds r6, #0x98
@@ -23609,14 +23609,14 @@ KocoGreen133_Init:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806B1E4:
-	.word KocoGreen_StatePatrol+1
+	.word Koco_StatePatrol+1
 
-	thumb_func_start KocoGreen_Init
-KocoGreen_Init:
+	thumb_func_start Koco134_Init
+Koco134_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r4, [r6, #0x14]
-	bl KocoGreen_InitCommon
+	bl Koco_InitCommon
 	adds r5, r6, #0
 	adds r5, #0x98
 	adds r0, r5, #0
@@ -23644,10 +23644,10 @@ _0806B21E:
 	pop {r0}
 	bx r0
 _0806B228:
-	.word KocoGreen_StateSwim+1
+	.word Koco_StateSwim+1
 
-	thumb_func_start KocoGreen_Update
-KocoGreen_Update:
+	thumb_func_start Koco_Update
+Koco_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WaterLevel_Get
@@ -23661,7 +23661,7 @@ KocoGreen_Update:
 	b _0806B270
 _0806B248:
 	adds r0, r4, #0
-	bl KocoGreen_HandleMessage
+	bl Koco_HandleMessage
 	adds r0, r4, #0
 	bl Actor_CommitState
 	bl WaterLevel_Get
@@ -23682,13 +23682,13 @@ _0806B270:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KocoGreen_Destroy
-KocoGreen_Destroy:
+	thumb_func_start Koco_Destroy
+Koco_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KocoGreen_StatePatrol
-KocoGreen_StatePatrol:
+	thumb_func_start Koco_StatePatrol
+Koco_StatePatrol:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -23731,10 +23731,10 @@ _0806B2C6:
 _0806B2CC:
 	.word 0x086F50A8
 _0806B2D0:
-	.word KocoGreen_StateTurn+1
+	.word Koco_StateTurn+1
 
-	thumb_func_start KocoGreen_StateSwim
-KocoGreen_StateSwim:
+	thumb_func_start Koco_StateSwim
+Koco_StateSwim:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -23768,8 +23768,8 @@ _0806B2EA:
 _0806B314:
 	.word 0x086F50A8
 
-	thumb_func_start KocoGreen_StateFacePlayer
-KocoGreen_StateFacePlayer:
+	thumb_func_start Koco_StateFacePlayer
+Koco_StateFacePlayer:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -23826,10 +23826,10 @@ _0806B37C:
 _0806B380:
 	.word gPlayerActor
 _0806B384:
-	.word KocoGreen_StateTurn+1
+	.word Koco_StateTurn+1
 
-	thumb_func_start KocoGreen_StateTurn
-KocoGreen_StateTurn:
+	thumb_func_start Koco_StateTurn
+Koco_StateTurn:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -23857,7 +23857,7 @@ _0806B39E:
 _0806B3B8:
 	.word 0x086F5098
 _0806B3BC:
-	.word KocoGreen_StateFacePlayer+1
+	.word Koco_StateFacePlayer+1
 _0806B3C0:
 	ldr r0, _0806B3F8 @ =0x0806B27D
 _0806B3C2:
@@ -23887,12 +23887,12 @@ _0806B3DA:
 	pop {r0}
 	bx r0
 _0806B3F8:
-	.word KocoGreen_StatePatrol+1
+	.word Koco_StatePatrol+1
 _0806B3FC:
 	.word 0x086F50A8
 
-	thumb_func_start KocoGreen_StateDefeated
-KocoGreen_StateDefeated:
+	thumb_func_start Koco_StateDefeated
+Koco_StateDefeated:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -23981,8 +23981,8 @@ _0806B4BC:
 _0806B4C0:
 	.word 0x086F50B4
 
-	thumb_func_start KocoGreen_StateEaten
-KocoGreen_StateEaten:
+	thumb_func_start Koco_StateEaten
+Koco_StateEaten:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]

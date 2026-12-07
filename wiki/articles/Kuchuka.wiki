@@ -1,0 +1,39 @@
+{{Infobox enemy
+|name=Kuchuka
+|image=Kuchuka.gif
+|type=Kremling in a barrel that throws bombs
+|defeat=Cannot be defeated; dodge its bombs
+|levels=[[Pot Hole Panic]]
+|class=167 (bombs 168)
+|bank=146 (bombs 148)
+}}
+'''Kuchuka''' is a Kremling hiding in a barrel that throws bombs at the Kongs. It appears only in [[Pot Hole Panic]] in [[Razor Ridge]].
+
+== Behaviour ==
+<code>Kuchuka_Init</code> sets up the barrel and adds a second animation channel for the arms. The Kuchuka holds up to three bombs (the count comes from placement +0xE), which <code>Kuchuka_UpdateBombs</code> keeps at fixed points. In <code>Kuchuka_StateThrow</code> it plays sound 0x42 and launches a bomb at animation frame 7 (y speed -0x400, harmful group 0x41), then waits 0x78 frames (<code>Kuchuka_StateCooldown</code>).
+
+A bomb (class 168) flies with gravity and explodes when it touches a wall or the ground, or when it is hit (<code>KuchukaBomb_Explode</code>: sound 0x0A). The explosion's hitbox grows with the animation (<code>KuchukaBomb_StateExplode</code>).
+
+== Defeating it ==
+The Kuchuka has no message handler or defeated state, so it cannot be beaten.
+
+== Appearances ==
+6 placements, all in [[Pot Hole Panic]] (5 in the level, 1 in a bonus room).
+
+== Colour variants ==
+The Kuchuka shares bank 146 with the [[Knocka]] and uses its alternate palette 195 (green); the Knocka uses 198. The bombs are bank 148 (palette 196).
+
+== Version differences ==
+* In EU and JP the bomb explosion's volume depends on the distance from the screen (within 260 pixels) and its pitch is random. {{Version note|EU|Explosion volume by distance and random pitch (same in JP).}}
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] (class 161) <code>Kuchuka_Update</code> does not check whether its held bombs still exist.
+
+== Technical details ==
+* <code>Kuchuka_Init</code> <code>0x080664E4</code>, <code>Kuchuka_Update</code> <code>0x080665D0</code>, <code>Kuchuka_UpdateBombs</code> <code>0x08066660</code>, <code>Kuchuka_StateThrow</code> <code>0x080668A4</code>.
+* <code>KuchukaBomb_Init</code> <code>0x08066934</code>, <code>KuchukaBomb_HandleMessage</code> <code>0x08066AAC</code>, <code>KuchukaBomb_Explode</code> <code>0x08066B38</code>, <code>KuchukaBomb_Launch</code> <code>0x08066B70</code>.
+* The disassembly marks the identification of class 167 as the Kuchuka as tentative.
+
+== See also ==
+* [[Knocka]]
+* [[Pot Hole Panic]]
+
+[[Category:Razor Ridge]]

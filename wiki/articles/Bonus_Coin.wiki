@@ -1,0 +1,37 @@
+{{Infobox item
+|name=Bonus Coin
+|image=Bonus_Coin.gif
+|type=Collectable
+|effect=Paid to Boomer to blow open the way into Krematoa
+|total=98 (93 in bonus rooms, 5 from bosses)
+|class=68
+}}
+'''Bonus Coins''' are won by clearing [[Bonus Room|bonus rooms]] and by beating some bosses. There are 98 of them. They are the currency of [[Boomer Bear]], who uses them to blow up the boulders blocking the levels of [[Krematoa]].
+
+== Where they come from ==
+* '''93 bonus rooms.''' Every bonus room has one Bonus Coin placement (class 68). It starts hidden (<code>BonusCoin_StateHidden</code>) and appears with a sparkle and sound 0x5A once the room's challenge is met (<code>Bonus_IsChallengeComplete</code>). The rooms come in four types: collect all the stars (30 rooms), defeat all the enemies (16), find the coin (24) and collect the green bananas (23).
+* '''5 bosses.''' The boss code gives the coin: [[Belcha]] (coin id 10), [[Bleak]] (51), [[Barbos]] (62), [[Baron K. Roolenstein]] in [[Kastle Kaos]] (73) and [[Kroctopus]] (85). Most of them spawn it as a coin with <code>BonusCoin_Spawn</code>, and give a [[Bear Coin]] instead if that coin is already owned. [[Bleak]]'s coin goes straight to the HUD when he melts (<code>HudBonusCoin_Collect(0x33)</code>).
+
+== Collecting ==
+Touching an active coin (message 1, or 0x22 from the [[Kroc]] crosshair shot) stops the bonus timer, plays sound 0x59 and sends the coin to the HUD (<code>HudBonusCoin_Collect</code>). On arrival its bit is set in <code>gBonusCoinBits</code> (13 bytes, one bit per coin). The room waits for the win jingle (song 0x10) and then ends (<code>BonusRoom_Win</code>).
+
+If the coin of that room is already owned, it is drawn as a coin with a tick mark (animation 2). Touching it still ends the bonus, but nothing new is counted (<code>BonusCoin_StateAlreadyCollected</code>).
+
+== Spending ==
+Boomer asks for 18 Bonus Coins for each of the first four boulders (game flags 0x51-0x54) and 26 for the last one (flag 0x55): 4 × 18 + 26 = 98, every coin in the game. <code>BonusCoins_GetSpent</code> adds up the prices of the opened boulders, and the HUD can show the coins as "n/98", as the number left after spending, or as a plain count (<code>HudBonusCoin_SetCountMode</code>).
+
+The AQUA cheat starts a new file with all 98 coins (<code>BonusCoins_SetAll</code>); see [[Cheat codes]].
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the coin is class 65, and the total of 98 is shown when a coin is picked up.
+
+== Technical details ==
+* <code>BonusCoin_Init</code> <code>0x0803460C</code>, <code>BonusCoin_Spawn</code> <code>0x080345A4</code>, <code>BonusCoin_StateHidden</code> <code>0x080347D0</code>, <code>BonusCoin_StateActive</code> <code>0x0803485C</code>, <code>BonusCoin_StateAlreadyCollected</code> <code>0x080348E4</code>, <code>BonusCoin_StateCollected</code> <code>0x08034958</code>.
+* <code>BonusCoin_SetCollected</code> <code>0x08034DD8</code>, <code>BonusCoin_IsCollected</code> <code>0x08034DF4</code>, <code>BonusCoins_Count</code> <code>0x08034E30</code>, <code>BonusCoins_GetSpent</code> <code>0x08034E50</code>, <code>HutBoomer_GetGatePrice</code> <code>0x0809ECF4</code>.
+* <code>gBonusCoinBits</code> at <code>0x030004E5</code>; <code>HudBonusCoin_Collect</code> <code>0x080AA170</code>.
+
+== See also ==
+* [[Bonus Room]]
+* [[Bonus Barrel]]
+* [[Boomer Bear]]
+* [[Krematoa]]

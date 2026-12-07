@@ -1,0 +1,49 @@
+{{Infobox enemy
+|name=Koco
+|image=Koco.gif
+|type=Small fish (underwater)
+|defeat=An attack from Enguarde; Nibbla can also eat it
+|levels=12 water levels
+|class=132 (red, stationary), 133, 134 (green)
+|bank=140
+}}
+'''Koco''' is a small fish found in the underwater parts of many levels. Green Kocos swim around; red Kocos stay in place and turn to face the Kongs. It is the most common underwater enemy, with 253 placements in the US version.
+[[File:Koco_red.gif|thumb|A red Koco (palette 182)]]
+
+== Behaviour ==
+All three classes share <code>Koco_InitCommon</code>: hitbox, collision group 0x4A, and a sine bob with a random starting phase.
+* Class 132 stays in place and turns to face the player when the player gets behind it (<code>Koco_StateFacePlayer</code>). Its Init routine switches it to the red palette 182.
+* Class 133 swims back and forth (<code>Koco_StatePatrol</code>).
+* Class 134 swims in a straight line (<code>Koco_StateSwim</code>).
+<code>Koco_Update</code> keeps a Koco 8 pixels below the water surface and removes it if it ends up above the water.
+
+== Defeating it ==
+Hit codes at +0x94 knock a Koco out (<code>Koco_StateDefeated</code>: it pops up, falls and leaves the screen). Code 0x1F means it was eaten by the [[Nibbla (friendly)|friendly Nibbla]] in [[Fish Food Frenzy]], which hunts classes 132 and 133; the Koco is then removed after 10 frames (<code>Koco_StateEaten</code>).
+
+== Appearances ==
+253 placements in the US version (class 132 ×59, 133 ×111, 134 ×83):
+* [[Tidal Trouble]] (20); [[Riverside Race]] (8, plus 1 in its bonus rooms)
+* [[Bazza's Blockade]] (11, plus 12); [[Fish Food Frenzy]] (24, plus 10)
+* [[Floodlit Fish]] (26); [[Pot Hole Panic]] (2)
+* [[Dingy Drain-Pipe]] (21); [[Stormy Seas]] (26); [[Sunken Spruce]] (20); [[Ripcurl Reef]] (19); [[Surf's Up]] (4, bonus room only)
+* [[Poisonous Pipeline]] (40, plus 9)
+Red Kocos (class 132) are found in Tidal Trouble (16), Riverside Race (5), Fish Food Frenzy (20), Stormy Seas (7), Pot Hole Panic (2) and the bonus rooms of Poisonous Pipeline (9).
+
+== Colour variants ==
+Bank 140 has the green palette 181 and the alternate 182 (red and white), which class 132 uses.
+
+== Version differences ==
+The number of placements is the same in US, EU and JP. In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 127-129, and a knocked-out Koco falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* <code>KocoRed132_Init</code> <code>0x0806A1C0</code>, <code>KocoGreen133_Init</code> <code>0x0806A1E4</code>, <code>Koco134_Init</code> <code>0x0806A218</code> (class 134), <code>Koco_InitCommon</code> <code>0x0806A154</code>.
+* <code>Koco_HandleMessage</code> <code>0x0806A09C</code>, <code>Koco_Update</code> <code>0x0806A25C</code>, <code>Koco_StateDefeated</code> <code>0x0806A430</code>, <code>Koco_StateEaten</code> <code>0x0806A4F4</code>.
+* Earlier versions of the disassembly called classes 142/143 <code>KocoRed</code>. That larger fish is the [[Bounty Bass]], and the red Koco is class 132 (<code>KocoRed132_Init</code>).
+
+== See also ==
+* [[Enguarde]]
+* [[Nibbla]]
+* [[Bounty Bass]]
+* [[Gleamin' Bream]]
+
+[[Category:Lake Orangatanga]] [[Category:Kremwood Forest]] [[Category:Cotton-Top Cove]] [[Category:Razor Ridge]] [[Category:Pacifica]] [[Category:Kaos Kore]]

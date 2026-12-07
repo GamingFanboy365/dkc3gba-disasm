@@ -1,0 +1,43 @@
+{{Infobox enemy
+|name=Kroc
+|image=Kroc.gif
+|type=Unseen sniper (crosshair)
+|defeat=Cannot be defeated; hide under shields and keep moving
+|levels=[[Krack Shot Kroc]]
+|class=175 (crosshair), 177 (shot); related 174, 176, 200
+|bank=66 (crosshair), 151 (shot)
+}}
+'''Kroc''' is an unseen sniper in [[Krack Shot Kroc]] in [[K3]]. Kroc itself never appears on screen and has no actor of its own: the player only sees a green crosshair that follows the Kongs and then fires. Shields in the level give cover.
+
+== Behaviour ==
+The crosshair (class 175, <code>KrocCrosshair_Init</code>) works in stages:
+* <code>KrocCrosshair_StateSeek</code>: it drifts to the nearest class-175 placement.
+* <code>KrocCrosshair_StateTarget</code>: it follows the player for 300 frames, beeping (sound 0xA4), and then flashes.
+* <code>KrocCrosshair_StateFire</code>: sound 0x31, a 60-frame wait, then it spawns a shot (class 177) with sound 0x65.
+The shot (<code>CrosshairShot_StateFlyIn</code>) comes in from below the screen and shrinks as it moves to the target point. On the ground it bursts into flames that hurt the Kongs (harmful collision group 0x6B, <code>CrosshairShot_StateBurst</code>); in water it just splashes. The shot also hits enemies, sending them message 0x22 (<code>CrosshairShot_HandleSensor</code>), so it can be used to clear the way.
+
+Other actors in the level: class 174 is a "!" warning sign and class 176 the "No Kroc" sign at the end of the shooting section.
+
+== Player crosshair ==
+In the second bonus room of Krack Shot Kroc the roles are reversed: class 200 (<code>PlayerCrosshair_Init</code>) puts the player in an aiming state. The D-pad moves the crosshair and A fires a shot, one at a time (<code>PlayerCrosshair_Update</code>).
+
+== Appearances ==
+[[Krack Shot Kroc]] only: 5 crosshair placements (class 175), one warning sign, one "No Kroc" sign, and the player crosshair in a bonus room.
+
+== Colour variants ==
+None (bank 66, palette 59).
+
+== Version differences ==
+The [[Prototype (2005-05-06)|prototype (2005-05-06)]] has one extra crosshair placement in the first bonus room of Krack Shot Kroc.
+
+== Technical details ==
+* <code>KrocCrosshair_Init</code> <code>0x0806AEDC</code>, <code>KrocCrosshair_StateSeek</code> <code>0x0806B1D0</code>, <code>KrocCrosshair_StateTarget</code> <code>0x0806B240</code>, <code>KrocCrosshair_StateFire</code> <code>0x0806B324</code>.
+* <code>CrosshairShot_Spawn</code> <code>0x0806AF78</code>, <code>CrosshairShot_Init</code> <code>0x0806AF90</code>, <code>CrosshairShot_StateBurst</code> <code>0x0806B468</code>.
+* <code>WarningSign_Init</code> <code>0x0806AE7C</code>, <code>NoKrocSign_Init</code> <code>0x0806AE24</code>, <code>PlayerCrosshair_Init</code> <code>0x0806F864</code>.
+* A crosshair whose placement field +8 is 0 stays in an empty state (<code>KrocCrosshair_StateInactive</code>).
+
+== See also ==
+* [[Krack Shot Kroc]]
+* [[Bonus Room]]
+
+[[Category:K3]]

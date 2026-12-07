@@ -1,0 +1,34 @@
+{{Infobox enemy
+|name=Minkey
+|image=Minkey.gif
+|type=Monkey that throws acorns from a tree hole
+|defeat=Cannot be defeated; the Barrel Shield blocks its acorns
+|levels=[[Barrel Shield Bust-Up]], [[Sunken Spruce]]
+|class=107 (acorn 108)
+|bank=130 (acorn 131)
+}}
+'''Minkey''' is a monkey that hides in a hole in a tree trunk and throws acorns at the Kongs. Only its throwing arm is seen. Minkeys cannot be beaten. Most of them are in [[Barrel Shield Bust-Up]], where the [[Barrel Shield]] protects the Kongs from the acorns.
+
+== Behaviour ==
+<code>Minkey_Init</code> gives the Minkey no hitbox, so nothing can hurt it. It waits a first delay (placement +0xA × 60/256 frames, <code>Minkey_StateFirstDelay</code>), throws, and then repeats with a second delay (placement +0xC × 60/256 frames, <code>Minkey_StateRepeatDelay</code>). At frame 3 of the throw it plays sound 0x27 and spawns an acorn 16 pixels to the side and 12 pixels up, moving at ±0x200 (<code>Minkey_ThrowAcorn</code>).
+
+The acorn (class 108) flies with gravity, spins, and hurts the Kongs (group 0x41). It breaks when it touches anything or when the Barrel Shield hits it (message 0x19), with sound 0x57 (<code>MinkeyAcorn_StateBreak</code>).
+
+== Appearances ==
+73 placements in the US version: [[Barrel Shield Bust-Up]] (61, plus 9 in its bonus rooms) and [[Sunken Spruce]] (3).
+
+== Colour variants ==
+None (bank 130 and the acorn's bank 131 both use palette 169).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the class is 103.
+
+== Technical details ==
+* <code>Minkey_Init</code> <code>0x0806DC8C</code>, <code>Minkey_StateThrow</code> <code>0x0806DE7C</code>, <code>Minkey_ThrowAcorn</code> <code>0x0806DD78</code>.
+* <code>MinkeyAcorn_Init</code> <code>0x0806DCD4</code>, <code>MinkeyAcorn_HandleMessage</code> <code>0x0806DDD0</code>, <code>MinkeyAcorn_StateBreak</code> <code>0x0806DF0C</code>.
+
+== See also ==
+* [[Barrel Shield]]
+* [[Barrel Shield Bust-Up]]
+
+[[Category:Kremwood Forest]] [[Category:Pacifica]]

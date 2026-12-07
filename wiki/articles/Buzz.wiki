@@ -1,0 +1,69 @@
+{{Infobox enemy
+|name=Buzz
+|image=Buzz.gif
+|type=Mechanical wasp (flying)
+|defeat=Green: a thrown barrel or an animal friend; red: only an explosion or invincibility
+|levels=38 levels in every world
+|class=77, 78, 79, 80, 81, 82
+|bank=124
+}}
+'''Buzz''' is a mechanical wasp with a buzzing saw-like body. It is by far the most common enemy in the game: 766 are placed in the US version, in every world. Green Buzzes can be beaten with a barrel or an animal friend. Red ones shrug off almost everything, so they mostly act as moving obstacles; only a few kinds of hit, such as a TNT blast or the Invincibility Barrel's effect, get rid of them.
+[[File:Buzz_red.gif|thumb|A red Buzz (palette 167)]]
+
+== Behaviour ==
+All six classes share <code>Buzz_InitCommon</code> (hitbox, collision group 0x49, and a looping wing sound 0x39 whose volume depends on the Buzz's position on screen). They fly with a patrol motion plus a sine bob. The classes differ in how they move and when they turn (<code>Buzz_StateFly</code>):
+{| class="wikitable"
+! Class !! Movement !! Turns
+|-
+| 77 || patrol || to face the player
+|-
+| 78 || patrol || at the end of the patrol
+|-
+| 79 || patrol || to face the player
+|-
+| 80 || patrol (motion format 6) || to face the player
+|-
+| 81 || circle || by the angle of its circular motion
+|-
+| 82 || patrol with a vertical bob || never
+|}
+
+== Defeating it ==
+<code>Buzz_HandleMessage</code> reads the hit code left at +0x94 through a 39-entry jump table (codes 0 to 0x26). Codes 9, 0xB-0x10, 0x12-0x17, 0x1A-0x1C, 0x21, 0x22 and 0x26 can defeat a Buzz: it plays sound 0x3E and moves to <code>Buzz_StateDefeated</code> (collision off, knocked up, sound 0x38, falls off the screen). Code 0x26 is the message sent by the flames of the [[Rocket Rush]] rocket.
+
+For most of these codes the handler first checks the palette. If it is 167 (red), the Buzz only plays a sound (sound 0x12 for code 0x13, sound 4 for code 0x15, otherwise 0x3E) and is not hurt. Four codes skip that check and defeat even a red Buzz: 0xF, 0x16, 0x21 and 0x22. Code 0x16 is sent by an invincible Kong, 0x21 by the blade in [[Ripsaw Rage]] (<code>Ripsaw_HandleSensor</code>) and 0x22 by the [[Kroc]] crosshair shot. This fits the reported rule that a red Buzz falls only to TNT or invincibility.
+
+== Red Buzzes ==
+Each Init routine sets palette 167 (red) when a class-specific placement field is non-zero (+0xA for class 77, +0xC for 82, +0x10 for 78, 79 and 81, +0x14 for 80). Counting those fields, 207 of the 766 Buzzes are red: 156 of class 77, 23 of class 79, 23 of class 81 and 5 of class 78. The levels with the most red Buzzes are [[Low-G Labyrinth]] (28), [[Creepy Caverns]] (25), [[Lightning Lookout]] (17), [[Springin' Spiders]] and [[Squeals on Wheels]] (15 each). A single red Buzz sits at the start of [[Tearaway Toboggan]]. [[Rocket Rush]] has 13 red Buzzes among its 37.
+
+== Appearances ==
+Placements in the US version, by level (numbers include the level's bonus rooms):
+* [[Lake Orangatanga]]: [[Doorstop Dash]] (16), [[Tidal Trouble]] (8), [[Murky Mill]] (16)
+* [[Kremwood Forest]]: [[Barrel Shield Bust-Up]] (3), [[Riverside Race]] (3), [[Squeals on Wheels]] (17), [[Springin' Spiders]] (32), [[Bobbing Barrel Brawl]] (18)
+* [[Cotton-Top Cove]]: [[Rocket Barrel Ride]] (22), [[Kreeping Klasps]] (6), [[Tracker Barrel Trek]] (14)
+* [[Mekanos]]: [[Fire-Ball Frenzy]] (13), [[Demolition Drain-Pipe]] (35), [[Ripsaw Rage]] (3), [[Blazing Bazukas]] (6), [[Low-G Labyrinth]] (89)
+* [[K3]]: [[Krevice Kreepers]] (3), [[Tearaway Toboggan]] (18), [[Barrel Drop Bounce]] (5), [[Krack Shot Kroc]] (16), [[Lemguin Lunge]] (1)
+* [[Razor Ridge]]: [[Buzzer Barrage]] (44), [[Kong-Fused Cliffs]] (28), [[Pot Hole Panic]] (1), [[Ropey Rumpus]] (63)
+* [[Pacifica]]: [[Dingy Drain-Pipe]] (6), [[Stormy Seas]] (9), [[Sunken Spruce]] (4), [[Cliffside Blast]] (27), [[Surf's Up]] (69)
+* [[Kaos Kore]]: [[Konveyor Rope Klash]] (39), [[Creepy Caverns]] (27), [[Lightning Lookout]] (31)
+* [[Krematoa]]: [[Stampede Sprint]] (9), [[Criss Kross Cliffs]] (11), [[Tyrant Twin Tussle]] (6), [[Swoopy Salvo]] (11), [[Rocket Rush]] (37)
+Class 77 is the common one (447 placements); class 82 appears only in [[Surf's Up]] and class 80 only in a few Razor Ridge and Pacifica levels.
+
+== Colour variants ==
+Bank 124 has the default palette 168 (green) and one alternate, 167 (red), set by all six Init routines as described above.
+
+== Version differences ==
+* The number of placements is the same in US, EU and JP.
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 74-79 and a defeated Buzz falls more slowly (0x400 instead of 0x600). The prototype also sets the wing-sound volume by the distance from the lead Kong (<code>GetPlayerDistanceVolume</code>), where the retail versions use the position on screen.
+
+== Technical details ==
+* Inits: <code>Buzz77_Init</code> <code>0x08076678</code>, <code>Buzz78_Init</code> <code>0x080767F0</code>, <code>Buzz79_Init</code> <code>0x0807685C</code>, <code>Buzz80_Init</code> <code>0x0807679C</code>, <code>Buzz81_Init</code> <code>0x08076754</code>, <code>Buzz82_Init</code> <code>0x080766E8</code>.
+* Shared: <code>Buzz_Update</code> <code>0x080768C0</code>, <code>Buzz_HandleMessage</code> <code>0x080764DC</code>, <code>Buzz_StateFly</code> <code>0x080769B8</code>, <code>Buzz_StateDefeated</code> <code>0x08076ACC</code>, <code>Buzz_Destroy</code> <code>0x080768F8</code> (releases the wing sound).
+* <code>Buzz_AnimateFlight</code> <code>0x08076918</code> and <code>Buzz_StartTurn</code> <code>0x08076990</code> play the turn animation while +0x12C is 1.
+* The comment on <code>Buzz_HandleMessage</code> in the symbol file lists the codes one higher than the jump table itself; the codes above are read from the table.
+
+== See also ==
+* [[Kopter]], another flying enemy built on the same pattern
+* [[Palette format]]
+
+[[Category:Lake Orangatanga]] [[Category:Kremwood Forest]] [[Category:Cotton-Top Cove]] [[Category:Mekanos]] [[Category:K3]] [[Category:Razor Ridge]] [[Category:Pacifica]] [[Category:Kaos Kore]] [[Category:Krematoa]]

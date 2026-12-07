@@ -5098,8 +5098,8 @@ _08032602:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KocoRed_InitCommon
-KocoRed_InitCommon:
+	thumb_func_start BountyBass_InitCommon
+BountyBass_InitCommon:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x14]
@@ -5146,8 +5146,8 @@ _08032624:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KocoRed142_Init
-KocoRed142_Init:
+	thumb_func_start BountyBass142_Init
+BountyBass142_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WaterLevel_Get
@@ -5161,7 +5161,7 @@ KocoRed142_Init:
 	b _0803269A
 _08032688:
 	adds r0, r4, #0
-	bl KocoRed_InitCommon
+	bl BountyBass_InitCommon
 	adds r0, r4, #0
 	adds r0, #0x98
 	bl Motion_Reset
@@ -5172,10 +5172,10 @@ _0803269A:
 	pop {r0}
 	bx r0
 _080326A0:
-	.word KocoRed_StateHover+1
+	.word BountyBass_StateHover+1
 
-	thumb_func_start KocoRed143_Init
-KocoRed143_Init:
+	thumb_func_start BountyBass143_Init
+BountyBass143_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl WaterLevel_Get
@@ -5189,7 +5189,7 @@ KocoRed143_Init:
 	b _080326E0
 _080326C0:
 	adds r0, r5, #0
-	bl KocoRed_InitCommon
+	bl BountyBass_InitCommon
 	adds r4, r5, #0
 	adds r4, #0x98
 	ldr r1, [r5, #0x14]
@@ -5207,26 +5207,26 @@ _080326E0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080326E8:
-	.word KocoRed_StatePatrol+1
+	.word BountyBass_StatePatrol+1
 
-	thumb_func_start KocoRed_Update
-KocoRed_Update:
+	thumb_func_start BountyBass_Update
+BountyBass_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl KocoRed_HandleMessage
+	bl BountyBass_HandleMessage
 	adds r0, r4, #0
 	bl Actor_CommitState
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start KocoRed_Destroy
-KocoRed_Destroy:
+	thumb_func_start BountyBass_Destroy
+BountyBass_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KocoRed_HandleMessage
-KocoRed_HandleMessage:
+	thumb_func_start BountyBass_HandleMessage
+BountyBass_HandleMessage:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x94
@@ -5281,10 +5281,10 @@ _08032798:
 	pop {r0}
 	bx r0
 _080327A4:
-	.word KocoRed_StateDefeated+1
+	.word BountyBass_StateDefeated+1
 
-	thumb_func_start KocoRed_StatePatrol
-KocoRed_StatePatrol:
+	thumb_func_start BountyBass_StatePatrol
+BountyBass_StatePatrol:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -5327,10 +5327,10 @@ _080327F2:
 _080327F8:
 	.word 0x086ED320
 _080327FC:
-	.word KocoRed_StateTurn+1
+	.word BountyBass_StateTurn+1
 
-	thumb_func_start KocoRed_StateHover
-KocoRed_StateHover:
+	thumb_func_start BountyBass_StateHover
+BountyBass_StateHover:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -5387,10 +5387,10 @@ _08032864:
 _08032868:
 	.word gPlayerActor
 _0803286C:
-	.word KocoRed_StateTurn+1
+	.word BountyBass_StateTurn+1
 
-	thumb_func_start KocoRed_StateTurn
-KocoRed_StateTurn:
+	thumb_func_start BountyBass_StateTurn
+BountyBass_StateTurn:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -5447,7 +5447,7 @@ _080328BC:
 _080328D8:
 	.word 0x086ED338
 _080328DC:
-	.word KocoRed_StateHover+1
+	.word BountyBass_StateHover+1
 _080328E0:
 	ldr r0, _08032904 @ =0x080327A9
 _080328E2:
@@ -5468,10 +5468,10 @@ _080328E4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08032904:
-	.word KocoRed_StatePatrol+1
+	.word BountyBass_StatePatrol+1
 
-	thumb_func_start KocoRed_StateDefeated
-KocoRed_StateDefeated:
+	thumb_func_start BountyBass_StateDefeated
+BountyBass_StateDefeated:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -5557,10 +5557,10 @@ _080329B4:
 _080329BC:
 	.word 0x086ED32C
 _080329C0:
-	.word KocoRed_StateFallAway+1
+	.word BountyBass_StateFallAway+1
 
-	thumb_func_start KocoRed_StateFallAway
-KocoRed_StateFallAway:
+	thumb_func_start BountyBass_StateFallAway
+BountyBass_StateFallAway:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]

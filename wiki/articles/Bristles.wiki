@@ -1,0 +1,45 @@
+{{Infobox enemy
+|name=Bristles
+|image=Bristles.gif
+|type=Spiky hedgehog (ground)
+|defeat=A thrown barrel, or a roll into its face; not by jumping
+|levels=9 levels (see below)
+|class=74, 75, 76
+|bank=122
+}}
+'''Bristles''' is a spiky hedgehog that walks back and forth along the ground. Its spines make it safe from jumps. It can be beaten with a thrown barrel or by rolling into it from the front; when it is curled up and rolling, only a barrel will do. In [[Cranky's Dojo]] curled-up Bristles are knocked back as part of Cranky's challenge.
+
+== Behaviour ==
+All three classes share <code>Bristles_InitCommon</code>: a hitbox, a collision node, a mover, snapping to the ground and a "plane" (front or back layer) taken from the terrain.
+* Classes 74 and 75 patrol with gravity and turn at walls (<code>Bristles_StateWalk</code> → <code>Bristles_StateTurn</code>). They play the walk sound 0x35 once.
+* Class 76 uses its own walk state (<code>Bristles76_StateWalk</code>) with no turn animation. It is placed only in [[Konveyor Rope Klash]].
+A hit code accepted by <code>Bristles_HandleMessage</code> knocks it away (<code>Bristles_StateDefeated</code>).
+
+== Appearances ==
+67 placements in the US version:
+* [[Springin' Spiders]] (3)
+* [[Tracker Barrel Trek]] (6)
+* [[Fire-Ball Frenzy]] (5)
+* [[Barrel Drop Bounce]] (4)
+* [[Krack Shot Kroc]] (8)
+* [[Dingy Drain-Pipe]] (19)
+* [[Konveyor Rope Klash]] (7, all class 76)
+* [[Stampede Sprint]] (11)
+* [[Swoopy Salvo]] (4)
+
+== Colour variants ==
+Sprite bank 122 has one alternate palette, 162. It is not used for any Bristles: <code>Dojo_SpawnCritter</code> applies it to the critters of [[Cranky's Dojo]] (class 332), which use the Bristles graphics in a different colour.
+
+== Version differences ==
+* EU and JP play the walk sound only when the Bristles is on screen; US plays it when actor flag 0x400 is set. {{Version note|EU|Walk sound limited to on-screen Bristles (same in JP).}}
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 71-73, and a knocked-away Bristles falls more slowly (0x400 instead of 0x600).
+
+== Technical details ==
+* <code>Bristles74_Init</code> <code>0x08032B9C</code>, <code>Bristles75_Init</code> <code>0x08032C10</code>, <code>Bristles76_Init</code> <code>0x08032BD4</code>, <code>Bristles_Update</code> <code>0x08032C3C</code>, <code>Bristles_HandleMessage</code> <code>0x08032A4C</code>.
+* Default palette 161.
+
+== See also ==
+* [[Cranky's Dojo]]
+* [[Barrel]]
+
+[[Category:Kremwood Forest]] [[Category:Cotton-Top Cove]] [[Category:Mekanos]] [[Category:K3]] [[Category:Pacifica]] [[Category:Kaos Kore]] [[Category:Krematoa]]

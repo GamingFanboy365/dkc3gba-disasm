@@ -47,8 +47,9 @@ TYPE_INFO = {
     6: ("levels", "per-room actor placement list (level record +0x0C; tools/actors.py)"),
     7: ("levels", "world-map / path data (level record +0x0E)"),
     8: ("text", "text banks (tools/text.py)"),
-    9: (None, "Swanky's Dash track data: one entry per Swanky world (SwankyDash_Init -> gSwankyDash +0xD4), "
-               "the last entry is common data (SwankyDash_LoadCommonData -> +0xD0; US 8, prototype 7); format not decoded"),
+    9: ("backgrounds", "Swanky's Dash graphics: 256x256 8bpp floor textures (SwankyDash_LoadGraphics -> gSwankyDash "
+                       "+0xD4), the last entry is the projection table (SwankyDash_LoadCommonData -> +0xD0; US 8, "
+                       "prototype 7); rendered under backgrounds/swanky_dash/"),
 }
 
 

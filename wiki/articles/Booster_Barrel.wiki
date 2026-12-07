@@ -1,0 +1,28 @@
+{{Infobox item
+|name=Booster Barrel
+|image=Booster_Barrel.gif
+|type=Barrel lifted by flames
+|effect=Carries the Kongs straight up, then blasts them out
+|total=28 (US)
+|class=185
+}}
+A '''Booster Barrel''' is a barrel with a flame underneath. When the Kongs jump in, it rises on its flame to a set height and then shoots them out. Booster Barrels are the gimmick of [[Rocket Barrel Ride]] in [[Cotton-Top Cove]]. The disassembly calls the class <code>RocketBarrel</code>; it is not the rocket of [[Rocket Rush]].
+
+== How it works ==
+* <code>RocketBarrel_StateWait</code>: the barrel registers collision group 0x5D and eases back down to its rest height.
+* When a Kong enters (message 4) it plays sound 0x13 and a looping flame sound 0x66, and climbs to its top height carrying the Kongs (<code>RocketBarrel_StateRise</code>). There it blasts the player out with sound 9.
+* After 20 frames (<code>RocketBarrel_StateRearm</code>) it returns to waiting.
+Placement fields: the top height is placement +6 minus +0xC, the rest height is the top plus +0xA, and the blast speed is the square root of placement +0xE × 0x8C.
+
+== Appearances ==
+28 in the US version: [[Rocket Barrel Ride]] (20 in the level, 7 in its bonus rooms) and one in [[Dingy Drain-Pipe]].
+
+== Technical details ==
+* <code>RocketBarrel_Init</code> <code>0x08074F50</code>, <code>RocketBarrel_HandleMessage</code> <code>0x08075098</code>, <code>RocketBarrel_StateWait</code> <code>0x080750C4</code>, <code>RocketBarrel_StateRise</code> <code>0x08075140</code>, <code>RocketBarrel_StateRearm</code> <code>0x0807525C</code>.
+* Sprite bank 282.
+
+== See also ==
+* [[Barrel Cannon]]
+* [[Fuel Barrel]]
+
+[[Category:Barrels]] [[Category:Cotton-Top Cove]]

@@ -1,0 +1,46 @@
+{{Infobox enemy
+|name=Lurchin
+|image=Lurchin.gif
+|type=Spiny sea urchin (underwater)
+|defeat=Avoid its spines; Nibbla can eat it
+|levels=10 water levels
+|class=146 (stationary), 147 (patrolling); 269 in the Barbos fight
+|bank=142
+}}
+'''Lurchin''' is a sea urchin that opens and closes its spines. Lurchins are common in the underwater levels, and in the [[Barbos]] fight they are part of the arena.
+[[File:Lurchin_Ripcurl.gif|thumb|Lurchin with palette 173, used in Ripcurl Reef]]
+
+== Behaviour ==
+<code>Lurchin_InitCommon</code> sets up a hitbox table that changes with the animation (<code>Lurchin_UpdateHitbox</code>): while the spines are in, the Lurchin uses collision group 0x41; with the spines out it uses group 0x56. Class 146 stays in place (<code>Lurchin_StateIdle</code>), class 147 patrols (<code>Lurchin_StatePatrol</code>). Like the [[Koco]], a Lurchin is kept under the water surface and removed if it ends up above it.
+
+The class-146 code also has a random drift (<code>Lurchin_StateDrift</code>) and a knocked-away state that bounces between two x limits (<code>Lurchin_StateKnockedAway</code>) for room 38, the [[Barbos's Barrier]] arena. No class 146 or 147 Lurchin is placed there in the US data: the Lurchins in that fight are class 269 (<code>BarbosLurchin_Init</code>), spawned by Barbos. When one of those is hit (code 0x20) it reports to Barbos (<code>BarbosLurchin_CheckHit</code>).
+
+== Defeating it ==
+<code>Lurchin_HandleMessage</code> sends it to <code>Lurchin_StateDefeated</code> for its hit codes. Code 0x1F means it was eaten by the [[Nibbla (friendly)|friendly Nibbla]] in [[Fish Food Frenzy]] (<code>Lurchin_StateEaten</code>).
+
+== Appearances ==
+251 placements in the US version (146 of class 146, 105 of class 147):
+* [[Tidal Trouble]] (1, bonus room only)
+* [[Bazza's Blockade]] (2, bonus room only); [[Fish Food Frenzy]] (27)
+* [[Floodlit Fish]] (45); [[Pot Hole Panic]] (10)
+* [[Dingy Drain-Pipe]] (25); [[Stormy Seas]] (2); [[Sunken Spruce]] (29); [[Ripcurl Reef]] (55, plus 10 in its bonus and exit rooms)
+* [[Poisonous Pipeline]] (45)
+
+== Colour variants ==
+Bank 142 has the default palette 171 and two alternates:
+* 173, used by <code>Lurchin_InitCommon</code> when the current room is 36 ([[Ripcurl Reef]]);
+* 172, used by the Barbos-fight Lurchins (class 269).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 141/142, and a knocked-out Lurchin falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* <code>Lurchin146_Init</code> <code>0x0806D72C</code>, <code>Lurchin147_Init</code> <code>0x0806D778</code>, <code>Lurchin_InitCommon</code> <code>0x0806D6CC</code>, <code>Lurchin_Update</code> <code>0x0806D79C</code>, <code>Lurchin_HandleMessage</code> <code>0x0806D808</code>, <code>Lurchin_UpdateHitbox</code> <code>0x0806D924</code>.
+* Barbos fight: <code>BarbosLurchin_Init</code> <code>0x0802609C</code>, <code>BarbosLurchin_CheckHit</code> <code>0x08026120</code>.
+
+== See also ==
+* [[Barbos]]
+* [[Missile Shell]]
+* [[Koco]]
+
+[[Category:Lake Orangatanga]] [[Category:Cotton-Top Cove]] [[Category:Razor Ridge]] [[Category:Pacifica]] [[Category:Kaos Kore]]

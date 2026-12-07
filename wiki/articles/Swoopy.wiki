@@ -1,0 +1,41 @@
+{{Infobox enemy
+|name=Swoopy
+|image=Swoopy.gif
+|type=Woodpecker that dives
+|defeat=Flying Swoopies can be knocked out; a perched one sticks in the wall and becomes a platform
+|levels=[[Springin' Spiders]], [[Swoopy Salvo]]
+|class=158, 159 (spawner), 160
+|bank=145
+}}
+'''Swoopy''' is a woodpecker with a long, sharp beak. It dives at the Kongs, and if it misses it gets its beak stuck in the tree, where it can be used as a platform. [[Swoopy Salvo]] in [[Krematoa]] is named after it.
+
+== Behaviour ==
+* '''Perched Swoopy''' (class 158): it waits until the player is in range (<code>Swoopy_IsPlayerInRange</code>: an x range from placement +0xA, 0x64 pixels by default, and within 0x50 pixels vertically), winds up and dives (<code>Swoopy158_StateDive</code>). It then sticks in the wall with sound 0x5C (<code>Swoopy158_StateStuck</code>) and becomes a solid platform that wobbles when a Kong stands on it.
+* '''Flying Swoopy''' (class 160): it flies along a map path (<code>Swoopy160_StateFly</code>) and is removed at the end.
+* '''Spawner''' (class 159): every placement +0xE × 15/64 frames it starts a new flying Swoopy on map path +0xA (<code>SwoopySpawner_Update</code>).
+
+== Defeating it ==
+<code>Swoopy160_HandleMessage</code> knocks out a flying Swoopy on codes 7-9, 0xB-0x17 and 0x1C (<code>Swoopy160_StateDefeated</code>). The spawner keeps sending new ones. The perched class 158 has no defeat routine in the symbol list.
+
+== Appearances ==
+32 placements in the US version:
+* [[Springin' Spiders]]: 1 perched Swoopy
+* [[Swoopy Salvo]]: 11 perched Swoopies (8 in the level, 3 in its bonus rooms) and 20 spawners (18 in the level, 2 in its bonus rooms)
+Flying Swoopies (class 160) are never placed; they come only from spawners.
+
+== Colour variants ==
+None (bank 145, palette 199).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 153 and 154, and a knocked-out flying Swoopy falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* <code>Swoopy158_Init</code> <code>0x080737AC</code>, <code>Swoopy158_StateWait</code> <code>0x08073B0C</code>, <code>Swoopy158_StateDive</code> <code>0x08073B70</code>, <code>Swoopy158_StateStuck</code> <code>0x08073C34</code>.
+* <code>SwoopySpawner_Init</code> <code>0x080738D4</code>, <code>SwoopySpawner_Update</code> <code>0x080738E0</code>, <code>Swoopy_SpawnOnPath</code> <code>0x08073838</code>.
+* <code>Swoopy160_Init</code> <code>0x08073864</code>, <code>Swoopy160_HandleMessage</code> <code>0x0807391C</code>, <code>Swoopy160_StateFly</code> <code>0x08073A30</code>.
+
+== See also ==
+* [[Nid]]
+* [[Swoopy Salvo]]
+
+[[Category:Kremwood Forest]] [[Category:Krematoa]]

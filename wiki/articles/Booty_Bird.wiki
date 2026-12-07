@@ -1,0 +1,65 @@
+{{Infobox enemy
+|name=Booty Bird
+|image=Booty_Bird.gif
+|type=Flying bird that carries an item
+|defeat=Any hit; it drops its item and shrinks away
+|levels=13 levels (see below)
+|class=125 (hovering), 126 (patrolling)
+|bank=139
+}}
+'''Booty Bird''' is a plump flying bird that carries a prize. Hitting it makes it drop the prize and fly off into the distance. Several of the game's [[KONG letters]], [[Bear Coin]]s and barrels are carried by Booty Birds rather than placed in the open.
+
+== Behaviour ==
+* Class 125 hovers in place and turns to face the player (<code>BootyBird_StateHover</code>).
+* Class 126 flies back and forth along a patrol (<code>BootyBird_StatePatrol</code>).
+When hit (<code>BootyBird_CheckHit</code> → <code>BootyBird_StateHit</code>) it plays sound 0x20 and drops its item with <code>DropItem_Spawn</code>. It then plays sound 0x1F and shrinks by 8 scale units per frame until it is gone (<code>BootyBird_StateShrinkAway</code>). Besides the usual attacks, [[Parry]] is reported to beat a Booty Bird just by touching it.
+
+The item type comes from the placement (field +0xA for class 125, +0x10 for class 126; <code>Actor_GetDropItemType</code>). The drop types are:
+{| class="wikitable"
+! Type !! Item !! Type !! Item
+|-
+| 1 || [[Banana]] || 9 || KONG letter O
+|-
+| 2 || [[Banana Bunch]] || 10 || KONG letter N
+|-
+| 3 || [[Bonus Coin]] (class 68) || 11 || KONG letter G
+|-
+| 4 || [[Bear Coin]] || 12 || [[DK Barrel]]
+|-
+| 5-7 || [[Extra Life Balloon]] (red, green, blue) || 13 || [[Barrel]]
+|-
+| 8 || KONG letter K || 14 / 15 || [[Steel Barrel]] / [[TNT Barrel]]
+|}
+
+== Appearances and prizes ==
+24 Booty Birds are placed in the US version. Their prizes, read from the placements:
+* [[Lakeside Limbo]]: G
+* [[Tidal Trouble]]: N
+* [[Squeals on Wheels]]: G
+* [[Bobbing Barrel Brawl]]: 3 Steel Barrels and 2 TNT Barrels
+* [[Tearaway Toboggan]]: banana bunch
+* [[Barrel Drop Bounce]]: G
+* [[Buzzer Barrage]]: K, O and a Bear Coin
+* [[Pot Hole Panic]]: K, 3 bananas and a banana bunch
+* [[Konveyor Rope Klash]]: N
+* [[Creepy Caverns]]: banana bunch
+* [[Lightning Lookout]]: a Barrel and a Steel Barrel
+* [[Tyrant Twin Tussle]]: Bear Coin
+* [[Swoopy Salvo]]: banana bunch
+In total Booty Birds carry 8 KONG letters (K ×2, O ×1, N ×2, G ×3), 2 Bear Coins, 4 banana bunches, 3 single bananas and 7 barrels.
+
+== Colour variants ==
+None; bank 139 uses only palette 192.
+
+== Version differences ==
+The number of placements is the same in US, EU and JP. In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 120 and 121.
+
+== Technical details ==
+* <code>BootyBird125_Init</code> <code>0x08023084</code>, <code>BootyBird126_Init</code> <code>0x080230A4</code>, <code>BootyBird_StateHit</code> <code>0x08023438</code>, <code>DropItem_Spawn</code> <code>0x080231C4</code>.
+* The [[Bounty Bass]] uses the same drop-item mechanism.
+
+== See also ==
+* [[KONG letters]]
+* [[No Animal Sign]], another source of hidden prizes
+
+[[Category:Lake Orangatanga]] [[Category:Kremwood Forest]] [[Category:K3]] [[Category:Razor Ridge]] [[Category:Kaos Kore]] [[Category:Krematoa]]

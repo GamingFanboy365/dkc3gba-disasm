@@ -1,0 +1,42 @@
+{{Infobox enemy
+|name=Re-Koil
+|image=Re-Koil.gif
+|type=Kremling that bounces on its tail
+|defeat=Jump on it, roll into it or throw a barrel
+|levels=11 levels from Murky Mill to Criss Kross Cliffs
+|class=111, 112, 113, 114
+|bank=132
+}}
+'''Re-Koil''' is a Kremling that bounces along on its coiled tail like a spring. It hops towards the Kongs in a series of jumps.
+
+== Behaviour ==
+After a short wait (<code>ReKoil_StateIdle</code>), a Re-Koil hops with sound 0x29 (<code>ReKoil_StateHop</code>), travels through the air (<code>ReKoil_StateAirborne</code>), lands (<code>ReKoil_StateLand</code>) and hops again. It turns round with <code>ReKoil_StateTurn</code>. The four classes have their own Init routines with different hop settings.
+
+== Defeating it ==
+<code>ReKoil_HandleMessage</code> defeats it on codes 7-9, 0xB-0x17, 0x1C and 0x22. Code 0x22 is the shot of the [[Kroc]] crosshair, which can hit the Re-Koils in [[Krack Shot Kroc]]. A defeated Re-Koil is knocked up, its placement is marked as done, and it plays sound 0x26 followed by a delayed 0x33 (<code>ReKoil_StateDefeated</code>).
+
+== Appearances ==
+80 placements in the US version (class 111 ×6, 112 ×17, 113 ×50, 114 ×7):
+* [[Murky Mill]] (8)
+* [[Riverside Race]] (7, plus 4 in its bonus rooms); [[Squeals on Wheels]] (7)
+* [[Kreeping Klasps]] (5); [[Tracker Barrel Trek]] (2)
+* [[Krack Shot Kroc]] (11, plus 8)
+* [[Dingy Drain-Pipe]] (7); [[Stormy Seas]] (5); [[Cliffside Blast]] (4)
+* [[Koindozer Klamber]] (1)
+* [[Criss Kross Cliffs]] (11)
+
+== Colour variants ==
+None (bank 132, palette 170).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 107-110, and a defeated Re-Koil falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* <code>ReKoil111_Init</code> <code>0x0806FC7C</code>, <code>ReKoil112_Init</code> <code>0x0806FCFC</code>, <code>ReKoil113_Init</code> <code>0x0806FC9C</code>, <code>ReKoil114_Init</code> <code>0x0806FD8C</code>, <code>ReKoil_InitCommon</code> <code>0x0806FBC0</code>.
+* <code>ReKoil_HandleMessage</code> <code>0x0806FAF0</code>, <code>ReKoil_StateHop</code> <code>0x0806FE84</code>, <code>ReKoil_StateLand</code> <code>0x08070070</code>, <code>ReKoil_StateDefeated</code> <code>0x080700A8</code>.
+
+== See also ==
+* [[Krimp]]
+* [[Kroc]]
+
+[[Category:Lake Orangatanga]] [[Category:Kremwood Forest]] [[Category:Cotton-Top Cove]] [[Category:K3]] [[Category:Pacifica]] [[Category:Kaos Kore]] [[Category:Krematoa]]

@@ -1,0 +1,37 @@
+{{Infobox enemy
+|name=Missile Shell
+|image=Missile_Shell.gif
+|type=Homing shell creature (boss fight)
+|defeat=Lure it into a wall or into a Lurchin
+|levels=[[Barbos's Barrier]]
+|class=270
+|bank=270
+}}
+'''Missile Shell''' is a small shelled creature that [[Barbos]] releases during the fight in [[Barbos's Barrier]]. It homes in on the Kongs, so the trick is to make it crash into a wall or into one of the [[Lurchin|Lurchins]] in the arena.
+
+== Behaviour ==
+Barbos spawns a shell 80 pixels above itself with sound 0x61, but only when no other shell is alive (<code>Barbos_OpSpawnShell</code>). The shell hurts on contact (collision group 0x41).
+* <code>MissileShell_StateHoming</code>: it steers towards the player (<code>MissileShell_SteerToPlayer</code>) and turns its sprite to point at them.
+* It blinks between palettes 245 and 246 (0xF5/0xF6) with sound 0x67 (<code>MissileShell_UpdateBlink</code>).
+* After 400 frames it dashes forward with sound 0x7C (<code>MissileShell_StateDash</code>).
+* When it is hit it tumbles away under gravity and is removed (<code>MissileShell_StateKnockedOut</code>).
+The hits are handled in <code>MissileShell_CheckHits</code>.
+
+== Appearances ==
+Only in the [[Barbos]] fight in [[Barbos's Barrier]] ([[Pacifica]]). It is not placed in the level data; Barbos's attack script creates it.
+
+== Colour variants ==
+The blink uses palettes 245 and 246, both listed for bank 270.
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] a knocked-out shell falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* <code>MissileShell_Init</code> <code>0x0802623C</code>, <code>MissileShell_Update</code> <code>0x08026318</code>, <code>MissileShell_CheckHits</code> <code>0x080262C4</code>, <code>MissileShell_StateHoming</code> <code>0x080264CC</code>, <code>MissileShell_StateDash</code> <code>0x08026574</code>, <code>MissileShell_StateKnockedOut</code> <code>0x080265EC</code>.
+* Spawned by <code>Barbos_OpSpawnShell</code> <code>0x08025BB4</code>.
+
+== See also ==
+* [[Barbos]]
+* [[Lurchin]]
+
+[[Category:Pacifica]]

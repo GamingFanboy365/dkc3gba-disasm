@@ -1,0 +1,37 @@
+{{Infobox enemy
+|name=Karbine
+|image=Karbine.gif
+|type=Owl with a fireball cannon (background)
+|defeat=Cannot be defeated; avoid its fireballs
+|levels=[[Fire-Ball Frenzy]]
+|class=163, 164 (fireballs 165, 166)
+|bank=150 (fireballs 151)
+}}
+'''Karbine''' is an owl that sits behind the level with a cannon and lobs fireballs at the Kongs. Karbines appear only in [[Fire-Ball Frenzy]] in [[Mekanos]], where they keep track of the Kongs as they move through the level.
+
+== Behaviour ==
+A Karbine waits for its fire timer (<code>Karbine_StateIdle</code>), then plays sound 0x65 and fires (<code>Karbine_StateFire</code>). Its position follows the background's parallax scrolling (<code>Karbine_GetParallaxX</code>), which places it in the scenery rather than on the Kongs' plane. Class 164 also follows the player's height (<code>Karbine_TrackPlayerY</code>).
+
+The fireball (classes 165 and 166, one per Karbine class) is lobbed at the player's x position, which the Karbine saves when it fires. It flies in an arc, spinning, and becomes harmful (collision group 0x41) on the way; on the ground it bursts into a flame effect with sound 0x76 (<code>KarbineFireball_StateBurst</code>).
+
+== Defeating it ==
+No message handler or defeated state exists for classes 163/164, so Karbines cannot be defeated. Only their fireballs are a danger.
+
+== Appearances ==
+38 placements, all in [[Fire-Ball Frenzy]] (36 in the level, 2 in a bonus room): 24 of class 163 and 14 of class 164.
+
+== Colour variants ==
+None (bank 150, palette 175).
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the Karbines are classes 158/159 and there is only one fireball class, with a single <code>Karbine_SpawnFireball</code> routine. It was reported that the prototype's Karbines lag behind their platform.
+
+== Technical details ==
+* <code>Karbine163_Init</code> <code>0x08065DF0</code>, <code>Karbine_Init</code> <code>0x08065E18</code> (class 164), <code>Karbine_Update</code> <code>0x08065E6C</code>, <code>Karbine_StateFire</code> <code>0x08065FF8</code>.
+* Fireball: <code>KarbineFireball_Init</code> <code>0x080661C0</code>, <code>KarbineFireball_StateArc</code> <code>0x08066278</code>; it shares sprite bank 151 with the [[Kroc]] crosshair shot and some boss projectiles.
+
+== See also ==
+* [[Fire-Ball Frenzy]]
+* [[Background format]]
+
+[[Category:Mekanos]]

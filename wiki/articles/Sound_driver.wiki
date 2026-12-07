@@ -1,0 +1,146 @@
+{{Infobox format
+|name=Sound driver
+|kind=Music sequencer and software mixer
+|location=Code US 0x080ADAB8-0x080AF6A4 (ARM part copied to IWRAM 0x03002A20); songs from US 0x08701AC0
+|reader=<code>Snd_Init</code> (US 0x080AED90), <code>Snd_ProcessSongRequest</code> (US 0x080AEE82), <code>SndArm_UpdateSong</code> (US 0x080AE314)
+|extractor=<code>tools/songs.py</code>, <code>tools/extract_audio.py</code> (kind <code>audio</code>)
+}}
+The '''sound driver''' of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' is Rare's own: a MIDI-like sequencer and a software mixer written partly in ARM code, which mixes 8-bit samples into the GBA's direct-sound FIFO. It plays the 31 songs of the [[Soundtrack]] and the sound effects. The instrument and sample records it uses are described in [[Instrument format]].
+
+== Structure ==
+* <code>Snd_Init</code> copies the ARM part of the driver (from <code>SndArm_StartChannel</code>, US <code>0x080ADB00</code>, up to <code>Snd_RequestSong</code>) to IWRAM <code>0x03002A20</code>. Its size word <code>gSndArmCodeSize</code> (US <code>0x080ADAFC</code>) is <code>0x1234</code> in retail and <code>0x1510</code> in the prototype; on a mismatch retail executes an undefined instruction.
+* <code>Snd_Init</code> also stores the song header list (into <code>0x03003D34</code>) and the sound-effect table (into <code>0x03001370</code>), and sets the mix rate with <code>Snd_SetMixRate(0x3443)</code>: '''13379 Hz'''. The rates the function accepts are 10512, 13379 (the maximum it accepts), 18157 and 21024 Hz.
+* The VBlank interrupt runs <code>SoundVBlank</code> (mix buffer flip and FIFO DMA restart); the VCount interrupt runs the sequencer through <code>Snd_ProcessSongRequest</code>.
+* <code>SndArm_Mix</code> mixes only 8 voices per frame (<code>Snd_SetMaxMixChannels(8)</code>); the rest only advance. Each voice adds sample x volume &gt;&gt; 7 into a 16-bit buffer that is clipped to 8 bits.
+
+== Songs ==
+There are '''31 song headers''' (prototype 32), each 0x14 bytes, with a list of 31 pointers right before them:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0x00</code> || u32 || number of tracks (at most 16)
+|-
+| <code>+0x04</code> || u32 || 480, the ticks per quarter note (MIDI PPQN)
+|-
+| <code>+0x08</code> || ptr || track list (16 words copied to <code>0x030013A0</code>)
+|-
+| <code>+0x0C</code> || ptr || program map: one byte per MIDI program = instrument pool index (<code>0xFF</code> unused; programs 0-116 are defined)
+|-
+| <code>+0x10</code> || ptr || instrument pool (<code>gInstrumentTable</code>)
+|}
+All songs share the same program map and pool. The track counts are 9 9 9 8 8 9 9 6 7 5 5 8 10 9 8 7 10 7 7 7 9 8 9 8 4 7 9 8 7 3 9: '''238 tracks''' (prototype 250). The 238 track pointers form one list (US <code>0x0871E354</code>) pointing to byte-aligned streams (US <code>0x08E970ED</code>-<code>0x08F2C6CF</code>). The sequence data is byte-identical in the three retail versions; only its address changes.
+
+Which song a room plays is the [[Level table]] record's <code>+0x38</code>. Songs 7 (Bonus Lose), 15 (Win Level), 16 (Win Bonus) and 26 (Chase) are used by no record and started by code.
+
+== Track events ==
+<code>SndArm_UpdateSong</code> runs from IWRAM (<code>0x03003234</code>) once per frame. For each track it subtracts the frame time from a 64-bit timer and, while the timer is negative, reads an event byte and jumps through <code>gSndSongEventTable</code> (13 entries). The '''low nibble''' is the event and the '''high nibble''' the MIDI channel. Values are little-endian.
+{| class="wikitable"
+! Event !! Bytes !! Meaning
+|-
+| 0 || 1+3 || tempo: microseconds per quarter note (24-bit)
+|-
+| 1 / 2 / 3 || 1+1 / 1+2 / 1+3 || wait: delta time in ticks (8, 16 or 24 bits)
+|-
+| 4 || (1+2) || retail: same as 5; prototype: an error trap. Never used
+|-
+| 5 || 1+2 || note on: key, velocity (voice volume = velocity + 1)
+|-
+| 6 || 1+2 || note off: key, velocity; every voice of the channel playing that key is released
+|-
+| 7 || 1+2 || controller, value (below)
+|-
+| 8 || 1+1 || program change
+|-
+| 9 || 1+1 || skips one byte; never used
+|-
+| 10 || 1+2 || pitch bend, 14 bits, centre <code>0x2000</code>
+|-
+| 11 || 1 || end of track; when every track has ended the song stops
+|-
+| 12 || 1 || nothing
+|}
+Controllers:
+{| class="wikitable"
+! Controller !! Effect
+|-
+| 1 || vibrato depth
+|-
+| 7 || channel volume
+|-
+| <code>0x14</code>-<code>0x17</code> || per-channel override of attack, decay rate, sustain level and release rate (&ge; <code>0x80</code> = use the instrument's value)
+|-
+| <code>0x18</code> || no effect (used only in song 2, tracks 1 and 8, value 100)
+|-
+| <code>0x64</code> || stored to a table that nothing reads; used by no song
+|-
+| <code>0x66</code> / <code>0x67</code> || loop start (save the stream position) / loop jump (restore it); loops forever
+|-
+| <code>0x68</code> || section marker: no effect while playing; <code>Snd_SeekToSection</code> skips each track to the marker whose value is <code>gSongSection</code> (bonus rooms cycle sections 0-2)
+|-
+| <code>0x7E</code> / <code>0x7F</code> || mono mode on / off
+|}
+<code>gSongEventLengths</code> (US <code>0x080AF67C</code>) gives event 4 as 5 bytes and event 9 as 3 bytes; neither occurs, and with the lengths above all 238 tracks (prototype 250) parse to their end event.
+
+'''Timing''': <code>SndArm_SetTempo</code> stores the tempo and sets the time per frame to 60000000/3600 microseconds (one 60 Hz frame) whatever the tempo; waits are converted to microseconds with the tempo current when they are read. The streams are therefore ordinary MIDI timing (480 PPQN plus tempo), quantised to frames. Only track 0 holds tempo events.
+
+== Voices and volume ==
+Per MIDI channel the driver keeps a program, volume, pitch bend, vibrato and mono flag, and 6 voices of 0x28 bytes (from <code>0x030014C0</code>). A voice's volume is the music volume (<code>Snd_SetMusicVolume</code>; 0x46 for most songs) x (channel volume + 1)/128 x a channel mix factor/128 x (velocity + 1)/128 x the envelope. Pitch and envelopes are covered in [[Instrument format]].
+
+== Sound effects ==
+Sound effects are not sequences. <code>PlaySfx(id, volume 0-127, pitch 16.16)</code> takes <code>sfxTable[id]</code>, an ordinary sample record, and plays its sample at its base note, scaled by the pitch argument. There are 5 sound-effect voices (<code>0x03003C60</code>, 0x28 bytes each). Looping effects (34 in retail) are stopped with <code>Sfx_Release</code> or <code>Sfx_Stop</code>. The table holds 203 effects in US (prototype 194) and is a slice of the instrument pool starting at pool index 1424.
+
+== Data tables ==
+{| class="wikitable"
+! Table !! US !! EU !! JP !! Prototype !! Contents
+|-
+| <code>gInstrumentTable</code> || <code>0x08700154</code> || <code>0x0871E004</code> || <code>0x08706508</code> || <code>0x0873C5E8</code> || pool of 1627 instrument pointers (prototype 1618)
+|-
+| <code>gSfxTable</code> || <code>0x08701794</code> || <code>0x0871F644</code> || <code>0x08707B48</code> || <code>0x0873DC28</code> || sound-effect records
+|-
+| <code>gSongHeaderPtrs</code> || <code>0x08701AC0</code> || <code>0x0871F970</code> || <code>0x08707E74</code> || <code>0x0873DF30</code> || pointers to the song headers
+|-
+| <code>gSongHeaders</code> || <code>0x08701B3C</code> || <code>0x0871F9EC</code> || <code>0x08707EF0</code> || <code>0x0873DFB0</code> || 0x14-byte song headers
+|-
+| <code>gSongTrackPtrs</code> || <code>0x0871E354</code> || <code>0x0873C204</code> || <code>0x08724708</code> || <code>0x0875A578</code> || track stream pointers
+|-
+| <code>gSndPitchTable</code> || <code>0x080AF6A4</code> || <code>0x080B085C</code> || <code>0x080B0CDC</code> || <code>0x080A9750</code> || u32[128], entry 64 = <code>0x800000</code>, one semitone per entry
+|-
+| <code>gSndEnvRateTable</code> || <code>0x080AF8A4</code> || <code>0x080B0A5C</code> || <code>0x080B0EDC</code> || <code>0x080A9950</code> || u8[100] envelope rates
+|-
+| <code>gSndVibratoTable</code> || <code>0x080AF908</code> || <code>0x080B0AC0</code> || <code>0x080B0F40</code> || <code>0x080A99B4</code> || s32[257], one sine cycle
+|-
+| <code>gSndErrorStrings</code> || <code>0x080AFD0C</code> || <code>0x080B0EC4</code> || <code>0x080B1344</code> || <code>0x080A9DB8</code> || 33 "AUDIO ERROR" messages (unused in retail; see [[Debug features]])
+|}
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>Snd_Init</code> || <code>0x080AED90</code> || <code>0x080AFF48</code> || <code>0x080B03C8</code> || <code>0x080A8C96</code>
+|-
+| <code>Snd_RequestSong</code> || <code>0x080AED34</code> || <code>0x080AFEEC</code> || <code>0x080B036C</code> || <code>0x080A8C2C</code>
+|-
+| <code>Snd_ProcessSongRequest</code> || <code>0x080AEE82</code> || <code>0x080B003A</code> || <code>0x080B04BA</code> || <code>0x080A8DBC</code>
+|-
+| <code>SndArm_UpdateSong</code> || <code>0x080AE314</code> || <code>0x080AF4CC</code> || <code>0x080AF94C</code> || <code>0x080A8098</code>
+|-
+| <code>SndArm_Mix</code> || <code>0x080ADB44</code> || <code>0x080AECFC</code> || <code>0x080AF17C</code> || <code>0x080A7768</code>
+|-
+| <code>Snd_SeekToSection</code> || <code>0x080AF61C</code> || <code>0x080B07D4</code> || <code>0x080B0C54</code> || <code>0x080A96C0</code>
+|-
+| <code>PlaySfx</code> || <code>0x080AF2F2</code> || <code>0x080B04AA</code> || <code>0x080B092A</code> || <code>0x080A92EA</code>
+|-
+| <code>Snd_SetMixRate</code> || <code>0x080AF3C2</code> || <code>0x080B057A</code> || <code>0x080B09FA</code> || <code>0x080A93C8</code>
+|-
+| <code>SoundVBlank</code> || <code>0x080ADAB8</code> || <code>0x080AEC70</code> || <code>0x080AF0F0</code> || <code>0x080A76E8</code>
+|}
+
+== Prototype ==
+The prototype (2005-05-06) uses the same formats; its driver has error checks that print to the debugger and stop (see [[Debug features]]), 0x30-byte sound-effect voices, no per-track pan and no track-pan reset, and other RAM addresses. Its content: 32 songs and 250 tracks, 194 sound effects, 1618 pool records and 1384 samples. Its song 13 (12 tracks) was cut, so retail songs from 14 on are one lower; songs 6, 12, 21, 22, 27 and 31 have different data, and song 8 (Boss Boogie) differs in one note velocity. Stampede Sprint uses prototype song 27 (retail 10), and Cobra Track 0-4 and the End Sequence have no music.
+
+== Tools ==
+* <code>tools/songs.py</code> lists the song headers (<code>docs/songs_&lt;ver&gt;.txt</code>).
+* <code>tools/extract_audio.py</code> (kind <code>audio</code>) finds the tables from <code>Snd_Init</code>'s literal pool and exports every song as a Standard MIDI File (format 1, 480 PPQN), every sample and sound effect as WAV, the instruments as a SoundFont 2 and, optionally, an offline mixdown of each song. US: 31 songs, 238 tracks, 1388 samples, 203 effects, 1627 pool records, 117 programs. See [[Asset extraction]] and [[Music Player]].
+
+[[Category:Subsystems]]
+[[Category:Data formats]]

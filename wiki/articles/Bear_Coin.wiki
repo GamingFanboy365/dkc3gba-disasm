@@ -1,0 +1,61 @@
+{{Infobox item
+|name=Bear Coin
+|image=Bear_Coin.gif
+|type=Currency
+|effect=Spent at the huts of the Brothers Bear and other Kongs
+|total=195 from levels (180 placed, 15 from enemies and signs); more from bosses, huts and cheats
+|class=69
+}}
+'''Bear Coins''' are the money of the Northern Kremisphere. They replace the Banana Coins of the previous game. The Kongs spend them at the huts of the [[Brothers Bear]] and at [[Swanky's Dash]], and the count is capped at 99.
+
+== Collecting ==
+A placed Bear Coin (class 69) rests in place (<code>BearCoin_StateIdle</code>). One spawned by code (<code>BearCoin_Spawn</code>) falls and bounces first (<code>BearCoin_StateBounce</code>). When touched (message 1, <code>BearCoin_HandleMessage</code>) its placement is marked as done, and on arrival at the HUD <code>BearCoins_Add1</code> adds one, up to 99. The count is kept at <code>gGameState</code>+0xA4.
+
+== Totals ==
+In the US room data:
+* 180 placed Bear Coins, in levels of every world ([[Lakeside Limbo]] has the most, 10);
+* 2 dropped by [[Bounty Bass]] ([[Bazza's Blockade]] and [[Floodlit Fish]]) and 2 by [[Booty Bird|Booty Birds]];
+* 11 given as prizes by [[No Animal Sign|No Animal Signs]] (prize type 8).
+That makes 195. More come from outside the levels:
+* bosses whose usual reward has already been collected give a Bear Coin instead (the reward code of [[Belcha]], [[Barbos]], [[Kroctopus]] and [[Baron K. Roolenstein]] does this, and so do the [[Squirt]] and [[KAOS]] fights);
+* [[Swanky's Dash]] gives back the 2-coin stake on a win;
+* cheats can add 10 or 50 coins (<code>Cheats_Apply</code>, bits 0x10 and 0x20).
+
+== Prices ==
+Checked against the Bear Coin compares in the hut code:
+{| class="wikitable"
+! Where !! What !! Bear Coins
+|-
+| [[Bazaar Bear]] || shell || 5
+|-
+| [[Bazaar Bear]] || box of chocolates || 20
+|-
+| [[Bazaar Bear]] || mirror || 50
+|-
+| [[Bazaar Bear]] || information ("castle" menu) || 2
+|-
+| [[Bazaar Bear]] || information ("caves" menu) || 13
+|-
+| [[Björn Bear]] || chairlift ride || 2
+|-
+| [[Swanky's Dash]] || one game || 2
+|}
+[[Cranky's Dojo]] charges 1 Bear Coin for the first course and 2 for each later one; the hut code compares the coin count against a price held in a variable rather than a fixed number.
+
+== Swanky's Dash prizes ==
+A win pays out 2 Bear Coins (the stake back), an extra life and 10 bananas; the first win also gives a [[Banana Bird]]. A loss gives 12 bananas as a consolation. In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] a win paid 3 Bear Coins, a life and a Banana Bunch, and a loss paid a Bear Coin and 2 bananas.
+
+== Version differences ==
+In the prototype the coin sound is played by the coin itself, not by the HUD, so a Bear Coin delivered by a flying icon (for example a hut payout) makes no sound there.
+
+== Technical details ==
+* <code>BearCoin_Init</code> <code>0x08034A24</code>, <code>BearCoin_Spawn</code> <code>0x080349BC</code>, <code>BearCoin_HandleMessage</code> <code>0x08034AE0</code>, <code>BearCoin_StateBounce</code> <code>0x08034B30</code>.
+* <code>HudBearCoin_Collect</code> <code>0x080AA5FC</code>, <code>HudBearCoin_Update</code> <code>0x080AA660</code>, <code>BearCoins_Add1</code> <code>0x080AB368</code>.
+* Hut menus: <code>HutBazaar_Update</code> <code>0x0809D138</code>, <code>HutBjorn_Update</code> <code>0x0809DDCC</code>, <code>HutSwanky_Update</code> <code>0x080A08B4</code>.
+
+== See also ==
+* [[Brothers Bear]]
+* [[Trade items]]
+* [[Swanky's Dash]]
+
+[[Category:Prototype]]

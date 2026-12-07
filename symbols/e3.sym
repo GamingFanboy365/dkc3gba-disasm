@@ -1485,7 +1485,7 @@
 08029354 Bleak_ApplyDepth                ; class 317: side +0x14C picks y (0x5C/0x34 px) and scale (0x100/0xA0), plus offset +0x144
 0802939C Bleak_UpdateGlowColor           ; class 317: palette entry 5 blended by a sine (tables 0x080E025C/0x080E0268)
 0802945C Bleak_UpdateHitboxes            ; class 317: places the hit nodes
-08029670 Bleak_CheckSnowballHits         ; class 317: group 0x77 sensor; head hit -> sfx 0x8E, +0x164 set, hit count +0x168++
+08029670 Bleak_CheckSnowballHits         ; class 317: group 0x77 sensor; amulet hit -> sfx 0x8E, +0x164 set, hit count +0x168++
 080296D0 Bleak_NextScriptStep            ; class 317: advances the step index and starts the step
 080297DC Bleak_SkipStep                  ; class 317: skips one step
 08029814 Bleak_IsLastPhase               ; class 317: hit count test for the final phase
@@ -1540,23 +1540,23 @@
 0802A9E4 KaosHead_StateAttach            ; missed by generator. State routine stored by KaosHead_Init (literal at 0x080297C4) [tentative]
 0802AA00 KaosHead_StateRise              ; sfx, moves up (target vy -0x80), -> StateHover [tentative]
 0802AA88 KaosHead_StateHover             ; follows the player's x with a sine sway
-0802AB44 KaosHead_StateBombard           ; follows the player; flashes palette 0xDA/0xDB (retail 0xE1/0xE2), sfx, shakes
+0802AB44 KaosHead_StateLaser           ; follows the player; flashes palette 0xDA/0xDB (retail 0xE1/0xE2), sfx, shakes
 0802ACFC KaosHead_StateDefeated          ; reward and Boss path; prototype sets no game flag (retail SetGameFlag 0x68)
 0802AE50 KaosHead_StateFinish            ; once the reward is collected: Boss_SetDefeated, removes itself
 0802AE78 KaosGroundFlame_Init            ; class 252; spawned by sub_0802AA28 (Kaos_Update) [tentative]
 0802AF14 KaosGroundFlame_Update          ; class 252 [tentative]
 0802AF48 KaosGroundFlame_Destroy         ; class 252 [tentative]
 0802AF5C Kaos_UpdateGroundFlamePos       ; places the class 252 flame
-0802AF84 KaosPuff_Init                   ; class 253 [anim+code]: white puff (bank 243) spawned by Kaos_OpPuffAndPunch; temporary platform (Solid) while frames 3-10 show; faces like Kaos +0x108
-0802B018 KaosPuff_Update                 ; plays the bank backwards, flips, then forwards and removes itself; carries riders
-0802B0AC KaosPuff_Destroy                ; sfx 0x41
-0802B0C0 Kaos_ValidatePuffRefs           ; clears the class-253 puff pointers (+0xE8/+0xEC; retail +0x100/+0x104) once they are gone
-0802B0F4 KaosGlove_Init                  ; class 254 [anim]: boxing glove on a spring (bank 246) spawned by Kaos_OpPuffAndPunch; hurts (group 0x44), sfx 0x42
+0802AF84 KaosBlade_Init                   ; class 253 [anim+code]: spinning blade (bank 243; turns edge-on) spawned by Kaos_OpBladesAndPunch; temporary platform (Solid) while frames 3-10 show; faces like Kaos +0x108
+0802B018 KaosBlade_Update                 ; plays the bank backwards, flips, then forwards and removes itself; carries riders
+0802B0AC KaosBlade_Destroy                ; sfx 0x41
+0802B0C0 Kaos_ValidateBladeRefs           ; clears the class-253 puff pointers (+0xE8/+0xEC; retail +0x100/+0x104) once they are gone
+0802B0F4 KaosGlove_Init                  ; class 254 [anim]: boxing glove on a spring (bank 246) spawned by Kaos_OpBladesAndPunch; hurts (group 0x44), sfx 0x42
 0802B150 KaosGlove_Update                ; plays the punch script 0x086ECFD0 once, then removes itself
 0802B178 Kaos_ValidateGloveRef           ; clears the glove pointer (+0xF4; retail +0x10C) once it is gone
-0802B194 KaosFireBurst_Init              ; class 255 [anim]: fire burst (bank 151 anim 1) spawned on the ground by KaosHead_StateBombard
-0802B1E0 KaosFireBurst_Update            ; harmful (group 0x41) from frame 7 to 22, removed when the animation ends
-0802B248 KaosFireBurst_Destroy           ; class 255 (missed by generator: 4-byte bx lr stub)
+0802B194 KaosLaserImpact_Init              ; class 255 [anim]: fire burst (bank 151 anim 1) where the head laser meets the ground; spawned by KaosHead_StateLaser
+0802B1E0 KaosLaserImpact_Update            ; harmful (group 0x41) from frame 7 to 22, removed when the animation ends
+0802B248 KaosLaserImpact_Destroy           ; class 255 (missed by generator: 4-byte bx lr stub)
 0802B24C KaosMissile_Init                ; class 256 [anim+code]: green missile (bank 247) fired by Kaos_OpFireMissile; launched upwards (vy -0x400), hurts (group 0x41), sfx 0xA5
 0802B2E4 KaosMissile_Update              ; arcs over (sprite flips when falling), explodes at y > 0xA0 px (sfx 0xA, effect 0x2F)
 0802B398 KaosChain_Init                  ; class 258 (US 257)
@@ -1582,13 +1582,13 @@
 0802BE2C Kaos_OpMoveY                    ; script step: moves to y = arg1 px at speed arg2
 0802BEB8 Kaos_OpWalkPlayerRight          ; script step: scripted Right input until the player's x >= arg1
 0802BF08 Kaos_OpFlameBlast               ; script op: flame blast
-0802BF38 Kaos_OpPuffAndPunch             ; script step: timed attack spawning class-253 puffs (frames 0..320) and a class-254 glove toward the player (frame 160/200)
+0802BF38 Kaos_OpBladesAndPunch             ; script step: timed attack spawning class-253 spinning blades (frames 0..320) and a class-254 glove toward the player (frame 160/200)
 0802C060 Kaos_RemoveAttackParts          ; destroys the attack-part actors (+0xE4/+0xE8/+0xEC/+0xF4 here)
 0802C0B0 Kaos_OpHitBounce                ; script op: hit bounce; target y speed -0x400 (retail -0x600)
 0802C218 Kaos_OpRaiseHead                ; script op: raises the class 251 part
 0802C248 Kaos_OpLowerHead                ; script op: lowers the class 251 part
 0802C274 Kaos_OpReleaseHead              ; script step: part 251 -> KaosHead_StateRise, resizes Kaos's hitbox [tentative]
-0802C2FC Kaos_OpHeadBombard              ; script step: part 251 -> KaosHead_StateBombard
+0802C2FC Kaos_OpHeadLaser              ; script step: part 251 -> KaosHead_StateLaser
 0802C31C Kaos_OpHeadDefeated             ; script step: part 251 -> KaosHead_StateDefeated
 0802C3A4 Kaos_OpRemoveHead               ; script step (first of Kastle Kaos): destroys part 251
 0802C3E8 Kaos_OpJetRise                  ; script op: sfx 0x66, flame bank 0xF5; tells KRoolenstein (+0x134) the side [tentative]
@@ -1865,17 +1865,17 @@
 08032E40 SquirtSpray326_Spawn            ; spawns class 326 with its parameters
 08032E88 Actor_IsGoneWithId              ; (actor, id): !Actor_IsValidWithId
 08032E9C SquirtSpray_DrawAll             ; builds OAM for the drops of every class 324/325/326 actor (Particles_BuildOam_Thumb)
-08032F64 KocoRed_InitCommon              ; classes 142/143: hitbox, collision node group 0x4A, SineOffset_Init
-08032FC4 KocoRed142_Init                 ; class 142 [emu]
-08032FFC KocoRed143_Init                 ; class 143 (variant of KocoRed, drop from placement +0x10)
-08033044 KocoRed_Update                  ; classes 142,143
-08033058 KocoRed_Destroy                 ; classes 142,143; empty bx lr stub, not split by generator
-0803305C KocoRed_HandleMessage           ; classes 142/143: hit codes 0xA, 0xC-0x11, 0x13-0x18, 0x1C (+0x94) -> KocoRed_StateDefeated
-08033100 KocoRed_StatePatrol             ; class 143: Motion_UpdatePatrol + sine bob; turns at the patrol ends
-08033158 KocoRed_StateHover              ; class 142: bobs in place, turns to face the player
-080331C8 KocoRed_StateTurn               ; turn anim, then back to Patrol (143) or Hover (142)
-08033260 KocoRed_StateDefeated           ; drop item (DropItem_Spawn by Actor_GetDropItemType), node off, knocked away -> KocoRed_StateFallAway
-0803331C KocoRed_StateFallAway           ; decelerates and falls; destroyed at the end
+08032F64 BountyBass_InitCommon              ; classes 142/143: hitbox, collision node group 0x4A, SineOffset_Init
+08032FC4 BountyBass142_Init                 ; class 142 [emu]
+08032FFC BountyBass143_Init                 ; class 143 (variant of BountyBass, drop from placement +0x10)
+08033044 BountyBass_Update                  ; classes 142,143
+08033058 BountyBass_Destroy                 ; classes 142,143; empty bx lr stub, not split by generator
+0803305C BountyBass_HandleMessage           ; classes 142/143: hit codes 0x9, 0xB-0x10, 0x12-0x17, 0x1C (+0x94) -> BountyBass_StateDefeated
+08033100 BountyBass_StatePatrol             ; class 143: Motion_UpdatePatrol + sine bob; turns at the patrol ends
+08033158 BountyBass_StateHover              ; class 142: bobs in place, turns to face the player
+080331C8 BountyBass_StateTurn               ; turn anim, then back to Patrol (143) or Hover (142)
+08033260 BountyBass_StateDefeated           ; drop item (DropItem_Spawn by Actor_GetDropItemType), node off, knocked away -> BountyBass_StateFallAway
+0803331C BountyBass_StateFallAway           ; decelerates and falls; destroyed at the end
 080333A4 Bristles_HandleMessage          ; classes 74-76: hit codes (+0x94) -> Bristles_StateDefeated
 08033460 Bristles_InitCommon             ; classes 74-76: hitbox, node, Mover, snapped to the ground, plane from terrain
 080334F4 Bristles74_Init                 ; class 71 (US 74)
@@ -2999,19 +2999,19 @@
 08068514 Koindozer_StateDefeated         ; knocked out, falls, destroyed
 080685A0 Koindozer_StateWindUp           ; plays the shield animation backwards, then Koindozer_StateCharge; player within 15 px -> Koindozer_StateGuard
 080685E8 Koindozer_StateCharge           ; walks at 0x180 in the facing direction with footstep sfx 1/3; stops at the territory edge or next to the player
-080686FC KocoGreen_HandleMessage         ; +0x94 hit codes -> StateDefeated; code 0x1F (eaten by Nibbla) -> StateEaten
-080687B4 KocoGreen_InitCommon            ; classes 132-134: hitbox, node group 0x4A, sine bob +0xD0, random phase
-08068820 KocoGreen132_Init               ; class 132: stationary Koco that turns to face the player
+080686FC Koco_HandleMessage         ; +0x94 hit codes -> StateDefeated; code 0x1F (eaten by Nibbla) -> StateEaten
+080687B4 Koco_InitCommon            ; classes 132-134: hitbox, node group 0x4A, sine bob +0xD0, random phase
+08068820 KocoRed132_Init               ; class 132: stationary Koco that turns to face the player
 08068844 KocoGreen133_Init               ; class 133: patrolling Koco (Motion_InitFromPlacement + patrol accel)
-08068878 KocoGreen_Init                  ; class 134 [emu]
-080688BC KocoGreen_Update                ; classes 132-134: destroyed above the water surface, clamps y to water level + 8
-08068908 KocoGreen_Destroy               ; classes 132-134; bx lr stub, missed by generator
-0806890C KocoGreen_StatePatrol           ; Motion_UpdatePatrol; turns at patrol end
-08068964 KocoGreen_StateSwim             ; class 134: straight swim (Motion_Apply)
-080689A8 KocoGreen_StateFacePlayer       ; class 132: idle, turns when the player is behind it
-08068A18 KocoGreen_StateTurn             ; turn anim, flips facing, back to patrol / face-player (class 132)
-08068A90 KocoGreen_StateDefeated         ; knocked out, falls, destroyed
-08068B50 KocoGreen_StateEaten            ; removed 10 frames after being eaten
+08068878 Koco134_Init                  ; class 134 [emu]
+080688BC Koco_Update                ; classes 132-134: destroyed above the water surface, clamps y to water level + 8
+08068908 Koco_Destroy               ; classes 132-134; bx lr stub, missed by generator
+0806890C Koco_StatePatrol           ; Motion_UpdatePatrol; turns at patrol end
+08068964 Koco_StateSwim             ; class 134: straight swim (Motion_Apply)
+080689A8 Koco_StateFacePlayer       ; class 132: idle, turns when the player is behind it
+08068A18 Koco_StateTurn             ; turn anim, flips facing, back to patrol / face-player (class 132)
+08068A90 Koco_StateDefeated         ; knocked out, falls, destroyed
+08068B50 Koco_StateEaten            ; removed 10 frames after being eaten
 08068B94 KongLetter_SpawnCollected       ; unreferenced, missed by generator. (x, y, char): k/o/n/g -> classes 10-13; any other char writes through a NULL pointer
 08068BEC KongLetterK_Init                ; class 10 [emu]
 08068C5C KongLetterO_Init                ; class 11 [emu]
@@ -3532,7 +3532,7 @@
 080744B0 WaterCurrent_StateWait          ; waits for the lead Kong inside the placement box
 0807450C WaterCurrent_IsPlayerInBox      ; lead Kong inside the box at placement +8..+0xE
 08074560 WaterCurrent_StateActive        ; while the Kong is inside: gLevelState +0x8C = 1, +0x94 = push value, alternating phases (placement +0x10..+0x1C)
-08074620 Buzz_HandleMessage              ; classes 77-82: codes 0xA, 0xC-0x11, 0x13-0x18, 0x1B-0x1D, 0x22, 0x23, 0x26 -> Buzz_StateDefeated (most with sfx 0x3E); a red Buzz (palette 0xA7) only plays a sfx and is not defeated
+08074620 Buzz_HandleMessage              ; classes 77-82: codes 0x9, 0xB-0xE, 0x10, 0x12-0x15, 0x17, 0x1A-0x1C, 0x26 -> sfx 0x3E and Buzz_StateDefeated, but a red Buzz (palette 0xA7) only plays a sfx and survives; codes 0xF, 0x16, 0x21, 0x22 -> Buzz_StateDefeated for any Buzz, red included
 08074760 Buzz_InitCommon                 ; classes 77-82: hitbox, node group 0x49, looping wing sfx 0x39 -> Buzz_StateFly
 080747BC Buzz77_Init                     ; class 77 [emu]
 0807482C Buzz82_Init                     ; class 82 [emu]: patrol motion (format 2), y bob; red (palette 0xA7) from placement +0xC
@@ -3861,9 +3861,9 @@
 0807D97C DepthGradient_Draw              ; per-line colour from depth (camera y * scale), scaled by the colour factors at 0x03000EB0-0x03000EB8
 0807DA50 RoomFxKaos_Init                 ; Kaos Karnage: state block with a 160-entry colour ramp
 0807DA88 RoomFxKaos_Frame                ; UpdateWindows while enabled
-0807DAA4 RoomFxKaos_EnableWindows        ; WIN0/WIN1 setup, both windows on, HDMA channels enabled (KaosHead_StateBombard)
+0807DAA4 RoomFxKaos_EnableWindows        ; WIN0/WIN1 setup, both windows on, HDMA channels enabled (KaosHead_StateLaser)
 0807DB14 RoomFxKaos_DisableWindows       ; windows and HDMA off
-0807DB48 RoomFxKaos_UpdateWindows        ; window spans per line following class 251 down the screen, colour ramp lines
+0807DB48 RoomFxKaos_UpdateWindows        ; draws the head laser: window spans per line from class 251 down the screen, colour ramp lines
 0807DCA8 RoomFxKnautilus_Init            ; Knautilus (K. Roolenstein fight): BG1 scroll HDMA, offset 0, no bob
 0807DCDC RoomFxKnautilus_Frame           ; frame hook: KRoolFx_DrawBg1Wave (per-line BG1 scroll with the bob)
 0807DCF0 RoomFxKnautilus_SetOffset       ; state +0 = value

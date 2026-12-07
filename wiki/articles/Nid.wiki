@@ -1,0 +1,33 @@
+{{Infobox enemy
+|name=Nid
+|image=Nid.gif
+|type=Harmless spider with a plank on its back
+|defeat=Harmless; used as a moving platform
+|levels=[[Springin' Spiders]], [[Barrel Shield Bust-Up]]
+|class=123, 124
+|bank=138
+}}
+'''Nid''' is a spider that carries a plank on its back. It is harmless: the Kongs ride on it to reach higher places. Some Nids hop all the time; others jump only when a Kong stands on them.
+[[File:Nid_alt.gif|thumb|Nid with the alternate palette 191]]
+
+== Behaviour ==
+<code>Nid_InitCommon</code> sets up both classes. <code>Nid_ShouldJump</code> decides when to jump: either because of a placement setting (+0xE for class 123, +0x10 for class 124, checked when the Nid is back at its starting point) or because the player is standing on it. The Nid then jumps with sound 0x21 (<code>Nid_StateJump</code>) and lands (<code>Nid_StateLand</code>). Helper routines snap it to its starting point or to the far end of its jump (<code>Nid_SnapToHome</code>, <code>Nid_SnapToFarEnd</code>).
+
+== Appearances ==
+33 placements in the US version (24 of class 123, 9 of class 124): [[Springin' Spiders]] (31, plus 1 in its bonus rooms) and [[Barrel Shield Bust-Up]] (1).
+
+== Colour variants ==
+Bank 138 has palette 190 and the alternate 191, which the Init routines pick when that same placement field (+0xE for class 123, +0x10 for class 124) is non-zero. So the colour shows which Nids jump on their own. It is reported that the Nids that hop all the time are yellow and the ones that wait for a Kong are purple.
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 118/119.
+
+== Technical details ==
+* <code>Nid123_Init</code> <code>0x0806ED50</code>, <code>Nid124_Init</code> <code>0x0806EDAC</code>, <code>Nid_InitCommon</code> <code>0x0806ECC4</code>, <code>Nid_Update</code> <code>0x0806EE50</code>.
+* <code>Nid_ShouldJump</code> <code>0x0806EF10</code>, <code>Nid_StateIdle</code> <code>0x0806EF58</code>, <code>Nid_StateJump</code> <code>0x0806EF94</code>, <code>Nid_StateLand</code> <code>0x0806F06C</code>.
+
+== See also ==
+* [[Springin' Spiders]]
+* [[Swoopy]]
+
+[[Category:Kremwood Forest]]

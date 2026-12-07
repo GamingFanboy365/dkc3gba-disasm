@@ -1,0 +1,32 @@
+{{Infobox item
+|name=Star Barrel
+|image=Star_Barrel.gif
+|type=Checkpoint barrel
+|effect=Mid-level checkpoint; also saves the KONG letters held
+|total=44 (US)
+|class=14
+}}
+The '''Star Barrel''' is the mid-level checkpoint. When a Kong touches it, it breaks, and if the Kongs lose a life later in the level they restart from it instead of from the beginning.
+
+== How it works ==
+* Before it is touched it spins in place (<code>StarBarrel_StateIdle</code>, collision group 29).
+* On touch (message 1, <code>StarBarrel_HandleMessage</code>) it plays sounds 0x3C and 0x14, records the checkpoint (<code>StarBarrel_SetCheckpoint</code>) and takes snapshots of the [[KONG letters]] held, so letters collected before the checkpoint stay collected after a restart. It then breaks into splinters, and a star rises 10 pixels and fades (<code>StarBarrel_StateBroken</code>).
+* <code>StarBarrel_SetCheckpoint</code> stores the room in <code>gGameState</code>+0x78 (the current checkpoint, not saved) and, when the level is new, in +0x7C (the saved checkpoint). In [[Riverside Race]] it also records the split time.
+* When the Kongs restart from the checkpoint, the barrel is created in a special state (placement flag 0x40, <code>StarBarrel_StateRestart</code>): the Kong appears inside it, the barrel shakes, and the Kong is released in a state that fits the place (swimming, falling or riding an animal).
+
+== Totals ==
+44 Star Barrels in the US version, one in each normal level except [[Stampede Sprint]] and [[Rocket Rush]].
+
+== Cheats ==
+The HARDER cheat removes the Star Barrels; TUFFER removes them and the [[DK Barrel|DK Barrels]] too. See [[Cheat codes]].
+
+== Technical details ==
+* <code>StarBarrel_Init</code> <code>0x0801DD6C</code>, <code>StarBarrel_Update</code> <code>0x0801DE08</code>, <code>StarBarrel_HandleMessage</code> <code>0x0801DE30</code>, <code>StarBarrel_SetCheckpoint</code> <code>0x0801E12C</code>, <code>StarBarrel_StateRestart</code> <code>0x0801DE9C</code>, <code>StarBarrel_StateBroken</code> <code>0x0801E180</code>.
+* <code>KongLetters_SnapshotCheckpoint</code> <code>0x0806AA48</code>, <code>KongLetters_SnapshotSaved</code> <code>0x0806AA74</code>.
+
+== See also ==
+* [[KONG letters]]
+* [[DK Barrel]]
+* [[Save system]]
+
+[[Category:Barrels]]

@@ -1,0 +1,36 @@
+{{Infobox enemy
+|name=Koindozer
+|image=Koindozer.gif
+|type=Shielded Kremling that charges
+|defeat=Hit it from behind or from above the shield
+|levels=[[Koindozer Klamber]]
+|class=116
+|bank=133
+}}
+'''Koindozer''' is a big relative of the [[Koin]] that carries a shield and charges at the Kongs to push them off ledges. Koindozers appear only in [[Koindozer Klamber]] in [[Kaos Kore]].
+
+== Behaviour ==
+<code>Koindozer_Init</code> reads a territory (an x range) from the placement (+0xA and +0xC). The Koindozer faces the player and raises its shield when the player is above it (<code>Koindozer_StateGuard</code>). The top of the shield is solid, so the Kongs can stand on it and are carried along (<code>Platform_CarryRiders</code>).
+
+When the player is inside the territory and more than 24 pixels away, the Koindozer winds up (<code>Koindozer_StateWindUp</code>) and then charges at speed 0x180 with footstep sounds (<code>Koindozer_StateCharge</code>). It stops at the edge of its territory or next to the player.
+
+== Defeating it ==
+In <code>Koindozer_HandleMessage</code> a code-3 hit only strikes the shield (sound 0xA1, with a 10-frame cooldown), while codes 0xC-0x10 defeat it (<code>Koindozer_StateDefeated</code>: knocked away, placement marked as done).
+
+== Appearances ==
+30 placements, all in [[Koindozer Klamber]] (25 in the level, 5 in its bonus rooms).
+
+== Colour variants ==
+The Koindozer has no bank of its own: it uses the Koin's bank 133 with palette 187 (0xBB) instead of the Koin's 186.
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the class is 112 and a defeated Koindozer falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* <code>Koindozer_Init</code> <code>0x08069AB4</code>, <code>Koindozer_Update</code> <code>0x08069BA0</code>, <code>Koindozer_HandleMessage</code> <code>0x08069A64</code>, <code>Koindozer_StateGuard</code> <code>0x08069D60</code>, <code>Koindozer_StateWindUp</code> <code>0x08069F40</code>, <code>Koindozer_StateCharge</code> <code>0x08069F88</code>, <code>Koindozer_StateDefeated</code> <code>0x08069EB0</code>.
+* Collision node group 0x51; the shield-hit cooldown is at +0x15C.
+
+== See also ==
+* [[Koin]]
+
+[[Category:Kaos Kore]]

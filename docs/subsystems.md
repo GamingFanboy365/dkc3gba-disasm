@@ -149,7 +149,7 @@ General formats and version differences are in [`notes.md`](notes.md).
 ### code_02 / code_03 actor classes
 - Callbacks in range (gActorClasses): 18, 19, 29-31, 49/347, 54, 68-71, 98-102, 105-106, 120, 125/126, 142/143, 179, 202-203, 214, 241-274, 294-296, 303-326, 346/348, plus PlayerKong class 1.
 - Class 18 and 19 both call Player_RestorePartner when broken -> DK-barrel type objects. 18 is carryable (group 26/49; thrown/dropped states); 19 uses group 50 and removes itself when both Kongs are already present in some rooms.
-- DropItem_Spawn (0x080231C4) maps drop type 1-15 to classes; used by BootyBird and KocoRed (type from placement +0xA or +0x10).
+- DropItem_Spawn (0x080231C4) maps drop type 1-15 to classes; used by BootyBird and BountyBass (type from placement +0xA or +0x10).
 - Bazuka (98) fires classes 100 (barrel), 101 (TNT), 102 (keg) via three spawners taking (x, y, dir, speed); class 99 shares Bazuka graphics.
 - BazzaSpawner_Init spawns class 106 (Bazza's fish, tentative). Arich spawns class 203; Belcha spawns 245 (barrel art), which spawns 246 (Knik-Knak art).
 - Kaos_Init spawns 250 (flame art) and 251; Kaos states spawn 252 (flame art) and 257 (chain art). Class 317 is the only non-system actor in Bleak's House; 318/319 are snowballs.
@@ -720,7 +720,7 @@ message handlers and spawners. 44 classes identified (r2_c132.classes). Many cla
   0x56 Lurchin with spines out, 0x5D Tracker barrel, 0x62 trapdoor, 0x6B crosshair shot burst, 0x1B item pickups.
 
 ### Per class
-- 132-134 KocoGreen: 132 stationary (turns to face player), 133 patrols, 134 swims straight. Update removes the Koco if
+- 132-134 Koco: 132 red Koco (palette 182), stationary, turns to face player, 133 patrols, 134 swims straight. Update removes the Koco if
   it is above the water surface and clamps y to surface + 8.
 - 135/136 Doorstop Dash: handle (grabbed by the player; gPlayerData+0x1A0 = grabbed object) and gate. Handles with
   placement +0xA = -2 are free and just sink while held; linked handles move with the gate (1/3 of its rise). Holding a
@@ -793,8 +793,8 @@ message handlers and spawners. 44 classes identified (r2_c132.classes). Many cla
 
 ### KAOS (249)
 - Driven by a script of 12-byte steps {fn, a, b}. Table 0x080E0274 is used in room 0x19 (Kaos Karnage) and 0x080E07FC in room 0x32 (Kastle Kaos). Kaos_GotoStep loads a step; the Kaos_Op* functions are the step routines.
-- Part 251 is the actor stored at Kaos+0xF4; its states are called with (part, kaos). Its bombard state spawns 255 fire bursts (bank 151) on the floor.
-- 253 white puff (bank 243): a short-lived platform.
+- Part 251 is the actor stored at Kaos+0xF4; its states are called with (part, kaos). Its laser state fires a beam down to the floor (drawn by RoomFxKaos with WIN0/WIN1 spans and HDMA) and spawns a 255 fire burst (bank 151) where it lands.
+- 253 spinning blade (bank 243): a short-lived platform up to the head.
 - 254 boxing glove on a spring (bank 246, group 0x44), thrown toward the player.
 - 256 green missile (bank 247): lobbed by Kaos_OpFireMissile and explodes on the floor.
 - Dialog text ids: 395/396 in Kaos Karnage, 397 in Kastle Kaos. The Kastle Kaos table ends by jumping into 0802C99C, the K. Roolenstein intro.
@@ -1647,7 +1647,7 @@ barrels and 0 for these classes.
 - RoomFx_Init cases using code here:
   - room 38 Barbos's Barrier (RoomFxBarbos);
   - room 31 Bleak's House (BG0 priority split);
-  - room 25 Kaos Karnage (WIN0/WIN1 windows during KaosPart251's bombard);
+  - room 25 Kaos Karnage (WIN0/WIN1 windows draw the head's laser beam);
   - room 56 Knautilus (BG1 scroll bob; K. Roolenstein reads the bob delta).
 - Barbos effect: state 0x4C8 bytes, with fields +0x250 mode, +0x254 BG2 y offset (moved by Barbos_OpMoveToY), +0x25C phase, +0x25D ripple sign, +0x260 player line.
 - Floodlit Fish: BG2 holds a 144-px light disc. It is positioned per scanline with BG2HOFS/VOFS. Lines outside the disc point at a blank row.
@@ -2387,7 +2387,7 @@ banks from the class table s32 field; placement coordinates; code reading. Emula
 - 106 Bazza: bank 129 anim 0 is the green barracuda. Class 105 (currently "Bazza", emu) has no sprite of its own
   (class record u32 = -1) and only spawns rows of 106 (Bazza_Init pre-fills, Bazza_StateSpawn keeps spawning): it is the
   spawner. See Corrections.
-- 143 KocoRed (patrol variant of 142; removed if placed above the water level).
+- 143 BountyBass (patrol variant of 142; removed if placed above the water level).
 - 167 Kuchuka: bank 146 = green barrel with a face, arms throwing; throws class 168 bombs.
 - 201 WaterSurface: shimmer strip (bank 416) placed every 192 px exactly at the room's water level (y 185 = the
   WaterLevelTrigger value 0xB9) in Poisonous Pipeline; it draws behind (priority 0xFC) with the poison palette 0xCF.
@@ -2404,12 +2404,12 @@ banks from the class table s32 field; placement coordinates; code reading. Emula
 
 ### Renames
 Order matters: rename class 105's Bazza_* to BazzaSpawner_* before BazzaFish_* -> Bazza_*.
-Numbered names (BananaBunch29_*, KocoRed142_Init) are what tools/actor_names.py produces once 29 and 143 share a
+Numbered names (BananaBunch29_*, BountyBass142_Init) are what tools/actor_names.py produces once 29 and 143 share a
 base name with 49/347 and 142; BleakSnowball318_*/319_*, DkBarrel_*, Banana_*, BirdCaveCrystal_* etc. come out unchanged.
 - Bazza_Init -> BazzaSpawner_Init, 08022188
 - Bazza_Update -> BazzaSpawner_Update, 080222C8
 - Bazza_Destroy -> BazzaSpawner_Destroy, 080222D4
-- KocoRed_Init -> KocoRed142_Init, 0803266C
+- BountyBass_Init -> BountyBass142_Init, 0803266C
 - DkBarrel19_Init -> DkBarrelFixed_Init, 08020B48
 - DkBarrel19_Update -> DkBarrelFixed_Update, 08020C74
 - DkBarrel19_Destroy -> DkBarrelFixed_Destroy, 08020C90
@@ -2449,11 +2449,11 @@ base name with 49/347 and 142; BleakSnowball318_*/319_*, DkBarrel_*, Banana_*, B
 - KaosPart251_IsRewardGone -> KaosHead_IsRewardGone, 080298F4
 - KaosPart251_StateRise -> KaosHead_StateRise, 08029930
 - KaosPart251_StateHover -> KaosHead_StateHover, 080299B8
-- KaosPart251_StateBombard -> KaosHead_StateBombard, 08029A74
+- KaosPart251_StateBombard -> KaosHead_StateLaser, 08029A74
 - KaosPart251_StateDefeated -> KaosHead_StateDefeated, 08029C44
 - KaosPart251_StateFinish -> KaosHead_StateFinish, 08029D98
 - Kaos_OpReleasePart251 -> Kaos_OpReleaseHead, 0802B248
-- Kaos_OpPart251Bombard -> Kaos_OpHeadBombard, 0802B2D0
+- Kaos_OpPart251Bombard -> Kaos_OpHeadLaser, 0802B2D0
 - Kaos_OpPart251Defeated -> Kaos_OpHeadDefeated, 0802B2F0
 - Kaos_OpRemovePart251 -> Kaos_OpRemoveHead, 0802B378
 - Sled120_InitCommon -> UnusedToboggan_InitCommon, 0803379C
@@ -2727,7 +2727,7 @@ Actors
 * Koin_StateDefeated (0x08068018) does not unregister the Koin's solid (+0xB0); retail calls Solid_Unregister there.
   A knocked-out Koin keeps a live solid. Likely link to the reported Konveyor Rope Klash crash when a defeated Koin
   touches the Kongs [tentative link; the missing call is fact].
-* All the "knocked out, falls" states (Kobble, Koin, Koindozer, KocoGreen, Krimp, Kuff 'n' Klout, Lemguin, Lurchin,
+* All the "knocked out, falls" states (Kobble, Koin, Koindozer, Koco, Krimp, Kuff 'n' Klout, Lemguin, Lurchin,
   Re-Koil, Skidda, Sneek, Swoopy 160, Buzz, EndSeqEgg fall) call Motion_SetAccel(0x28, 0x400); retail uses 0x600.
 * Gleamin' Bream: hits do not call RoomFxFloodlitFish_Brighten and Init does not store the per-placement light time
   (+0xDC); the collision node (group 0x54) is registered once in InitCommon, retail re-registers group 0x55 every frame

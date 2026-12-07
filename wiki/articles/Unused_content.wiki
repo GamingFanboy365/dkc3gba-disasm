@@ -1,0 +1,145 @@
+{{Infobox format
+|name=Unused content
+|kind=Overview (leftovers)
+|location=Throughout the ROM
+|reader=none (unreferenced)
+|extractor=<code>tools/extract.py</code>, <code>tools/render_bg.py</code>
+}}
+'''Unused content''' covers the rooms, objects, code, data and text that are left in ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' but cannot be seen in normal play. Items marked '''[ROM]''' were verified in the ROMs or the disassembly; items marked '''(reported)''' come from outside reports and were not checked. Addresses are US unless stated. Leftovers that exist only in the prototype are listed at the end and in [[Prototype (2005-05-06)]].
+
+[[File:Unused_SPRITE_GRID.png|thumb|The SPRITE GRID room (record 0), the background of the animation tester.]]
+== Rooms and game modes ==
+=== SPRITE GRID and Trev's Test Level ===
+The first two records of the [[Level table]] are leftover test rooms, present in all four builds [ROM].
+* '''SPRITE GRID''' (record 0) is the background of frontend screen 50 (prototype 48), an '''animation tester''' [ROM, emulator]: a cyan grid with two copies of a sprite from animation bank <code>0x139</code>. A/B pick a step (0-256), Up/Down the animation, Left/Right the frame, and Start plays the built sequence. It plays song 0 (Stilt Village). It is reached when <code>gCurrentRoom</code> is 0 as the world map exits, or when the bonus-room mode is given room 0. See [[Debug features]].
+* '''Trev's Test Level''' (record 1) reuses Tidal Trouble's palette id and has no level number. Entering it as a level hangs on a black screen: its placement list id is <code>0xFFFF</code>, which <code>Room_LoadType6</code> passes to <code>PlacementList_Load</code> unchecked, and that loops forever [ROM, emulator]. As a bonus room it is also black, because its bonus type is 0. "Trev" is presumably programmer Trevor Attwood.
+* Nothing in any version leads to either room, cheats included: no world-map node, bonus barrel, exit warp, cheat or constant room argument is 0 or 1 [ROM].
+* Reported: both can be reached by forcing a level number into <code>0x03000050</code> (32-bit, US) and then picking any stage (0 for SPRITE GRID, 1 for Trev's Test Level). In SPRITE GRID there is no pause menu and you can only move two ski-lift sprites around. In Trev's Test Level you must enter a bonus game first; when it ends you land in a test map with a broken background.
+
+[[File:Unused_Cobra_Track_4.png|thumb|Cobra Track 4 (record 235), the room of the cut fifth Funky challenge.]]
+=== Cobra Track 4 and the cut "Slalom" challenge ===
+* Funky's minigame selection uses four level-record bytes (US file offsets <code>0x91DCA</code>/<code>0x91DCE</code>/<code>0x91DD2</code>/<code>0x91DD6</code>; EU <code>0x92B9E</code>-<code>0x92BAA</code>; JP <code>0x93042</code>-<code>0x9304E</code>): <code>0xB7</code>, <code>0xB9</code>, <code>0xB8</code> and <code>0xEA</code>. Record <code>0xEB</code>, '''Cobra Track 4''' (record 235), is never selected [ROM].
+* The prototype's text lists a fifth challenge, "Challenge 5 - Slalom", a timed target course: "Fly through all the targets in the quickest possible time. Hit the red ones going forward, blue ones in reverse." Its <code>FunkyChallenge_GetRoom</code> (<code>0x0808DF10</code>) returns room <code>0xEB</code> for challenge 4, and <code>FunkyRoom_GetChallenge</code> maps it back. Retail <code>FunkyChallenge_GetRoom</code> (US <code>0x08091DAC</code>, EU <code>0x08092B80</code>, JP <code>0x08093024</code>) has only four cases, and the briefing slot reads "NOT USED" (JP "・・・") [ROM].
+* The challenge's craft is the gyrocopter (class 232, driven by <code>Gyrocopter_Drive</code>); its win check always returns 0 and its HUD routine is empty. Its timer is 14400 frames [ROM].
+* Forcing it in the prototype loads an empty grass field with a 4:00:00 timer that shows "MISSION COMPLETE!" almost at once [ROM, emulator]. Reported for retail: grass with nowhere to use the boat, and "MISSION END" right after it starts.
+See [[Funky's challenges]].
+
+=== Other unreachable rooms and modes ===
+* '''Not unused''': BR2 Ropey Rumpus (record 128) and BR2 Stampede Sprint (record 140) were once thought cut, because no placed bonus barrel leads to them. They are reached through Parry's No Animal Sign prize: <code>NoAnimalSignPrize_SpawnItem</code> turns prize type 10 into a Bonus Barrel (class 16) with no placement data, and <code>BonusBarrel_Init</code> then picks the target from the current room (room <code>0x2B</code>, Ropey Rumpus, leads to <code>0x80</code>; room <code>0x33</code>, Stampede Sprint, to <code>0x8C</code>) [ROM].
+* '''Bonus type 5, "LEVEL WARP!"''': <code>BonusIntro_Init</code> has its intro text and background room (168), but no gameplay code handles it and no record uses it [ROM]. See [[Bonus Room]].
+* '''Frontend screen 17''' has room <code>0xFFFF</code> and empty stub callbacks; it crashes when forced [ROM].
+* '''Unused tour sequence''' (<code>0x080A3ED8</code>-<code>0x080A3FB0</code>): walks a list of 24 rooms, all in 169-182 (the Brothers Bear huts; <code>gUnusedTourRooms</code>, US <code>0x080E26D0</code>), then 13 pairs of world-map room and map event (<code>gUnusedTourMapEvents</code>, US <code>0x086F3E44</code>), and switches to game mode 5. Nothing calls it [ROM; tentative].
+* The unreferenced placement lists 0 and 18 (archive type 6) are not used by any record [ROM].
+
+== Objects ==
+{| class="wikitable"
+! Class (US) !! Name !! What it is !! Status
+|-
+| 35 || <code>RotatableBarrel</code> || A barrel cannon turned with Left/Right in 1/8-turn steps and fired with A, with an optional countdown (placement <code>+0x18</code>, digits 5 to 1) that fires it automatically. See [[Rotatable Barrel]] || Never placed or spawned in any version [ROM]
+|-
+| 70 || <code>UnusedDkCoin</code> || DK Coin art (bank 107) with three empty callbacks || A dummy class [ROM]
+|-
+| 120 || <code>UnusedToboggan</code> || A second, complete toboggan with the same sled art (bank 342) and its own ride, zone-ride, hop, jump and fall states; an unreferenced second init at <code>0x08033904</code> || Not placed; nothing spawns it [ROM]
+|-
+| 240 || <code>WaterSurfaceStub</code> || No art; only hides itself || Retail never places it; the prototype places it where retail puts the Poisonous Pipeline water surface [ROM]
+|-
+| 312 || <code>KastleKaosSwirl</code> || A green swirl (bank <code>0x103</code>) || Never placed or spawned [ROM]
+|-
+| 327 || <code>SwankyDashPillar</code> || An orange pillar in 8 sizes for [[Swanky's Dash]] || No course uses it; its update would drift [ROM; tentative]
+|-
+| 365 || <code>MapCloud</code> || A white cloud mound (bank <code>0x1B0</code>) on the main map's cliff || Placed only in the prototype [ROM]
+|-
+| 368 || <code>MapGlow</code> || A soft yellow glow (bank <code>0x1B3</code>) || Never placed [ROM]
+|}
+[[File:Unused_KastleKaosSwirl.png|thumb|The never-placed Kastle Kaos swirl (class 312, bank 259).]]
+Code without any class entry [ROM]:
+* An unused '''flying follower''' (<code>UnusedFollower_*</code>, Init <code>0x08018E0C</code>, Update <code>0x08018E90</code>) that keeps a singleton in player data <code>+0x39C</code>; its animations sit next to Parry's.
+* Three unused '''critter groups''' at <code>0x08022680</code>-<code>0x08022E70</code>: <code>UnusedCritter</code> (five inits, walk states A-E), <code>UnusedPatroller</code> and <code>UnusedPathCritter</code> (a path follower with random pauses). The prototype still has class entries for them (prototype classes 237-244), but no room places them.
+* <code>UnusedHiddenActor</code> (<code>0x08022F90</code>) and an unused copy of the Bazaar/Bazooka NPC callbacks (<code>NpcBazooka_*</code>, <code>0x0809B93C</code>).
+* An unreferenced class-17 roll state (<code>0x0801F544</code>) and the only setter of <code>Barrel20_StateRoll</code> (<code>0x08020F04</code>), also unreferenced.
+
+== Level data ==
+* '''Object list type 2''' (<code>ObjGroup4</code>) is built like terrain into its own grid, but nothing reads the grid and no room in any version has a type-2 entry [ROM].
+* '''Zone types with no data''': 6 (rope drop-off), 8 (Squitter web platform shrink), 9 (an "unused toboggan" zone), <code>0xB</code> (free-camera zone); types <code>0xC</code>, <code>0xD</code> and <code>0x18</code> also have no reader in any version. Wall type <code>0x11</code> has no data and no code [ROM]. See [[Room object lists]].
+* In the wall and map-surface records (group 5), every height and every point height step is 0 in every version, so all surfaces are flat and the sloped-top code is never exercised [ROM].
+* '''Map data''': [[Surf's Up]] carries 48 type-1 path points for the unregistered room effect below, and Cliffside Blast has one stray path point [ROM]. See [[Map data]].
+* Level record fields <code>+0x18</code> and <code>+0x24</code> have no reader in any version; flags <code>0x2000</code> and <code>0x4000</code> are always tested together with the same effect [ROM].
+* '''Swanky's Dash''': retail floor texture 0 is used by no room; it is byte-identical to the prototype's texture 0, which the prototype uses [ROM].
+
+== Graphics ==
+[[File:Unused_tile_animation.gif|thumb|The unused BG tile animation set (4 entries x 9 tiles x 16 frames).]]
+* '''Unused BG tile animation set''' <code>gUnusedTileAnim</code> (US <code>0x080CBF70</code>, EU <code>0x080CD130</code>, JP <code>0x080CD5B0</code>, prototype <code>0x080C6020</code>): 4 entries of 9 tiles and 16 frames, the same shape as the world-map set. Nothing registers it, in any version [ROM]. See [[Tile animations]].
+* '''Hidden background art''': background images larger than what is shown [ROM]:
+** Brigadier Bazooka Bear's bunker (record 175): layer 2 is a 192x168 image of Mekanos, an earlier map version with a simpler Cranky's Dojo entrance.
+** Benny's chairlift (record 173): layer 3 (288 px wide) holds the left half of Razor Ridge, an earlier version with grey paths.
+** Boomer's bomb shelter (record 172): layer 2 has trees that are almost completely covered.
+* '''Palette entry 9''': only its first 16 colours are ever loaded; rows 1-15 of its 512-byte slot are leftover data [ROM]. See [[Palette format]].
+* Every animation's header byte <code>+1</code> is 1 and never read; animation bank header bytes <code>+3</code>, <code>+6</code> and <code>+7</code> are always <code>0xCD</code>, which looks like uninitialised-memory fill from the asset tool [ROM; tentative]. See [[Animation bank format]].
+* Text control codes <code>0x0F</code>-<code>0x12</code> are icon entries without a sprite; <code>0x0F</code> follows "Kiddy Kong" in the US/EU/prototype text and draws nothing [ROM].
+[[File:Unused_hidden_Mekanos_art.png|thumb|Layer 2 of Bazooka Bear's bunker: an earlier Mekanos map image.]]
+
+== Unreferenced code ==
+{| class="wikitable"
+! Item !! US !! EU !! JP !! Prototype !! Description
+|-
+| ARM maths kit (<code>UnusedArmMath_Install</code>) || <code>0x08002144</code> || <code>0x08002290</code> || <code>0x0800230C</code> || <code>0x08002118</code> || Fill, copy, integer square root, table arctangent and divides in ARM, with an installer that copies them to IWRAM. The game uses the BIOS instead. Includes <code>gUnusedArcTanTable</code> (u16[257], atan(i/256), <code>0x2000</code> = 1/8 turn)
+|-
+| Vector library (<code>Vec2_Add</code> ... <code>Angle8_Delta</code>) || <code>0x080052B8</code> || <code>0x08005468</code> || <code>0x080054E8</code> || <code>0x08005288</code> || 18 small 2D/3D vector and matrix helpers (24.8 fixed point) next to <code>FixedSqrt</code>
+|-
+| State validators || <code>0x08061170</code> / <code>0x08061614</code> || <code>0x08061954</code> / <code>0x08061DF8</code> || <code>0x080620A4</code> / <code>0x08062548</code> || <code>0x0805FD68</code> / <code>0x0806020C</code> || Check that Dixie's / Kiddy's state pointer is one of their known states (97 Dixie states, 98 Kiddy states); a debug check
+|-
+| <code>UnusedSaveMessage_Init</code> || <code>0x08079784</code> || <code>0x0807A078</code> || <code>0x0807A7B0</code> || <code>0x080773E0</code> || A simple "saving..." box: saves by mode (game, global data or both), then shows "saved" or "not saved". An earlier form of the save prompt
+|-
+| <code>UnusedOptionMenu</code> || <code>0x0807A5E0</code> (init) || <code>0x0807AED4</code> || <code>0x0807B60C</code> || <code>0x0807823C</code> || A generic scrolling option list (up to 10 text, value or two-column items, with wrap-around). JP and the prototype have a different Draw function. The shipped Options screen does not use it
+|-
+| <code>RoomFxUnused</code> || <code>0x08086C70</code> || <code>0x08087888</code> || <code>0x08087D2C</code> || absent || A room effect: a BG2 wave or water wall with three foam columns that chases a tobogganing Kong along a type-1 path. No room registers it [tentative]
+|-
+| <code>FormatFrameTime</code> || <code>0x08001B00</code> || <code>0x08001C4C</code> || <code>0x08001CC8</code> || <code>0x08001AFC</code> || A frame-count time formatter, with its printf formats (<code>gTimeFormatStrings</code>, US <code>0x080DF514</code>), powers of ten and frames per hour/minute/second
+|-
+| <code>KongLetter_SpawnCollected</code> || <code>0x0806A538</code> || <code>0x0806ADB8</code> || <code>0x0806B508</code> || <code>0x08068B94</code> || For any character other than k/o/n/g it writes through a NULL pointer, which shows nothing ever called it
+|-
+| <code>ParticlePool_AllocEmitter</code> || <code>0x080147BC</code> || <code>0x080149C4</code> || <code>0x08015118</code> || <code>0x080146F4</code> || The only routine that links into the particle pool's emitter list; it has no callers, so the list stays empty
+|}
+Smaller leftovers, all versions unless stated [ROM]:
+* A second Lakeside room-effect variant (Init/Frame at <code>0x080812B0</code>/<code>0x08081320</code>).
+* An ARM OAM builder with OBJ size tables after <code>0x080161F2</code>, and an unreferenced ARM sprite routine at <code>0x08016200</code>.
+* An unreferenced remount routine at <code>0x08063DD2</code>-<code>0x08064057</code>.
+* The resource cache (<code>ResCache_*</code>, <code>0x08014300</code>-<code>0x08014410</code>): everything except <code>ResCache_SetEnabled</code> has no callers.
+* Box-grid counterparts of the line-grid walk (<code>0x080030EC</code>, <code>0x0800316C</code>, <code>0x08003180</code>) and <code>Edge_CrossDepth</code>/<code>Edge_PushOut</code>.
+* A stubbed search, <code>ActorList_FindNone</code>, which always returns NULL.
+* Five empty "level hooks" (<code>0x080AC550</code>-<code>0x080AC560</code>) that are still called from level entry, the player contact code and about 16 stomp sites. They look like compiled-out statistics or debug hooks [tentative]. They are also empty in the prototype.
+* Empty or return-0 stubs: <code>FreeIfHeapPtr_UnusedStub</code>, <code>BgPalette_UnusedStub</code>, <code>Player_UnusedStub</code>, <code>Frontend_UnusedStub</code>, <code>ResCache_UnusedReturn0</code>, <code>Dojo_UnusedReturn0</code>, <code>Swanky_UnusedReturn0</code>, <code>Room_UnusedReturn236</code> and others; two groups of five empty stubs before <code>MainMenu_Init</code> and <code>MusicPlayer_Init</code>.
+* Unreferenced getters <code>Sprite_GetFrame</code> and <code>Sprite_GetAnimAlt</code>; <code>GetVolumeNearPlayer</code> (US <code>0x08009A0C</code>, raw bytes); <code>Str16_AppendSpace</code> and <code>SpritePool_CountFree</code> (raw in US and EU; JP's 16-bit text code uses the former).
+* The unused libgcc veneers <code>CallViaR7</code> to <code>CallViaLr</code>.
+* '''libgcc fp-bit soft float''': the whole single- and double-precision set is linked in, but game code uses only <code>__adddf3</code>, <code>__floatsidf</code> and <code>__fixdfsi</code> (for the Rocket Rush thrust).
+* Two tiny sound setters (<code>0x080AF2AE</code>/<code>0x080AF2B6</code>) and a tempo getter (<code>0x080AF27C</code>) that nothing references.
+* '''EU/JP only''': <code>LineIntersect</code> (EU <code>0x0803B994</code>, JP <code>0x0803C0E4</code>), <code>BoxShape7_PointInRange</code> (EU <code>0x080A571C</code>, JP <code>0x080A5B38</code>), a half-strength <code>Craft_BumpApart</code> copy (EU <code>0x0809635C</code>, JP <code>0x080967FC</code>), one more Music Player stub, and in JP some libgcc compare functions. EU alone has an unused table-based BG palette cross-fade.
+
+== Sound ==
+* '''Audio driver error strings''': 33 "AUDIO ERROR, ..." messages (<code>gSndErrorStrings</code>, US <code>0x080AFD0C</code>, EU <code>0x080B0EC4</code>, JP <code>0x080B1344</code>, prototype <code>0x080A9DB8</code>), for example pitch too high or low, MIDI delta time too big, too many notes on a channel, more than 16 tracks in a song and tune number out of range. Retail has no code that prints them; the prototype prints some (see [[Debug features]]) [ROM].
+* Song events 4 and 9 occur in no song; controller <code>0x18</code> is used (song 2, tracks 1 and 8) but has no effect; controller <code>0x64</code> is written to a table nothing reads [ROM]. See [[Sound driver]].
+* Songs 7, 15, 16 and 26 are used by no level record; their names show that code starts them [ROM].
+* The prototype's song 13 (12 tracks) was cut [ROM].
+
+== Debugging leftovers ==
+* The internal room names (US from <code>0x080E2734</code>, EU <code>0x080E38FC</code>, JP <code>0x080E3D78</code>) are never displayed [ROM].
+* The US and EU images contain a real developer debug log in the AGBPrint buffer, and all four contain a debugger monitor module at <code>0x09FE0000</code> [ROM].
+See [[Debug features]].
+
+== Prototype-only leftovers ==
+[ROM, see [[Prototype (2005-05-06)]]]
+* A link-cable library for up to four players, an unused link lobby screen and an unused team-select screen; see [[Multiplayer]].
+* The AGBPrint library, newlib with floating-point printf and ARM semihosting syscalls, reached only from the sound error reporter. <code>AGBPrintInit</code> and <code>AGBAssert</code> are never called.
+* A second per-challenge Funky value (<code>FunkyRecordB_*</code>), and unreferenced <code>Player_IsNotIdle</code>, <code>Player_SetField3EC</code> and <code>ReturnBarrel_UnusedStepUp/Down</code>.
+
+== Tools ==
+* <code>tools/render_bg.py us "Bazooka Bear"</code> (or any record 169-182) renders the hut backgrounds with their hidden art.
+* <code>tools/extract.py</code> exports every room (including records 0, 1 and 235), every animation bank (including the unused classes' art) and every tile animation set.
+* <code>tools/actor_names.py</code> lists all 373 class names; <code>tools/actors.py us --by-class</code> shows which rooms place each class.
+
+== See also ==
+* [[Debug features]]
+* [[Prototype (2005-05-06)]]
+* [[Regional differences]]
+
+[[Category:Unused content]]

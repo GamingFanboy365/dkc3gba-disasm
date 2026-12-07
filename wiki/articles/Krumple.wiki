@@ -1,0 +1,35 @@
+{{Infobox enemy
+|name=Krumple
+|image=Krumple.gif
+|type=Large Kremling
+|defeat=A barrel, Kiddy's jump or an animal friend; a light hit only stuns it
+|levels=[[Rocket Barrel Ride]], [[Tracker Barrel Trek]], [[Surf's Up]], [[Creepy Caverns]]
+|class=94, 95
+|bank=135
+}}
+'''Krumple''' is a big, muscular Kremling. It walks back and forth like the smaller foot soldiers, but a light hit does not beat it: it only flinches and keeps walking. A thrown barrel, a jump by [[Kiddy Kong]] or an animal friend is needed.
+
+== Behaviour ==
+<code>Krumple_InitCommon</code> snaps it to the ground and picks its plane from the terrain. It patrols (<code>Krumple_StateWalk</code>), turns at walls and patrol ends (<code>Krumple_StateTurn</code>), and switches planes as it walks, like the [[Krimp]].
+
+== Defeating it ==
+<code>Krumple_HandleMessage</code> treats code 3 differently from the other codes: it sends the Krumple to <code>Krumple_StateStunned</code> (sound 0x28, then a delayed 0x32, a flinch animation, and it walks on). Codes 7, 8, 0xD-0x11, 0x13-0x18 and 0x1C defeat it (<code>Krumple_StateDefeated</code>).
+
+== Appearances ==
+33 placements in the US version (16 of class 94, 17 of class 95): [[Rocket Barrel Ride]] (4), [[Tracker Barrel Trek]] (10), [[Surf's Up]] (8) and [[Creepy Caverns]] (11).
+
+== Colour variants ==
+None (bank 135, palette 185).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 90/91.
+
+== Technical details ==
+* <code>Krumple94_Init</code> <code>0x0806BF48</code>, <code>Krumple_Init</code> <code>0x0806BF64</code> (class 95), <code>Krumple_InitCommon</code> <code>0x0806BE9C</code>, <code>Krumple_Update</code> <code>0x0806BF80</code>.
+* <code>Krumple_HandleMessage</code> <code>0x0806BDF0</code>, <code>Krumple_StateStunned</code> <code>0x0806C1D8</code>, <code>Krumple_StateDefeated</code> <code>0x0806C0D8</code>.
+
+== See also ==
+* [[Krimp]]
+* [[Kiddy Kong]]
+
+[[Category:Cotton-Top Cove]] [[Category:Pacifica]] [[Category:Kaos Kore]]

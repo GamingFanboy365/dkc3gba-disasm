@@ -1,0 +1,50 @@
+{{Infobox enemy
+|name=Knik-Knak
+|image=Knik-Knak.gif
+|type=Beetle (red: flying; yellow: walking)
+|defeat=Red: barrel, team throw or animal; yellow: jump on it to flip it, then pick it up and throw it
+|levels=13 levels for red, 2 for yellow
+|class=137, 138, 139 (red), 140, 141 (yellow)
+|bank=137
+}}
+'''Knik-Knak''' is a beetle. Red Knik-Knaks fly or hover; yellow ones walk on the ground, and a yellow one that has been jumped on falls on its back and can be carried and thrown like a barrel.
+[[File:Knik-Knak_yellow.gif|thumb|Yellow Knik-Knak (palette 180)]]
+
+== Behaviour ==
+All five classes share <code>KnikKnak_InitCommon</code> (hitbox, collision node, mover, sine bob).
+* Class 137 hovers in place and turns to face the player (<code>KnikKnak_StateHover</code>).
+* Class 138 flies on a patrol (<code>KnikKnak_StateFlyPatrol</code>).
+* Class 139 walks a set distance (placement +0x10 pixels) and then takes off to hover (<code>KnikKnak_StateWalkOut</code>, <code>KnikKnak_StateTakeOff</code>).
+* Classes 140 and 141 (yellow) walk on the ground with step sounds 0x46/0x47 (<code>KnikKnak_StateWalk</code>).
+
+== Defeating it ==
+Hits read from +0x94 (<code>KnikKnak_HandleMessage</code>) or from its sensor (<code>KnikKnak_HandleSensor</code>) knock a red Knik-Knak out (<code>KnikKnak_StateDefeated</code>). A yellow one that is bounced on flips over instead (<code>KnikKnak_StateFlipped</code>, sound 0x26 and 0x48) and lies on its back for 0x78 frames (<code>KnikKnak_StateStunned</code>) before it rights itself (sound 0x50). While it is on its back a Kong can pick it up, put it down or throw it; these go through the shared carried-enemy routines (<code>HeldEnemy_SetHeldState</code> and the others), which also serve the [[Knocka]]. The throw speed changes with the lead Kong when Up is held (<code>KnikKnak_SetThrowVelocity</code>).
+
+== Appearances ==
+Red Knik-Knaks (classes 137-139), 63 placements in the US version:
+* [[Tidal Trouble]] (2, plus 4 in its bonus rooms), [[Skidda's Row]] (1, plus 3)
+* [[Riverside Race]] (2), [[Springin' Spiders]] (1), [[Bobbing Barrel Brawl]] (3)
+* [[Rocket Barrel Ride]] (3), [[Tracker Barrel Trek]] (7, bonus room only)
+* [[Fire-Ball Frenzy]] (1), [[Demolition Drain-Pipe]] (7, plus 6)
+* [[Tearaway Toboggan]] (5, plus 3)
+* [[Surf's Up]] (4)
+* [[Lightning Lookout]] (6, bonus room only)
+* [[Criss Kross Cliffs]] (5, bonus room only)
+Yellow Knik-Knaks (classes 140/141): [[Surf's Up]] (3) and [[Lightning Lookout]] (11).
+
+== Colour variants ==
+Bank 137 uses palette 179 (red). The yellow classes use the alternate palette 180, which is also used by the beetles in the [[Belcha]] fight.
+
+== Version differences ==
+The number of placements is the same in US, EU and JP. In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 132-136.
+
+== Technical details ==
+* Inits: <code>KnikKnak137_Init</code> <code>0x080675E4</code>, <code>KnikKnak138_Init</code> <code>0x08067604</code>, <code>KnikKnak139_Init</code> <code>0x08067730</code>, <code>KnikKnakYellow_Init</code> <code>0x08067630</code> (140), <code>KnikKnakYellow141_Init</code> <code>0x080676AC</code>.
+* <code>KnikKnak_HandleMessage</code> <code>0x080674D4</code>, <code>KnikKnak_StateFlipped</code> <code>0x08067CA8</code>, <code>KnikKnak_StateStunned</code> <code>0x08067D14</code>, <code>KnikKnak_StateCarried</code> <code>0x08067DF4</code>, <code>KnikKnak_StateThrown</code> <code>0x08067F2C</code>.
+* Three small query routines (<code>KnikKnak_IsCarried</code>, <code>KnikKnak_IsStunnedOrPutDown</code>, <code>KnikKnak_IsFlipped</code>) are never called.
+
+== See also ==
+* [[Knocka]]
+* [[Belcha]]
+
+[[Category:Lake Orangatanga]] [[Category:Kremwood Forest]] [[Category:Cotton-Top Cove]] [[Category:Mekanos]] [[Category:K3]] [[Category:Pacifica]] [[Category:Kaos Kore]] [[Category:Krematoa]]

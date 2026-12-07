@@ -1,0 +1,43 @@
+{{Infobox item
+|name=Trade items
+|image=Trade_items.gif
+|type=Key items
+|effect=Traded between the Brothers Bear to open secret caves and earn Banana Birds and vehicles
+|total=12 item indices in the code
+|class=189
+}}
+The '''trade items''' are the objects the Kongs buy, find and swap during the [[Brothers Bear]] side quest. Each trade usually opens a way to a [[Banana Bird]] cave or gives a reward, such as a Banana Bird or a part for one of [[Funky Kong]]'s vehicles.
+
+== The items ==
+The items reported for the game are: the shell, the mirror, the box of chocolates (new in this version), the flower, the rose, the No.6 wrench, the present, the bowling ball, the patch and the skis.
+
+== The trading chain ==
+* [[Bazaar Bear]] sells the shell (5 [[Bear Coin|Bear Coins]]), the box of chocolates (20) and the mirror (50).
+* [[Barnacle Bear]] in [[Pacifica]] takes the shell and gives a Banana Bird.
+* [[Barter Bear]] swaps the mirror for the No.6 wrench. With the mirror, [[Baffle Bear]]'s code can be read, which gives the location of a secret cave.
+* The wrench repairs [[Björn Bear]]'s chairlift, which leads to a cave.
+* [[Blizzard Bear]] gives a present for [[Blue Bear]], who swaps it for the bowling ball. With the bowling ball, [[Bazooka Bear]]'s cannon fires the Kongs to a secret cave.
+* [[Bachelor Bear]] wants a rose and a box of chocolates for his girlfriend, and gives the flower. [[Bramble Bear]] swaps the rose for the flower.
+* The patch comes from beating [[Arich]] and lets Funky build the Hover Craft; the skis come after [[KAOS]] and [[Squirt]] and give the Turbo Ski. See [[Funky's Rentals]].
+
+== How the code handles them ==
+* A trade item lying in the world is class 189 (<code>TradeItem_Init</code>), with its item index (0-11) taken from placement +8 or passed to <code>TradeItem_Spawn</code> by hut or boss code. Each index has its own sprite bank (<code>TradeItem_GetAnimBank</code>).
+* Touching it (message 1) calls <code>HudItems_Collect</code>: sound 0x99, and the item flies to its slot in the items panel. On arrival <code>TradeItem_SetCollected</code> sets its game flag (flags 0x30-0x37, 0x13, 0x20 and 0x2F; one item uses two flags, 0x31 and 0x32).
+* Handing an item over (<code>HudItems_GiveAway</code>) flies it from its slot to a point on screen and sets the hut's hand-over flag. <code>TradeItem_IsHeld</code> treats an item as held when it is collected and not yet handed over.
+* The panel draws six slot frames, 18 pixels apart (<code>HudItems_DrawSlots</code>). Items 1 and 2 share a slot, and at most five slots are used for new items (<code>HudItems_GetNewSlot</code>).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the items panel has four slots instead of six.
+
+== Technical details ==
+* <code>TradeItem_Spawn</code> <code>0x08073CF4</code>, <code>TradeItem_Init</code> <code>0x08073D68</code>, <code>TradeItem_HandleMessage</code> <code>0x08073E24</code>, <code>TradeItem_GetAnimBank</code> <code>0x08073E64</code>.
+* <code>TradeItem_IsCollected</code> <code>0x08073F00</code>, <code>TradeItem_SetCollected</code> <code>0x08073FC0</code>, <code>TradeItem_IsHeld</code> <code>0x08074084</code>.
+* <code>HudItems_Collect</code> <code>0x080A9DC8</code>, <code>HudItems_GiveAway</code> <code>0x080A9E40</code>, <code>HudItems_DrawSlots</code> <code>0x080A9FA4</code>.
+* The index-to-item mapping is not fully confirmed in the disassembly, so it is not listed here.
+
+== See also ==
+* [[Brothers Bear]]
+* [[Bear Coin]]
+* [[Banana Bird]]
+
+[[Category:Prototype]]

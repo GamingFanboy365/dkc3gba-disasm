@@ -1,0 +1,108 @@
+{{Infobox format
+|name=Animation scripts
+|kind=Sprite frame timing
+|location=US 0x086EC3F8 to about 0x086F3500 (521 scripts)
+|reader=<code>AnimChannel_SetScript</code> (US 0x0800D05C), <code>AnimChannel_PlayScript</code> (US 0x0800D150)
+|extractor=<code>tools/extract_sprites.py</code> (kind <code>sprites</code>)
+}}
+'''Animation scripts''' hold the frame timing of sprite animations in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. The [[Animation bank format|animation banks]] only store frames; which frame is shown at which moment comes from small ROM scripts that the code passes to an animation channel, together with a speed. Some animations have no script and are stepped by a fixed speed instead.
+
+[[File:Sprite_Dixie_idle.gif|thumb|Dixie's first animation, timed by its script.]]
+== Single-animation script ==
+An 8-byte record:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u16 || animation index in the bank
+|-
+| <code>+2</code> || s16 || length (number of steps)
+|-
+| <code>+4</code> || ptr || <code>u8 frames[length]</code>: the frame shown at each step
+|}
+Durations are written as runs in the frame list. For example <code>{1, 12, [0,0,0,1,1,1,2,2,2,3,3,3]}</code> shows frames 0-3 of animation 1 for three steps each.
+
+* <code>AnimChannel_SetScript(channel, script, speed)</code> plays the script once, stops at the end and returns 1.
+* <code>AnimChannel_SetScriptKeepTime</code> keeps the current time and loops.
+* Once per game frame the channel's script time (<code>+0x20</code>, 24.8) advances by <code>speed * channel[+0x10] &gt;&gt; 8</code>; the step is <code>time &gt;&gt; 8</code>. <code>AnimChannel_Init</code> sets <code>+0x10</code> to <code>0x100</code>, so '''one step lasts 256 / speed frames'''. The speed is the call's third argument (commonly <code>0x20</code>-<code>0x100</code>), not part of the script.
+
+== Multi-animation script ==
+A 12-byte record, where every step chooses both the animation and the frame:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || s16 || length
+|-
+| <code>+2</code> || s16 || length (repeated)
+|-
+| <code>+4</code> || ptr || <code>u8 frames[length]</code>
+|-
+| <code>+8</code> || ptr || <code>u8 anims[length]</code>
+|}
+<code>AnimChannel_PlayScript</code> plays it once and <code>AnimChannel_PlayScriptLooped</code> loops it. An example is Dixie's idle animation with blinks at US <code>0x086EDAB0</code>, 80 steps long.
+
+== Without a script ==
+<code>AnimChannel_Advance*</code> and <code>Sprite_AdvanceFrame*</code> add a speed to the 8.8 frame position, once, looped, back and forth (ping-pong) or over a frame range.
+
+== Animation channel ==
+An actor's <code>+0x1C</code> points to a 0x38-byte animation channel, which owns a hardware sprite:
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+0x00</code> / <code>+0x01</code> || draw order
+|-
+| <code>+0x02</code> || frame changed (<code>0xFF</code> = none)
+|-
+| <code>+0x03</code> || draw flags
+|-
+| <code>+0x04</code> || animation
+|-
+| <code>+0x06</code> || frame (8.8)
+|-
+| <code>+0x08</code> / <code>+0x0A</code> || scale
+|-
+| <code>+0x0C</code> / <code>+0x0E</code> || offset
+|-
+| <code>+0x10</code> || speed (default <code>0x100</code>)
+|-
+| <code>+0x12</code>-<code>+0x18</code> || visibility margins (default -40 / +40)
+|-
+| <code>+0x1A</code> || bank
+|-
+| <code>+0x1C</code> || palette
+|-
+| <code>+0x20</code> / <code>+0x24</code> || script time now / previous
+|-
+| <code>+0x28</code> || flags (<code>0x40</code> always draw, <code>0x100</code> ping-pong direction)
+|-
+| <code>+0x2C</code> || sprite
+|-
+| <code>+0x30</code> / <code>+0x34</code> || list links
+|}
+The player block keeps the current script at <code>+0x5C</code> (US scripts from about <code>0x086ED9xx</code> to <code>0x086EE4xx</code>). The partner Kong converts the lead's script into its own equivalent and rescales the time (<code>Anim_RescaleTime</code>) when it replays the lead's moves.
+
+== Location and counts ==
+The scripts sit together at US <code>0x086EC3F8</code> to about <code>0x086F3500</code>, between the text tables and the actor class table (see [[ROM map]]); each frame list is stored just before its script record. There are 521 scripts in US, EU and JP and 519 in the prototype. In US, 510 scripts can be tied to a bank; 269 animations are timed by a script, 252 by an advance speed and 334 have neither.
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>AnimChannel_SetScript</code> || <code>0x0800D05C</code> || <code>0x0800D268</code> || <code>0x0800D2E8</code> || <code>0x0800CFA8</code>
+|-
+| <code>AnimChannel_SetScriptKeepTime</code> || <code>0x0800CFD0</code> || <code>0x0800D1DC</code> || <code>0x0800D25C</code> || <code>0x0800CF1C</code>
+|-
+| <code>AnimChannel_PlayScript</code> || <code>0x0800D150</code> || <code>0x0800D35C</code> || <code>0x0800D3DC</code> || <code>0x0800D09C</code>
+|-
+| <code>AnimChannel_PlayScriptLooped</code> || <code>0x0800D0E0</code> || <code>0x0800D2EC</code> || <code>0x0800D36C</code> || <code>0x0800D02C</code>
+|-
+| <code>AnimChannel_Init</code> || <code>0x0800C9BC</code> || <code>0x0800CBC8</code> || <code>0x0800CC48</code> || <code>0x0800C908</code>
+|-
+| <code>AnimChannel_Draw</code> || <code>0x0800CB04</code> || <code>0x0800CD10</code> || <code>0x0800CD90</code> || <code>0x0800CA50</code>
+|}
+The functions were first named <code>Sprite_SetAnim</code> and <code>Sprite_SetAnimKeepTime</code>, but they take an animation channel and a script.
+
+== Tools ==
+<code>tools/extract_sprites.py</code> finds every script and its call sites (with speed and loop mode), and uses them to time each animation's GIF; each further script that plays an animation gets its own GIF, and multi-animation scripts are rendered per bank. In the prototype 288 animations are timed by a script, 205 by an advance speed and 367 have neither. See [[Asset extraction]].
+
+[[Category:Data formats]]
+[[Category:Subsystems]]

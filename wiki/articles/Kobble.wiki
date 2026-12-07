@@ -1,0 +1,38 @@
+{{Infobox enemy
+|name=Kobble
+|image=Kobble.gif
+|type=Kremling foot soldier
+|defeat=Jump on it, roll into it or throw a barrel
+|levels=[[Lakeside Limbo]], [[Kreeping Klasps]]
+|class=83, 84
+|bank=125
+}}
+'''Kobble''' is the basic Kremling foot soldier: a small Kremling that walks back and forth. In the Game Boy Advance version it appears in only two levels.
+
+== Behaviour ==
+<code>Kobble_InitCommon</code> sets up the hitbox and collision node and snaps the Kobble to the ground. <code>Kobble_StateWalk</code> patrols, with the walk animation speed taken from the x speed; it turns at a wall or at the end of its patrol (<code>Kobble_StateTurn</code>). The two classes only differ in the motion format they read from the placement (format 2 for class 83, format 1 for class 84).
+
+== Defeating it ==
+Almost any attack works. <code>Kobble_HandleMessage</code> sends the Kobble to <code>Kobble_StateDefeated</code>: collision off, knocked upward (y speed -0x300), a random defeat sound, the placement marked as done so it does not come back, then removed once off screen. Stomping on a Kobble bounces the Kong (<code>Dixie_StateStompBounce</code> or <code>Kiddy_StateStompBounce</code>).
+
+The same walk/turn/defeated pattern, with an odd/even pair of classes, is used by the [[Krimp]], [[Krumple]] and [[Skidda]].
+
+== Appearances ==
+10 placements in the US version: [[Lakeside Limbo]] (6) and [[Kreeping Klasps]] (4).
+
+== Colour variants ==
+Bank 125 has the Kobble palette 184 and the alternate 183, which turns the same art into the [[Skidda]].
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 80/81 and a defeated Kobble falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* <code>Kobble83_Init</code> <code>0x0806924C</code>, <code>Kobble84_Init</code> <code>0x08069268</code>, <code>Kobble_InitCommon</code> <code>0x080691A8</code>, <code>Kobble_Update</code> <code>0x08069284</code>.
+* <code>Kobble_HandleMessage</code> <code>0x08069104</code>, <code>Kobble_StateWalk</code> <code>0x080692A8</code>, <code>Kobble_StateTurn</code> <code>0x08069368</code>, <code>Kobble_StateDefeated</code> <code>0x080693F4</code>.
+
+== See also ==
+* [[Skidda]]
+* [[Krimp]]
+* [[Kong moves]]
+
+[[Category:Lake Orangatanga]] [[Category:Cotton-Top Cove]]

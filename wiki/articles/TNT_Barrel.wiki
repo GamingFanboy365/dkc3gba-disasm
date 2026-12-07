@@ -1,0 +1,31 @@
+{{Infobox item
+|name=TNT Barrel
+|image=TNT_Barrel.gif
+|type=Carryable explosive
+|effect=Explodes on impact, defeating enemies (including red Buzzes) and breaking some walls
+|total=7 placed, plus 2 spawners (US)
+|class=15 (spawner 188)
+}}
+The '''TNT Barrel''' is a barrel packed with explosives. It is carried and thrown like an ordinary [[Barrel]], but it explodes when it hits something. The blast defeats enemies that shrug off normal attacks, such as the red [[Buzz]], and it can also break walls.
+
+== How it works ==
+* Resting, carried and floating states work like the plain barrel's (<code>TntBarrel_StateIdle</code>, <code>TntBarrel_StateHeld</code>, <code>TntBarrel_StateFloat</code>).
+* When thrown (<code>TntBarrel_StateThrown</code>) it joins the explosive collision group 0x30 and explodes on contact. A dropped TNT barrel explodes too when it lands hard (<code>TntBarrel_StateDropped</code>).
+* <code>TntBarrel_StateExplode</code>: sound 0x8C, an explosion animation from bank 0x2F, and a hitbox that grows with the frames (hitbox definitions 0x44-0x49). The barrel is removed at the end of the animation.
+
+== Sources ==
+* 7 placed in the US version: [[Barrel Shield Bust-Up]] (3), [[Springin' Spiders]] (2), [[Ropey Rumpus]] (1) and [[Tyrant Twin Tussle]] (1).
+* Spawners (class 188) in [[Bobbing Barrel Brawl]] and [[Blazing Bazukas]].
+* The [[Kracka]] leaves a TNT barrel when it breaks; the [[Bazuka]] fires TNT barrels (class 101); [[Booty Bird]] drop type 15.
+* The [[Klasp]] carries a TNT barrel that explodes when it is hit.
+
+== Technical details ==
+* <code>TntBarrel_Init</code> <code>0x0801F728</code>, <code>TntBarrel_Update</code> <code>0x0801F82C</code>, <code>TntBarrel_HandleHits</code> <code>0x0801F9D8</code>, <code>TntBarrel_StateThrown</code> <code>0x0801FE74</code>, <code>TntBarrel_StateExplode</code> <code>0x08020018</code>, <code>TntBarrel_Spawn</code> <code>0x080211A4</code>.
+* <code>Barrel_BreakOrExplode</code> <code>0x08020F28</code> picks between exploding (class 15) and breaking (class 20).
+
+== See also ==
+* [[Barrel]]
+* [[Kracka]]
+* [[Buzz]]
+
+[[Category:Barrels]]

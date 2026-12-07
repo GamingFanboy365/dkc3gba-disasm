@@ -1,0 +1,40 @@
+{{Infobox enemy
+|name=Krimp
+|image=Krimp.gif
+|type=Kremling foot soldier
+|defeat=Jump on it, or throw a barrel; avoid running into its front
+|levels=12 levels from Skidda's Row to Tyrant Twin Tussle
+|class=72, 73
+|bank=123
+}}
+'''Krimp''' is a small Kremling that walks back and forth. It is dangerous to touch from the front, but a jump on its head or a thrown barrel beats it.
+
+== Behaviour ==
+<code>Krimp_InitCommon</code> sets up the hitbox and collision group 0x47 and snaps the Krimp to the ground. It patrols with footstep sound 5 (<code>Krimp_StateWalk</code>), turns at walls and at the end of its patrol (<code>Krimp_StateTurn</code>), and can switch between the front and back planes of the level as it walks (<code>Actor_UpdatePlane</code> in <code>Krimp_Update</code>). Class 72 reads its patrol in motion format 2, class 73 in format 1; otherwise they are the same.
+
+== Defeating it ==
+<code>Krimp_HandleMessage</code> sends it to <code>Krimp_StateDefeated</code> for most hit codes: collision off, knocked up, sound 0x26 followed by a delayed 0x48, and the placement marked as done.
+
+== Appearances ==
+55 placements in the US version (30 of class 72, 25 of class 73):
+* [[Skidda's Row]] (3); [[Bobbing Barrel Brawl]] (5); [[Rocket Barrel Ride]] (8)
+* [[Blazing Bazukas]] (10); [[Low-G Labyrinth]] (1); [[Barrel Drop Bounce]] (8)
+* [[Cliffside Blast]] (2); [[Surf's Up]] (3)
+* [[Koindozer Klamber]] (5); [[Poisonous Pipeline]] (1)
+* [[Stampede Sprint]] (5); [[Tyrant Twin Tussle]] (4)
+
+== Colour variants ==
+None (bank 123, palette 164).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 69/70, the Krimp does not switch planes, and a defeated Krimp falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* <code>Krimp72_Init</code> <code>0x0806BB4C</code>, <code>Krimp73_Init</code> <code>0x0806BB68</code>, <code>Krimp_InitCommon</code> <code>0x0806BAA8</code>, <code>Krimp_Update</code> <code>0x0806BB84</code>.
+* <code>Krimp_HandleMessage</code> <code>0x0806BA04</code>, <code>Krimp_StateWalk</code> <code>0x0806BBB8</code>, <code>Krimp_StateTurn</code> <code>0x0806BC74</code>, <code>Krimp_StateDefeated</code> <code>0x0806BD24</code>.
+
+== See also ==
+* [[Kobble]]
+* [[Krumple]]
+
+[[Category:Lake Orangatanga]] [[Category:Kremwood Forest]] [[Category:Cotton-Top Cove]] [[Category:Mekanos]] [[Category:K3]] [[Category:Pacifica]] [[Category:Kaos Kore]] [[Category:Krematoa]]

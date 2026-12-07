@@ -1,0 +1,52 @@
+{{Infobox item
+|name=Barrel Cannon
+|image=Barrel_Cannon.gif
+|type=Barrel that shoots the Kongs
+|effect=The Kongs jump in and are fired out, by pressing A or automatically
+|total=281 in four kinds (US)
+|class=32 (manual), 33 (auto-fire), 34 (arrow), 21 (return)
+}}
+A '''Barrel Cannon''' is a barrel that the Kongs can jump into and be shot out of. Some are fired by pressing A, others fire by themselves after a moment. Many move along a path or turn while the Kongs are inside, so the timing of the shot matters.
+[[File:Barrel_Cannon_arrow.gif|thumb|A barrel with a fixed-direction arrow]]
+
+== Kinds ==
+{| class="wikitable"
+! Class !! Kind !! Fires !! Placed (US)
+|-
+| 32 || plain cannon || when the player presses A || 40
+|-
+| 33 || auto-fire barrel (explosion mark) || automatically, after a delay || 92
+|-
+| 34 || arrow barrel || automatically, in the direction of its arrow || 47
+|-
+| 21 || return barrel || automatically, where the Kongs come back from a bonus room or warp || 102
+|}
+
+== How it works ==
+* Entering: a Kong touching the barrel sends it message 4, which marks it occupied and plays sound 0x13.
+* '''Class 32''' reads a path box, directions, timers and a rotation range from its placement (<code>Barrel32_ReadPlacement</code>). It moves inside the box (<code>Barrel32_UpdatePath</code>) and rocks between two angles (<code>Barrel32_RotateBetween</code>). It fires when the player presses A. The class list calls it <code>Barrel</code>, but it is the plain cannon.
+* '''Class 33''' (bank 50) also moves and turns. While occupied it turns towards its end angle and fires automatically when the Kong's timer reaches the delay from the placement (<code>AutoFireBarrel_UpdateAim</code>). It can be placed on the front or back plane.
+* '''Class 34''' (bank 52) has a fixed direction, one of eight, shown by its arrow (placement +0xA), and a fire delay (placement +8).
+* '''Class 21''' stands at an entry marker where the Kongs return from a [[Bonus Room]] or a [[Warp Barrel]] warp. It is only shown while a Kong is inside, fires after its delay in its set direction and speed, and then breaks (<code>ReturnBarrel_Update</code>).
+After a shot, each kind puffs smoke in the firing direction (<code>Barrel_SpawnBlastSmoke</code>) and plays sound 9. The firing itself goes through <code>Player_BlastFromBarrel</code>, which takes one of 16 directions.
+
+== Appearances ==
+Cannons are used in most levels. The levels that rely on them most are [[Cliffside Blast]] (15 plain, 14 auto-fire, 3 arrow), [[Blazing Bazukas]] (9 plain, 9 auto-fire), [[Kong-Fused Cliffs]] (11 auto-fire, 10 arrow) and [[Ropey Rumpus]] (7 arrow).
+
+== Version differences ==
+In the US version [[Surf's Up]] has 5 auto-fire barrels; EU and JP have 6. The extra one is reported to stop players from skipping the first toboggan section by throwing a Kong over it. {{Version note|EU|Extra barrel cannon in Surf's Up (same in JP).}}
+
+== Technical details ==
+* Class 32: <code>Barrel32_Init</code> <code>0x0801CE18</code>, <code>Barrel32_HandleMessage</code> <code>0x0801D490</code>, <code>Barrel32_UpdatePath</code> <code>0x0801CFD8</code>.
+* Class 33: <code>AutoFireBarrel_Init</code> <code>0x0801D5B0</code>, <code>AutoFireBarrel_UpdateAim</code> <code>0x0801DA28</code>.
+* Class 34: <code>ArrowBarrel_Init</code> <code>0x0801DB18</code>, <code>ArrowBarrel_UpdateFireTimer</code> <code>0x0801DCFC</code>.
+* Class 21: <code>ReturnBarrel_Init</code> <code>0x0801CAEC</code>, <code>ReturnBarrel_Update</code> <code>0x0801CBB0</code>.
+* <code>Barrel_GetAimDir8</code> <code>0x0801D4C0</code> turns the animation frame (16 per turn) into one of eight directions; <code>Player_BlastFromBarrel</code> <code>0x08064248</code>.
+
+== See also ==
+* [[Rotatable Barrel]]
+* [[Tracker Barrel]]
+* [[Boo Barrel]]
+* [[Booster Barrel]]
+
+[[Category:Barrels]] [[Category:Regional differences]]

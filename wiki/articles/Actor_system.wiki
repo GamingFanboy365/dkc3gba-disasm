@@ -1,0 +1,150 @@
+{{Infobox format
+|name=Actor system
+|kind=Object classes and placement lists (archive type 6)
+|location=Class table US 0x086F45D4 (EU 0x08712214, JP 0x086FA988, prototype 0x08730BE4); placements in archive type 6
+|reader=<code>Room_LoadType6</code> (US 0x08006654), <code>Actors_UpdateStreaming</code> (US 0x08006784)
+|extractor=<code>tools/actors.py</code>, <code>tools/actor_names.py</code>, <code>tools/extract_levels.py</code> (kind <code>levels</code>)
+}}
+The '''actor system''' runs every moving or interactive object in ''[[Donkey Kong Country 3 (Game Boy Advance)]]'': the Kongs, enemies, barrels, items, bosses, signs and the characters of the huts. Each object belongs to a '''class''' from a table of callbacks, and each room lists where its objects start in a '''placement list''' (archive type 6). Actors are spawned when the camera comes near and removed when it leaves.
+
+== Class table ==
+<code>gActorClasses</code> holds 373 records (prototype 365) of 28 bytes:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0x00</code> || u32 || class id (equals the index)
+|-
+| <code>+0x04</code> || s32 || unknown
+|-
+| <code>+0x08</code> || u32 || default hitbox, an index into <code>gHitboxDefs</code> (8-byte boxes; US <code>0x086F3F80</code>)
+|-
+| <code>+0x0C</code> || ptr || init callback
+|-
+| <code>+0x10</code> || ptr || update callback
+|-
+| <code>+0x14</code> || ptr || destroy callback
+|-
+| <code>+0x18</code> || u16 || size of a placement entry of this class
+|-
+| <code>+0x1A</code> || u16 || allocation size of the actor
+|}
+The classes use about 900 distinct callbacks, roughly a fifth of all code. The table ends where the [[Level table]] begins. In the prototype, US classes 328-372 are prototype classes 320-364 with the same callbacks and sizes, so the eight retail-only classes all lie below US 320.
+
+== Placement lists ==
+Archive type 6, chosen by level record <code>+0x0C</code>. US has 194 lists, EU and JP 194, the prototype 195.
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u16 || number of entries
+|-
+| <code>+2</code> || entries || one per object, each as long as the class's <code>+0x18</code> size
+|}
+Each entry starts with:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u16 || flags; bits 11-15 = box shape
+|-
+| <code>+2</code> || u16 || class
+|-
+| <code>+4</code> || s16 || x
+|-
+| <code>+6</code> || s16 || y
+|-
+| <code>+8</code> ... || || class-specific fields (for example a group id at <code>+8</code>, a start animal, a target room)
+|}
+Flag bits: <code>0x08</code> done (set by <code>Actor_MarkPlacementDone</code> so the object does not come back), <code>0x10</code> currently spawned, <code>0x20</code> member of a group (id at <code>+8</code>) that despawns together. The list id is not range-checked; <code>0xFFFF</code> makes <code>PlacementList_Load</code> loop forever (see Trev's Test Level in [[Unused content]]).
+
+US lists contain 5440 entries (EU and JP 5444, prototype 5418).
+
+== Streaming ==
+<code>Room_BuildCellLists</code> registers every entry's box in the grid cells it covers. <code>Actors_UpdateStreaming</code> then runs every frame:
+* <code>Placements_SpawnInRange</code> looks at the cells around the screen and spawns each entry that is not done or already spawned and whose shape's placement test passes.
+* <code>Actors_DespawnOutOfRange</code> destroys actors whose shape's actor test fails (the shape is copied to actor <code>+0x1A</code>); clearing flag <code>0x10</code> lets them respawn later.
+Each shape has three functions: a placement test, an actor test and the bounds used for the grid cells (tables at US <code>0x086F3EB4</code>, <code>0x086F3EF8</code> and <code>gBoxShapeTable</code> <code>0x086F3F3C</code>).
+{| class="wikitable"
+! Shape !! Active range
+|-
+| 0 || never active
+|-
+| 1 || always active
+|-
+| 2 || the screen &plusmn;40 px horizontally, &plusmn;80 px vertically (4156 of the 5440 US entries)
+|-
+| 6 || the screen &plusmn;8 px
+|-
+| 16 || the screen &plusmn;360 / &plusmn;240 px
+|}
+Retail has 17 shapes, the prototype 16. Shape 16 is new and used only by class 43, the "No Animal" sign (34 entries), probably so that signs stay loaded further away; shape 6 also differs slightly. The prototype's lists use no shape 6 or 16 entries and 60 more always-active entries. The cell lists are where the prototype overflows its stack in Poisonous Pipeline: seven class-233 entries cover 72 cells (see [[Prototype (2005-05-06)]]).
+
+== Runtime ==
+* Active actors form a doubly linked list, <code>gActorList</code> (<code>0x03000344</code>), linked at <code>+0x60</code>/<code>+0x64</code>.
+* <code>Actor_Spawn(class, x, y)</code> = <code>Actor_Alloc</code> + the class's init + <code>Actor_IsValid</code>. <code>Actor_SpawnFromPlacement</code> does the same for a placement entry and keeps a pointer to it at <code>+0x14</code>.
+* <code>UpdateAllActors</code> calls <code>Actor_Update</code> on each actor, which runs the class update with flag <code>0x800</code> set; <code>Actor_Destroy</code> is deferred (<code>0x1000</code>) while an update runs.
+* While <code>gGamePaused</code> is set only classes 10-13 (the KONG letters) update; while <code>gActorFreeze</code> is set only classes 1-2, <code>0x2F</code>, <code>0x33</code>-<code>0x35</code> and <code>0xAC</code> update.
+{| class="wikitable"
+! Offset !! Field
+|-
+| <code>+0x00</code> / <code>+0x04</code> || x / y in 24.8 fixed point
+|-
+| <code>+0x10</code> || flags
+|-
+| <code>+0x14</code> || placement entry
+|-
+| <code>+0x18</code> || s16 class
+|-
+| <code>+0x1A</code> || box shape
+|-
+| <code>+0x1C</code> || pointer to the 0x38-byte animation channel (see [[Animation scripts]])
+|-
+| <code>+0x5C</code> || current state routine
+|-
+| <code>+0x60</code> / <code>+0x64</code> || list links
+|-
+| <code>+0x68</code> || hitbox, from the class's default box
+|-
+| <code>+0x80</code> || collision node; <code>CollisionNode_Register(node, group)</code> puts it on <code>gCollisionList</code> (for example group <code>0x1B</code> for KONG letters)
+|}
+Many actors embed a '''motion helper''' (<code>Motion_*</code>: target and current velocity, gravity, maximum fall speed (default <code>0x600</code>), deceleration and a speed scale) and move through a '''mover''' that sweeps against the terrain of the room's [[Room object lists|object list]].
+
+== Identified classes ==
+The class names live in <code>tools/actor_names.py</code>, which records whether each was seen on screen or inferred. Examples (US numbering, shared by EU and JP): players 1/2; balloons 4 and 9; KONG letters 10-13; Star Barrel 14; TNT 15; Bonus Barrel 16; Steel Barrel 17; Bear Coin 69; Koin 115; Gleamin' Bream 144/145; Belcha 244; Barbos 267; Baron K. Roolenstein 258; the Rocket Rush rocket 342; the hut characters 195-228. Classes were identified with <code>tools/mgba_harness/spawn_actor.py</code>, which spawns a real placement entry next to the player and compares the frame with a control run: of 229 classes tried, 175 spawned and 146 showed something visible. Unused classes are listed in [[Unused content]].
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>Room_LoadType6</code> || <code>0x08006654</code> || <code>0x08006804</code> || <code>0x08006884</code> || <code>0x08006624</code>
+|-
+| <code>PlacementList_Load</code> || <code>0x08006478</code> || <code>0x08006628</code> || <code>0x080066A8</code> || <code>0x08006448</code>
+|-
+| <code>Room_BuildCellLists</code> || <code>0x080063C8</code> || <code>0x08006578</code> || <code>0x080065F8</code> || <code>0x08006398</code>
+|-
+| <code>Actors_UpdateStreaming</code> || <code>0x08006784</code> || <code>0x08006934</code> || <code>0x080069B4</code> || <code>0x08006754</code>
+|-
+| <code>Placements_SpawnInRange</code> || <code>0x08006878</code> || <code>0x08006A28</code> || <code>0x08006AA8</code> || <code>0x08006848</code>
+|-
+| <code>Actors_DespawnOutOfRange</code> || <code>0x08006984</code> || <code>0x08006B34</code> || <code>0x08006BB4</code> || <code>0x08006954</code>
+|-
+| <code>Actor_SpawnFromPlacement</code> || <code>0x08006738</code> || <code>0x080068E8</code> || <code>0x08006968</code> || <code>0x08006708</code>
+|-
+| <code>Actor_Spawn</code> || <code>0x08006DD8</code> || <code>0x08006F88</code> || <code>0x08007008</code> || <code>0x08006DA8</code>
+|-
+| <code>UpdateAllActors</code> || <code>0x08006BF4</code> || <code>0x08006DA4</code> || <code>0x08006E24</code> || <code>0x08006BC4</code>
+|-
+| <code>Actor_Destroy</code> || <code>0x08006EAC</code> || <code>0x0800705C</code> || <code>0x080070DC</code> || <code>0x08006E7C</code>
+|-
+| <code>CollisionNode_Register</code> || <code>0x080073C0</code> || <code>0x08007570</code> || <code>0x080075F0</code> || <code>0x08007390</code>
+|}
+Tables: <code>gBoxShapeTable</code> US <code>0x086F3F3C</code> (EU <code>0x08711B7C</code>, JP <code>0x086FA2F0</code>, prototype <code>0x08730568</code>); <code>gHitboxDefs</code> US <code>0x086F3F80</code> (EU <code>0x08711BC0</code>, JP <code>0x086FA334</code>, prototype <code>0x087305A8</code>).
+
+== Versions ==
+The object lists of 44 rooms differ between US and EU, while EU and JP are identical (see [[Regional differences]]). The prototype has eight fewer classes, one fewer box shape and different lists in many rooms.
+
+== Tools ==
+* <code>tools/actors.py &lt;ver&gt; [--by-class]</code> lists the classes in each room, or the rooms of each class (<code>docs/actor_classes_us.txt</code>).
+* <code>python3 tools/actor_names.py</code> holds the class names and generates the callback symbols.
+* <code>tools/extract_levels.py</code> writes every room's placements as JSON with class names; prototype classes are matched to US ones through their callbacks. See [[Asset extraction]].
+
+[[Category:Data formats]]
+[[Category:Subsystems]]

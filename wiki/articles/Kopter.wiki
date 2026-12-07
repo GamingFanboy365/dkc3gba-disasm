@@ -1,0 +1,41 @@
+{{Infobox enemy
+|name=Kopter
+|image=Kopter.gif
+|type=Kremling with a helicopter rotor
+|defeat=Cannot be defeated; avoid it
+|levels=[[Buzzer Barrage]], [[Kong-Fused Cliffs]], [[Pot Hole Panic]], [[Cliffside Blast]]
+|class=90, 91, 92, 93
+|bank=126
+}}
+'''Kopter''' is a Kremling that flies with a spinning rotor on its head. Kopters cannot be beaten, so they work as moving obstacles.
+
+== Behaviour ==
+<code>Kopter_InitCommon</code> registers two collision nodes: the body (group 0x41, harmful) and a second box (group 0x42). It also starts a looping rotor sound (0x9E), whose volume follows the Kopter's position on screen.
+* Class 90 and class 92 patrol (<code>Kopter_StatePatrol</code>); the rotor animation speeds up and slows down with the patrol motion.
+* Class 91 follows a map path (<code>Kopter_StateFollowPath</code>). It is used only in [[Buzzer Barrage]] and [[Pot Hole Panic]].
+* Class 93 flies in a straight line at a fixed speed (<code>Kopter_StateFlyStraight</code>).
+
+== Defeating it ==
+There is no defeat state. The only message the Kopter reacts to is code 7 on its second box, which just plays sound 0x26.
+
+== Appearances ==
+73 placements in the US version:
+* [[Buzzer Barrage]] (32, plus 1 in its bonus rooms)
+* [[Kong-Fused Cliffs]] (13, plus 6)
+* [[Pot Hole Panic]] (10)
+* [[Cliffside Blast]] (5, plus 6)
+
+== Colour variants ==
+None (bank 126, palette 178).
+
+== Version differences ==
+The number of placements is the same in US, EU and JP. In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 86-89.
+
+== Technical details ==
+* <code>Kopter90_Init</code> <code>0x0806ABEC</code>, <code>Kopter_Init</code> <code>0x0806ABB8</code> (class 91), <code>Kopter92_Init</code> <code>0x0806AC20</code>, <code>Kopter93_Init</code> <code>0x0806AC44</code>, <code>Kopter_InitCommon</code> <code>0x0806AB48</code>.
+* <code>Kopter_Update</code> <code>0x0806AC98</code>, <code>Kopter_Destroy</code> <code>0x0806ACDC</code> (releases the rotor sound).
+
+== See also ==
+* [[Buzz]]
+
+[[Category:Razor Ridge]] [[Category:Pacifica]]

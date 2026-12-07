@@ -1,0 +1,79 @@
+{{Infobox format
+|name=Banana layouts
+|kind=Collectible placement table
+|location=US 0x080D2700-0x080DCFE0 (EU 0x080D38C0, JP 0x080D3D40, prototype 0x080CC2E0)
+|reader=<code>Bananas_InitForRoom</code> (US 0x080AC564)
+|extractor=<code>tools/extract_levels.py</code> (<code>levels/banana_layouts.json</code>)
+}}
+'''Banana layouts''' list where the single [[Banana]]s of each room lie in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. Unlike the other objects, single bananas are not actors in the placement lists: each room has a layout in the ROM table <code>gBananaLayouts</code>, chosen by code, and the bananas are drawn by one callback sprite and collected by distance to the player. In star bonus rooms the same layouts hold the stars.
+
+== Selection ==
+<code>Bananas_InitForRoom</code> is a 233-case jump table indexed by room - 1; each case loads a pointer to one layout. In US, 145 rooms have a case that loads a layout, and 86 of them point to a layout with bananas. Only one layout is shared, by rooms 187 (Funky hut) and 199 (Cranky Interior). A default-case tail at US <code>0x080AD224</code> sits inside the jump table.
+
+== Format ==
+A layout is aligned to 16 bytes:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u16 || number of cells
+|-
+| <code>+2</code> || u16 || banana total
+|-
+| <code>+4</code> || ptr[cells] || cells
+|}
+A cell is a box followed by its bananas:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || s16 || x0
+|-
+| <code>+2</code> || s16 || x1
+|-
+| <code>+4</code> || s16 || y0
+|-
+| <code>+6</code> || s16 || y1
+|-
+| <code>+8</code> || s16 || n, the number of bananas
+|-
+| <code>+0xA</code> || n x 4 bytes || <code>{u8 dx, u8 dy, u16 index &lt;&lt; 1 &#124; flag}</code>
+|}
+A banana sits at (x0 + dx, y0 + dy). The index numbers the bananas through the whole layout (it starts at 0 in the first cell); 83 bananas in each version have the flag bit set, whose meaning is not known. The layouts at <code>0x080D2700</code> and <code>0x080DCF90</code>-<code>0x080DCFDF</code> are empty. The largest US layout holds 178 bananas in up to 48 cells.
+
+== Counts ==
+{| class="wikitable"
+! !! US !! EU !! JP !! Prototype
+|-
+| Layouts || 144 || 144 || 144 || 144
+|-
+| Banana total || 5532 || 5530 || 5530 || 5523
+|}
+In exactly one layout per version the header total is one more than the bananas listed: room 80 (BR2 Rocket Barrel Ride) says 61 but lists 60.
+
+For the 30 star bonus rooms (bonus type 1), the room's target count in the [[Level table]] equals its layout's banana count. <code>Banana_GetAnim</code> (US <code>0x080AD270</code>) draws the layout with animation bank <code>0x6E</code> (stars) in those rooms and <code>0x1A</code> otherwise.
+
+== Version differences ==
+Compared layout by layout and cell by cell (US first):
+* '''EU and JP''': Demolition Drain-Pipe (same count, different positions) and Surf's Up (107 to 105 bananas).
+* '''Prototype''': Creepy Caverns BR1 (US 50, prototype 51), Rocket Rush (US 129, prototype 119, with fewer cells), Stampede Sprint (one more cell in the prototype), Koindozer Klamber BR1 (US 30, prototype 31), Murky Mill (same count, different positions), Bobbing Barrel Brawl (US 72, prototype 73) and Ripsaw Rage (US 155, prototype 153).
+The room names come from case index + 1 = level-table index [tentative].
+
+== Collecting ==
+The banana count is kept at <code>gGameState+0x6E</code>; at 100 an extra life is queued with <code>ExtraLife_Queue(60, 1)</code>. In star bonus rooms <code>Banana_Collect</code> (US <code>0x080AD9AC</code>) counts the remaining target at <code>gGameState+0x70</code> down. Collected bananas fly to the counter at (20, 20) in 30 frames, using <code>gFlyingBananas</code> (<code>0x03000FEC</code>, 25 entries of 0x18 bytes).
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>Bananas_InitForRoom</code> || <code>0x080AC564</code> || <code>0x080AD71C</code> || <code>0x080ADB9C</code> || <code>0x080A61B4</code>
+|-
+| <code>Banana_GetAnim</code> || <code>0x080AD270</code> || <code>0x080AE428</code> || <code>0x080AE8A8</code> || <code>0x080A6EBC</code>
+|-
+| <code>Banana_Collect</code> || <code>0x080AD9AC</code> || <code>0x080AEB64</code> || <code>0x080AEFE4</code> || <code>0x080A75E8</code>
+|-
+| <code>ExtraLife_Queue</code> || <code>0x080AB308</code> || <code>0x080AC4C0</code> || <code>0x080AC914</code> || <code>0x080A4F80</code>
+|}
+
+== Tools ==
+<code>tools/extract_levels.py</code> reads <code>Bananas_InitForRoom</code>'s jump table and writes every layout with absolute banana positions to <code>levels/banana_layouts.json</code>, and adds each room's bananas to its room JSON. See [[Asset extraction]] and [[Room object lists]].
+
+[[Category:Data formats]]

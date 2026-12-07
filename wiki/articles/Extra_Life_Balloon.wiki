@@ -1,0 +1,44 @@
+{{Infobox item
+|name=Extra Life Balloon
+|image=Extra_Life_Balloon.gif
+|type=Collectable
+|effect=Red: 1 life; green: 2 lives; blue: 3 lives
+|total=36 placed (US): 23 red, 11 green, 2 blue
+|class=4-9
+}}
+'''Extra Life Balloons''' are balloons with a Kong face that give extra lives: one for a red balloon, two for a green one and three for a blue one.
+[[File:Extra_Life_Balloon_green.gif|thumb|Green balloon (palette 32)]]
+[[File:Extra_Life_Balloon_blue.gif|thumb|Blue balloon (palette 31)]]
+
+== How it works ==
+There are three Init routines, one per colour. Each sets the balloon's palette, and the palette later decides how many lives it gives:
+{| class="wikitable"
+! Colour !! Rising class !! Floating class !! Palette !! Lives !! Sound
+|-
+| Red || 4 || 7 || 30 (0x1E) || 1 || 0x68
+|-
+| Green || 5 || 8 || 32 (0x20) || 2 || 0x69
+|-
+| Blue || 6 || 9 || 31 (0x1F) || 3 || 0x6A
+|}
+Classes 4-6 float upwards (<code>ExtraLifeBalloon_StateFloat</code>), while 7-9 stay in place; item drops always use 7-9. When touched (message 1), the balloon flies in screen space to the lives counter in 30 frames and queues its lives (<code>ExtraLifeBalloon_StateCollected</code>, <code>ExtraLife_Queue</code>). The lives count is capped at 99 (<code>Lives_Add1</code>).
+
+== Totals ==
+Placed in the US rooms:
+* Red: 23 (3 rising ones in [[Springin' Spiders]], [[Krevice Kreepers]] and [[Tearaway Toboggan]], and 20 floating ones).
+* Green: 11 (one of them in a [[Ripsaw Rage]] bonus room).
+* Blue: 2, in [[Lakeside Limbo]] and [[Blazing Bazukas]].
+More balloons come as prizes from [[No Animal Sign|No Animal Signs]]: red in [[Creepy Caverns]] and [[Poisonous Pipeline]], green in [[Barrel Drop Bounce]], blue in [[Squeals on Wheels]] and [[Rocket Barrel Ride]]. [[Booty Bird|Booty Birds]] can also carry balloons, and [[Swanky's Dash]] gives a red one as a prize.
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the balloon palette numbers are one lower.
+
+== Technical details ==
+* <code>ExtraLifeBalloonRed_Init</code> <code>0x0801AAE0</code>, <code>ExtraLifeBalloonGreen_Init</code> <code>0x0801AB70</code>, <code>ExtraLifeBalloonBlue_Init</code> <code>0x0801AC00</code>, <code>ExtraLifeBalloon_HandleMessage</code> <code>0x0801ACBC</code>, <code>ExtraLifeBalloon_StateCollected</code> <code>0x0801AD18</code>.
+* <code>ExtraLife_Queue</code> <code>0x080AB308</code> (six queue slots), <code>Lives_Add1</code> <code>0x080AB38C</code>.
+* A rising red balloon (class 4) marks its placement as done when it is created.
+* A new save file starts with 5 lives (see [[Save data format]]).
+
+== See also ==
+* [[Banana]]
+* [[Palette format]]

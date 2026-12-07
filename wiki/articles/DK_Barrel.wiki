@@ -1,0 +1,39 @@
+{{Infobox item
+|name=DK Barrel
+|image=DK_Barrel.gif
+|type=Barrel holding the partner Kong
+|effect=Breaking it brings back the partner Kong who was lost
+|total=149 (US): 21 carryable, 128 fixed
+|class=18 (carryable), 19 (fixed); 322 (Bleak's House)
+}}
+A '''DK Barrel''' is a barrel marked "DK". If one of the two Kongs has been lost, breaking a DK Barrel brings the partner back. There are at least two in most levels: one near the start and one after the [[Star Barrel]].
+
+== How it works ==
+* '''Class 18''' can be carried and thrown like an ordinary [[Barrel]] (<code>DkBarrel_StateHeld</code>, <code>DkBarrel_StartThrow</code>). It breaks when thrown into something or hit while carried.
+* '''Class 19''' stays where it is placed (collision group 50) and breaks when a Kong touches or attacks it (<code>DkBarrelFixed_CheckBreak</code>).
+* Breaking either one calls <code>DkBarrel_ReleasePartner</code>, which restores the partner Kong at the barrel's position (<code>Player_RestorePartner</code>) and plays the break effect. A barrel breaks for this only when it can help: not while the Kong is dying or being hurt, and only if the partner is missing (<code>DkBarrel_CanRestorePartner</code>).
+* While the partner is missing, the first DK Barrel on screen calls out with sounds 0x70/0x71 on a timer (<code>DkBarrel_UpdateCallSfx</code>), so the player can hear where the partner is.
+* In some rooms a fixed DK Barrel removes itself when both Kongs are present.
+* The boss room of [[Bleak's House]] has its own two-part DK Barrel (class 322, <code>BleakDkBarrel_Init</code>), which breaks when a Kong touches it.
+
+== Totals ==
+In the US version, 21 carryable DK Barrels (class 18) and 128 fixed ones (class 19), spread across the normal levels and several boss rooms. [[Booty Bird|Booty Birds]] can also drop one (type 12).
+
+== Cheats ==
+The TUFFER cheat removes the DK Barrels and Star Barrels from a new game. See [[Cheat codes]].
+
+== Unused content ==
+<code>DkBarrel_UnusedReturn0</code> is an unreferenced stub that only returns 0.
+
+== Technical details ==
+* <code>DkBarrel_Init</code> <code>0x08020148</code>, <code>DkBarrel_Update</code> <code>0x08020280</code>, <code>DkBarrel_CheckHits</code> <code>0x0802050C</code>, <code>DkBarrel_Break</code> <code>0x080207B0</code>, <code>DkBarrel_ReleasePartner</code> <code>0x08020B0C</code>, <code>DkBarrel_Spawn</code> <code>0x08021098</code>.
+* <code>DkBarrelFixed_Init</code> <code>0x08020B48</code>, <code>DkBarrelFixed_CheckBreak</code> <code>0x08020CB8</code>.
+* <code>DkBarrel_UpdateCallSfx</code> <code>0x080203E4</code>, <code>DkBarrel_CanRestorePartner</code> <code>0x08020DA0</code>.
+* <code>BleakDkBarrel_Init</code> <code>0x080742BC</code>.
+
+== See also ==
+* [[Dixie Kong]]
+* [[Kiddy Kong]]
+* [[Star Barrel]]
+
+[[Category:Barrels]]

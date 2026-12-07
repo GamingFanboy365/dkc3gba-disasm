@@ -57,7 +57,7 @@ The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barre
 * Actor list (type 6, entry 2): 71 placements.
 * Banana layout at <code>0x080D28F0</code>: 22 cells, 99 bananas (see [[Banana layouts]]).
 * World map: node 3 of area 0 (map room 154).
-* Functions: <code>Knocka_Init</code> <code>0x0806829C</code>, <code>KocoGreen132_Init</code> <code>0x0806A1C0</code>, <code>EnguardeBarrel_Init</code> <code>0x08017D38</code> (class 45, the animal barrel), <code>BreakablePlank_Init</code> <code>0x08056088</code>.
+* Functions: <code>Knocka_Init</code> <code>0x0806829C</code>, <code>KocoRed132_Init</code> <code>0x0806A1C0</code>, <code>EnguardeBarrel_Init</code> <code>0x08017D38</code> (class 45, the animal barrel), <code>BreakablePlank_Init</code> <code>0x08056088</code>.
 
 == See also ==
 * [[Lake Orangatanga]]

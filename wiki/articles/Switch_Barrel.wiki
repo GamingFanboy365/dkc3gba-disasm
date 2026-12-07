@@ -1,0 +1,32 @@
+{{Infobox item
+|name=Switch Barrel
+|image=Switch_Barrel.gif
+|type=Barrel that changes type when touched
+|effect=Switches a whole group of barrels, which also changes what Bazukas fire
+|total=12 (US)
+|class=103
+}}
+A '''Switch Barrel''' changes its look and type when a Kong touches it, and every Switch Barrel of the same group changes with it. In [[Blazing Bazukas]] and [[Criss Kross Cliffs]] the group also decides what the [[Bazuka|Bazukas]] fire. Switch Barrels appear only in [[Blazing Bazukas]], [[Koindozer Klamber]] and [[Criss Kross Cliffs]].
+
+== How it works ==
+Placement fields:
+* +0xA: the group;
+* +0xC: the look in the normal state, +0xE: the look in the switched state (0 = barrel, bank 0x28; 1 = TNT barrel, bank 0x2E; 2 = steel barrel, bank 0x27);
+* +0x10: how long it stays switched (× 60/256 frames; 0 = for good).
+A new touch (message 1) plays sound 0xC and flips the whole group (<code>SwitchBarrel_HandleMessage</code>, <code>SwitchBarrel_SetGroupNormal</code>, <code>SwitchBarrel_SetGroupSwitched</code>). When the timer runs out the group goes back to normal.
+
+<code>SwitchBarrel_GetGroupType</code> returns the type currently shown by a group. The Bazuka code calls it to choose its projectile, so flipping the switch turns the barrels a Bazuka fires into TNT or steel kegs, or back.
+
+== Appearances ==
+12 in the US version: [[Blazing Bazukas]] (2), [[Koindozer Klamber]] (1) and [[Criss Kross Cliffs]] (9).
+
+== Technical details ==
+* <code>SwitchBarrel_Init</code> <code>0x08073568</code>, <code>SwitchBarrel_HandleMessage</code> <code>0x08073654</code>, <code>SwitchBarrel_UpdateLook</code> <code>0x080736C0</code>, <code>SwitchBarrel_StateSwitched</code> <code>0x08073748</code>, <code>SwitchBarrel_GetGroupType</code> <code>0x08073514</code>.
+* The class uses the barrel bank 40 by default. Bank 54 is named after the switch barrel in the sprite index, but no class uses it as its default bank.
+
+== See also ==
+* [[Bazuka]]
+* [[TNT Barrel]]
+* [[Steel Barrel]]
+
+[[Category:Barrels]]

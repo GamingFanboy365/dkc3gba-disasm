@@ -17,7 +17,7 @@
 == The fight ==
 The room has three placements: the entry marker, a DK Barrel and KAOS (class 249). The object list has four terrain polygons and one camera zone; there are no bananas.
 
-KAOS runs a script of 12-byte steps, each naming a state routine and two arguments (<code>Kaos_GotoStep</code> <code>0x0802A9B4</code>). This room uses the table at <code>0x080E0274</code>; Kastle Kaos uses another one at <code>0x080E07FC</code>. KAOS first uses flames, then spinning blades that serve as platforms up to its head; it punches with a boxing glove on a spring (class 254) and lobs green missiles (class 256). Its head (class 251) comes off and bombards the floor with fire bursts (class 255); during that attack the room effect uses the window registers (<code>RoomFxKaos_Init</code> <code>0x0807FCD0</code>). White puffs (class 253) act as short-lived platforms.
+KAOS runs a script of 12-byte steps, each naming a state routine and two arguments (<code>Kaos_GotoStep</code> <code>0x0802A9B4</code>). This room uses the table at <code>0x080E0274</code>; Kastle Kaos uses another one at <code>0x080E07FC</code>. KAOS first uses flames, then spinning blades that serve as platforms up to its head; it punches with a boxing glove on a spring (class 254) and lobs green missiles (class 256). The spinning blades are class 253, short-lived platforms. Its head (class 251) comes off and fires a laser downwards. The beam is drawn with the window registers and HDMA (<code>RoomFxKaos_Init</code> <code>0x0807FCD0</code>), and a fire burst (class 255) marks where it hits.
 
 KAOS speaks twice, in text 395 ("You must be... DESTROYED!!!") and text 396, after its defeat ("DOES NOT COMPUTE... Next time we meet... KAOS will win!!!").
 

@@ -1,0 +1,52 @@
+{{Infobox item
+|name=No Animal Sign
+|image=No_Animal_Sign.gif
+|type=Sign (end of an animal section)
+|effect=Ends an animal section and gives a prize
+|total=34 placed (US)
+|class=43 (prize 44)
+}}
+A '''No Animal Sign''' shows a crossed-out animal friend and marks the end of a section where the Kongs ride or turn into that animal. When the sign is triggered it throws out a prize.
+
+== How it works ==
+The sign (class 43) reads two placement fields:
+* +8: which animal it is for (<code>NoAnimalSign_GetAnimalClass</code>): 0 [[Ellie]], 1 [[Enguarde]], 2 and 3 [[Squawks]] (two variants), 4 [[Squitter]], 5 [[Parry]].
+* +0xA: the prize type. <code>NoAnimalSign_SpawnPrize</code> creates a prize object (class 44) that is thrown out to the side; when its arc ends, <code>NoAnimalSignPrize_SpawnItem</code> replaces it with the real item.
+{| class="wikitable"
+! Type !! Prize !! Type !! Prize
+|-
+| 0 || red [[Extra Life Balloon]] || 6 || letter G
+|-
+| 1 || green balloon || 7 || [[TNT Barrel]]
+|-
+| 2 || [[Banana Bunch]] || 8 || [[Bear Coin]]
+|-
+| 3 || letter K || 9 || [[Steel Barrel]]
+|-
+| 4 || letter O || 10 || [[Bonus Barrel]]
+|-
+| 5 || letter N || 11 || blue balloon
+|}
+If the prize is a [[KONG letters|KONG letter]] that is already held, a Banana Bunch is given instead.
+
+== Prizes in the US data ==
+* Bear Coin (11): [[Lakeside Limbo]], [[Murky Mill]], [[Springin' Spiders]], [[Fire-Ball Frenzy]], [[Blazing Bazukas]], [[Low-G Labyrinth]], [[Dingy Drain-Pipe]], [[Stormy Seas]], [[Buzzer Barrage]], [[Tyrant Twin Tussle]], [[Swoopy Salvo]]
+* Banana Bunch (9): [[Tidal Trouble]], [[Bobbing Barrel Brawl]], [[Blazing Bazukas]], [[Floodlit Fish]], [[Pot Hole Panic]], [[Stampede Sprint]] (plus two in its bonus rooms), and a [[Swoopy Salvo]] bonus room
+* Steel Barrel (5): [[Tracker Barrel Trek]], [[Low-G Labyrinth]], [[Krack Shot Kroc]], [[Stampede Sprint]], [[Swoopy Salvo]]
+* Blue balloon: [[Squeals on Wheels]], [[Rocket Barrel Ride]]; green balloon: [[Barrel Drop Bounce]]; red balloon: [[Creepy Caverns]], [[Poisonous Pipeline]]
+* Bonus Barrel: [[Ropey Rumpus]], [[Stampede Sprint]]
+* KONG letters: K in [[Stampede Sprint]], G in [[Bazza's Blockade]]
+No sign gives a TNT Barrel.
+
+The [[Nibbla]] section of [[Fish Food Frenzy]] ends with a separate "No Nibbla" sign (class 184), and [[Krack Shot Kroc]] has a "No Kroc" sign (class 176).
+
+== Version differences ==
+The retail placements of the sign use collision box shape 16, which the [[Prototype (2005-05-06)|prototype (2005-05-06)]] placements do not.
+
+== Technical details ==
+* <code>NoAnimalSign_Init</code> <code>0x08017F4C</code>, <code>NoAnimalSign_Update</code> <code>0x08017FE4</code>, <code>NoAnimalSign_SpawnPrize</code> <code>0x08018104</code>, <code>NoAnimalSign_GetAnimalClass</code> <code>0x08018508</code>.
+* <code>NoAnimalSignPrize_Init</code> <code>0x080182A8</code>, <code>NoAnimalSignPrize_SpawnItem</code> <code>0x080183FC</code>.
+
+== See also ==
+* [[Animal Barrel]]
+* [[Room object lists]]

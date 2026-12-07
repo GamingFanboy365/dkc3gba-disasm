@@ -1,0 +1,26 @@
+{{Infobox item
+|name=Fuel Barrel
+|image=Fuel_Barrel.gif
+|type=Collectable fuel drum
+|effect=Refills part of the rocket's fuel in Rocket Rush
+|total=8 (US)
+|class=343 (fuel); 345 (barrel with a flame at the start)
+}}
+'''Fuel Barrels''' are the fuel drums of [[Rocket Rush]], the last level of [[Krematoa]]. The Kongs fly the level in a barrel rocket whose fuel runs down, faster when it scrapes the walls, and flying through a fuel drum refills part of the tank.
+
+== How it works ==
+* Class 343 (<code>FuelBarrel_Init</code>): when the rocket touches it (message 1, <code>FuelBarrel_CheckTouched</code>) it plays sound 0x99 and is removed, and the rocket's fuel goes up by a quarter of the tank.
+* Class 345 (<code>RocketBoostBarrel_Init</code>) is a barrel with a flame (banks 0x28 and 0x2A) at the bottom of Rocket Rush, with collision group 0x7F. When the rocket touches it, the barrel is removed and the rocket enters a special state. It matches the reported Ignition Barrel that launches the rocket, but the code does not confirm the name.
+
+== Appearances ==
+[[Rocket Rush]]: 8 fuel barrels and 1 class-345 barrel.
+
+== Technical details ==
+* <code>FuelBarrel_Init</code> <code>0x08071F28</code>, <code>FuelBarrel_CheckTouched</code> <code>0x08071F70</code>; sprite bank 41.
+* <code>RocketBoostBarrel_Init</code> <code>0x08071E80</code>, <code>RocketBoostBarrel_CheckTouched</code> <code>0x08071F08</code>; sprite bank 42 holds its flame.
+
+== See also ==
+* [[Rocket Rush]]
+* [[Booster Barrel]]
+
+[[Category:Barrels]] [[Category:Krematoa]]

@@ -1,0 +1,34 @@
+{{Infobox enemy
+|name=Gleamin' Bream
+|image=Gleamin_Bream.gif
+|type=Glowing fish (underwater)
+|defeat=Cannot be defeated; hitting it lights up the dark water for a while
+|levels=[[Floodlit Fish]]
+|class=144 (stationary), 145 (patrolling)
+|bank=141
+}}
+'''Gleamin' Bream''' is a fish that carries a light. It lives only in [[Floodlit Fish]] in [[Razor Ridge]], where the water is dark. When [[Enguarde]] charges into a bream, the room becomes bright for a time, so the Kongs can see the hazards around them.
+
+== Behaviour ==
+* Class 144 stays in place and turns to face the player (<code>GleaminBream_StateIdle</code>).
+* Class 145 swims back and forth (<code>GleaminBream_StatePatrol</code>).
+When hit (<code>GleaminBream_HandleMessage</code>), the bream calls the Floodlit Fish room effect to brighten the room. The light time comes from the placement (placement x field, stored at +0xDC, times 60 frames). The bream is knocked away at speed ±0x200 (<code>GleaminBream_StateHit</code>) and then swims back to its starting point (<code>GleaminBream_StateReturnHome</code>). It has no defeated state.
+
+== Appearances ==
+10 placements, all in [[Floodlit Fish]]: 7 of class 144 and 3 of class 145.
+
+== Colour variants ==
+The bream has no bank of its own: it uses the [[Bounty Bass]]'s sprite bank 141 with the alternate palette 194, set by <code>GleaminBream_InitCommon</code>. The Bounty Bass uses the bank's default palette 193.
+
+== Version differences ==
+* In US, a patrolling bream (class 145) that has been hit comes back as a stationary one (it returns to <code>GleaminBream_StateIdle</code>). In EU and JP it goes back to patrolling. {{Version note|EU|Class 145 resumes patrolling after a hit (same in JP).}}
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] (classes 139/140) the room is never darkened and hitting a bream does not call the brighten routine, which fits the report that the breams are always lit in that build.
+
+== Technical details ==
+* <code>GleaminBream_Init</code> <code>0x080653B0</code>, <code>GleaminBream2_Init</code> <code>0x080653E4</code>, <code>GleaminBream_InitCommon</code> <code>0x08065360</code>, <code>GleaminBream_HandleMessage</code> <code>0x08065448</code>, <code>GleaminBream_StateReturnHome</code> <code>0x08065708</code>.
+
+== See also ==
+* [[Bounty Bass]]
+* [[Floodlit Fish]]
+
+[[Category:Razor Ridge]]

@@ -1,0 +1,36 @@
+{{Infobox item
+|name=Banana
+|image=Banana.gif
+|type=Collectable
+|effect=100 bananas give an extra life
+|total=5532 in the room banana layouts plus 266 banana actors (US)
+|class=31, 346, 348 (actors); 121, 122 (green bananas)
+}}
+'''Bananas''' are the most common collectable. Every 100 bananas collected give the Kongs an extra life. Most bananas are not actors: they are stored in each room's banana layout and drawn by the level engine, which is much cheaper than giving each one its own actor.
+
+== Collecting ==
+<code>Banana_Collect</code> adds one to the banana count (<code>gGameState</code>+0x6E). When the count reaches 100 it queues one extra life with <code>ExtraLife_Queue(60, 1)</code>, so the life is given 60 frames later. In star bonus rooms the same routine counts down the room's target instead (+0x70), and <code>Banana_GetAnim</code> draws the layout entries as stars rather than bananas.
+
+== Totals ==
+From the US room data:
+* Banana layouts: 5532 entries in all, of which 4266 are in levels and 1261 in bonus rooms (the rest are in other rooms). 1192 of the bonus-room entries are the stars of the 30 star bonus rooms. One layout header in [[Rocket Barrel Ride]] gives a count of 61 but lists 60 entries.
+* Banana actors (classes 346 and 348): 266 placements. Class 346 is placed only in [[Rocket Barrel Ride]] (110), [[Tracker Barrel Trek]] (81) and [[Barrel Drop Bounce]] (69). Class 348 appears only in [[Squeals on Wheels]] (6).
+* Bananas also come from [[Banana Bunch|Banana Bunches]] (10 each), from the [[Booty Bird]] and [[Bounty Bass]] drops, and from prizes in [[Swanky's Dash]].
+See [[Banana layouts]] for the data format.
+
+== Green bananas ==
+In the green-banana [[Bonus Room|bonus rooms]] the Kongs must collect a set number of green bananas that appear and vanish. These are classes 121 and 122 (<code>GreenBanana_Init</code>): the normal banana art (bank 26) with palette 47, a lifetime of 180 frames, and blinking in the last 60 frames. Collecting one plays sound 0x22 and counts towards the room's goal (<code>HudGreenBanana_Collect</code>). There are 173 green-banana placements in the US data (154 of class 121, 19 of class 122, the latter all in a [[Ripsaw Rage]] bonus room).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] there is a single green banana class, and it spawns only at placements of a separate marker class (0x75).
+
+== Technical details ==
+* <code>Banana_Init</code> <code>0x080331F0</code> (classes 31, 346, 348), <code>Banana_CheckCollected</code> <code>0x08033290</code> (message 1: sound 0x22, a flying banana to the HUD).
+* <code>Banana_Collect</code> <code>0x080AD9AC</code>, <code>Banana_GetAnim</code> <code>0x080AD270</code>.
+* <code>GreenBanana_Init</code> <code>0x0806575C</code>, <code>GreenBanana_HandleMessage</code> <code>0x08065810</code>.
+* Class 31 is defined but has no placements in the US rooms.
+
+== See also ==
+* [[Banana Bunch]]
+* [[Banana layouts]]
+* [[Extra Life Balloon]]

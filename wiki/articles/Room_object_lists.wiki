@@ -1,0 +1,140 @@
+{{Infobox format
+|name=Room object lists
+|kind=Collision geometry and zones (archive type 5)
+|location=Resource archive type 5 (US 189 lists), chosen by level record +0x0A
+|reader=<code>Room_LoadObjectList</code> (US 0x08002EF4), <code>ObjectList_Build</code> (US 0x0808433C)
+|extractor=<code>tools/extract_levels.py</code> (kind <code>levels</code>)
+}}
+A '''room object list''' holds the invisible geometry of a room in ''[[Donkey Kong Country 3 (Game Boy Advance)]]'': the terrain polygons the Kongs walk on, the zones that mark ropes, pits and camera limits, the polygons that keep the camera in bounds, and the walls and surfaces of the world maps. Each list is type 5 of the [[Resource archive]], chosen by the room's [[Level table]] record at <code>+0x0A</code> (<code>0xFFFF</code> = none). Objects with behaviour are placed separately (see [[Actor system]]).
+
+[[File:Room_objects_Lakeside_Limbo.png|thumb|Lakeside Limbo with its terrain, zones and camera lines drawn over the background.]]
+== Layout ==
+{| class="wikitable"
+! Part !! Contents
+|-
+| <code>s16 count</code> || number of entries
+|-
+| entries || <code>{u16 type, s16 x, s16 y, s16 point count, ...}</code>; each entry is as long as <code>gObjectTypeSizes[type] +0xC</code>
+|-
+| points || aligned to 4 bytes: the points of every entry, in entry order; each point is <code>gObjectTypeSizes[type] +0xD</code> bytes
+|}
+A point is <code>s8 dx, s8 dy</code> (in 2-pixel steps), for walls followed by <code>s8 dz</code> and a pad byte, and for terrain, type 2, camera lines and walls by <code>s16 nx, ny</code>: the edge's unit normal in 2.14 fixed point, <code>(dy, -dx) / |(dx, dy)| * 0x4000</code> ((0, 0) for a zero-length step). It points to the open side, because the polygons are wound clockwise on screen. Every polygon is closed, and in all 24998 (US), 25406 (EU and JP) and 25620 (prototype) points with a normal, the stored normal equals the computed one.
+
+<code>gObjectTypeSizes</code> (US <code>0x086EF444</code>) has a 16-byte record per type: id, count callback (<code>+4</code>), build callback (<code>+8</code>), entry size (<code>+0xC</code>) and point size (<code>+0xD</code>). <code>gObjectListGroups</code> (US <code>0x086EF3CC</code>) has six 0x14-byte groups with reset, allocate, finalize and free callbacks: 0 empty, 1 terrain, 2 camera lines, 3 zones, 4 type 2, 5 walls.
+
+== Object types ==
+{| class="wikitable"
+! Type !! US entries !! Meaning
+|-
+| 1 || 3148 || '''terrain''' polygon (below)
+|-
+| 2 || 0 || <code>ObjGroup4</code>: built like terrain into its own grid, which nothing reads; no room in any version has one
+|-
+| 3 || 20 || zone: toboggan slide (the sled rides the zone's top edge); Demolition Drain-Pipe and its bonus rooms, Surf's Up and its BR2
+|-
+| 4 || 105 || zone: pit (the Kong falls; also thrown partners and runaway animals)
+|-
+| 5 || 38 || zone: vertical climbing rope (14-pixel-wide strips; the rope x follows a 24-pixel grid offset by the id)
+|-
+| 6 || 0 || zone: rope drop-off [tentative]
+|-
+| 7 || 217 || zone: horizontal hanging rope (16-pixel-high strips)
+|-
+| 8 || 0 || zone: Squitter web platform shrinks
+|-
+| 9 || 0 || zone: unused toboggan
+|-
+| <code>0xA</code> || 1270 || '''camera zone''' (id bits below)
+|-
+| <code>0xB</code> || 0 || free-camera zone
+|-
+| <code>0xC</code>, <code>0xD</code>, <code>0x18</code> || 0 || no reader in any version
+|-
+| <code>0xE</code> || 37 || world-map hop zone (id 1-16 mapped to a node)
+|-
+| <code>0xF</code> || 39 || '''camera polygon''': the camera view cannot enter it
+|-
+| <code>0x10</code> || 121 || wall: world-map shores and river banks, Cobra Track banks (always on)
+|-
+| <code>0x11</code> || 0 || wall type with no data and no code
+|-
+| <code>0x12</code> || 3 || zone: Funky's challenges (id 0 start/safe zone, id 1 mine disposal); Cobra Track 1 and 2
+|-
+| <code>0x13</code> || 10 || zone: water pool in Krack Shot Kroc and its BR2 (the crosshair shot splashes)
+|-
+| <code>0x14</code> / <code>0x15</code> / <code>0x16</code> || 2 / 2 / 3 || walls for the boat, the hovercraft and the Kong on foot (start disabled)
+|-
+| <code>0x17</code> || 37 || zone: world-map sprite layer (the id)
+|-
+| <code>0x19</code> || 6 || zone: world-map trigger; main map and Kaos Kore
+|-
+| <code>0x1A</code> / <code>0x1B</code> || 1 / 1 || walls enabled after the volcano rises / by the cover event
+|}
+
+== Terrain ==
+Terrain flags (entry <code>+8</code>):
+* The low byte is an '''edge mask''': only edges whose direction class is in the mask are built. <code>0xFF</code> is a solid block, <code>0xA9</code> has tops and sides only (passable from below), <code>0x56</code> undersides only.
+* <code>0x400</code> marks a '''hazard surface''': the tops of the molten-metal vats in Murky Mill, Fire-Ball Frenzy, Blazing Bazukas (and its BR1) and Krack Shot Kroc. Touching it gives the Kong a smoke puff and a hit; a thrown partner is lost.
+* <code>0x2000</code> is the '''back plane''', set only on floors of Rocket Barrel Ride, Tracker Barrel Trek and Barrel Drop Bounce; actors pick their plane from it.
+* <code>0x800</code> is never set on terrain. The values in the data are <code>0x56</code>, <code>0xA9</code>, <code>0xFF</code>, <code>0x4FF</code> and <code>0x20A9</code>.
+Edge direction classes come from <code>ArcTan2(dx, dy)</code> (<code>Segment_FlagsFromAngle</code>):
+{| class="wikitable"
+! Bit !! Direction of travel !! Face
+|-
+| <code>0x01</code> || -44 to 45 degrees || top
+|-
+| <code>0x80</code> || 45 to 56 degrees, either way || steep top
+|-
+| <code>0x20</code> || 56 to 91 || right side
+|-
+| <code>0x10</code> || 91 to 124 || right overhang
+|-
+| <code>0x40</code> || 124 to 135 and 226 to 238 || steep underside
+|-
+| <code>0x02</code> || 135 to 226 || underside
+|-
+| <code>0x04</code> || 238 to 270 || left overhang
+|-
+| <code>0x08</code> || 270 to 305 || left side
+|}
+Floor class <code>0xA9</code> = normals pointing up or sideways; ceiling class <code>0x56</code> = normals pointing down. <code>Terrain_Sweep</code> (US <code>0x08003278</code>) tests movers against these segments and pushes them out by depth + 16.
+
+== Zones and camera ==
+Zone entries carry bounds <code>x0, y0, x1, y1</code> and an id at <code>+0x10</code>. For camera zones the id bits are: <code>1</code> top, <code>2</code> bottom, <code>4</code> left, <code>8</code> right edge of the zone clamps the camera; <code>0x10</code>-<code>0x80</code> keep the player inside the screen (y &ge; camera + 16, y &le; camera + 160, x &ge; camera + 8, x &le; camera + 232). Camera polygons are used only when the player is in no camera zone.
+
+== Walls and map surfaces ==
+<code>WallList_Build</code> makes 0x38-byte records with heights in 8.8 (z grows upwards) and an optional sloped top, but '''every height and every point dz is 0 in every version''', so all surfaces are flat. Wall flags: low byte edge mask (always <code>0xFF</code>), <code>0x1000</code> edges block movers, <code>0x200</code> disabled, <code>0x100</code> surface (set for every type but <code>0x10</code>).
+
+== Versions ==
+* EU and JP: 3184 terrain entries, 1272 camera zones and 125 type-<code>0x10</code> walls; everything else as US. In EU and JP, <code>MapSurface_Sweep</code> skips edges flagged <code>0x800</code> unless the mover has <code>0x800</code>; four islands in Cobra Track 1 carry <code>0x18FF</code>, so they block only Funky's hovercraft. US and the prototype have <code>0x10FF</code> there and no such test.
+* Prototype: 3309 terrain entries, 220 type-7 ropes, 1261 camera zones, 36 hop zones, 36 type-<code>0x17</code> zones, 5 type-<code>0x19</code> zones and 125 walls.
+* The lists of 44 rooms differ between US and EU (see [[Regional differences]]).
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>Room_LoadObjectList</code> || <code>0x08002EF4</code> || <code>0x0800307C</code> || <code>0x080030FC</code> || <code>0x08002EC4</code>
+|-
+| <code>ObjectList_Build</code> || <code>0x0808433C</code> || <code>0x08084F4C</code> || <code>0x080853F0</code> || <code>0x08081A44</code>
+|-
+| <code>TerrainList_Build</code> || <code>0x080840B4</code> || <code>0x08084CC4</code> || <code>0x08085168</code> || <code>0x080817BC</code>
+|-
+| <code>ZoneList_Build</code> || <code>0x08084780</code> || <code>0x08085390</code> || <code>0x08085834</code> || <code>0x08081E88</code>
+|-
+| <code>CameraLines_Build</code> || <code>0x080835B8</code> || <code>0x080841C8</code> || <code>0x0808466C</code> || <code>0x08080CC0</code>
+|-
+| <code>WallList_Build</code> || <code>0x08083874</code> || <code>0x08084484</code> || <code>0x08084928</code> || <code>0x08080F7C</code>
+|-
+| <code>Terrain_Sweep</code> || <code>0x08003278</code> || <code>0x08003400</code> || <code>0x08003480</code> || <code>0x08003248</code>
+|-
+| <code>Camera_ApplyZones</code> || <code>0x08000B80</code> || <code>0x08000B80</code> || <code>0x08000B80</code> || <code>0x08000C60</code>
+|-
+| <code>MapSurface_Sweep</code> || <code>0x08004444</code> || <code>0x080045CC</code> || <code>0x0800464C</code> || <code>0x08004414</code>
+|}
+<code>gObjectTypeSizes</code>: EU <code>0x0870D084</code>, JP <code>0x086F57F8</code>, prototype <code>0x0872BC24</code>.
+
+== Tools ==
+<code>tools/extract_levels.py</code> (kind <code>levels</code>) parses every list in all four versions, checks the closure and normals, and writes them as JSON with named types and flags. When the backgrounds have been extracted first, it also draws terrain, walls, zones, camera lines and [[Map data]] over each room's composite image (<code>levels/overlays/</code>). See [[Asset extraction]].
+
+[[Category:Data formats]]

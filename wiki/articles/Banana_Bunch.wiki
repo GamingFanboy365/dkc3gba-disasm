@@ -1,0 +1,29 @@
+{{Infobox item
+|name=Banana Bunch
+|image=Banana_Bunch.gif
+|type=Collectable
+|effect=10 bananas
+|total=70 placed (US)
+|class=49, 347 (placed); 29 (dropped); 30 (pay-out)
+}}
+'''Banana Bunches''' are worth 10 [[Banana|bananas]] each.
+
+== How it works ==
+* Placed bunches are classes 49 and 347 (<code>BananaBunch49_Init</code>). Class 49 is never drawn as a sprite: the bunch is part of the room's art, and the actor only provides the collision box (group 42).
+* A bunch dropped by a [[Booty Bird]], a [[Bounty Bass]] or a [[No Animal Sign]] is class 29, which has its own sprite.
+* When any of them is touched (message 1, <code>BananaBunch_CheckCollected</code>), it is replaced by class 30 (<code>BananaBunchCollected_Spawn</code>). Class 30 hands out the bananas one at a time, one every 10 frames, so the counter visibly ticks up.
+
+== Totals ==
+70 placed bunches in the US version: 67 of class 49 across the normal levels, and 3 of class 347 in [[Rocket Barrel Ride]] (2) and [[Tracker Barrel Trek]] (1). [[Dingy Drain-Pipe]] has the most, with 8.
+
+== Unused content ==
+<code>BananaBunch29_SpawnWithVelocity</code> spawns a class-29 bunch with a starting velocity, but nothing calls it.
+
+== Technical details ==
+* <code>BananaBunch49_Init</code> <code>0x08033068</code>, <code>BananaBunch29_Init</code> <code>0x08032F38</code>, <code>BananaBunch_CheckCollected</code> <code>0x08032EF8</code>, <code>BananaBunchCollected_Spawn</code> <code>0x080ADA58</code>, <code>BananaBunchCollected_Init</code> <code>0x080330F4</code>.
+
+== See also ==
+* [[Banana]]
+* [[Banana layouts]]
+
+[[Category:Unused content]]

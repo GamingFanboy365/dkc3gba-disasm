@@ -1,0 +1,144 @@
+{{Infobox format
+|name=Swanky's Dash data
+|kind=Course table, object lists, floor textures and projection table
+|location=Course table US 0x086F10C0, object lists US 0x086F1100-0x086F2D97; graphics in archive type 9
+|reader=<code>SwankyDash_GetTrackObjects</code> (US 0x080968C4), <code>SwankyDash_SpawnTrackObjects</code> (US 0x08096930), <code>SwankyDash_LoadGraphics</code> (US 0x08095E74)
+|extractor=<code>tools/extract_swanky.py</code> (kind <code>swanky</code>), <code>tools/extract_backgrounds.py</code> (<code>swanky_dash/</code>)
+}}
+'''Swanky's Dash data''' is the data behind [[Swanky's Dash]], the pseudo-3D tunnel minigame of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' (game mode 7). Dixie runs down a tunnel collecting stars and dodging spike balls. The courses are a table in ROM; the [[Resource archive]] holds only the floor graphics.
+
+[[File:Swanky_course_World_1.png|thumb|The course of Swanky's World 1 unrolled: angle across, distance upwards, on the floor texture]]
+
+== Course table ==
+<code>gSwankyCourses</code> has 8 records, one per Swanky world room (219-226), indexed by <code>Swanky_GetWorld(room)</code>:
+{| class="wikitable"
+! Offset !! Type !! Meaning !! Read by
+|-
+| <code>+0x00</code> || s32 || time limit in 1/60 s (2700 = 45 seconds in every world) || <code>SwankyDash_GetTimeLimit</code>
+|-
+| <code>+0x04</code> || ptr || object list || <code>SwankyDash_GetTrackObjects</code>
+|}
+{| class="wikitable"
+! Version !! <code>gSwankyCourses</code>
+|-
+| US || <code>0x086F10C0</code>
+|-
+| EU || <code>0x0870ED00</code>
+|-
+| JP || <code>0x086F7474</code>
+|-
+| Prototype (2005-05-06) || <code>0x0872D82C</code>
+|}
+
+== Object lists ==
+The 8 lists lie back to back after the table (US <code>0x086F1100</code>-<code>0x086F2D97</code>). Each is a run of 8-byte records ended by class -1:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0x00</code> || s16 || actor class (-1 ends the list)
+|-
+| <code>+0x02</code> || u16 || a: angle around the tunnel (256 = full turn; only a &amp; 255 is used, so 260 is 4)
+|-
+| <code>+0x04</code> || u16 || b: for spike balls, the distance from the tunnel axis (256 = floor, 0 = axis)
+|-
+| <code>+0x06</code> || u16 || delta: distance from the previous object (the first from the start); 0 puts two objects side by side
+|}
+Classes:
+{| class="wikitable"
+! Class (retail) !! Prototype !! Object !! Use of a, b
+|-
+| 329 || 321 || <code>SwankyStar</code> || a = angle; stars lie on the floor (radius 256)
+|-
+| 330 || 322 || <code>SwankySpikeBall</code> || a = angle, b = radius; every ball in every course has b = 128, halfway between floor and axis
+|-
+| 327 || 319 || <code>SwankyDashPillar</code> || a = angle; used by no course in any version
+|}
+<code>SwankyDash_SpawnTrackObjects</code> keeps the running sum of the deltas and spawns the next record once it is no more than 0x3FF units ahead of Dixie. <code>SwankyDash_CountStars</code> counts the stars of a list, which is the "out of" number of the result. On screen an object sits at angle a minus the tunnel rotation: 0 is the top, 64 the right, 128 the bottom. Dixie always runs at the bottom and starts at angle 128, so running straight collects only the stars at angle 128.
+
+== Courses ==
+There are three distinct courses. Each world has its own copy of its course's list (byte-identical copies); the contents are the same in all four builds apart from the class numbers.
+{| class="wikitable"
+! Course !! US list !! Worlds (rooms) !! Objects !! Stars !! Balls !! Length !! Lowest winning score
+|-
+| A || <code>0x086F1100</code> || 1 Lake Orangatanga (219), 5 K3 (223), 7 Razor Ridge (225) || 104 || 100 || 4 || 9836 || 91
+|-
+| B || <code>0x086F1448</code> || 2 Kremwood Forest (220), 4 Mekanos (222) || 120 || 112 || 8 || 10480 || 102
+|-
+| C || <code>0x086F1810</code> || 3 Cotton-Top Cove (221), 6 Pacifica (224), 8 Kaos Kore (226) || 118 || 108 || 10 || 10512 || 98
+|}
+Stars come in runs of 4, 64 units apart, often stepping 32 angle units per star so that they spiral around the tunnel. The prototype (2005-05-06) swaps the names of rooms 224 and 225 but keeps the lists by room, so there Razor Ridge runs course C and Pacifica course A.
+
+== Rules in numbers ==
+* The mode runs one game frame every 3 video frames (20 Hz). Each game frame removes 3 from the time, so 2700 is 45 real seconds or 900 game frames. The timer blinks below 600.
+* Speed rises by 0x90 per game frame up to 0xC00 (12 distance units per game frame), with friction 0x18. Running is automatic: 900 x 12 = 10800, just over the longest course.
+* Left and Right change the turn rate by 0xC0 (at most 0x600, friction 0x60); one full turn is 0x10000, so the tunnel turns at most 6 angle units per game frame.
+* A star adds 1 to the score about 22 game frames after it is touched (it first flies to the counter). A spike ball resets the score to 0 and makes Dixie stumble, so the score is the stars collected since the last ball.
+* The win test (<code>Swanky_IsPrizeScore</code>) is score x 100 / stars &gt; 89 in 24.8 fixed point, which needs 91 of 100, 102 of 112 or 98 of 108.
+* Playing from Swanky's hut costs 2 Bear Coins. A win returns 2 Bear Coins, 1 life and 10 bananas; a loss gives 12 bananas.
+
+== Graphics: archive type 9 ==
+Archive type 9 holds no course data. Entries 0-7 (prototype 0-6) are 256x256 8bpp floor textures, and the last entry is a 76800-byte projection table (two bytes per screen pixel: a depth and an angle). <code>SwankyDash_LoadGraphics</code> picks the texture and palette from the room:
+{| class="wikitable"
+! Room !! 219 !! 220 !! 221 !! 222 !! 223 !! 224 !! 225 !! 226
+|-
+! Retail texture / palette
+| 3 / 0x1DC || 2 / 0x1DD || 5 / 0x1DF || 4 / 0x1DE || 1 / 0x1DB || 6 / 0x1E0 || 7 / 0x1E1 || 3 / 0x1DC
+|-
+! Prototype texture
+| 3 || 0 || 2 || 4 || 1 || 5 || 6 || 0
+|}
+Retail texture 0 is used by no room; it is byte-identical to the prototype's texture 0, which the prototype uses for rooms 220 and 226. Prototype textures 1-6 differ from every retail texture, and its palettes are 0x1CD-0x1D3. The projection table is the same in all versions. The depth byte of a pixel at distance r from the screen centre (120, 80) is 8192/r; an object at distance D is on texel row D &amp; 255 and an object at angle a on texel column (a + 128) &amp; 255.
+
+== RAM ==
+<code>gSwankyDash</code> (US <code>0x0300121C</code>, EU/JP the same, prototype <code>0x03001304</code>) is 0xDC bytes. Its main fields: <code>+0x18</code> rotation, <code>+0x1C</code> distance (24.8), <code>+0x20</code> next list index, <code>+0x24</code> distance of the last spawned object, <code>+0x28</code> time left, <code>+0x2C</code> score, <code>+0xC0</code> state (1 fade in, 2 GET READY, 3 GO, 4 run, 5 pause, 6 TIME UP, 7 fade out), <code>+0xD0</code>/<code>+0xD4</code> projection table and floor texture. On exit the score goes to <code>gGameState+0x170</code>; per-world records are kept at <code>gGameState+0x19C</code> (global) and <code>+0x1A4</code> (per file); see [[Save data format]].
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>EnterSwankysDash</code> || <code>0x08095BD4</code> || <code>0x08096AFC</code> || <code>0x08096F9C</code> || <code>0x08091524</code>
+|-
+| <code>SwankyDash_Init</code> || <code>0x08095D38</code> || <code>0x08096C60</code> || <code>0x08097100</code> || <code>0x08091688</code>
+|-
+| <code>SwankyDash_LoadGraphics</code> || <code>0x08095E74</code> || <code>0x08096D9C</code> || <code>0x0809723C</code> || <code>0x080917A8</code>
+|-
+| <code>SwankyDash_LoadCommonData</code> || <code>0x08095F98</code> || <code>0x08096EC0</code> || <code>0x08097360</code> || <code>0x080918CC</code>
+|-
+| <code>SwankyDash_GetTrackObjects</code> || <code>0x080968C4</code> || <code>0x080977E0</code> || <code>0x08097C80</code> || <code>0x080921F8</code>
+|-
+| <code>SwankyDash_GetTimeLimit</code> || <code>0x080968DC</code> || <code>0x080977F8</code> || <code>0x08097C98</code> || <code>0x08092210</code>
+|-
+| <code>SwankyDash_CountStars</code> || <code>0x080968F4</code> || <code>0x08097810</code> || <code>0x08097CB0</code> || <code>0x08092228</code>
+|-
+| <code>SwankyDash_SpawnTrackObjects</code> || <code>0x08096930</code> || <code>0x0809784C</code> || <code>0x08097CEC</code> || <code>0x08092264</code>
+|-
+| <code>SwankyDash_Project</code> || <code>0x080969DC</code> || <code>0x080978F8</code> || <code>0x08097D98</code> || <code>0x08092310</code>
+|-
+| <code>SwankyDixie_Update</code> || <code>0x08096BA0</code> || <code>0x08097ABC</code> || <code>0x08097F5C</code> || <code>0x080924D4</code>
+|-
+| <code>Swanky_GetWorld</code> || <code>0x080A9064</code> || <code>0x080AA218</code> || <code>0x080AA66C</code> || <code>0x080A2D80</code>
+|-
+| <code>Swanky_IsPrizeScore</code> || <code>0x080A925C</code> || <code>0x080AA410</code> || <code>0x080AA864</code> || <code>0x080A2F60</code>
+|-
+| <code>HutSwanky_Update</code> || <code>0x080A08B4</code> || <code>0x080A18C4</code> || <code>0x080A1CD4</code> || <code>0x0809AD58</code>
+|-
+| <code>HutSwanky_InitPrizeIcons</code> || <code>0x080A0C8C</code> || <code>0x080A1C9C</code> || <code>0x080A20AC</code> || <code>0x0809B120</code>
+|}
+
+== Versions ==
+* '''EU and JP''' have the same data and logic at other addresses. EU text ids are 2 higher. EU and JP draw the GET READY, GO and TIME UP sprites with font 1 (US font 3); JP converts the result numbers to 16-bit text.
+* '''Regional''': the US Swanky save message uses the "Swanky Kong" hut room as its background; EU and JP use room 231, "Swanky Backdrop", like the other Swanky menu screens (see [[Regional differences]]).
+* '''The prototype (2005-05-06)''':
+** classes 321, 322 and 319 and collision groups 0x74/0x75 (retail 0x7A/0x7B);
+** 7 floor textures with the room map above;
+** courses, time limits and the win rule are the same;
+** contacts are still handled after the time runs out (retail ignores them);
+** the prize for a win is 3 Bear Coins, a life and 10 bananas (a net gain of one coin), and the consolation prize is a Bear Coin and 2 bananas;
+** the hut has 16 greetings instead of 15, and its game-state fields are 8 bytes lower.
+
+== Tools ==
+* <code>tools/extract_swanky.py</code> (kind <code>swanky</code> of [[Asset extraction]]) writes <code>swanky/course_&lt;room&gt;_&lt;name&gt;.json</code> (time limit, texture and every object with its cumulative distance), a PNG of each unrolled course on its floor texture, and <code>index.json</code> with the rules and prizes. It finds everything through the symbol files, so it works on all four builds.
+* <code>tools/extract_backgrounds.py</code> renders the textures, the two halves of the projection table and each world's projected floor into <code>backgrounds/swanky_dash/</code>.
+
+[[Category:Data formats]]
+[[Category:Subsystems]]

@@ -1,0 +1,36 @@
+{{Infobox enemy
+|name=Koin
+|image=Koin.gif
+|type=Kremling holding a DK Coin as a shield
+|defeat=Hit it from behind, usually with a Steel Barrel bounced off a wall
+|levels=All 46 normal levels (one each)
+|class=115
+|bank=133
+}}
+'''Koin''' is a Kremling that guards a [[DK Coin]] and holds it up as a shield. Every normal level has exactly one Koin, and beating it is the only way to get that level's DK Coin.
+
+== Behaviour ==
+A Koin turns to face the player and keeps its coin between itself and the Kongs (<code>Koin_StateGuard</code>, <code>Koin_StateAimShield</code>). When the player gets behind it, it turns round (<code>Koin_StateTurn</code>). <code>Koin_ShieldBlocks</code> checks whether a hit comes from the side the Koin is facing and at the height of the shield; if so it plays sound 0x28 and the hit is blocked.
+
+== Defeating it ==
+In <code>Koin_HandleMessage</code>, code 3 is a hit on the shield (<code>Koin_StateShieldHit</code>: sound 0xA1, recoil, then back to guarding), and codes 0xC-0x10 defeat it. The usual way is to throw a [[Steel Barrel]] so that it bounces off a wall and hits the Koin in the back. A Steel Barrel source is placed in 38 of the 46 Koin levels. When the Koin is defeated (<code>Koin_StateDefeated</code>) its placement is marked as done, and the DK Coin is collected automatically.
+
+== Appearances ==
+46 placements in the US version, one in each of the 46 normal levels of every world, including [[Krematoa]]. In four levels ([[Bazza's Blockade]], [[Fish Food Frenzy]], [[Ripcurl Reef]] and [[Floodlit Fish]]) the Koin stands in the room after the level's exit instead of in the level itself.
+
+== Colour variants ==
+Bank 133 uses palette 186. The same art with palette 187 is the [[Koindozer]]. The coin it carries is drawn from bank 134.
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] (class 111), <code>Koin_StateDefeated</code> does not remove the Koin's solid platform, and a defeated Koin falls more slowly. The missing removal is a likely cause of the reported prototype crash after beating the Koin in [[Konveyor Rope Klash]].
+
+== Technical details ==
+* <code>Koin_Init</code> <code>0x08069504</code>, <code>Koin_Update</code> <code>0x080695D4</code>, <code>Koin_HandleMessage</code> <code>0x080694D0</code>, <code>Koin_ShieldBlocks</code> <code>0x0806963C</code>, <code>Koin_StateGuard</code> <code>0x08069810</code>, <code>Koin_StateShieldHit</code> <code>0x0806992C</code>, <code>Koin_StateDefeated</code> <code>0x0806999C</code>.
+* The DK Coin counter is updated by <code>HudDkCoin_Collect</code>; see [[DK Coin]].
+
+== See also ==
+* [[DK Coin]]
+* [[Steel Barrel]]
+* [[Koindozer]]
+
+[[Category:Lake Orangatanga]] [[Category:Kremwood Forest]] [[Category:Cotton-Top Cove]] [[Category:Mekanos]] [[Category:K3]] [[Category:Razor Ridge]] [[Category:Pacifica]] [[Category:Kaos Kore]] [[Category:Krematoa]]

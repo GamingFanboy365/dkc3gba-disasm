@@ -1,0 +1,26 @@
+{{Infobox item
+|name=Barrel Shield
+|image=Barrel_Shield.gif
+|type=Protective barrel
+|effect=Blocks the acorns thrown by Minkeys
+|total=10 (US)
+|class=109 (fixed), 110 (moving)
+}}
+The '''Barrel Shield''' is a large barrel that protects the Kongs from the acorns of the [[Minkey|Minkeys]]. It is used only in [[Barrel Shield Bust-Up]] in [[Kremwood Forest]], which is named after it.
+
+== How it works ==
+* <code>BarrelShield_InitCommon</code> builds the shield from two animation channels, the front and back halves (bank 280), and registers a sensor that looks for harmful objects (group 0x41).
+* Class 109 stays in place; class 110 moves along a patrol path set in its placement (<code>BarrelShield_StateMove</code>).
+* Every frame, <code>BarrelShield_BlockHits</code> sends message 0x19 to each harmful object its sensor touches. A Minkey acorn that gets this message breaks (<code>MinkeyAcorn_StateBreak</code>).
+
+== Appearances ==
+10 in the US version, all in [[Barrel Shield Bust-Up]]: 4 of class 109 and 6 of class 110.
+
+== Technical details ==
+* <code>BarrelShield109_Init</code> <code>0x08072388</code>, <code>BarrelShield110_Init</code> <code>0x080723A0</code>, <code>BarrelShield_InitCommon</code> <code>0x0807230C</code>, <code>BarrelShield_BlockHits</code> <code>0x080723EC</code>, <code>BarrelShield_Destroy</code> <code>0x080723DC</code>.
+
+== See also ==
+* [[Minkey]]
+* [[Barrel Shield Bust-Up]]
+
+[[Category:Barrels]] [[Category:Kremwood Forest]]

@@ -1,0 +1,46 @@
+{{Infobox enemy
+|name=Bazza
+|image=Bazza.gif
+|type=Barracuda (underwater, endless stream)
+|defeat=Avoid; can be knocked away by some attacks (messages 0xC, 0x13, 0x17)
+|levels=[[Bazza's Blockade]], [[Stormy Seas]], [[Sunken Spruce]], [[Ripcurl Reef]]
+|class=106 (fish), 105 (spawner)
+|bank=129
+}}
+'''Bazza''' is a green barracuda that swims across the screen in rows. Bazzas never run out: an invisible spawner keeps sending new ones, so the Kongs have to time their swimming to slip between them. They give their name to [[Bazza's Blockade]] in [[Cotton-Top Cove]].
+
+== Behaviour ==
+Each group of Bazzas is controlled by an invisible spawner (class 105, <code>BazzaSpawner_Init</code> <code>0x08022188</code>), which has no sprite of its own. It works through three states:
+* <code>BazzaSpawner_StateFirstDelay</code> waits for a first delay taken from the placement;
+* <code>BazzaSpawner_StateSpawn</code> plays sound 0x45 and spawns a number of fish (placement field +0x14), one every few frames (+0x16);
+* <code>BazzaSpawner_StateWait</code> waits again (+0x12 frames) before the next row.
+The spawner also pre-fills the screen with fish when it is created.
+
+Each fish (class 106, <code>Bazza_Init</code> <code>0x08022358</code>) just swims in a straight line (<code>Bazza_StateSwim</code>) and is removed once it passes an x limit.
+
+== Defeating it ==
+<code>Bazza_CheckHit</code> only reacts to collision messages 0xC, 0x13 and 0x17, which send the fish into <code>Bazza_StateDefeated</code> (knocked away). Since the spawner is invisible and keeps working, the stream itself cannot be stopped.
+
+== Appearances ==
+52 spawners are placed in the US version:
+* [[Bazza's Blockade]] (35, plus 2 in its bonus rooms)
+* [[Stormy Seas]] (1)
+* [[Sunken Spruce]] (5, plus 5 in its bonus rooms)
+* [[Ripcurl Reef]] (4)
+
+== Colour variants ==
+None: the bank (129) has only its default palette 166.
+
+== Version differences ==
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the spawner is class 101. As with other enemies, a knocked-away Bazza falls more slowly there (maximum speed 0x400 instead of 0x600).
+* Earlier names in the disassembly called the spawner "Bazza"; the spawner was renamed <code>BazzaSpawner</code> once it was clear that class 106 is the fish.
+
+== Technical details ==
+* Fish: class 106, sprite bank 129 anim 0. Spawner: class 105, no sprite.
+* <code>BazzaSpawner_SpawnFish</code> <code>0x080222D8</code>, <code>Bazza_StateSwim</code> <code>0x0802259C</code>, <code>Bazza_StateDefeated</code> <code>0x08022604</code>.
+
+== See also ==
+* [[Koco]]
+* [[Lurchin]]
+
+[[Category:Cotton-Top Cove]] [[Category:Pacifica]]

@@ -1,0 +1,45 @@
+{{Infobox enemy
+|name=Nibbla
+|image=Nibbla.gif
+|type=Fish that follows and bites (underwater)
+|defeat=Cannot be defeated; keep moving
+|levels=[[Bobbing Barrel Brawl]], [[Kreeping Klasps]], [[Fish Food Frenzy]], [[Stormy Seas]], [[Lightning Lookout]]
+|class=182, 183 (enemy); 181 (Fish Food Frenzy)
+|bank=154
+}}
+'''Nibbla''' is a hungry fish. As an enemy it follows the Kongs through the water and bites at them, and it cannot be beaten. In [[Fish Food Frenzy]] a Nibbla instead travels with the Kongs and has to be fed with the fish of the level; that one has its own article, [[Nibbla (friendly)]], and is summarised here only for its code.
+[[File:Nibbla_alt.gif|thumb|Nibbla with an alternate palette]]
+
+== Behaviour ==
+'''Enemy Nibbla''' (classes 182 and 183): <code>Nibbla182_StateFollow</code> keeps the fish under the player, within an x range from its placement. Code 2 at +0x94 makes it bite (<code>Nibbla182_StateBite</code>, sound 0x2D), after which it goes back to following. Class 183 makes sure only one is active at a time, then sets up as class 182.
+
+'''Fish Food Frenzy Nibbla''' (class 181): it follows a point 48 pixels behind the player (<code>Nibbla_GetFollowPoint</code>) and has a hunger timer (+0x154, <code>Nibbla181_StateFollow</code>). It looks for prey within 0x1D pixels: green [[Koco|Kocos]] of classes 132/133 and [[Lurchin|Lurchins]] (<code>Nibbla_IsPrey</code>, <code>Nibbla181_FindPrey</code>). Touching prey sends it message 0x1F, which makes the Koco or Lurchin disappear (<code>Nibbla181_StateEatKoco</code>, <code>Nibbla181_StateEatLurchin</code>). If it goes hungry it attacks with a bite node (<code>Nibbla181_StateAttack</code>). A "No Nibbla" sign (class 184) marks the end of its section.
+
+== Appearances ==
+26 Nibblas and one sign in the US version:
+* [[Bobbing Barrel Brawl]] (11, plus 2 in its bonus rooms)
+* [[Kreeping Klasps]] (4, plus 2)
+* [[Fish Food Frenzy]] (4, plus 1, and the "No Nibbla" sign)
+* [[Stormy Seas]] (1, bonus room only)
+* [[Lightning Lookout]] (1, bonus room only)
+By class: 181 ×5, 182 ×14, 183 ×7.
+
+== Colour variants ==
+<code>Nibbla_SetColour</code> picks one of four palettes, 201-204 (0xC9-0xCC), from a colour index 0-3. The sprite index lists 201 as the default and 203/204 as alternates for bank 154.
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 175-177, and Fish Food Frenzy has no "No Nibbla" sign.
+
+== Technical details ==
+* <code>Nibbla181_Init</code> <code>0x0806DF8C</code>, <code>Nibbla181_HandleMessage</code> <code>0x0806E358</code>, <code>Nibbla181_FindPrey</code> <code>0x0806E64C</code>, <code>Nibbla181_StateFollow</code> <code>0x0806E79C</code>.
+* <code>Nibbla182_Init</code> <code>0x0806E13C</code>, <code>Nibbla183_Init</code> <code>0x0806E25C</code>, <code>Nibbla182_HandleMessage</code> <code>0x0806E3B4</code>, <code>Nibbla182_StateFollow</code> <code>0x0806E69C</code>, <code>Nibbla182_StateBite</code> <code>0x0806E93C</code>.
+* <code>Nibbla_SetColour</code> <code>0x0806E40C</code>, <code>NoNibblaSign_Init</code> <code>0x0806E2CC</code>.
+
+== See also ==
+* [[Nibbla (friendly)]]
+* [[Fish Food Frenzy]]
+* [[Koco]]
+* [[Lurchin]]
+* [[No Animal Sign]]
+
+[[Category:Kremwood Forest]] [[Category:Cotton-Top Cove]] [[Category:Pacifica]] [[Category:Kaos Kore]]

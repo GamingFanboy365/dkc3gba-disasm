@@ -1,0 +1,84 @@
+{{Infobox format
+|name=Compression
+|kind=Compression methods (7 codes, 5 in use)
+|location=Header of every archive entry of types 1-7 and 9
+|reader=<code>LoadResource</code> (US 0x08002908), ARM decoders at US 0x080155E0 and 0x08015970
+|extractor=<code>tools/decompress.py</code>
+}}
+'''Compression''' in ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' is chosen per entry of the [[Resource archive]]. Every entry of types 1-7 and 9 starts with a 32-bit header, <code>size &lt;&lt; 8 | method &lt;&lt; 4</code>, in the same style as the GBA BIOS decompression functions. Three of the methods are the BIOS's own formats; two are Rare's own Huffman coders, decoded by ARM routines that are copied to RAM before use.
+
+== Methods ==
+{| class="wikitable"
+! Method !! Meaning !! Implementation (US) !! Entries (US)
+|-
+| <code>0x00</code> || stored || BIOS <code>CpuSet</code> || 321
+|-
+| <code>0x10</code> || LZ77 (BIOS format) || SWI <code>0x11</code> (WRAM) / <code>0x12</code> (VRAM) || 411
+|-
+| <code>0x20</code> || Huffman (BIOS format) || SWI <code>0x13</code> || 0 (never used)
+|-
+| <code>0x30</code> || run-length (BIOS format) || SWI <code>0x14</code> / <code>0x15</code> || 154
+|-
+| <code>0x40</code> || stored, read in place || same path as <code>0x00</code> || 19 (all type 1)
+|-
+| <code>0x50</code> || static Huffman || Thumb setup <code>0x08015330</code>, ARM decoders <code>0x08015970</code> (bytes) / <code>0x080159D0</code> (halfwords) || 21 (types 2 and 4)
+|-
+| <code>0x60</code> || adaptive Huffman (no LZ stage) || Thumb setup <code>0x08015000</code>, ARM decoders <code>0x080155E0</code> (bytes) / <code>0x08015660</code> (halfwords) || 614
+|}
+The US counts are the sums of the per-type figures in [[Resource archive]]. The jump table in <code>LoadResource</code> (US <code>0x0800293C</code>) has seven slots in method order: stored, LZ77, Huffman, RLE, stored, static Huffman, adaptive Huffman. <code>IsVramAddress</code> (US <code>0x080144E4</code>) picks the byte-writing or the halfword-writing decoder, since VRAM cannot take single-byte writes.
+
+The <code>0x40</code> entries are animation banks that the sprite code detects and reads directly from ROM (for example at US <code>0x08009A90</code>), so they are never copied. Earlier research had the meanings of <code>0x40</code> and <code>0x50</code> swapped; a size-only test could not catch that, because a stored entry always matches its header size. The test now also checks that stored entries fill their slot exactly.
+
+== Static Huffman (0x50) ==
+The layout follows Mark Nelson's classic ''HUFF.C'':
+* After the header comes a list of count runs: <code>first, last, counts...</code>, repeated and ended by a 0 (<code>StaticHuffman_ReadCounts</code>, US <code>0x080154A8</code>).
+* Symbol <code>0x100</code> marks the end of the stream.
+* The tree is built with a strict "less than" comparison and a sentinel node <code>0x201</code> (<code>StaticHuffman_BuildTree</code>, US <code>0x08015524</code>).
+* Bits are read LSB first from 32-bit words; the bit stream starts at the next 4-byte boundary.
+
+== Adaptive Huffman (0x60) ==
+<code>AdaptiveHuffman_Setup</code> copies the ARM decoder to RAM and allocates a workspace of <code>0x1224</code> bytes (pointer in <code>gAdaptiveHuffmanState</code>, <code>0x03001160</code>):
+{| class="wikitable"
+! Offset !! Type !! Contents
+|-
+| <code>+0x000</code> || ptr || source pointer
+|-
+| <code>+0x004</code> || u32 || next free node
+|-
+| <code>+0x008</code> || s16[0x102] || symbol to node map
+|-
+| <code>+0x20C</code> || 8 bytes x <code>0x203</code> || nodes: u32 weight, s16 parent, u16 child
+|}
+In a node, <code>child</code> with bit 15 set is a leaf whose symbol is in the low bits; otherwise the children are nodes <code>child</code> (bit 0) and <code>child + 1</code> (bit 1).
+* '''Start''': the root (weight 2) has two leaves, <code>0x100</code> (end of stream, weight 1) and <code>0x101</code> (escape, weight 1). The next free node is 3.
+* '''Bits''' are read LSB first from little-endian 32-bit words.
+* '''Escape''': the next 8 bits are a literal byte, most significant bit first (<code>AdaptiveHuffman_ReadByte</code> reverses them with the nibble table <code>gNibbleBitReverse</code>, US <code>0x08015954</code>). The new symbol is added by splitting the last node (index free - 1) into a copy of itself and the new leaf with weight 0.
+* '''Rescale''': after each symbol, if the root weight is at least <code>0x8000</code>, all leaf weights are halved (rounding up) and the tree is rebuilt (<code>AdaptiveHuffman_Rescale</code>).
+* '''Update''': FGK style: the node's weight is incremented, it is swapped with the lowest-index node that had the same old weight, and the walk moves on to the parent.
+
+== Addresses in other versions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>AdaptiveHuffman_Setup</code> || <code>0x08015000</code> || <code>0x08015208</code> || <code>0x0801595C</code> || <code>0x08014F38</code>
+|-
+| <code>AdaptiveHuffman_DecodeBytes</code> (ARM) || <code>0x080155E0</code> || <code>0x080157F0</code> || <code>0x08015F40</code> || <code>0x08015520</code>
+|-
+| <code>AdaptiveHuffman_DecodeHalfwords</code> (ARM) || <code>0x08015660</code> || <code>0x08015870</code> || <code>0x08015FC0</code> || <code>0x080155A0</code>
+|-
+| <code>StaticHuffman_Setup</code> || <code>0x08015330</code> || <code>0x08015538</code> || <code>0x08015C8C</code> || <code>0x08015268</code>
+|-
+| <code>StaticHuffman_DecodeBytes</code> (ARM) || <code>0x08015970</code> || <code>0x08015B80</code> || <code>0x080162D0</code> || <code>0x080158B0</code>
+|-
+| <code>StaticHuffman_DecodeHalfwords</code> (ARM) || <code>0x080159D0</code> || <code>0x08015BE0</code> || <code>0x08016330</code> || <code>0x08015910</code>
+|-
+| <code>IsVramAddress</code> || <code>0x080144E4</code> || <code>0x080146EC</code> || <code>0x08014E40</code> || <code>0x08014428</code>
+|-
+| BIOS wrappers (<code>Bios_ArcTan2</code> first) || <code>0x080DD900</code> || <code>0x080DEAB0</code> || <code>0x080DEF50</code> || <code>0x080D7494</code>
+|}
+All versions, including the prototype, use the same formats and methods.
+
+== Tools ==
+<code>tools/decompress.py</code> contains a Python version of every method, with a one-to-one port of the adaptive Huffman decoder. <code>decompress.py &lt;ver&gt; --test</code> unpacks every entry of every version and checks it (US 1542, EU 1559, JP 1546 and prototype 1546 entries, all passing). All extractors use it; see [[Asset extraction]].
+
+[[Category:Data formats]]

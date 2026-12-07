@@ -1,0 +1,29 @@
+{{Infobox item
+|name=Warp Barrel
+|image=Warp_Barrel.gif
+|type=Hidden barrel
+|effect=Skips the Kongs ahead to near the end of the level
+|total=10 (US), one in each level of the first two worlds
+|class=28
+}}
+A '''Warp Barrel''' is a hidden barrel marked "W" that sends the Kongs to a point near the end of the level. There is one in each of the ten levels of [[Lake Orangatanga]] and [[Kremwood Forest]], and most of them can only be reached with a team throw.
+
+== How it works ==
+* The barrel starts hidden (<code>WarpBarrel_Init</code>, collision group 41); its "W" sprite (bank 0x2D) is drawn 11 pixels above it.
+* When a Kong enters (message 6, <code>WarpBarrel_HandleMessage</code>), the barrel is revealed, plays sounds 0x13 and 0x8A, and stores placement +8 in <code>gReturnMarkerId</code>. Like a [[Bonus Barrel]], it hides the Kong and requests a room change after 120 frames.
+* The level then restarts at the entry marker (class 3) with that id; warp markers use ids 9 and 99. The Kongs come out of a return barrel there, which shows a "W" instead of the usual "B" after a warp (see [[Barrel Cannon]]).
+* Once revealed, the barrel plays a looping sound and keeps the "W" on top (<code>WarpBarrel_Update</code>, sound 0x8B).
+
+== Appearances ==
+[[Lakeside Limbo]], [[Doorstop Dash]], [[Tidal Trouble]], [[Skidda's Row]], [[Murky Mill]], [[Barrel Shield Bust-Up]], [[Riverside Race]], [[Squeals on Wheels]], [[Springin' Spiders]] and [[Bobbing Barrel Brawl]], one each.
+
+== Technical details ==
+* <code>WarpBarrel_Init</code> <code>0x0801E570</code>, <code>WarpBarrel_Update</code> <code>0x0801E5E0</code>, <code>WarpBarrel_HandleMessage</code> <code>0x0801E6B8</code>.
+* <code>gReturnMarkerId</code> at <code>0x030003B8</code>.
+* The Kong state named <code>Dixie_StateWarpBarrel</code> (collision group 93) belongs to a different object, not to class 28.
+
+== See also ==
+* [[Bonus Barrel]]
+* [[Kong moves]]
+
+[[Category:Barrels]] [[Category:Lake Orangatanga]] [[Category:Kremwood Forest]]

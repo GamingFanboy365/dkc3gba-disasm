@@ -1,0 +1,41 @@
+{{Infobox item
+|name=KONG letters
+|image=KONG_letters.gif
+|type=Collectable (one set per level)
+|effect=Spell K-O-N-G in a level; the set is shown on the HUD
+|total=4 per normal level: 184 in EU and JP, 181 in US
+|class=10 (K), 11 (O), 12 (N), 13 (G)
+}}
+The '''KONG letters''' are four golden letters, K, O, N and G, hidden in every normal level. Each letter is its own actor class.
+
+== How it works ==
+A letter spins in place (<code>KongLetter_StateIdle</code>). When touched (message 1, <code>KongLetter_HandleMessage</code>) its placement is marked as done, its collision is switched off, and it flies in 30 frames to its slot on the HUD, at (75 + 30 × letter, 30) on screen (<code>KongLetter_StateCollected</code>). A letter that is already held is removed as soon as it is created (<code>KongLetter_DespawnIfCollected</code>).
+
+The collected state is kept in <code>gKongLetters</code> (four 32-bit flags at 0x030003C4), with two snapshots:
+* touching a [[Star Barrel]] copies the current letters into a checkpoint snapshot and a saved-checkpoint snapshot (<code>KongLetters_SnapshotCheckpoint</code>, <code>KongLetters_SnapshotSaved</code>);
+* when the Kongs restart from a checkpoint, the letters are restored from the matching snapshot (<code>KongLetters_RestoreCheckpoint</code>, <code>KongLetters_RestoreSaved</code>).
+<code>KongLetters_AllCollected</code> tells the HUD when all four are held. Reportedly the letters are collected in order.
+
+== Totals ==
+Most letters are placed directly in the rooms (US: K 41, O 44, N 43, G 41). The rest are carried by other objects:
+* [[Booty Bird|Booty Birds]]: two Ks, one O, two Ns and three Gs;
+* [[Bounty Bass]]: the K in [[Floodlit Fish]] and the N in [[Stormy Seas]];
+* [[No Animal Sign|No Animal Signs]]: the K in [[Stampede Sprint]] and the G in [[Bazza's Blockade]]. If the letter is already held, the sign gives a Banana Bunch instead.
+With these, every one of the 46 normal levels has all four letters, except [[Surf's Up]] in the US version.
+
+== Version differences ==
+* In the US version [[Surf's Up]] has only the N; the K, O and G were added in EU and JP. {{Version note|EU|Surf's Up has all four KONG letters (same in JP).}} The US room data is from an earlier build than EU/JP, see [[Regional differences]].
+
+== Unused content ==
+<code>KongLetter_SpawnCollected</code> would create a letter from a character code ('k', 'o', 'n' or 'g'). Nothing calls it, and for any other character it writes through a null pointer, which would have shown up at once had it been used.
+
+== Technical details ==
+* <code>KongLetterK_Init</code> <code>0x0806A590</code>, <code>KongLetterO_Init</code> <code>0x0806A600</code>, <code>KongLetterN_Init</code> <code>0x0806A674</code>, <code>KongLetterG_Init</code> <code>0x0806A6E8</code>; shared <code>KongLetter_Update</code> <code>0x0806A75C</code>, <code>KongLetter_HandleMessage</code> <code>0x0806A77C</code>, <code>KongLetter_StateCollected</code> <code>0x0806A7B8</code>.
+* <code>KongLetter_IsCollected</code> <code>0x0806A994</code>, <code>KongLetters_AllCollected</code> <code>0x0806A9C4</code>, <code>HudKongLetters_Update</code> <code>0x080AAF98</code>.
+* Collision group 0x1B.
+
+== See also ==
+* [[Star Barrel]]
+* [[Regional differences]]
+
+[[Category:Regional differences]] [[Category:Unused content]]

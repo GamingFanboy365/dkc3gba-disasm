@@ -1,0 +1,80 @@
+{{Infobox format
+|name=Tile animations
+|kind=Animated background tiles (BgTileAnim sets)
+|location=ROM tables after the sound tables: US 0x080B0850-0x080D26F4
+|reader=<code>BgTileAnim_Register</code> (US 0x08016008), <code>BgTileAnim_Advance</code> (US 0x08016128)
+|extractor=<code>tools/extract_backgrounds.py</code> (folder <code>tile_anims/</code>)
+}}
+'''Tile animations''' in ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' animate parts of a background layer by copying new graphics over a range of tiles every few frames. They drive the falling snow, the water and waves of the world maps, the moving seaweed and currents of Ripcurl Reef and the conveyor belts of Konveyor Rope Klash and Koindozer Klamber. The data lives in plain ROM tables, not in the [[Resource archive]].
+
+The magenta areas visible in the world-map chars are not a palette cycle: the chars hold placeholder tiles where the animation goes, and the tile-animation set copies the real frames over them.
+
+[[File:Tile_animation_world_map.gif|thumb|The 16 entries of the world-map set (9 tiles, 16 frames each).]]
+== Format ==
+A set is:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u32 || number of entries n
+|-
+| <code>+4</code> || ptr[n] || entries
+|}
+Each entry is:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u16 || first tile, relative to the layer's chars
+|-
+| <code>+2</code> || u8 || number of tiles
+|-
+| <code>+3</code> || u8 || number of frames
+|-
+| <code>+4</code> || ptr[frames] || one pointer per frame; a frame is tiles x 32 bytes of 4bpp graphics
+|}
+The data holds no timing. The code calls <code>BgTileAnim_Advance(entry, speed, layer)</code> once per frame; the 8.8 position advances by <code>speed</code> and wraps at frames &lt;&lt; 8, so one animation frame lasts 256 / speed video frames. <code>BgTileAnim_SetFrame</code> copies the frame's tiles by DMA to VRAM at <code>charbase * 0x4000 + (layer base + entry tile) * 32</code>.
+
+== Sets ==
+{| class="wikitable"
+! Set !! US !! EU !! JP !! Prototype !! Shape !! Used by
+|-
+| <code>gSnowTileAnim</code> || <code>0x080B0850</code> || <code>0x080B1A10</code> || <code>0x080B1E90</code> || <code>0x080AA900</code> || 16 entries x 9 tiles x 8 frames || layer 1 of Skidda's Row, Tearaway Toboggan and Lemguin Lunge; registered by <code>RoomFxSnow_Init</code>; speed <code>0x80</code>
+|-
+| <code>gWorldMapTileAnim</code> || <code>0x080B9AE0</code> || <code>0x080BACA0</code> || <code>0x080BB120</code> || <code>0x080B3B90</code> || 16 x 9 tiles x 16 frames || layer 3 of the ten world maps (records 153-162), layer 2 of Funky's challenge courses; speed <code>0x20</code>; entry i starts at position i &lt;&lt; 4
+|-
+| <code>gUnusedTileAnim</code> || <code>0x080CBF70</code> || <code>0x080CD130</code> || <code>0x080CD5B0</code> || <code>0x080C6020</code> || 4 x 9 tiles x 16 frames || nothing (see [[Unused content]])
+|-
+| <code>gRipcurlReefTileAnim</code> || <code>0x080D08A0</code> || <code>0x080D1A60</code> || <code>0x080D1EE0</code> || <code>0x080CA950</code> || 6 x (4 tiles x 8 frames) + 1 x (1 tile x 4 frames) || layer 3 of Ripcurl Reef; speeds <code>0x18</code>-<code>0x3C</code> per entry, from <code>RoomFxRipcurlReef_VBlank</code>
+|-
+| <code>gKonveyorTileAnim</code> || <code>0x080D2230</code> || <code>0x080D33F0</code> || <code>0x080D3870</code> || absent || 8 entries x 4 frames || layer 3 of Konveyor Rope Klash and Koindozer Klamber; the speed is taken from <code>gLevelState+0x50</code> (entries 0-3) and <code>+0x52</code> (entries 4-7), set by the conveyor objects
+|}
+Retail has five sets and the prototype four: it has no Konveyor set. Funky's challenge courses register the world-map set on layer 2 through <code>FunkyGame_InitBgTileAnims</code>. The Konveyor data was once thought to be a scanline table used by <code>RoomFxKonveyor_VBlank</code>; it is a tile-animation set.
+
+[[File:Tile_animation_Konveyor_Rope_Klash.gif|thumb|The conveyor belts of Konveyor Rope Klash (layer 3).]]
+== Runtime ==
+* <code>gBgTileAnimLayers</code> (<code>0x03001190</code>; prototype <code>0x03001280</code>): four records, one per BG layer, of {u32 first timer index, ptr set}.
+* <code>gBgTileAnimTimers</code> (<code>0x030011B0</code>; prototype <code>0x030012A0</code>): pointer to one u32 8.8 position per animated entry.
+* The animations are advanced by the room effects' per-frame or VBlank routines. The frame hooks are <code>gFrameHook</code> (<code>0x030011B4</code>, run after <code>Camera_Update</code>) and <code>gLateFrameHook</code> (<code>0x030011B8</code>, levels and bonus rooms only); see [[Memory map]].
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>BgTileAnim_Register</code> || <code>0x08016008</code> || <code>0x08016210</code> || <code>0x08016960</code> || <code>0x08017808</code>
+|-
+| <code>BgTileAnim_SetFrame</code> || <code>0x0801609C</code> || <code>0x080162A4</code> || <code>0x080169F4</code> || <code>0x0801789C</code>
+|-
+| <code>BgTileAnim_Advance</code> || <code>0x08016128</code> || <code>0x08016330</code> || <code>0x08016A80</code> || <code>0x08017928</code>
+|-
+| <code>RoomFxSnow_Init</code> || <code>0x08080A4C</code> || <code>0x08081650</code> || <code>0x08081AF4</code> || <code>0x0807E7B8</code>
+|-
+| <code>RoomFxWorldMap_Init</code> || <code>0x080833E0</code> || <code>0x08083FF0</code> || <code>0x08084494</code> || <code>0x08080AE8</code>
+|-
+| <code>RoomFxRipcurlReef_VBlank</code> || <code>0x08082850</code> || <code>0x08083460</code> || <code>0x08083904</code> || <code>0x080805C8</code>
+|-
+| <code>RoomFxKonveyor_VBlank</code> || <code>0x08085C70</code> || <code>0x08086880</code> || <code>0x08086D24</code> || absent
+|}
+
+== Tools ==
+<code>tools/extract_backgrounds.py</code> finds the sets by a structural scan of the ROM before the archive, takes their names from the symbol files and writes, for each set, a GIF of all entries, frame strips and a GIF of the animated area of a room that uses it, with an index of which rooms animate or share the chars and at what speed. The unused set is drawn with a grey ramp, since no room is known to use it. See [[Background format]] and [[Asset extraction]].
+
+[[Category:Data formats]]

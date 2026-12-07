@@ -1,0 +1,55 @@
+{{Infobox enemy
+|name=Bazuka
+|image=Bazuka.gif
+|type=Kremling with a barrel cannon
+|defeat=A hit from the Kongs (collision message 0xF); its shots can be avoided or jumped on
+|levels=[[Blazing Bazukas]], [[Koindozer Klamber]], [[Criss Kross Cliffs]], [[Tyrant Twin Tussle]]
+|class=98 (Bazuka), 99 (BazukaUp)
+|bank=128
+}}
+'''Bazuka''' is a Kremling that carries a large barrel cannon and fires barrels, TNT barrels and steel kegs at the Kongs. Most of them are in [[Blazing Bazukas]] in [[Mekanos]], the level named after them.
+
+== Behaviour ==
+Two actor classes share the Bazuka graphics (sprite bank 128):
+* '''Class 98''' (<code>Bazuka_Init</code>, <code>0x080212D0</code>) is the normal Bazuka. It waits for a number of frames taken from its placement (<code>Bazuka_StateWait</code>), then fires. A shot is either aimed forward (<code>Bazuka_FireForward</code>) or lobbed upwards (<code>Bazuka_FireUp</code>, speeds 0x150 and 0x200). The placement chooses the type of projectile. After each shot the Bazuka recoils backwards, is not solid during the recoil, and walks back to its home position (<code>Bazuka_StateReturn</code>).
+* '''Class 99''' (<code>BazukaUp_Init</code>, <code>0x08021260</code>) only fires straight up, with a puff of smoke.
+
+The projectiles are actor classes of their own, created by three helper functions:
+{| class="wikitable"
+! Class !! Projectile !! Spawned by
+|-
+| 100 || plain barrel (BazukaBarrel) || <code>Bazuka_SpawnBarrel</code>
+|-
+| 101 || TNT barrel (BazukaTnt) || <code>Bazuka_SpawnTnt</code>
+|-
+| 102 || steel keg (BazukaKeg) || <code>Bazuka_SpawnKeg</code>
+|}
+The steel keg is thrown with the same rolling state as a [[Steel Barrel]] (<code>SteelBarrel_ThrowRight</code> / <code>SteelBarrel_ThrowLeft</code>). Some Bazukas take the type of their shot from a group of [[Switch Barrel]]s: <code>SwitchBarrel_GetGroupType</code> is called from the Bazuka firing code, so hitting the switch changes what the cannons fire.
+
+== Defeating it ==
+<code>Bazuka_CheckHit</code> sends the Bazuka to its knock-away state (<code>Bazuka_StateDefeated</code>) when it receives collision message 0xF. The barrels it fires are separate objects and are handled like other thrown barrels.
+
+== Appearances ==
+22 Bazukas are placed in the US version:
+* [[Blazing Bazukas]] (15, plus 1 in a bonus room)
+* [[Koindozer Klamber]] (2)
+* [[Criss Kross Cliffs]] (1 upward-firing class 99 in the level, plus one of each class in its bonus rooms)
+* [[Tyrant Twin Tussle]] (1)
+
+== Colour variants ==
+The sprite bank has no alternate palettes; all Bazukas use the default palette 165.
+
+== Version differences ==
+* In EU and JP the TNT barrel it fires (class 101) uses different collision values: its mover field is set to 0xFD instead of 0xFF (except in [[Criss Kross Cliffs]]), and it uses box shape 1 instead of 10. {{Version note|EU|Bazuka TNT barrel collision changed; JP is the same as EU.}}
+* In [[Prototype (2005-05-06)|the prototype (2005-05-06)]] the Bazuka is class 94 and the upward one class 95. Knocked-away enemies, the Bazuka included, fall at most at speed 0x400 instead of 0x600.
+
+== Technical details ==
+* Classes 98 and 99, sprite bank 128, palette 165.
+* Main functions (US): <code>Bazuka_Init</code> <code>0x080212D0</code>, <code>Bazuka_Update</code> <code>0x08021398</code>, <code>Bazuka_CheckHit</code> <code>0x080213D4</code>, <code>Bazuka_StateFire</code> <code>0x0802185C</code>, <code>BazukaUp_Fire</code> <code>0x0802142C</code>.
+
+== See also ==
+* [[Switch Barrel]]
+* [[TNT Barrel]]
+* [[Actor system]]
+
+[[Category:Mekanos]] [[Category:Kaos Kore]] [[Category:Krematoa]]

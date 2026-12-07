@@ -1,0 +1,49 @@
+{{Infobox item
+|name=Banana Bird
+|image=Banana_Bird.gif
+|type=Collectable (rescued birds)
+|effect=All 20 free the Banana Queen
+|total=20 (14 caves, 6 from characters)
+|class=282 (bird in huts and caves), 275 (cave prison), 276-279 (crystals), 308 (world map)
+}}
+'''Banana Birds''' are the children of the [[Banana Queen]]. There are 20 to find (the SNES game had 15). [[Wrinkly Kong]] looks after the rescued birds, and once all 20 are free they release the Banana Queen.
+
+== Where they come from ==
+'''Secret caves (14).''' Each Banana Bird cave (rooms 204, 205 and 207-218) holds a bird imprisoned in crystal. Four coloured crystals (classes 276-279) light up in a sequence, each with its own note, and the player repeats it with the D-pad: Up, Right, Left and Down choose crystals 0-3 (blue, green, red and yellow). Getting it right breaks the prison into shards (class 280) and frees the bird. The caves are:
+{| class="wikitable"
+| Bounty Beach || Smuggler's Cove || Arich's Hoard || Kong Cave || Undercover Cove
+|-
+| Bounty Bay || Sewer Stockpile || Glacial Grotto || Sky-High Secret || Clifftop Cache
+|-
+| Hill-Top Hoard || Belcha's Burrow || K's Kache || Whirlpool Wreck ||
+|}
+Several caves are opened by the [[Brothers Bear]] trading chain (see [[Trade items]]).
+
+'''Characters (6).''' The other birds are rewards:
+* [[Funky Kong]], when all of his minigames are cleared ([[Funky's challenges]]);
+* [[Cranky Kong]], for winning in [[Cranky's Dojo]];
+* [[Swanky's Dash]], on the first win (game flag 0x4D);
+* [[Barnacle Bear]], in exchange for the shell;
+* [[Bramble Bear]], once [[KAOS]] has been beaten.
+The hut code also spawns a Banana Bird (class 282) in [[Bachelor Bear]]'s hut and in the Banana Queen's room; which of these is the sixth reward is not confirmed here.
+
+== Counting ==
+Each bird has a game flag, 0x3A to 0x4D. <code>BananaBirds_Count</code> counts the set flags and <code>BananaBirds_AllFound</code> checks for 20. In the huts a freed bird flutters around inside a box (<code>BananaBird_StateFly</code>, <code>BananaBird_StatePerch</code>) and then flies to the HUD (<code>BananaBird_FlyToHud</code>, sound 0x5B).
+
+When all 20 are found, a world-map event spawns 20 small map birds (class 308). One of them becomes the leader, picks up the lead Kong (<code>MapBananaBird_MakeLeader</code>) and flies off-screen; after an iris wipe the game moves to the Banana Queen's room, 203 (<code>MapBananaBird_StateExit</code>).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] there is no map Banana Bird class, the Banana Queen's dialogue does not mention a count, and Funky's race crashes, so that Banana Bird cannot be won there.
+
+== Technical details ==
+* <code>BananaBird_Init</code> <code>0x0801AE68</code>, <code>BananaBird_StateFly</code> <code>0x0801B0AC</code>, <code>BananaBird_FlyToHud</code> <code>0x0801AFE8</code>, <code>BananaBirds_Count</code> <code>0x0801AE30</code>, <code>BananaBirds_AllFound</code> <code>0x0801AE54</code>.
+* Caves: <code>BirdCave_Init</code> <code>0x08098BBC</code>, <code>BirdCave_Update</code> <code>0x08098C5C</code>, <code>BirdCave_PlaySequence</code> <code>0x08098F68</code>, <code>BirdCave_ReadInput</code> <code>0x08099064</code>, <code>BirdCaveCrystal_Init</code> <code>0x08099338</code>.
+* Map: <code>MapBananaBird_Init</code> <code>0x0809B18C</code>, <code>MapBananaBird_MakeLeader</code> <code>0x0809B200</code>.
+
+== See also ==
+* [[Banana Queen]]
+* [[Wrinkly's Retreat]]
+* [[World map]]
+* [[Changes from the SNES version]]
+
+[[Category:Prototype]]

@@ -1,0 +1,28 @@
+{{Infobox item
+|name=Bonus Barrel
+|image=Bonus_Barrel.gif
+|type=Barrel leading to a bonus room
+|effect=Takes the Kongs to a bonus room
+|total=91 (US)
+|class=16
+}}
+A '''Bonus Barrel''' is a barrel marked with a "B" that takes the Kongs to a [[Bonus Room]], where they can win a [[Bonus Coin]]. Most are hidden or hard to reach.
+
+== How it works ==
+When a Kong jumps in (message 5, <code>BonusBarrel_HandleMessage</code>), the barrel stores the target room (placement +8) and the entry marker to come back to (placement +0xA), plays sounds 0x13 and 0x85 and shows its "B" overlay (<code>Barrel_AddBOverlay</code>). The Kong is hidden and, after 120 frames, the game leaves for the bonus room. When the bonus ends, the Kongs come back at that entry marker inside a return barrel (class 21), which fires them out; see [[Barrel Cannon]].
+
+A [[No Animal Sign]] can also give a Bonus Barrel as its prize (in [[Ropey Rumpus]] and [[Stampede Sprint]]).
+
+== Totals ==
+91 placed in the US version: two in most normal levels, three in [[Tyrant Twin Tussle]] and [[Swoopy Salvo]], none in [[Rocket Rush]], and one fewer than the level's bonus rooms in [[Ropey Rumpus]] (1) and [[Stampede Sprint]] (2). In those two levels the missing barrel is the prize of a No Animal Sign, so 91 placed barrels and 2 sign prizes lead to the 93 bonus rooms.
+
+== Technical details ==
+* <code>BonusBarrel_Init</code> <code>0x0801E39C</code>, <code>BonusBarrel_Update</code> <code>0x0801E47C</code>, <code>BonusBarrel_HandleMessage</code> <code>0x0801E4CC</code>; collision group 28.
+* <code>Barrel_AddBOverlay</code> <code>0x0801E540</code> adds the "B" (bank 0x2C) 11 pixels above the barrel; it is also used by the No Animal Sign prize.
+
+== See also ==
+* [[Bonus Room]]
+* [[Bonus Coin]]
+* [[Warp Barrel]]
+
+[[Category:Barrels]]

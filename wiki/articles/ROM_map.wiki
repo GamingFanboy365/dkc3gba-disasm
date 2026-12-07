@@ -1,0 +1,117 @@
+{{Infobox format
+|name=ROM map
+|kind=Address map
+|location=0x08000000-0x08FFFFFF (16 MiB cartridge)
+|reader=crt0 at 0x08000000; <code>GetResource</code> (US 0x080028E8)
+|extractor=<code>tools/rominfo.py</code>, <code>tools/extract.py</code>
+}}
+The '''ROM map''' describes how the 16 MiB cartridge image of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' is laid out. All addresses are GBA bus addresses (ROM = <code>0x08000000</code> + file offset). The layout is the same in every version, but almost every block moves: EU and JP code already differs from US at <code>0x08000E68</code> (a shift of <code>+0x14C</code>), and the shift grows to <code>+0xDD4</code> by <code>0x08090000</code>. RAM is described in [[Memory map]].
+
+== Header ==
+All four images use the internal title <code>RAREDKC3</code> with maker code <code>01</code> and version 0, and are 16 MiB (128 Mbit). The game codes and header checksums are listed in [[Game versions]]. The save library string <code>EEPROM_V124</code> is followed by the bytes <code>00 00 02 00</code>; see [[Save data format]].
+
+== Overview ==
+{| class="wikitable"
+! Block !! US !! EU !! JP !! Prototype !! Contents
+|-
+| Entry || <code>0x08000000</code> || colspan=3 | same || <code>b 0x080000C0</code>, then the header
+|-
+| crt0 || <code>0x080000C0</code> || colspan=3 | same || ARM start-up: sets the IRQ stack (<code>0x03007F00</code>) and system stack (<code>0x03007FA0</code>), stores the IRQ handler at <code>0x03007FFC</code> and jumps to <code>main</code> (<code>0x08000260</code>, Thumb). The IRQ dispatcher is at <code>0x0800012C</code>
+|-
+| Game code || colspan=4 | <code>0x08000260</code> to about <code>0x080AF000</code> (US) || Thumb game code, with ARM routines for the sound mixer and the Huffman decoders
+|-
+| Sound tables, tile animations || <code>0x080AF6A4</code> || <code>0x080B085C</code> || <code>0x080B0CDC</code> || <code>0x080A9750</code> || Pitch, envelope-rate and vibrato tables, the sound error strings, then the BG [[Tile animations]] sets
+|-
+| Banana layouts || <code>0x080D2700</code> || <code>0x080D38C0</code> || <code>0x080D3D40</code> || <code>0x080CC2E0</code> || 144 [[Banana layouts]]
+|-
+| Swanky floor renderer || <code>0x080DCFE0</code> || <code>0x080DE190</code> || <code>0x080DE610</code> || <code>0x080D6B70</code> || ARM routine copied to RAM; see [[Swanky's Dash data]]
+|-
+| Library code || <code>0x080DD828</code> || <code>0x080DE9D8</code> || <code>0x080DEE58</code> || <code>0x080D73B8</code> || <code>GetFont</code>, the BIOS call wrappers (US <code>0x080DD900</code>), the <code>EEPROM_V124</code> library (US <code>0x080DD948</code>-<code>0x080DDCCB</code>), libgcc call veneers and fp-bit soft float, <code>memcpy</code> (US <code>0x080DF4AC</code>)
+|-
+| Developer strings || <code>0x080E20AC</code>-<code>0x080E38A3</code> || colspan=3 | moved || A pool of developer-facing ASCII strings, among them the internal room names (US from <code>0x080E2734</code>, EU <code>0x080E38FC</code>, JP <code>0x080E3D78</code>); the frontend screen table (US <code>0x080E213C</code>, EU <code>0x080E3304</code>, JP <code>0x080E3780</code>, prototype <code>0x080E0324</code>) also sits in this area
+|-
+| EEPROM descriptors || <code>0x080E38DC</code> || <code>0x080E4AA4</code> || <code>0x080E4F1C</code> || <code>0x080E1AE8</code> || 4 Kbit and 64 Kbit chip descriptors
+|-
+| [[Resource archive]] || <code>0x080E3A10</code> || <code>0x080E4BD8</code> || <code>0x080E5050</code> || <code>0x080E1E38</code> || Directory of 10 offsets, then all graphics, maps, level data, text and Swanky graphics. In US the entries run from <code>0x080E3A38</code> to about <code>0x086EBD4C</code>
+|-
+| Sine table || <code>0x086EBD8C</code> || <code>0x087099C8</code> || <code>0x086F201C</code> || <code>0x087286A4</code> || s16 sine table for <code>Sin</code>/<code>Cos</code>
+|-
+| Text tables || <code>0x086EBF8C</code> || <code>0x08709BC8</code> || <code>0x086F221C</code> || <code>0x087288A4</code> || Inline icon table and text-sprite sizes; see [[Text format]]
+|-
+| [[Animation scripts]] || <code>0x086EC3F8</code> to about <code>0x086F3500</code> || colspan=3 | moved || Sprite animation scripts
+|-
+| Object and collision tables || <code>0x086EF33C</code>... || colspan=3 | moved || Cheat codes (US <code>0x086EF33C</code>), object-type sizes (<code>0x086EF444</code>), [[Swanky's Dash data|Swanky courses]] (<code>0x086F10C0</code>), hut tables, box shapes and hitboxes (<code>0x086F3F80</code>)
+|-
+| Actor classes || <code>0x086F45D4</code> || <code>0x08712214</code> || <code>0x086FA988</code> || <code>0x08730BE4</code> || 28-byte class records; see [[Actor system]]
+|-
+| [[Level table]] || <code>0x086F6EA4</code> || <code>0x08714AE4</code> || <code>0x086FD258</code> || <code>0x087333D4</code> || <code>0x9C</code>-byte room records (US ends <code>0x087000E4</code>), then the level-slot table (US <code>0x087000EC</code>)
+|-
+| Instrument pool || <code>0x08700154</code> || <code>0x0871E004</code> || <code>0x08706508</code> || <code>0x0873C5E8</code> || Pointer array to instrument records; see [[Instrument format]]
+|-
+| Sound effect table || <code>0x08701794</code> || <code>0x0871F644</code> || <code>0x08707B48</code> || <code>0x0873DC28</code> || Slice of the instrument pool
+|-
+| Song headers || <code>0x08701AC0</code> || <code>0x0871F970</code> || <code>0x08707E74</code> || <code>0x0873DF30</code> || Pointer list, then the 0x14-byte song headers; see [[Sound driver]]
+|-
+| Track list || <code>0x0871E354</code> || <code>0x0873C204</code> || <code>0x08724708</code> || <code>0x0875A578</code> || One pointer per track stream
+|-
+| Samples || <code>0x0871E70C</code>-<code>0x08E970EC</code> || colspan=3 | moved || 1388 samples (about 7.9 million sample points)
+|-
+| Track streams || <code>0x08E970ED</code>-<code>0x08F2C6CF</code> || colspan=3 | moved || Byte-aligned sequence data, identical in all retail versions
+|-
+| Font table || <code>0x08F2DF34</code> || <code>0x08F4BDE4</code> || <code>0x08F34318</code> || <code>0x08F53568</code> || See [[Fonts]]
+|}
+The rest of the data area up to the end of the used space is not described in detail yet.
+
+== End of the image ==
+The last part of every image is not game data (see [[Debug features]]):
+{| class="wikitable"
+! Version !! Game data !! <code>FF</code> padding !! Debugger data
+|-
+| US || <code>0x000000</code>-<code>0xFC0000</code> || <code>0xFC0000</code>-<code>0xFD0000</code> || <code>0xFD0000</code>-<code>0x1000000</code>
+|-
+| EU || <code>0x000000</code>-<code>0x1000000</code> (no free 64 KiB block) || none || inside the data
+|-
+| JP || <code>0x000000</code>-<code>0xF40000</code> || <code>0xF40000</code>-<code>0xFE0000</code> || <code>0xFE0000</code>-<code>0x1000000</code>
+|-
+| Prototype || <code>0x000000</code>-<code>0x1000000</code> || none || inside the data
+|}
+* File offset <code>0xFD0000</code> (bus <code>0x09FD0000</code>): the AGBPrint log buffer, which holds a developer log in US and EU.
+* File offset <code>0xFE0000</code>-<code>0xFE4000</code>: a debugger monitor module.
+* File offset <code>0xFFF000</code>-<code>0xFFFEFF</code>: about 3.8 KB of mostly-zero data that differs per version.
+In the prototype, newlib's writable data is linked into the cartridge area (around <code>0x08F5xxxx</code>), and <code>0x08F526FC</code> holds the sound driver's song count (32).
+
+== Code area ==
+* The game code is Thumb and fills roughly the first <code>0xE0000</code> bytes. A scan of <code>BL</code> targets finds about 2650 called functions (US 2651, EU 2662, JP 2664); leaf functions and functions called only through pointers are not counted. The disassembly names 5683 functions in US.
+* <code>tools/funcmatch.py</code> matches about 80% of the functions between retail versions uniquely (US to EU 2138, US to JP 2144), and only about 46% between US and the prototype.
+* The disassembly assembles the code area and includes the rest as binary: <code>rom.s</code> ends with <code>.incbin</code> from file offset <code>0xDF514</code> (US), <code>0xF2C54</code> (EU), <code>0xE0B64</code> (JP) and <code>0xDD7C0</code> (prototype). See [[Disassembly project]].
+
+== BIOS wrappers (US) ==
+{| class="wikitable"
+! Address !! SWI !! Wrapper
+|-
+| <code>0x080DD900</code> || <code>0x0A</code> || ArcTan2
+|-
+| <code>0x080DD904</code> || <code>0x0C</code> || CpuFastSet
+|-
+| <code>0x080DD908</code> || <code>0x0B</code> || CpuSet
+|-
+| <code>0x080DD90C</code> / <code>0x080DD910</code> || <code>0x07</code> || DivArm (quotient / remainder)
+|-
+| <code>0x080DD918</code> || <code>0x13</code> || HuffUnComp
+|-
+| <code>0x080DD91C</code> / <code>0x080DD920</code> || <code>0x12</code> / <code>0x11</code> || LZ77UnComp VRAM / WRAM
+|-
+| <code>0x080DD924</code> / <code>0x080DD928</code> || <code>0x15</code> / <code>0x14</code> || RLUnComp VRAM / WRAM
+|-
+| <code>0x080DD92C</code> || <code>0x01</code> + <code>0x00</code> || SoftResetWithRamReset
+|-
+| <code>0x080DD944</code> || <code>0x08</code> || Sqrt
+|}
+The block starts at EU <code>0x080DEAB0</code>, JP <code>0x080DEF50</code> and prototype <code>0x080D7494</code>.
+
+== Tools ==
+* <code>tools/rominfo.py</code> identifies an image and prints its header, checksum, save library offset, crt0 values and layout.
+* <code>tools/extract.py &lt;ver&gt; --only tables</code> exports the labelled data tables from the symbol files; <code>--only raw</code> dumps every archive entry. See [[Asset extraction]].
+* <code>symbols/&lt;ver&gt;.sym</code> lists every named address.
+
+[[Category:Data formats]]

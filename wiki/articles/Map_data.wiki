@@ -1,0 +1,99 @@
+{{Infobox format
+|name=Map data
+|kind=Paths, nodes and checkpoints (archive type 7)
+|location=Resource archive type 7 (US 30 entries), chosen by level record +0x0E
+|reader=<code>Room_LoadType7</code> (US 0x080057E0), <code>MapData_GetLink</code> (US 0x08005B58)
+|extractor=<code>tools/extract_levels.py</code>, <code>tools/extract_backgrounds.py</code> (folder <code>mapdata/</code>)
+}}
+'''Map data''' in ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' is a list of points with links between them: the path network of the [[World map]]s, the routes of flying enemies and moving platforms, the checkpoint lines of [[Funky's challenges]] and the plane-swap markers of the barrel levels. It is type 7 of the [[Resource archive]]. Only the world-map rooms, some vehicle and barrel levels and the Cobra Track courses have it; the [[Level table]] record's <code>+0x0E</code> is <code>0xFFFF</code> for the rest.
+
+[[File:Map_data_Main_World_Map.png|thumb|The path points and links of the main world map, drawn over its background.]]
+== Layout ==
+{| class="wikitable"
+! Part !! Contents
+|-
+| <code>s16 count</code> || number of entries
+|-
+| entries || grouped by type; the size of each type is in <code>gMapDataTypeInfo</code> (US <code>0x086EF61C</code>) at <code>+4</code>
+|}
+Entry:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || s16 || type
+|-
+| <code>+2</code> || s16 || x
+|-
+| <code>+4</code> || s16 || y
+|-
+| <code>+6</code> || s16 || id
+|-
+| <code>+8</code> || s16[] || links (4 for type 0, 1 for types 1, 2, 4 and 5); -1 = none
+|}
+Type 0 entries are 16 bytes and types 1, 2, 4 and 5 are 10 bytes; type 3 entries are only <code>{s16 type, s16 x}</code> (4 bytes). A link is the '''index of another entry of the same type''' (<code>MapData_GetLink</code>: the type's first entry + link x entry size), not an index into the whole list.
+
+== Types ==
+{| class="wikitable"
+! Type !! Size !! Id !! Links !! Use
+|-
+| 0 || 16 || world-map node id (the same ids as the world-map node tables); 0 = a bend in a path || 4, an undirected path graph (not the d-pad directions) || world-map walking and path search, opening and revealing paths, the cannon and hut states, vehicle docks, the cable car; all 10 map rooms
+|-
+| 1 || 10 || path start (&ge; 0) or -1 for later points || 1 = next point || paths followed by Kopters and Swoopy spawners, the unused path critter, the camera goals of the Diddymask frontend (ids 0-3) and an unregistered room effect (Surf's Up carries 48 points for it); Buzzer Barrage, Pot Hole Panic, Swoopy Salvo and its BR2; Cliffside Blast has one stray point
+|-
+| 2 || 10 || checkpoint number || 1 = the other end of the checkpoint line || race checkpoint lines from bank to bank (crossing test, distance, the computer boats' route, the finish line); Cobra Track 0 and 3
+|-
+| 3 || 4 || none || none || plane-swap markers: an odd number of markers left of an actor's x means the planes are swapped; Rocket Barrel Ride, Tracker Barrel Trek, Barrel Drop Bounce (and their bonus rooms) and Squirt's Showdown
+|-
+| 4 || 10 || path start / -1 || 1 || the Rocket Rush launch-pad path
+|-
+| 5 || 10 || path start / spot id || 1 || world-map actor paths and spots: the Razor Ridge cable car, K. Rool's hovercraft, the Banana Queen, Boomer's fuse and the Kremwood Forest log; in EU and JP also four escape points of the raider boat in Cobra Track 1
+|}
+Readers were found by scanning the type argument of <code>MapData_FindById</code>, <code>MapData_GetFirst</code>, <code>MapData_GetCount</code>, <code>MapData_FindNearest</code>, <code>PathFollower_Init</code> and <code>MapNav_Init</code>.
+
+== Runtime ==
+<code>gMapData</code> (<code>0x03000E28</code>; prototype <code>0x03000EB8</code>) points to a 0x64-byte state: the resource, the first and end pointers and the count of each of the six types, and bitsets of visited points. <code>MapData_SearchPath</code> is a recursive depth-first search over the links that returns a distance or -1. Path followers step between points with an integer line stepper (<code>LineStep_*</code>).
+
+== World-map node tables ==
+Separate from the map data, <code>WorldMapNode_Find</code> (US <code>0x08088484</code>) selects one of ten area tables of 0x20-byte node records: id, the neighbour in each d-pad direction, the room entered with A, an auto-walk node and a pointer to up to four unlock ids. An id of -1 ends a table. Area 9 is the main map, areas 0-8 the other map rooms. The type-0 point ids use the same node ids.
+
+== Versions ==
+{| class="wikitable"
+! !! US !! EU !! JP !! Prototype
+|-
+| Archive entries || 30 || 31 || 31 || 29
+|-
+| Map-data entries in all lists || 998 || 1002 || 1002 || 942
+|}
+Only EU and JP give Cobra Track 1 map data (the four raider-boat points). In the prototype, Kaos Kore has 27 type-0 points instead of 29, and Cobra Track 3 has 83 checkpoint points instead of 89.
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>Room_LoadType7</code> || <code>0x080057E0</code> || <code>0x08005990</code> || <code>0x08005A10</code> || <code>0x080057B0</code>
+|-
+| <code>MapData_FindById</code> || <code>0x08005A70</code> || <code>0x08005C20</code> || <code>0x08005CA0</code> || <code>0x08005A40</code>
+|-
+| <code>MapData_GetLink</code> || <code>0x08005B58</code> || <code>0x08005D08</code> || <code>0x08005D88</code> || <code>0x08005B28</code>
+|-
+| <code>MapData_GetFirst</code> || <code>0x08006100</code> || <code>0x080062B0</code> || <code>0x08006330</code> || <code>0x080060D0</code>
+|-
+| <code>MapData_GetCount</code> || <code>0x08005770</code> || <code>0x08005920</code> || <code>0x080059A0</code> || <code>0x08005740</code>
+|-
+| <code>MapData_FindNearest</code> || <code>0x080059FC</code> || <code>0x08005BAC</code> || <code>0x08005C2C</code> || <code>0x080059CC</code>
+|-
+| <code>MapData_SearchPath</code> || <code>0x08005C40</code> || <code>0x08005DF0</code> || <code>0x08005E70</code> || <code>0x08005C10</code>
+|-
+| <code>PathFollower_Init</code> || <code>0x08005D78</code> || <code>0x08005F28</code> || <code>0x08005FA8</code> || <code>0x08005D48</code>
+|-
+| <code>MapNav_Init</code> || <code>0x08005E28</code> || <code>0x08005FD8</code> || <code>0x08006058</code> || <code>0x08005DF8</code>
+|-
+| <code>WorldMapNode_Find</code> || <code>0x08088484</code> || <code>0x08089098</code> || <code>0x0808953C</code> || <code>0x080851AC</code>
+|}
+
+== Tools ==
+* <code>tools/extract_levels.py</code> writes each room's map data as JSON with named types and resolved links, and the world-map node tables as <code>world_map_nodes.json</code>.
+* <code>tools/extract_backgrounds.py</code> writes the map data as JSON and draws it over the rooms that load it (<code>backgrounds/mapdata/</code>). Its overlay treats a link as an index into the whole list, which is only right for the type that comes first in the file.
+See [[Asset extraction]].
+
+[[Category:Data formats]]

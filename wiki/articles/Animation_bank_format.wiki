@@ -1,0 +1,122 @@
+{{Infobox format
+|name=Animation bank format
+|kind=Sprite graphics (archive type 1)
+|location=Resource archive type 1 (US 444 banks)
+|reader=<code>AnimBank_Load</code> (US 0x0800BC2C), <code>GetAnimBank</code> (US 0x08009A48), <code>Sprite_BuildOam</code> (US 0x0800A188)
+|extractor=<code>tools/anims.py</code>, <code>tools/extract_sprites.py</code> (kind <code>sprites</code>)
+}}
+An '''animation bank''' holds the sprite graphics of one character, enemy or object in ''[[Donkey Kong Country 3 (Game Boy Advance)]]'': a set of animations, each a list of frames, each frame a group of hardware sprites ("pieces") with its own 4bpp tile graphics. Banks are type 1 of the [[Resource archive]]. They contain no timing; how fast frames change is decided by code and by [[Animation scripts]].
+
+[[File:Sprite_Dixie_idle.png|thumb|Animation 0 of bank 0 (Dixie), assembled from its pieces.]]
+== Bank header ==
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u16 || default palette (a type-0 index; used when a sprite is created with palette -1); see [[Palette format]]
+|-
+| <code>+2</code> || u8 || number of animations
+|-
+| <code>+3</code> || u8 || always <code>0xCD</code>
+|-
+| <code>+4</code> || u16 || OBJ VRAM tiles to reserve for a sprite of this bank
+|-
+| <code>+6</code> || u16 || always <code>0xCDCD</code>
+|-
+| <code>+8</code> || u32[count] || offset of each animation inside the bank
+|}
+Bytes <code>+3</code>, <code>+6</code> and <code>+7</code> are <code>0xCD</code> in all 1788 banks of the four versions; this looks like uninitialised-memory fill written by the developers' asset tool [tentative].
+
+== Animation ==
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u8 || number of frames
+|-
+| <code>+1</code> || u8 || always 1, never read
+|-
+| <code>+2</code> || u16 || total tiles of all frames
+|-
+| <code>+4</code> || 8 bytes x (frames + 1) || frame records; the extra record after the last frame gives the end offsets
+|}
+Frame record (offsets from the start of the animation):
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u16 || graphics offset
+|-
+| <code>+2</code> || u16 || piece list offset
+|-
+| <code>+4</code> || u16 || number of pieces
+|-
+| <code>+6</code> || u16 || tile bytes
+|}
+If a frame's graphics span is shorter than its tile bytes, the graphics are a compressed blob with its own archive-style header (for example <code>0x30</code> RLE; see [[Compression]]).
+
+== Pieces ==
+Each piece is one hardware OBJ:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || s8 || dx
+|-
+| <code>+1</code> || s8 || dy
+|-
+| <code>+2</code> || u8 || tile count (always width x height / 64)
+|-
+| <code>+3</code> || u8 || <code>shape &lt;&lt; 2 &#124; size</code> (OAM shape and size); bits 4-7 are never used
+|}
+* '''dx/dy accumulate''': each piece is placed relative to the previous one, the first relative to the sprite origin. A horizontally flipped sprite subtracts dx.
+* Each piece's tiles follow the previous piece's in the frame graphics (4bpp, 1D mapping).
+* Pieces carry no flip bits. <code>Sprite_BuildOam</code> flips the whole sprite from sprite flags bit 0 (horizontal) and bit 1 (vertical), mirroring each piece; <code>AnimChannel_Draw</code> mirrors the channel offset.
+
+== Loading and drawing ==
+* <code>AnimBank_Load</code> unpacks a compressed bank to RAM once and records it in <code>gLoadedAnimBanks</code> (<code>0x03000438</code>; 8-byte entries, -1 terminated). Stored banks (methods <code>0x00</code> and <code>0x40</code>) are used straight from ROM; the 19 <code>0x40</code> banks are detected by the sprite code (for example at US <code>0x08009A90</code>).
+* Each sprite gets its own run of OBJ tiles (<code>ObjVram_Alloc</code> with the bank's <code>+4</code> count); requests over <code>0x60</code> tiles and smaller ones are taken from opposite ends of VRAM, and <code>ObjVram_Compact</code> runs when an allocation fails. Banks flagged in the byte table at <code>0x03000038</code> share one reference-counted copy (<code>gSharedTiles</code>, 10 entries).
+* <code>Sprite_Draw</code> chooses the OAM builder from the sprite's 8.8 scale (<code>+0x18</code>/<code>+0x1A</code>): 1.0 x 1.0 uses <code>Sprite_BuildOam</code> (plain OBJs); both scales up to 1.0 use <code>Sprite_BuildOamAffine</code>; larger scales, or <code>+0x1E</code> set, use <code>Sprite_BuildOamAffineBig</code>.
+* The sprite keeps its frame position as 8.8 at <code>+0x16</code>.
+
+== Special banks ==
+* The 28 banks without graphics (US 76-103) are text-sprite canvases: <code>TextSprite_PickSize</code> chooses one by size, and the glyphs are drawn into it at run time (see [[Fonts]]).
+* Banks 0 and 1 (Dixie and Kiddy) use palettes 14 and 15. Alternate palettes the code applies include the red Buzz (167), yellow Knik-Knak (180), Koco (182/194), Nibbla (203/204), Lurchin (172/173), the extra-life balloons (31/32 on bank 22) and the green banana (47).
+* Bank <code>0x139</code> is the one shown by the SPRITE GRID animation tester (see [[Debug features]]).
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>GetAnimBank</code> || <code>0x08009A48</code> || <code>0x08009C54</code> || <code>0x08009CD4</code> || <code>0x0800999C</code>
+|-
+| <code>AnimBank_Load</code> || <code>0x0800BC2C</code> || <code>0x0800BE38</code> || <code>0x0800BEB8</code> || <code>0x0800BB78</code>
+|-
+| <code>AnimBank_GetAnim</code> || <code>0x0800C988</code> || <code>0x0800CB94</code> || <code>0x0800CC14</code> || <code>0x0800C8D4</code>
+|-
+| <code>AnimBank_GetFrameCount</code> || <code>0x08009F58</code> || <code>0x0800A164</code> || <code>0x0800A1E4</code> || <code>0x08009EAC</code>
+|-
+| <code>Sprite_Draw</code> || <code>0x0800B190</code> || <code>0x0800B39C</code> || <code>0x0800B41C</code> || <code>0x0800B0E4</code>
+|-
+| <code>Sprite_BuildOam</code> || <code>0x0800A188</code> || <code>0x0800A394</code> || <code>0x0800A414</code> || <code>0x0800A0DC</code>
+|-
+| <code>Sprite_BuildOamAffine</code> || <code>0x0800A52C</code> || <code>0x0800A738</code> || <code>0x0800A7B8</code> || <code>0x0800A480</code>
+|-
+| <code>Sprite_BuildOamAffineBig</code> || <code>0x0800AA68</code> || <code>0x0800AC74</code> || <code>0x0800ACF4</code> || <code>0x0800A9BC</code>
+|-
+| <code>AnimChannel_Draw</code> || <code>0x0800CB04</code> || <code>0x0800CD10</code> || <code>0x0800CD90</code> || <code>0x0800CA50</code>
+|}
+
+== Versions ==
+{| class="wikitable"
+! !! US !! EU !! JP !! Prototype
+|-
+| Banks || 444 || 444 || 444 || 456
+|-
+| Animations || 855 || 858 || 856 || 860
+|-
+| Frames || 5312 || 5315 || 5313 || 5389
+|}
+In the prototype, bank ids are shifted in places: prototype = US + 4 for banks <code>0x13D</code>-<code>0x155</code>, US + <code>0xE</code> for <code>0x1A6</code>-<code>0x1B7</code> and US + 5 for the intro banks <code>0x176</code>-<code>0x179</code>. It also stores many more banks uncompressed (299 of 456). Several banks belong to classes that are never placed, such as the Kastle Kaos swirl (bank 259) and the map glow (bank 435); see [[Unused content]].
+
+== Tools ==
+* <code>tools/anims.py &lt;ver&gt; list</code>, <code>show &lt;bank&gt;</code> and <code>render &lt;bank&gt;</code> list banks and render one PNG sheet per animation.
+* <code>tools/extract_sprites.py</code> (kind <code>sprites</code>) exports every bank: one PNG per frame on a shared canvas, a sheet, an animated GIF timed by the animation's script (or by its advance speed, or a fixed delay), renders in alternate palettes used by the code, and JSON with the piece layout and the scripts and their call sites. US: 444 banks, 855 animations, 5312 frames. See [[Asset extraction]].
+
+[[Category:Data formats]]

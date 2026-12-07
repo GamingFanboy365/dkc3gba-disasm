@@ -1,0 +1,78 @@
+{{Infobox format
+|name=Debug features
+|kind=Developer leftovers
+|location=Code (all versions), file offsets 0xFD0000-0xFE4000
+|reader=<code>SpriteGrid_Update</code> (US 0x0807DC10), <code>Snd_Error</code> (prototype 0x080A9474)
+|extractor=<code>tools/rominfo.py</code>, <code>tools/extract.py</code> (raw)
+}}
+'''Debug features''' are the developer tools and debugging traces that remain in the ROMs of ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. None of them can be reached in normal play. Everything here was checked in the ROMs; addresses are US unless a table gives others. For other leftovers see [[Unused content]].
+
+[[File:Unused_SPRITE_GRID.png|thumb|Room 0, SPRITE GRID: the background of the animation tester.]]
+== Animation tester (SPRITE GRID) ==
+Frontend screen 50 (prototype screen 48) uses level record 0, '''SPRITE GRID''', with music 0. No menu leads to it. It draws a cyan grid with two copies of a sprite from animation bank <code>0x139</code>, and lets the user build a sequence of up to 257 steps:
+{| class="wikitable"
+! Keys !! Action
+|-
+| A / B || next / previous step (0-256)
+|-
+| Up / Down || change the animation used by that step (wraps at the bank's animation count)
+|-
+| Left / Right || change the frame used by that step (wraps at the animation's frame count)
+|-
+| Start || toggle playback of the built sequence (state <code>+0x274</code>)
+|}
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>SpriteGrid_Init</code> || <code>0x0807DBC0</code> || <code>0x0807E7B0</code> || <code>0x0807EC54</code> || <code>0x0807B84C</code>
+|-
+| <code>SpriteGrid_Update</code> || <code>0x0807DC10</code> || <code>0x0807E800</code> || <code>0x0807ECA4</code> || <code>0x0807B89C</code>
+|}
+The tester gets its bank with <code>GetAnimBank</code> (US <code>0x08009A48</code>); see [[Animation bank format]]. Its screen number (<code>0x32</code>, prototype <code>0x30</code>) is never passed by any code. The tester is still in all four builds.
+
+== Test rooms ==
+Record 1, '''Trev's Test Level''', is a second test room. Entering it as a level hangs, because its placement list id is <code>0xFFFF</code>. See [[Unused content]] and [[Level table]].
+
+== Debugger leftovers at the end of the ROM ==
+The cartridge bus mirrors the 16 MiB ROM, so addresses <code>0x09FDxxxx</code>/<code>0x09FExxxx</code> read file offsets <code>0xFDxxxx</code>/<code>0xFExxxx</code>. See [[ROM map]].
+{| class="wikitable"
+! Bus address !! File offset !! Contents
+|-
+| <code>0x09FD0000</code> || <code>0xFD0000</code> || AGBPrint log buffer. US (954 bytes) and EU (2214 bytes) hold the text printed during a real test session; JP's buffer is blank (<code>FF</code>); the prototype has no log
+|-
+| <code>0x09FE0000</code>-<code>0x09FE4000</code> || <code>0xFE0000</code> || A debugger monitor module: ARM/Thumb code linked to run at <code>0x09FE0000</code>, starting with four <code>b 0x09FE0040</code> vectors, using <code>0x09FE2xxx</code> as work RAM and handshaking through <code>0x09FE20F8</code>/<code>0x09FE2FFE</code>. The game never calls it. It differs byte for byte between versions because its work area holds runtime state. Probably the development hardware's monitor stub; the exact tool is not confirmed
+|-
+| - || <code>0xFFF000</code>-<code>0xFFFEFF</code> || About 3.8 KB of mostly-zero data that differs per version; probably also debugger work RAM. Not identified
+|}
+
+=== The developer log ===
+The log starts with a banner "DK3 START", then prints the save layout ("EEPROM SIZE: 512", "EEPROM SAVE SIZE: 120 *3", "EEPROM GLOBAL SIZE: 136", "EEPROM TOTAL USE: 496"), then one block for each background loaded: "NEW BACKGROUND :" with a level-record number and name, the sizes of each layer's fours, chars and map, and the background type (for example <code>DM_1024</code> or <code>DM_DLOAD_2_LAYERS</code>).
+* US loads 206 Warning Page and 28 Barrel Drop Bounce.
+* EU loads 241 Warning Page, 200 Diddymask Frontend, 167 Title Screen, 189 FRONTEND and 11 Springin' Spiders.
+The log confirmed the [[Save data format]] (3 slots of 120 bytes plus 136 bytes of global data, 496 of 512 bytes) and the meaning of archive types 2, 3 and 4: the Warning Page's "fours layer 0:1172", "chars, size:368, 0x2e00" and "map layer 0 size :76" match type 2 #93, type 4 #98 and type 3 #370 exactly, and all eight figures for Barrel Drop Bounce match too. See [[Resource archive]] and [[Background format]].
+
+== Debug checks in the code ==
+* '''State validators''' (US <code>0x08061170</code> and <code>0x08061614</code>) check that Dixie's or Kiddy's state pointer is one of their known states. Nothing calls them.
+* Five empty '''level hooks''' (<code>0x080AC550</code>-<code>0x080AC560</code>) are still called from level entry, player contact and stomp code; they look like compiled-out debug or statistics hooks [tentative].
+* An empty <code>bx lr</code> hook sits inside the heap code at <code>0x08005030</code>.
+* '''Sound driver''': retail keeps the 33 "AUDIO ERROR, ..." strings (<code>gSndErrorStrings</code>, US <code>0x080AFD0C</code>) but no code prints them. When the ARM sound code size word (<code>gSndArmCodeSize</code>) does not match, retail <code>Snd_Init</code> executes the undefined Thumb instruction <code>0xEFFF</code> at <code>0x080AEE46</code>. See [[Sound driver]].
+* The internal room names (from US <code>0x080E2734</code>, EU <code>0x080E38FC</code>, JP <code>0x080E3D78</code>) are copied into the room descriptor but never displayed.
+
+== Soft reset ==
+<code>UpdateKeys</code> (US <code>0x08002014</code>, EU <code>0x08002160</code>, JP <code>0x080021DC</code>, prototype <code>0x08001FE8</code>) soft-resets the console through the BIOS (<code>Bios_SoftResetWithRamReset</code>) when A+B+START+SELECT are held, unless <code>gSoftResetDisabled</code> (<code>0x03000260</code>, prototype <code>0x03000320</code>) is set.
+
+== Prototype only ==
+The prototype (2005-05-06) has more debugging code:
+* A '''build-date screen''' (<code>BuildDateScreen</code>, <code>0x080002C0</code>): if A+SELECT+L are held at power-on, it shows the game title and "May 6 2005 15:23" and waits for a key. Retail goes straight to the game loop.
+* '''AGBPrint''' (Nintendo's debug-print library, <code>0x080D74DC</code>-<code>0x080D7963</code>), newlib stdio with floating-point printf, ARM semihosting syscalls (<code>swi 0xAB</code>) and libgcc integer division: about 17 KB in all. <code>AGBPrintInit</code> and <code>AGBAssert</code> are never called.
+* '''<code>Snd_Error</code>''' (<code>0x080A9474</code>), the only way into that code: it prints an "AUDIO ERROR" line to the log and stops with <code>swi 0xFF</code>. It runs on six checks: invalid tune number, more than 16 tracks in a song, playback frequency too high, ARM code size (it must be <code>0x1510</code> there), invalid sound effect number and section start point not found. A Thumb stub (<code>0x080A9588</code>) prints a per-track "too many notes" message.
+* The prototype's ARM sound code also has assert traps (undefined instruction <code>0xE7FFFFFF</code>), for example "adsr_acts table exceeded" and "midi delta time too big".
+* No cheats: <code>Cheat_IsValid</code> always returns 0 and <code>Cheat_Enter</code> is empty. Retail's codes are listed in [[Cheat codes]].
+See [[Prototype (2005-05-06)]].
+
+== Tools ==
+* <code>tools/rominfo.py</code> prints each image's header, save library and layout: the US image has data up to <code>0xFC0000</code>, <code>FF</code> padding to <code>0xFD0000</code> and then the debugger data; JP is padded with <code>FF</code> from <code>0xF40000</code> to <code>0xFE0000</code>, which is why its log buffer is blank.
+* The SPRITE GRID room is exported as an image by the backgrounds extractor; see [[Asset extraction]].
+
+[[Category:Unused content]]
+[[Category:Subsystems]]

@@ -1,0 +1,36 @@
+{{Infobox enemy
+|name=Killer bee
+|image=Killer_bee.gif
+|type=Swarm of red bees
+|defeat=Cannot be defeated; outrun it
+|levels=[[Riverside Race]]
+|class=169
+|bank=152
+}}
+'''Killer bees''' are a swarm of red bees that chase the Kongs in [[Riverside Race]] in [[Kremwood Forest]].
+
+== Behaviour ==
+The swarm is one actor (class 169, <code>KillerBees_Init</code>). It waits until the player's x passes its start x (<code>KillerBees_StateWait</code>), then chases the player at up to 2 pixels per frame (<code>KillerBees_StateChase</code>). It never flies lower than 64 pixels above the water. When it reaches the end of its x range (start x plus a placement distance) it stops chasing and flies off upwards.
+
+The wait state compares the player's '''y''' coordinate with the end of the swarm's x range. This looks like a mistake in the original code.
+
+== Defeating it ==
+The class has no message handler or defeated state; the swarm can only be escaped.
+
+== Appearances ==
+4 swarms, all in [[Riverside Race]].
+
+== Colour variants ==
+None (bank 152, palette 200).
+
+== Version differences ==
+The number of placements is the same in all retail versions. In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the class is 163.
+
+== Technical details ==
+* <code>KillerBees_Init</code> <code>0x08073304</code>, <code>KillerBees_Update</code> <code>0x0807338C</code>, <code>KillerBees_StateWait</code> <code>0x080733F4</code>, <code>KillerBees_StateChase</code> <code>0x08073424</code>.
+* Fields: +0xB4 start x, +0xB8 start x plus placement +0xA.
+
+== See also ==
+* [[Riverside Race]]
+
+[[Category:Kremwood Forest]]

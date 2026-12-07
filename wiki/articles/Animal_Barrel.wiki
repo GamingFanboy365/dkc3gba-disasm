@@ -1,0 +1,32 @@
+{{Infobox item
+|name=Animal Barrel
+|image=Animal_Barrel.gif
+|type=Barrel that turns a Kong into an animal friend
+|effect=The Kong who jumps in becomes the animal shown on it
+|total=21 animal barrels and 16 animal crates (US)
+|class=45 (barrel); 37, 38 (crates)
+}}
+An '''Animal Barrel''' turns the Kong who jumps into it into an animal friend for a while. It is one of two ways the game hands out animals; the other is the '''animal crate''', a box that releases an animal for the Kongs to ride or to follow them. Each animal section ends at a [[No Animal Sign]].
+
+== Animal Barrel (class 45) ==
+When a Kong enters it (message 4, <code>EnguardeBarrel_HandleMessage</code>), the barrel switches off its collision and wobbles, with sound 0x96 (<code>EnguardeBarrel_StateEntered</code>). The Kong's "to animal" state then creates the animal friend and removes the barrel; the player data keeps a link to the barrel, whose fields name the animal class. The disassembly calls the class <code>EnguardeBarrel</code>, but it is placed in levels with several different animals.
+
+21 placements in the US version, including [[Squirt's Showdown]] and [[Barbos's Barrier]] among the boss levels, and [[Stampede Sprint]], [[Tyrant Twin Tussle]] and [[Swoopy Salvo]] in [[Krematoa]].
+
+== Animal crates (classes 37 and 38) ==
+* Class 37 is a crate with a picture of the animal on it (<code>EllieCrate_GetIconBank</code>). Hitting or touching it (message 1 or 0xC-0x10) breaks it with sound 0x14 and creates the animal named by placement +8: 0 [[Ellie]], 1 [[Enguarde]], 2 [[Squawks]], 3 a purple variant of Squawks, 4 [[Squitter]] (<code>EllieCrate_GetAnimalClass</code>). 10 placements: [[Pot Hole Panic]] has 4.
+* Class 38 releases [[Parry]], who flies above the Kongs and collects items, rather than being ridden. 6 placements: [[Squeals on Wheels]], [[Rocket Barrel Ride]], [[Barrel Drop Bounce]], [[Ropey Rumpus]] and [[Stampede Sprint]] (one in the level, one in a bonus room).
+
+== Technical details ==
+* <code>EnguardeBarrel_Init</code> <code>0x08017D38</code>, <code>EnguardeBarrel_HandleMessage</code> <code>0x08017E7C</code>, <code>EnguardeBarrel_StateEntered</code> <code>0x08017EB8</code>; collision group 53.
+* <code>EllieCrate_Init</code> <code>0x08018550</code>, <code>EllieCrate_HandleMessage</code> <code>0x080186D8</code>, <code>EllieCrate_GetAnimalClass</code> <code>0x08018698</code>; collision group 34.
+* <code>ParryCrate_Init</code> <code>0x08018770</code>, <code>ParryCrate_HandleMessage</code> <code>0x080187E8</code>.
+* Animal classes: 22 Ellie, 23 Enguarde, 24 and 25 Squawks, 26 Squitter, 27 Parry.
+
+== See also ==
+* [[No Animal Sign]]
+* [[Ellie]]
+* [[Enguarde]]
+* [[Squitter]]
+
+[[Category:Barrels]]

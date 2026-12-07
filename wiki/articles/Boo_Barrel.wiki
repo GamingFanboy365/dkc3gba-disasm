@@ -1,0 +1,28 @@
+{{Infobox item
+|name=Boo Barrel
+|image=Boo_Barrel.gif
+|type=Ghostly barrel cannon
+|effect=Fades in and out; fires the Kongs in a random allowed direction
+|total=27 (US)
+|class=180
+}}
+The '''Boo Barrel''' is a ghostly barrel cannon that keeps fading in and out of sight. It appears only in [[Creepy Caverns]] in [[Kaos Kore]]. The Kongs can only jump into it while it is visible, and they cannot be sure in advance which way it will fire them. The disassembly calls the class <code>GhostBarrel</code>.
+
+== How it works ==
+* <code>GhostBarrel_StateHidden</code>: invisible, collision off, counting down the hidden time (placement +0xC × 60/256 frames).
+* <code>GhostBarrel_StateShown</code>: it appears with sound 0x30, registers collision group 0x5D, picks a new direction and flickers shortly before it hides again. The shown time is placement +0xA × 60/256 frames.
+* <code>GhostBarrel_PickDirection</code> chooses at random among the directions allowed by a mask in placement +0x14 (or uses a fixed direction from its high byte), and turns the sprite to match.
+* When a Kong enters (message 4), <code>GhostBarrel_StateLoaded</code> holds the Kongs and then fires them in the chosen direction with sound 9.
+
+== Appearances ==
+27 in the US version, all in [[Creepy Caverns]]: 23 in the level and 4 in its bonus rooms.
+
+== Technical details ==
+* <code>GhostBarrel_Init</code> <code>0x08065044</code>, <code>GhostBarrel_HandleMessage</code> <code>0x080650B4</code>, <code>GhostBarrel_PickDirection</code> <code>0x08065110</code>, <code>GhostBarrel_StateShown</code> <code>0x080651C8</code>, <code>GhostBarrel_StateLoaded</code> <code>0x0806526C</code>.
+* Sprite bank 279.
+
+== See also ==
+* [[Barrel Cannon]]
+* [[Creepy Caverns]]
+
+[[Category:Barrels]] [[Category:Kaos Kore]]

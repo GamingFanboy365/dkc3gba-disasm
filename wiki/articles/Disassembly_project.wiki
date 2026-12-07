@@ -1,0 +1,123 @@
+{{Infobox format
+|name=Disassembly project
+|kind=Byte-matching disassembly, symbol files, research notes and tools
+|location=<code>asm/</code>, <code>symbols/</code>, <code>docs/</code>, <code>tools/</code>
+|reader=<code>tools/gen_asm.py</code>
+|extractor=<code>tools/extract.py</code>
+}}
+The '''disassembly project''' is the source of the technical articles on this wiki: a complete, re-assemblable disassembly of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' that rebuilds each of the four known builds byte for byte, with every function named, plus research notes and tools that decode and extract the game's data.
+
+== Versions covered ==
+{| class="wikitable"
+! Id !! Build !! Game code !! SHA-1
+|-
+| <code>us</code> || Donkey Kong Country 3 (USA) || BDQE || <code>c50982b4c26e25ba3538be97b585d95737d7ade7</code>
+|-
+| <code>eu</code> || Donkey Kong Country 3 (Europe; English, French, German, Spanish, Italian) || BDQP || <code>aa4eaf41d1339451ae42ef99d0c931fe624bd6fa</code>
+|-
+| <code>jp</code> || Super Donkey Kong 3 (Japan) || BDQJ || <code>4657c3070bd7ad8ce89f0491fc0f19a4f14ada88</code>
+|-
+| <code>e3</code> || the prototype (2005-05-06) || A5NE || <code>6e4855197b7deffd089dfde46875bebdc4739fa2</code>
+|}
+See [[Game versions]] and [[Prototype (2005-05-06)]].
+
+== Repository layout ==
+{| class="wikitable"
+! Path !! Contents
+|-
+| <code>asm/&lt;ver&gt;/</code> || generated assembly: <code>rom.s</code>, one <code>code_NN.s</code> per 64 KiB of the code area, <code>data_syms.inc</code>, <code>functions.txt</code> (every function found, with its mode) and <code>stats.json</code>
+|-
+| <code>asm/macros.inc</code> || shared assembler macros
+|-
+| <code>symbols/&lt;ver&gt;.sym</code> || names: <code>&lt;address&gt; &lt;name&gt; [; comment]</code>
+|-
+| <code>docs/notes.md</code> || data formats, regional differences, unused content and prototype differences, each item marked as verified in the ROM or only reported
+|-
+| <code>docs/subsystems.md</code> || per-subsystem notes: structures, state machines, game modes
+|-
+| <code>docs/game_facts.md</code> || general game facts gathered for the wiki
+|-
+| <code>docs/levels_&lt;ver&gt;.txt</code>, <code>songs_&lt;ver&gt;.txt</code>, <code>resources_&lt;ver&gt;.txt</code> || dumps of the level table, the song headers and the resource archive (with the decompression test)
+|-
+| <code>docs/funcmap_us_&lt;ver&gt;.csv</code> || function addresses matched between US and the other builds
+|-
+| <code>docs/actor_classes_us.txt</code> || the actor class list
+|-
+| <code>patches/</code> || IPS patches built by <code>tools/make_patches.py</code>
+|-
+| <code>tools/</code> || the scripts below
+|}
+No ROM data is stored: the ROMs (<code>baserom_&lt;ver&gt;.gba</code>) must be supplied by the user, and everything that is not decoded code is pulled from them at build time.
+
+== Building ==
+<code>make</code> assembles each version with <code>arm-none-eabi-as -mcpu=arm7tdmi</code>, links it at <code>0x08000000</code>, converts it to a raw binary <code>build/&lt;ver&gt;.gba</code> and checks all four against <code>checksums.sha1</code>. <code>make regen</code> runs <code>tools/gen_asm.py</code> for every version; <code>make clean</code> removes <code>build/</code>. Each <code>rom.s</code> includes the code files and then <code>.incbin</code>s the rest of the baserom (from US offset <code>0xDF514</code>, EU <code>0xF2C54</code>, JP <code>0xE0B64</code>, prototype <code>0xDD7C0</code>).
+
+=== How the assembly is generated ===
+<code>tools/gen_asm.py</code> is a recursive-descent disassembler (using Capstone) over the first 1 MiB of the ROM, where all game code lives:
+* It starts from the ARM entry point at <code>0x08000000</code>, every symbol in the symbol file, and every Thumb function pointer in the ROM that lands on a <code>push</code>, and follows branches, calls, ARM/Thumb switches and code pointers loaded from literal pools.
+* Literal pools become <code>.word</code>s and switch tables become tables of labels that are followed in turn.
+* Anything not proven to be code stays <code>.incbin</code>.
+* A validation loop replaces anything the assembler rejects or encodes differently with raw <code>.hword</code>/<code>.word</code> and repeats until the build matches.
+* The sound driver's assert traps (ARM <code>0xE7FFFFFF</code>, Thumb <code>0xEFFF</code>) are known undefined instructions.
+The output is regenerated as analysis improves; names and fixes go into <code>symbols/</code> and <code>docs/</code>, never into <code>asm/</code> by hand.
+
+== Symbols ==
+Each line of a symbol file is an address, a name and an optional comment. Thumb functions are listed at their even address; ARM code is marked <code>; arm</code>. A comment starting with <code>data</code> makes a data symbol, written to <code>data_syms.inc</code> and used by name in literal pools; one starting with <code>local</code> names a label inside a function (for example a shared epilogue reached with a long <code>bl</code>), which is not counted as a function. The files hold 5988 (US), 6001 (EU), 6001 (JP) and 6023 (prototype) lines.
+
+<code>tools/symbols.py port &lt;from&gt; &lt;to&gt;</code> carries names to another version: it matches the first 32 bytes of each function with calls and pointer-like words wildcarded, then pairs further functions through the call graph and literal pools. <code>tools/funcmatch.py</code> matches functions between two ROMs by fingerprint.
+
+== Progress ==
+<code>tools/symbols.py progress</code> prints the table kept in the README:
+{| class="wikitable"
+! Version !! Builds byte-identical !! Code area decoded !! Code area explained !! Functions named
+|-
+| USA (BDQE) || yes || 79.5% || 100.0% || 5683 / 5683
+|-
+| Europe (BDQP) || yes || 73.6% || 100.0% || 5698 / 5698
+|-
+| Japan (BDQJ) || yes || 79.6% || 100.0% || 5701 / 5701
+|-
+| Prototype (A5NE) || yes || 79.4% || 100.0% || 5710 / 5710
+|}
+"Code area decoded" is the share of the code area that the generator decodes as instructions, literal pools and jump tables; "explained" also counts raw bytes covered by a named data symbol. The US code area is 914708 bytes with 294032 instructions.
+
+== Tools ==
+{| class="wikitable"
+! Script !! Purpose
+|-
+| <code>rominfo.py</code> || identify dumps by hash; header, save type, crt0 and padding layout
+|-
+| <code>gen_asm.py &lt;ver&gt;</code> || generate the byte-matching disassembly
+|-
+| <code>disasm.py</code>, <code>showfunc.py</code> || quick Thumb/ARM disassembly of an address; print a function from the generated assembly
+|-
+| <code>symbols.py</code>, <code>funcmatch.py</code> || port symbols, print progress; match functions between versions
+|-
+| <code>levels.py &lt;ver&gt;</code> || dump the [[Level table]] with the developers' room names
+|-
+| <code>actors.py</code>, <code>actor_names.py</code> || actor placement lists; identified actor classes (see [[Actor system]])
+|-
+| <code>decompress.py</code> || [[Resource archive]] reader with every [[Compression]] method and a self-test
+|-
+| <code>text.py</code> || dump every text bank, including Japanese and the credits (see [[Text format]])
+|-
+| <code>anims.py</code> || list, dump and render animation banks (see [[Animation bank format]])
+|-
+| <code>render_bg.py</code> || render room backgrounds (see [[Background format]])
+|-
+| <code>songs.py</code> || list the song headers (see [[Sound driver]])
+|-
+| <code>extract.py</code> and <code>extract_*.py</code> || export every asset kind (see [[Asset extraction]])
+|-
+| <code>make_patches.py</code> || build the IPS patches
+|-
+| <code>mgba_harness/</code> || a headless emulator harness on libmgba: breakpoints, stepping, memory pokes, save states, screenshots, calling game functions; <code>spawn_actor.py</code> identifies an actor class by spawning it next to the player and comparing against a control run
+|-
+| <code>wiki_check.py</code>, <code>wiki_images.py</code> || check the wiki articles' links, templates and images; collect the referenced images from <code>extracted/</code> for upload
+|}
+Most tools need Python 3; <code>disasm.py</code> and <code>gen_asm.py</code> need Capstone, and the image tools need Pillow (and numpy for background and audio rendering).
+
+== Patches ==
+<code>patches/proto_poisonous_pipeline_fix.ips</code> applies only to the prototype (2005-05-06). Poisonous Pipeline crashes that build on load: the cell-list query functions keep a 64-entry list on the stack, but seven entries in that room cover 72 grid cells, so the overflow overwrites the saved return address. The patch gives them retail's 72-entry buffers. See [[Prototype (2005-05-06)]].
+
+[[Category:Subsystems]]

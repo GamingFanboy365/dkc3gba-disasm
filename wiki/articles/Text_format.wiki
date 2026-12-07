@@ -1,0 +1,125 @@
+{{Infobox format
+|name=Text format
+|kind=Text banks (archive type 8)
+|location=Resource archive type 8 (US bank 0 at 0x08692170)
+|reader=<code>GetText</code> (US 0x08002E60), <code>TextCache_LoadGroup</code> (US 0x08002C94)
+|extractor=<code>tools/text.py</code>, <code>tools/extract_text.py</code> (kind <code>text</code>)
+}}
+The '''text format''' covers how ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' stores its dialogue, menus, level names and credits. All text is in type 8 of the [[Resource archive]], as banks of compressed string groups. Text is drawn into sprites or a text layer with the game's own [[Fonts]].
+
+== Banks ==
+{| class="wikitable"
+! Version !! Banks !! Contents
+|-
+| US || 2 || English main bank, secondary bank
+|-
+| EU || 6 || English, French, Spanish, Italian and German main banks, secondary bank
+|-
+| JP || 2 || Japanese main bank, secondary bank
+|-
+| Prototype || 2 || English main bank, secondary bank
+|}
+<code>GetText(id)</code> serves ids below 10000 from the main bank chosen by <code>gLanguage</code> (<code>0x0300101C</code>; EU 0-4 = English, French, Spanish, Italian, German), and ids from 10000 from the last bank (index id - 10000). The secondary bank holds the credits (string 10000; the prototype splits them into 10000 and 10001). Unlike the other archive types, a text bank has no compression header of its own.
+
+== Bank layout ==
+{| class="wikitable"
+! Part !! Type !! Meaning
+|-
+| header || u32 || number of groups
+|-
+| group table || n x 8 bytes || <code>{u16 first id, u16 last id, u32 offset}</code>; the offsets are relative to the index table
+|-
+| index table || u16[] || one entry per string id (counted from the bank's first id): offset / 4 of the string record inside its unpacked group
+|-
+| groups || blobs || each group is a normal archive blob (compression header + data, any method; see [[Compression]])
+|}
+US bank 0 has 454 strings in six groups: 0-4, 5-23, 24-30, 31-37, 38 and 39-453. The EU banks have 456 strings each, the prototype's main bank 446.
+
+== String records ==
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u32 || flags: <code>0x100</code> message and dialogue text (US 392 strings; clear on 62 labels, menu items and lists), <code>0x2000</code> 16-bit text (every JP string)
+|-
+| <code>+4</code> || bytes || NUL-terminated text (or 16-bit codes in JP)
+|}
+Control codes in the Latin banks:
+{| class="wikitable"
+! Code !! Meaning
+|-
+| <code>0x0A</code> (<code>\n</code>) || new line
+|-
+| <code>0x0C</code> || new dialogue page
+|-
+| <code>0x01</code>-<code>0x12</code> (other than <code>0x0A</code>, <code>0x0C</code>) || inline icons (below)
+|-
+| <code>XXXXX</code> || replaced by the player's name
+|-
+| <code>XX</code> / <code>YY</code> || replaced by numbers
+|}
+
+== Inline icons ==
+Bytes below <code>0x20</code> (except <code>0x0A</code>) are drawn as small animated sprites from animation bank 116 (prototype 126), with up to 4 at a time. The table <code>gTextIconTable</code> (US <code>0x086EBF8C</code>, EU <code>0x08709BC8</code>, JP <code>0x086F221C</code>, prototype <code>0x087288A4</code>) has 13 entries in US and EU, 17 in JP and 10 in the prototype, each 0x10 bytes: <code>{s16 anim bank (-1 none), s16 animation, s16 control code, s16 width, u32 animate mode (0 none, 1 once, 2 loop, 3 ping-pong), s16 speed (48), s16 0}</code>.
+{| class="wikitable"
+! Code !! Icon !! Width
+|-
+| <code>0x01</code> / <code>0x02</code> || A / B button || 12
+|-
+| <code>0x0B</code> || d-pad || 12
+|-
+| <code>0x06</code> / <code>0x07</code> || Up / Down || 10
+|-
+| <code>0x08</code> / <code>0x09</code> || Left / Right || 12
+|-
+| <code>0x04</code> / <code>0x05</code> || L / R || 23
+|-
+| <code>0x0F</code>-<code>0x12</code> || no sprite || 0
+|}
+JP adds <code>0xFE0F</code>-<code>0xFE12</code>, which can never match because the lookup compares one byte; the prototype stops at <code>0x0F</code>. Code <code>0x0F</code> follows "Kiddy Kong" in the US, EU and prototype text and draws nothing. The French bank has <code>0x09</code> twice, which would draw a Right-arrow inside a sentence. Otherwise no text uses the button icons.
+
+== Japanese text ==
+JP strings (flag <code>0x2000</code>) are 16-bit:
+* The low byte is the glyph. <code>0x80</code>-<code>0xF6</code> are kana and punctuation in the order あいうえお...わをん, アイウエオ...ワンヲ, the small kana, then ・…～？！。、「」゛゜. Codes below <code>0x80</code> are the small font's Latin glyphs (from ASCII <code>0x20</code>); the dash <code>0x10</code> is used as the long-vowel mark, and <code>0x0000</code> is a space.
+* A high byte of <code>0x0E</code> or <code>0x0F</code> draws a dakuten or handakuten over the glyph.
+* <code>0xFFFF</code> new line, <code>0xFFFE</code> new dialogue page, <code>0xFFFD</code> end of string; <code>0xFE10</code>, <code>0xFE11</code> and <code>0xFE12</code> insert a number, the player's name and a second number.
+* There is no kanji, and the font has no katakana ヘ or リ, so the hiragana へ and り are used in katakana words (for example カミソりけいこく, Razor Ridge).
+* JP <code>GetFont</code> switches to font 4 (8x8) or font 5 (8x16) for these strings. The Music Player's track names stay in English.
+
+== Text cache and rendering ==
+* <code>TextCache_LoadGroup</code> unpacks a group into <code>gTextCache</code> (<code>0x03000DC0</code>, up to 4 groups, 12-byte entries); <code>TextCache_Reset</code> runs every frame in the game loop, and <code>TextCache_LoadForGameMode</code> loads the groups a game mode needs (boss rooms also load group 5).
+* <code>TextSprite_Create</code> measures the string, picks the smallest of 28 text-sprite canvases from <code>gTextSpriteSizes</code> (US <code>0x086EC05C</code>, EU <code>0x08709C98</code>, JP <code>0x086F232C</code>, prototype <code>0x08728944</code>; entries <code>{OBJ w, OBJ h, pieces, anim bank 76-103, tile bytes, max text width, max text height, columns}</code>) and draws each glyph into OBJ VRAM. <code>TextSprite_PickSize</code> chooses the entry with the fewest tile bytes that fits.
+* Dialogue boxes use the BG layer whose flags include <code>0x100</code>; page rendering stops at <code>0x0C</code>, and a tick sound (<code>0x87</code>) plays while the text types out.
+
+== Differences between versions ==
+* '''US and EU English''' differ in only four places: EU adds the "Language" option and the five language names (so EU ids from 53 are shifted by 1, and by 2 from 56); Music Player song 10 is "Banana Queen" in US and "Jungle Ambience" in EU; Cranky mentions a different magazine ("the Nintendo Power guide" in US, "Nintendo Official Magazine UK" in EU); "RATING: " versus "RATING : ".
+* The '''prototype''' has many punctuation and grammar differences, no Music Player strings, a fifth Funky challenge ("Challenge 5 - Slalom"), different Funky, Cranky and Swanky lists and other wording; see [[Prototype (2005-05-06)]].
+* The '''credits''' differ between the prototype, US/JP and EU; see [[Credits]] and [[Regional differences]].
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>GetText</code> || <code>0x08002E60</code> || <code>0x08002FE8</code> || <code>0x08003068</code> || <code>0x08002E30</code>
+|-
+| <code>TextCache_LoadGroup</code> || <code>0x08002C94</code> || <code>0x08002E1C</code> || <code>0x08002E9C</code> || <code>0x08002C64</code>
+|-
+| <code>TextCache_Reset</code> || <code>0x08002C58</code> || <code>0x08002DA8</code> || <code>0x08002E28</code> || <code>0x08002C28</code>
+|-
+| <code>TextCache_LoadForGameMode</code> || <code>0x080DD83C</code> || <code>0x080DE9EC</code> || <code>0x080DEE8C</code> || <code>0x080D73CC</code>
+|-
+| <code>TextBox_RenderPage</code> || <code>0x0800E26C</code> || <code>0x0800E478</code> || <code>0x0800E528</code> || <code>0x0800E20C</code>
+|-
+| <code>TextSprite_Create</code> || <code>0x0800EEE8</code> || <code>0x0800F0F4</code> || <code>0x0800F56C</code> || <code>0x0800EE80</code>
+|-
+| <code>TextSprite_PickSize</code> || <code>0x0800F1AC</code> || <code>0x0800F3B8</code> || <code>0x0800F960</code> || <code>0x0800F128</code>
+|-
+| <code>TextIcon_GetWidth</code> || <code>0x0800D3A8</code> || <code>0x0800D5B4</code> || <code>0x0800D634</code> || <code>0x0800D2F4</code>
+|-
+| <code>TextIcons_Update</code> || <code>0x0800D2A0</code> || <code>0x0800D4AC</code> || <code>0x0800D52C</code> || <code>0x0800D1EC</code>
+|}
+
+== Tools ==
+* <code>tools/text.py &lt;ver&gt; [bank]</code> prints a bank, including the JP 16-bit decoding.
+* <code>tools/extract_text.py</code> (kind <code>text</code>) writes every bank and language as text and JSON, with flags, raw bytes, the control codes found and the code or data that uses each id where known. US: 2 banks, 455 strings; EU: 6 banks, 2281 strings; prototype: 448 strings. See [[Asset extraction]].
+
+[[Category:Data formats]]

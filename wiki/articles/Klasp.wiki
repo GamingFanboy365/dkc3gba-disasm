@@ -1,0 +1,39 @@
+{{Infobox enemy
+|name=Klasp
+|image=Klasp.gif
+|type=Kremling with a TNT barrel, moving along ropes
+|defeat=Any hit makes it explode, so keep clear of the blast
+|levels=[[Kreeping Klasps]], [[Krevice Kreepers]], [[Stormy Seas]], [[Criss Kross Cliffs]]
+|class=96, 97
+|bank=127
+}}
+'''Klasp''' is a Kremling that hangs from a rope with a TNT barrel and slides along it. Klasps are a danger to Kongs hanging on ropes: they move towards a Kong who is hanging nearby.
+
+== Behaviour ==
+Klasps move along their rope (<code>Klasp_StatePatrol</code>). When the player hangs near them (<code>Klasp_IsPlayerHangingNear</code>, within 60 pixels vertically) they chase (<code>Klasp_StateChase</code>), and afterwards they return to their placement position (<code>Klasp_StateReturnHome</code>). They also have idle, fidget and turn animations. Their climbing sound is 0x3B or 0x3A depending on the direction.
+
+== Defeating it ==
+A Klasp is registered in collision group 0x41 (harmful). <code>Klasp_HandleMessage</code> sends it to <code>Klasp_StateExplode</code> for most kinds of hit: the TNT barrel blows up, taking the Klasp with it. Throwing a barrel at it from a safe place is the easiest way.
+
+== Appearances ==
+62 placements in the US version:
+* [[Kreeping Klasps]] (17, plus 4 in its bonus rooms)
+* [[Krevice Kreepers]] (29, plus 3 in its bonus rooms)
+* [[Stormy Seas]] (1, plus 3 in its bonus rooms)
+* [[Criss Kross Cliffs]] (5)
+Class 96 is used mainly in Krevice Kreepers and Criss Kross Cliffs, class 97 mainly in Kreeping Klasps.
+
+== Colour variants ==
+None; bank 127 uses palette 174, which the [[Kracka]] also uses.
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] (classes 92/93) <code>Klasp_StateExplode</code> does not stop a looping sound before the explosion.
+
+== Technical details ==
+* <code>Klasp96_Init</code> <code>0x08066C94</code>, <code>Klasp97_Init</code> <code>0x08066CD0</code>, <code>Klasp_InitCommon</code> <code>0x08066C3C</code>, <code>Klasp_HandleMessage</code> <code>0x08066BA8</code>, <code>Klasp_StateExplode</code> <code>0x080671FC</code>.
+
+== See also ==
+* [[TNT Barrel]]
+* [[Kong moves]]
+
+[[Category:Cotton-Top Cove]] [[Category:K3]] [[Category:Pacifica]] [[Category:Krematoa]]

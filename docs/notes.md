@@ -1053,7 +1053,7 @@ Side findings from running the prototype:
     * other objects: crates (Ellie 37, Parry 38), No Animal / No Nibbla / No Kroc / "!" signs (43, 184, 176, 174),
       level flagpole 50, platforms 127-131, Kong-Fused Cliffs fuse flame 179;
     * enemies: Bristles 74-76, Buzz 77-79/81, Skidda 86, Sneek 87-89 (+ Sneek wheel 117), Krumple 95, Klasp 96/97,
-      Bazuka 98, Bazza 105, Re-Koil 111-114, Koin 115, Nid 123/124, Booty Bird 125/126, Koco 134 (green) / 142 (red),
+      Bazuka 98, Bazza 105, Re-Koil 111-114, Koin 115, Nid 123/124, Booty Bird 125/126, Koco 132 (red) / 133-134, Bounty Bass 142/143,
       Knik-Knak 137-139 (red) / 140 (yellow), Gleamin' Bream 144/145, Kuff 'n' Klout 154/156, Knocka 161,
       Kracka 162, Karbine 163/164, killer bees 169, Kroc's crosshair 175;
     * bosses: Belcha 244, Arich 202*, KAOS 249*, Kroctopus 294*, Barbos 267, Baron K. Roolenstein 258;

@@ -1,0 +1,171 @@
+{{Infobox format
+|name=Save data format
+|kind=4 Kbit EEPROM: 3 slots of 0x78 bytes and a 0x88-byte global block
+|location=Cartridge EEPROM (512 bytes, 496 used); RAM copies at 0x03000F64 (slot) and 0x03000EDC (global)
+|reader=<code>SaveReadBlocks</code> (US 0x0800959C), <code>SaveSlot_Unpack</code> (US 0x080A62B8), <code>GlobalSave_Unpack</code> (US 0x080A6104)
+|extractor=none (the save is not part of the ROM)
+}}
+The '''save data format''' of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' is the layout of the cartridge's EEPROM: three save files of 120 bytes each and one 136-byte block of data shared by all files, such as the language and the minigame records. The game uses Nintendo's <code>EEPROM_V124</code> library, configured for the 4 Kbit chip.
+
+== EEPROM layout ==
+The 4 Kbit EEPROM has 64 blocks of 8 bytes (512 bytes). The game uses 496 of them. The developer debug log left in the ROM (see [[Debug features]]) prints the same numbers: "EEPROM SIZE: 512", "EEPROM SAVE SIZE: 120 *3", "EEPROM GLOBAL SIZE: 136", "EEPROM TOTAL USE: 496".
+{| class="wikitable"
+! Bytes !! EEPROM blocks !! Content
+|-
+| 0-119 || 0-14 || slot 1 (0x78 bytes)
+|-
+| 120-239 || 15-29 || slot 2
+|-
+| 240-359 || 30-44 || slot 3
+|-
+| 360-495 || 45-61 || global data (0x88 bytes)
+|}
+* Each slot starts with a signature, <code>"D315"</code> for a slot and <code>"G315"</code> for the global block.
+* A '''u16 checksum''' at <code>+6</code> is the sum of the halfwords from <code>+0x08</code> to the end of the block (<code>SaveSlot_Checksum</code>). The global block is checked the same way.
+* Erasing a slot fills its blocks with <code>0xEE</code>.
+* Writes go through <code>SaveIo_Begin</code> and <code>SaveIo_End</code>: interrupts are disabled, the sound mixer is halted, and the game waits 30 frames after the write.
+* <code>SaveWriteBlocks</code> and <code>SaveReadBlocks</code> move data in 8-byte blocks. A slot whose status is 0 is valid; the Erase button on the file-select screen needs one valid slot and the Copy button needs one valid and one invalid slot.
+
+== Slot fields ==
+<code>SaveSlot_Pack</code> and <code>SaveSlot_Unpack</code> copy fields between the slot buffer and <code>gGameState</code> (<code>0x03000440</code>). "?" marks fields whose meaning is not known; meanings marked as tested were confirmed by changing the value in an emulator.
+{| class="wikitable"
+! Slot offset !! Size !! <code>gGameState</code> !! Meaning
+|-
+| <code>+0x00</code> || 4 || n/a || signature <code>"D315"</code>
+|-
+| <code>+0x06</code> || 2 || n/a || checksum
+|-
+| <code>+0x08</code> || 1 || <code>+0x14</code> || probably the lead Kong (1 on a new game; read by <code>EnterLevel</code> and the player classes) (tentative)
+|-
+| <code>+0x09</code> || 3 || <code>+0x0C</code> || file name (default "DKC", tested)
+|-
+| <code>+0x0C</code> || 4 || <code>+0x08</code> || ? (the game state calls this the play time)
+|-
+| <code>+0x10</code> || 1 || <code>+0x00</code> || ? (the game state holds the player mode there; tentative)
+|-
+| <code>+0x11</code> || s8 || <code>+0x18</code> || lives (5 on a new game; tested)
+|-
+| <code>+0x12</code> || 2 || <code>+0x7A</code> || furthest level entered
+|-
+| <code>+0x14</code> || 2 || <code>+0x7C</code> || saved checkpoint room (set by a Star Barrel)
+|-
+| <code>+0x16</code> || s8 || <code>+0xE4</code> || world-map location (read by <code>EnterWorldMap</code>)
+|-
+| <code>+0x17</code> || s8 || <code>+0xE8</code> || ?
+|-
+| <code>+0x18</code>, <code>+0x1C</code> || 4 + 4 || <code>+0xEC</code>, <code>+0xF0</code> || ?
+|-
+| <code>+0x20</code>, <code>+0x22</code> || s16 + s16 || <code>+0xFC</code>, <code>+0x100</code> || the Kong's position on the world map in pixels (expanded to 24.8 fixed point)
+|-
+| <code>+0x24</code>-<code>+0x2F</code> || || <code>+0xCC</code>-<code>+0xDC</code> || ? (possibly vehicle or map state)
+|-
+| <code>+0x30</code>, <code>+0x32</code> || 2 + 2 || <code>+0x94</code>, <code>+0x98</code> || ? (<code>+0x94</code> is read by the Riverside Race; <code>+0x98</code> starts the race times)
+|-
+| <code>+0x34</code> || 1 || <code>+0xA4</code> || Bear Coins (tested)
+|-
+| <code>+0x35</code> || 13 || <code>+0xA5</code> || Bonus Coins, one bit each (98; tested)
+|-
+| <code>+0x42</code> || 6 || <code>+0xB2</code> || DK Coins, one bit each (46; tested)
+|-
+| <code>+0x48</code> || 1 || <code>+0xB9</code> || ?
+|-
+| <code>+0x49</code> || 1 || <code>+0xB8</code> || probably the Krematoa cogs, as bits (shown on the pause screen; tentative)
+|-
+| <code>+0x4A</code> || 15 || <code>+0xBA</code> || progress flags, 120 bits (<code>GetGameFlag</code>)
+|-
+| <code>+0x59</code> || 14 || <code>+0x80</code> || level status, 2 bits for each of 55 levels (bytes <code>55 55 ... 15</code> on a new game; tested)
+|-
+| <code>+0x67</code>, <code>+0x70</code> || 9 + 8 || <code>+0x164</code>, <code>+0x1A4</code> || ? (8 bytes at <code>+0x1A4</code> match the per-world best scores that [[Swanky's Dash data|Swanky's Dash]] keeps in the game state)
+|}
+The slot number of the file being played is kept at <code>+0x7C</code> of the RAM copy and is not saved.
+
+== Global block fields ==
+<code>GlobalSave_Pack</code> and <code>GlobalSave_Unpack</code> fill the global block; <code>gs</code> is <code>gGameState</code>.
+{| class="wikitable"
+! Offset !! Size !! Source !! Meaning
+|-
+| <code>+0x00</code> || 4 || n/a || signature <code>"G315"</code>
+|-
+| <code>+0x06</code> || 2 || n/a || checksum
+|-
+| <code>+0x08</code> || 1 || <code>gLanguage</code> (<code>0x0300101C</code>) || language: the text bank index (EU 0-4)
+|-
+| <code>+0x09</code> || 3 || <code>gs+0x10</code> || ? (a second 3-letter text)
+|-
+| <code>+0x0C</code>, <code>+0x0E</code> || 2 + 2 || <code>gs+0x216</code>, <code>gs+0x218</code> || probably the sound-effect and music volume (0x100 = full, the default) (tentative)
+|-
+| <code>+0x10</code> || 1 || <code>gs+0xC9</code> || ? (flags; bit 0 sends the title screen, music player and file select straight to the main menu)
+|-
+| <code>+0x11</code> / <code>+0x2C</code> || 9 x 3 / 9 x 1 || <code>gs+0x140</code> / <code>gs+0x15B</code> || 9 records of a 3-letter name and a value; 9 matches the nine Cranky's Dojo courses (tentative)
+|-
+| <code>+0x35</code> / <code>+0x4D</code> || 8 x 3 / 8 x 1 || <code>0x030005C4</code> / <code>0x030005DC</code> || 8 records of a name and a value; 8 matches the eight worlds of Swanky's Dash (tentative)
+|-
+| <code>+0x55</code> || 4 x 3 || <code>0x03000600</code> || 4 names; these are the initials of [[Funky's challenges|Funky's four challenges]]
+|-
+| <code>+0x61</code>-<code>+0x63</code> || 3 x 1 || <code>gs+0x1CC</code>, <code>gs+0x1D0</code>, <code>gs+0x1D4</code> || ? (the first three Funky challenge records live at these game-state fields; the copy code suggests they are saved here)
+|-
+| <code>+0x64</code> || 4 || <code>gs+0x1D8</code> || ? (perhaps the fourth record, the race)
+|-
+| <code>+0x68</code> / <code>+0x78</code> / <code>+0x82</code> || 5 x 3 / 5 x u16 / 5 x 1 || <code>gs+0x1EC</code> (stride 4) / <code>gs+0x200</code> / <code>gs+0x20A</code> || a 5-entry high-score table: name, score and an extra byte
+|}
+<code>GlobalState_SetDefaults</code> sets the language to 0, both volumes to 0x100 and <code>gs+0xC9</code> to 0.
+
+== Functions and variables ==
+{| class="wikitable"
+! Symbol !! US !! EU !! JP !! Prototype
+|-
+| <code>SaveIo_Begin</code> || <code>0x08009384</code> || <code>0x08009590</code> || <code>0x08009610</code> || <code>0x080092A0</code>
+|-
+| <code>SaveIo_End</code> || <code>0x080093B8</code> || <code>0x080095C4</code> || <code>0x08009644</code> || <code>0x080092D4</code>
+|-
+| <code>SaveSlot_Checksum</code> || <code>0x08009454</code> || <code>0x08009660</code> || <code>0x080096E0</code> || <code>0x08009374</code>
+|-
+| <code>SaveWriteBlocks</code> || <code>0x08009524</code> || <code>0x08009730</code> || <code>0x080097B0</code> || <code>0x08009444</code>
+|-
+| <code>SaveReadBlocks</code> || <code>0x0800959C</code> || <code>0x080097A8</code> || <code>0x08009828</code> || <code>0x080094BC</code>
+|-
+| <code>SaveGame</code> || <code>0x080A5EEC</code> || <code>0x080A6FD4</code> || <code>0x080A73F8</code> || <code>0x080A004C</code>
+|-
+| <code>SaveGlobalData</code> || <code>0x080A5F28</code> || <code>0x080A7010</code> || <code>0x080A7434</code> || <code>0x080A0088</code>
+|-
+| <code>GlobalSave_Pack</code> || <code>0x080A5F74</code> || <code>0x080A705C</code> || <code>0x080A7480</code> || <code>0x080A00D4</code>
+|-
+| <code>GlobalSave_Unpack</code> || <code>0x080A6104</code> || <code>0x080A71EC</code> || <code>0x080A7608</code> || <code>0x080A01EC</code>
+|-
+| <code>SaveSlot_Unpack</code> || <code>0x080A62B8</code> || <code>0x080A73A0</code> || <code>0x080A77B0</code> || <code>0x080A0310</code>
+|-
+| <code>SaveSlot_Pack</code> || <code>0x080A6434</code> || <code>0x080A7544</code> || <code>0x080A7964</code> || <code>0x080A047C</code>
+|-
+| <code>GlobalState_SetDefaults</code> || <code>0x080A3B94</code> || <code>0x080A4C68</code> || <code>0x080A5084</code> || <code>0x0809DEF0</code>
+|-
+| <code>GetGameFlag</code> || <code>0x0800D208</code> || <code>0x0800D414</code> || <code>0x0800D494</code> || <code>0x0800D154</code>
+|-
+| <code>EEPROMConfigure</code> || <code>0x080DD948</code> || <code>0x080DEAF8</code> || <code>0x080DEF98</code> || <code>0x080D7968</code>
+|-
+| <code>EEPROMRead</code> || <code>0x080DDA10</code> || <code>0x080DEBC0</code> || <code>0x080DF060</code> || <code>0x080D7A30</code>
+|-
+| <code>EEPROMWrite1_check</code> || <code>0x080DDC8C</code> || <code>0x080DEE3C</code> || <code>0x080DF2DC</code> || <code>0x080D7CAC</code>
+|-
+| <code>gEepromType4K</code> || <code>0x080E38DC</code> || <code>0x080E4AA4</code> || <code>0x080E4F1C</code> || <code>0x080E1AE8</code>
+|-
+| <code>gGameState</code> || <code>0x03000440</code> || same || same || <code>0x03000550</code>
+|-
+| <code>gGlobalSave</code> || <code>0x03000EDC</code> || same || same || <code>0x03000F6C</code>
+|-
+| <code>gCurrentSaveSlot</code> || <code>0x03000F64</code> || same || same || <code>0x03000FE4</code>
+|}
+The EEPROM library occupies US <code>0x080DD948</code>-<code>0x080DDCCB</code>; its version string <code>EEPROM_V124</code> is in every version.
+
+== Versions ==
+* All four builds use the same EEPROM library and the same save functions. The field tables above come from the US code.
+* In EU, the language byte holds the selected text bank (0-4); changing the language in the options goes through the save screen so it is written to the global block.
+* The prototype (2005-05-06) keeps its game state 0x110 bytes higher in RAM. It has no separate save-result screen: its Cranky, Funky and Swanky save messages reuse the game-over save prompt. Its save message is shorter ("SAVING GAME, DO NOT TURN OFF.").
+* All versions also contain an unused, simpler "saving..." message box (<code>UnusedSaveMessage</code>); see [[Unused content]].
+
+== Tools ==
+No tool in <code>tools/</code> reads save files: the save is not part of the ROM. The layout was worked out from the pack and unpack functions and checked by editing values in an emulator and comparing the pause screen.
+
+== See also ==
+* [[Save system]]: how saving works in the game
+
+[[Category:Data formats]]

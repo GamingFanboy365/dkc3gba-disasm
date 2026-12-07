@@ -1,0 +1,178 @@
+{{Infobox format
+|name=Memory map
+|kind=RAM address map
+|location=EWRAM 0x02000000, IWRAM 0x03000000
+|reader=<code>InitHeap</code>, <code>GameMain</code>
+|extractor=none (RAM); names in <code>symbols/&lt;ver&gt;.sym</code>
+}}
+The '''memory map''' lists how ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' uses the console's work RAM. The US symbol file names 168 RAM addresses. '''EU and JP use exactly the same RAM addresses as US''' (all 161 RAM symbols they share match). The prototype (2005-05-06) places almost everything elsewhere: of the 161 shared names, only 4 have the same address. The ROM side is described in [[ROM map]].
+
+== Overall layout ==
+{| class="wikitable"
+! Range !! Use
+|-
+| <code>0x02000000</code>-<code>0x0203FFFF</code> || EWRAM heap (256 KiB)
+|-
+| <code>0x03000000</code>-about <code>0x03000680</code> || Core globals, input, game mode, <code>gGameState</code>
+|-
+| <code>0x03000680</code>-<code>0x030012FF</code> || Camera, player, collision, save, text cache, subsystem state pointers
+|-
+| <code>0x03001200</code>-<code>0x03003D38</code> || Sound driver state, mix buffer and the ARM sound code
+|-
+| <code>0x03003D3C</code>-<code>0x030075F8</code> || IWRAM heap
+|-
+| <code>0x03007F00</code> / <code>0x03007FA0</code> || IRQ and system stack tops (set by crt0)
+|-
+| <code>0x03007FFC</code> || IRQ handler pointer (set by crt0)
+|}
+
+== Heap ==
+* Two heaps: EWRAM at <code>0x02000000</code> (256 KiB) and IWRAM from <code>0x03003D3C</code> to <code>0x030075F8</code>. Allocation flag 4 selects IWRAM.
+* Each block has an 8-byte header:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0</code> || u16 || size of the previous block
+|-
+| <code>+2</code> || u16 || size in words, including the header
+|-
+| <code>+4</code> || u16 || flags: bit 0 used, bit 1 keep
+|-
+| <code>+6</code> || u16 || check word = sum of the other fields + <code>0xABAB</code>
+|}
+* "Keep" blocks survive <code>Heap_ReleaseAllUnkept</code>, which is used, for example, to keep saved placement lists across room loads.
+* <code>AllocLoadResource</code> (US <code>0x080029F8</code>) loads [[Resource archive]] entries straight into a heap block.
+
+== Main globals ==
+Addresses are the same in US, EU and JP.
+{| class="wikitable"
+! Address !! Prototype !! Name !! Meaning
+|-
+| <code>0x03000010</code> || <code>0x03000010</code> || <code>gRandomState</code> || 33-bit LFSR random state (bit 32 at <code>0x03000014</code>); seeded with <code>0x3407C7A5</code>
+|-
+| <code>0x03000240</code> || <code>0x03000300</code> || <code>gFrameCount</code> || frame counter
+|-
+| <code>0x0300025C</code> || <code>0x0300031C</code> || <code>gCurrentRoom</code> || [[Level table]] index of the room being entered (u16)
+|-
+| <code>0x03000260</code> || <code>0x03000320</code> || <code>gSoftResetDisabled</code> || blocks the A+B+START+SELECT reset
+|-
+| <code>0x030002B0</code> || <code>0x03000370</code> || <code>gVBlankCount</code> || VBlank counter
+|-
+| <code>0x030002C0</code> / <code>0x03000300</code> / <code>0x03000330</code> || <code>0x03000380</code> / <code>0x030003C0</code> / <code>0x03000440</code> || <code>gObjPalRefs</code> / <code>gObjPalIds</code> / <code>gObjPalFlags</code> || the 16 OBJ palette slots: reference counts, palette ids, flags; see [[Palette format]]
+|-
+| <code>0x030002DC</code> || <code>0x0300039C</code> || <code>gBackground</code> || background state; see [[Background format]]
+|-
+| <code>0x030002EC</code> || <code>0x030003AC</code> || <code>gNextGameMode</code> || game mode requested from <code>GameLoop</code> (-1 = none)
+|-
+| <code>0x03000328</code> / <code>0x030003B4</code> || <code>0x03000430</code> / <code>0x030004C0</code> || <code>gKeysNew</code> / <code>gKeysHeld</code> || input
+|-
+| <code>0x03000344</code> || <code>0x03000454</code> || <code>gActorList</code> || head of the active actor list; see [[Actor system]]
+|-
+| <code>0x03000350</code> || <code>0x03000460</code> || <code>gIrqTable</code> || IRQ handler table used by the dispatcher
+|-
+| <code>0x030003A8</code> || <code>0x030004B8</code> || <code>gGameMode</code> || current game mode (0-13)
+|-
+| <code>0x030003BC</code> || <code>0x030004C8</code> || <code>gGameMode3Room</code> || room for the bonus-room mode
+|-
+| <code>0x03000434</code> || <code>0x03000544</code> || <code>gLevelState</code> || pointer to the 0x98-byte state of the room being played
+|-
+| <code>0x03000440</code> || <code>0x03000550</code> || <code>gGameState</code> || game state block (see below)
+|-
+| <code>0x030006A0</code> || <code>0x030003E0</code> || <code>gCamera</code> || camera top-left (x, y), 24.8 fixed point
+|-
+| <code>0x03000834</code> || <code>0x030008C4</code> || <code>gPlayerActor</code> || lead Kong actor
+|-
+| <code>0x0300085C</code> || <code>0x030008EC</code> || <code>gPlayerData</code> || lead Kong's 0x428-byte player block (actor <code>+0x114</code>); the partner's block is at <code>0x03000894</code>
+|-
+| <code>0x03000DC0</code> || <code>0x03000E50</code> || <code>gTextCache</code> || loaded text groups; see [[Text format]]
+|-
+| <code>0x03000E28</code> || <code>0x03000EB8</code> || <code>gMapData</code> || state of the room's [[Map data]]
+|-
+| <code>0x03000EDC</code> || <code>0x03000F6C</code> || <code>gGlobalSave</code> || 0x88-byte global save
+|-
+| <code>0x03000F64</code> || <code>0x03000FE4</code> || <code>gCurrentSaveSlot</code> || 0x78-byte slot being played; see [[Save data format]]
+|-
+| <code>0x03001004</code> || <code>0x030010AC</code> || <code>gSpriteList</code> || sorted sprite display list
+|-
+| <code>0x0300101C</code> || <code>0x030010C4</code> || <code>gLanguage</code> || text bank index (EU 0-4)
+|-
+| <code>0x03001030</code> || <code>0x030010D0</code> || <code>gResCache</code> || 12-entry resource cache (mostly unused)
+|-
+| <code>0x03001190</code> || <code>0x03001280</code> || <code>gBgTileAnimLayers</code> || one [[Tile animations|tile-animation]] set per BG layer
+|-
+| <code>0x03001210</code>-<code>0x03001230</code> || moved || mode state pointers || world-map event, <code>gWorldMap</code>, <code>gFunkyGame</code>, <code>gSwankyDash</code> (<code>0x0300121C</code>), <code>gDojo</code>, <code>gBirdCave</code>, <code>gCredits</code>, <code>gAllTimeGreats</code>, <code>gEndSequence</code>
+|-
+| <code>0x03001234</code> || <code>0x0300131C</code> || <code>gFrontend</code> || frontend state pointer
+|-
+| <code>0x030012A0</code> || <code>0x03001390</code> || <code>gCurrentSong</code> || current song
+|-
+| <code>0x03003C60</code> || <code>0x03004310</code> || <code>gSfxChannels</code> || sound-effect channels, 0x28 bytes each
+|-
+| <code>0x03003D38</code> || <code>0x03004410</code> || <code>gEepromType</code> || current EEPROM descriptor
+|}
+
+== gGameState ==
+<code>gGameState</code> (<code>0x03000440</code>) ends before <code>0x0300066C</code>. Its main fields:
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0x00</code> || u32 || player mode, 0 single / 1 team [tentative]
+|-
+| <code>+0x04</code> || u16 || cheat bits (see [[Cheat codes]])
+|-
+| <code>+0x08</code> || u32 || play time
+|-
+| <code>+0x0C</code> || 3+1 || file name (default "DKC")
+|-
+| <code>+0x14</code> || u32 || lead Kong (1 Dixie, 2 Kiddy)
+|-
+| <code>+0x18</code> || s16 || lives (5 on a new file)
+|-
+| <code>+0x6E</code> || u16 || bananas
+|-
+| <code>+0x78</code> / <code>+0x7C</code> || u16 || current / saved checkpoint room
+|-
+| <code>+0x7A</code> || u16 || furthest level entered
+|-
+| <code>+0x80</code> || 14 bytes || level status, 2 bits per level (55 levels)
+|-
+| <code>+0xA4</code> || u8 || Bear Coins
+|-
+| <code>+0xA5</code> || 13 bytes || Bonus Coin bits (98)
+|-
+| <code>+0xB2</code> || 6 bytes || DK Coin bits (46)
+|-
+| <code>+0xB8</code> || u8 || cog bits [tentative]
+|-
+| <code>+0xBA</code> || 15 bytes || 120 progress flags (<code>GetGameFlag</code>)
+|-
+| <code>+0xC9</code> || u8 || Extras unlocked
+|-
+| <code>+0xCC</code>-<code>+0x108</code> || || world-map vehicle, area (<code>+0xE4</code>), node (<code>+0xE8</code>), position (<code>+0xFC</code>/<code>+0x100</code>) and event
+|-
+| <code>+0x10C</code>-<code>+0x11C</code> || || frontend screen numbers and the screen stack
+|-
+| <code>+0x12C</code>-<code>+0x20A</code> || || Cranky's Dojo, Swanky's Dash, Funky's challenge and All-Time Greats state and records
+|-
+| <code>+0x216</code> / <code>+0x218</code> || u16 || SFX volume / music volume
+|-
+| <code>+0x220</code> || u8 || Banana Queen ride unlocked
+|}
+Most of these fields are copied to and from the save slot; see [[Save data format]].
+
+== gLevelState ==
+A 0x98-byte block allocated for each room by <code>Level_AllocState</code>: <code>+0x14</code> next game mode, <code>+0x18</code> paused, <code>+0x1C</code> phase (0 iris opening, 1-3 leaving, 4 active), <code>+0x28</code> room, <code>+0x3C</code> water surface y (24.8; <code>0x3FFFFFFF</code> = none), <code>+0x58</code>-<code>+0x60</code> screen shake, <code>+0x64</code>/<code>+0x65</code> layer masks and <code>+0x68</code>-<code>+0x7C</code> boss-victory state.
+
+== Sound RAM ==
+* The ARM sound code is copied by <code>Snd_Init</code> to <code>0x03002A20</code> (<code>0x1234</code> bytes in retail, <code>0x1510</code> in the prototype). <code>SndArm_UpdateSong</code> runs from <code>0x03003234</code>.
+* Mix buffer <code>0x03002850</code>; music track channels <code>0x030014C0</code> (0x28 bytes each); song request <code>0x03001464</code>; per-channel sfx handles <code>0x030023D0</code> and timers <code>0x03002430</code>; music and sfx volume <code>0x030023C4</code> and <code>0x030013E4</code>.
+See [[Sound driver]].
+
+== Forcing rooms (US) ==
+From the world map, writing a room index to <code>gCurrentRoom</code> (u16) and a mode to <code>gNextGameMode</code> (u32) enters that room in that mode. The mode decides the logic and overlay, the room the background and objects; mismatched pairs give combinations that cannot happen in normal play.
+
+== Tools ==
+RAM addresses are only in the symbol files (<code>symbols/&lt;ver&gt;.sym</code>); data symbols are written to <code>asm/&lt;ver&gt;/data_syms.inc</code>. <code>tools/symbols.py port</code> carries RAM symbols between versions by pairing the literal pools of matched functions. See [[Disassembly project]].
+
+[[Category:Data formats]]
+[[Category:Subsystems]]

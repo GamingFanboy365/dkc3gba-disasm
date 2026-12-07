@@ -1,0 +1,87 @@
+{{Infobox format
+|name=Fonts
+|kind=Font descriptors and glyph sets
+|location=Font table US 0x08F2DF34 (EU 0x08F4BDE4, JP 0x08F34318, prototype 0x08F53568); glyphs in archive type 4
+|reader=<code>GetFont</code> (US 0x080DD828), <code>Text_DrawGlyph</code> (US 0x0800F1F0), <code>TextSprite_DrawChar</code> (US 0x0800F3E4)
+|extractor=<code>tools/extract_backgrounds.py</code> (folder <code>backgrounds/fonts/</code>)
+}}
+The '''fonts''' of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' are the game's own proportional fonts, used for dialogue, menus and level names. Each font is a descriptor in <code>gFontTable</code> that points to a char map and names a tile set (archive type 4) holding the glyphs. US, EU and the prototype have four fonts; JP has six, adding two kana fonts. How strings are encoded is described in [[Text format]].
+
+[[File:Font_0_glyphs.png|thumb|The glyphs of font 0, the small font (US).]]
+== Font table ==
+<code>GetFont(flags)</code> returns the descriptor <code>gFontTable[flags &amp; 0xFF]</code>. In JP it switches to font 4 or 5 when the string has flag <code>0x2000</code> (16-bit Japanese text).
+
+== Descriptor ==
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+0x00</code> || s16 || glyph width
+|-
+| <code>+0x02</code> || s16 || line height
+|-
+| <code>+0x04</code> || s16 || cell height
+|-
+| <code>+0x06</code> || s16 || accent rows: the base of an accented letter is drawn this many pixels lower
+|-
+| <code>+0x08</code> || s16 || accent y over a lower-case base (a-z, or a code above <code>0xDC</code>)
+|-
+| <code>+0x0A</code> || s16 || accent y over a capital (A-Z, or <code>0xC0</code>-<code>0xDC</code>)
+|-
+| <code>+0x0C</code> || s16 || first row of the accent inside its glyph
+|-
+| <code>+0x0E</code> || s16 || tiles per glyph
+|-
+| <code>+0x10</code> || s16 || chars id (archive type 4) holding the glyphs
+|-
+| <code>+0x12</code> || s16 || palette (type 0) of the text sprite: 8, 9, 11 or 12; palette 8 is transparent, white, grey and black
+|-
+| <code>+0x14</code> || ptr || char map
+|}
+The char map has one 4-byte entry per character code from <code>0x20</code>: <code>{u8 glyph, u8 accent glyph, u8 width, 0}</code>. An accented letter is a base glyph with an accent glyph (<code>0x70</code>-<code>0x75</code>) ORed over it, which is how EU fits French, German, Spanish and Italian into the same fonts. Glyph g is tiles g x (tiles per glyph) onward in the chars, laid out row by row (glyph width / 8 tiles per row).
+
+== Fonts ==
+{| class="wikitable"
+! Font !! Glyph width !! Line height !! Cell height !! Accent fields (+6, +8, +0xA, +0xC) !! Tiles per glyph !! Chars !! Palette !! Glyphs (US)
+|-
+| 0 || 8 || 12 || 8 || 4, 2, 1, 0 || 1 || 0 || 8 || 130
+|-
+| 1 || 8 || 32 || 32 || 0, 0, 0, 0 || 4 || 2 || 9 || 131
+|-
+| 2 || 16 || 32 || 32 || 0, 0, 0, 0 || 8 || 3 || 11 || 94
+|-
+| 3 || 16 || 19 || 13 || 6, 0, 0, 5 || 4 || 1 || 12 || 51
+|-
+| 4 (JP only) || 8 || 12 || 8 || 4, 0, 0, 4 || 1 || 5 || 8 || 256
+|-
+| 5 (JP only) || 8 || 24 || 16 || 8, 0, 0, 0 || 2 || 6 || 9 || 119
+|}
+The glyph counts are those found by the extractor. Font 1 has 130 glyphs in EU and JP (131 in US and the prototype), and font 3 has 50 in the prototype.
+
+== Japanese fonts ==
+JP fonts 4 (8x8, chars entry 5) and 5 (8x16, chars entry 6) hold the kana and punctuation for codes <code>0x80</code>-<code>0xF6</code>: あいうえお...わをん, アイウエオ...ワンヲ, the small kana, then ・…～？！。、「」゛゜. The large font stores them at glyph code - <code>0x80</code>. Codes below <code>0x80</code> use the small font's Latin glyphs (13 per 16-glyph row; <code>0x13</code> = "0", <code>0x34</code> = "K"). There is no kanji, and katakana ヘ and リ are missing. JP inserts its two extra tile sets at index 5 of archive type 4, which shifts the chars ids of almost every [[Level table]] record by 2.
+
+== Drawing ==
+<code>TextSprite_Create</code> measures the string (<code>MeasureText</code>), picks a text-sprite canvas (one of the 28 graphics-less animation banks 76-103) and draws each glyph into OBJ VRAM with <code>TextSprite_DrawChar</code>; the font's <code>+0x12</code> palette is written into the canvas bank's default-palette field. <code>Text_DrawGlyph</code> is the other routine that reads the accent fields. The glyph tiles carry no fixed colours: the palette is chosen at run time, so the extractor draws them with a stand-in grey ramp.
+
+== Functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype
+|-
+| <code>GetFont</code> || <code>0x080DD828</code> || <code>0x080DE9D8</code> || <code>0x080DEE58</code> || <code>0x080D73B8</code>
+|-
+| <code>Text_DrawGlyph</code> || <code>0x0800F1F0</code> || <code>0x0800F3FC</code> || <code>0x0800F9A4</code> || <code>0x0800F16C</code>
+|-
+| <code>TextSprite_DrawChar</code> || <code>0x0800F3E4</code> || <code>0x0800F5EC</code> || <code>0x0800FBFC</code> || <code>0x0800F348</code>
+|-
+| <code>MeasureText</code> || <code>0x0800F104</code> || <code>0x0800F310</code> || <code>0x0800F854</code> || <code>0x0800F080</code>
+|-
+| <code>TextSprite_Render</code> || <code>0x0800ED60</code> || <code>0x0800EF6C</code> || <code>0x0800F328</code> || <code>0x0800ECF8</code>
+|}
+
+== Versions ==
+Reportedly the pause-menu font of the prototype is thinner (also used for "BEST SCORE"), and the option font differs in all three retail versions (reported). In the data, US, EU and the prototype share the same four descriptors apart from the glyph counts above.
+
+== Tools ==
+<code>tools/extract_backgrounds.py</code> writes a glyph sheet and a char-map preview for every font, plus an index with every descriptor field and char-map entry (<code>backgrounds/fonts/</code>). See [[Asset extraction]].
+
+[[Category:Data formats]]

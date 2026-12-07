@@ -1,0 +1,35 @@
+{{Infobox item
+|name=Steel Barrel
+|image=Steel_Barrel.gif
+|type=Carryable object
+|effect=Rolls along the ground and bounces off walls without breaking; can be ridden; beats Koins
+|total=10 placed, plus 62 spawners (US)
+|class=17 (spawner 187)
+}}
+The '''Steel Barrel''' is a metal keg. Unlike a wooden [[Barrel]] it does not break when it hits something: a thrown Steel Barrel rolls along the ground and bounces back off walls. This makes it the tool for beating a [[Koin]], whose shield only faces one way: bounce the barrel off a wall so it comes back into the Koin's back. The Kongs can also jump onto a rolling Steel Barrel and ride it.
+
+== How it works ==
+* Resting or falling: <code>SteelBarrel_StateIdle</code>. Carried: <code>SteelBarrel_StateHeld</code> (collision group 47). In water it floats as a platform (<code>SteelBarrel_StateFloat</code>).
+* Thrown or dropped: <code>SteelBarrel_StateThrown</code>, which rolls along the ground and reverses at walls. [[Squawks]] has his own throw animation for it.
+* Knocked away (for example by an explosion): <code>SteelBarrel_StateKnockedAway</code> sends it up at -0x300 with collision off and removes it when it leaves the view.
+
+== Sources ==
+* 10 placed Steel Barrels in the US version: [[Bobbing Barrel Brawl]] (5, plus 3 in its bonus rooms), [[Ripsaw Rage]] (1) and [[Low-G Labyrinth]] (1).
+* 62 Steel Barrel spawners (class 187), which create a new keg 30 frames after the last one is gone. There is one near the [[Koin]] in most levels: 38 of the 46 Koin levels have one. [[Squeals on Wheels]] has 17.
+* Prizes: [[No Animal Sign|No Animal Signs]] in five levels, and [[Booty Bird]] drops (type 14).
+* The steel keg fired by a [[Bazuka]] (class 102) becomes a rolling Steel Barrel when it hits a wall in [[Blazing Bazukas]] (<code>BazukaKeg_StateRoll</code>).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] some levels place Steel Barrels directly where the retail versions use spawners (for example [[Demolition Drain-Pipe]], [[Konveyor Rope Klash]], [[Low-G Labyrinth]] and the exit room of [[Floodlit Fish]]), and the knocked-away state differs.
+
+== Technical details ==
+* <code>SteelBarrel_Init</code> <code>0x0801E70C</code>, <code>SteelBarrel_Update</code> <code>0x0801E814</code>, <code>SteelBarrel_HandleHits</code> <code>0x0801EAC0</code>, <code>SteelBarrel_StateThrown</code> <code>0x0801F2C0</code>, <code>SteelBarrel_StateKnockedAway</code> <code>0x0801F614</code>, <code>SteelBarrel_Spawn</code> <code>0x08021134</code>.
+* <code>SteelBarrel_StateRoll</code> <code>0x0801F544</code> is never referenced.
+* <code>SteelBarrel_UpdateRollSound</code> computes a volume for the rolling sound but never uses it.
+
+== See also ==
+* [[Koin]]
+* [[Barrel]]
+* [[Bazuka]]
+
+[[Category:Barrels]] [[Category:Prototype]]

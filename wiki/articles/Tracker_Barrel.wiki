@@ -1,0 +1,28 @@
+{{Infobox item
+|name=Tracker Barrel
+|image=Tracker_Barrel.gif
+|type=Barrel cannon that follows the Kongs
+|effect=Slides along under the Kongs and blasts them upwards
+|total=14 (US)
+|class=173
+}}
+'''Tracker Barrels''' are barrel cannons that slide sideways to stay under the Kongs while they are in the air. Jumping into one shoots the Kongs straight up, and the next one catches them again. They appear only in [[Tracker Barrel Trek]] in [[Cotton-Top Cove]], which is named after them.
+
+== How it works ==
+* <code>TrackerBarrel_StateIdle</code>: the barrel waits for the player.
+* When a Kong enters (message 4) it holds the Kong for 30 frames and then blasts them up with sound 9 (<code>TrackerBarrel_StateLoaded</code>, <code>Player_BlastFromBarrel</code>). The blast speed comes from the placement: the square root of placement +0xE × 0x8C.
+* <code>TrackerBarrel_StateTrack</code>: the barrel follows the player's x position, re-arms after 8 frames, and goes back to waiting at the ends of its range (placement +4, +0xA and +0xC).
+* Placement +0x12 is stored as the player's warp entry when the barrel fires (<code>TrackerBarrel_GetWarpEntry</code>).
+
+== Totals ==
+14 in the US version, all in [[Tracker Barrel Trek]]: 10 in the level and 4 in its bonus rooms.
+
+== Technical details ==
+* <code>TrackerBarrel_Init</code> <code>0x080759E8</code>, <code>TrackerBarrel_HandleMessage</code> <code>0x08075A6C</code>, <code>TrackerBarrel_StateLoaded</code> <code>0x08075AB8</code>, <code>TrackerBarrel_StateTrack</code> <code>0x08075B6C</code>; collision group 0x5D.
+* Sprite bank 281.
+
+== See also ==
+* [[Barrel Cannon]]
+* [[Tracker Barrel Trek]]
+
+[[Category:Barrels]] [[Category:Cotton-Top Cove]]

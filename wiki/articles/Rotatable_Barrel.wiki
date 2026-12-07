@@ -1,0 +1,31 @@
+{{Infobox item
+|name=Rotatable Barrel
+|image=Rotatable_Barrel.gif
+|type=Barrel cannon (unused)
+|effect=The player turns it with Left and Right and fires with A, or it fires itself when a countdown ends
+|total=0 (never placed)
+|class=35
+}}
+The '''Rotatable Barrel''' is a barrel cannon that is fully coded in the game but never used. No room in any version places it, and no code creates it, so it can only be seen by placing it artificially.
+
+== How it works ==
+* It reads a 0x26-byte placement with the same path-box fields as the plain [[Barrel Cannon]] (class 32), so it can move along a path (<code>RotatableBarrel_UpdatePath</code>), plus a start and target direction and timers (<code>RotatableBarrel_ReadPlacement</code>).
+* When empty it turns towards its set direction (<code>RotatableBarrel_StateIdle</code>).
+* With a Kong inside (message 4, <code>RotatableBarrel_StateOccupied</code>), Left and Right turn it in steps of 1/8 of a turn, and A fires it. The Kong's state for this barrel is <code>Dixie_StateInRotatableBarrel</code>.
+* An optional countdown (placement +0x18, in frames) is shown above the barrel as a digit from 5 down to 1, one per 60 frames (bank 0x43). It alternates every 30 frames with a curved rotate-arrow icon (bank 0x37). When the countdown reaches zero the barrel fires by itself.
+* After a shot it puffs smoke like the other cannons (<code>Barrel_SpawnBlastSmoke</code>).
+
+== Why it is unused ==
+The class has collision group 32 and a complete set of callbacks, but no type-6 room list places it, not even the unreferenced lists, and no routine spawns it. The disassembly names it after its behaviour; its intended in-game name is not known.
+
+== Technical details ==
+* <code>RotatableBarrel_Init</code> <code>0x0801B428</code>, <code>RotatableBarrel_Update</code> <code>0x0801B498</code>, <code>RotatableBarrel_Destroy</code> <code>0x0801B4F8</code>, <code>RotatableBarrel_HandleMessage</code> <code>0x0801B5B0</code>.
+* <code>RotatableBarrel_DrawLetterOverlay</code> <code>0x0801B7DC</code> (bank 0x37), <code>RotatableBarrel_DrawDigitOverlay</code> <code>0x0801B834</code> (bank 0x43).
+* The barrel itself uses the plain cannon bank 51; the overlays are bank 55 (0x37, the arrow icon) and bank 67 (0x43, the digits).
+
+== See also ==
+* [[Barrel Cannon]]
+* [[Unused content]]
+* [[Room object lists]]
+
+[[Category:Barrels]] [[Category:Unused content]]

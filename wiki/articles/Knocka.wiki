@@ -1,0 +1,42 @@
+{{Infobox enemy
+|name=Knocka
+|image=Knocka.gif
+|type=Kremling hiding in a barrel
+|defeat=Jump on it, then carry and throw it; it breaks and leaves a barrel
+|levels=[[Tidal Trouble]], [[Krevice Kreepers]], [[Stormy Seas]], [[Konveyor Rope Klash]], [[Creepy Caverns]]
+|class=161
+|bank=146 (barrel), 0x92 (body)
+}}
+'''Knocka''' is a Kremling that hides inside a barrel. It looks like an ordinary barrel until a Kong comes close, then pops out and runs at them; it can knock a Kong into a pit. Its TNT-carrying relative is the [[Kracka]].
+
+== Behaviour ==
+* <code>Knocka_StateHidden</code>: the Knocka stays disguised until the player is within 0x64 pixels horizontally and 0x1E pixels vertically (<code>Knocka_IsPlayerNear</code>).
+* <code>Knocka_Reveal</code> switches the sprite to the body bank, then <code>Knocka_StatePopOut</code> plays the pop-out animation.
+* <code>Knocka_StateChase</code>: it runs at the player, turning when the player gets behind it (<code>Knocka_StateTurn</code>).
+* <code>Knocka_StateHide</code>: with sound 0x19 it goes back into the barrel.
+* When bounced it recoils with sound 0x25 and resumes the chase (<code>Knocka_StateRecoil</code>).
+
+== Defeating it ==
+A Knocka can be picked up, put down or thrown like a barrel, using the same carried-enemy routines as the yellow [[Knik-Knak]]. Thrown, it breaks on impact (<code>Knocka_StateThrown</code>). <code>Knocka_Break</code> leaves an ordinary [[Barrel]] (class 20) behind and removes the Knocka.
+
+== Appearances ==
+23 placements in the US version: [[Tidal Trouble]] (5), [[Krevice Kreepers]] (1), [[Stormy Seas]] (2), [[Konveyor Rope Klash]] (6) and [[Creepy Caverns]] (9).
+
+== Colour variants ==
+The barrel disguise uses bank 146 with palette 198; the same bank with palette 195 is the [[Kuchuka]]. When revealed the Knocka uses body bank 0x92.
+
+== Version differences ==
+* It was reported that in the US version one Knocka in [[Tidal Trouble]] can end up floating in the air.
+* In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] (class 156) a dropped Knocka falls at 0x80 instead of 0xC0 and there is no fall-away state.
+
+== Technical details ==
+* <code>Knocka_Init</code> <code>0x0806829C</code>, <code>Knocka_InitCommon</code> <code>0x080681AC</code> (shared with the Kracka), <code>Knocka_Update</code> <code>0x080682D4</code>, <code>Knocka_HandleMessage</code> <code>0x08068328</code>.
+* <code>Knocka_StateHidden</code> <code>0x08068978</code>, <code>Knocka_StateChase</code> <code>0x08068DD8</code>, <code>Knocka_Break</code> <code>0x080686D0</code>, <code>Knocka_StateFallAway</code> <code>0x08068B9C</code>.
+* <code>Knocka_IsCarried</code> and <code>Knocka_IsHidden</code> are never called.
+
+== See also ==
+* [[Kracka]]
+* [[Kuchuka]]
+* [[Barrel]]
+
+[[Category:Lake Orangatanga]] [[Category:K3]] [[Category:Pacifica]] [[Category:Kaos Kore]]

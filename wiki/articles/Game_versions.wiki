@@ -1,0 +1,80 @@
+{{Infobox format
+|name=Game versions
+|kind=Overview (ROM releases)
+|location=Cartridge header <code>0x08000000</code>-<code>0x080000BF</code>
+|reader=<code>tools/rominfo.py</code>
+|extractor=<code>tools/extract.py all</code>
+}}
+'''Game versions''' lists the known ROM images of ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. The disassembly covers four of them: the three retail releases for North America, Europe and Japan, and a prototype whose cartridge is dated 6 May 2005. In the repository they are named <code>us</code>, <code>eu</code>, <code>jp</code> and <code>e3</code>.
+
+== The four ROM images ==
+{| class="wikitable"
+! id !! Title !! Game code !! Header checksum !! SHA-1
+|-
+| <code>us</code> || Donkey Kong Country 3 (USA) || <code>BDQE</code> || <code>0xA5</code> || <code>c50982b4c26e25ba3538be97b585d95737d7ade7</code>
+|-
+| <code>eu</code> || Donkey Kong Country 3 (Europe, English/French/German/Spanish/Italian) || <code>BDQP</code> || <code>0x9A</code> || <code>aa4eaf41d1339451ae42ef99d0c931fe624bd6fa</code>
+|-
+| <code>jp</code> || Super Donkey Kong 3 (Japan) || <code>BDQJ</code> || <code>0xA0</code> || <code>4657c3070bd7ad8ce89f0491fc0f19a4f14ada88</code>
+|-
+| <code>e3</code> || Prototype, cartridge dated 2005-05-06 || <code>A5NE</code> || <code>0xB8</code> || <code>6e4855197b7deffd089dfde46875bebdc4739fa2</code>
+|}
+
+All four share the internal title <code>RAREDKC3</code>, maker code <code>01</code> (Nintendo), version 0 and a size of 16 MiB (128 Mbit). All header checksums are valid. Every version contains Nintendo's <code>EEPROM_V124</code> save library and saves to a 4 Kbit EEPROM (see [[Save data format]]).
+
+The retail serials are AGB-BDQE-USA, AGB-BDQP-EUR and AGB-BDQJ-JPN. An Australian release, AGB-BDQU, also exists, but no dump of it has been examined (reported). Reported release dates: 3 November 2005 (North America), 4 November 2005 (Europe), 7 November 2005 (Australia) and 1 December 2005 (Japan).
+
+== Contents compared ==
+{| class="wikitable"
+! Item !! US !! EU !! JP !! Prototype
+|-
+| Level table records || 240 || 244 || 240 || 239
+|-
+| Songs / tracks || 31 / 238 || 31 / 238 || 31 / 238 || 32 / 250
+|-
+| Actor classes || 373 || 373 || 373 || 365
+|-
+| Animation banks (archive type 1) || 444 || 444 || 444 || 456
+|-
+| Palettes (archive type 0) || 482 || 482 || 482 || 468
+|-
+| Text bank entries (archive type 8) || 2 || 6 || 2 || 2
+|-
+| Fonts || 4 || 4 || 6 || 4
+|-
+| Frontend screens || 51 || 51 || 51 || 49
+|-
+| Functions in the disassembly || 5683 || 5698 || 5701 || 5710
+|}
+
+=== ROM usage ===
+The ROMs are filled to different extents (measured in 64 KiB blocks):
+{| class="wikitable"
+! Version !! Data !! <code>0xFF</code> padding !! Data
+|-
+| US || <code>0x000000</code>-<code>0xFC0000</code> || <code>0xFC0000</code>-<code>0xFD0000</code> || <code>0xFD0000</code>-<code>0x1000000</code>
+|-
+| EU || <code>0x000000</code>-<code>0x1000000</code> || none || none
+|-
+| JP || <code>0x000000</code>-<code>0xF40000</code> || <code>0xF40000</code>-<code>0xFE0000</code> || <code>0xFE0000</code>-<code>0x1000000</code>
+|-
+| Prototype || <code>0x000000</code>-<code>0x1000000</code> || none || none
+|}
+The five-language EU ROM has no free 64 KiB block at all. The data at the very end of each image is left over from the development hardware (see [[Debug features]] and [[ROM map]]).
+
+== How the versions relate ==
+* '''Code layout.''' All four start the same way: the same crt0, with <code>main</code> at <code>0x08000260</code>. After that the code drifts apart. EU and JP already differ from US at <code>0x08000E68</code> (a shift of <code>+0x14C</code>), and the shift grows to <code>+0xDD4</code> by <code>0x08090000</code>. <code>tools/funcmatch.py</code> matches about 80% of functions uniquely between US and EU (2138) and between US and JP (2144), but only about 46% between US and the prototype.
+* '''EU and JP are closest.''' EU and JP share the same code apart from text handling, which fits the Japanese version being built from the European code. Their object and placement lists are identical in every room.
+* '''US was built from an earlier build than EU/JP.''' The object and placement lists of 44 rooms differ between US and EU, and several bugs reported only for the US version are consistent with this (see [[Regional differences]]).
+* '''The prototype''' is an earlier build with a different compiler register allocation, fewer actor classes, one more song, a link-cable library and several debugging libraries (see [[Prototype (2005-05-06)]]).
+
+== Identifying a dump ==
+<code>tools/rominfo.py</code> identifies each <code>baserom_&lt;ver&gt;.gba</code> by its hash and prints the header, the save library's position, the crt0 stack pointers and the padding layout. For example, the <code>EEPROM_V124</code> string is at file offset <code>0xE38D0</code> in US, <code>0xE4A98</code> in EU, <code>0xE4F10</code> in JP and <code>0xE1ADC</code> in the prototype. <code>checksums.sha1</code> holds the hashes that the build checks against.
+
+== See also ==
+* [[Regional differences]]
+* [[Prototype (2005-05-06)]]
+* [[ROM map]]
+* [[Disassembly project]]
+
+[[Category:Regional differences]] [[Category:Prototype]]

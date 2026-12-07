@@ -1,0 +1,50 @@
+{{Infobox enemy
+|name=Sneek
+|image=Sneek.gif
+|type=Rat
+|defeat=Jump on it, roll into it or throw a barrel
+|levels=11 levels from Lakeside Limbo to Stampede Sprint
+|class=87, 88, 89; wheel 117
+|bank=136
+}}
+'''Sneek''' is a rat. Ordinary Sneeks scurry back and forth, squeaking. Some run inside wheels that keep doors shut: knocking those Sneeks out stops the wheels and opens the way. [[Ellie]] is afraid of Sneeks.
+
+== Behaviour ==
+<code>Sneek_InitCommon</code> (classes 87-89) sets up collision group 0x40 and snaps the Sneek to the ground. <code>Sneek_StateWalk</code> patrols with gravity, turns at walls and patrol ends, and squeaks (sound 0x2E) every 30-90 frames.
+
+Class 89 is used only in [[Stampede Sprint]]. After a turn it checks <code>Sneek_ShouldStop</code>, which looks at the lead Kong's Ellie-riding state; if it applies, the Sneek stops and plays a special animation (<code>Sneek_StateStop</code>). The disassembly marks this link with Ellie's fear of Sneeks as tentative.
+
+== Sneek wheels ==
+A Sneek in a wheel is class 117. It runs and squeaks (<code>SneekWheel_StateRunning</code>). Hits with codes 0xC-0x10 knock it out: sound 0x2F, a defeated Sneek is spawned (<code>Sneek_SpawnDefeated</code>), the wheel's placement gets flag 0x40 and the wheel spins down (<code>SneekWheel_StateStopped</code>).
+* Gates (class 118) belong to a wheel group (placement +0xA). A gate rises 48 pixels with sound 0x7A once every wheel of its group has stopped (<code>SneekWheel_AllStoppedInGroup</code>).
+* A meter (class 119) shows 10 minus the number of wheels still running, and blinks when that changes.
+* <code>SneekWheelGate_UnlockTrapdoors</code> unlocks the trapdoors of the level.
+These wheels are the gimmick of [[Squeals on Wheels]].
+
+== Defeating it ==
+<code>Sneek_HandleMessage</code> defeats a Sneek on codes 7-9, 0xB-0x17, 0x1C and 0x21 (sound 0x2F). Code 0x21 is sent by the saw blade in [[Ripsaw Rage]].
+
+== Appearances ==
+75 Sneeks (class 87 ×48, 88 ×24, 89 ×3) and 21 wheels in the US version:
+* [[Lakeside Limbo]] (5); [[Doorstop Dash]] (11); [[Murky Mill]] (14)
+* [[Barrel Shield Bust-Up]] (8); [[Riverside Race]] (6); [[Squeals on Wheels]] (22, plus 4 in its bonus rooms; 21 of these are wheels); [[Springin' Spiders]] (1)
+* [[Ripsaw Rage]] (12)
+* [[Krevice Kreepers]] (2)
+* [[Stormy Seas]] (8)
+* [[Stampede Sprint]] (3, all class 89)
+
+== Colour variants ==
+None (bank 136, palette 188).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the Sneek classes are 84/85 and the wheel is 113. Stampede Sprint has no Sneeks there (the three class-89 placements are missing), and a defeated Sneek falls at up to 0x400 instead of 0x600.
+
+== Technical details ==
+* <code>Sneek87_Init</code> <code>0x08072874</code>, <code>Sneek88_Init</code> <code>0x080728A4</code> (classes 88/89), <code>Sneek_InitCommon</code> <code>0x080729E0</code>, <code>Sneek_HandleMessage</code> <code>0x0807290C</code>, <code>Sneek_ShouldStop</code> <code>0x080728E4</code>, <code>Sneek_StateDefeated</code> <code>0x08072C0C</code>.
+* Wheel: <code>SneekWheel_Init</code> <code>0x08072D0C</code>, <code>SneekWheel_HandleMessage</code> <code>0x08072E0C</code>; gate <code>SneekWheelGate_Init</code> <code>0x08072F38</code>; meter <code>SneekWheelMeter_Init</code> <code>0x080731C0</code>.
+
+== See also ==
+* [[Ellie]]
+* [[Squeals on Wheels]]
+
+[[Category:Lake Orangatanga]] [[Category:Kremwood Forest]] [[Category:Mekanos]] [[Category:K3]] [[Category:Pacifica]] [[Category:Krematoa]]

@@ -1,0 +1,26 @@
+{{Infobox item
+|name=Cog
+|image=Cog.gif
+|type=Key item
+|effect=Five cogs repair Boomer's machine
+|total=5, one per Krematoa level
+|class=71
+}}
+'''Cogs''' are machine parts found in [[Krematoa]]. There is one in each of the five Krematoa levels, and [[Boomer Bear]] needs all five for his machine.
+
+== How it works ==
+A cog is class 71. It is not placed in the rooms: the game spawns it with <code>Cog_Spawn</code>, called from the Kong's code, so it appears with a velocity, falls and bounces (<code>Cog_StateBounce</code>), then rests (<code>Cog_StateIdle</code>). It is collected when it comes within reach of the lead Kong (<code>Cog_CheckCollect</code>).
+
+<code>Cog_GetIndexForRoom</code> gives the cog's number from the room: rooms 51-55 ([[Stampede Sprint]], [[Criss Kross Cliffs]], [[Tyrant Twin Tussle]], [[Swoopy Salvo]] and [[Rocket Rush]]) are cogs 0-4. On arrival at the HUD <code>HudCog_Update</code> sets the cog's bit in <code>gCogBits</code>. Cogs handed over to Boomer are tracked separately with game flags 0x57-0x5B (<code>Cogs_CountGiven</code>).
+
+== Version differences ==
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the cog is class 68.
+
+== Technical details ==
+* <code>Cog_Spawn</code> <code>0x08034BF8</code>, <code>Cog_Init</code> <code>0x08034C60</code>, <code>Cog_CheckCollect</code> <code>0x08034CE8</code>, <code>Cog_GetIndexForRoom</code> <code>0x08034F30</code>.
+* <code>Cog_SetCollected</code> <code>0x08034F78</code>, <code>Cogs_Count</code> <code>0x08034FD4</code>, <code>Cogs_CountGiven</code> <code>0x08034FF4</code>.
+* <code>HudCog_Collect</code> <code>0x080AAA20</code>, <code>HudCog_Update</code> <code>0x080AAAA4</code>; <code>gCogBits</code> at <code>0x030004F8</code>.
+
+== See also ==
+* [[Boomer Bear]]
+* [[Krematoa]]

@@ -1,0 +1,60 @@
+{{Infobox enemy
+|name=Bounty Bass
+|image=Bounty_Bass.gif
+|type=Large fish that carries a prize (underwater)
+|defeat=Hit it, usually with Enguarde; it drops its prize
+|levels=[[Bazza's Blockade]], [[Floodlit Fish]], [[Pot Hole Panic]], [[Stormy Seas]], [[Sunken Spruce]], [[Ripcurl Reef]]
+|class=142 (hovering), 143 (patrolling)
+|bank=141
+}}
+'''Bounty Bass''' is a big red-and-white fish that carries a prize. When it is beaten it drops the item, which can be a [[Banana]], a [[Banana Bunch]], a [[KONG letters|KONG letter]] or a [[Bear Coin]]. In most places only [[Enguarde]] can reach it, but in some [[Pacifica]] levels it swims where the Kongs can meet it without him.
+
+== Identification ==
+Classes 142 and 143 (<code>BountyBass</code>; earlier versions of the disassembly called them <code>KocoRed</code>) are a separate, larger fish than the Koco: bank 141 has frames of about 34×23 pixels, against about 23×13 for the [[Koco]] (bank 140). Their placements run from [[Bazza's Blockade]] to [[Ripcurl Reef]], which matches the reported first and last levels of the Bounty Bass, and they are the only fish that drop items. The same art with another palette is the [[Gleamin' Bream]].
+
+== Behaviour ==
+<code>BountyBass_InitCommon</code> sets up a hitbox, collision group 0x4A (the Koco group) and a sine bob.
+* Class 142 bobs in place and turns to face the player (<code>BountyBass_StateHover</code>).
+* Class 143 patrols with a bob and turns at the ends of its patrol (<code>BountyBass_StatePatrol</code>); it is removed if placed above the water level.
+
+== Defeating it ==
+<code>BountyBass_HandleMessage</code> reacts to hit codes 9, 0xB-0x10, 0x12-0x17 and 0x1C. <code>BountyBass_StateDefeated</code> then spawns the prize with <code>DropItem_Spawn</code> (the drop type comes from placement +0xA for class 142 or +0x10 for class 143), switches off collision and sends the fish away (<code>BountyBass_StateFallAway</code>).
+
+The prizes in the US data:
+{| class="wikitable"
+! Level !! Prize
+|-
+| [[Bazza's Blockade]] || Bear Coin
+|-
+| [[Stormy Seas]] || letter N
+|-
+| [[Floodlit Fish]] || letter K, and a Bear Coin
+|-
+| [[Sunken Spruce]] || 3 bananas
+|-
+| [[Pot Hole Panic]] || 7 bananas and a Banana Bunch
+|}
+
+== Appearances ==
+21 placements in the US version (class 142 ×3, 143 ×18):
+* [[Bazza's Blockade]] (1)
+* [[Floodlit Fish]] (2); [[Pot Hole Panic]] (7)
+* [[Stormy Seas]] (1); [[Sunken Spruce]] (4); [[Ripcurl Reef]] (6, bonus room only)
+
+== Colour variants ==
+Bank 141 uses palette 193. Its alternate, 194, is used by the Gleamin' Bream (classes 144/145).
+
+== Version differences ==
+The number of placements is the same in US, EU and JP. In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the classes are 137/138.
+
+== Technical details ==
+* <code>BountyBass142_Init</code> <code>0x0803266C</code>, <code>BountyBass143_Init</code> <code>0x080326A4</code>, <code>BountyBass_InitCommon</code> <code>0x0803260C</code>, <code>BountyBass_Update</code> <code>0x080326EC</code>.
+* <code>BountyBass_HandleMessage</code> <code>0x08032704</code>, <code>BountyBass_StateDefeated</code> <code>0x08032908</code>, <code>BountyBass_StateFallAway</code> <code>0x080329C4</code>; drops through <code>DropItem_Spawn</code> <code>0x080231C4</code>, which the [[Booty Bird]] also uses.
+
+== See also ==
+* [[Koco]]
+* [[Gleamin' Bream]]
+* [[Booty Bird]]
+* [[Enguarde]]
+
+[[Category:Cotton-Top Cove]] [[Category:Razor Ridge]] [[Category:Pacifica]]

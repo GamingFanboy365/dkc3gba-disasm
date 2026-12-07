@@ -1,0 +1,110 @@
+{{Infobox format
+|name=Resource archive
+|kind=Container (10 entry types)
+|location=US 0x080E3A10 (EU 0x080E4BD8, JP 0x080E5050, prototype 0x080E1E38)
+|reader=<code>GetResource</code> (US 0x080028E8), <code>LoadResource</code> (US 0x08002908)
+|extractor=<code>tools/decompress.py</code>, <code>tools/extract_raw.py</code>
+}}
+The '''resource archive''' is the single container that holds almost all graphics and level data of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'': palettes, animation banks, background tiles and maps, room object and placement lists, world-map data, text and the Swanky's Dash graphics. It sits right after the code and developer strings (see [[ROM map]]) and is read through one function, <code>GetResource(type, index)</code>.
+
+== Layout ==
+The archive starts with a directory of 10 32-bit offsets, one per type, relative to the archive base (directory + <code>0x28</code>).
+{| class="wikitable"
+! Version !! Directory !! Base
+|-
+| US || <code>0x080E3A10</code> || <code>0x080E3A38</code>
+|-
+| EU || <code>0x080E4BD8</code> || <code>0x080E4C00</code>
+|-
+| JP || <code>0x080E5050</code> || <code>0x080E5078</code>
+|-
+| Prototype || <code>0x080E1E38</code> || <code>0x080E1E60</code>
+|}
+Each type's sub-table starts with a u32 entry count, followed by one u32 offset per entry, again relative to the base:
+<pre>
+GetResource(type, index):
+    sub = base + dir[type]
+    return base + u32[sub + 4 + index * 4]     ; u32[sub] = entry count
+</pre>
+Every entry of types 1-7 and 9 starts with a 4-byte header in the GBA BIOS style:
+{| class="wikitable"
+! Bits !! Meaning
+|-
+| 0-3 || 0
+|-
+| 4-7 || compression method (<code>0x00</code>-<code>0x60</code>; see [[Compression]])
+|-
+| 8-31 || decompressed size in bytes
+|}
+Types 0 (palettes) and 8 (text banks) have no such header.
+
+== Entry types ==
+{| class="wikitable"
+! Type !! US !! EU !! JP !! Prototype !! Contents !! Referenced by
+|-
+| 0 || 482 || 482 || 482 || 468 || Palettes; see [[Palette format]] || level record <code>+0x08</code>, code
+|-
+| 1 || 444 || 444 || 444 || 456 || Sprite animation banks; see [[Animation bank format]] || actor classes, code
+|-
+| 2 || 122 || 126 || 122 || 120 || BG "fours" (metatile definitions); see [[Background format]] || layer block <code>+0x00</code>
+|-
+| 3 || 425 || 429 || 426 || 421 || BG maps || layer block <code>+0x04</code>
+|-
+| 4 || 127 || 131 || 129 || 125 || BG "chars" (4bpp tiles), also the font graphics || layer block <code>+0x02</code>
+|-
+| 5 || 189 || 189 || 189 || 190 || Room object lists; see [[Room object lists]] || level record <code>+0x0A</code>
+|-
+| 6 || 194 || 194 || 194 || 195 || Actor placement lists; see [[Actor system]] || level record <code>+0x0C</code>
+|-
+| 7 || 30 || 31 || 31 || 29 || World-map data; see [[Map data]] || level record <code>+0x0E</code>
+|-
+| 8 || 2 || 6 || 2 || 2 || Text banks: the main bank (EU: one per language) and, last, the secondary bank for ids 10000 and up; see [[Text format]] || <code>GetText</code>
+|-
+| 9 || 9 || 9 || 9 || 8 || Swanky's Dash floor textures (256x256, 8bpp) and, last, the 76800-byte floor projection table; see [[Swanky's Dash data]] || Swanky's Dash code
+|}
+In US the entries occupy <code>0x080E3A38</code> to about <code>0x086EBD4C</code>. The types are not stored in numeric order: type 4 (chars) lies between type 1 and type 2.
+
+== Compression methods per type (US) ==
+{| class="wikitable"
+! Type !! <code>0x00</code> !! <code>0x10</code> !! <code>0x30</code> !! <code>0x40</code> !! <code>0x50</code> !! <code>0x60</code>
+|-
+| 1 || 250 || 57 || 5 || 19 || - || 113
+|-
+| 2 || 4 || 38 || 28 || - || 12 || 40
+|-
+| 3 || 46 || 166 || 120 || - || - || 93
+|-
+| 4 || 17 || 46 || - || - || 9 || 55
+|-
+| 5 || 4 || 53 || 1 || - || - || 131
+|-
+| 6 || - || 40 || - || - || - || 154
+|-
+| 7 || - || 2 || - || - || - || 28
+|-
+| 9 || - || 9 || - || - || - || -
+|}
+Method <code>0x20</code> (BIOS Huffman) is supported by the loader but used by no entry. The other versions differ only slightly; for example EU has 44 adaptive-Huffman type-2 entries (US 40), and the prototype stores many more animation banks uncompressed (299 of 456).
+
+== Reading functions ==
+{| class="wikitable"
+! Function !! US !! EU !! JP !! Prototype !! Purpose
+|-
+| <code>GetResource</code> || <code>0x080028E8</code> || <code>0x08002A38</code> || <code>0x08002AB8</code> || <code>0x080028B8</code> || returns the ROM address of an entry
+|-
+| <code>LoadResource</code> || <code>0x08002908</code> || <code>0x08002A58</code> || <code>0x08002AD8</code> || <code>0x080028D8</code> || (dest, type, index, *size): unpacks into a buffer, by method through the jump table at US <code>0x0800293C</code>
+|-
+| <code>AllocLoadResource</code> || <code>0x080029F8</code> || <code>0x08002B48</code> || <code>0x08002BC8</code> || <code>0x080029C8</code> || (type, index, heap, *size): allocates a heap block and unpacks into it
+|-
+| <code>Resource_LoadUnpacked</code> || <code>0x08002B14</code> || <code>0x08002C64</code> || <code>0x08002CE4</code> || <code>0x08002AE4</code> || unpacks into a new block; stored entries return the ROM data directly
+|}
+The 19 type-1 entries with method <code>0x40</code> are animation banks that the sprite code reads in place from ROM. A small resource cache (<code>ResCache_*</code>) exists but is almost unused (see [[Unused content]]).
+
+== Evidence ==
+The developer log left in the US and EU images prints the sizes of each loaded background's fours, chars and map; they match type 2, 4 and 3 entries exactly (for example, the Warning Page's layer 0 = type 2 #93, type 4 #98 and type 3 #370). See [[Debug features]].
+
+== Tools ==
+* <code>tools/decompress.py &lt;ver&gt; --list</code> summarises every type; <code>--test</code> unpacks every entry of types 1-9 and checks the size (and that stored entries exactly fill their slot). Every entry passes in all four versions: US 1542, EU 1559, JP 1546 and prototype 1546 entries. <code>decompress.py &lt;ver&gt; &lt;type&gt; &lt;index&gt; -o out.bin</code> unpacks one entry. The per-version summaries are in <code>docs/resources_&lt;ver&gt;.txt</code>.
+* <code>tools/extract_raw.py</code> (kind <code>raw</code> of <code>tools/extract.py</code>) dumps every entry of all 10 types as <code>.bin</code>, with an index giving the ROM address, method, header and packed size; text banks are also split into their groups. See [[Asset extraction]].
+
+[[Category:Data formats]]
