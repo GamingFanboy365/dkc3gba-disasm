@@ -12,3 +12,8 @@ tools/mgba_harness/harness
 *.state
 *.ppm
 *.harness
+extracted/
+*.gif
+*.wav
+*.mid
+anim_out/
