@@ -1,4 +1,6 @@
 @ data symbols for jp (from symbols/jp.sym)
+	.set gMusicPrevChannelStatus, 0x03000004
+	.set gMusicNewNoteCount, 0x0300000C
 	.set gRandomState, 0x03000010
 	.set gRandomStateHi, 0x03000014
 	.set gResCacheEnabled, 0x030001F4
@@ -14,6 +16,7 @@
 	.set gSpriteCount, 0x030002E8
 	.set gNextGameMode, 0x030002EC
 	.set gObjPalIds, 0x03000300
+	.set gSpriteDefaultOrder, 0x03000320
 	.set gKeysNew, 0x03000328
 	.set gObjPalFlags, 0x03000330
 	.set gObjPalWork, 0x03000340
@@ -35,6 +38,7 @@
 	.set gLoadedAnimBankCount, 0x0300066C
 	.set gCamera, 0x030006A0
 	.set gPlayerHistorySeq, 0x0300082C
+	.set gCameraBoundGrid, 0x03000830
 	.set gPlayerActor, 0x03000834
 	.set gPlayerHistoryWrite, 0x0300083C
 	.set gPlayerData, 0x0300085C
@@ -49,12 +53,17 @@
 	.set gRoomLeaving, 0x030008A8
 	.set gActorFreeze, 0x030008B0
 	.set gTextCache, 0x03000DC0
+	.set gMapSurfaceGrid, 0x03000DF4
+	.set gMapSurfaces, 0x03000DFC
+	.set gMapSurfaceCount, 0x03000E08
 	.set gTerrain, 0x03000E24
 	.set gPlacementList, 0x03000E40
 	.set gCollisionHits, 0x03000E54
+	.set gTempCollisionNodeCount, 0x03000E58
 	.set gCollisionList, 0x03000E5C
 	.set gCollisionHitCount, 0x03000E60
 	.set gCollisionSensors, 0x03000E64
+	.set gTempCollisionNodes, 0x03000E68
 	.set gPalFadeExempt, 0x03000E70
 	.set gSaveManager, 0x03000EC0
 	.set gGlobalSave, 0x03000EDC
@@ -65,6 +74,7 @@
 	.set gLanguage, 0x0300101C
 	.set gResCache, 0x03001030
 	.set gParticlePool, 0x0300115C
+	.set gAdaptiveHuffmanState, 0x03001160
 	.set gFlushHook, 0x03001180
 	.set gVBlankCallback, 0x03001184
 	.set gBgTileAnimLayers, 0x03001190
@@ -73,6 +83,33 @@
 	.set gLateFrameHook, 0x030011B8
 	.set gIrisWipe, 0x030011BC
 	.set gKRoolFx, 0x030011C0
+	.set gObjGroup4Count, 0x030011C4
+	.set gObjGroup4Grid, 0x030011C8
+	.set gObjGroup4Built, 0x030011CC
+	.set gObjGroup4Segments, 0x030011D0
+	.set gRoomFxState, 0x030011D8
+	.set gDepthGradientOn, 0x030011DC
+	.set gOamStretchSlot0, 0x030011E0
+	.set gOamStretchSlot1, 0x030011E4
+	.set gRoomFxPotHole, 0x030011E8
+	.set gRoomFxDingyDrainpipe, 0x030011EC
+	.set gRoomFxFloodlitFish, 0x030011F0
+	.set gRoomFxKongFused, 0x030011F4
+	.set gRoomFxLightning, 0x030011F8
+	.set gRoomFxMurkyMill, 0x030011FC
+	.set gRoomFxLowG, 0x03001200
+	.set gRiversideRaceHud, 0x03001204
+	.set gRoomFxSunkenSpruce, 0x03001208
+	.set gRoomFxUnused, 0x0300120C
+	.set gWorldMapEvent, 0x03001210
+	.set gWorldMap, 0x03001214
+	.set gFunkyGame, 0x03001218
+	.set gSwankyDash, 0x0300121C
+	.set gDojo, 0x03001220
+	.set gBirdCave, 0x03001224
+	.set gCredits, 0x03001228
+	.set gAllTimeGreats, 0x0300122C
+	.set gEndSequence, 0x03001230
 	.set gFrontend, 0x03001234
 	.set gSpriteWave, 0x03001238
 	.set gLevelPauseMenu, 0x0300124C
@@ -96,17 +133,28 @@
 	.set gSfxChannels, 0x03003C60
 	.set gEepromType, 0x03003D38
 	.set ReturnBarrel_ReadPlacement, 0x0801D5AC
+	.set Barrel_ApplyGravity, 0x08021A78
+	.set Partner_UpdateIceSlide, 0x0803762C
 	.set Player_SlowDownX, 0x08041B04
 	.set Dixie_EllieTryGrabBarrel, 0x08042674
+	.set Dixie_EnguardeSlowDownX, 0x08044704
+	.set Dixie_EnguardeSlowDownY, 0x08044728
 	.set Player_UpdateJumpBuffer, 0x0805D0FC
 	.set gKonveyorTileAnim, 0x080D3870
+	.set gKeyboardKeys, 0x080E325C
+	.set gBoomerGateFlags, 0x080E3764
 	.set gFrontendScreens, 0x080E3780
 	.set gEepromType4K, 0x080E4F1C
 	.set gEepromType64K, 0x080E4F28
 	.set gResourceDirectory, 0x080E5050
 	.set gResourceArchive, 0x080E5078
 	.set gSineTable, 0x086F201C
+	.set gCheatCodes, 0x086F56F0
+	.set gObjectListGroups, 0x086F5780
 	.set gObjectTypeSizes, 0x086F57F8
+	.set gFunkyDestroyCheckpoints, 0x086F73B8
+	.set gFunkyRaceCheckpoints, 0x086F7400
+	.set gCrankyPrizeIcons, 0x086F9CB8
 	.set gBoxShapeTable, 0x086FA2F0
 	.set gHitboxDefs, 0x086FA334
 	.set gActorClasses, 0x086FA988

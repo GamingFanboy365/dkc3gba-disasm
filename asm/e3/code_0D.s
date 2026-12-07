@@ -1176,7 +1176,7 @@ _080D7D9C:
 _080D7DA0:
 	adds r1, r5, #0
 	adds r0, r4, #0
-	bl sub_080D9410
+	bl __lshrdi3
 	adds r5, r1, #0
 	adds r4, r0, #0
 	b _080D7E0E
@@ -1616,7 +1616,7 @@ _080D80AC:
 	beq _080D80CE
 	adds r1, r7, #0
 	adds r0, r6, #0
-	bl sub_080D94B4
+	bl __negdi2
 	adds r3, r1, #0
 	adds r2, r0, #0
 	ldr r4, [sp]
@@ -1651,7 +1651,7 @@ _080D80F0:
 	str r0, [r6, #8]
 	adds r1, r3, #0
 	adds r0, r2, #0
-	bl sub_080D94B4
+	bl __negdi2
 	mov r2, sl
 	str r0, [r2, #0xc]
 	str r1, [r2, #0x10]
@@ -2882,7 +2882,7 @@ _080D8A0E:
 	subs r2, r2, r0
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #0x10]
-	bl sub_080D9410
+	bl __lshrdi3
 	adds r1, r0, #0
 	ldr r0, [sp, #4]
 	cmp r0, #0
@@ -2917,8 +2917,8 @@ _080D8A4A:
 	pop {pc}
 	.incbin "baserom_e3.gba", 0xD8A56, 0x9BA
 
-	thumb_func_start sub_080D9410
-sub_080D9410:
+	thumb_func_start __lshrdi3
+__lshrdi3:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	adds r5, r0, #0
@@ -3009,8 +3009,8 @@ _080D9484:
 _080D94B0:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_080D94B4
-sub_080D94B4:
+	thumb_func_start __negdi2
+__negdi2:
 	push {r4, lr}
 	rsbs r2, r0, #0
 	adds r3, r2, #0

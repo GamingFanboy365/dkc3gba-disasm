@@ -16,8 +16,8 @@ _08080014:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8001A, 0x2
 
-	thumb_func_start sub_0808001C
-sub_0808001C:
+	thumb_func_start StormyWaves_Sort
+StormyWaves_Sort:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -81,8 +81,8 @@ _0808007E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08080090
-sub_08080090:
+	thumb_func_start RoomFxStormySeas_UpdateWaves
+RoomFxStormySeas_UpdateWaves:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r0, #0xa4
@@ -97,7 +97,7 @@ sub_08080090:
 	lsls r1, r1, #1
 	adds r0, r6, r1
 	movs r1, #0xc
-	bl sub_0807FFDC
+	bl StormyWaves_Alloc
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _080800D6
@@ -313,7 +313,7 @@ _0808024C:
 	lsls r2, r2, #1
 	adds r0, r6, r2
 	movs r1, #0xc
-	bl sub_0808001C
+	bl StormyWaves_Sort
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -321,8 +321,8 @@ _0808024C:
 _08080260:
 	.word 0xFFFFFDC0
 
-	thumb_func_start sub_08080264
-sub_08080264:
+	thumb_func_start RoomFxStormySeas_SpawnSplashes
+RoomFxStormySeas_SpawnSplashes:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -424,10 +424,10 @@ _08080314:
 _08080320:
 	.word 0x080E0208
 
-	thumb_func_start sub_08080324
-sub_08080324:
+	thumb_func_start RoomFxStormySeas_DrawBubbles
+RoomFxStormySeas_DrawBubbles:
 	push {lr}
-	ldr r0, _08080338 @ =0x030012C8
+	ldr r0, _08080338 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
 	adds r0, #0x20
@@ -436,7 +436,7 @@ sub_08080324:
 	bx r0
 	.incbin "baserom_e3.gba", 0x80336, 0x2
 _08080338:
-	.word 0x030012C8
+	.word gRoomFxState
 
 	thumb_func_start RoomFxUnderwater_Init
 RoomFxUnderwater_Init:
@@ -461,7 +461,7 @@ RoomFxUnderwater_Init:
 	adds r0, r5, #0
 	movs r1, #3
 	movs r3, #1
-	bl sub_08080630
+	bl WaterWave_Init
 	movs r1, #0x94
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -469,7 +469,7 @@ RoomFxUnderwater_Init:
 	movs r1, #8
 	movs r2, #0x50
 	movs r3, #1
-	bl sub_08080630
+	bl WaterWave_Init
 	movs r2, #0x9e
 	lsls r2, r2, #2
 	adds r0, r5, r2
@@ -478,7 +478,7 @@ RoomFxUnderwater_Init:
 	str r1, [sp]
 	movs r1, #1
 	movs r2, #0xff
-	bl sub_0807D8E4
+	bl DepthGradient_Init
 	adds r0, r5, #0
 	adds r0, #0x14
 	movs r1, #0xf
@@ -494,7 +494,7 @@ RoomFxUnderwater_Init:
 	movs r1, #0xa
 	movs r2, #1
 	bl Sprite_SetOrder
-	ldr r0, _080803D4 @ =0x030012C8
+	ldr r0, _080803D4 @ =gRoomFxState
 	ldr r0, [r0]
 	str r5, [r0]
 	add sp, #4
@@ -507,26 +507,26 @@ _080803C8:
 _080803CC:
 	.word 0x000001C7
 _080803D0:
-	.word sub_08080618+1
+	.word RoomFxUnderwater_DrawBubbles+1
 _080803D4:
-	.word 0x030012C8
+	.word gRoomFxState
 
 	thumb_func_start RoomFxUnderwater_Frame
 RoomFxUnderwater_Frame:
 	push {r4, lr}
-	ldr r0, _08080420 @ =0x030012C8
+	ldr r0, _08080420 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r4, [r0]
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_08080644
+	bl WaterWave_UpdateAnyMask
 	movs r1, #0x94
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08080644
+	bl WaterWave_UpdateAnyMask
 	movs r0, #0
 	str r0, [r4, #0x14]
 	str r0, [r4, #0x18]
@@ -546,24 +546,24 @@ RoomFxUnderwater_Frame:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8041E, 0x2
 _08080420:
-	.word 0x030012C8
+	.word gRoomFxState
 
 	thumb_func_start sub_08080424
 sub_08080424:
 	push {lr}
-	ldr r0, _08080440 @ =0x030012C8
+	ldr r0, _08080440 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
 	movs r1, #0x9e
 	lsls r1, r1, #2
 	adds r0, r0, r1
-	bl sub_0807D97C
+	bl DepthGradient_Draw
 	bl HDma_FrameUpdate
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x8043E, 0x2
 _08080440:
-	.word 0x030012C8
+	.word gRoomFxState
 
 	thumb_func_start RoomFxRipcurlReef_Init
 RoomFxRipcurlReef_Init:
@@ -574,7 +574,7 @@ RoomFxRipcurlReef_Init:
 	movs r1, #8
 	bl AllocA
 	adds r5, r0, #0
-	ldr r0, _080804DC @ =0x030012C8
+	ldr r0, _080804DC @ =gRoomFxState
 	ldr r0, [r0]
 	str r5, [r0]
 	ldr r2, _080804E0 @ =0x04000010
@@ -591,7 +591,7 @@ RoomFxRipcurlReef_Init:
 	adds r0, r5, #0
 	movs r1, #3
 	movs r3, #1
-	bl sub_08080630
+	bl WaterWave_Init
 	movs r1, #0x94
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -599,7 +599,7 @@ RoomFxRipcurlReef_Init:
 	movs r1, #4
 	movs r2, #0x50
 	movs r3, #1
-	bl sub_08080630
+	bl WaterWave_Init
 	ldr r4, _080804E4 @ =0x080CA950
 	adds r0, r4, #0
 	movs r1, #3
@@ -634,33 +634,33 @@ RoomFxRipcurlReef_Init:
 	bx r0
 	.incbin "baserom_e3.gba", 0x804DA, 0x2
 _080804DC:
-	.word 0x030012C8
+	.word gRoomFxState
 _080804E0:
 	.word 0x04000010
 _080804E4:
 	.word 0x080CA950
 _080804E8:
-	.word sub_08080618+1
+	.word RoomFxUnderwater_DrawBubbles+1
 _080804EC:
 	.word 0x0400001C
 
 	thumb_func_start RoomFxRipcurlReef_Frame
 RoomFxRipcurlReef_Frame:
 	push {r4, lr}
-	ldr r0, _0808053C @ =0x030012C8
+	ldr r0, _0808053C @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r4, [r0]
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_08080644
+	bl WaterWave_UpdateAnyMask
 	movs r1, #0x94
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08080644
-	bl sub_08080540
+	bl WaterWave_UpdateAnyMask
+	bl RoomFxRipcurlReef_UpdateCurrent
 	movs r0, #0
 	str r0, [r4, #0x14]
 	str r0, [r4, #0x18]
@@ -680,10 +680,10 @@ RoomFxRipcurlReef_Frame:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8053A, 0x2
 _0808053C:
-	.word 0x030012C8
+	.word gRoomFxState
 
-	thumb_func_start sub_08080540
-sub_08080540:
+	thumb_func_start RoomFxRipcurlReef_UpdateCurrent
+RoomFxRipcurlReef_UpdateCurrent:
 	push {r4, r5, lr}
 	movs r4, #0x40
 	ldr r1, _08080580 @ =gLevelState
@@ -735,7 +735,7 @@ _08080594:
 	adds r0, #0x88
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_08060968
+	bl PlayerKongs_SetPushVelocity
 	ldr r0, [r5]
 	adds r0, #0x88
 	ldr r1, [r0]
@@ -746,7 +746,7 @@ _08080594:
 	lsls r0, r0, #7
 	asrs r0, r0, #8
 	movs r1, #0
-	bl sub_0807DE4C
+	bl RoomFxRipcurlReef_DrawBg3
 	ldr r0, [r5]
 	adds r0, #0x84
 	movs r1, #0
@@ -791,10 +791,10 @@ RoomFxRipcurlReef_VBlank:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08080618
-sub_08080618:
+	thumb_func_start RoomFxUnderwater_DrawBubbles
+RoomFxUnderwater_DrawBubbles:
 	push {lr}
-	ldr r0, _0808062C @ =0x030012C8
+	ldr r0, _0808062C @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
 	adds r0, #0x14
@@ -803,10 +803,10 @@ sub_08080618:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8062A, 0x2
 _0808062C:
-	.word 0x030012C8
+	.word gRoomFxState
 
-	thumb_func_start sub_08080630
-sub_08080630:
+	thumb_func_start WaterWave_Init
+WaterWave_Init:
 	push {r4, lr}
 	ldr r4, [sp, #8]
 	strb r1, [r0]
@@ -818,8 +818,8 @@ sub_08080630:
 	bx r0
 	.incbin "baserom_e3.gba", 0x80642, 0x2
 
-	thumb_func_start sub_08080644
-sub_08080644:
+	thumb_func_start WaterWave_UpdateAnyMask
+WaterWave_UpdateAnyMask:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1119,27 +1119,27 @@ _08080874:
 _08080878:
 	.word gSineTable
 
-	thumb_func_start sub_0808087C
-sub_0808087C:
+	thumb_func_start WaterLineFx_Init
+WaterLineFx_Init:
 	push {r4, lr}
 	movs r0, #0xc
 	movs r1, #8
 	bl AllocA
 	adds r4, r0, #0
-	bl sub_080808EC
-	ldr r0, _08080898 @ =0x030012C8
+	bl WaterLineFx_Nullsub
+	ldr r0, _08080898 @ =gRoomFxState
 	ldr r0, [r0]
 	str r4, [r0]
 	pop {r4}
 	pop {r0}
 	bx r0
 _08080898:
-	.word 0x030012C8
+	.word gRoomFxState
 
-	thumb_func_start sub_0808089C
-sub_0808089C:
+	thumb_func_start WaterLineFx_Update
+WaterLineFx_Update:
 	push {r4, r5, lr}
-	ldr r0, _080808C4 @ =0x030012C8
+	ldr r0, _080808C4 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r5, [r0]
 	ldr r0, _080808C8 @ =gBackground
@@ -1151,35 +1151,35 @@ sub_0808089C:
 	ldr r0, [r4, #0x48]
 	subs r1, r1, r0
 	adds r0, r5, #0
-	bl sub_080808F0
+	bl WaterLineFx_Draw
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x808C2, 0x2
 _080808C4:
-	.word 0x030012C8
+	.word gRoomFxState
 _080808C8:
 	.word gBackground
 
-	thumb_func_start sub_080808CC
-sub_080808CC:
-	ldr r0, _080808D8 @ =0x030012C8
+	thumb_func_start WaterLineFx_GetOffset
+WaterLineFx_GetOffset:
+	ldr r0, _080808D8 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bx lr
 	.incbin "baserom_e3.gba", 0x808D6, 0x2
 _080808D8:
-	.word 0x030012C8
+	.word gRoomFxState
 	.incbin "baserom_e3.gba", 0x808DC, 0x10
 
-	thumb_func_start sub_080808EC
-sub_080808EC:
+	thumb_func_start WaterLineFx_Nullsub
+WaterLineFx_Nullsub:
 	bx lr
 	.incbin "baserom_e3.gba", 0x808EE, 0x2
 
-	thumb_func_start sub_080808F0
-sub_080808F0:
+	thumb_func_start WaterLineFx_Draw
+WaterLineFx_Draw:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1213,25 +1213,25 @@ _08080902:
 	adds r0, #0xa0
 	cmp r5, r0
 	ble _08080936
-	bl sub_08080950
+	bl WaterLineFx_DrawBelow
 	b _08080948
 _08080936:
 	cmn r5, r1
 	bge _08080940
-	bl sub_0808097C
+	bl WaterLineFx_DrawAbove
 	b _08080948
 _08080940:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080809AC
+	bl WaterLineFx_DrawBand
 _08080948:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x8094E, 0x2
 
-	thumb_func_start sub_08080950
-sub_08080950:
+	thumb_func_start WaterLineFx_DrawBelow
+WaterLineFx_DrawBelow:
 	push {lr}
 	sub sp, #4
 	ldr r0, _08080978 @ =0x0400001A
@@ -1255,8 +1255,8 @@ _08080966:
 _08080978:
 	.word 0x0400001A
 
-	thumb_func_start sub_0808097C
-sub_0808097C:
+	thumb_func_start WaterLineFx_DrawAbove
+WaterLineFx_DrawAbove:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _080809A8 @ =0x0400001A
@@ -1282,8 +1282,8 @@ _08080994:
 _080809A8:
 	.word 0x0400001A
 
-	thumb_func_start sub_080809AC
-sub_080809AC:
+	thumb_func_start WaterLineFx_DrawBand
+WaterLineFx_DrawBand:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1385,28 +1385,28 @@ RoomFxBarrelRide_Init:
 	movs r0, #4
 	movs r1, #8
 	bl AllocA
-	ldr r1, _08080A70 @ =0x030012C8
+	ldr r1, _08080A70 @ =gRoomFxState
 	ldr r1, [r1]
 	str r0, [r1]
 	pop {r0}
 	bx r0
 _08080A70:
-	.word 0x030012C8
+	.word gRoomFxState
 
 	thumb_func_start RoomFxBarrelRide_Frame
 RoomFxBarrelRide_Frame:
 	push {lr}
-	ldr r0, _08080A84 @ =0x030012C8
+	ldr r0, _08080A84 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl sub_08080A88
+	bl RoomFxBarrelRide_DrawBg3
 	pop {r0}
 	bx r0
 _08080A84:
-	.word 0x030012C8
+	.word gRoomFxState
 
-	thumb_func_start sub_08080A88
-sub_08080A88:
+	thumb_func_start RoomFxBarrelRide_DrawBg3
+RoomFxBarrelRide_DrawBg3:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -1496,8 +1496,8 @@ _08080B0C:
 	adds r0, r5, #0
 	movs r1, #8
 	movs r3, #1
-	bl sub_08080630
-	ldr r0, _08080B54 @ =0x030012C8
+	bl WaterWave_Init
+	ldr r0, _08080B54 @ =gRoomFxState
 	ldr r0, [r0]
 	str r5, [r0]
 	add sp, #4
@@ -1509,25 +1509,25 @@ _08080B4C:
 _08080B50:
 	.word 0x0400001C
 _08080B54:
-	.word 0x030012C8
+	.word gRoomFxState
 
 	thumb_func_start RoomFxWorldMap_Frame
 RoomFxWorldMap_Frame:
 	push {lr}
-	ldr r0, _08080B70 @ =0x030012C8
+	ldr r0, _08080B70 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
 	movs r1, #0
 	movs r2, #0
-	bl sub_08080644
-	bl sub_08080B74
+	bl WaterWave_UpdateAnyMask
+	bl RoomFxWorldMap_AnimateTiles
 	pop {r0}
 	bx r0
 _08080B70:
-	.word 0x030012C8
+	.word gRoomFxState
 
-	thumb_func_start sub_08080B74
-sub_08080B74:
+	thumb_func_start RoomFxWorldMap_AnimateTiles
+RoomFxWorldMap_AnimateTiles:
 	push {lr}
 	movs r0, #0
 	movs r1, #0x20
@@ -1597,14 +1597,14 @@ sub_08080B74:
 	bx r0
 	.incbin "baserom_e3.gba", 0x80C1A, 0x2
 
-	thumb_func_start sub_08080C1C
-sub_08080C1C:
+	thumb_func_start CameraLines_Reset
+CameraLines_Reset:
 	ldr r0, _08080C3C @ =0x030008D0
 	movs r1, #0
 	str r1, [r0]
 	ldr r0, _08080C40 @ =0x030008F8
 	str r1, [r0]
-	ldr r0, _08080C44 @ =0x030008C0
+	ldr r0, _08080C44 @ =gCameraBoundGrid
 	str r1, [r0]
 	ldr r0, _08080C48 @ =0x030008E0
 	str r1, [r0]
@@ -1620,7 +1620,7 @@ _08080C3C:
 _08080C40:
 	.word 0x030008F8
 _08080C44:
-	.word 0x030008C0
+	.word gCameraBoundGrid
 _08080C48:
 	.word 0x030008E0
 _08080C4C:
@@ -1629,10 +1629,28 @@ _08080C50:
 	.word 0x030008F0
 _08080C54:
 	.word 0x030008FC
-	.incbin "baserom_e3.gba", 0x80C58, 0x20
 
-	thumb_func_start sub_08080C78
-sub_08080C78:
+	thumb_func_start CameraLines_Count
+CameraLines_Count:
+	ldr r2, _08080C70 @ =0x030008FC
+	ldr r1, [r2]
+	adds r1, #1
+	str r1, [r2]
+	ldr r2, _08080C74 @ =0x030008F0
+	movs r3, #6
+	ldrsh r1, [r0, r3]
+	ldr r0, [r2]
+	adds r0, r0, r1
+	str r0, [r2]
+	bx lr
+	.incbin "baserom_e3.gba", 0x80C6E, 0x2
+_08080C70:
+	.word 0x030008FC
+_08080C74:
+	.word 0x030008F0
+
+	thumb_func_start CameraLines_Alloc
+CameraLines_Alloc:
 	push {r4, lr}
 	ldr r0, _08080CB0 @ =0x030008FC
 	ldr r2, [r0]
@@ -1670,8 +1688,8 @@ _08080CB8:
 _08080CBC:
 	.word 0x030008F8
 
-	thumb_func_start sub_08080CC0
-sub_08080CC0:
+	thumb_func_start CameraLines_Build
+CameraLines_Build:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1798,8 +1816,8 @@ _08080D9E:
 _08080DB0:
 	.word gObjectTypeSizes
 
-	thumb_func_start sub_08080DB4
-sub_08080DB4:
+	thumb_func_start CameraLines_BuildGrid
+CameraLines_BuildGrid:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1824,7 +1842,7 @@ sub_08080DB4:
 	str r0, [sp, #4]
 	adds r0, r1, #0
 	bl Grid_Create
-	ldr r2, _08080E58 @ =0x030008C0
+	ldr r2, _08080E58 @ =gCameraBoundGrid
 	str r0, [r2]
 	ldr r0, _08080E5C @ =0x030008D0
 	ldr r4, [r0]
@@ -1840,7 +1858,7 @@ _08080DFE:
 	mov r1, r8
 	ldr r0, [r1]
 	adds r1, r4, #0
-	bl sub_080030A8
+	bl Grid_CountLineCells
 	adds r6, r6, r0
 	adds r4, #0x1c
 	adds r5, #1
@@ -1848,7 +1866,7 @@ _08080DFE:
 	cmp r5, r0
 	blt _08080DFE
 _08080E14:
-	ldr r7, _08080E58 @ =0x030008C0
+	ldr r7, _08080E58 @ =gCameraBoundGrid
 	ldr r0, [r7]
 	adds r1, r6, #0
 	bl Grid_InitNodePool
@@ -1863,7 +1881,7 @@ _08080E14:
 _08080E2E:
 	ldr r0, [r7]
 	adds r1, r4, #0
-	bl sub_08003184
+	bl Grid_InsertLine
 	adds r4, #0x1c
 	adds r5, #1
 	ldr r0, [r6]
@@ -1883,24 +1901,24 @@ _08080E50:
 _08080E54:
 	.word gBackground
 _08080E58:
-	.word 0x030008C0
+	.word gCameraBoundGrid
 _08080E5C:
 	.word 0x030008D0
 _08080E60:
 	.word 0x030008E0
 
-	thumb_func_start sub_08080E64
-sub_08080E64:
+	thumb_func_start CameraLines_Free
+CameraLines_Free:
 	push {lr}
 	ldr r0, _08080E84 @ =0x030008D0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08080E7E
 	bl Free
-	ldr r0, _08080E88 @ =0x030008C0
+	ldr r0, _08080E88 @ =gCameraBoundGrid
 	ldr r0, [r0]
 	bl Grid_Destroy
-	bl sub_08080C1C
+	bl CameraLines_Reset
 _08080E7E:
 	pop {r0}
 	bx r0
@@ -1908,20 +1926,20 @@ _08080E7E:
 _08080E84:
 	.word 0x030008D0
 _08080E88:
-	.word 0x030008C0
+	.word gCameraBoundGrid
 
-	thumb_func_start sub_08080E8C
-sub_08080E8C:
+	thumb_func_start WallList_Reset
+WallList_Reset:
 	ldr r0, _08080EAC @ =0x03000E9C
 	movs r1, #0
 	str r1, [r0]
-	ldr r0, _08080EB0 @ =0x03000E8C
+	ldr r0, _08080EB0 @ =gMapSurfaces
 	str r1, [r0]
-	ldr r0, _08080EB4 @ =0x03000E84
+	ldr r0, _08080EB4 @ =gMapSurfaceGrid
 	str r1, [r0]
 	ldr r0, _08080EB8 @ =0x03000E90
 	str r1, [r0]
-	ldr r0, _08080EBC @ =0x03000E98
+	ldr r0, _08080EBC @ =gMapSurfaceCount
 	str r1, [r0]
 	ldr r0, _08080EC0 @ =0x03000E88
 	str r1, [r0]
@@ -1931,20 +1949,20 @@ sub_08080E8C:
 _08080EAC:
 	.word 0x03000E9C
 _08080EB0:
-	.word 0x03000E8C
+	.word gMapSurfaces
 _08080EB4:
-	.word 0x03000E84
+	.word gMapSurfaceGrid
 _08080EB8:
 	.word 0x03000E90
 _08080EBC:
-	.word 0x03000E98
+	.word gMapSurfaceCount
 _08080EC0:
 	.word 0x03000E88
 _08080EC4:
 	.word 0x03000EA0
 
-	thumb_func_start sub_08080EC8
-sub_08080EC8:
+	thumb_func_start WallList_Count
+WallList_Count:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1971,7 +1989,7 @@ _08080EEA:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldrh r1, [r5, #8]
-	bl sub_080816AC
+	bl Terrain_DirMatchesMask
 	cmp r0, #0
 	beq _08080F0A
 	ldr r0, [r7]
@@ -2001,8 +2019,8 @@ _08080F2C:
 _08080F30:
 	.word gObjectTypeSizes
 
-	thumb_func_start sub_08080F34
-sub_08080F34:
+	thumb_func_start WallList_Alloc
+WallList_Alloc:
 	push {r4, lr}
 	ldr r0, _08080F6C @ =0x03000EA0
 	ldr r2, [r0]
@@ -2020,7 +2038,7 @@ sub_08080F34:
 	bl AllocA
 	ldr r1, _08080F74 @ =0x03000E9C
 	str r0, [r1]
-	ldr r3, _08080F78 @ =0x03000E8C
+	ldr r3, _08080F78 @ =gMapSurfaces
 	ldr r2, [r4]
 	lsls r1, r2, #2
 	adds r1, r1, r2
@@ -2038,10 +2056,10 @@ _08080F70:
 _08080F74:
 	.word 0x03000E9C
 _08080F78:
-	.word 0x03000E8C
+	.word gMapSurfaces
 
-	thumb_func_start sub_08080F7C
-sub_08080F7C:
+	thumb_func_start WallList_Build
+WallList_Build:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2050,8 +2068,8 @@ sub_08080F7C:
 	sub sp, #8
 	adds r5, r1, #0
 	adds r6, r0, #0
-	ldr r1, _080810EC @ =0x03000E8C
-	ldr r3, _080810F0 @ =0x03000E98
+	ldr r1, _080810EC @ =gMapSurfaces
+	ldr r3, _080810F0 @ =gMapSurfaceCount
 	ldr r2, [r3]
 	lsls r0, r2, #3
 	subs r0, r0, r2
@@ -2133,7 +2151,7 @@ _0808101E:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldrh r1, [r6, #8]
-	bl sub_080816AC
+	bl Terrain_DirMatchesMask
 	cmp r0, #0
 	beq _080810FC
 	ldr r1, _080810F4 @ =0x03000E9C
@@ -2199,7 +2217,7 @@ _08081098:
 	bl Bios_ArcTan2
 	strh r0, [r4, #0x1e]
 	ldrh r0, [r4, #0x1e]
-	bl sub_080031B8
+	bl Segment_FlagsFromAngle
 	strh r0, [r4, #0x1c]
 	ldrh r2, [r6, #8]
 	movs r3, #0xb0
@@ -2224,9 +2242,9 @@ _08081098:
 	strh r0, [r4, #0x1c]
 	b _0808111E
 _080810EC:
-	.word 0x03000E8C
+	.word gMapSurfaces
 _080810F0:
-	.word 0x03000E98
+	.word gMapSurfaceCount
 _080810F4:
 	.word 0x03000E9C
 _080810F8:
@@ -2396,8 +2414,8 @@ _0808122E:
 _08081240:
 	.word gObjectTypeSizes
 
-	thumb_func_start sub_08081244
-sub_08081244:
+	thumb_func_start WallList_BuildGrid
+WallList_BuildGrid:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r0, _080812F0 @ =0x03000EA0
@@ -2420,7 +2438,7 @@ sub_08081244:
 	str r0, [sp, #4]
 	adds r0, r1, #0
 	bl Grid_Create
-	ldr r1, _080812FC @ =0x03000E84
+	ldr r1, _080812FC @ =gMapSurfaceGrid
 	str r0, [r1]
 	ldr r0, _08081300 @ =0x03000E9C
 	ldr r4, [r0]
@@ -2438,10 +2456,10 @@ _0808128C:
 	ands r0, r7
 	cmp r0, #0
 	beq _080812A0
-	ldr r0, _080812FC @ =0x03000E84
+	ldr r0, _080812FC @ =gMapSurfaceGrid
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl sub_080030A8
+	bl Grid_CountLineCells
 	adds r6, r6, r0
 _080812A0:
 	adds r4, #0x28
@@ -2451,7 +2469,7 @@ _080812A0:
 	cmp r5, r0
 	blt _0808128C
 _080812AC:
-	ldr r0, _080812FC @ =0x03000E84
+	ldr r0, _080812FC @ =gMapSurfaceGrid
 	ldr r0, [r0]
 	adds r1, r6, #0
 	bl Grid_InitNodePool
@@ -2470,10 +2488,10 @@ _080812CA:
 	ands r0, r6
 	cmp r0, #0
 	beq _080812DC
-	ldr r0, _080812FC @ =0x03000E84
+	ldr r0, _080812FC @ =gMapSurfaceGrid
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl sub_08003184
+	bl Grid_InsertLine
 _080812DC:
 	adds r4, #0x28
 	adds r5, #1
@@ -2493,24 +2511,24 @@ _080812F4:
 _080812F8:
 	.word gBackground
 _080812FC:
-	.word 0x03000E84
+	.word gMapSurfaceGrid
 _08081300:
 	.word 0x03000E9C
 _08081304:
 	.word 0x03000E90
 
-	thumb_func_start sub_08081308
-sub_08081308:
+	thumb_func_start WallList_Free
+WallList_Free:
 	push {lr}
 	ldr r0, _08081328 @ =0x03000E9C
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08081322
 	bl Free
-	ldr r0, _0808132C @ =0x03000E84
+	ldr r0, _0808132C @ =gMapSurfaceGrid
 	ldr r0, [r0]
 	bl Grid_Destroy
-	bl sub_08080E8C
+	bl WallList_Reset
 _08081322:
 	pop {r0}
 	bx r0
@@ -2518,10 +2536,10 @@ _08081322:
 _08081328:
 	.word 0x03000E9C
 _0808132C:
-	.word 0x03000E84
+	.word gMapSurfaceGrid
 
-	thumb_func_start sub_08081330
-sub_08081330:
+	thumb_func_start Solid_CollideBox
+Solid_CollideBox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2726,8 +2744,8 @@ _080814B0:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080814C0
-sub_080814C0:
+	thumb_func_start Solid_CollideBoxNoCeiling
+Solid_CollideBoxNoCeiling:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2914,8 +2932,8 @@ _08081620:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08081630
-sub_08081630:
+	thumb_func_start Solid_CollideTopLine
+Solid_CollideTopLine:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r1, #0x20]
@@ -2947,8 +2965,8 @@ _08081662:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08081668
-sub_08081668:
+	thumb_func_start Solid_CollideTopBox
+Solid_CollideTopBox:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r3, #0
@@ -2986,15 +3004,15 @@ _080816A4:
 	bx r1
 	.incbin "baserom_e3.gba", 0x816AA, 0x2
 
-	thumb_func_start sub_080816AC
-sub_080816AC:
+	thumb_func_start Terrain_DirMatchesMask
+Terrain_DirMatchesMask:
 	push {r4, lr}
 	adds r4, r1, #0
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
-	bl sub_080031B8
+	bl Segment_FlagsFromAngle
 	ands r4, r0
 	cmp r4, #0
 	bne _080816C6
@@ -3008,8 +3026,8 @@ _080816C8:
 	bx r1
 	.incbin "baserom_e3.gba", 0x816CE, 0x2
 
-	thumb_func_start sub_080816D0
-sub_080816D0:
+	thumb_func_start TerrainList_Reset
+TerrainList_Reset:
 	ldr r0, _080816F0 @ =0x03000EB0
 	movs r1, #0
 	str r1, [r0]
@@ -3041,8 +3059,8 @@ _08081704:
 _08081708:
 	.word 0x03000EAC
 
-	thumb_func_start sub_0808170C
-sub_0808170C:
+	thumb_func_start TerrainList_Count
+TerrainList_Count:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3069,7 +3087,7 @@ _0808172E:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldrh r1, [r5, #8]
-	bl sub_080816AC
+	bl Terrain_DirMatchesMask
 	cmp r0, #0
 	beq _0808174E
 	ldr r0, [r7]
@@ -3099,8 +3117,8 @@ _08081770:
 _08081774:
 	.word gObjectTypeSizes
 
-	thumb_func_start sub_08081778
-sub_08081778:
+	thumb_func_start TerrainList_Alloc
+TerrainList_Alloc:
 	push {r4, lr}
 	ldr r0, _080817AC @ =0x03000EAC
 	ldr r2, [r0]
@@ -3136,8 +3154,8 @@ _080817B4:
 _080817B8:
 	.word 0x03000EA8
 
-	thumb_func_start sub_080817BC
-sub_080817BC:
+	thumb_func_start TerrainList_Build
+TerrainList_Build:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3197,7 +3215,7 @@ _0808181C:
 	lsrs r0, r0, #0x10
 	mov r2, sb
 	ldrh r1, [r2, #8]
-	bl sub_080816AC
+	bl Terrain_DirMatchesMask
 	cmp r0, #0
 	beq _080818C4
 	ldr r0, _080818BC @ =0x03000EB0
@@ -3247,7 +3265,7 @@ _0808187C:
 	bl Bios_ArcTan2
 	strh r0, [r4, #0x1e]
 	ldrh r0, [r4, #0x1e]
-	bl sub_080031B8
+	bl Segment_FlagsFromAngle
 	strh r0, [r4, #0x1c]
 	mov r3, sb
 	ldrh r1, [r3, #8]
@@ -3307,8 +3325,8 @@ _080818F8:
 _08081908:
 	.word gObjectTypeSizes
 
-	thumb_func_start sub_0808190C
-sub_0808190C:
+	thumb_func_start TerrainList_BuildGrid
+TerrainList_BuildGrid:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3349,7 +3367,7 @@ _08081956:
 	mov r1, r8
 	ldr r0, [r1]
 	adds r1, r4, #0
-	bl sub_080030A8
+	bl Grid_CountLineCells
 	adds r6, r6, r0
 	adds r4, #0x20
 	adds r5, #1
@@ -3372,7 +3390,7 @@ _0808196C:
 _08081986:
 	ldr r0, [r7]
 	adds r1, r4, #0
-	bl sub_08003184
+	bl Grid_InsertLine
 	adds r4, #0x20
 	adds r5, #1
 	ldr r0, [r6]
@@ -3398,8 +3416,8 @@ _080819B4:
 _080819B8:
 	.word 0x03000EA4
 
-	thumb_func_start sub_080819BC
-sub_080819BC:
+	thumb_func_start TerrainList_Free
+TerrainList_Free:
 	push {lr}
 	ldr r0, _080819DC @ =0x03000EB0
 	ldr r0, [r0]
@@ -3409,7 +3427,7 @@ sub_080819BC:
 	ldr r0, _080819E0 @ =gTerrain
 	ldr r0, [r0]
 	bl Grid_Destroy
-	bl sub_080816D0
+	bl TerrainList_Reset
 _080819D6:
 	pop {r0}
 	bx r0
@@ -3420,8 +3438,8 @@ _080819E0:
 	.word gTerrain
 	.incbin "baserom_e3.gba", 0x819E4, 0x60
 
-	thumb_func_start sub_08081A44
-sub_08081A44:
+	thumb_func_start ObjectList_Build
+ObjectList_Build:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3430,7 +3448,7 @@ sub_08081A44:
 	mov sb, r0
 	mov sl, r1
 	mov r8, r2
-	bl sub_08081B20
+	bl ObjectList_ResetGroups
 	mov r4, sb
 	mov r6, sl
 	mov r0, r8
@@ -3464,7 +3482,7 @@ _08081A7C:
 	cmp r5, #0
 	bne _08081A66
 _08081A96:
-	ldr r0, _08081B1C @ =0x0872BBAC
+	ldr r0, _08081B1C @ =gObjectListGroups
 	adds r4, r0, #0
 	adds r4, #8
 	movs r5, #5
@@ -3512,7 +3530,7 @@ _08081AD6:
 	cmp r5, #0
 	bne _08081ABE
 _08081AF0:
-	ldr r0, _08081B1C @ =0x0872BBAC
+	ldr r0, _08081B1C @ =gObjectListGroups
 	adds r4, r0, #0
 	adds r4, #0xc
 	movs r5, #5
@@ -3536,12 +3554,12 @@ _08081B02:
 _08081B18:
 	.word gObjectTypeSizes
 _08081B1C:
-	.word 0x0872BBAC
+	.word gObjectListGroups
 
-	thumb_func_start sub_08081B20
-sub_08081B20:
+	thumb_func_start ObjectList_ResetGroups
+ObjectList_ResetGroups:
 	push {r4, r5, lr}
-	ldr r0, _08081B40 @ =0x0872BBAC
+	ldr r0, _08081B40 @ =gObjectListGroups
 	adds r5, r0, #4
 	movs r4, #5
 _08081B28:
@@ -3558,12 +3576,12 @@ _08081B32:
 	pop {r0}
 	bx r0
 _08081B40:
-	.word 0x0872BBAC
+	.word gObjectListGroups
 
-	thumb_func_start sub_08081B44
-sub_08081B44:
+	thumb_func_start ObjectList_FreeGroups
+ObjectList_FreeGroups:
 	push {r4, r5, lr}
-	ldr r0, _08081B68 @ =0x0872BBAC
+	ldr r0, _08081B68 @ =gObjectListGroups
 	adds r5, r0, #0
 	adds r5, #0x10
 	movs r4, #5
@@ -3582,31 +3600,31 @@ _08081B58:
 	bx r0
 	.incbin "baserom_e3.gba", 0x81B66, 0x2
 _08081B68:
-	.word 0x0872BBAC
+	.word gObjectListGroups
 
-	thumb_func_start sub_08081B6C
-sub_08081B6C:
-	ldr r0, _08081B80 @ =0x030012C0
+	thumb_func_start ObjGroup4_Reset
+ObjGroup4_Reset:
+	ldr r0, _08081B80 @ =gObjGroup4Segments
 	movs r1, #0
 	str r1, [r0]
-	ldr r0, _08081B84 @ =0x030012B8
+	ldr r0, _08081B84 @ =gObjGroup4Grid
 	str r1, [r0]
-	ldr r0, _08081B88 @ =0x030012BC
+	ldr r0, _08081B88 @ =gObjGroup4Built
 	str r1, [r0]
-	ldr r0, _08081B8C @ =0x030012B4
+	ldr r0, _08081B8C @ =gObjGroup4Count
 	str r1, [r0]
 	bx lr
 _08081B80:
-	.word 0x030012C0
+	.word gObjGroup4Segments
 _08081B84:
-	.word 0x030012B8
+	.word gObjGroup4Grid
 _08081B88:
-	.word 0x030012BC
+	.word gObjGroup4Built
 _08081B8C:
-	.word 0x030012B4
+	.word gObjGroup4Count
 
-	thumb_func_start sub_08081B90
-sub_08081B90:
+	thumb_func_start ObjGroup4_Count
+ObjGroup4_Count:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -3617,7 +3635,7 @@ sub_08081B90:
 	ldrsh r0, [r5, r1]
 	cmp r6, r0
 	bge _08081BDE
-	ldr r7, _08081BE8 @ =0x030012B4
+	ldr r7, _08081BE8 @ =gObjGroup4Count
 	ldr r0, _08081BEC @ =gObjectTypeSizes
 	mov r8, r0
 _08081BAA:
@@ -3629,7 +3647,7 @@ _08081BAA:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	ldrh r1, [r5, #8]
-	bl sub_080816AC
+	bl Terrain_DirMatchesMask
 	cmp r0, #0
 	beq _08081BCA
 	ldr r0, [r7]
@@ -3653,33 +3671,33 @@ _08081BDE:
 	pop {r0}
 	bx r0
 _08081BE8:
-	.word 0x030012B4
+	.word gObjGroup4Count
 _08081BEC:
 	.word gObjectTypeSizes
 
-	thumb_func_start sub_08081BF0
-sub_08081BF0:
+	thumb_func_start ObjGroup4_Alloc
+ObjGroup4_Alloc:
 	push {lr}
-	ldr r0, _08081C0C @ =0x030012B4
+	ldr r0, _08081C0C @ =gObjGroup4Count
 	ldr r0, [r0]
 	cmp r0, #0
 	ble _08081C06
 	lsls r0, r0, #5
 	movs r1, #8
 	bl AllocA
-	ldr r1, _08081C10 @ =0x030012C0
+	ldr r1, _08081C10 @ =gObjGroup4Segments
 	str r0, [r1]
 _08081C06:
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x81C0A, 0x2
 _08081C0C:
-	.word 0x030012B4
+	.word gObjGroup4Count
 _08081C10:
-	.word 0x030012C0
+	.word gObjGroup4Segments
 
-	thumb_func_start sub_08081C14
-sub_08081C14:
+	thumb_func_start ObjGroup4_Build
+ObjGroup4_Build:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3714,11 +3732,11 @@ _08081C40:
 	mov sb, r0
 	mov r3, r8
 	ldrh r1, [r3, #8]
-	bl sub_080816AC
+	bl Terrain_DirMatchesMask
 	cmp r0, #0
 	beq _08081CD4
-	ldr r0, _08081CCC @ =0x030012C0
-	ldr r3, _08081CD0 @ =0x030012BC
+	ldr r0, _08081CCC @ =gObjGroup4Segments
+	ldr r3, _08081CD0 @ =gObjGroup4Built
 	ldr r1, [r3]
 	lsls r2, r1, #5
 	ldr r0, [r0]
@@ -3759,7 +3777,7 @@ _08081C9E:
 	mov r0, sb
 	strh r0, [r4, #0x1e]
 	ldrh r0, [r4, #0x1e]
-	bl sub_080031B8
+	bl Segment_FlagsFromAngle
 	strh r0, [r4, #0x1c]
 	mov r2, r8
 	ldrh r1, [r2, #8]
@@ -3771,9 +3789,9 @@ _08081C9E:
 	strh r1, [r4, #0x1c]
 	b _08081CE4
 _08081CCC:
-	.word 0x030012C0
+	.word gObjGroup4Segments
 _08081CD0:
-	.word 0x030012BC
+	.word gObjGroup4Built
 _08081CD4:
 	movs r0, #0
 	ldrsb r0, [r5, r0]
@@ -3810,13 +3828,13 @@ _08081D00:
 _08081D10:
 	.word gObjectTypeSizes
 
-	thumb_func_start sub_08081D14
-sub_08081D14:
+	thumb_func_start ObjGroup4_BuildGrid
+ObjGroup4_BuildGrid:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	sub sp, #8
-	ldr r0, _08081DAC @ =0x030012B4
+	ldr r0, _08081DAC @ =gObjGroup4Count
 	ldr r0, [r0]
 	cmp r0, #0
 	ble _08081DA0
@@ -3836,13 +3854,13 @@ sub_08081D14:
 	str r0, [sp, #4]
 	adds r0, r1, #0
 	bl Grid_Create
-	ldr r2, _08081DB8 @ =0x030012B8
+	ldr r2, _08081DB8 @ =gObjGroup4Grid
 	str r0, [r2]
-	ldr r0, _08081DBC @ =0x030012C0
+	ldr r0, _08081DBC @ =gObjGroup4Segments
 	ldr r4, [r0]
 	movs r6, #0
 	movs r5, #0
-	ldr r1, _08081DC0 @ =0x030012BC
+	ldr r1, _08081DC0 @ =gObjGroup4Built
 	ldr r0, [r1]
 	cmp r6, r0
 	bge _08081D74
@@ -3852,7 +3870,7 @@ _08081D5E:
 	mov r1, r8
 	ldr r0, [r1]
 	adds r1, r4, #0
-	bl sub_080030A8
+	bl Grid_CountLineCells
 	adds r6, r6, r0
 	adds r4, #0x20
 	adds r5, #1
@@ -3860,14 +3878,14 @@ _08081D5E:
 	cmp r5, r0
 	blt _08081D5E
 _08081D74:
-	ldr r7, _08081DB8 @ =0x030012B8
+	ldr r7, _08081DB8 @ =gObjGroup4Grid
 	ldr r0, [r7]
 	adds r1, r6, #0
 	bl Grid_InitNodePool
-	ldr r0, _08081DBC @ =0x030012C0
+	ldr r0, _08081DBC @ =gObjGroup4Segments
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r1, _08081DC0 @ =0x030012BC
+	ldr r1, _08081DC0 @ =gObjGroup4Built
 	ldr r0, [r1]
 	cmp r5, r0
 	bge _08081DA0
@@ -3875,7 +3893,7 @@ _08081D74:
 _08081D8E:
 	ldr r0, [r7]
 	adds r1, r4, #0
-	bl sub_08003184
+	bl Grid_InsertLine
 	adds r4, #0x20
 	adds r5, #1
 	ldr r0, [r6]
@@ -3889,41 +3907,41 @@ _08081DA0:
 	pop {r0}
 	bx r0
 _08081DAC:
-	.word 0x030012B4
+	.word gObjGroup4Count
 _08081DB0:
 	.word 0xFFFF8000
 _08081DB4:
 	.word gBackground
 _08081DB8:
-	.word 0x030012B8
+	.word gObjGroup4Grid
 _08081DBC:
-	.word 0x030012C0
+	.word gObjGroup4Segments
 _08081DC0:
-	.word 0x030012BC
+	.word gObjGroup4Built
 
-	thumb_func_start sub_08081DC4
-sub_08081DC4:
+	thumb_func_start ObjGroup4_Free
+ObjGroup4_Free:
 	push {lr}
-	ldr r0, _08081DE4 @ =0x030012C0
+	ldr r0, _08081DE4 @ =gObjGroup4Segments
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08081DDE
 	bl Free
-	ldr r0, _08081DE8 @ =0x030012B8
+	ldr r0, _08081DE8 @ =gObjGroup4Grid
 	ldr r0, [r0]
 	bl Grid_Destroy
-	bl sub_08081B6C
+	bl ObjGroup4_Reset
 _08081DDE:
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x81DE2, 0x2
 _08081DE4:
-	.word 0x030012C0
+	.word gObjGroup4Segments
 _08081DE8:
-	.word 0x030012B8
+	.word gObjGroup4Grid
 
-	thumb_func_start sub_08081DEC
-sub_08081DEC:
+	thumb_func_start ZoneList_Reset
+ZoneList_Reset:
 	ldr r0, _08081E08 @ =0x030008C8
 	movs r1, #0
 	str r1, [r0]
@@ -3950,10 +3968,28 @@ _08081E18:
 	.word 0x030008D4
 _08081E1C:
 	.word 0x03000918
-	.incbin "baserom_e3.gba", 0x81E20, 0x20
 
-	thumb_func_start sub_08081E40
-sub_08081E40:
+	thumb_func_start ZoneList_Count
+ZoneList_Count:
+	ldr r2, _08081E38 @ =0x03000918
+	ldr r1, [r2]
+	adds r1, #1
+	str r1, [r2]
+	ldr r2, _08081E3C @ =0x030008D4
+	movs r3, #6
+	ldrsh r1, [r0, r3]
+	ldr r0, [r2]
+	adds r0, r0, r1
+	str r0, [r2]
+	bx lr
+	.incbin "baserom_e3.gba", 0x81E36, 0x2
+_08081E38:
+	.word 0x03000918
+_08081E3C:
+	.word 0x030008D4
+
+	thumb_func_start ZoneList_Alloc
+ZoneList_Alloc:
 	push {r4, lr}
 	ldr r0, _08081E78 @ =0x03000918
 	ldr r2, [r0]
@@ -3991,8 +4027,8 @@ _08081E80:
 _08081E84:
 	.word 0x03000910
 
-	thumb_func_start sub_08081E88
-sub_08081E88:
+	thumb_func_start ZoneList_Build
+ZoneList_Build:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4131,15 +4167,15 @@ _08081F80:
 _08081F90:
 	.word gObjectTypeSizes
 
-	thumb_func_start sub_08081F94
-sub_08081F94:
+	thumb_func_start ZoneList_Free
+ZoneList_Free:
 	push {lr}
 	ldr r0, _08081FAC @ =0x030008C8
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08081FA6
 	bl Free
-	bl sub_08081DEC
+	bl ZoneList_Reset
 _08081FA6:
 	pop {r0}
 	bx r0
@@ -4147,10 +4183,10 @@ _08081FA6:
 _08081FAC:
 	.word 0x030008C8
 
-	thumb_func_start sub_08081FB0
-sub_08081FB0:
+	thumb_func_start Zones_IsHangGripAt
+Zones_IsHangGripAt:
 	push {lr}
-	bl sub_08081FD8
+	bl Zones_GetHangGrip
 	cmp r0, #0
 	blt _08081FBE
 	movs r0, #1
@@ -4161,10 +4197,10 @@ _08081FC0:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08081FC4
-sub_08081FC4:
+	thumb_func_start Zones_IsHangGripInBox
+Zones_IsHangGripInBox:
 	push {lr}
-	bl sub_08081FE4
+	bl Zones_GetHangGripInBox
 	cmp r0, #0
 	blt _08081FD2
 	movs r0, #1
@@ -4175,31 +4211,31 @@ _08081FD4:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08081FD8
-sub_08081FD8:
+	thumb_func_start Zones_GetHangGrip
+Zones_GetHangGrip:
 	push {lr}
 	movs r2, #5
-	bl sub_08082010
+	bl Zones_GetGridPhase
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08081FE4
-sub_08081FE4:
+	thumb_func_start Zones_GetHangGripInBox
+Zones_GetHangGripInBox:
 	push {r4, lr}
 	sub sp, #4
 	movs r4, #5
 	str r4, [sp]
-	bl sub_08082084
+	bl Zones_GetGridPhaseInBox
 	add sp, #4
 	pop {r4}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08081FF8
-sub_08081FF8:
+	thumb_func_start Zones_IsClimbGripAt
+Zones_IsClimbGripAt:
 	push {lr}
 	movs r2, #6
-	bl sub_08082010
+	bl Zones_GetGridPhase
 	cmp r0, #0
 	blt _08082008
 	movs r0, #1
@@ -4211,8 +4247,8 @@ _0808200A:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8200E, 0x2
 
-	thumb_func_start sub_08082010
-sub_08082010:
+	thumb_func_start Zones_GetGridPhase
+Zones_GetGridPhase:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4272,8 +4308,8 @@ _0808207C:
 _08082080:
 	.word 0x03000910
 
-	thumb_func_start sub_08082084
-sub_08082084:
+	thumb_func_start Zones_GetGridPhaseInBox
+Zones_GetGridPhaseInBox:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4348,8 +4384,8 @@ _08082110:
 	.word 0x03000910
 	.incbin "baserom_e3.gba", 0x82114, 0x8C
 
-	thumb_func_start sub_080821A0
-sub_080821A0:
+	thumb_func_start Zones_HasTypeAt
+Zones_HasTypeAt:
 	push {r4, lr}
 	sub sp, #4
 	adds r3, r0, #0
@@ -4396,7 +4432,7 @@ RoomFxPotHole_Init:
 	adds r1, #4
 	adds r0, r6, r1
 	str r5, [r0]
-	ldr r0, _0808220C @ =0x030012D4
+	ldr r0, _0808220C @ =gRoomFxPotHole
 	str r6, [r0]
 	ldr r0, _08082210 @ =gBackground
 	ldr r0, [r0]
@@ -4408,7 +4444,7 @@ RoomFxPotHole_Init:
 	movs r5, #4
 	b _08082218
 _0808220C:
-	.word 0x030012D4
+	.word gRoomFxPotHole
 _08082210:
 	.word gBackground
 _08082214:
@@ -4437,7 +4473,7 @@ _08082218:
 	movs r1, #1
 	movs r3, #4
 	bl HDma_Setup
-	bl sub_0808087C
+	bl WaterLineFx_Init
 	adds r0, r6, #4
 	movs r5, #0x50
 	rsbs r5, r5, #0
@@ -4446,7 +4482,7 @@ _08082218:
 	movs r1, #1
 	adds r2, r5, #0
 	movs r3, #1
-	bl sub_08080630
+	bl WaterWave_Init
 	movs r1, #0x96
 	lsls r1, r1, #1
 	adds r0, r6, r1
@@ -4454,8 +4490,8 @@ _08082218:
 	movs r1, #0xa
 	adds r2, r5, #0
 	movs r3, #1
-	bl sub_08080630
-	bl sub_08082338
+	bl WaterWave_Init
+	bl RoomFxPotHole_InitBg2Cnt
 	adds r0, r6, #0
 	adds r0, #0x18
 	movs r1, #0xf
@@ -4477,7 +4513,7 @@ _080822A4:
 _080822A8:
 	.word 0x0400000C
 _080822AC:
-	.word sub_08082324+1
+	.word RoomFxPotHole_DrawBubbles+1
 
 	thumb_func_start RoomFxPotHole_Frame
 RoomFxPotHole_Frame:
@@ -4489,25 +4525,25 @@ RoomFxPotHole_Frame:
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	subs r5, r5, r0
-	ldr r6, _08082320 @ =0x030012D4
+	ldr r6, _08082320 @ =gRoomFxPotHole
 	ldr r0, [r6]
 	adds r0, #4
 	adds r1, r5, #0
 	movs r2, #0
-	bl sub_08080644
+	bl WaterWave_UpdateAnyMask
 	ldr r4, [r6]
 	movs r0, #0x96
 	lsls r0, r0, #1
 	adds r4, r4, r0
-	bl sub_080808CC
+	bl WaterLineFx_GetOffset
 	adds r1, r0, #0
 	subs r1, r5, r1
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_08080644
-	bl sub_0808089C
+	bl WaterWave_UpdateAnyMask
+	bl WaterLineFx_Update
 	adds r0, r5, #0
-	bl sub_08082384
+	bl RoomFxPotHole_SplitBg2Cnt
 	bl WaterLevel_Get
 	ldr r1, [r6]
 	asrs r0, r0, #8
@@ -4529,24 +4565,24 @@ RoomFxPotHole_Frame:
 _0808231C:
 	.word gBackground
 _08082320:
-	.word 0x030012D4
+	.word gRoomFxPotHole
 
-	thumb_func_start sub_08082324
-sub_08082324:
+	thumb_func_start RoomFxPotHole_DrawBubbles
+RoomFxPotHole_DrawBubbles:
 	push {lr}
-	ldr r0, _08082334 @ =0x030012D4
+	ldr r0, _08082334 @ =gRoomFxPotHole
 	ldr r0, [r0]
 	adds r0, #0x18
 	bl Bubbles_Draw
 	pop {r0}
 	bx r0
 _08082334:
-	.word 0x030012D4
+	.word gRoomFxPotHole
 
-	thumb_func_start sub_08082338
-sub_08082338:
+	thumb_func_start RoomFxPotHole_InitBg2Cnt
+RoomFxPotHole_InitBg2Cnt:
 	push {r4, lr}
-	ldr r0, _0808237C @ =0x030012D4
+	ldr r0, _0808237C @ =gRoomFxPotHole
 	ldr r0, [r0]
 	mov ip, r0
 	movs r4, #0x95
@@ -4580,12 +4616,12 @@ sub_08082338:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8237A, 0x2
 _0808237C:
-	.word 0x030012D4
+	.word gRoomFxPotHole
 _08082380:
 	.word 0x0400000C
 
-	thumb_func_start sub_08082384
-sub_08082384:
+	thumb_func_start RoomFxPotHole_SplitBg2Cnt
+RoomFxPotHole_SplitBg2Cnt:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4597,7 +4633,7 @@ sub_08082384:
 	movs r2, #0
 	cmp r2, r4
 	bge _080823BA
-	ldr r6, _080823E4 @ =0x030012D4
+	ldr r6, _080823E4 @ =gRoomFxPotHole
 	movs r5, #0x95
 	lsls r5, r5, #2
 	ldr r0, [sp]
@@ -4616,7 +4652,7 @@ _080823A6:
 _080823BA:
 	cmp r2, #0x9f
 	bgt _080823D8
-	ldr r5, _080823E4 @ =0x030012D4
+	ldr r5, _080823E4 @ =gRoomFxPotHole
 	movs r4, #0x96
 	lsls r4, r4, #2
 	ldr r0, [sp]
@@ -4638,7 +4674,7 @@ _080823D8:
 _080823E0:
 	.word 0x0400000C
 _080823E4:
-	.word 0x030012D4
+	.word gRoomFxPotHole
 
 	thumb_func_start RoomFxDingyDrainpipe_Init
 RoomFxDingyDrainpipe_Init:
@@ -4649,7 +4685,7 @@ RoomFxDingyDrainpipe_Init:
 	movs r1, #8
 	bl AllocA
 	adds r5, r0, #0
-	ldr r0, _08082470 @ =0x030012D8
+	ldr r0, _08082470 @ =gRoomFxDingyDrainpipe
 	str r5, [r0]
 	bl ResetBlendRegs
 	movs r0, #1
@@ -4673,7 +4709,7 @@ RoomFxDingyDrainpipe_Init:
 	movs r1, #2
 	movs r3, #4
 	bl HDma_Setup
-	bl sub_0808087C
+	bl WaterLineFx_Init
 	adds r0, r5, #4
 	movs r2, #0x50
 	rsbs r2, r2, #0
@@ -4681,7 +4717,7 @@ RoomFxDingyDrainpipe_Init:
 	str r1, [sp]
 	movs r1, #1
 	movs r3, #1
-	bl sub_08080630
+	bl WaterWave_Init
 	adds r0, r5, #0
 	adds r0, #0x18
 	movs r1, #0xf
@@ -4699,13 +4735,13 @@ RoomFxDingyDrainpipe_Init:
 	pop {r0}
 	bx r0
 _08082470:
-	.word 0x030012D8
+	.word gRoomFxDingyDrainpipe
 _08082474:
 	.word 0x04000010
 _08082478:
 	.word 0x04000018
 _0808247C:
-	.word sub_080824D4+1
+	.word RoomFxDingyDrainpipe_DrawBubbles+1
 
 	thumb_func_start RoomFxDingyDrainpipe_Frame
 RoomFxDingyDrainpipe_Frame:
@@ -4717,12 +4753,12 @@ RoomFxDingyDrainpipe_Frame:
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	subs r1, r1, r0
-	ldr r4, _080824D0 @ =0x030012D8
+	ldr r4, _080824D0 @ =gRoomFxDingyDrainpipe
 	ldr r0, [r4]
 	adds r0, #4
 	movs r2, #0
-	bl sub_08080644
-	bl sub_0808089C
+	bl WaterWave_UpdateAnyMask
+	bl WaterLineFx_Update
 	bl WaterLevel_Get
 	ldr r1, [r4]
 	asrs r0, r0, #8
@@ -4744,19 +4780,19 @@ RoomFxDingyDrainpipe_Frame:
 _080824CC:
 	.word gBackground
 _080824D0:
-	.word 0x030012D8
+	.word gRoomFxDingyDrainpipe
 
-	thumb_func_start sub_080824D4
-sub_080824D4:
+	thumb_func_start RoomFxDingyDrainpipe_DrawBubbles
+RoomFxDingyDrainpipe_DrawBubbles:
 	push {lr}
-	ldr r0, _080824E4 @ =0x030012D8
+	ldr r0, _080824E4 @ =gRoomFxDingyDrainpipe
 	ldr r0, [r0]
 	adds r0, #0x18
 	bl Bubbles_Draw
 	pop {r0}
 	bx r0
 _080824E4:
-	.word 0x030012D8
+	.word gRoomFxDingyDrainpipe
 
 	thumb_func_start sub_080824E8
 sub_080824E8:
@@ -4781,7 +4817,7 @@ sub_080824E8:
 	lsls r0, r0, #1
 	ldr r1, _08082528 @ =0x0000EFFF
 	bl BgPalettes_SetBrightness
-	ldr r0, _0808252C @ =0x030012DC
+	ldr r0, _0808252C @ =gRoomFxFloodlitFish
 	str r4, [r0]
 	pop {r4}
 	pop {r0}
@@ -4793,12 +4829,12 @@ _08082524:
 _08082528:
 	.word 0x0000EFFF
 _0808252C:
-	.word 0x030012DC
+	.word gRoomFxFloodlitFish
 
 	thumb_func_start RoomFxFloodlitFish_Update
 RoomFxFloodlitFish_Update:
 	push {r4, lr}
-	ldr r0, _0808254C @ =0x030012DC
+	ldr r0, _0808254C @ =gRoomFxFloodlitFish
 	ldr r4, [r0]
 	ldr r1, [r4]
 	movs r0, #1
@@ -4808,10 +4844,10 @@ RoomFxFloodlitFish_Update:
 	ldr r0, [r4, #4]
 	cmp r0, r1
 	bne _08082550
-	bl sub_0807D8B4
+	bl RoomFxFloodlitFish_ClearLight
 	b _0808256C
 _0808254C:
-	.word 0x030012DC
+	.word gRoomFxFloodlitFish
 _08082550:
 	ldr r0, _08082574 @ =gBackground
 	ldr r2, [r0]
@@ -4821,7 +4857,7 @@ _08082550:
 	ldr r1, [r4, #4]
 	ldr r2, [r2, #0x5c]
 	subs r1, r1, r2
-	bl sub_0807D818
+	bl RoomFxFloodlitFish_DrawLight
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r4]
@@ -4834,16 +4870,16 @@ _0808256C:
 _08082574:
 	.word gBackground
 
-	thumb_func_start sub_08082578
-sub_08082578:
-	ldr r2, _08082584 @ =0x030012DC
+	thumb_func_start RoomFxFloodlitFish_SetLightPos
+RoomFxFloodlitFish_SetLightPos:
+	ldr r2, _08082584 @ =gRoomFxFloodlitFish
 	ldr r2, [r2]
 	str r0, [r2]
 	str r1, [r2, #4]
 	bx lr
 	.incbin "baserom_e3.gba", 0x82582, 0x2
 _08082584:
-	.word 0x030012DC
+	.word gRoomFxFloodlitFish
 
 	thumb_func_start RoomFxKongFused_Init
 RoomFxKongFused_Init:
@@ -4863,7 +4899,7 @@ RoomFxKongFused_Init:
 	adds r1, r1, r2
 	str r1, [r0, #8]
 	str r4, [r0, #0xc]
-	ldr r1, _080825B8 @ =0x030012E0
+	ldr r1, _080825B8 @ =gRoomFxKongFused
 	str r0, [r1]
 	pop {r4}
 	pop {r0}
@@ -4871,12 +4907,12 @@ RoomFxKongFused_Init:
 _080825B4:
 	.word gCamera
 _080825B8:
-	.word 0x030012E0
+	.word gRoomFxKongFused
 
 	thumb_func_start RoomFxKongFused_Update
 RoomFxKongFused_Update:
 	push {r4, lr}
-	ldr r0, _080825E0 @ =0x030012E0
+	ldr r0, _080825E0 @ =gRoomFxKongFused
 	ldr r4, [r0]
 	movs r2, #0
 	ldr r1, [r4]
@@ -4895,7 +4931,7 @@ _080825D0:
 	beq _08082650
 	b _08082668
 _080825E0:
-	.word 0x030012E0
+	.word gRoomFxKongFused
 _080825E4:
 	cmp r2, #0
 	beq _080825EC
@@ -4952,7 +4988,7 @@ _08082650:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08082668
-	bl sub_080639F0
+	bl Player_IsExitingRoomForLead
 	cmp r0, #0
 	bne _08082668
 	ldr r0, [r4, #8]
@@ -4973,7 +5009,7 @@ _08082668:
 	adds r0, #0xaa
 	cmp r1, r0
 	ble _08082688
-	bl sub_08054570
+	bl Player_StartFallInPit
 _08082688:
 	pop {r4}
 	pop {r0}
@@ -4990,17 +5026,17 @@ _0808269C:
 
 	thumb_func_start RoomFxKongFused_GetScrollY
 RoomFxKongFused_GetScrollY:
-	ldr r0, _080826A8 @ =0x030012E0
+	ldr r0, _080826A8 @ =gRoomFxKongFused
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	bx lr
 _080826A8:
-	.word 0x030012E0
+	.word gRoomFxKongFused
 
 	thumb_func_start RoomFxKongFused_IsAbove
 RoomFxKongFused_IsAbove:
 	push {lr}
-	ldr r1, _080826C4 @ =0x030012E0
+	ldr r1, _080826C4 @ =gRoomFxKongFused
 	ldr r1, [r1]
 	movs r2, #0
 	ldr r1, [r1, #8]
@@ -5013,18 +5049,18 @@ _080826BC:
 	bx r1
 	.incbin "baserom_e3.gba", 0x826C2, 0x2
 _080826C4:
-	.word 0x030012E0
+	.word gRoomFxKongFused
 
 	thumb_func_start RoomFxKongFused_Stop
 RoomFxKongFused_Stop:
-	ldr r0, _080826D4 @ =0x030012E0
+	ldr r0, _080826D4 @ =gRoomFxKongFused
 	ldr r1, [r0]
 	movs r0, #2
 	str r0, [r1]
 	bx lr
 	.incbin "baserom_e3.gba", 0x826D2, 0x2
 _080826D4:
-	.word 0x030012E0
+	.word gRoomFxKongFused
 
 	thumb_func_start KongFusedScrollStop_Init
 KongFusedScrollStop_Init:
@@ -5392,7 +5428,7 @@ _08082B74:
 _08082B78:
 	.word RoomFxLakeside_Frame+1
 _08082B7C:
-	.word sub_0807EFE8+1
+	.word RoomFxLakeside_LateFrame+1
 _08082B80:
 	bl ResetBlendRegs
 	movs r0, #1
@@ -5486,7 +5522,7 @@ _08082C48:
 	movs r1, #8
 	movs r3, #0
 	bl HDma_Setup
-	bl sub_0807D188
+	bl RoomFxBarbos_Init
 	ldr r1, _08082C6C @ =0x08083149
 	movs r0, #0
 	bl FlushHook_Set
@@ -5497,7 +5533,7 @@ _08082C68:
 _08082C6C:
 	.word RoomFx_HdmaVBlank+1
 _08082C70:
-	.word sub_0807D208+1
+	.word RoomFxBarbos_Frame+1
 _08082C74:
 	bl ResetBlendRegs
 	movs r0, #1
@@ -5651,14 +5687,14 @@ _08082DB8:
 	.word sub_0802E684+1
 _08082DBC:
 	bl KRoolFx_Init
-	bl sub_0807DCA8
+	bl RoomFxKnautilus_Init
 	ldr r0, _08082DD0 @ =0x0807DCDD
 	movs r1, #0
 	bl FrameHooks_Set
 	ldr r1, _08082DD4 @ =0x0802E685
 	b _08082E2E
 _08082DD0:
-	.word sub_0807DCDC+1
+	.word RoomFxKnautilus_Frame+1
 _08082DD4:
 	.word sub_0802E684+1
 _08082DD8:
@@ -5680,7 +5716,7 @@ _08082DD8:
 	bl HDma_Setup
 	movs r0, #1
 	bl HDma_Disable
-	bl sub_0807DA50
+	bl RoomFxKaos_Init
 	ldr r1, _08082E18 @ =0x08083149
 	movs r0, #0
 	bl FlushHook_Set
@@ -5691,7 +5727,7 @@ _08082E14:
 _08082E18:
 	.word RoomFx_HdmaVBlank+1
 _08082E1C:
-	.word sub_0807DA88+1
+	.word RoomFxKaos_Frame+1
 _08082E20:
 	bl RoomFxLowG_Init
 	ldr r0, _08082E38 @ =0x080838A9
@@ -5720,7 +5756,7 @@ _08082E40:
 	bl Blend_SetSecondTarget
 	b _08082E96
 _08082E5C:
-	bl sub_0807D540
+	bl RoomFxBleak_Init
 	ldr r1, _08082E74 @ =0x08083149
 	movs r0, #0
 	bl FlushHook_Set
@@ -5733,7 +5769,7 @@ _08082E6A:
 _08082E74:
 	.word RoomFx_HdmaVBlank+1
 _08082E78:
-	.word sub_0807D564+1
+	.word RoomFxBleak_Frame+1
 _08082E7C:
 	bl ResetBlendRegs
 	movs r0, #1
@@ -5965,7 +6001,7 @@ _0808311E:
 	bl RiversideRace_Draw
 	b _08083128
 _08083124:
-	bl sub_080839E8
+	bl RoomFxRipsawRage_UpdateCamera
 _08083128:
 	pop {r0}
 	bx r0
@@ -6095,14 +6131,14 @@ RoomFxLightning_InitFlash:
 	movs r1, #8
 	bl AllocA
 	adds r4, r0, #0
-	ldr r0, _0808328C @ =0x030012E4
+	ldr r0, _0808328C @ =gRoomFxLightning
 	str r4, [r0]
 	adds r0, r4, #0
-	bl sub_080834DC
+	bl RoomFxLightning_SavePalette
 	adds r0, r4, #0
-	bl sub_08083500
+	bl RoomFxLightning_DarkenSky
 	movs r0, #0
-	bl sub_08083680
+	bl RoomFxLightning_SetBlend
 	movs r0, #0
 	str r0, [r4]
 	subs r0, #1
@@ -6111,12 +6147,12 @@ RoomFxLightning_InitFlash:
 	pop {r0}
 	bx r0
 _0808328C:
-	.word 0x030012E4
+	.word gRoomFxLightning
 
 	thumb_func_start RoomFxLightning_Update
 RoomFxLightning_Update:
 	push {r4, r5, lr}
-	ldr r0, _080832B8 @ =0x030012E4
+	ldr r0, _080832B8 @ =gRoomFxLightning
 	ldr r4, [r0]
 	movs r2, #0
 	ldr r1, [r4]
@@ -6138,7 +6174,7 @@ _080832AC:
 	mov pc, r0
 	.incbin "baserom_e3.gba", 0x832B6, 0x2
 _080832B8:
-	.word 0x030012E4
+	.word gRoomFxLightning
 _080832BC:
 	.word 0x080832C0
 	.word _080832E0
@@ -6152,7 +6188,7 @@ _080832BC:
 _080832E0:
 	cmp r2, #0
 	beq _080832EA
-	bl sub_080834A4
+	bl RoomFxLightning_RandomDelay
 	str r0, [r4, #0x50]
 _080832EA:
 	ldr r0, [r4, #0x50]
@@ -6165,7 +6201,7 @@ _080832EA:
 	str r0, [r4]
 	b _08083446
 _080832FE:
-	bl sub_080834A4
+	bl RoomFxLightning_RandomDelay
 	b _08083444
 _08083304:
 	subs r0, #1
@@ -6178,14 +6214,14 @@ _08083308:
 	adds r0, r4, #0
 	bl sub_080835CC
 	adds r0, r4, #0
-	bl sub_08083530
+	bl RoomFxLightning_FlashStep1
 	movs r0, #0
-	bl sub_08083680
+	bl RoomFxLightning_SetBlend
 _08083322:
-	bl sub_08083694
+	bl RoomFxLightning_IncBlend
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #8]
-	bl sub_0807E36C
+	bl RoomFxLightning_SetBoltPos
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	bne _0808333A
@@ -6201,12 +6237,12 @@ _0808333E:
 	movs r0, #4
 	str r0, [r4, #0x50]
 	adds r0, r4, #0
-	bl sub_08083564
+	bl RoomFxLightning_FlashStep2
 _0808334C:
-	bl sub_08083694
+	bl RoomFxLightning_IncBlend
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #8]
-	bl sub_0807E36C
+	bl RoomFxLightning_SetBoltPos
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	bne _08083364
@@ -6222,12 +6258,12 @@ _08083368:
 	movs r0, #4
 	str r0, [r4, #0x50]
 	adds r0, r4, #0
-	bl sub_08083598
+	bl RoomFxLightning_FlashStep3
 _08083376:
-	bl sub_08083694
+	bl RoomFxLightning_IncBlend
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #8]
-	bl sub_0807E36C
+	bl RoomFxLightning_SetBoltPos
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	bne _0808338E
@@ -6243,7 +6279,7 @@ _08083392:
 	movs r0, #0x1e
 	str r0, [r4, #0x50]
 	adds r0, r4, #0
-	bl sub_08083500
+	bl RoomFxLightning_DarkenSky
 _080833A0:
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
@@ -6260,16 +6296,16 @@ _080833B0:
 	movs r0, #4
 	str r0, [r4, #0x50]
 	adds r0, r4, #0
-	bl sub_08083628
+	bl RoomFxLightning_FindGround
 	adds r0, r4, #0
-	bl sub_08083530
+	bl RoomFxLightning_FlashStep1
 	movs r0, #0
-	bl sub_08083680
+	bl RoomFxLightning_SetBlend
 _080833CA:
-	bl sub_08083694
+	bl RoomFxLightning_IncBlend
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #8]
-	bl sub_0807E36C
+	bl RoomFxLightning_SetBoltPos
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	bne _080833E2
@@ -6285,12 +6321,12 @@ _080833E6:
 	movs r0, #4
 	str r0, [r4, #0x50]
 	adds r0, r4, #0
-	bl sub_08083564
+	bl RoomFxLightning_FlashStep2
 _080833F4:
-	bl sub_08083694
+	bl RoomFxLightning_IncBlend
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #8]
-	bl sub_0807E36C
+	bl RoomFxLightning_SetBoltPos
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	bne _0808340C
@@ -6306,20 +6342,20 @@ _08083410:
 	movs r0, #4
 	str r0, [r4, #0x50]
 	adds r0, r4, #0
-	bl sub_08083598
+	bl RoomFxLightning_FlashStep3
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #8]
 	bl LightningStrike_Spawn
 _08083426:
-	bl sub_08083694
+	bl RoomFxLightning_IncBlend
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #8]
-	bl sub_0807E36C
+	bl RoomFxLightning_SetBoltPos
 	ldr r5, [r4, #0x50]
 	cmp r5, #0
 	bne _08083442
 	adds r0, r4, #0
-	bl sub_08083500
+	bl RoomFxLightning_DarkenSky
 	str r5, [r4]
 	b _08083446
 _08083442:
@@ -6380,8 +6416,8 @@ _0808349C:
 	bx r1
 	.incbin "baserom_e3.gba", 0x834A2, 0x2
 
-	thumb_func_start sub_080834A4
-sub_080834A4:
+	thumb_func_start RoomFxLightning_RandomDelay
+RoomFxLightning_RandomDelay:
 	push {r4, lr}
 	movs r4, #0x3c
 	ldr r0, _080834D4 @ =gBackground
@@ -6409,8 +6445,8 @@ _080834D4:
 _080834D8:
 	.word gPlayerActor
 
-	thumb_func_start sub_080834DC
-sub_080834DC:
+	thumb_func_start RoomFxLightning_SavePalette
+RoomFxLightning_SavePalette:
 	push {lr}
 	ldr r1, _080834FC @ =0x03000764
 	ldr r1, [r1]
@@ -6431,8 +6467,8 @@ _080834EE:
 _080834FC:
 	.word 0x03000764
 
-	thumb_func_start sub_08083500
-sub_08083500:
+	thumb_func_start RoomFxLightning_DarkenSky
+RoomFxLightning_DarkenSky:
 	push {lr}
 	ldr r0, _08083528 @ =0x03000764
 	ldr r0, [r0]
@@ -6458,8 +6494,8 @@ _08083528:
 _0808352C:
 	.word 0x0000EFFF
 
-	thumb_func_start sub_08083530
-sub_08083530:
+	thumb_func_start RoomFxLightning_FlashStep1
+RoomFxLightning_FlashStep1:
 	push {lr}
 	ldr r1, _0808355C @ =0x03000764
 	ldr r1, [r1]
@@ -6487,8 +6523,8 @@ _0808355C:
 _08083560:
 	.word 0x0000EFFF
 
-	thumb_func_start sub_08083564
-sub_08083564:
+	thumb_func_start RoomFxLightning_FlashStep2
+RoomFxLightning_FlashStep2:
 	push {lr}
 	ldr r1, _08083590 @ =0x03000764
 	ldr r1, [r1]
@@ -6516,8 +6552,8 @@ _08083590:
 _08083594:
 	.word 0x0000EFFF
 
-	thumb_func_start sub_08083598
-sub_08083598:
+	thumb_func_start RoomFxLightning_FlashStep3
+RoomFxLightning_FlashStep3:
 	push {lr}
 	ldr r1, _080835C4 @ =0x03000764
 	ldr r1, [r1]
@@ -6593,8 +6629,8 @@ _08083620:
 _08083624:
 	.word gPlayerData
 
-	thumb_func_start sub_08083628
-sub_08083628:
+	thumb_func_start RoomFxLightning_FindGround
+RoomFxLightning_FindGround:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0808367C @ =gTerrain
@@ -6639,9 +6675,9 @@ _08083672:
 _0808367C:
 	.word gTerrain
 
-	thumb_func_start sub_08083680
-sub_08083680:
-	ldr r1, _08083690 @ =0x030012E4
+	thumb_func_start RoomFxLightning_SetBlend
+RoomFxLightning_SetBlend:
+	ldr r1, _08083690 @ =gRoomFxLightning
 	ldr r2, [r1]
 	movs r1, #0x80
 	lsls r1, r1, #5
@@ -6650,12 +6686,12 @@ sub_08083680:
 	bx lr
 	.incbin "baserom_e3.gba", 0x8368E, 0x2
 _08083690:
-	.word 0x030012E4
+	.word gRoomFxLightning
 
-	thumb_func_start sub_08083694
-sub_08083694:
+	thumb_func_start RoomFxLightning_IncBlend
+RoomFxLightning_IncBlend:
 	push {lr}
-	bl sub_080836B0
+	bl RoomFxLightning_GetBlend
 	adds r1, r0, #0
 	movs r0, #0x1f
 	ands r1, r0
@@ -6663,19 +6699,19 @@ sub_08083694:
 	bgt _080836AC
 	adds r1, #1
 	adds r0, r1, #0
-	bl sub_08083680
+	bl RoomFxLightning_SetBlend
 _080836AC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080836B0
-sub_080836B0:
-	ldr r0, _080836B8 @ =0x030012E4
+	thumb_func_start RoomFxLightning_GetBlend
+RoomFxLightning_GetBlend:
+	ldr r0, _080836B8 @ =gRoomFxLightning
 	ldr r0, [r0]
 	ldr r0, [r0, #0x54]
 	bx lr
 _080836B8:
-	.word 0x030012E4
+	.word gRoomFxLightning
 
 	thumb_func_start LightningStrike_Spawn
 LightningStrike_Spawn:
@@ -6818,23 +6854,23 @@ RoomFxMurkyMill_Init:
 	movs r3, #0xa0
 	lsls r3, r3, #2
 	adds r1, r2, #0
-	bl sub_0807DF94
+	bl RoomFxMurkyMill_SetWobble
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r4, #0x14]
 	str r0, [r4, #0x18]
-	ldr r0, _080837D0 @ =0x030012E8
+	ldr r0, _080837D0 @ =gRoomFxMurkyMill
 	str r4, [r0]
 	pop {r4}
 	pop {r0}
 	bx r0
 _080837D0:
-	.word 0x030012E8
+	.word gRoomFxMurkyMill
 
 	thumb_func_start RoomFxMurkyMill_Frame
 RoomFxMurkyMill_Frame:
 	push {r4, lr}
-	ldr r0, _080837F0 @ =0x030012E8
+	ldr r0, _080837F0 @ =gRoomFxMurkyMill
 	ldr r4, [r0]
 	ldr r1, [r4, #0x14]
 	movs r0, #1
@@ -6844,10 +6880,10 @@ RoomFxMurkyMill_Frame:
 	ldr r0, [r4, #0x18]
 	cmp r0, r1
 	bne _080837F4
-	bl sub_0807E144
+	bl RoomFxMurkyMill_HideBg2
 	b _08083812
 _080837F0:
-	.word 0x030012E8
+	.word gRoomFxMurkyMill
 _080837F4:
 	ldr r0, _08083818 @ =gBackground
 	ldr r3, [r0]
@@ -6858,7 +6894,7 @@ _080837F4:
 	ldr r0, [r3, #0x5c]
 	subs r2, r2, r0
 	adds r0, r4, #0
-	bl sub_0807DFB0
+	bl RoomFxMurkyMill_DrawShape
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r4, #0x14]
@@ -6870,16 +6906,16 @@ _08083812:
 _08083818:
 	.word gBackground
 
-	thumb_func_start sub_0808381C
-sub_0808381C:
-	ldr r2, _08083828 @ =0x030012E8
+	thumb_func_start RoomFxMurkyMill_SetAnchor
+RoomFxMurkyMill_SetAnchor:
+	ldr r2, _08083828 @ =gRoomFxMurkyMill
 	ldr r2, [r2]
 	str r0, [r2, #0x14]
 	str r1, [r2, #0x18]
 	bx lr
 	.incbin "baserom_e3.gba", 0x83826, 0x2
 _08083828:
-	.word 0x030012E8
+	.word gRoomFxMurkyMill
 
 	thumb_func_start RoomFxLowG_Init
 RoomFxLowG_Init:
@@ -6890,7 +6926,7 @@ RoomFxLowG_Init:
 	movs r1, #8
 	bl AllocA
 	adds r4, r0, #0
-	ldr r0, _0808389C @ =0x030012EC
+	ldr r0, _0808389C @ =gRoomFxLowG
 	str r4, [r0]
 	bl ResetBlendRegs
 	movs r0, #1
@@ -6909,7 +6945,7 @@ RoomFxLowG_Init:
 	movs r3, #4
 	bl HDma_Setup
 	adds r0, r4, #0
-	bl sub_080838E8
+	bl RoomFxLowG_Nullsub
 	adds r0, r4, #0
 	adds r0, #0x10
 	movs r1, #0xf
@@ -6930,18 +6966,18 @@ RoomFxLowG_Init:
 	pop {r0}
 	bx r0
 _0808389C:
-	.word 0x030012EC
+	.word gRoomFxLowG
 _080838A0:
 	.word 0x0400001C
 _080838A4:
-	.word sub_0808397C+1
+	.word RoomFxLowG_DrawBubbles+1
 
 	thumb_func_start RoomFxLowG_Frame
 RoomFxLowG_Frame:
 	push {r4, lr}
-	ldr r4, _080838E4 @ =0x030012EC
+	ldr r4, _080838E4 @ =gRoomFxLowG
 	ldr r0, [r4]
-	bl sub_080838EC
+	bl RoomFxLowG_DrawBg3
 	bl WaterLevel_Get
 	ldr r1, [r4]
 	asrs r0, r0, #8
@@ -6965,15 +7001,15 @@ RoomFxLowG_Frame:
 	bx r0
 	.incbin "baserom_e3.gba", 0x838E2, 0x2
 _080838E4:
-	.word 0x030012EC
+	.word gRoomFxLowG
 
-	thumb_func_start sub_080838E8
-sub_080838E8:
+	thumb_func_start RoomFxLowG_Nullsub
+RoomFxLowG_Nullsub:
 	bx lr
 	.incbin "baserom_e3.gba", 0x838EA, 0x2
 
-	thumb_func_start sub_080838EC
-sub_080838EC:
+	thumb_func_start RoomFxLowG_DrawBg3
+RoomFxLowG_DrawBg3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -7047,17 +7083,17 @@ _08083974:
 _08083978:
 	.word gSineTable
 
-	thumb_func_start sub_0808397C
-sub_0808397C:
+	thumb_func_start RoomFxLowG_DrawBubbles
+RoomFxLowG_DrawBubbles:
 	push {lr}
-	ldr r0, _0808398C @ =0x030012EC
+	ldr r0, _0808398C @ =gRoomFxLowG
 	ldr r0, [r0]
 	adds r0, #0x10
 	bl Bubbles_Draw
 	pop {r0}
 	bx r0
 _0808398C:
-	.word 0x030012EC
+	.word gRoomFxLowG
 
 	thumb_func_start RoomFxRipsawRage_Init
 RoomFxRipsawRage_Init:
@@ -7103,8 +7139,8 @@ _080839E0:
 _080839E4:
 	.word 0xFFFFB000
 
-	thumb_func_start sub_080839E8
-sub_080839E8:
+	thumb_func_start RoomFxRipsawRage_UpdateCamera
+RoomFxRipsawRage_UpdateCamera:
 	push {lr}
 	bl RoomFxRipsawRage_Update
 	bl Camera_Update
@@ -7145,20 +7181,20 @@ _08083A1A:
 	movs r2, #0
 	movs r3, #0xc0
 	bl TimerDisplay_Init
-	ldr r0, _08083A44 @ =0x030012F0
+	ldr r0, _08083A44 @ =gRiversideRaceHud
 	str r4, [r0]
 	add sp, #8
 	pop {r4}
 	pop {r0}
 	bx r0
 _08083A44:
-	.word 0x030012F0
+	.word gRiversideRaceHud
 
 	thumb_func_start RiversideRace_Update
 RiversideRace_Update:
 	push {r4, lr}
 	sub sp, #8
-	ldr r0, _08083A70 @ =0x030012F0
+	ldr r0, _08083A70 @ =gRiversideRaceHud
 	ldr r4, [r0]
 	movs r2, #0
 	ldr r1, [r4]
@@ -7179,7 +7215,7 @@ _08083A66:
 	ldr r0, [r0]
 	mov pc, r0
 _08083A70:
-	.word 0x030012F0
+	.word gRiversideRaceHud
 _08083A74:
 	.word 0x08083A78
 	.word _08083A94
@@ -7432,7 +7468,7 @@ _08083C7C:
 	thumb_func_start RiversideRace_Draw
 RiversideRace_Draw:
 	push {r4, lr}
-	ldr r0, _08083C94 @ =0x030012F0
+	ldr r0, _08083C94 @ =gRiversideRaceHud
 	ldr r4, [r0]
 	ldr r0, [r4]
 	cmp r0, #5
@@ -7442,7 +7478,7 @@ RiversideRace_Draw:
 	b _08083C9C
 	.incbin "baserom_e3.gba", 0x83C92, 0x2
 _08083C94:
-	.word 0x030012F0
+	.word gRiversideRaceHud
 _08083C98:
 	cmp r0, #6
 	bne _08083CB0
@@ -7580,7 +7616,7 @@ _08083D7E:
 	thumb_func_start RiversideRace_SplitTime
 RiversideRace_SplitTime:
 	push {r4, lr}
-	ldr r0, _08083D98 @ =0x030012F0
+	ldr r0, _08083D98 @ =gRiversideRaceHud
 	ldr r4, [r0]
 	bl RiversideRace_HasBeatenBrash
 	cmp r0, #0
@@ -7589,7 +7625,7 @@ RiversideRace_SplitTime:
 	b _08083D9E
 	.incbin "baserom_e3.gba", 0x83D96, 0x2
 _08083D98:
-	.word 0x030012F0
+	.word gRiversideRaceHud
 _08083D9C:
 	movs r0, #2
 _08083D9E:
@@ -7610,7 +7646,7 @@ _08083DB4:
 	thumb_func_start RiversideRace_Finish
 RiversideRace_Finish:
 	push {r4, lr}
-	ldr r0, _08083DDC @ =0x030012F0
+	ldr r0, _08083DDC @ =gRiversideRaceHud
 	ldr r4, [r0]
 	bl RiversideRace_HasBeatenBrash
 	cmp r0, #0
@@ -7627,7 +7663,7 @@ RiversideRace_Finish:
 	b _08083DFE
 	.incbin "baserom_e3.gba", 0x83DDA, 0x2
 _08083DDC:
-	.word 0x030012F0
+	.word gRiversideRaceHud
 _08083DE0:
 	.word gGameState
 _08083DE4:
@@ -7652,11 +7688,11 @@ _08083DFE:
 	bx r0
 	.incbin "baserom_e3.gba", 0x83E06, 0x2
 
-	thumb_func_start sub_08083E08
-sub_08083E08:
+	thumb_func_start SneekWheelGate_UnlockTrapdoors
+SneekWheelGate_UnlockTrapdoors:
 	push {lr}
 	bl Trapdoor_UnlockAll
-	bl sub_08033C94
+	bl Banana348_SetAllBoxShape
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x83E16, 0x2
@@ -7670,7 +7706,7 @@ RoomFxSunkenSpruce_Init:
 	movs r1, #8
 	bl AllocA
 	adds r4, r0, #0
-	ldr r0, _08083E94 @ =0x030012F4
+	ldr r0, _08083E94 @ =gRoomFxSunkenSpruce
 	str r4, [r0]
 	bl ResetBlendRegs
 	movs r0, #1
@@ -7688,7 +7724,7 @@ RoomFxSunkenSpruce_Init:
 	movs r1, #8
 	movs r3, #0
 	bl HDma_Setup
-	bl sub_0808087C
+	bl WaterLineFx_Init
 	adds r0, r4, #4
 	movs r2, #0x50
 	rsbs r2, r2, #0
@@ -7696,7 +7732,7 @@ RoomFxSunkenSpruce_Init:
 	str r1, [sp]
 	movs r1, #0xb
 	movs r3, #1
-	bl sub_08080630
+	bl WaterWave_Init
 	adds r0, r4, #0
 	adds r0, #0x18
 	movs r1, #0xf
@@ -7715,7 +7751,7 @@ RoomFxSunkenSpruce_Init:
 	bx r0
 	.incbin "baserom_e3.gba", 0x83E92, 0x2
 _08083E94:
-	.word 0x030012F4
+	.word gRoomFxSunkenSpruce
 _08083E98:
 	.word 0x04000010
 _08083E9C:
@@ -7731,12 +7767,12 @@ RoomFxSunkenSpruce_Frame:
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	subs r1, r1, r0
-	ldr r4, _08083EF4 @ =0x030012F4
+	ldr r4, _08083EF4 @ =gRoomFxSunkenSpruce
 	ldr r0, [r4]
 	adds r0, #4
 	movs r2, #0
-	bl sub_08080644
-	bl sub_0808089C
+	bl WaterWave_UpdateAnyMask
+	bl WaterLineFx_Update
 	bl WaterLevel_Get
 	ldr r1, [r4]
 	asrs r0, r0, #8
@@ -7752,17 +7788,17 @@ RoomFxSunkenSpruce_Frame:
 	movs r2, #0
 	movs r3, #0
 	bl Sprite_SetPosition
-	bl sub_08083EF8
+	bl RoomFxSunkenSpruce_DrawBg3
 	pop {r4}
 	pop {r0}
 	bx r0
 _08083EF0:
 	.word gBackground
 _08083EF4:
-	.word 0x030012F4
+	.word gRoomFxSunkenSpruce
 
-	thumb_func_start sub_08083EF8
-sub_08083EF8:
+	thumb_func_start RoomFxSunkenSpruce_DrawBg3
+RoomFxSunkenSpruce_DrawBg3:
 	push {lr}
 	ldr r0, _08083F28 @ =gBackground
 	ldr r1, [r0]
@@ -7784,7 +7820,7 @@ sub_08083EF8:
 	rsbs r0, r0, #0
 	cmp r2, r0
 	bge _08083F2C
-	bl sub_08083F44
+	bl RoomFxSunkenSpruce_Bg3Top
 	b _08083F3E
 _08083F28:
 	.word gBackground
@@ -7792,18 +7828,18 @@ _08083F2C:
 	cmp r2, #0
 	bge _08083F38
 	adds r0, r2, #0
-	bl sub_08083F70
+	bl RoomFxSunkenSpruce_Bg3Split
 	b _08083F3E
 _08083F38:
 	adds r0, r2, #0
-	bl sub_08083FB8
+	bl RoomFxSunkenSpruce_Bg3Fill
 _08083F3E:
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x83F42, 0x2
 
-	thumb_func_start sub_08083F44
-sub_08083F44:
+	thumb_func_start RoomFxSunkenSpruce_Bg3Top
+RoomFxSunkenSpruce_Bg3Top:
 	push {lr}
 	sub sp, #4
 	ldr r0, _08083F6C @ =0x0400001E
@@ -7827,8 +7863,8 @@ _08083F5A:
 _08083F6C:
 	.word 0x0400001E
 
-	thumb_func_start sub_08083F70
-sub_08083F70:
+	thumb_func_start RoomFxSunkenSpruce_Bg3Split
+RoomFxSunkenSpruce_Bg3Split:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7869,8 +7905,8 @@ _08083FAC:
 _08083FB4:
 	.word 0x0400001E
 
-	thumb_func_start sub_08083FB8
-sub_08083FB8:
+	thumb_func_start RoomFxSunkenSpruce_Bg3Fill
+RoomFxSunkenSpruce_Bg3Fill:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7899,14 +7935,14 @@ _08083FE4:
 	thumb_func_start sub_08083FE8
 sub_08083FE8:
 	push {lr}
-	ldr r0, _08083FF8 @ =0x030012F4
+	ldr r0, _08083FF8 @ =gRoomFxSunkenSpruce
 	ldr r0, [r0]
 	adds r0, #0x18
 	bl Bubbles_Draw
 	pop {r0}
 	bx r0
 _08083FF8:
-	.word 0x030012F4
+	.word gRoomFxSunkenSpruce
 	.incbin "baserom_e3.gba", 0x83FFC, 0x1C
 
 	thumb_func_start sub_08084018
@@ -8251,7 +8287,7 @@ _080842C8:
 	adds r0, r4, #0
 	bl sub_080843D4
 	adds r0, r4, #0
-	bl sub_08089CA4
+	bl WorldMap_UpdateActorLayer
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -8528,8 +8564,8 @@ _080844F2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080844F8
-sub_080844F8:
+	thumb_func_start MapBoat_IsDriving
+MapBoat_IsDriving:
 	push {lr}
 	ldr r0, _08084508 @ =gActorList
 	ldr r1, [r0]
@@ -8543,7 +8579,7 @@ _08084508:
 	thumb_func_start sub_0808450C
 sub_0808450C:
 	push {lr}
-	bl sub_080844F8
+	bl MapBoat_IsDriving
 	adds r1, r0, #0
 	ldr r0, _08084520 @ =gGameState
 	ldrb r0, [r0, #0x1b]
@@ -8567,7 +8603,7 @@ _08084530:
 	thumb_func_start sub_08084534
 sub_08084534:
 	push {lr}
-	bl sub_080844F8
+	bl MapBoat_IsDriving
 	ldr r1, _08084544 @ =0x08084631
 	str r1, [r0, #0x5c]
 	pop {r0}
@@ -8576,10 +8612,10 @@ sub_08084534:
 _08084544:
 	.word sub_08084630+1
 
-	thumb_func_start sub_08084548
-sub_08084548:
+	thumb_func_start MapBoat_ReturnToDock
+MapBoat_ReturnToDock:
 	push {lr}
-	bl sub_080844F8
+	bl MapBoat_IsDriving
 	ldr r1, _08084558 @ =0x08084685
 	str r1, [r0, #0x5c]
 	pop {r0}
@@ -8591,10 +8627,10 @@ _08084558:
 	thumb_func_start sub_0808455C
 sub_0808455C:
 	push {r4, r5, r6, lr}
-	ldr r0, _0808458C @ =0x03000E8C
+	ldr r0, _0808458C @ =gMapSurfaces
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r1, _08084590 @ =0x03000E98
+	ldr r1, _08084590 @ =gMapSurfaceCount
 	ldr r0, [r1]
 	cmp r5, r0
 	bge _08084584
@@ -8604,7 +8640,7 @@ _0808456E:
 	cmp r0, #0x14
 	bne _0808457A
 	adds r0, r4, #0
-	bl sub_08004910
+	bl MapSurface_Enable
 _0808457A:
 	adds r4, #0x38
 	adds r5, #1
@@ -8617,9 +8653,9 @@ _08084584:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8458A, 0x2
 _0808458C:
-	.word 0x03000E8C
+	.word gMapSurfaces
 _08084590:
-	.word 0x03000E98
+	.word gMapSurfaceCount
 	.incbin "baserom_e3.gba", 0x84594, 0x38
 
 	thumb_func_start sub_080845CC
@@ -9062,7 +9098,7 @@ _080848E8:
 	bl WorldMapEvent_IsPending
 	cmp r0, #0
 	bne _08084934
-	bl sub_08088AD8
+	bl WorldMapKong_IsOnCableCar
 	cmp r0, #0
 	beq _0808490E
 	adds r0, r4, #0
@@ -9128,7 +9164,7 @@ _08084962:
 	str r0, [r1]
 	cmp r0, #0
 	bne _0808498A
-	bl sub_08088AD8
+	bl WorldMapKong_IsOnCableCar
 	cmp r0, #0
 	bne _08084986
 	adds r0, r4, #0
@@ -9421,7 +9457,7 @@ MapCircleSecret_IsKongInRing:
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08084BDC
-	bl sub_08088AB0
+	bl WorldMapKong_IsInWaterVehicle
 	cmp r0, #0
 	beq _08084BDC
 	ldr r2, [r4]
@@ -9520,7 +9556,7 @@ _08084C36:
 	thumb_func_start Decor365_Init
 Decor365_Init:
 	ldr r2, [r0, #0x1c]
-	ldr r1, _08084C54 @ =0x03000428
+	ldr r1, _08084C54 @ =gSpriteDefaultOrder
 	ldr r1, [r1]
 	strb r1, [r2, #1]
 	ldr r2, [r0, #0x1c]
@@ -9532,7 +9568,7 @@ Decor365_Init:
 	str r1, [r0, #0x10]
 	bx lr
 _08084C54:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
 	thumb_func_start Decor365_Update
 Decor365_Update:
@@ -9552,7 +9588,7 @@ Decor365_Destroy:
 	thumb_func_start WorldMapEvent_Init
 WorldMapEvent_Init:
 	push {r4, lr}
-	ldr r4, _08084C94 @ =0x030012F8
+	ldr r4, _08084C94 @ =gWorldMapEvent
 	movs r0, #0x18
 	movs r1, #8
 	bl AllocA
@@ -9571,7 +9607,7 @@ WorldMapEvent_Init:
 	ldr r0, [r0]
 	mov pc, r0
 _08084C94:
-	.word 0x030012F8
+	.word gWorldMapEvent
 _08084C98:
 	.word gGameState
 _08084C9C:
@@ -9587,22 +9623,22 @@ _08084CBC:
 	bl sub_08084E64
 	b _08084CE4
 _08084CC2:
-	bl sub_08084EC8
+	bl WorldMapEvent_StartCableCar
 	b _08084CE4
 _08084CC8:
-	bl sub_08084F24
+	bl WorldMapEvent_StartFuse
 	b _08084CE4
 _08084CCE:
-	bl sub_08084FC0
+	bl WorldMapEvent_StartKnautilus
 	b _08084CE4
 _08084CD4:
 	bl WorldMapEvent_StartKRoolEscape
 	b _08084CE4
 _08084CDA:
-	bl sub_08084DF0
+	bl WorldMapEvent_StartUncover
 	b _08084CE4
 _08084CE0:
-	bl sub_08084D70
+	bl WorldMapEvent_StartCannon
 _08084CE4:
 	pop {r4}
 	pop {r0}
@@ -9637,36 +9673,36 @@ _08084D0C:
 	.word _08084D44
 	.word _08084D50
 _08084D2C:
-	bl sub_08084E84
+	bl WorldMapEvent_UpdateLog
 	b _08084D54
 _08084D32:
-	bl sub_08084EE0
+	bl WorldMapEvent_UpdateCableCar
 	b _08084D54
 _08084D38:
-	bl sub_08084F4C
+	bl WorldMapEvent_UpdateFuse
 	b _08084D54
 _08084D3E:
-	bl sub_08084FEC
+	bl WorldMapEvent_UpdateKnautilus
 	b _08084D54
 _08084D44:
 	bl sub_08085120
 	b _08084D54
 _08084D4A:
-	bl sub_08084E0C
+	bl WorldMapEvent_UpdateUncover
 	b _08084D54
 _08084D50:
-	bl sub_08084D90
+	bl WorldMapEvent_UpdateCannon
 _08084D54:
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x84D58, 0x18
 
-	thumb_func_start sub_08084D70
-sub_08084D70:
+	thumb_func_start WorldMapEvent_StartCannon
+WorldMapEvent_StartCannon:
 	push {lr}
 	bl Actors_UpdateStreaming
 	bl MapCannon_StartFiring
-	bl sub_08084D90
+	bl WorldMapEvent_UpdateCannon
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #4
@@ -9675,8 +9711,8 @@ sub_08084D70:
 	bx r0
 	.incbin "baserom_e3.gba", 0x84D8E, 0x2
 
-	thumb_func_start sub_08084D90
-sub_08084D90:
+	thumb_func_start WorldMapEvent_UpdateCannon
+WorldMapEvent_UpdateCannon:
 	push {lr}
 	ldr r0, _08084DD8 @ =0x0000016B
 	ldr r1, _08084DDC @ =gActorList
@@ -9696,7 +9732,7 @@ _08084DAA:
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
 	bl Camera_SetTarget
-	bl sub_08088B30
+	bl WorldMapKong_IsAtNodeOrOnHut
 	cmp r0, #0
 	beq _08084DD4
 	ldr r0, _08084DE0 @ =gKeysNew
@@ -9705,7 +9741,7 @@ _08084DAA:
 	ands r0, r1
 	cmp r0, #0
 	beq _08084DD4
-	bl sub_08084DE4
+	bl WorldMapEvent_EnterSkyHighCave
 _08084DD4:
 	pop {r0}
 	bx r0
@@ -9716,19 +9752,19 @@ _08084DDC:
 _08084DE0:
 	.word gKeysNew
 
-	thumb_func_start sub_08084DE4
-sub_08084DE4:
+	thumb_func_start WorldMapEvent_EnterSkyHighCave
+WorldMapEvent_EnterSkyHighCave:
 	push {lr}
 	movs r0, #0xd5
 	bl WorldMap_EnterRoom
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08084DF0
-sub_08084DF0:
+	thumb_func_start WorldMapEvent_StartUncover
+WorldMapEvent_StartUncover:
 	push {lr}
 	bl Actors_UpdateStreaming
-	bl sub_08084E0C
+	bl WorldMapEvent_UpdateUncover
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #4
@@ -9737,8 +9773,8 @@ sub_08084DF0:
 	bx r0
 	.incbin "baserom_e3.gba", 0x84E0A, 0x2
 
-	thumb_func_start sub_08084E0C
-sub_08084E0C:
+	thumb_func_start WorldMapEvent_UpdateUncover
+WorldMapEvent_UpdateUncover:
 	push {r4, r5, lr}
 	movs r5, #0xb3
 	lsls r5, r5, #1
@@ -9753,7 +9789,7 @@ sub_08084E0C:
 	ldr r1, [r1, #4]
 	bl Camera_SetTarget
 _08084E2A:
-	ldr r4, _08084E54 @ =0x030012F8
+	ldr r4, _08084E54 @ =gWorldMapEvent
 	ldr r1, [r4]
 	ldr r0, [r1, #4]
 	adds r0, #1
@@ -9767,7 +9803,7 @@ _08084E3E:
 	ldr r0, [r0, #4]
 	cmp r0, #0xf0
 	bne _08084E4A
-	bl sub_08084E58
+	bl WorldMapEvent_EnterMainMap
 _08084E4A:
 	pop {r4, r5}
 	pop {r0}
@@ -9775,10 +9811,10 @@ _08084E4A:
 _08084E50:
 	.word gActorList
 _08084E54:
-	.word 0x030012F8
+	.word gWorldMapEvent
 
-	thumb_func_start sub_08084E58
-sub_08084E58:
+	thumb_func_start WorldMapEvent_EnterMainMap
+WorldMapEvent_EnterMainMap:
 	push {lr}
 	movs r0, #0x99
 	bl WorldMap_EnterRoom
@@ -9789,7 +9825,7 @@ sub_08084E58:
 sub_08084E64:
 	push {lr}
 	bl Actors_UpdateStreaming
-	bl sub_08084E84
+	bl WorldMapEvent_UpdateLog
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #4
@@ -9799,46 +9835,46 @@ sub_08084E64:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08084E84
-sub_08084E84:
+	thumb_func_start WorldMapEvent_UpdateLog
+WorldMapEvent_UpdateLog:
 	push {lr}
-	bl sub_08085700
+	bl KremwoodMapLog_Find
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _08084EB2
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
 	bl Camera_SetTarget
-	bl sub_08085720
+	bl KremwoodMapLog_IsInPlace
 	cmp r0, #0
 	beq _08084EB2
-	ldr r0, _08084EB8 @ =0x030012F8
+	ldr r0, _08084EB8 @ =gWorldMapEvent
 	ldr r1, [r0]
 	ldr r0, [r1, #4]
 	adds r0, #1
 	str r0, [r1, #4]
 	cmp r0, #0x5a
 	bne _08084EB2
-	bl sub_08084EBC
+	bl WorldMapEvent_EnterRoomB0
 _08084EB2:
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x84EB6, 0x2
 _08084EB8:
-	.word 0x030012F8
+	.word gWorldMapEvent
 
-	thumb_func_start sub_08084EBC
-sub_08084EBC:
+	thumb_func_start WorldMapEvent_EnterRoomB0
+WorldMapEvent_EnterRoomB0:
 	push {lr}
 	movs r0, #0xb0
 	bl WorldMap_EnterRoom
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08084EC8
-sub_08084EC8:
+	thumb_func_start WorldMapEvent_StartCableCar
+WorldMapEvent_StartCableCar:
 	push {lr}
-	bl sub_08084EE0
+	bl WorldMapEvent_UpdateCableCar
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #4
@@ -9847,10 +9883,10 @@ sub_08084EC8:
 	bx r0
 	.incbin "baserom_e3.gba", 0x84EDE, 0x2
 
-	thumb_func_start sub_08084EE0
-sub_08084EE0:
+	thumb_func_start WorldMapEvent_UpdateCableCar
+WorldMapEvent_UpdateCableCar:
 	push {lr}
-	ldr r0, _08084EF8 @ =0x030012F8
+	ldr r0, _08084EF8 @ =gWorldMapEvent
 	ldr r1, [r0]
 	ldr r0, [r1, #4]
 	adds r2, r0, #1
@@ -9861,13 +9897,13 @@ sub_08084EE0:
 	bl SetGameFlag
 	b _08084F08
 _08084EF8:
-	.word 0x030012F8
+	.word gWorldMapEvent
 _08084EFC:
 	movs r0, #0xb4
 	lsls r0, r0, #1
 	cmp r2, r0
 	bne _08084F08
-	bl sub_08084F18
+	bl WorldMapEvent_EnterRoomAE
 _08084F08:
 	movs r0, #0xa5
 	lsls r0, r0, #9
@@ -9877,24 +9913,24 @@ _08084F08:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08084F18
-sub_08084F18:
+	thumb_func_start WorldMapEvent_EnterRoomAE
+WorldMapEvent_EnterRoomAE:
 	push {lr}
 	movs r0, #0xae
 	bl WorldMap_EnterRoom
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08084F24
-sub_08084F24:
+	thumb_func_start WorldMapEvent_StartFuse
+WorldMapEvent_StartFuse:
 	push {lr}
-	ldr r0, _08084F48 @ =0x030012F8
+	ldr r0, _08084F48 @ =gWorldMapEvent
 	ldr r1, [r0]
 	movs r0, #1
 	str r0, [r1, #0xc]
 	movs r0, #0x9f
 	bl AnimBank_Load
-	bl sub_08084F4C
+	bl WorldMapEvent_UpdateFuse
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #4
@@ -9902,12 +9938,12 @@ sub_08084F24:
 	pop {r0}
 	bx r0
 _08084F48:
-	.word 0x030012F8
+	.word gWorldMapEvent
 
-	thumb_func_start sub_08084F4C
-sub_08084F4C:
+	thumb_func_start WorldMapEvent_UpdateFuse
+WorldMapEvent_UpdateFuse:
 	push {r4, lr}
-	ldr r4, _08084F60 @ =0x030012F8
+	ldr r4, _08084F60 @ =gWorldMapEvent
 	ldr r1, [r4]
 	ldr r0, [r1, #0x10]
 	cmp r0, #0
@@ -9917,7 +9953,7 @@ sub_08084F4C:
 	b _08084F7A
 	.incbin "baserom_e3.gba", 0x84F5E, 0x2
 _08084F60:
-	.word 0x030012F8
+	.word gWorldMapEvent
 _08084F64:
 	ldr r0, [r1, #0xc]
 	cmp r0, #0
@@ -9938,7 +9974,7 @@ _08084F7A:
 	ldr r1, [r1, #4]
 	bl Camera_SetTarget
 _08084F8C:
-	ldr r0, _08084FB0 @ =0x030012F8
+	ldr r0, _08084FB0 @ =gWorldMapEvent
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
@@ -9949,34 +9985,34 @@ _08084F8C:
 	bl KrematoaBoulder_CountExploding
 	cmp r0, #0
 	bne _08084FAA
-	bl sub_08084FB4
+	bl WorldMapEvent_EnterRoomAC
 _08084FAA:
 	pop {r4}
 	pop {r0}
 	bx r0
 _08084FB0:
-	.word 0x030012F8
+	.word gWorldMapEvent
 
-	thumb_func_start sub_08084FB4
-sub_08084FB4:
+	thumb_func_start WorldMapEvent_EnterRoomAC
+WorldMapEvent_EnterRoomAC:
 	push {lr}
 	movs r0, #0xac
 	bl WorldMap_EnterRoom
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08084FC0
-sub_08084FC0:
+	thumb_func_start WorldMapEvent_StartKnautilus
+WorldMapEvent_StartKnautilus:
 	push {lr}
 	movs r0, #0xb4
 	lsls r0, r0, #1
 	bl AnimBank_Load
-	ldr r0, _08084FE8 @ =0x030012F8
+	ldr r0, _08084FE8 @ =gWorldMapEvent
 	ldr r1, [r0]
 	movs r0, #0
 	str r0, [r1]
 	str r0, [r1, #4]
-	bl sub_08084FEC
+	bl WorldMapEvent_UpdateKnautilus
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #4
@@ -9984,12 +10020,12 @@ sub_08084FC0:
 	pop {r0}
 	bx r0
 _08084FE8:
-	.word 0x030012F8
+	.word gWorldMapEvent
 
-	thumb_func_start sub_08084FEC
-sub_08084FEC:
+	thumb_func_start WorldMapEvent_UpdateKnautilus
+WorldMapEvent_UpdateKnautilus:
 	push {r4, r5, lr}
-	ldr r5, _08085000 @ =0x030012F8
+	ldr r5, _08085000 @ =gWorldMapEvent
 	ldr r0, [r5]
 	ldr r4, [r0]
 	cmp r4, #0
@@ -9999,7 +10035,7 @@ sub_08084FEC:
 	b _08085056
 	.incbin "baserom_e3.gba", 0x84FFE, 0x2
 _08085000:
-	.word 0x030012F8
+	.word gWorldMapEvent
 _08085004:
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -10040,9 +10076,9 @@ _08085044:
 	ldr r0, _0808507C @ =0x000001DF
 	cmp r1, r0
 	ble _08085056
-	bl sub_080850C4
+	bl WorldMapEvent_EndKnautilus
 _08085056:
-	ldr r4, _08085080 @ =0x030012F8
+	ldr r4, _08085080 @ =gWorldMapEvent
 	ldr r0, [r4]
 	ldr r0, [r0, #0x14]
 	cmp r0, #0
@@ -10064,7 +10100,7 @@ _08085078:
 _0808507C:
 	.word 0x000001DF
 _08085080:
-	.word 0x030012F8
+	.word gWorldMapEvent
 _08085084:
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -10081,7 +10117,7 @@ _0808509E:
 	movs r0, #0xf
 	movs r1, #0x1e
 	bl RandomRange
-	ldr r1, _080850BC @ =0x030012F8
+	ldr r1, _080850BC @ =gWorldMapEvent
 	ldr r1, [r1]
 _080850AA:
 	str r0, [r1, #8]
@@ -10094,12 +10130,12 @@ _080850AC:
 	pop {r0}
 	bx r0
 _080850BC:
-	.word 0x030012F8
+	.word gWorldMapEvent
 _080850C0:
 	.word 0x00011D00
 
-	thumb_func_start sub_080850C4
-sub_080850C4:
+	thumb_func_start WorldMapEvent_EndKnautilus
+WorldMapEvent_EndKnautilus:
 	push {lr}
 	movs r0, #0x55
 	bl SetGameFlag
@@ -10112,7 +10148,7 @@ sub_080850C4:
 	thumb_func_start WorldMapEvent_StartKRoolEscape
 WorldMapEvent_StartKRoolEscape:
 	push {r4, lr}
-	ldr r0, _08085118 @ =0x030012F8
+	ldr r0, _08085118 @ =gWorldMapEvent
 	ldr r1, [r0]
 	movs r0, #0
 	str r0, [r1, #4]
@@ -10139,14 +10175,14 @@ WorldMapEvent_StartKRoolEscape:
 	bx r0
 	.incbin "baserom_e3.gba", 0x85116, 0x2
 _08085118:
-	.word 0x030012F8
+	.word gWorldMapEvent
 _0808511C:
 	.word 0x0000012F
 
 	thumb_func_start sub_08085120
 sub_08085120:
 	push {lr}
-	ldr r0, _0808513C @ =0x030012F8
+	ldr r0, _0808513C @ =gWorldMapEvent
 	ldr r1, [r0]
 	ldr r0, [r1, #4]
 	adds r0, #1
@@ -10159,7 +10195,7 @@ _08085138:
 	pop {r0}
 	bx r0
 _0808513C:
-	.word 0x030012F8
+	.word gWorldMapEvent
 
 	thumb_func_start sub_08085140
 sub_08085140:
@@ -10215,16 +10251,16 @@ WorldMapNode_GetRoom:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08085194
-sub_08085194:
+	thumb_func_start WorldMapNode_GetAutoWalkNode
+WorldMapNode_GetAutoWalkNode:
 	push {lr}
 	bl WorldMapNode_Get
 	ldr r0, [r0, #0x18]
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080851A0
-sub_080851A0:
+	thumb_func_start WorldMapNode_GetUnlockList
+WorldMapNode_GetUnlockList:
 	push {lr}
 	bl WorldMapNode_Get
 	ldr r0, [r0, #0x1c]
@@ -10330,8 +10366,8 @@ WorldMapNode_Get:
 _08085260:
 	.word gGameState
 
-	thumb_func_start sub_08085264
-sub_08085264:
+	thumb_func_start WorldMapNode_GetByIndex
+WorldMapNode_GetByIndex:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #0
@@ -10430,8 +10466,8 @@ _08085316:
 _0808531C:
 	.word 0x0872D0FC
 
-	thumb_func_start sub_08085320
-sub_08085320:
+	thumb_func_start WorldMap_AreaAllDkCoins
+WorldMap_AreaAllDkCoins:
 	push {r4, r5, lr}
 	movs r1, #0xa
 	bl WorldMapNode_Find
@@ -10471,8 +10507,8 @@ _08085366:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808536C
-sub_0808536C:
+	thumb_func_start WorldMap_AreaAllBonusCoins
+WorldMap_AreaAllBonusCoins:
 	push {r4, r5, lr}
 	movs r1, #0xa
 	bl WorldMapNode_Find
@@ -10512,8 +10548,8 @@ _080853B2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080853B8
-sub_080853B8:
+	thumb_func_start WorldMap_AreaAllCleared
+WorldMap_AreaAllCleared:
 	push {r4, r5, lr}
 	movs r1, #0xa
 	bl WorldMapNode_Find
@@ -10554,8 +10590,8 @@ _080853FE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08085404
-sub_08085404:
+	thumb_func_start WorldMapNode_IsCableCarStop
+WorldMapNode_IsCableCarStop:
 	push {lr}
 	cmp r0, #0x20
 	bgt _08085412
@@ -10574,7 +10610,7 @@ MapCover_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
-	ldr r0, _08085448 @ =0x03000428
+	ldr r0, _08085448 @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
 	ldr r1, [r4, #0x1c]
@@ -10594,7 +10630,7 @@ _08085442:
 	pop {r0}
 	bx r0
 _08085448:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
 	thumb_func_start MapCover_Update
 MapCover_Update:
@@ -10791,7 +10827,7 @@ MapCover_SpawnPuff:
 	str r1, [r0, #0x14]
 	movs r1, #0x40
 	strh r1, [r0, #0x26]
-	ldr r1, _080855E4 @ =0x03000428
+	ldr r1, _080855E4 @ =gSpriteDefaultOrder
 	ldr r1, [r1]
 	strb r1, [r0, #1]
 	movs r1, #0x1f
@@ -10801,14 +10837,14 @@ MapCover_SpawnPuff:
 	bx r0
 	.incbin "baserom_e3.gba", 0x855E2, 0x2
 _080855E4:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
 	thumb_func_start KremwoodMapLog_Init
 KremwoodMapLog_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
-	ldr r0, _08085618 @ =0x03000428
+	ldr r0, _08085618 @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
 	ldr r1, [r4, #0x1c]
@@ -10829,7 +10865,7 @@ KremwoodMapLog_Init:
 	str r0, [r4, #0x5c]
 	b _08085626
 _08085618:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 _0808561C:
 	.word KremwoodMapLog_StateHidden+1
 _08085620:
@@ -10962,8 +10998,8 @@ _080856F2:
 _080856FC:
 	.word KremwoodMapLog_StateInPlace+1
 
-	thumb_func_start sub_08085700
-sub_08085700:
+	thumb_func_start KremwoodMapLog_Find
+KremwoodMapLog_Find:
 	push {lr}
 	ldr r0, _08085714 @ =gActorList
 	ldr r1, [r0]
@@ -10982,10 +11018,10 @@ _0808571A:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8571E, 0x2
 
-	thumb_func_start sub_08085720
-sub_08085720:
+	thumb_func_start KremwoodMapLog_IsInPlace
+KremwoodMapLog_IsInPlace:
 	push {lr}
-	bl sub_08085700
+	bl KremwoodMapLog_Find
 	cmp r0, #0
 	bne _0808572E
 	movs r0, #0
@@ -11486,7 +11522,7 @@ MapFish_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
-	ldr r0, _08085AFC @ =0x03000428
+	ldr r0, _08085AFC @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
 	ldr r1, [r4, #0x1c]
@@ -11513,7 +11549,7 @@ _08085AF6:
 	pop {r0}
 	bx r0
 _08085AFC:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
 	thumb_func_start MapFish_Update
 MapFish_Update:
@@ -11621,15 +11657,15 @@ WorldMapPartner_Update:
 	ldr r1, [r4, #0x1c]
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
-	bl sub_0807383C
+	bl MapWalker_Animate
 	adds r0, r4, #0
 	adds r0, #0xfc
 	adds r2, r4, #4
 	adds r3, r4, #0
 	adds r3, #8
 	adds r1, r4, #0
-	bl sub_08007998
-	bl WorldMapKong_IsWalking
+	bl Mover_MoveOnMap
+	bl WorldMapKong_IsRoaming
 	cmp r0, #0
 	beq _08085BE4
 	adds r0, r4, #0
@@ -11645,8 +11681,8 @@ WorldMapPartner_Destroy:
 	bx lr
 	.incbin "baserom_e3.gba", 0x85BEE, 0x2
 
-	thumb_func_start sub_08085BF0
-sub_08085BF0:
+	thumb_func_start WorldMapPartner_StartCannon
+WorldMapPartner_StartCannon:
 	push {lr}
 	ldr r0, _08085C04 @ =gActorList
 	ldr r1, [r0]
@@ -11659,10 +11695,10 @@ sub_08085BF0:
 _08085C04:
 	.word gActorList
 _08085C08:
-	.word sub_08086020+1
+	.word WorldMapPartner_StateCannonRide+1
 
-	thumb_func_start WorldMapKong_IsWalking
-WorldMapKong_IsWalking:
+	thumb_func_start WorldMapKong_IsRoaming
+WorldMapKong_IsRoaming:
 	push {lr}
 	ldr r0, _08085C2C @ =gActorList
 	ldr r1, [r0]
@@ -11682,9 +11718,9 @@ _08085C26:
 _08085C2C:
 	.word gActorList
 _08085C30:
-	.word sub_08086284+1
+	.word WorldMapPartner_StateRoamMove+1
 _08085C34:
-	.word sub_0808637C+1
+	.word WorldMapPartner_StateRoamIdle+1
 _08085C38:
 	movs r0, #0
 _08085C3A:
@@ -11692,8 +11728,8 @@ _08085C3A:
 	bx r1
 	.incbin "baserom_e3.gba", 0x85C3E, 0x7A
 
-	thumb_func_start sub_08085CB8
-sub_08085CB8:
+	thumb_func_start WorldMapPartner_IsInHopZone
+WorldMapPartner_IsInHopZone:
 	push {lr}
 	sub sp, #4
 	adds r3, r0, #0
@@ -11726,7 +11762,7 @@ sub_08085CE8:
 	sub sp, #4
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
-	ldr r0, _08085D1C @ =0x03000428
+	ldr r0, _08085D1C @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
 	ldr r0, _08085D20 @ =0x03000910
@@ -11749,14 +11785,14 @@ _08085D14:
 	pop {r0}
 	bx r0
 _08085D1C:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 _08085D20:
 	.word 0x03000910
 _08085D24:
 	.word 0x03000908
 
-	thumb_func_start sub_08085D28
-sub_08085D28:
+	thumb_func_start WorldMapPartner_GetFollowPoint
+WorldMapPartner_GetFollowPoint:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -11949,8 +11985,8 @@ _08085E94:
 _08085E9C:
 	.word gSineTable
 
-	thumb_func_start sub_08085EA0
-sub_08085EA0:
+	thumb_func_start WorldMapPartner_IsNearKong
+WorldMapPartner_IsNearKong:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WorldMapKong_Find
@@ -11975,8 +12011,8 @@ _08085EC6:
 	bx r1
 	.incbin "baserom_e3.gba", 0x85ECE, 0x2
 
-	thumb_func_start sub_08085ED0
-sub_08085ED0:
+	thumb_func_start WorldMapPartner_IsFarFromKong
+WorldMapPartner_IsFarFromKong:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WorldMapKong_Find
@@ -12001,8 +12037,8 @@ _08085EF4:
 _08085EFC:
 	.word 0x00001BFF
 
-	thumb_func_start sub_08085F00
-sub_08085F00:
+	thumb_func_start WorldMapPartner_SetWait
+WorldMapPartner_SetWait:
 	push {lr}
 	ldr r0, _08085F1C @ =gActorList
 	ldr r1, [r0]
@@ -12020,10 +12056,10 @@ _08085F16:
 _08085F1C:
 	.word gActorList
 _08085F20:
-	.word sub_080861A4+1
+	.word WorldMapPartner_StateWait+1
 
-	thumb_func_start sub_08085F24
-sub_08085F24:
+	thumb_func_start WorldMapPartner_BoardVehicle
+WorldMapPartner_BoardVehicle:
 	push {r4, lr}
 	ldr r0, _08085F4C @ =gActorList
 	ldr r1, [r0]
@@ -12057,13 +12093,13 @@ _08085F5E:
 	bl sub_08084534
 	b _08085F74
 _08085F64:
-	bl sub_0808706C
+	bl MapTurboSki_StartDriving
 	b _08085F74
 _08085F6A:
-	bl sub_080877F4
+	bl MapBoat_StartDriving
 	b _08085F74
 _08085F70:
-	bl sub_080869D4
+	bl MapHovercraft_StartDriving
 _08085F74:
 	ldr r0, _08085F80 @ =0x080863A9
 	str r0, [r4, #0x5c]
@@ -12073,10 +12109,10 @@ _08085F78:
 	bx r0
 	.incbin "baserom_e3.gba", 0x85F7E, 0x2
 _08085F80:
-	.word sub_080863A8+1
+	.word WorldMapPartner_StateInVehicle+1
 
-	thumb_func_start sub_08085F84
-sub_08085F84:
+	thumb_func_start WorldMapPartner_SetRoamIdle
+WorldMapPartner_SetRoamIdle:
 	push {lr}
 	ldr r0, _08085FA0 @ =gActorList
 	ldr r1, [r0]
@@ -12094,10 +12130,10 @@ _08085F9A:
 _08085FA0:
 	.word gActorList
 _08085FA4:
-	.word sub_0808637C+1
+	.word WorldMapPartner_StateRoamIdle+1
 
-	thumb_func_start sub_08085FA8
-sub_08085FA8:
+	thumb_func_start WorldMapPartner_PlaceRoaming
+WorldMapPartner_PlaceRoaming:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -12123,10 +12159,10 @@ _08085FCC:
 _08085FD4:
 	.word gActorList
 _08085FD8:
-	.word sub_0808637C+1
+	.word WorldMapPartner_StateRoamIdle+1
 
-	thumb_func_start sub_08085FDC
-sub_08085FDC:
+	thumb_func_start WorldMapPartner_PlaceNearKong
+WorldMapPartner_PlaceNearKong:
 	push {r4, lr}
 	ldr r0, _08086014 @ =gActorList
 	ldr r1, [r0]
@@ -12161,8 +12197,8 @@ _08086018:
 _0808601C:
 	.word 0xFFFFFC00
 
-	thumb_func_start sub_08086020
-sub_08086020:
+	thumb_func_start WorldMapPartner_StateCannonRide
+WorldMapPartner_StateCannonRide:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WorldMapKong_Find
@@ -12184,7 +12220,7 @@ sub_08086020:
 	movs r0, #0
 	strb r0, [r1, #1]
 _0808604A:
-	bl sub_08088B30
+	bl WorldMapKong_IsAtNodeOrOnHut
 	cmp r0, #0
 	beq _08086056
 	ldr r0, _08086064 @ =0x08086069
@@ -12198,10 +12234,10 @@ _0808605C:
 _08086060:
 	.word 0xFFFFFE00
 _08086064:
-	.word sub_08086068+1
+	.word WorldMapPartner_StateOnSwingHut+1
 
-	thumb_func_start sub_08086068
-sub_08086068:
+	thumb_func_start WorldMapPartner_StateOnSwingHut
+WorldMapPartner_StateOnSwingHut:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WorldMapKong_Find
@@ -12223,8 +12259,8 @@ _0808608C:
 	.word 0xFFFFFC00
 	.incbin "baserom_e3.gba", 0x86090, 0x4
 
-	thumb_func_start sub_08086094
-sub_08086094:
+	thumb_func_start WorldMapPartner_StateFollow
+WorldMapPartner_StateFollow:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -12253,10 +12289,10 @@ _080860B8:
 	bl sub_08088A44
 	cmp r0, #0
 	bne _080860DC
-	bl sub_08088A1C
+	bl WorldMapKong_IsHopping
 	cmp r0, #0
 	bne _080860DC
-	bl sub_08088A88
+	bl WorldMapKong_IsInVehicle
 	cmp r0, #0
 	beq _0808610C
 _080860DC:
@@ -12275,7 +12311,7 @@ _080860DC:
 	ldr r1, [r6, #4]
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
-	bl sub_080735A8
+	bl Map_GetDirection8
 	adds r1, r6, #0
 	adds r1, #0x9c
 	str r0, [r1]
@@ -12283,18 +12319,18 @@ _080860DC:
 	b _0808614E
 _0808610C:
 	adds r0, r6, #0
-	bl sub_08085EA0
+	bl WorldMapPartner_IsNearKong
 	cmp r0, #0
 	beq _08086120
 	ldr r0, _0808611C @ =0x080861A5
 	b _08086196
 	.incbin "baserom_e3.gba", 0x8611A, 0x2
 _0808611C:
-	.word sub_080861A4+1
+	.word WorldMapPartner_StateWait+1
 _08086120:
 	add r1, sp, #8
 	add r0, sp, #4
-	bl sub_08085D28
+	bl WorldMapPartner_GetFollowPoint
 	adds r4, r6, #0
 	adds r4, #0xe4
 	ldr r1, [r6]
@@ -12308,7 +12344,7 @@ _08086120:
 	ldr r1, [r6, #4]
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
-	bl sub_080735A8
+	bl Map_GetDirection8
 	adds r1, r6, #0
 	adds r1, #0x9c
 	str r0, [r1]
@@ -12333,16 +12369,16 @@ _08086162:
 	bl LineStep_Advance
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
-	bl sub_08085CB8
+	bl WorldMapPartner_IsInHopZone
 	cmp r0, #0
 	beq _08086198
 	bl sub_08088A44
 	cmp r0, #0
 	bne _08086194
-	bl sub_08088A1C
+	bl WorldMapKong_IsHopping
 	cmp r0, #0
 	bne _08086194
-	bl sub_08088A88
+	bl WorldMapKong_IsInVehicle
 	cmp r0, #0
 	beq _08086198
 _08086194:
@@ -12355,10 +12391,10 @@ _08086198:
 	pop {r0}
 	bx r0
 _080861A0:
-	.word sub_080861F0+1
+	.word WorldMapPartner_StateHop+1
 
-	thumb_func_start sub_080861A4
-sub_080861A4:
+	thumb_func_start WorldMapPartner_StateWait
+WorldMapPartner_StateWait:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -12370,20 +12406,20 @@ sub_080861A4:
 	movs r0, #2
 	str r0, [r4, #0x68]
 _080861B8:
-	bl sub_08088E58
+	bl WorldMapKong_IsLeavingHut
 	cmp r0, #0
 	beq _080861C4
 	ldr r0, _080861E8 @ =0x080861F1
 	str r0, [r4, #0x5c]
 _080861C4:
 	adds r0, r4, #0
-	bl sub_08085ED0
+	bl WorldMapPartner_IsFarFromKong
 	cmp r0, #0
 	bne _080861DE
 	bl sub_08088A44
 	cmp r0, #0
 	bne _080861DE
-	bl sub_08088A88
+	bl WorldMapKong_IsInVehicle
 	cmp r0, #0
 	beq _080861E2
 _080861DE:
@@ -12394,12 +12430,12 @@ _080861E2:
 	pop {r0}
 	bx r0
 _080861E8:
-	.word sub_080861F0+1
+	.word WorldMapPartner_StateHop+1
 _080861EC:
-	.word sub_08086094+1
+	.word WorldMapPartner_StateFollow+1
 
-	thumb_func_start sub_080861F0
-sub_080861F0:
+	thumb_func_start WorldMapPartner_StateHop
+WorldMapPartner_StateHop:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -12427,7 +12463,7 @@ sub_080861F0:
 	add r4, ip
 	ldr r4, [r4]
 	str r4, [sp, #4]
-	bl sub_08073478
+	bl MapWalker_StartJump
 _0808622C:
 	adds r0, r5, #0
 	adds r0, #0x68
@@ -12435,19 +12471,19 @@ _0808622C:
 	adds r1, #0xac
 	adds r3, r5, #4
 	adds r2, r5, #0
-	bl sub_080734F4
+	bl MapWalker_StepJump
 	cmp r0, #0
 	beq _08086278
-	bl sub_08089C28
+	bl WorldMap_IsAtVehicleDock
 	cmp r0, #0
 	beq _0808624E
-	bl sub_08085F24
+	bl WorldMapPartner_BoardVehicle
 	b _08086278
 _0808624E:
-	bl sub_08088B30
+	bl WorldMapKong_IsAtNodeOrOnHut
 	cmp r0, #0
 	bne _0808625E
-	bl sub_08088B64
+	bl WorldMapKong_IsWalkingPath
 	cmp r0, #0
 	beq _08086268
 _0808625E:
@@ -12455,7 +12491,7 @@ _0808625E:
 	b _08086276
 	.incbin "baserom_e3.gba", 0x86262, 0x2
 _08086264:
-	.word sub_080861A4+1
+	.word WorldMapPartner_StateWait+1
 _08086268:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -12471,10 +12507,10 @@ _08086278:
 	pop {r0}
 	bx r0
 _08086280:
-	.word sub_0808637C+1
+	.word WorldMapPartner_StateRoamIdle+1
 
-	thumb_func_start sub_08086284
-sub_08086284:
+	thumb_func_start WorldMapPartner_StateRoamMove
+WorldMapPartner_StateRoamMove:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -12518,7 +12554,7 @@ _080862CA:
 	cmp r0, #0
 	bne _08086320
 	adds r0, r5, #0
-	bl sub_08085EA0
+	bl WorldMapPartner_IsNearKong
 	cmp r0, #0
 	beq _080862EC
 	ldr r0, _080862E8 @ =0x0808637D
@@ -12526,11 +12562,11 @@ _080862CA:
 _080862E4:
 	.word 0x002000FF
 _080862E8:
-	.word sub_0808637C+1
+	.word WorldMapPartner_StateRoamIdle+1
 _080862EC:
 	add r1, sp, #8
 	add r0, sp, #4
-	bl sub_08085D28
+	bl WorldMapPartner_GetFollowPoint
 	adds r4, r5, #0
 	adds r4, #0xe4
 	ldr r1, [r5]
@@ -12544,7 +12580,7 @@ _080862EC:
 	ldr r1, [r5, #4]
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
-	bl sub_080735A8
+	bl Map_GetDirection8
 	adds r1, r5, #0
 	adds r1, #0x9c
 	str r0, [r1]
@@ -12557,7 +12593,7 @@ _08086320:
 	adds r4, r5, #0
 	adds r4, #0xe4
 _08086328:
-	bl sub_08088A78
+	bl WorldMap_IsBHeld
 	cmp r0, #0
 	bne _08086338
 	bl sub_08088A44
@@ -12598,10 +12634,10 @@ _0808636E:
 	bx r0
 	.incbin "baserom_e3.gba", 0x86376, 0x2
 _08086378:
-	.word sub_08086094+1
+	.word WorldMapPartner_StateFollow+1
 
-	thumb_func_start sub_0808637C
-sub_0808637C:
+	thumb_func_start WorldMapPartner_StateRoamIdle
+WorldMapPartner_StateRoamIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -12614,7 +12650,7 @@ sub_0808637C:
 	str r0, [r4, #0x68]
 _08086390:
 	adds r0, r4, #0
-	bl sub_08085ED0
+	bl WorldMapPartner_IsFarFromKong
 	cmp r0, #0
 	beq _0808639E
 	ldr r0, _080863A4 @ =0x08086285
@@ -12624,13 +12660,13 @@ _0808639E:
 	pop {r0}
 	bx r0
 _080863A4:
-	.word sub_08086284+1
+	.word WorldMapPartner_StateRoamMove+1
 
-	thumb_func_start sub_080863A8
-sub_080863A8:
+	thumb_func_start WorldMapPartner_StateInVehicle
+WorldMapPartner_StateInVehicle:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08089B8C
+	bl MapVehicle_IsDriving
 	ldr r1, [r0]
 	str r1, [r4]
 	ldr r0, [r0, #4]
@@ -12645,7 +12681,7 @@ sub_080863A8:
 	orrs r1, r0
 	str r1, [r4, #0x10]
 _080863CA:
-	bl sub_08088A88
+	bl WorldMapKong_IsInVehicle
 	cmp r0, #0
 	bne _080863E0
 	ldr r0, _080863E8 @ =0x080861A5
@@ -12661,10 +12697,10 @@ _080863E0:
 	bx r0
 	.incbin "baserom_e3.gba", 0x863E6, 0x2
 _080863E8:
-	.word sub_080861A4+1
+	.word WorldMapPartner_StateWait+1
 
-	thumb_func_start sub_080863EC
-sub_080863EC:
+	thumb_func_start WorldMapPartner_StateCableCar
+WorldMapPartner_StateCableCar:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -12675,9 +12711,9 @@ sub_080863EC:
 	beq _08086404
 	adds r0, r4, #0
 	adds r0, #0x68
-	bl sub_08073528
+	bl MapWalker_SetStatePose
 _08086404:
-	bl sub_08088AD8
+	bl WorldMapKong_IsOnCableCar
 	cmp r0, #0
 	bne _08086410
 	ldr r0, _08086418 @ =0x080861A5
@@ -12688,12 +12724,12 @@ _08086410:
 	bx r0
 	.incbin "baserom_e3.gba", 0x86416, 0x2
 _08086418:
-	.word sub_080861A4+1
+	.word WorldMapPartner_StateWait+1
 
 	thumb_func_start Decor368_Init
 Decor368_Init:
 	ldr r2, [r0, #0x1c]
-	ldr r1, _08086434 @ =0x03000428
+	ldr r1, _08086434 @ =gSpriteDefaultOrder
 	ldr r1, [r1]
 	strb r1, [r2, #1]
 	ldr r2, [r0, #0x1c]
@@ -12705,7 +12741,7 @@ Decor368_Init:
 	str r1, [r0, #0x10]
 	bx lr
 _08086434:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
 	thumb_func_start Decor368_Update
 Decor368_Update:
@@ -12722,8 +12758,8 @@ Decor368_Destroy:
 	bx lr
 	.incbin "baserom_e3.gba", 0x8644A, 0x2
 
-	thumb_func_start MapVehicle4_Spawn
-MapVehicle4_Spawn:
+	thumb_func_start MapGyrocopter_Spawn
+MapGyrocopter_Spawn:
 	push {r4, r5, lr}
 	adds r1, r0, #0
 	movs r0, #1
@@ -12774,8 +12810,8 @@ _080864A6:
 _080864B0:
 	.word gGameState
 
-	thumb_func_start MapVehicle4_Init
-MapVehicle4_Init:
+	thumb_func_start MapGyrocopter_Init
+MapGyrocopter_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r0, #0x8a
@@ -13040,11 +13076,11 @@ _080866CC:
 _080866D0:
 	.word gSineTable
 
-	thumb_func_start MapVehicle4_Update
-MapVehicle4_Update:
+	thumb_func_start MapGyrocopter_Update
+MapGyrocopter_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08086760
+	bl MapGyrocopter_UpdateEngineSfx
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r1, r4, #0
@@ -13052,7 +13088,7 @@ MapVehicle4_Update:
 	adds r2, r4, #0
 	adds r2, #0x68
 	adds r0, r4, #0
-	bl sub_080904B8
+	bl Gyrocopter_Drive
 	adds r0, r4, #0
 	adds r0, #0xea
 	ldrh r1, [r0]
@@ -13079,8 +13115,8 @@ _08086710:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8671E, 0x2
 
-	thumb_func_start MapVehicle4_Destroy
-MapVehicle4_Destroy:
+	thumb_func_start MapGyrocopter_Destroy
+MapGyrocopter_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -13110,8 +13146,8 @@ MapVehicle4_Destroy:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8675E, 0x2
 
-	thumb_func_start sub_08086760
-sub_08086760:
+	thumb_func_start MapGyrocopter_UpdateEngineSfx
+MapGyrocopter_UpdateEngineSfx:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0xa0
@@ -13142,9 +13178,9 @@ _0808677A:
 	b _080867BA
 	.incbin "baserom_e3.gba", 0x86796, 0x2
 _08086798:
-	.word sub_08086AC8+1
+	.word MapGyrocopter_StateFly+1
 _0808679C:
-	.word sub_08086A74+1
+	.word MapGyrocopter_StateTakeOff+1
 _080867A0:
 	movs r2, #0x93
 	lsls r2, r2, #2
@@ -13393,8 +13429,8 @@ _08086990:
 	bx r0
 	.incbin "baserom_e3.gba", 0x86996, 0x2
 
-	thumb_func_start MapVehicle3_Find
-MapVehicle3_Find:
+	thumb_func_start MapHovercraft_Find
+MapHovercraft_Find:
 	push {lr}
 	ldr r0, _080869A8 @ =gActorList
 	ldr r1, [r0]
@@ -13405,10 +13441,10 @@ MapVehicle3_Find:
 _080869A8:
 	.word gActorList
 
-	thumb_func_start sub_080869AC
-sub_080869AC:
+	thumb_func_start MapHovercraft_Board
+MapHovercraft_Board:
 	push {lr}
-	bl MapVehicle3_Find
+	bl MapHovercraft_Find
 	adds r1, r0, #0
 	ldr r0, _080869C0 @ =gGameState
 	ldrb r0, [r0, #0x1b]
@@ -13427,24 +13463,24 @@ _080869CA:
 	pop {r0}
 	bx r0
 _080869D0:
-	.word sub_08086A74+1
+	.word MapGyrocopter_StateTakeOff+1
 
-	thumb_func_start sub_080869D4
-sub_080869D4:
+	thumb_func_start MapHovercraft_StartDriving
+MapHovercraft_StartDriving:
 	push {lr}
-	bl MapVehicle3_Find
+	bl MapHovercraft_Find
 	ldr r1, _080869E4 @ =0x08086A75
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x869E2, 0x2
 _080869E4:
-	.word sub_08086A74+1
+	.word MapGyrocopter_StateTakeOff+1
 
-	thumb_func_start sub_080869E8
-sub_080869E8:
+	thumb_func_start MapGyrocopter_Park
+MapGyrocopter_Park:
 	push {lr}
-	bl MapVehicle3_Find
+	bl MapHovercraft_Find
 	ldr r1, _080869F8 @ =0x08086A11
 	str r1, [r0, #0x5c]
 	pop {r0}
@@ -13453,17 +13489,17 @@ sub_080869E8:
 _080869F8:
 	.word sub_08086A10+1
 
-	thumb_func_start sub_080869FC
-sub_080869FC:
+	thumb_func_start MapGyrocopter_LandAndEnter
+MapGyrocopter_LandAndEnter:
 	push {lr}
-	bl MapVehicle3_Find
+	bl MapHovercraft_Find
 	ldr r1, _08086A0C @ =0x08086AF9
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x86A0A, 0x2
 _08086A0C:
-	.word sub_08086AF8+1
+	.word MapGyrocopter_StateLandAndEnter+1
 
 	thumb_func_start sub_08086A10
 sub_08086A10:
@@ -13523,8 +13559,8 @@ _08086A6E:
 	bx r0
 	.incbin "baserom_e3.gba", 0x86A72, 0x2
 
-	thumb_func_start sub_08086A74
-sub_08086A74:
+	thumb_func_start MapGyrocopter_StateTakeOff
+MapGyrocopter_StateTakeOff:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -13568,10 +13604,10 @@ _08086ABA:
 _08086AC0:
 	.word gGameState
 _08086AC4:
-	.word sub_08086AC8+1
+	.word MapGyrocopter_StateFly+1
 
-	thumb_func_start sub_08086AC8
-sub_08086AC8:
+	thumb_func_start MapGyrocopter_StateFly
+MapGyrocopter_StateFly:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe8
@@ -13595,8 +13631,8 @@ _08086AF0:
 _08086AF4:
 	.word gKeysHeld
 
-	thumb_func_start sub_08086AF8
-sub_08086AF8:
+	thumb_func_start MapGyrocopter_StateLandAndEnter
+MapGyrocopter_StateLandAndEnter:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, [r1, #8]
@@ -13673,8 +13709,8 @@ _08086B82:
 _08086B8C:
 	.word gGameState
 
-	thumb_func_start MapVehicle3_Init
-MapVehicle3_Init:
+	thumb_func_start MapHovercraft_Init
+MapHovercraft_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0x8a
@@ -13864,7 +13900,7 @@ _08086C74:
 	adds r0, r6, #0
 	movs r1, #1
 	bl Actor_SetBoxShape
-	bl sub_08087094
+	bl MapHovercraft_EnableWalls
 	movs r1, #0xb4
 	lsls r1, r1, #1
 	adds r0, r6, r1
@@ -13928,11 +13964,11 @@ _08086D94:
 _08086D98:
 	.word gSineTable
 
-	thumb_func_start MapVehicle3_Update
-MapVehicle3_Update:
+	thumb_func_start MapHovercraft_Update
+MapHovercraft_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08086E54
+	bl MapHovercraft_UpdateEngineSfx
 	movs r1, #0xb4
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -13945,7 +13981,7 @@ MapVehicle3_Update:
 	adds r0, r4, r1
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_08089CFC
+	bl WorldMap_CheckZone19
 	cmp r0, #1
 	bne _08086DD2
 	movs r0, #0x86
@@ -13959,7 +13995,7 @@ _08086DD2:
 	adds r2, r4, #0
 	adds r2, #0x68
 	adds r0, r4, #0
-	bl sub_08090598
+	bl Hovercraft_Drive
 	adds r0, r4, #0
 	adds r0, #0xea
 	ldrh r1, [r0]
@@ -13980,9 +14016,9 @@ _08086DF8:
 _08086E00:
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08086F0C
+	bl MapHovercraft_UpdateSprites
 	adds r0, r4, #0
-	bl sub_08089CA4
+	bl WorldMap_UpdateActorLayer
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -14018,8 +14054,8 @@ sub_08086E14:
 	bx r0
 	.incbin "baserom_e3.gba", 0x86E52, 0x2
 
-	thumb_func_start sub_08086E54
-sub_08086E54:
+	thumb_func_start MapHovercraft_UpdateEngineSfx
+MapHovercraft_UpdateEngineSfx:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0xc0
@@ -14116,8 +14152,8 @@ _08086F04:
 	bx r0
 	.incbin "baserom_e3.gba", 0x86F0A, 0x2
 
-	thumb_func_start sub_08086F0C
-sub_08086F0C:
+	thumb_func_start MapHovercraft_UpdateSprites
+MapHovercraft_UpdateSprites:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _08086F2C @ =gGameState
@@ -14258,8 +14294,8 @@ _0808702A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start MapVehicle2_Find
-MapVehicle2_Find:
+	thumb_func_start MapTurboSki_Find
+MapTurboSki_Find:
 	push {lr}
 	ldr r0, _08087040 @ =gActorList
 	ldr r1, [r0]
@@ -14270,10 +14306,10 @@ MapVehicle2_Find:
 _08087040:
 	.word gActorList
 
-	thumb_func_start sub_08087044
-sub_08087044:
+	thumb_func_start MapTurboSki_Board
+MapTurboSki_Board:
 	push {lr}
-	bl MapVehicle2_Find
+	bl MapTurboSki_Find
 	adds r1, r0, #0
 	ldr r0, _08087058 @ =gGameState
 	ldrb r0, [r0, #0x1b]
@@ -14294,10 +14330,10 @@ _08087062:
 _08087068:
 	.word sub_08087168+1
 
-	thumb_func_start sub_0808706C
-sub_0808706C:
+	thumb_func_start MapTurboSki_StartDriving
+MapTurboSki_StartDriving:
 	push {lr}
-	bl MapVehicle2_Find
+	bl MapTurboSki_Find
 	ldr r1, _0808707C @ =0x08087169
 	str r1, [r0, #0x5c]
 	pop {r0}
@@ -14306,10 +14342,10 @@ sub_0808706C:
 _0808707C:
 	.word sub_08087168+1
 
-	thumb_func_start sub_08087080
-sub_08087080:
+	thumb_func_start MapHovercraft_ReturnToDock
+MapHovercraft_ReturnToDock:
 	push {lr}
-	bl MapVehicle2_Find
+	bl MapTurboSki_Find
 	ldr r1, _08087090 @ =0x080871BD
 	str r1, [r0, #0x5c]
 	pop {r0}
@@ -14318,13 +14354,13 @@ sub_08087080:
 _08087090:
 	.word sub_080871BC+1
 
-	thumb_func_start sub_08087094
-sub_08087094:
+	thumb_func_start MapHovercraft_EnableWalls
+MapHovercraft_EnableWalls:
 	push {r4, r5, r6, lr}
-	ldr r0, _080870C4 @ =0x03000E8C
+	ldr r0, _080870C4 @ =gMapSurfaces
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r1, _080870C8 @ =0x03000E98
+	ldr r1, _080870C8 @ =gMapSurfaceCount
 	ldr r0, [r1]
 	cmp r5, r0
 	bge _080870BC
@@ -14334,7 +14370,7 @@ _080870A6:
 	cmp r0, #0x15
 	bne _080870B2
 	adds r0, r4, #0
-	bl sub_08004910
+	bl MapSurface_Enable
 _080870B2:
 	adds r4, #0x38
 	adds r5, #1
@@ -14347,9 +14383,9 @@ _080870BC:
 	bx r0
 	.incbin "baserom_e3.gba", 0x870C2, 0x2
 _080870C4:
-	.word 0x03000E8C
+	.word gMapSurfaces
 _080870C8:
-	.word 0x03000E98
+	.word gMapSurfaceCount
 	.incbin "baserom_e3.gba", 0x870CC, 0x38
 
 	thumb_func_start sub_08087104
@@ -14640,8 +14676,8 @@ _08087312:
 _0808731C:
 	.word gGameState
 
-	thumb_func_start MapVehicle2_Init
-MapVehicle2_Init:
+	thumb_func_start MapTurboSki_Init
+MapTurboSki_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0x8a
@@ -14883,11 +14919,11 @@ _08087508:
 _0808750C:
 	.word gSineTable
 
-	thumb_func_start MapVehicle1_Update
-MapVehicle1_Update:
+	thumb_func_start MapBoat_Update
+MapBoat_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080875D4
+	bl MapTurboSki_UpdateEngineSfx
 	movs r1, #0xb4
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -14900,7 +14936,7 @@ MapVehicle1_Update:
 	adds r0, r4, r1
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_08089CFC
+	bl WorldMap_CheckZone19
 	cmp r0, #1
 	beq _08087546
 	cmp r0, #1
@@ -14928,7 +14964,7 @@ _0808755C:
 	adds r2, r4, #0
 	adds r2, #0x68
 	adds r0, r4, #0
-	bl sub_080907E8
+	bl TurboSki_Drive
 	adds r0, r4, #0
 	adds r0, #0xea
 	ldrh r1, [r0]
@@ -14949,16 +14985,16 @@ _08087582:
 _0808758A:
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08087694
+	bl MapBoat_UpdateSprites
 	adds r0, r4, #0
-	bl sub_08089CA4
+	bl WorldMap_UpdateActorLayer
 	pop {r4}
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x8759E, 0x2
 
-	thumb_func_start MapVehicle1_Destroy
-MapVehicle1_Destroy:
+	thumb_func_start MapBoat_Destroy
+MapBoat_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -14983,8 +15019,8 @@ MapVehicle1_Destroy:
 	bx r0
 	.incbin "baserom_e3.gba", 0x875D2, 0x2
 
-	thumb_func_start sub_080875D4
-sub_080875D4:
+	thumb_func_start MapTurboSki_UpdateEngineSfx
+MapTurboSki_UpdateEngineSfx:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #1
@@ -15018,7 +15054,7 @@ _080875F8:
 	str r6, [r4]
 	b _08087636
 _08087614:
-	.word sub_08087880+1
+	.word MapBoat_StateDrive+1
 _08087618:
 	.word gKeysHeld
 _0808761C:
@@ -15085,8 +15121,8 @@ _0808768A:
 _08087690:
 	.word 0xFFFFFE00
 
-	thumb_func_start sub_08087694
-sub_08087694:
+	thumb_func_start MapBoat_UpdateSprites
+MapBoat_UpdateSprites:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _080876B4 @ =gGameState
@@ -15227,8 +15263,8 @@ _080877B2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start MapVehicle1_Find
-MapVehicle1_Find:
+	thumb_func_start MapBoat_Find
+MapBoat_Find:
 	push {lr}
 	ldr r0, _080877C8 @ =gActorList
 	ldr r1, [r0]
@@ -15239,10 +15275,10 @@ MapVehicle1_Find:
 _080877C8:
 	.word gActorList
 
-	thumb_func_start sub_080877CC
-sub_080877CC:
+	thumb_func_start MapBoat_Board
+MapBoat_Board:
 	push {lr}
-	bl MapVehicle1_Find
+	bl MapBoat_Find
 	adds r1, r0, #0
 	ldr r0, _080877E0 @ =gGameState
 	ldrb r0, [r0, #0x1b]
@@ -15253,7 +15289,7 @@ sub_080877CC:
 _080877E0:
 	.word gGameState
 _080877E4:
-	.word sub_0808784C+1
+	.word MapBoat_StateWaitPartner+1
 _080877E8:
 	ldr r0, _080877F0 @ =0x08087881
 _080877EA:
@@ -15261,24 +15297,24 @@ _080877EA:
 	pop {r0}
 	bx r0
 _080877F0:
-	.word sub_08087880+1
+	.word MapBoat_StateDrive+1
 
-	thumb_func_start sub_080877F4
-sub_080877F4:
+	thumb_func_start MapBoat_StartDriving
+MapBoat_StartDriving:
 	push {lr}
-	bl MapVehicle1_Find
+	bl MapBoat_Find
 	ldr r1, _08087804 @ =0x08087881
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x87802, 0x2
 _08087804:
-	.word sub_08087880+1
+	.word MapBoat_StateDrive+1
 
-	thumb_func_start sub_08087808
-sub_08087808:
+	thumb_func_start MapTurboSki_ReturnToDock
+MapTurboSki_ReturnToDock:
 	push {lr}
-	bl MapVehicle1_Find
+	bl MapBoat_Find
 	ldr r1, _08087818 @ =0x080878D5
 	str r1, [r0, #0x5c]
 	pop {r0}
@@ -15315,8 +15351,8 @@ _08087846:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8784A, 0x2
 
-	thumb_func_start sub_0808784C
-sub_0808784C:
+	thumb_func_start MapBoat_StateWaitPartner
+MapBoat_StateWaitPartner:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x10]
@@ -15345,8 +15381,8 @@ _0808787A:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8787E, 0x2
 
-	thumb_func_start sub_08087880
-sub_08087880:
+	thumb_func_start MapBoat_StateDrive
+MapBoat_StateDrive:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -15528,7 +15564,7 @@ KaosKoreSecretLid_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
-	ldr r0, _08087A00 @ =0x03000428
+	ldr r0, _08087A00 @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
 	ldr r1, [r4, #0x1c]
@@ -15548,7 +15584,7 @@ _080879F8:
 	bx r0
 	.incbin "baserom_e3.gba", 0x879FE, 0x2
 _08087A00:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
 	thumb_func_start sub_08087A04
 sub_08087A04:
@@ -15772,7 +15808,7 @@ MapCannon_StateFire:
 	adds r4, r0, #0
 	movs r0, #0x1f
 	strb r0, [r4]
-	ldr r0, _08087C0C @ =0x03000428
+	ldr r0, _08087C0C @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r4, #1]
 	movs r0, #0x60
@@ -15801,7 +15837,7 @@ MapCannon_StateFire:
 	asrs r2, r2, #8
 	movs r0, #0x38
 	bl Actor_Spawn
-	bl sub_0808899C
+	bl WorldMapKong_StartCannonFlight
 	ldr r0, _08087C14 @ =gGameState
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
@@ -15812,13 +15848,13 @@ MapCannon_StateFire:
 	asrs r2, r2, #8
 	movs r0, #0x39
 	bl Actor_Spawn
-	bl sub_08085BF0
+	bl WorldMapPartner_StartCannon
 _08087C06:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _08087C0C:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 _08087C10:
 	.word 0xFFFFEC00
 _08087C14:
@@ -15966,7 +16002,7 @@ _08087D3E:
 	cmp r0, #0
 	beq _08087DA4
 	adds r0, r4, #0
-	bl sub_0809C9FC
+	bl PauseScreen_EmptyHook
 _08087D4E:
 	movs r0, #4
 	bl Frontend_SetNextGameMode
@@ -15977,14 +16013,14 @@ _08087D56:
 	cmp r2, #0
 	beq _08087D6C
 	adds r0, r6, #0
-	bl sub_08087E10
+	bl PauseScreen_OpenQuitConfirm
 	adds r1, r5, #0
 	adds r1, #0xa0
 	movs r0, #3
 	str r0, [r1]
 _08087D6C:
 	adds r0, r6, #0
-	bl sub_08087E20
+	bl PauseScreen_UpdateQuitConfirm
 	adds r4, r0, #0
 	cmp r4, #1
 	beq _08087D82
@@ -15995,7 +16031,7 @@ _08087D6C:
 	b _08087DA4
 _08087D82:
 	adds r0, r6, #0
-	bl sub_08087E2C
+	bl PauseScreen_CloseQuitConfirm
 	movs r0, #0
 	bl Frontend_SetNextGameMode
 	ldr r0, _08087D9C @ =gGameState
@@ -16070,26 +16106,26 @@ PauseScreen_PlaySfx:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08087E10
-sub_08087E10:
+	thumb_func_start PauseScreen_OpenQuitConfirm
+PauseScreen_OpenQuitConfirm:
 	push {lr}
 	ldr r1, _08087E1C @ =0x0872D65C
-	bl sub_0809C64C
+	bl SavePrompt_SetLayout
 	pop {r0}
 	bx r0
 _08087E1C:
 	.word 0x0872D65C
 
-	thumb_func_start sub_08087E20
-sub_08087E20:
+	thumb_func_start PauseScreen_UpdateQuitConfirm
+PauseScreen_UpdateQuitConfirm:
 	push {lr}
-	bl sub_0809C6A4
+	bl SavePrompt_UpdateYesNo
 	pop {r1}
 	bx r1
 	.incbin "baserom_e3.gba", 0x87E2A, 0x2
 
-	thumb_func_start sub_08087E2C
-sub_08087E2C:
+	thumb_func_start PauseScreen_CloseQuitConfirm
+PauseScreen_CloseQuitConfirm:
 	bx lr
 	.incbin "baserom_e3.gba", 0x87E2E, 0x2
 
@@ -17371,7 +17407,7 @@ _08088880:
 	adds r0, r6, #0
 	movs r1, #1
 	bl Actor_SetBoxShape
-	bl sub_08088C38
+	bl WorldMapKong_EnableWalls
 	ldr r0, _080888F0 @ =0x08088E81
 	str r0, [r6, #0x5c]
 	pop {r4, r5, r6}
@@ -17388,7 +17424,7 @@ _080888F0:
 sub_080888F4:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08088938
+	bl WorldMapKong_Nullsub
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r0, r4, #0
@@ -17396,14 +17432,14 @@ sub_080888F4:
 	ldr r1, [r4, #0x1c]
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
-	bl sub_0807383C
+	bl MapWalker_Animate
 	adds r0, r4, #0
 	adds r0, #0xac
 	adds r2, r4, #4
 	adds r3, r4, #0
 	adds r3, #8
 	adds r1, r4, #0
-	bl sub_08007998
+	bl Mover_MoveOnMap
 	bl sub_08088A44
 	cmp r0, #0
 	beq _0808892E
@@ -17415,8 +17451,8 @@ _0808892E:
 	bx r0
 	.incbin "baserom_e3.gba", 0x88934, 0x4
 
-	thumb_func_start sub_08088938
-sub_08088938:
+	thumb_func_start WorldMapKong_Nullsub
+WorldMapKong_Nullsub:
 	bx lr
 	.incbin "baserom_e3.gba", 0x8893A, 0x2
 
@@ -17426,7 +17462,7 @@ sub_0808893C:
 	sub sp, #4
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
-	ldr r0, _08088970 @ =0x03000428
+	ldr r0, _08088970 @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
 	ldr r0, _08088974 @ =0x03000910
@@ -17449,7 +17485,7 @@ _08088968:
 	pop {r0}
 	bx r0
 _08088970:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 _08088974:
 	.word 0x03000910
 _08088978:
@@ -17475,8 +17511,8 @@ _08088996:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8899A, 0x2
 
-	thumb_func_start sub_0808899C
-sub_0808899C:
+	thumb_func_start WorldMapKong_StartCannonFlight
+WorldMapKong_StartCannonFlight:
 	push {lr}
 	bl WorldMapKong_Find
 	ldr r1, _080889AC @ =0x080890DD
@@ -17487,8 +17523,8 @@ sub_0808899C:
 _080889AC:
 	.word sub_080890DC+1
 
-	thumb_func_start sub_080889B0
-sub_080889B0:
+	thumb_func_start WorldMapKong_BoardVehicle
+WorldMapKong_BoardVehicle:
 	push {r4, lr}
 	ldr r0, _080889C8 @ =gGameState
 	adds r0, #0xcc
@@ -17513,13 +17549,13 @@ _080889D6:
 	bl sub_0808450C
 	b _080889EC
 _080889DC:
-	bl sub_08087044
+	bl MapTurboSki_Board
 	b _080889EC
 _080889E2:
-	bl sub_080877CC
+	bl MapBoat_Board
 	b _080889EC
 _080889E8:
-	bl sub_080869AC
+	bl MapHovercraft_Board
 _080889EC:
 	ldr r0, _08088A14 @ =gActorList
 	ldr r1, [r0]
@@ -17528,12 +17564,12 @@ _080889EC:
 	adds r4, r0, #0
 	ldr r0, _08088A18 @ =0x08089711
 	str r0, [r4, #0x5c]
-	bl sub_08089B8C
+	bl MapVehicle_IsDriving
 	ldr r1, [r0]
 	str r1, [r4]
 	ldr r0, [r0, #4]
 	str r0, [r4, #4]
-	bl sub_08088C70
+	bl WorldMapKong_DisableWalls
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -17541,10 +17577,10 @@ _080889EC:
 _08088A14:
 	.word gActorList
 _08088A18:
-	.word sub_08089710+1
+	.word WorldMapKong_StateInVehicle+1
 
-	thumb_func_start sub_08088A1C
-sub_08088A1C:
+	thumb_func_start WorldMapKong_IsHopping
+WorldMapKong_IsHopping:
 	push {lr}
 	ldr r0, _08088A34 @ =gActorList
 	ldr r1, [r0]
@@ -17559,7 +17595,7 @@ sub_08088A1C:
 _08088A34:
 	.word gActorList
 _08088A38:
-	.word sub_08088F14+1
+	.word WorldMapKong_StateHop+1
 _08088A3C:
 	movs r0, #1
 _08088A3E:
@@ -17588,9 +17624,9 @@ _08088A5E:
 _08088A64:
 	.word gActorList
 _08088A68:
-	.word sub_08089348+1
+	.word WorldMapKong_StateRoamMove+1
 _08088A6C:
-	.word sub_08089600+1
+	.word WorldMapKong_StateRoamIdle+1
 _08088A70:
 	movs r0, #0
 _08088A72:
@@ -17598,8 +17634,8 @@ _08088A72:
 	bx r1
 	.incbin "baserom_e3.gba", 0x88A76, 0x2
 
-	thumb_func_start sub_08088A78
-sub_08088A78:
+	thumb_func_start WorldMap_IsBHeld
+WorldMap_IsBHeld:
 	ldr r0, _08088A84 @ =gKeysHeld
 	ldrh r0, [r0]
 	lsrs r0, r0, #1
@@ -17609,8 +17645,8 @@ sub_08088A78:
 _08088A84:
 	.word gKeysHeld
 
-	thumb_func_start sub_08088A88
-sub_08088A88:
+	thumb_func_start WorldMapKong_IsInVehicle
+WorldMapKong_IsInVehicle:
 	push {lr}
 	ldr r0, _08088AA0 @ =gActorList
 	ldr r1, [r0]
@@ -17625,7 +17661,7 @@ sub_08088A88:
 _08088AA0:
 	.word gActorList
 _08088AA4:
-	.word sub_08089710+1
+	.word WorldMapKong_StateInVehicle+1
 _08088AA8:
 	movs r0, #1
 _08088AAA:
@@ -17633,10 +17669,10 @@ _08088AAA:
 	bx r1
 	.incbin "baserom_e3.gba", 0x88AAE, 0x2
 
-	thumb_func_start sub_08088AB0
-sub_08088AB0:
+	thumb_func_start WorldMapKong_IsInWaterVehicle
+WorldMapKong_IsInWaterVehicle:
 	push {lr}
-	bl sub_08088A88
+	bl WorldMapKong_IsInVehicle
 	cmp r0, #0
 	beq _08088AD0
 	ldr r0, _08088ACC @ =gGameState
@@ -17657,8 +17693,8 @@ _08088AD2:
 	bx r1
 	.incbin "baserom_e3.gba", 0x88AD6, 0x2
 
-	thumb_func_start sub_08088AD8
-sub_08088AD8:
+	thumb_func_start WorldMapKong_IsOnCableCar
+WorldMapKong_IsOnCableCar:
 	push {lr}
 	ldr r0, _08088AF0 @ =gActorList
 	ldr r1, [r0]
@@ -17673,7 +17709,7 @@ sub_08088AD8:
 _08088AF0:
 	.word gActorList
 _08088AF4:
-	.word sub_080898B0+1
+	.word WorldMapKong_StateRideCableCar+1
 _08088AF8:
 	movs r0, #1
 _08088AFA:
@@ -17681,8 +17717,8 @@ _08088AFA:
 	bx r1
 	.incbin "baserom_e3.gba", 0x88AFE, 0x2
 
-	thumb_func_start sub_08088B00
-sub_08088B00:
+	thumb_func_start WorldMap_IsInHopZone
+WorldMap_IsInHopZone:
 	push {lr}
 	sub sp, #4
 	adds r3, r0, #0
@@ -17709,8 +17745,8 @@ _08088B2A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08088B30
-sub_08088B30:
+	thumb_func_start WorldMapKong_IsAtNodeOrOnHut
+WorldMapKong_IsAtNodeOrOnHut:
 	push {lr}
 	ldr r0, _08088B50 @ =gActorList
 	ldr r1, [r0]
@@ -17732,7 +17768,7 @@ _08088B50:
 _08088B54:
 	.word WorldMapKong_StateAtNode+1
 _08088B58:
-	.word sub_080891B4+1
+	.word WorldMapKong_StateOnSwingHut+1
 _08088B5C:
 	movs r0, #0
 _08088B5E:
@@ -17740,8 +17776,8 @@ _08088B5E:
 	bx r1
 	.incbin "baserom_e3.gba", 0x88B62, 0x2
 
-	thumb_func_start sub_08088B64
-sub_08088B64:
+	thumb_func_start WorldMapKong_IsWalkingPath
+WorldMapKong_IsWalkingPath:
 	push {lr}
 	ldr r0, _08088B84 @ =gActorList
 	ldr r1, [r0]
@@ -17761,9 +17797,9 @@ _08088B7E:
 _08088B84:
 	.word gActorList
 _08088B88:
-	.word sub_08088E84+1
+	.word WorldMapKong_StateWalkToNode+1
 _08088B8C:
-	.word sub_080892A8+1
+	.word WorldMapKong_StateWalkFromHut+1
 _08088B90:
 	movs r0, #0
 _08088B92:
@@ -17771,8 +17807,8 @@ _08088B92:
 	bx r1
 	.incbin "baserom_e3.gba", 0x88B96, 0x2
 
-	thumb_func_start sub_08088B98
-sub_08088B98:
+	thumb_func_start WorldMap_ZoneIndexToNode
+WorldMap_ZoneIndexToNode:
 	push {lr}
 	subs r0, #1
 	cmp r0, #0xf
@@ -17856,13 +17892,13 @@ _08088C34:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08088C38
-sub_08088C38:
+	thumb_func_start WorldMapKong_EnableWalls
+WorldMapKong_EnableWalls:
 	push {r4, r5, r6, lr}
-	ldr r0, _08088C68 @ =0x03000E8C
+	ldr r0, _08088C68 @ =gMapSurfaces
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r1, _08088C6C @ =0x03000E98
+	ldr r1, _08088C6C @ =gMapSurfaceCount
 	ldr r0, [r1]
 	cmp r5, r0
 	bge _08088C60
@@ -17872,7 +17908,7 @@ _08088C4A:
 	cmp r0, #0x16
 	bne _08088C56
 	adds r0, r4, #0
-	bl sub_08004910
+	bl MapSurface_Enable
 _08088C56:
 	adds r4, #0x38
 	adds r5, #1
@@ -17885,17 +17921,17 @@ _08088C60:
 	bx r0
 	.incbin "baserom_e3.gba", 0x88C66, 0x2
 _08088C68:
-	.word 0x03000E8C
+	.word gMapSurfaces
 _08088C6C:
-	.word 0x03000E98
+	.word gMapSurfaceCount
 
-	thumb_func_start sub_08088C70
-sub_08088C70:
+	thumb_func_start WorldMapKong_DisableWalls
+WorldMapKong_DisableWalls:
 	push {r4, r5, r6, lr}
-	ldr r0, _08088CA0 @ =0x03000E8C
+	ldr r0, _08088CA0 @ =gMapSurfaces
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r1, _08088CA4 @ =0x03000E98
+	ldr r1, _08088CA4 @ =gMapSurfaceCount
 	ldr r0, [r1]
 	cmp r5, r0
 	bge _08088C98
@@ -17905,7 +17941,7 @@ _08088C82:
 	cmp r0, #0x16
 	bne _08088C8E
 	adds r0, r4, #0
-	bl sub_08004940
+	bl MapSurface_Disable
 _08088C8E:
 	adds r4, #0x38
 	adds r5, #1
@@ -17918,9 +17954,9 @@ _08088C98:
 	bx r0
 	.incbin "baserom_e3.gba", 0x88C9E, 0x2
 _08088CA0:
-	.word 0x03000E8C
+	.word gMapSurfaces
 _08088CA4:
-	.word 0x03000E98
+	.word gMapSurfaceCount
 
 	thumb_func_start sub_08088CA8
 sub_08088CA8:
@@ -17946,10 +17982,10 @@ sub_08088CA8:
 _08088CD0:
 	.word gActorList
 _08088CD4:
-	.word sub_08089600+1
+	.word WorldMapKong_StateRoamIdle+1
 
-	thumb_func_start sub_08088CD8
-sub_08088CD8:
+	thumb_func_start WorldMapKong_PlaceAtNode
+WorldMapKong_PlaceAtNode:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, _08088D28 @ =gActorList
@@ -17959,7 +17995,7 @@ sub_08088CD8:
 	adds r5, r0, #0
 	adds r0, #0x68
 	adds r1, r4, #0
-	bl sub_08073588
+	bl MapWalker_PlaceAtNode
 	movs r0, #0
 	adds r1, r4, #0
 	bl MapData_FindById
@@ -17972,8 +18008,8 @@ sub_08088CD8:
 	ldrsh r0, [r6, r1]
 	lsls r0, r0, #8
 	str r0, [r5, #4]
-	bl sub_08085F00
-	bl sub_08085FDC
+	bl WorldMapPartner_SetWait
+	bl WorldMapPartner_PlaceNearKong
 	ldr r0, _08088D2C @ =0x08088FBD
 	str r0, [r5, #0x5c]
 	cmp r4, #0x23
@@ -17992,39 +18028,39 @@ _08088D2C:
 _08088D30:
 	.word gGameState
 _08088D34:
-	.word sub_08089230+1
+	.word WorldMapKong_StateJumpFromHut+1
 _08088D38:
 	adds r0, r6, #0
-	bl sub_0808BE38
+	bl WorldMap_IsRoamExitNode
 	cmp r0, #0
 	bne _08088D4C
 	adds r0, r6, #0
-	bl sub_0808BCE8
+	bl WorldMap_IsAreaEntryNode
 	cmp r0, #0
 	beq _08088D64
 _08088D4C:
-	bl sub_08089C28
+	bl WorldMap_IsAtVehicleDock
 	cmp r0, #0
 	bne _08088D76
 	ldr r0, _08088D60 @ =0x08089601
 	str r0, [r5, #0x5c]
-	bl sub_08085F84
+	bl WorldMapPartner_SetRoamIdle
 	b _08088D82
 	.incbin "baserom_e3.gba", 0x88D5E, 0x2
 _08088D60:
-	.word sub_08089600+1
+	.word WorldMapKong_StateRoamIdle+1
 _08088D64:
 	ldr r0, _08088D88 @ =gGameState
 	adds r0, #0xcc
 	ldr r0, [r0]
 	cmp r0, #4
 	bne _08088D82
-	bl sub_08089C28
+	bl WorldMap_IsAtVehicleDock
 	cmp r0, #0
 	beq _08088D82
 _08088D76:
-	bl sub_080889B0
-	bl sub_08085F24
+	bl WorldMapKong_BoardVehicle
+	bl WorldMapPartner_BoardVehicle
 	ldr r0, _08088D8C @ =0x08089711
 _08088D80:
 	str r0, [r5, #0x5c]
@@ -18035,10 +18071,10 @@ _08088D82:
 _08088D88:
 	.word gGameState
 _08088D8C:
-	.word sub_08089710+1
+	.word WorldMapKong_StateInVehicle+1
 
-	thumb_func_start sub_08088D90
-sub_08088D90:
+	thumb_func_start WorldMapKong_ResumeWalk
+WorldMapKong_ResumeWalk:
 	push {r4, lr}
 	ldr r0, _08088DC8 @ =gActorList
 	ldr r1, [r0]
@@ -18047,7 +18083,7 @@ sub_08088D90:
 	adds r4, r0, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl sub_08085194
+	bl WorldMapNode_GetAutoWalkNode
 	adds r1, r4, #0
 	adds r1, #0xa4
 	str r0, [r1]
@@ -18057,7 +18093,7 @@ sub_08088D90:
 	beq _08088DC0
 	adds r0, r4, #0
 	adds r0, #0x68
-	bl sub_08073594
+	bl MapWalker_ClearStateIfToNode
 	ldr r0, _08088DCC @ =0x08088E85
 	str r0, [r4, #0x5c]
 _08088DC0:
@@ -18068,10 +18104,10 @@ _08088DC0:
 _08088DC8:
 	.word gActorList
 _08088DCC:
-	.word sub_08088E84+1
+	.word WorldMapKong_StateWalkToNode+1
 
-	thumb_func_start sub_08088DD0
-sub_08088DD0:
+	thumb_func_start WorldMapKong_IsBlockedAhead
+WorldMapKong_IsBlockedAhead:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0xb8
@@ -18143,8 +18179,8 @@ _08088E52:
 	bx r1
 	.incbin "baserom_e3.gba", 0x88E56, 0x2
 
-	thumb_func_start sub_08088E58
-sub_08088E58:
+	thumb_func_start WorldMapKong_IsLeavingHut
+WorldMapKong_IsLeavingHut:
 	push {lr}
 	ldr r0, _08088E70 @ =gActorList
 	ldr r1, [r0]
@@ -18159,7 +18195,7 @@ sub_08088E58:
 _08088E70:
 	.word gActorList
 _08088E74:
-	.word sub_08089230+1
+	.word WorldMapKong_StateJumpFromHut+1
 _08088E78:
 	movs r0, #1
 _08088E7A:
@@ -18167,8 +18203,8 @@ _08088E7A:
 	bx r1
 	.incbin "baserom_e3.gba", 0x88E7E, 0x6
 
-	thumb_func_start sub_08088E84
-sub_08088E84:
+	thumb_func_start WorldMapKong_StateWalkToNode
+WorldMapKong_StateWalkToNode:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -18186,7 +18222,7 @@ sub_08088E84:
 	lsls r1, r1, #1
 	str r1, [sp]
 	movs r1, #0
-	bl sub_080733FC
+	bl MapWalker_StartPath
 	adds r1, r4, #0
 	adds r1, #0xbc
 	movs r0, #0
@@ -18204,15 +18240,15 @@ _08088EB2:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08073534
+	bl MapWalker_CheckReverse
 _08088ECE:
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_08088B00
+	bl WorldMap_IsInHopZone
 	cmp r0, #0
 	beq _08088EE8
 	ldr r0, [r4, #0x74]
-	bl sub_0808BE38
+	bl WorldMap_IsRoamExitNode
 	cmp r0, #0
 	beq _08088EE8
 	ldr r0, _08088F0C @ =0x08088F15
@@ -18221,7 +18257,7 @@ _08088EE8:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08073420
+	bl MapWalker_Step
 	cmp r0, #0
 	beq _08088F02
 	adds r0, r4, #0
@@ -18237,12 +18273,12 @@ _08088F02:
 	bx r0
 	.incbin "baserom_e3.gba", 0x88F0A, 0x2
 _08088F0C:
-	.word sub_08088F14+1
+	.word WorldMapKong_StateHop+1
 _08088F10:
 	.word WorldMapKong_StateAtNode+1
 
-	thumb_func_start sub_08088F14
-sub_08088F14:
+	thumb_func_start WorldMapKong_StateHop
+WorldMapKong_StateHop:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -18279,7 +18315,7 @@ sub_08088F14:
 	ldr r4, [r4]
 	str r4, [sp]
 	str r5, [sp, #4]
-	bl sub_08073478
+	bl MapWalker_StartJump
 _08088F60:
 	adds r0, r6, #0
 	adds r0, #0x68
@@ -18287,7 +18323,7 @@ _08088F60:
 	adds r1, #0xf4
 	adds r3, r6, #4
 	adds r2, r6, #0
-	bl sub_080734F4
+	bl MapWalker_StepJump
 	cmp r0, #0
 	beq _08088FB0
 	adds r2, r6, #0
@@ -18299,17 +18335,17 @@ _08088F60:
 	ldr r0, _08088F98 @ =gGameState
 	adds r0, #0xe8
 	strh r1, [r0]
-	bl sub_08089C28
+	bl WorldMap_IsAtVehicleDock
 	cmp r0, #0
 	beq _08088FA0
-	bl sub_080889B0
+	bl WorldMapKong_BoardVehicle
 	ldr r0, _08088F9C @ =0x08089711
 	b _08088FAE
 	.incbin "baserom_e3.gba", 0x88F96, 0x2
 _08088F98:
 	.word gGameState
 _08088F9C:
-	.word sub_08089710+1
+	.word WorldMapKong_StateInVehicle+1
 _08088FA0:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -18325,7 +18361,7 @@ _08088FB0:
 	pop {r0}
 	bx r0
 _08088FB8:
-	.word sub_08089600+1
+	.word WorldMapKong_StateRoamIdle+1
 
 	thumb_func_start WorldMapKong_StateAtNode
 WorldMapKong_StateAtNode:
@@ -18438,7 +18474,7 @@ _0808907E:
 	str r6, [r0]
 _0808909C:
 	ldr r0, [r4]
-	bl sub_08085404
+	bl WorldMapNode_IsCableCarStop
 	cmp r0, #0
 	beq _080890BA
 	movs r1, #0xa2
@@ -18465,9 +18501,9 @@ _080890CC:
 _080890D0:
 	.word gKeysNew
 _080890D4:
-	.word sub_08088E84+1
+	.word WorldMapKong_StateWalkToNode+1
 _080890D8:
-	.word sub_080898B0+1
+	.word WorldMapKong_StateRideCableCar+1
 
 	thumb_func_start sub_080890DC
 sub_080890DC:
@@ -18569,10 +18605,10 @@ _080891A8:
 _080891AC:
 	.word 0xFFFFFD00
 _080891B0:
-	.word sub_080891B4+1
+	.word WorldMapKong_StateOnSwingHut+1
 
-	thumb_func_start sub_080891B4
-sub_080891B4:
+	thumb_func_start WorldMapKong_StateOnSwingHut
+WorldMapKong_StateOnSwingHut:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x10]
@@ -18633,8 +18669,8 @@ _08089228:
 _0808922C:
 	.word 0x0872D6A0
 
-	thumb_func_start sub_08089230
-sub_08089230:
+	thumb_func_start WorldMapKong_StateJumpFromHut
+WorldMapKong_StateJumpFromHut:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -18673,7 +18709,7 @@ sub_08089230:
 	ldr r4, [r4]
 	str r4, [sp]
 	str r5, [sp, #4]
-	bl sub_08073478
+	bl MapWalker_StartJump
 _08089282:
 	adds r0, r6, #0
 	adds r0, #0x68
@@ -18681,7 +18717,7 @@ _08089282:
 	adds r1, #0xf4
 	adds r3, r6, #4
 	adds r2, r6, #0
-	bl sub_080734F4
+	bl MapWalker_StepJump
 	cmp r0, #0
 	beq _0808929A
 	ldr r0, _080892A4 @ =0x080892A9
@@ -18693,10 +18729,10 @@ _0808929A:
 	bx r0
 	.incbin "baserom_e3.gba", 0x892A2, 0x2
 _080892A4:
-	.word sub_080892A8+1
+	.word WorldMapKong_StateWalkFromHut+1
 
-	thumb_func_start sub_080892A8
-sub_080892A8:
+	thumb_func_start WorldMapKong_StateWalkFromHut
+WorldMapKong_StateWalkFromHut:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -18738,7 +18774,7 @@ sub_080892A8:
 	movs r7, #4
 	ldrsh r3, [r3, r7]
 	lsls r3, r3, #8
-	bl sub_080735A8
+	bl Map_GetDirection8
 	adds r1, r6, #0
 	adds r1, #0x9c
 	str r0, [r1]
@@ -18775,8 +18811,8 @@ _08089340:
 _08089344:
 	.word WorldMapKong_StateAtNode+1
 
-	thumb_func_start sub_08089348
-sub_08089348:
+	thumb_func_start WorldMapKong_StateRoamMove
+WorldMapKong_StateRoamMove:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -18874,7 +18910,7 @@ _080893FE:
 	str r0, [r5, #0x5c]
 	b _08089510
 _08089404:
-	.word sub_08089600+1
+	.word WorldMapKong_StateRoamIdle+1
 _08089408:
 	rsbs r1, r7, #0
 	adds r0, r6, #0
@@ -19013,13 +19049,13 @@ _08089510:
 	asrs r0, r0, #8
 	ldr r1, [r5, #4]
 	asrs r1, r1, #8
-	bl sub_0808BE18
+	bl WorldMap_FindEntryNodeNear
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08089558
 	movs r2, #6
 	ldrsh r0, [r4, r2]
-	bl sub_0808AB18
+	bl WorldMap_IsNodeShown
 	cmp r0, #0
 	beq _08089558
 	ldr r0, _08089554 @ =gGameState
@@ -19042,7 +19078,7 @@ _08089558:
 	movs r4, #0
 _0808955E:
 	adds r0, r5, #0
-	bl sub_08088DD0
+	bl WorldMapKong_IsBlockedAhead
 	cmp r0, #0
 	beq _080895C0
 	ldr r0, _080895B4 @ =0x03000910
@@ -19059,12 +19095,12 @@ _0808955E:
 	beq _080895EE
 	movs r1, #0x1a
 	ldrsh r0, [r4, r1]
-	bl sub_0808BEF0
+	bl WorldMap_IsZoneNodeShown
 	cmp r0, #0
 	beq _080895EE
 	movs r2, #0x1a
 	ldrsh r0, [r4, r2]
-	bl sub_08088B98
+	bl WorldMap_ZoneIndexToNode
 	adds r1, r5, #0
 	adds r1, #0xa0
 	str r0, [r1]
@@ -19084,7 +19120,7 @@ _080895B4:
 _080895B8:
 	.word 0x03000908
 _080895BC:
-	.word sub_08088E84+1
+	.word WorldMapKong_StateWalkToNode+1
 _080895C0:
 	ldr r0, _080895FC @ =gKeysNew
 	ldrh r1, [r0]
@@ -19117,8 +19153,8 @@ _080895EE:
 _080895FC:
 	.word gKeysNew
 
-	thumb_func_start sub_08089600
-sub_08089600:
+	thumb_func_start WorldMapKong_StateRoamIdle
+WorldMapKong_StateRoamIdle:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -19193,13 +19229,13 @@ _08089688:
 	asrs r0, r0, #8
 	ldr r1, [r5, #4]
 	asrs r1, r1, #8
-	bl sub_0808BE18
+	bl WorldMap_FindEntryNodeNear
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _080896D0
 	movs r1, #6
 	ldrsh r0, [r4, r1]
-	bl sub_0808AB18
+	bl WorldMap_IsNodeShown
 	cmp r0, #0
 	beq _080896D0
 	ldr r0, _080896CC @ =gGameState
@@ -19219,7 +19255,7 @@ _080896C0:
 _080896C4:
 	.word gKeysHeld
 _080896C8:
-	.word sub_08089348+1
+	.word WorldMapKong_StateRoamMove+1
 _080896CC:
 	.word gGameState
 _080896D0:
@@ -19254,12 +19290,12 @@ _08089704:
 _0808970C:
 	.word gKeysNew
 
-	thumb_func_start sub_08089710
-sub_08089710:
+	thumb_func_start WorldMapKong_StateInVehicle
+WorldMapKong_StateInVehicle:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
-	bl sub_08089B8C
+	bl MapVehicle_IsDriving
 	ldr r1, [r0]
 	str r1, [r5]
 	ldr r0, [r0, #4]
@@ -19284,7 +19320,7 @@ _08089734:
 	asrs r0, r0, #8
 	ldr r1, [r5, #4]
 	asrs r1, r1, #8
-	bl sub_0808BDB8
+	bl WorldMap_FindNodeNear
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08089784
@@ -19333,7 +19369,7 @@ _0808979E:
 	adds r1, #0xa0
 	ldr r1, [r1]
 	str r1, [r0]
-	bl sub_080869FC
+	bl MapGyrocopter_LandAndEnter
 	b _0808989E
 _080897B0:
 	.word gKeysNew
@@ -19358,12 +19394,12 @@ _080897B4:
 	beq _0808989E
 	movs r1, #0x1a
 	ldrsh r0, [r4, r1]
-	bl sub_0808BEF0
+	bl WorldMap_IsZoneNodeShown
 	cmp r0, #0
 	beq _0808989E
 	movs r2, #0x1a
 	ldrsh r0, [r4, r2]
-	bl sub_08088B98
+	bl WorldMap_ZoneIndexToNode
 	adds r4, r5, #0
 	adds r4, #0xa0
 	str r0, [r4]
@@ -19400,7 +19436,7 @@ _08089824:
 	ldr r0, _0808984C @ =0x08088E85
 	str r0, [r5, #0x5c]
 	ldr r0, [r4]
-	bl sub_08089C58
+	bl MapVehicle_Dock
 	ldr r0, [r5, #0x10]
 	movs r1, #0x41
 	rsbs r1, r1, #0
@@ -19408,7 +19444,7 @@ _08089824:
 	str r0, [r5, #0x10]
 	b _0808989E
 _0808984C:
-	.word sub_08088E84+1
+	.word WorldMapKong_StateWalkToNode+1
 _08089850:
 	ldr r0, _080898A8 @ =0x03000910
 	ldr r0, [r0]
@@ -19424,15 +19460,15 @@ _08089850:
 	beq _0808989E
 	movs r1, #0x1a
 	ldrsh r0, [r4, r1]
-	bl sub_08088B98
+	bl WorldMap_ZoneIndexToNode
 	cmp r0, #0xd
 	bne _0808989E
-	bl sub_08089B00
+	bl MapVehicle_IsAgainstShore
 	cmp r0, #0
 	beq _0808989E
 	movs r2, #0x1a
 	ldrsh r0, [r4, r2]
-	bl sub_08088B98
+	bl WorldMap_ZoneIndexToNode
 	adds r1, r5, #0
 	adds r1, #0xa0
 	str r0, [r1]
@@ -19454,8 +19490,8 @@ _080898A8:
 _080898AC:
 	.word 0x03000908
 
-	thumb_func_start sub_080898B0
-sub_080898B0:
+	thumb_func_start WorldMapKong_StateRideCableCar
+WorldMapKong_StateRideCableCar:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r1, #0xa2
@@ -19472,7 +19508,7 @@ sub_080898B0:
 	beq _080898D6
 	adds r0, r5, #0
 	adds r0, #0x68
-	bl sub_08073528
+	bl MapWalker_SetStatePose
 _080898D6:
 	cmp r7, #0
 	bne _0808990C
@@ -19485,7 +19521,7 @@ _080898D6:
 	adds r4, r0, #0
 	movs r3, #6
 	ldrsh r0, [r4, r3]
-	bl sub_08085194
+	bl WorldMapNode_GetAutoWalkNode
 	ldr r1, _08089908 @ =0x08088E85
 	str r1, [r5, #0x5c]
 	adds r2, r5, #0
@@ -19498,7 +19534,7 @@ _080898D6:
 	str r0, [r1]
 	b _08089956
 _08089908:
-	.word sub_08088E84+1
+	.word WorldMapKong_StateWalkToNode+1
 _0808990C:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x1a
@@ -19550,7 +19586,7 @@ MapRock_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
-	ldr r0, _080899A4 @ =0x03000428
+	ldr r0, _080899A4 @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
 	ldr r1, [r4, #0x1c]
@@ -19584,7 +19620,7 @@ _0808999C:
 	bx r0
 	.incbin "baserom_e3.gba", 0x899A2, 0x2
 _080899A4:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 _080899A8:
 	.word MapRock_StateIdle+1
 _080899AC:
@@ -19755,7 +19791,7 @@ MapSmoke_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
-	ldr r0, _08089AE8 @ =0x03000428
+	ldr r0, _08089AE8 @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
 	ldr r1, [r4, #0x1c]
@@ -19776,7 +19812,7 @@ _08089AE2:
 	pop {r0}
 	bx r0
 _08089AE8:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
 	thumb_func_start MapSmoke_Update
 MapSmoke_Update:
@@ -19788,8 +19824,8 @@ MapSmoke_Update:
 	bx r0
 	.incbin "baserom_e3.gba", 0x89AFA, 0x6
 
-	thumb_func_start sub_08089B00
-sub_08089B00:
+	thumb_func_start MapVehicle_IsAgainstShore
+MapVehicle_IsAgainstShore:
 	push {r4, lr}
 	ldr r0, _08089B18 @ =gGameState
 	adds r0, #0xcc
@@ -19809,7 +19845,7 @@ _08089B1C:
 	beq _08089B36
 	b _08089B82
 _08089B22:
-	bl sub_080844F8
+	bl MapBoat_IsDriving
 	adds r2, r0, #0
 	adds r0, #0x74
 	ldrh r1, [r0]
@@ -19819,7 +19855,7 @@ _08089B22:
 	beq _08089B82
 	b _08089B5A
 _08089B36:
-	bl MapVehicle2_Find
+	bl MapTurboSki_Find
 	adds r2, r0, #0
 	adds r0, #0x74
 	ldrh r1, [r0]
@@ -19829,7 +19865,7 @@ _08089B36:
 	beq _08089B82
 	b _08089B5A
 _08089B4A:
-	bl MapVehicle1_Find
+	bl MapBoat_Find
 	adds r2, r0, #0
 	adds r0, #0x74
 	ldrh r0, [r0]
@@ -19864,8 +19900,8 @@ _08089B84:
 	bx r1
 	.incbin "baserom_e3.gba", 0x89B8A, 0x2
 
-	thumb_func_start sub_08089B8C
-sub_08089B8C:
+	thumb_func_start MapVehicle_IsDriving
+MapVehicle_IsDriving:
 	push {lr}
 	ldr r0, _08089BA4 @ =gGameState
 	adds r0, #0xcc
@@ -19887,16 +19923,16 @@ _08089BA8:
 	beq _08089BC4
 	b _08089BCA
 _08089BB2:
-	bl sub_080844F8
+	bl MapBoat_IsDriving
 	b _08089BCC
 _08089BB8:
-	bl MapVehicle2_Find
+	bl MapTurboSki_Find
 	b _08089BCC
 _08089BBE:
-	bl MapVehicle1_Find
+	bl MapBoat_Find
 	b _08089BCC
 _08089BC4:
-	bl MapVehicle3_Find
+	bl MapHovercraft_Find
 	b _08089BCC
 _08089BCA:
 	movs r0, #0
@@ -19904,8 +19940,8 @@ _08089BCC:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08089BD0
-sub_08089BD0:
+	thumb_func_start MapVehicle_GetDirection
+MapVehicle_GetDirection:
 	push {lr}
 	ldr r0, _08089BE8 @ =gGameState
 	adds r0, #0xcc
@@ -19927,16 +19963,16 @@ _08089BEC:
 	beq _08089C08
 	b _08089C20
 _08089BF6:
-	bl sub_080844F8
+	bl MapBoat_IsDriving
 	b _08089C0C
 _08089BFC:
-	bl MapVehicle2_Find
+	bl MapTurboSki_Find
 	b _08089C0C
 _08089C02:
-	bl MapVehicle1_Find
+	bl MapBoat_Find
 	b _08089C0C
 _08089C08:
-	bl MapVehicle3_Find
+	bl MapHovercraft_Find
 _08089C0C:
 	adds r0, #0xe0
 	ldr r0, [r0, #0x18]
@@ -19956,8 +19992,8 @@ _08089C22:
 	bx r1
 	.incbin "baserom_e3.gba", 0x89C26, 0x2
 
-	thumb_func_start sub_08089C28
-sub_08089C28:
+	thumb_func_start WorldMap_IsAtVehicleDock
+WorldMap_IsAtVehicleDock:
 	push {lr}
 	ldr r1, _08089C4C @ =gGameState
 	adds r0, r1, #0
@@ -19985,8 +20021,8 @@ _08089C52:
 	bx r1
 	.incbin "baserom_e3.gba", 0x89C56, 0x2
 
-	thumb_func_start sub_08089C58
-sub_08089C58:
+	thumb_func_start MapVehicle_Dock
+MapVehicle_Dock:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08089C70 @ =gGameState
@@ -20008,16 +20044,16 @@ _08089C74:
 	beq _08089C90
 	b _08089C94
 _08089C7E:
-	bl sub_08084548
+	bl MapBoat_ReturnToDock
 	b _08089C94
 _08089C84:
-	bl sub_08087080
+	bl MapHovercraft_ReturnToDock
 	b _08089C94
 _08089C8A:
-	bl sub_08087808
+	bl MapTurboSki_ReturnToDock
 	b _08089C94
 _08089C90:
-	bl sub_080869E8
+	bl MapGyrocopter_Park
 _08089C94:
 	ldr r0, _08089CA0 @ =gGameState
 	adds r0, #0xd0
@@ -20028,8 +20064,8 @@ _08089C94:
 _08089CA0:
 	.word gGameState
 
-	thumb_func_start sub_08089CA4
-sub_08089CA4:
+	thumb_func_start WorldMap_UpdateActorLayer
+WorldMap_UpdateActorLayer:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -20038,7 +20074,7 @@ sub_08089CA4:
 	ldr r5, _08089CF4 @ =0x03000908
 	cmp r2, #0
 	beq _08089CC0
-	ldr r3, _08089CF8 @ =0x03000428
+	ldr r3, _08089CF8 @ =gSpriteDefaultOrder
 _08089CB6:
 	ldr r0, [r3]
 	strb r0, [r2, #1]
@@ -20076,10 +20112,10 @@ _08089CF0:
 _08089CF4:
 	.word 0x03000908
 _08089CF8:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
-	thumb_func_start sub_08089CFC
-sub_08089CFC:
+	thumb_func_start WorldMap_CheckZone19
+WorldMap_CheckZone19:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -20129,7 +20165,7 @@ MapVolcano_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
-	ldr r0, _08089D80 @ =0x03000428
+	ldr r0, _08089D80 @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	movs r2, #0
 	strb r0, [r1, #1]
@@ -20151,7 +20187,7 @@ _08089D7A:
 	pop {r0}
 	bx r0
 _08089D80:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 _08089D84:
 	.word MapVolcano_StateHidden+1
 _08089D88:
@@ -20531,7 +20567,7 @@ _0808A054:
 	beq _0808A070
 	ldr r5, _0808A088 @ =0x0000FFF6
 	movs r4, #0x3a
-	ldr r3, _0808A08C @ =0x03000428
+	ldr r3, _0808A08C @ =gSpriteDefaultOrder
 _0808A060:
 	strh r5, [r1, #0x12]
 	strh r4, [r1, #0x14]
@@ -20556,7 +20592,7 @@ _0808A070:
 _0808A088:
 	.word 0x0000FFF6
 _0808A08C:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
 	thumb_func_start MapWaterfall_Update
 MapWaterfall_Update:
@@ -20609,7 +20645,7 @@ _0808A0DC:
 	thumb_func_start MapWindmill_Init
 MapWindmill_Init:
 	ldr r2, [r0, #0x1c]
-	ldr r1, _0808A0F4 @ =0x03000428
+	ldr r1, _0808A0F4 @ =gSpriteDefaultOrder
 	ldr r1, [r1]
 	strb r1, [r2, #1]
 	ldr r1, [r0, #0x1c]
@@ -20617,7 +20653,7 @@ MapWindmill_Init:
 	strb r0, [r1]
 	bx lr
 _0808A0F4:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 
 	thumb_func_start MapWindmill_Update
 MapWindmill_Update:
@@ -20634,14 +20670,14 @@ MapWindmill_Destroy:
 	bx lr
 	.incbin "baserom_e3.gba", 0x8A10A, 0x2
 
-	thumb_func_start sub_0808A10C
-sub_0808A10C:
-	ldr r1, _0808A114 @ =0x030012FC
+	thumb_func_start WorldMap_ClearState
+WorldMap_ClearState:
+	ldr r1, _0808A114 @ =gWorldMap
 	movs r0, #0
 	str r0, [r1]
 	bx lr
 _0808A114:
-	.word 0x030012FC
+	.word gWorldMap
 
 	thumb_func_start EnterWorldMapRoom
 EnterWorldMapRoom:
@@ -20719,8 +20755,8 @@ _0808A148:
 	bl WorldMap_Init
 	mov r0, sl
 	adds r1, r7, #0
-	bl sub_0808A4A4
-	ldr r0, _0808A208 @ =0x030012FC
+	bl WorldMap_RecordLevelResult
+	ldr r0, _0808A208 @ =gWorldMap
 	ldr r0, [r0]
 	ldr r1, [r0, #8]
 	ldr r0, [r1]
@@ -20747,7 +20783,7 @@ _0808A200:
 _0808A204:
 	.word gBackground
 _0808A208:
-	.word 0x030012FC
+	.word gWorldMap
 _0808A20C:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
@@ -20768,7 +20804,7 @@ _0808A20C:
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	bl PlayTime_Tick
-	ldr r0, _0808A2C0 @ =0x030012FC
+	ldr r0, _0808A2C0 @ =gWorldMap
 	ldr r0, [r0]
 	adds r0, #0x94
 	bl PaletteFade_Apply
@@ -20812,7 +20848,7 @@ _0808A2AA:
 	pop {r0}
 	bx r0
 _0808A2C0:
-	.word 0x030012FC
+	.word gWorldMap
 _0808A2C4:
 	.word gNextGameMode
 _0808A2C8:
@@ -20894,7 +20930,7 @@ _0808A354:
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	bl PlayTime_Tick
-	ldr r0, _0808A3FC @ =0x030012FC
+	ldr r0, _0808A3FC @ =gWorldMap
 	ldr r0, [r0]
 	adds r0, #0x94
 	bl PaletteFade_Apply
@@ -20935,7 +20971,7 @@ _0808A3A6:
 	b _0808A42A
 	.incbin "baserom_e3.gba", 0x8A3FA, 0x2
 _0808A3FC:
-	.word 0x030012FC
+	.word gWorldMap
 _0808A400:
 	.word gNextGameMode
 _0808A404:
@@ -21024,8 +21060,8 @@ _0808A49C:
 _0808A4A0:
 	.word gGamePaused
 
-	thumb_func_start sub_0808A4A4
-sub_0808A4A4:
+	thumb_func_start WorldMap_RecordLevelResult
+WorldMap_RecordLevelResult:
 	push {lr}
 	adds r2, r0, #0
 	cmp r1, #2
@@ -21113,7 +21149,7 @@ _0808A53C:
 	bne _0808A560
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_0808BAD0
+	bl WorldMap_GetLevelResultKind
 	b _0808A580
 _0808A55C:
 	.word gGameState
@@ -21133,7 +21169,7 @@ _0808A574:
 _0808A578:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_0808BAD0
+	bl WorldMap_GetLevelResultKind
 _0808A580:
 	pop {r4}
 	pop {r1}
@@ -21149,7 +21185,7 @@ WorldMap_Init:
 	push {r5, r6, r7}
 	sub sp, #0x10
 	str r0, [sp, #0xc]
-	ldr r7, _0808A5C4 @ =0x030012FC
+	ldr r7, _0808A5C4 @ =gWorldMap
 	movs r0, #0xb0
 	movs r1, #8
 	bl AllocA
@@ -21161,16 +21197,16 @@ WorldMap_Init:
 	str r1, [r0, #4]
 	bl Level_AllocState
 	bl WorldMap_BuildNodes
-	bl sub_0808AEA8
+	bl WorldMap_ApplyProgress
 	ldr r2, [sp, #0xc]
 	cmp r2, #7
 	bne _0808A5C8
 	bl WorldMapEvent_Init
 	b _0808A866
 _0808A5C4:
-	.word 0x030012FC
+	.word gWorldMap
 _0808A5C8:
-	bl sub_0808B818
+	bl WorldMap_ResetNamePanel
 	ldr r3, _0808A684 @ =gGameState
 	mov sl, r3
 	ldr r0, [r3]
@@ -21299,7 +21335,7 @@ _0808A6DC:
 	adds r0, #0xd0
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl MapVehicle4_Spawn
+	bl MapGyrocopter_Spawn
 _0808A6E8:
 	ldr r2, [sp, #0xc]
 	cmp r2, #6
@@ -21329,46 +21365,46 @@ _0808A720:
 	adds r4, #0xe8
 	movs r3, #0
 	ldrsh r0, [r4, r3]
-	bl sub_08088CD8
-	bl sub_08088D90
+	bl WorldMapKong_PlaceAtNode
+	bl WorldMapKong_ResumeWalk
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_080851A0
+	bl WorldMapNode_GetUnlockList
 	cmp r0, #0
 	beq _0808A74C
 	movs r2, #0
 	ldrsh r0, [r4, r2]
-	bl sub_0808AE1C
+	bl WorldMap_RevealUnlockedNodes
 	b _0808A866
 _0808A748:
 	.word gGameState
 _0808A74C:
 	movs r3, #0
 	ldrsh r0, [r4, r3]
-	bl sub_0808ADB8
+	bl WorldMap_RevealAllPaths
 	b _0808A866
 _0808A756:
 	ldr r0, _0808A790 @ =0x030002F4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_0808C028
-	bl sub_0808AA54
+	bl WorldMap_GetAreaOfRoom
+	bl WorldMap_GetAreaMainMapNode
 	ldr r1, _0808A794 @ =gGameState
 	adds r4, r1, #0
 	adds r4, #0xe8
 	strh r0, [r4]
 	movs r2, #0
 	ldrsh r0, [r4, r2]
-	bl sub_08088CD8
-	bl sub_08088D90
+	bl WorldMapKong_PlaceAtNode
+	bl WorldMapKong_ResumeWalk
 	movs r3, #0
 	ldrsh r0, [r4, r3]
-	bl sub_080851A0
+	bl WorldMapNode_GetUnlockList
 	cmp r0, #0
 	beq _0808A798
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_0808AE64
+	bl WorldMap_OpenUnlockedNodes
 	b _0808A866
 	.incbin "baserom_e3.gba", 0x8A78E, 0x2
 _0808A790:
@@ -21378,34 +21414,34 @@ _0808A794:
 _0808A798:
 	movs r2, #0
 	ldrsh r0, [r4, r2]
-	bl sub_0808ADB8
+	bl WorldMap_RevealAllPaths
 	b _0808A866
 _0808A7A2:
 	ldr r0, _0808A7B0 @ =gGameState
 	adds r0, #0xe8
 	movs r3, #0
 	ldrsh r0, [r0, r3]
-	bl sub_08088CD8
+	bl WorldMapKong_PlaceAtNode
 	b _0808A866
 _0808A7B0:
 	.word gGameState
 _0808A7B4:
 	movs r0, #0xa
-	bl sub_08088CD8
-	bl sub_08088D90
+	bl WorldMapKong_PlaceAtNode
+	bl WorldMapKong_ResumeWalk
 	b _0808A866
 _0808A7C0:
 	ldr r0, _0808A7E0 @ =0x030002F4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_0808C028
-	bl sub_0808AA54
+	bl WorldMap_GetAreaOfRoom
+	bl WorldMap_GetAreaMainMapNode
 	ldr r1, _0808A7E4 @ =gGameState
 	adds r1, #0xe8
 	strh r0, [r1]
 	movs r2, #0
 	ldrsh r0, [r1, r2]
-	bl sub_08088CD8
+	bl WorldMapKong_PlaceAtNode
 	b _0808A866
 	.incbin "baserom_e3.gba", 0x8A7DE, 0x2
 _0808A7E0:
@@ -21465,16 +21501,16 @@ _0808A832:
 	lsls r3, r3, #1
 	adds r2, r4, r3
 	ldr r2, [r2]
-	bl sub_08085FA8
+	bl WorldMapPartner_PlaceRoaming
 	b _0808A866
 _0808A854:
-	bl sub_080889B0
-	bl sub_08085F24
+	bl WorldMapKong_BoardVehicle
+	bl WorldMapPartner_BoardVehicle
 	b _0808A866
 _0808A85E:
 	movs r1, #0
 	ldrsh r0, [r2, r1]
-	bl sub_08088CD8
+	bl WorldMapKong_PlaceAtNode
 _0808A866:
 	add sp, #0x10
 	pop {r3, r4, r5}
@@ -21490,7 +21526,7 @@ _0808A866:
 WorldMap_Update:
 	push {r4, r5, lr}
 	movs r3, #0
-	ldr r4, _0808A8A0 @ =0x030012FC
+	ldr r4, _0808A8A0 @ =gWorldMap
 	ldr r1, [r4]
 	ldr r0, [r1, #4]
 	ldr r2, [r1]
@@ -21510,7 +21546,7 @@ _0808A88C:
 	b _0808A934
 	.incbin "baserom_e3.gba", 0x8A89E, 0x2
 _0808A8A0:
-	.word 0x030012FC
+	.word gWorldMap
 _0808A8A4:
 	cmp r3, #0
 	beq _0808A8BE
@@ -21552,7 +21588,7 @@ _0808A8E6:
 	ands r0, r1
 	cmp r0, #0
 	beq _0808A934
-	bl sub_0808B9B8
+	bl WorldMap_SavePositions
 	ldr r0, [r4]
 	movs r1, #2
 	str r1, [r0]
@@ -21583,15 +21619,15 @@ _0808A918:
 	bl GameMode_GoToRoom
 	b _0808A990
 _0808A934:
-	bl sub_0808B280
+	bl WorldMap_UpdateNodeStates
 	bl sub_0808B63C
-	ldr r5, _0808A998 @ =0x030012FC
+	ldr r5, _0808A998 @ =gWorldMap
 	ldr r0, [r5]
 	ldr r1, [r0, #8]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
 	bl Camera_SetTarget
-	bl sub_0808B890
+	bl WorldMap_UpdateNamePanel
 	ldr r0, _0808A99C @ =gGameState
 	ldr r0, [r0]
 	cmp r0, #1
@@ -21627,7 +21663,7 @@ _0808A990:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8A996, 0x2
 _0808A998:
-	.word 0x030012FC
+	.word gWorldMap
 _0808A99C:
 	.word gGameState
 _0808A9A0:
@@ -21637,7 +21673,7 @@ _0808A9A0:
 WorldMap_UpdateEvent:
 	push {r4, lr}
 	movs r3, #0
-	ldr r4, _0808A9CC @ =0x030012FC
+	ldr r4, _0808A9CC @ =gWorldMap
 	ldr r1, [r4]
 	ldr r0, [r1, #4]
 	ldr r2, [r1]
@@ -21657,7 +21693,7 @@ _0808A9B8:
 	b _0808AA44
 	.incbin "baserom_e3.gba", 0x8A9CA, 0x2
 _0808A9CC:
-	.word 0x030012FC
+	.word gWorldMap
 _0808A9D0:
 	cmp r3, #0
 	beq _0808A9EA
@@ -21716,7 +21752,7 @@ _0808AA28:
 	bl GameMode_GoToRoom
 	b _0808AA4C
 _0808AA44:
-	bl sub_0808B280
+	bl WorldMap_UpdateNodeStates
 	bl sub_0808B63C
 _0808AA4C:
 	pop {r4}
@@ -21724,8 +21760,8 @@ _0808AA4C:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8AA52, 0x2
 
-	thumb_func_start sub_0808AA54
-sub_0808AA54:
+	thumb_func_start WorldMap_GetAreaMainMapNode
+WorldMap_GetAreaMainMapNode:
 	push {lr}
 	cmp r0, #9
 	bhi _0808AAB4
@@ -21784,7 +21820,7 @@ _0808AAB8:
 WorldMap_FindNodeState:
 	push {r4, lr}
 	adds r3, r0, #0
-	ldr r0, _0808AAD0 @ =0x030012FC
+	ldr r0, _0808AAD0 @ =gWorldMap
 	ldr r0, [r0]
 	adds r1, r0, #0
 	adds r1, #0xac
@@ -21793,7 +21829,7 @@ WorldMap_FindNodeState:
 	ldr r2, [r0]
 	b _0808AAD6
 _0808AAD0:
-	.word 0x030012FC
+	.word gWorldMap
 _0808AAD4:
 	adds r2, #0x1c
 _0808AAD6:
@@ -21814,7 +21850,7 @@ _0808AAE4:
 WorldMap_FindNodeStateByEntry:
 	push {lr}
 	adds r3, r0, #0
-	ldr r0, _0808AB00 @ =0x030012FC
+	ldr r0, _0808AB00 @ =gWorldMap
 	ldr r0, [r0]
 	adds r1, r0, #0
 	adds r1, #0xac
@@ -21823,7 +21859,7 @@ WorldMap_FindNodeStateByEntry:
 	ldr r2, [r0]
 	b _0808AB06
 _0808AB00:
-	.word 0x030012FC
+	.word gWorldMap
 _0808AB04:
 	adds r2, #0x1c
 _0808AB06:
@@ -21838,8 +21874,8 @@ _0808AB10:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8AB16, 0x2
 
-	thumb_func_start sub_0808AB18
-sub_0808AB18:
+	thumb_func_start WorldMap_IsNodeShown
+WorldMap_IsNodeShown:
 	push {lr}
 	cmp r0, #0
 	bne _0808AB22
@@ -21946,8 +21982,8 @@ _0808ABD8:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8ABDE, 0x2
 
-	thumb_func_start sub_0808ABE0
-sub_0808ABE0:
+	thumb_func_start WorldMap_OpenPath
+WorldMap_OpenPath:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -22024,8 +22060,8 @@ _0808AC76:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808AC7C
-sub_0808AC7C:
+	thumb_func_start WorldMap_OpenAllPaths
+WorldMap_OpenAllPaths:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -22045,38 +22081,38 @@ sub_0808AC7C:
 	beq _0808ACB6
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808ACB6:
 	cmp r6, #0
 	beq _0808ACCA
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808ACCA:
 	cmp r7, #0
 	beq _0808ACDE
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808ACDE:
 	mov r0, r8
 	cmp r0, #0
 	beq _0808ACF4
 	adds r0, r4, #0
 	mov r1, r8
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 	mov r0, r8
 	adds r1, r4, #0
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808ACF4:
 	pop {r3}
 	mov r8, r3
@@ -22085,8 +22121,8 @@ _0808ACF4:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8ACFE, 0x2
 
-	thumb_func_start sub_0808AD00
-sub_0808AD00:
+	thumb_func_start WorldMap_RevealPath
+WorldMap_RevealPath:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -22177,8 +22213,8 @@ _0808ADAE:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808ADB8
-sub_0808ADB8:
+	thumb_func_start WorldMap_RevealAllPaths
+WorldMap_RevealAllPaths:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -22198,26 +22234,26 @@ sub_0808ADB8:
 	beq _0808ADEA
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0808AD00
+	bl WorldMap_RevealPath
 _0808ADEA:
 	cmp r6, #0
 	beq _0808ADF6
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0808AD00
+	bl WorldMap_RevealPath
 _0808ADF6:
 	cmp r7, #0
 	beq _0808AE02
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl sub_0808AD00
+	bl WorldMap_RevealPath
 _0808AE02:
 	mov r0, r8
 	cmp r0, #0
 	beq _0808AE10
 	adds r0, r4, #0
 	mov r1, r8
-	bl sub_0808AD00
+	bl WorldMap_RevealPath
 _0808AE10:
 	pop {r3}
 	mov r8, r3
@@ -22226,11 +22262,11 @@ _0808AE10:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8AE1A, 0x2
 
-	thumb_func_start sub_0808AE1C
-sub_0808AE1C:
+	thumb_func_start WorldMap_RevealUnlockedNodes
+WorldMap_RevealUnlockedNodes:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl sub_080851A0
+	bl WorldMapNode_GetUnlockList
 	adds r4, r0, #0
 	movs r6, #3
 _0808AE28:
@@ -22254,7 +22290,7 @@ _0808AE28:
 _0808AE4E:
 	ldr r1, [r4]
 	adds r0, r5, #0
-	bl sub_0808AD00
+	bl WorldMap_RevealPath
 _0808AE56:
 	adds r4, #4
 	subs r6, #1
@@ -22264,11 +22300,11 @@ _0808AE56:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808AE64
-sub_0808AE64:
+	thumb_func_start WorldMap_OpenUnlockedNodes
+WorldMap_OpenUnlockedNodes:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl sub_080851A0
+	bl WorldMapNode_GetUnlockList
 	adds r4, r0, #0
 	movs r6, #3
 _0808AE70:
@@ -22290,7 +22326,7 @@ _0808AE70:
 _0808AE92:
 	ldr r1, [r4]
 	adds r0, r5, #0
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808AE9A:
 	adds r4, #4
 	subs r6, #1
@@ -22300,11 +22336,11 @@ _0808AE9A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808AEA8
-sub_0808AEA8:
+	thumb_func_start WorldMap_ApplyProgress
+WorldMap_ApplyProgress:
 	push {r4, r5, r6, lr}
 	movs r0, #0
-	bl sub_08085264
+	bl WorldMapNode_GetByIndex
 	adds r4, r0, #0
 	movs r6, #0
 	b _0808B060
@@ -22389,7 +22425,7 @@ _0808AFA8:
 	cmp r0, #0
 	beq _0808AFC0
 	adds r0, r5, #0
-	bl sub_0808C028
+	bl WorldMap_GetAreaOfRoom
 	bl WorldMap_IsAreaBossDone
 	cmp r0, #0
 	bne _0808AFD8
@@ -22399,17 +22435,17 @@ _0808AFC0:
 	cmp r0, #0
 	beq _0808B056
 	adds r0, r5, #0
-	bl sub_0808C028
+	bl WorldMap_GetAreaOfRoom
 	bl WorldMap_IsAreaBossDone
 	cmp r0, #0
 	beq _0808B056
 _0808AFD8:
 	adds r0, r4, #0
-	bl sub_080851A0
+	bl WorldMapNode_GetUnlockList
 	cmp r0, #0
 	bne _0808B048
 	adds r0, r4, #0
-	bl sub_0808AC7C
+	bl WorldMap_OpenAllPaths
 	b _0808B056
 _0808AFEA:
 	adds r0, r4, #0
@@ -22447,20 +22483,20 @@ _0808AFEA:
 	beq _0808B056
 _0808B03E:
 	adds r0, r4, #0
-	bl sub_080851A0
+	bl WorldMapNode_GetUnlockList
 	cmp r0, #0
 	beq _0808B050
 _0808B048:
 	adds r0, r4, #0
-	bl sub_0808AE64
+	bl WorldMap_OpenUnlockedNodes
 	b _0808B056
 _0808B050:
 	adds r0, r4, #0
-	bl sub_0808AC7C
+	bl WorldMap_OpenAllPaths
 _0808B056:
 	adds r6, #1
 	adds r0, r6, #0
-	bl sub_08085264
+	bl WorldMapNode_GetByIndex
 	adds r4, r0, #0
 _0808B060:
 	movs r0, #1
@@ -22488,7 +22524,7 @@ _0808B084:
 	bl GetGameFlag
 	cmp r0, #0
 	bne _0808B098
-	bl sub_0808BCB0
+	bl WorldMap_EnableCoverWalls
 _0808B098:
 	ldr r0, _0808B1CC @ =gGameState
 	adds r0, #0xe4
@@ -22501,16 +22537,16 @@ _0808B098:
 	beq _0808B0CC
 	movs r0, #0x1c
 	movs r1, #0x23
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 	movs r0, #0x23
 	movs r1, #0x1c
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 	movs r0, #0x1c
 	movs r1, #6
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 	movs r0, #6
 	movs r1, #0x1c
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808B0CC:
 	ldr r0, _0808B1CC @ =gGameState
 	adds r0, #0xe4
@@ -22537,7 +22573,7 @@ _0808B0EA:
 	beq _0808B106
 	movs r0, #0x1c
 	movs r1, #1
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808B106:
 	movs r0, #0x33
 	bl Room_IsLevelCleared
@@ -22549,7 +22585,7 @@ _0808B106:
 	beq _0808B122
 	movs r0, #1
 	movs r1, #2
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808B122:
 	movs r0, #0x34
 	bl Room_IsLevelCleared
@@ -22561,7 +22597,7 @@ _0808B122:
 	beq _0808B13E
 	movs r0, #2
 	movs r1, #3
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808B13E:
 	movs r0, #0x35
 	bl Room_IsLevelCleared
@@ -22573,7 +22609,7 @@ _0808B13E:
 	beq _0808B15A
 	movs r0, #3
 	movs r1, #4
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808B15A:
 	movs r0, #0x36
 	bl Room_IsLevelCleared
@@ -22585,7 +22621,7 @@ _0808B15A:
 	beq _0808B176
 	movs r0, #4
 	movs r1, #5
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 _0808B176:
 	movs r0, #0x55
 	bl GetGameFlag
@@ -22606,7 +22642,7 @@ _0808B176:
 _0808B19E:
 	movs r0, #0xb
 	movs r1, #0x1c
-	bl sub_0808ABE0
+	bl WorldMap_OpenPath
 	ldr r0, _0808B1D0 @ =0x000001A7
 	bl BgPalette_Load
 	ldr r0, _0808B1D4 @ =0x0000014D
@@ -22632,8 +22668,8 @@ _0808B1D4:
 _0808B1D8:
 	.word 0x0000011D
 
-	thumb_func_start sub_0808B1DC
-sub_0808B1DC:
+	thumb_func_start WorldMapNodeState_IsOnScreen
+WorldMapNodeState_IsOnScreen:
 	push {lr}
 	ldr r3, [r0, #0x18]
 	movs r1, #2
@@ -22669,7 +22705,7 @@ WorldMap_BuildNodes:
 	movs r0, #0
 	bl MapData_GetCount
 	adds r1, r0, #0
-	ldr r4, _0808B278 @ =0x030012FC
+	ldr r4, _0808B278 @ =gWorldMap
 	ldr r0, [r4]
 	adds r0, #0xac
 	str r1, [r0]
@@ -22702,7 +22738,7 @@ _0808B24C:
 	bl MapData_GetNext
 	adds r1, r0, #0
 	adds r6, #1
-	ldr r0, _0808B278 @ =0x030012FC
+	ldr r0, _0808B278 @ =gWorldMap
 	ldr r0, [r0]
 	adds r0, #0xac
 	ldr r0, [r0]
@@ -22715,16 +22751,16 @@ _0808B26C:
 	pop {r0}
 	bx r0
 _0808B278:
-	.word 0x030012FC
+	.word gWorldMap
 _0808B27C:
 	.word 0x00000137
 
-	thumb_func_start sub_0808B280
-sub_0808B280:
+	thumb_func_start WorldMap_UpdateNodeStates
+WorldMap_UpdateNodeStates:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
-	ldr r0, _0808B298 @ =0x030012FC
+	ldr r0, _0808B298 @ =gWorldMap
 	ldr r0, [r0]
 	adds r1, r0, #0
 	adds r1, #0xa8
@@ -22734,7 +22770,7 @@ sub_0808B280:
 	b _0808B624
 	.incbin "baserom_e3.gba", 0x8B296, 0x2
 _0808B298:
-	.word 0x030012FC
+	.word gWorldMap
 _0808B29C:
 	ldr r0, [r5]
 	cmp r0, #1
@@ -22816,37 +22852,37 @@ _0808B378:
 	ldr r0, [r5, #0x18]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_080851A0
+	bl WorldMapNode_GetUnlockList
 	cmp r0, #0
 	beq _0808B392
 	ldr r0, [r5, #0x18]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0808AE1C
+	bl WorldMap_RevealUnlockedNodes
 	b _0808B3C8
 _0808B392:
 	ldr r0, [r5, #0x18]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_0808ADB8
+	bl WorldMap_RevealAllPaths
 	b _0808B3C8
 _0808B39E:
 	ldr r0, [r5, #0x18]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080851A0
+	bl WorldMapNode_GetUnlockList
 	cmp r0, #0
 	beq _0808B3B8
 	ldr r0, [r5, #0x18]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_0808AE1C
+	bl WorldMap_RevealUnlockedNodes
 	b _0808B3C8
 _0808B3B8:
 	ldr r0, [r5, #0x18]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0808ADB8
+	bl WorldMap_RevealAllPaths
 	b _0808B3C8
 _0808B3C4:
 	subs r0, #1
@@ -22856,7 +22892,7 @@ _0808B3C8:
 	b _0808B614
 _0808B3CC:
 	adds r0, r5, #0
-	bl sub_0808B1DC
+	bl WorldMapNodeState_IsOnScreen
 	cmp r0, #0
 	bne _0808B3D8
 	b _0808B614
@@ -22962,9 +22998,9 @@ _0808B4F8:
 	cmp r0, #0
 	beq _0808B510
 	adds r0, r4, #0
-	bl sub_0808C028
+	bl WorldMap_GetAreaOfRoom
 	adds r7, r0, #0
-	bl sub_080853B8
+	bl WorldMap_AreaAllCleared
 _0808B50E:
 	adds r6, r0, #0
 _0808B510:
@@ -23001,7 +23037,7 @@ _0808B54C:
 	cmp r0, #0
 	beq _0808B55E
 	adds r0, r7, #0
-	bl sub_0808536C
+	bl WorldMap_AreaAllBonusCoins
 _0808B55C:
 	adds r6, r0, #0
 _0808B55E:
@@ -23053,8 +23089,8 @@ _0808B5B6:
 	cmp r0, #0
 	beq _0808B5CC
 	adds r0, r4, #0
-	bl sub_0808C028
-	bl sub_08085320
+	bl WorldMap_GetAreaOfRoom
+	bl WorldMap_AreaAllDkCoins
 _0808B5CA:
 	adds r6, r0, #0
 _0808B5CC:
@@ -23100,7 +23136,7 @@ _0808B61A:
 	adds r5, #0x1c
 	movs r0, #1
 	add r8, r0
-	ldr r0, _0808B638 @ =0x030012FC
+	ldr r0, _0808B638 @ =gWorldMap
 	ldr r0, [r0]
 _0808B624:
 	adds r0, #0xac
@@ -23115,12 +23151,12 @@ _0808B62E:
 	pop {r0}
 	bx r0
 _0808B638:
-	.word 0x030012FC
+	.word gWorldMap
 
 	thumb_func_start sub_0808B63C
 sub_0808B63C:
 	push {r4, r5, lr}
-	ldr r0, _0808B64C @ =0x030012FC
+	ldr r0, _0808B64C @ =gWorldMap
 	ldr r0, [r0]
 	adds r1, r0, #0
 	adds r1, #0xa8
@@ -23128,7 +23164,7 @@ sub_0808B63C:
 	movs r5, #0
 	b _0808B7FA
 _0808B64C:
-	.word 0x030012FC
+	.word gWorldMap
 _0808B650:
 	ldr r0, [r4, #0x18]
 	movs r1, #6
@@ -23196,7 +23232,7 @@ _0808B728:
 	ldr r1, [r4, #0xc]
 	cmp r1, #0
 	beq _0808B75A
-	ldr r0, _0808B7BC @ =0x03000428
+	ldr r0, _0808B7BC @ =gSpriteDefaultOrder
 	ldr r2, [r0]
 	adds r0, r1, #0
 	movs r1, #0xfb
@@ -23222,7 +23258,7 @@ _0808B75A:
 	movs r1, #0x30
 	bl Sprite_AdvanceFrameLooped
 	ldr r0, [r4, #0x10]
-	ldr r1, _0808B7BC @ =0x03000428
+	ldr r1, _0808B7BC @ =gSpriteDefaultOrder
 	ldr r2, [r1]
 	movs r1, #0xfb
 	bl Sprite_SetOrder
@@ -23243,7 +23279,7 @@ _0808B788:
 	movs r1, #0x30
 	bl Sprite_AdvanceFrameLooped
 	ldr r0, [r4, #0x14]
-	ldr r1, _0808B7BC @ =0x03000428
+	ldr r1, _0808B7BC @ =gSpriteDefaultOrder
 	ldr r2, [r1]
 	movs r1, #0xfa
 	bl Sprite_SetOrder
@@ -23261,7 +23297,7 @@ _0808B788:
 	b _0808B7F2
 	.incbin "baserom_e3.gba", 0x8B7BA, 0x2
 _0808B7BC:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 _0808B7C0:
 	ldr r0, _0808B80C @ =gGameState
 	adds r0, #0xe4
@@ -23272,7 +23308,7 @@ _0808B7CA:
 	ldr r1, [r4, #0xc]
 	cmp r1, #0
 	beq _0808B7F2
-	ldr r0, _0808B810 @ =0x03000428
+	ldr r0, _0808B810 @ =gSpriteDefaultOrder
 	ldr r2, [r0]
 	adds r0, r1, #0
 	movs r1, #0xfc
@@ -23290,7 +23326,7 @@ _0808B7CA:
 _0808B7F2:
 	adds r4, #0x1c
 	adds r5, #1
-	ldr r0, _0808B814 @ =0x030012FC
+	ldr r0, _0808B814 @ =gWorldMap
 	ldr r0, [r0]
 _0808B7FA:
 	adds r0, #0xac
@@ -23306,13 +23342,13 @@ _0808B804:
 _0808B80C:
 	.word gGameState
 _0808B810:
-	.word 0x03000428
+	.word gSpriteDefaultOrder
 _0808B814:
-	.word 0x030012FC
+	.word gWorldMap
 
-	thumb_func_start sub_0808B818
-sub_0808B818:
-	ldr r0, _0808B82C @ =0x030012FC
+	thumb_func_start WorldMap_ResetNamePanel
+WorldMap_ResetNamePanel:
+	ldr r0, _0808B82C @ =gWorldMap
 	ldr r1, [r0]
 	movs r0, #0
 	str r0, [r1, #0x28]
@@ -23323,12 +23359,12 @@ sub_0808B818:
 	bx lr
 	.incbin "baserom_e3.gba", 0x8B82A, 0x2
 _0808B82C:
-	.word 0x030012FC
+	.word gWorldMap
 
 	thumb_func_start WorldMap_OpenNamePanel
 WorldMap_OpenNamePanel:
 	push {r4, lr}
-	ldr r4, _0808B85C @ =0x030012FC
+	ldr r4, _0808B85C @ =gWorldMap
 	ldr r0, [r4]
 	ldr r0, [r0, #0x10]
 	cmp r0, #1
@@ -23351,12 +23387,12 @@ _0808B854:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8B85A, 0x2
 _0808B85C:
-	.word 0x030012FC
+	.word gWorldMap
 
 	thumb_func_start WorldMap_CloseNamePanel
 WorldMap_CloseNamePanel:
 	push {r4, lr}
-	ldr r4, _0808B88C @ =0x030012FC
+	ldr r4, _0808B88C @ =gWorldMap
 	ldr r0, [r4]
 	ldr r0, [r0, #0x10]
 	cmp r0, #3
@@ -23379,13 +23415,13 @@ _0808B884:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8B88A, 0x2
 _0808B88C:
-	.word 0x030012FC
+	.word gWorldMap
 
-	thumb_func_start sub_0808B890
-sub_0808B890:
+	thumb_func_start WorldMap_UpdateNamePanel
+WorldMap_UpdateNamePanel:
 	push {r4, r5, lr}
 	movs r3, #0
-	ldr r4, _0808B8B8 @ =0x030012FC
+	ldr r4, _0808B8B8 @ =gWorldMap
 	ldr r1, [r4]
 	ldr r2, [r1, #0x10]
 	ldr r0, [r1, #0x14]
@@ -23405,7 +23441,7 @@ _0808B8A4:
 	b _0808B93E
 	.incbin "baserom_e3.gba", 0x8B8B6, 0x2
 _0808B8B8:
-	.word 0x030012FC
+	.word gWorldMap
 _0808B8BC:
 	cmp r0, #3
 	beq _0808B8C6
@@ -23422,7 +23458,7 @@ _0808B8C6:
 	adds r1, #0xe8
 	movs r2, #0
 	ldrsh r1, [r1, r2]
-	bl sub_0808BA6C
+	bl WorldMap_CreateNameText
 	b _0808B93E
 	.incbin "baserom_e3.gba", 0x8B8DE, 0x2
 _0808B8E0:
@@ -23477,7 +23513,7 @@ _0808B93A:
 	movs r0, #0
 	str r0, [r1, #0x28]
 _0808B93E:
-	ldr r4, _0808B9B4 @ =0x030012FC
+	ldr r4, _0808B9B4 @ =gWorldMap
 	ldr r0, [r4]
 	ldr r0, [r0, #0x28]
 	cmp r0, #0
@@ -23492,7 +23528,7 @@ _0808B93E:
 	movs r3, #0
 	bl Sprite_SetPosition
 _0808B95E:
-	ldr r5, _0808B9B4 @ =0x030012FC
+	ldr r5, _0808B9B4 @ =gWorldMap
 	ldr r3, [r5]
 	ldr r4, [r3, #0x18]
 	cmp r4, #0
@@ -23535,15 +23571,15 @@ _0808B9AE:
 	pop {r0}
 	bx r0
 _0808B9B4:
-	.word 0x030012FC
+	.word gWorldMap
 
-	thumb_func_start sub_0808B9B8
-sub_0808B9B8:
+	thumb_func_start WorldMap_SavePositions
+WorldMap_SavePositions:
 	push {r4, r5, lr}
-	bl sub_08088A88
+	bl WorldMapKong_IsInVehicle
 	cmp r0, #0
 	beq _0808B9FC
-	bl sub_08089B8C
+	bl MapVehicle_IsDriving
 	ldr r4, _0808B9F4 @ =gGameState
 	adds r2, r4, #0
 	adds r2, #0xd4
@@ -23553,7 +23589,7 @@ sub_0808B9B8:
 	adds r1, #0xd8
 	ldr r0, [r0, #4]
 	str r0, [r1]
-	bl sub_08089BD0
+	bl MapVehicle_GetDirection
 	adds r1, r4, #0
 	adds r1, #0xdc
 	str r0, [r1]
@@ -23626,10 +23662,10 @@ _0808BA64:
 _0808BA68:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0808BA6C
-sub_0808BA6C:
+	thumb_func_start WorldMap_CreateNameText
+WorldMap_CreateNameText:
 	push {r4, lr}
-	ldr r4, _0808BAC4 @ =0x030012FC
+	ldr r4, _0808BAC4 @ =gWorldMap
 	ldr r0, [r4]
 	ldr r0, [r0, #8]
 	adds r0, #0xa0
@@ -23671,14 +23707,14 @@ _0808BABC:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8BAC2, 0x2
 _0808BAC4:
-	.word 0x030012FC
+	.word gWorldMap
 _0808BAC8:
 	.word gLevelTable
 _0808BACC:
 	.word 0x030010BC
 
-	thumb_func_start sub_0808BAD0
-sub_0808BAD0:
+	thumb_func_start WorldMap_GetLevelResultKind
+WorldMap_GetLevelResultKind:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -23823,7 +23859,26 @@ _0808BBFC:
 _0808BBFE:
 	pop {r1}
 	bx r1
-	.incbin "baserom_e3.gba", 0x8BC02, 0x3A
+	.incbin "baserom_e3.gba", 0x8BC02, 0x2
+
+	thumb_func_start WorldMap_IsStateZero
+WorldMap_IsStateZero:
+	push {lr}
+	movs r1, #0
+	ldr r0, _0808BC1C @ =gWorldMap
+	ldr r0, [r0]
+	ldr r0, [r0]
+	cmp r0, #0
+	bne _0808BC14
+	movs r1, #1
+_0808BC14:
+	adds r0, r1, #0
+	pop {r1}
+	bx r1
+	.incbin "baserom_e3.gba", 0x8BC1A, 0x2
+_0808BC1C:
+	.word gWorldMap
+	.incbin "baserom_e3.gba", 0x8BC20, 0x1C
 
 	thumb_func_start WorldMapEvent_Set
 WorldMapEvent_Set:
@@ -23865,10 +23920,10 @@ _0808BC70:
 	thumb_func_start sub_0808BC74
 sub_0808BC74:
 	push {r4, r5, r6, lr}
-	ldr r0, _0808BCA8 @ =0x03000E8C
+	ldr r0, _0808BCA8 @ =gMapSurfaces
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r1, _0808BCAC @ =0x03000E98
+	ldr r1, _0808BCAC @ =gMapSurfaceCount
 	ldr r0, [r1]
 	cmp r5, r0
 	bge _0808BC9C
@@ -23878,7 +23933,7 @@ _0808BC86:
 	cmp r0, #0x1a
 	bne _0808BC92
 	adds r0, r4, #0
-	bl sub_08004910
+	bl MapSurface_Enable
 _0808BC92:
 	adds r4, #0x38
 	adds r5, #1
@@ -23887,22 +23942,22 @@ _0808BC92:
 	blt _0808BC86
 _0808BC9C:
 	movs r0, #0x2e
-	bl sub_0808AC7C
+	bl WorldMap_OpenAllPaths
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 _0808BCA8:
-	.word 0x03000E8C
+	.word gMapSurfaces
 _0808BCAC:
-	.word 0x03000E98
+	.word gMapSurfaceCount
 
-	thumb_func_start sub_0808BCB0
-sub_0808BCB0:
+	thumb_func_start WorldMap_EnableCoverWalls
+WorldMap_EnableCoverWalls:
 	push {r4, r5, r6, lr}
-	ldr r0, _0808BCE0 @ =0x03000E8C
+	ldr r0, _0808BCE0 @ =gMapSurfaces
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r1, _0808BCE4 @ =0x03000E98
+	ldr r1, _0808BCE4 @ =gMapSurfaceCount
 	ldr r0, [r1]
 	cmp r5, r0
 	bge _0808BCD8
@@ -23912,7 +23967,7 @@ _0808BCC2:
 	cmp r0, #0x1b
 	bne _0808BCCE
 	adds r0, r4, #0
-	bl sub_08004910
+	bl MapSurface_Enable
 _0808BCCE:
 	adds r4, #0x38
 	adds r5, #1
@@ -23925,12 +23980,12 @@ _0808BCD8:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8BCDE, 0x2
 _0808BCE0:
-	.word 0x03000E8C
+	.word gMapSurfaces
 _0808BCE4:
-	.word 0x03000E98
+	.word gMapSurfaceCount
 
-	thumb_func_start sub_0808BCE8
-sub_0808BCE8:
+	thumb_func_start WorldMap_IsAreaEntryNode
+WorldMap_IsAreaEntryNode:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl MapData_CountLinks
@@ -24004,12 +24059,12 @@ _0808BDB2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808BDB8
-sub_0808BDB8:
+	thumb_func_start WorldMap_FindNodeNear
+WorldMap_FindNodeNear:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
-	ldr r0, _0808BDCC @ =0x030012FC
+	ldr r0, _0808BDCC @ =gWorldMap
 	ldr r0, [r0]
 	adds r1, r0, #0
 	adds r1, #0xa8
@@ -24017,7 +24072,7 @@ sub_0808BDB8:
 	movs r5, #0
 	b _0808BE04
 _0808BDCC:
-	.word 0x030012FC
+	.word gWorldMap
 _0808BDD0:
 	ldr r1, [r4, #0x18]
 	movs r2, #6
@@ -24043,7 +24098,7 @@ _0808BDF8:
 _0808BDFC:
 	adds r4, #0x1c
 	adds r5, #1
-	ldr r0, _0808BE14 @ =0x030012FC
+	ldr r0, _0808BE14 @ =gWorldMap
 	ldr r0, [r0]
 _0808BE04:
 	adds r0, #0xac
@@ -24056,16 +24111,16 @@ _0808BE0E:
 	pop {r1}
 	bx r1
 _0808BE14:
-	.word 0x030012FC
+	.word gWorldMap
 
-	thumb_func_start sub_0808BE18
-sub_0808BE18:
+	thumb_func_start WorldMap_FindEntryNodeNear
+WorldMap_FindEntryNodeNear:
 	push {r4, lr}
-	bl sub_0808BDB8
+	bl WorldMap_FindNodeNear
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _0808BE30
-	bl sub_0808BCE8
+	bl WorldMap_IsAreaEntryNode
 	cmp r0, #0
 	beq _0808BE30
 	adds r0, r4, #0
@@ -24077,8 +24132,8 @@ _0808BE32:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808BE38
-sub_0808BE38:
+	thumb_func_start WorldMap_IsRoamExitNode
+WorldMap_IsRoamExitNode:
 	push {lr}
 	ldrh r0, [r0, #6]
 	subs r0, #0xb
@@ -24139,10 +24194,10 @@ _0808BEEA:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8BEEE, 0x2
 
-	thumb_func_start sub_0808BEF0
-sub_0808BEF0:
+	thumb_func_start WorldMap_IsZoneNodeShown
+WorldMap_IsZoneNodeShown:
 	push {lr}
-	bl sub_08088B98
+	bl WorldMap_ZoneIndexToNode
 	bl WorldMap_FindNodeState
 	movs r1, #0
 	ldr r0, [r0]
@@ -24162,7 +24217,7 @@ WorldMap_EnterRoom:
 	bl IrisWipe_IsActive
 	cmp r0, #0
 	bne _0808BF26
-	ldr r0, _0808BF2C @ =0x030012FC
+	ldr r0, _0808BF2C @ =gWorldMap
 	ldr r1, [r0]
 	adds r0, r1, #0
 	adds r0, #0x90
@@ -24174,7 +24229,7 @@ _0808BF26:
 	pop {r0}
 	bx r0
 _0808BF2C:
-	.word 0x030012FC
+	.word gWorldMap
 
 	thumb_func_start Room_IsWorldMap
 Room_IsWorldMap:
@@ -24250,8 +24305,8 @@ _0808C022:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8C026, 0x2
 
-	thumb_func_start sub_0808C028
-sub_0808C028:
+	thumb_func_start WorldMap_GetAreaOfRoom
+WorldMap_GetAreaOfRoom:
 	push {lr}
 	adds r2, r0, #0
 	b _0808C0A0
@@ -24327,8 +24382,8 @@ _0808C0AC:
 _0808C0B0:
 	.word gLevelTable
 
-	thumb_func_start sub_0808C0B4
-sub_0808C0B4:
+	thumb_func_start Room_GetParentMapIndex
+Room_GetParentMapIndex:
 	push {lr}
 	ldr r1, _0808C0D4 @ =gLevelTable
 	movs r2, #0x9c
@@ -24630,13 +24685,13 @@ FunkyRaiderBoat_Update:
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	adds r0, r5, #0
-	bl sub_0808D268
+	bl FunkyEnemyBoat_UpdateDamage
 	ldr r0, [r4, #0x1c]
 	movs r1, #0xee
 	lsls r1, r1, #1
 	adds r4, r4, r1
 	adds r1, r4, #0
-	bl sub_0808CCD4
+	bl FunkyEnemyBoat_SyncWake
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -24734,11 +24789,11 @@ _0808C3B4:
 	ldr r0, [r0, #4]
 	str r0, [sp, #4]
 	adds r0, r5, #0
-	bl sub_08090F2C
+	bl Craft_BumpApart
 	ldr r1, [r4, #0xc]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08091468
+	bl Craft_SpawnImpactFlash
 	ldr r1, [r4, #0x10]
 	movs r0, #0x1e
 	str r0, [r1, #0x14]
@@ -24763,7 +24818,7 @@ _0808C3F6:
 	ldr r1, [r4, #0xc]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08091468
+	bl Craft_SpawnImpactFlash
 	b _0808C426
 _0808C414:
 	ldr r1, [r4, #0xc]
@@ -25293,13 +25348,13 @@ FunkyThiefBoat_Update:
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	adds r0, r5, #0
-	bl sub_0808D268
+	bl FunkyEnemyBoat_UpdateDamage
 	ldr r0, [r4, #0x1c]
 	movs r1, #0xee
 	lsls r1, r1, #1
 	adds r4, r4, r1
 	adds r1, r4, #0
-	bl sub_0808CCD4
+	bl FunkyEnemyBoat_SyncWake
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -25355,11 +25410,11 @@ _0808C88E:
 	ldr r0, [r0, #4]
 	str r0, [sp, #4]
 	adds r0, r6, #0
-	bl sub_08090F2C
+	bl Craft_BumpApart
 	ldr r1, [r5, #0xc]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08091468
+	bl Craft_SpawnImpactFlash
 	ldr r1, [r5, #0x10]
 	movs r0, #0x1e
 	str r0, [r1, #0x14]
@@ -25850,7 +25905,7 @@ FunkyEnemyBoat_Update:
 	lsls r1, r1, #1
 	adds r4, r4, r1
 	adds r1, r4, #0
-	bl sub_0808CCD4
+	bl FunkyEnemyBoat_SyncWake
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -25877,8 +25932,8 @@ FunkyEnemyBoat_Destroy:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8CCD2, 0x2
 
-	thumb_func_start sub_0808CCD4
-sub_0808CCD4:
+	thumb_func_start FunkyEnemyBoat_SyncWake
+FunkyEnemyBoat_SyncWake:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	ldrb r1, [r0, #4]
@@ -25937,11 +25992,11 @@ _0808CD22:
 	ldr r0, [r0, #4]
 	str r0, [sp, #4]
 	adds r0, r5, #0
-	bl sub_08090F2C
+	bl Craft_BumpApart
 	ldr r1, [r4, #0xc]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08091468
+	bl Craft_SpawnImpactFlash
 	ldr r1, [r4, #0x10]
 	movs r0, #0x1e
 	str r0, [r1, #0x14]
@@ -25966,7 +26021,7 @@ _0808CD64:
 	ldr r1, [r4, #0xc]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08091468
+	bl Craft_SpawnImpactFlash
 _0808CD80:
 	ldr r4, [r4, #0x18]
 	cmp r4, #0
@@ -26028,7 +26083,7 @@ FunkyEnemyBoat_StateFollowPath:
 	adds r1, r5, r2
 	ldr r2, [r5]
 	ldr r3, [r5, #4]
-	bl sub_080911AC
+	bl Craft_AiFollowCheckpoints
 	movs r0, #0x84
 	lsls r0, r0, #1
 	adds r4, r5, r0
@@ -26040,7 +26095,7 @@ FunkyEnemyBoat_StateFollowPath:
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	adds r0, r4, #0
-	bl sub_0808D268
+	bl FunkyEnemyBoat_UpdateDamage
 	movs r1, #0xc6
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -26184,7 +26239,7 @@ FunkyEnemyBoat_Drive:
 	adds r1, r7, #0
 	adds r1, #0x23
 	ldrb r1, [r1]
-	bl sub_08091008
+	bl Craft_BounceOffWall
 	adds r0, r6, #0
 	movs r1, #0x10
 	bl FunkyEnemyBoat_Damage
@@ -26193,26 +26248,26 @@ _0808CF22:
 	adds r4, #8
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl sub_08090A24
+	bl Craft_HandleInput
 	adds r0, r4, #0
-	bl sub_08090D14
+	bl Craft_UpdateHeading
 	adds r0, r4, #0
-	bl sub_08090C50
+	bl Craft_ApplyDrag
 	adds r0, r4, #0
-	bl sub_08090B84
+	bl Craft_TurnVelocity
 	ldr r1, [r5, #0x1c]
 	adds r0, r4, #0
-	bl sub_08090DC8
+	bl Craft_LimitSpeed
 	ldr r1, [r5, #0x1c]
 	adds r0, r6, #0
 	bl FunkyEnemyBoat_UpdateAnim
 	adds r0, r4, #0
-	bl sub_08091400
+	bl Craft_TickWakeTimer
 	cmp r0, #0
 	beq _0808CF62
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_0808CFB8
+	bl FunkyEnemyBoat_SpawnWake
 _0808CF62:
 	adds r2, r5, #4
 	adds r3, r5, #0
@@ -26220,7 +26275,7 @@ _0808CF62:
 	str r7, [sp]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08090C7C
+	bl Craft_Move
 	adds r0, r6, #0
 	adds r0, #0x88
 	ldr r0, [r0]
@@ -26250,14 +26305,14 @@ _0808CF9C:
 	ldr r0, [r0, #0x30]
 	str r0, [sp, #4]
 	adds r0, r4, #0
-	bl sub_08091378
+	bl Craft_UpdateShadow
 	add sp, #8
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808CFB8
-sub_0808CFB8:
+	thumb_func_start FunkyEnemyBoat_SpawnWake
+FunkyEnemyBoat_SpawnWake:
 	push {r4, r5, r6, lr}
 	mov r6, sl
 	mov r5, sb
@@ -26611,8 +26666,8 @@ _0808D264:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808D268
-sub_0808D268:
+	thumb_func_start FunkyEnemyBoat_UpdateDamage
+FunkyEnemyBoat_UpdateDamage:
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r6, r2, #0
@@ -26638,7 +26693,7 @@ sub_0808D268:
 	bne _0808D2A0
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080914C4
+	bl FunkyGame_SpawnSmoke
 _0808D2A0:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -26862,7 +26917,7 @@ _0808D45E:
 	adds r3, r4, #0
 	adds r3, #8
 	adds r1, r4, #0
-	bl sub_08007998
+	bl Mover_MoveOnMap
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	bgt _0808D484
@@ -26927,7 +26982,7 @@ FunkyGame_Init:
 	push {r4, lr}
 	sub sp, #8
 	bl Level_AllocState
-	ldr r4, _0808D6E8 @ =0x03001300
+	ldr r4, _0808D6E8 @ =gFunkyGame
 	movs r0, #0xd8
 	lsls r0, r0, #1
 	movs r1, #8
@@ -27041,8 +27096,8 @@ _0808D5D6:
 	bl AnimBank_SetShared
 	movs r0, #0xb3
 	bl AnimBank_SetShared
-	bl sub_0808F414
-	ldr r4, _0808D6E8 @ =0x03001300
+	bl FunkyGame_InitChallenge
+	ldr r4, _0808D6E8 @ =gFunkyGame
 	ldr r1, [r4]
 	adds r1, #0x84
 	str r0, [r1]
@@ -27131,11 +27186,11 @@ _0808D5D6:
 	str r1, [sp]
 	movs r1, #0xc
 	movs r3, #2
-	bl sub_08080630
+	bl WaterWave_Init
 	ldr r1, _0808D6F4 @ =0x08083149
 	movs r0, #0
 	bl FlushHook_Set
-	bl sub_0808DB90
+	bl FunkyGame_InitBgTileAnims
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -27146,7 +27201,7 @@ _0808D5D6:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8D6E6, 0x2
 _0808D6E8:
-	.word 0x03001300
+	.word gFunkyGame
 _0808D6EC:
 	.word 0x0000013B
 _0808D6F0:
@@ -27154,9 +27209,9 @@ _0808D6F0:
 _0808D6F4:
 	.word RoomFx_HdmaVBlank+1
 
-	thumb_func_start sub_0808D6F8
-sub_0808D6F8:
-	ldr r0, _0808D708 @ =0x03001300
+	thumb_func_start FunkyGame_Quit
+FunkyGame_Quit:
+	ldr r0, _0808D708 @ =gFunkyGame
 	ldr r1, [r0]
 	movs r0, #2
 	str r0, [r1]
@@ -27165,13 +27220,13 @@ sub_0808D6F8:
 	bx lr
 	.incbin "baserom_e3.gba", 0x8D706, 0x2
 _0808D708:
-	.word 0x03001300
+	.word gFunkyGame
 
 	thumb_func_start sub_0808D70C
 sub_0808D70C:
 	push {r4, r5, lr}
 	movs r4, #0
-	ldr r1, _0808D738 @ =0x03001300
+	ldr r1, _0808D738 @ =gFunkyGame
 	ldr r2, [r1]
 	ldr r3, [r2]
 	ldr r0, [r2, #4]
@@ -27194,7 +27249,7 @@ _0808D72C:
 	mov pc, r0
 	.incbin "baserom_e3.gba", 0x8D736, 0x2
 _0808D738:
-	.word 0x03001300
+	.word gFunkyGame
 _0808D73C:
 	.word 0x0808D740
 	.word _0808D768
@@ -27210,13 +27265,13 @@ _0808D73C:
 _0808D768:
 	cmp r4, #0
 	beq _0808D778
-	bl sub_0808F518
-	ldr r0, _0808D798 @ =0x03001300
+	bl FunkyGame_LockInput
+	ldr r0, _0808D798 @ =gFunkyGame
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x14]
 _0808D778:
-	ldr r0, _0808D798 @ =0x03001300
+	ldr r0, _0808D798 @ =gFunkyGame
 	ldr r1, [r0]
 	ldrh r0, [r1, #0x14]
 	adds r0, #8
@@ -27234,7 +27289,7 @@ _0808D790:
 	str r0, [r1]
 	b _0808DB6E
 _0808D798:
-	.word 0x03001300
+	.word gFunkyGame
 _0808D79C:
 	cmp r4, #0
 	beq _0808D7A8
@@ -27246,11 +27301,11 @@ _0808D7A8:
 	ldr r0, [r5]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_0808F468
+	bl FunkyGame_TickChallenge
 	ldr r0, [r5]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_0808F6F0
+	bl FunkyGame_CheckFailed
 	cmp r0, #0
 	beq _0808D7CA
 	ldr r0, [r5]
@@ -27311,7 +27366,7 @@ _0808D81C:
 	movs r0, #0x1a
 	movs r1, #1
 	bl TextSprite_CreateFromId
-	ldr r1, _0808D88C @ =0x03001300
+	ldr r1, _0808D88C @ =gFunkyGame
 	ldr r2, [r1]
 	str r0, [r2, #0x78]
 	ldr r0, _0808D890 @ =0x030010BC
@@ -27328,7 +27383,7 @@ _0808D81C:
 	movs r0, #0x78
 	strh r0, [r1]
 _0808D848:
-	ldr r4, _0808D88C @ =0x03001300
+	ldr r4, _0808D88C @ =gFunkyGame
 	ldr r3, [r4]
 	ldr r0, [r3, #0x78]
 	adds r1, r3, #0
@@ -27362,7 +27417,7 @@ _0808D848:
 	str r0, [r4]
 	b _0808DB6E
 _0808D88C:
-	.word 0x03001300
+	.word gFunkyGame
 _0808D890:
 	.word 0x030010BC
 _0808D894:
@@ -27370,11 +27425,11 @@ _0808D894:
 _0808D898:
 	cmp r4, #0
 	beq _0808D8C8
-	bl sub_0808F604
+	bl FunkyGame_UnlockInput
 	movs r0, #0x1b
 	movs r1, #1
 	bl TextSprite_CreateFromId
-	ldr r1, _0808D918 @ =0x03001300
+	ldr r1, _0808D918 @ =gFunkyGame
 	ldr r2, [r1]
 	str r0, [r2, #0x78]
 	ldr r0, _0808D91C @ =0x030010BC
@@ -27391,11 +27446,11 @@ _0808D898:
 	movs r0, #0x3c
 	strh r0, [r1]
 _0808D8C8:
-	ldr r4, _0808D918 @ =0x03001300
+	ldr r4, _0808D918 @ =gFunkyGame
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_0808F468
+	bl FunkyGame_TickChallenge
 	ldr r3, [r4]
 	ldr r0, [r3, #0x78]
 	adds r1, r3, #0
@@ -27431,7 +27486,7 @@ _0808D910:
 	b _0808DB6E
 	.incbin "baserom_e3.gba", 0x8D916, 0x2
 _0808D918:
-	.word 0x03001300
+	.word gFunkyGame
 _0808D91C:
 	.word 0x030010BC
 _0808D920:
@@ -27448,7 +27503,7 @@ _0808D92A:
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r1, #0x1c]
-	ldr r4, _0808D9C0 @ =0x03001300
+	ldr r4, _0808D9C0 @ =gFunkyGame
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -27480,7 +27535,7 @@ _0808D92A:
 	movs r0, #9
 	bl Palette_SetFadeExempt
 _0808D97C:
-	ldr r0, _0808D9C0 @ =0x03001300
+	ldr r0, _0808D9C0 @ =gFunkyGame
 	ldr r3, [r0]
 	adds r0, r3, #0
 	adds r0, #0x80
@@ -27514,7 +27569,7 @@ _0808D97C:
 _0808D9BC:
 	.word gLevelState
 _0808D9C0:
-	.word 0x03001300
+	.word gFunkyGame
 _0808D9C4:
 	.word gGameState
 _0808D9C8:
@@ -27544,7 +27599,7 @@ _0808D9D0:
 	movs r3, #0
 	bl Sprite_SetPosition
 _0808D9FC:
-	ldr r0, _0808DA18 @ =0x03001300
+	ldr r0, _0808DA18 @ =gFunkyGame
 	ldr r2, [r0]
 	adds r1, r2, #0
 	adds r1, #0x80
@@ -27559,7 +27614,7 @@ _0808D9FC:
 	str r0, [r2, #8]
 	b _0808DB6E
 _0808DA18:
-	.word 0x03001300
+	.word gFunkyGame
 _0808DA1C:
 	cmp r4, #0
 	beq _0808DA64
@@ -27568,7 +27623,7 @@ _0808DA1C:
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r1, #0x1c]
-	ldr r4, _0808DAA8 @ =0x03001300
+	ldr r4, _0808DAA8 @ =gFunkyGame
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -27595,7 +27650,7 @@ _0808DA1C:
 	movs r0, #9
 	bl Palette_SetFadeExempt
 _0808DA64:
-	ldr r0, _0808DAA8 @ =0x03001300
+	ldr r0, _0808DAA8 @ =gFunkyGame
 	ldr r3, [r0]
 	adds r0, r3, #0
 	adds r0, #0x80
@@ -27629,7 +27684,7 @@ _0808DA64:
 _0808DAA4:
 	.word gLevelState
 _0808DAA8:
-	.word 0x03001300
+	.word gFunkyGame
 _0808DAAC:
 	.word 0x030010BC
 _0808DAB0:
@@ -27657,7 +27712,7 @@ _0808DAB4:
 	movs r3, #0
 	bl Sprite_SetPosition
 _0808DAE0:
-	ldr r0, _0808DAF8 @ =0x03001300
+	ldr r0, _0808DAF8 @ =gFunkyGame
 	ldr r2, [r0]
 	adds r1, r2, #0
 	adds r1, #0x80
@@ -27671,7 +27726,7 @@ _0808DAF2:
 	strh r0, [r1]
 	b _0808DB6E
 _0808DAF8:
-	.word 0x03001300
+	.word gFunkyGame
 _0808DAFC:
 	movs r0, #2
 	str r0, [r2]
@@ -27731,22 +27786,22 @@ _0808DB68:
 	bl GameMode_GoToRoom
 _0808DB6E:
 	bl sub_0808DC68
-	ldr r0, _0808DB8C @ =0x03001300
+	ldr r0, _0808DB8C @ =gFunkyGame
 	ldr r0, [r0]
 	adds r0, #0x88
 	movs r1, #0
 	movs r2, #0
-	bl sub_08080644
-	bl sub_0808DBC0
+	bl WaterWave_UpdateAnyMask
+	bl FunkyGame_AdvanceBgTileAnims
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x8DB8A, 0x2
 _0808DB8C:
-	.word 0x03001300
+	.word gFunkyGame
 
-	thumb_func_start sub_0808DB90
-sub_0808DB90:
+	thumb_func_start FunkyGame_InitBgTileAnims
+FunkyGame_InitBgTileAnims:
 	push {r4, lr}
 	ldr r4, _0808DBBC @ =0x080B3B90
 	adds r0, r4, #0
@@ -27770,8 +27825,8 @@ _0808DBA6:
 _0808DBBC:
 	.word 0x080B3B90
 
-	thumb_func_start sub_0808DBC0
-sub_0808DBC0:
+	thumb_func_start FunkyGame_AdvanceBgTileAnims
+FunkyGame_AdvanceBgTileAnims:
 	push {lr}
 	movs r0, #0
 	movs r1, #0x20
@@ -27845,7 +27900,7 @@ sub_0808DBC0:
 sub_0808DC68:
 	push {r4, r5, r6, lr}
 	sub sp, #4
-	ldr r5, _0808DCFC @ =0x03001300
+	ldr r5, _0808DCFC @ =gFunkyGame
 	ldr r0, [r5]
 	ldr r6, [r0, #0x34]
 	movs r0, #0xbe
@@ -27902,22 +27957,22 @@ sub_0808DC68:
 	ldr r0, [r5]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_0808F4C0
+	bl FunkyGame_DrawChallengeHud
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 _0808DCFC:
-	.word 0x03001300
+	.word gFunkyGame
 
-	thumb_func_start sub_0808DD00
-sub_0808DD00:
-	ldr r1, _0808DD08 @ =0x03001300
+	thumb_func_start FunkyGame_ClearPointer
+FunkyGame_ClearPointer:
+	ldr r1, _0808DD08 @ =gFunkyGame
 	movs r0, #0
 	str r0, [r1]
 	bx lr
 _0808DD08:
-	.word 0x03001300
+	.word gFunkyGame
 
 	thumb_func_start EnterGameMode6
 EnterGameMode6:
@@ -27999,7 +28054,7 @@ _0808DDAC:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0808DE0E
-	ldr r0, _0808DE6C @ =0x03001300
+	ldr r0, _0808DE6C @ =gFunkyGame
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
 	bl Craft_GetHeading
@@ -28028,7 +28083,7 @@ _0808DE0E:
 	bl Effects_UpdateAll
 	bl Sprite_Draw
 	bl Oam_FinishFrame
-	ldr r0, _0808DE6C @ =0x03001300
+	ldr r0, _0808DE6C @ =gFunkyGame
 	ldr r0, [r0]
 	adds r0, #0x10
 	bl PaletteFade_Apply
@@ -28061,7 +28116,7 @@ _0808DE64:
 _0808DE68:
 	.word gGamePaused
 _0808DE6C:
-	.word 0x03001300
+	.word gFunkyGame
 
 	thumb_func_start FunkyGame_FlushVideo
 FunkyGame_FlushVideo:
@@ -28112,26 +28167,26 @@ _0808DEBA:
 
 	thumb_func_start FunkyGame_SetTimer
 FunkyGame_SetTimer:
-	ldr r1, _0808DEC8 @ =0x03001300
+	ldr r1, _0808DEC8 @ =gFunkyGame
 	ldr r1, [r1]
 	str r0, [r1, #0x38]
 	bx lr
 _0808DEC8:
-	.word 0x03001300
+	.word gFunkyGame
 
 	thumb_func_start FunkyGame_GetTimer
 FunkyGame_GetTimer:
-	ldr r0, _0808DED4 @ =0x03001300
+	ldr r0, _0808DED4 @ =gFunkyGame
 	ldr r0, [r0]
 	ldr r0, [r0, #0x38]
 	bx lr
 _0808DED4:
-	.word 0x03001300
+	.word gFunkyGame
 
 	thumb_func_start FunkyGame_CountUp
 FunkyGame_CountUp:
 	push {lr}
-	ldr r0, _0808DEF0 @ =0x03001300
+	ldr r0, _0808DEF0 @ =gFunkyGame
 	ldr r2, [r0]
 	ldr r1, [r2, #0x38]
 	ldr r0, _0808DEF4 @ =0x00008C63
@@ -28144,14 +28199,14 @@ _0808DEEA:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8DEEE, 0x2
 _0808DEF0:
-	.word 0x03001300
+	.word gFunkyGame
 _0808DEF4:
 	.word 0x00008C63
 
 	thumb_func_start FunkyGame_CountDown
 FunkyGame_CountDown:
 	push {lr}
-	ldr r0, _0808DF0C @ =0x03001300
+	ldr r0, _0808DF0C @ =gFunkyGame
 	ldr r1, [r0]
 	ldr r0, [r1, #0x38]
 	cmp r0, #0
@@ -28162,7 +28217,7 @@ _0808DF08:
 	pop {r0}
 	bx r0
 _0808DF0C:
-	.word 0x03001300
+	.word gFunkyGame
 
 	thumb_func_start FunkyChallenge_GetRoom
 FunkyChallenge_GetRoom:
@@ -28372,17 +28427,17 @@ _0808E0B4:
 
 	thumb_func_start FunkyGame_GetScoreBlock
 FunkyGame_GetScoreBlock:
-	ldr r0, _0808E0E0 @ =0x03001300
+	ldr r0, _0808E0E0 @ =gFunkyGame
 	ldr r0, [r0]
 	adds r0, #0x84
 	ldr r0, [r0]
 	bx lr
 	.incbin "baserom_e3.gba", 0x8E0DE, 0x2
 _0808E0E0:
-	.word 0x03001300
+	.word gFunkyGame
 
-	thumb_func_start sub_0808E0E4
-sub_0808E0E4:
+	thumb_func_start FunkyBoat_SpawnById
+FunkyBoat_SpawnById:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xde
@@ -28616,8 +28671,8 @@ FunkyBoat_Destroy:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8E2BA, 0x2
 
-	thumb_func_start sub_0808E2BC
-sub_0808E2BC:
+	thumb_func_start FunkyBoat_IsWrecked
+FunkyBoat_IsWrecked:
 	push {lr}
 	bl FunkyBoat_Find
 	movs r2, #0
@@ -28645,8 +28700,8 @@ FunkyBoat_Find:
 _0808E2E8:
 	.word gActorList
 
-	thumb_func_start sub_0808E2EC
-sub_0808E2EC:
+	thumb_func_start FunkyBoat_GetLaps
+FunkyBoat_GetLaps:
 	push {lr}
 	bl FunkyBoat_Find
 	movs r1, #0xb0
@@ -28657,8 +28712,8 @@ sub_0808E2EC:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8E2FE, 0x2
 
-	thumb_func_start sub_0808E300
-sub_0808E300:
+	thumb_func_start FunkyBoat_CrossedFinishLine
+FunkyBoat_CrossedFinishLine:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -28668,7 +28723,7 @@ sub_0808E300:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0xb7
 	bne _0808E344
-	bl sub_08090014
+	bl FunkyCheckpoints_GetLast
 	adds r1, r0, #0
 	movs r0, #2
 	bl MapData_FindById
@@ -28683,7 +28738,7 @@ sub_0808E300:
 	ldr r3, [r4]
 	ldr r4, [r4, #4]
 	str r4, [sp]
-	bl sub_080910D4
+	bl MapLine_IsCrossed
 	cmp r0, #0
 	beq _0808E344
 	movs r0, #1
@@ -28699,8 +28754,8 @@ _0808E346:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8E34E, 0x2
 
-	thumb_func_start sub_0808E350
-sub_0808E350:
+	thumb_func_start FunkyBoat_AddLap
+FunkyBoat_AddLap:
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -28710,8 +28765,8 @@ sub_0808E350:
 	bx lr
 	.incbin "baserom_e3.gba", 0x8E35E, 0x2
 
-	thumb_func_start sub_0808E360
-sub_0808E360:
+	thumb_func_start FunkyBoat_FindTowedMine
+FunkyBoat_FindTowedMine:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0808E370 @ =gActorList
@@ -28742,8 +28797,8 @@ _0808E392:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808E398
-sub_0808E398:
+	thumb_func_start FunkyBoat_HandleHits
+FunkyBoat_HandleHits:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -28775,11 +28830,11 @@ _0808E3B6:
 	ldr r0, [r0, #4]
 	str r0, [sp, #4]
 	adds r0, r6, #0
-	bl sub_08090F2C
+	bl Craft_BumpApart
 	ldr r1, [r5, #0xc]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08091468
+	bl Craft_SpawnImpactFlash
 	ldr r1, [r5, #0x10]
 	movs r0, #0x1e
 	str r0, [r1, #0x14]
@@ -28822,7 +28877,7 @@ _0808E426:
 	b _0808E44C
 _0808E434:
 	adds r0, r6, #0
-	bl sub_0808E360
+	bl FunkyBoat_FindTowedMine
 	cmp r0, #0
 	bne _0808E44C
 	ldr r0, [r5, #0x10]
@@ -28846,7 +28901,7 @@ _0808E452:
 sub_0808E45C:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	bl sub_0808E398
+	bl FunkyBoat_HandleHits
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -28855,7 +28910,7 @@ sub_0808E45C:
 	ldr r2, _0808E500 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl Craft_SetInput
-	bl sub_0808F88C
+	bl FunkyGame_HasGuns
 	cmp r0, #0
 	beq _0808E4A6
 	ldr r0, _0808E504 @ =gFrameCount
@@ -28897,7 +28952,7 @@ _0808E4A6:
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	adds r0, r4, #0
-	bl sub_0808D268
+	bl FunkyEnemyBoat_UpdateDamage
 	movs r1, #0xc6
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -28908,11 +28963,11 @@ _0808E4A6:
 	str r0, [r5, #0x5c]
 _0808E4E4:
 	adds r0, r5, #0
-	bl sub_0808E300
+	bl FunkyBoat_CrossedFinishLine
 	cmp r0, #0
 	beq _0808E4F4
 	adds r0, r5, #0
-	bl sub_0808E350
+	bl FunkyBoat_AddLap
 _0808E4F4:
 	pop {r4, r5}
 	pop {r0}
@@ -28943,11 +28998,11 @@ sub_0808E50C:
 	movs r1, #5
 	str r1, [r0]
 	adds r0, r5, #0
-	bl sub_0808E360
+	bl FunkyBoat_FindTowedMine
 	cmp r0, #0
 	beq _0808E53E
 	adds r0, r5, #0
-	bl sub_0808E360
+	bl FunkyBoat_FindTowedMine
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl FunkyMine_Detach
@@ -28977,7 +29032,7 @@ _0808E53E:
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	adds r0, r4, #0
-	bl sub_0808D268
+	bl FunkyEnemyBoat_UpdateDamage
 	ldr r0, [r4]
 	cmp r0, #6
 	bne _0808E584
@@ -29017,8 +29072,8 @@ _0808E5B8:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8E5BE, 0x2
 
-	thumb_func_start sub_0808E5C0
-sub_0808E5C0:
+	thumb_func_start FunkyGyrocopter_SpawnById
+FunkyGyrocopter_SpawnById:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xe1
@@ -29065,8 +29120,8 @@ _0808E5EE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start FunkySlalom_Init
-FunkySlalom_Init:
+	thumb_func_start FunkyGyrocopter_Init
+FunkyGyrocopter_Init:
 	movs r0, r0
 
 	thumb_func_start sub_0808E620
@@ -29218,7 +29273,7 @@ sub_0808E620:
 sub_0808E750:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0808E7E4
+	bl FunkyGyrocopter_HandleHits
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -29233,7 +29288,7 @@ sub_0808E750:
 	adds r2, r4, #0
 	adds r2, #0xc0
 	adds r0, r4, #0
-	bl sub_080904B8
+	bl Gyrocopter_Drive
 	movs r1, #0xfe
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -29251,8 +29306,8 @@ _0808E794:
 _0808E798:
 	.word gKeysHeld
 
-	thumb_func_start FunkySlalom_Destroy
-FunkySlalom_Destroy:
+	thumb_func_start FunkyGyrocopter_Destroy
+FunkyGyrocopter_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -29277,8 +29332,8 @@ FunkySlalom_Destroy:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8E7CE, 0x2
 
-	thumb_func_start FunkySlalom_Find
-FunkySlalom_Find:
+	thumb_func_start FunkyGyrocopter_Find
+FunkyGyrocopter_Find:
 	push {lr}
 	ldr r0, _0808E7E0 @ =gActorList
 	ldr r1, [r0]
@@ -29289,8 +29344,8 @@ FunkySlalom_Find:
 _0808E7E0:
 	.word gActorList
 
-	thumb_func_start sub_0808E7E4
-sub_0808E7E4:
+	thumb_func_start FunkyGyrocopter_HandleHits
+FunkyGyrocopter_HandleHits:
 	push {lr}
 	adds r0, #0xa4
 	ldr r0, [r0]
@@ -29304,8 +29359,8 @@ _0808E7F4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808E7F8
-sub_0808E7F8:
+	thumb_func_start FunkyHovercraft_SpawnById
+FunkyHovercraft_SpawnById:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0xde
@@ -29508,7 +29563,7 @@ _0808E994:
 sub_0808E998:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0808EAAC
+	bl FunkyHovercraft_HandleHits
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -29517,7 +29572,7 @@ sub_0808E998:
 	ldr r2, _0808EA24 @ =gKeysHeld
 	ldrh r2, [r2]
 	bl Craft_SetInput
-	bl sub_0808F88C
+	bl FunkyGame_HasGuns
 	cmp r0, #0
 	beq _0808E9E2
 	ldr r0, _0808EA28 @ =gFrameCount
@@ -29546,7 +29601,7 @@ _0808E9E2:
 	adds r2, r4, #0
 	adds r2, #0xc0
 	adds r0, r4, #0
-	bl sub_08090598
+	bl Hovercraft_Drive
 	movs r1, #0xfe
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -29614,8 +29669,8 @@ FunkyHovercraft_Find:
 _0808EA70:
 	.word gActorList
 
-	thumb_func_start sub_0808EA74
-sub_0808EA74:
+	thumb_func_start FunkyHovercraft_FindTowedKong
+FunkyHovercraft_FindTowedKong:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0808EA84 @ =gActorList
@@ -29646,8 +29701,8 @@ _0808EAA6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808EAAC
-sub_0808EAAC:
+	thumb_func_start FunkyHovercraft_HandleHits
+FunkyHovercraft_HandleHits:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -29682,11 +29737,11 @@ _0808EACA:
 	ldr r0, [r0, #4]
 	str r0, [sp, #4]
 	adds r0, r5, #0
-	bl sub_08090F2C
+	bl Craft_BumpApart
 	ldr r1, [r4, #0xc]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08091468
+	bl Craft_SpawnImpactFlash
 	ldr r1, [r4, #0x10]
 	movs r0, #0x1e
 	str r0, [r1, #0x14]
@@ -29707,11 +29762,11 @@ _0808EB1C:
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	movs r1, #8
-	bl sub_080907B8
+	bl Hovercraft_Damage
 	b _0808EB42
 _0808EB2A:
 	adds r0, r5, #0
-	bl sub_0808EA74
+	bl FunkyHovercraft_FindTowedKong
 	cmp r0, #0
 	bne _0808EB42
 	ldr r0, [r4, #0x10]
@@ -29847,7 +29902,7 @@ sub_0808EBB0:
 	adds r1, r6, r2
 	movs r0, #2
 	str r0, [r1]
-	bl sub_08090040
+	bl FunkyCheckpoints_GetSecondLast
 	movs r2, #0xfe
 	lsls r2, r2, #1
 	adds r1, r6, r2
@@ -29940,7 +29995,7 @@ sub_0808ECDC:
 	adds r2, r4, #0
 	adds r2, #0xc0
 	adds r0, r4, #0
-	bl sub_080907E8
+	bl TurboSki_Drive
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x30]
 	ldr r0, [r0, #0x30]
@@ -29965,8 +30020,8 @@ _0808ED30:
 _0808ED34:
 	.word gKeysHeld
 
-	thumb_func_start MapVehicle3_Destroy
-MapVehicle3_Destroy:
+	thumb_func_start MapTurboSki_Destroy
+MapTurboSki_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -29986,8 +30041,8 @@ MapVehicle3_Destroy:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8ED5E, 0x2
 
-	thumb_func_start sub_0808ED60
-sub_0808ED60:
+	thumb_func_start FunkyTurboSki_GetLaps
+FunkyTurboSki_GetLaps:
 	push {lr}
 	bl FunkyTurboSki_Find
 	movs r1, #0xb0
@@ -29998,8 +30053,8 @@ sub_0808ED60:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8ED72, 0x2
 
-	thumb_func_start sub_0808ED74
-sub_0808ED74:
+	thumb_func_start FunkyTurboSki_GetPlace
+FunkyTurboSki_GetPlace:
 	movs r0, #0
 	bx lr
 
@@ -30015,8 +30070,8 @@ FunkyTurboSki_Find:
 _0808ED88:
 	.word gActorList
 
-	thumb_func_start sub_0808ED8C
-sub_0808ED8C:
+	thumb_func_start FunkyTurboSki_HasFinished
+FunkyTurboSki_HasFinished:
 	push {lr}
 	bl FunkyTurboSki_Find
 	movs r1, #0
@@ -30040,9 +30095,9 @@ sub_0808EDA8:
 	push {r6, r7}
 	sub sp, #4
 	adds r4, r0, #0
-	bl sub_08090014
+	bl FunkyCheckpoints_GetLast
 	mov sb, r0
-	bl sub_08090040
+	bl FunkyCheckpoints_GetSecondLast
 	adds r6, r0, #0
 	movs r0, #2
 	adds r1, r6, #0
@@ -30061,7 +30116,7 @@ sub_0808EDA8:
 	ldr r0, [r4, #4]
 	str r0, [sp]
 	adds r0, r5, #0
-	bl sub_080910D4
+	bl MapLine_IsCrossed
 	cmp r0, #0
 	beq _0808EDF4
 	movs r1, #0xfe
@@ -30080,7 +30135,7 @@ _0808EDF4:
 	ldr r0, [r4, #4]
 	str r0, [sp]
 	adds r0, r5, #0
-	bl sub_080910D4
+	bl MapLine_IsCrossed
 	cmp r0, #0
 	beq _0808EE28
 	movs r1, #0xfe
@@ -30144,11 +30199,11 @@ _0808EE56:
 	ldr r0, [r0, #4]
 	str r0, [sp, #4]
 	adds r0, r5, #0
-	bl sub_08090F2C
+	bl Craft_BumpApart
 	ldr r1, [r4, #0xc]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08091468
+	bl Craft_SpawnImpactFlash
 	ldr r1, [r4, #0x10]
 	movs r0, #0x1e
 	str r0, [r1, #0x14]
@@ -30159,7 +30214,7 @@ _0808EE90:
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	movs r1, #8
-	bl sub_080909F4
+	bl TurboSki_Damage
 _0808EEA0:
 	ldr r4, [r4, #0x18]
 	cmp r4, #0
@@ -30735,7 +30790,7 @@ sub_0808F2FC:
 	adds r4, r0, #0
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_08091494
+	bl FunkyGame_SpawnExplosion
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
@@ -30773,11 +30828,11 @@ _0808F340:
 	b _0808F36A
 _0808F34A:
 	movs r0, #0
-	bl sub_0808E0E4
+	bl FunkyBoat_SpawnById
 	b _0808F36C
 _0808F352:
 	movs r0, #0
-	bl sub_0808E7F8
+	bl FunkyHovercraft_SpawnById
 	b _0808F36C
 _0808F35A:
 	movs r0, #0
@@ -30785,7 +30840,7 @@ _0808F35A:
 	b _0808F36C
 _0808F362:
 	movs r0, #0
-	bl sub_0808E5C0
+	bl FunkyGyrocopter_SpawnById
 	b _0808F36C
 _0808F36A:
 	movs r0, #0
@@ -30829,7 +30884,7 @@ _0808F3AA:
 	bl FunkyTurboSki_Find
 	b _0808F3B8
 _0808F3B0:
-	bl FunkySlalom_Find
+	bl FunkyGyrocopter_Find
 	b _0808F3B8
 _0808F3B6:
 	movs r0, #0
@@ -30875,7 +30930,7 @@ _0808F3FA:
 	bl FunkyTurboSki_Find
 	b _0808F404
 _0808F400:
-	bl FunkySlalom_Find
+	bl FunkyGyrocopter_Find
 _0808F404:
 	movs r1, #0xc4
 	lsls r1, r1, #1
@@ -30889,8 +30944,8 @@ _0808F410:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808F414
-sub_0808F414:
+	thumb_func_start FunkyGame_InitChallenge
+FunkyGame_InitChallenge:
 	push {lr}
 	movs r1, #0
 	ldr r0, _0808F434 @ =gBackground
@@ -30916,19 +30971,19 @@ _0808F438:
 	beq _0808F45A
 	b _0808F460
 _0808F442:
-	bl sub_0808F8C0
+	bl FunkyDestroy_InitChallenge
 	b _0808F45E
 _0808F448:
-	bl sub_0808FA70
+	bl FunkyProtect_InitChallenge
 	b _0808F45E
 _0808F44E:
-	bl sub_0808FCDC
+	bl FunkyDisarm_InitChallenge
 	b _0808F45E
 _0808F454:
-	bl sub_0808FE1C
+	bl FunkyRace_InitChallenge
 	b _0808F45E
 _0808F45A:
-	bl sub_0808FF8C
+	bl FunkyGyrocopter_InitChallenge
 _0808F45E:
 	adds r1, r0, #0
 _0808F460:
@@ -30937,8 +30992,8 @@ _0808F460:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8F466, 0x2
 
-	thumb_func_start sub_0808F468
-sub_0808F468:
+	thumb_func_start FunkyGame_TickChallenge
+FunkyGame_TickChallenge:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _0808F488 @ =gBackground
@@ -30965,29 +31020,29 @@ _0808F48C:
 	b _0808F4BC
 _0808F496:
 	adds r0, r1, #0
-	bl sub_0808F8E8
+	bl FunkyDestroy_TickChallenge
 	b _0808F4BC
 _0808F49E:
 	adds r0, r1, #0
-	bl sub_0808FB8C
+	bl FunkyProtect_TickChallenge
 	b _0808F4BC
 _0808F4A6:
 	adds r0, r1, #0
-	bl sub_0808FD1C
+	bl FunkyDisarm_TickChallenge
 	b _0808F4BC
 _0808F4AE:
 	adds r0, r1, #0
-	bl sub_0808FE38
+	bl FunkyRace_TickChallenge
 	b _0808F4BC
 _0808F4B6:
 	adds r0, r1, #0
-	bl sub_0808FFA8
+	bl FunkyGyrocopter_TickChallenge
 _0808F4BC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808F4C0
-sub_0808F4C0:
+	thumb_func_start FunkyGame_DrawChallengeHud
+FunkyGame_DrawChallengeHud:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _0808F4E0 @ =gBackground
@@ -31014,29 +31069,29 @@ _0808F4E4:
 	b _0808F514
 _0808F4EE:
 	adds r0, r1, #0
-	bl sub_0808F8F4
+	bl FunkyDestroy_DrawHud
 	b _0808F514
 _0808F4F6:
 	adds r0, r1, #0
-	bl sub_0808FBBC
+	bl FunkyProtect_DrawHud
 	b _0808F514
 _0808F4FE:
 	adds r0, r1, #0
-	bl sub_0808FD28
+	bl FunkyDisarm_DrawHud
 	b _0808F514
 _0808F506:
 	adds r0, r1, #0
-	bl sub_0808FE44
+	bl FunkyRace_DrawHud
 	b _0808F514
 _0808F50E:
 	adds r0, r1, #0
-	bl sub_0808FFB4
+	bl FunkyGyrocopter_DrawHud
 _0808F514:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808F518
-sub_0808F518:
+	thumb_func_start FunkyGame_LockInput
+FunkyGame_LockInput:
 	push {r4, lr}
 	ldr r4, _0808F600 @ =gActorList
 	ldr r1, [r4]
@@ -31156,8 +31211,8 @@ _0808F5FA:
 _0808F600:
 	.word gActorList
 
-	thumb_func_start sub_0808F604
-sub_0808F604:
+	thumb_func_start FunkyGame_UnlockInput
+FunkyGame_UnlockInput:
 	push {r4, lr}
 	ldr r4, _0808F6EC @ =gActorList
 	ldr r1, [r4]
@@ -31277,8 +31332,8 @@ _0808F6E6:
 _0808F6EC:
 	.word gActorList
 
-	thumb_func_start sub_0808F6F0
-sub_0808F6F0:
+	thumb_func_start FunkyGame_CheckFailed
+FunkyGame_CheckFailed:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0808F710 @ =gBackground
@@ -31307,10 +31362,10 @@ _0808F71E:
 	bl FunkyGame_GetTimer
 	cmp r0, #0
 	beq _0808F77E
-	bl sub_0808E2BC
+	bl FunkyBoat_IsWrecked
 	cmp r0, #0
 	bne _0808F77E
-	bl sub_0808E2EC
+	bl FunkyBoat_GetLaps
 	cmp r0, #0
 	beq _0808F786
 	ldr r0, [r4, #0x10]
@@ -31332,13 +31387,13 @@ _0808F756:
 	bl FunkyGame_GetTimer
 	cmp r0, #0
 	beq _0808F77E
-	bl sub_0808E2BC
+	bl FunkyBoat_IsWrecked
 	b _0808F77A
 _0808F764:
-	bl sub_0808ED8C
+	bl FunkyTurboSki_HasFinished
 	cmp r0, #0
 	beq _0808F786
-	bl sub_0808ED74
+	bl FunkyTurboSki_GetPlace
 	cmp r0, #0
 	ble _0808F786
 	b _0808F77E
@@ -31348,7 +31403,7 @@ _0808F77A:
 	cmp r0, #0
 	beq _0808F786
 _0808F77E:
-	bl sub_0808F518
+	bl FunkyGame_LockInput
 	movs r0, #1
 	b _0808F788
 _0808F786:
@@ -31386,7 +31441,7 @@ _0808F7B4:
 	beq _0808F7F2
 	b _0808F802
 _0808F7BE:
-	bl sub_0808E2EC
+	bl FunkyBoat_GetLaps
 	cmp r0, #0
 	beq _0808F802
 	ldr r0, [r4, #0x10]
@@ -31405,18 +31460,18 @@ _0808F7DE:
 	bl FunkyGame_CountMines
 	b _0808F7F6
 _0808F7E4:
-	bl sub_0808ED8C
+	bl FunkyTurboSki_HasFinished
 	cmp r0, #0
 	beq _0808F802
-	bl sub_0808ED74
+	bl FunkyTurboSki_GetPlace
 	b _0808F7F6
 _0808F7F2:
-	bl sub_08090080
+	bl FunkyGyrocopter_CheckWon
 _0808F7F6:
 	cmp r0, #0
 	bne _0808F802
 _0808F7FA:
-	bl sub_0808F518
+	bl FunkyGame_LockInput
 	movs r0, #1
 	b _0808F804
 _0808F802:
@@ -31503,8 +31558,8 @@ FunkyGame_ClearResult:
 _0808F888:
 	.word gGameState
 
-	thumb_func_start sub_0808F88C
-sub_0808F88C:
+	thumb_func_start FunkyGame_HasGuns
+FunkyGame_HasGuns:
 	push {lr}
 	ldr r0, _0808F8A4 @ =gBackground
 	ldr r0, [r0]
@@ -31536,8 +31591,8 @@ FunkyGame_AddDestroyed:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808F8C0
-sub_0808F8C0:
+	thumb_func_start FunkyDestroy_InitChallenge
+FunkyDestroy_InitChallenge:
 	push {r4, lr}
 	movs r0, #0x18
 	movs r1, #8
@@ -31557,16 +31612,16 @@ sub_0808F8C0:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8F8E6, 0x2
 
-	thumb_func_start sub_0808F8E8
-sub_0808F8E8:
+	thumb_func_start FunkyDestroy_TickChallenge
+FunkyDestroy_TickChallenge:
 	push {lr}
 	bl FunkyGame_CountDown
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x8F8F2, 0x2
 
-	thumb_func_start sub_0808F8F4
-sub_0808F8F4:
+	thumb_func_start FunkyDestroy_DrawHud
+FunkyDestroy_DrawHud:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -31679,8 +31734,8 @@ _0808F9D8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808F9E0
-sub_0808F9E0:
+	thumb_func_start FunkyGame_CountRaiders
+FunkyGame_CountRaiders:
 	push {r4, lr}
 	movs r4, #0
 	ldr r0, _0808F9F0 @ =gActorList
@@ -31760,8 +31815,8 @@ _0808FA60:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8FA6E, 0x2
 
-	thumb_func_start sub_0808FA70
-sub_0808FA70:
+	thumb_func_start FunkyProtect_InitChallenge
+FunkyProtect_InitChallenge:
 	push {r4, lr}
 	movs r0, #0x1c
 	movs r1, #8
@@ -31884,11 +31939,11 @@ _0808FB78:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8FB8A, 0x2
 
-	thumb_func_start sub_0808FB8C
-sub_0808FB8C:
+	thumb_func_start FunkyProtect_TickChallenge
+FunkyProtect_TickChallenge:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	bl sub_0808F9E0
+	bl FunkyGame_CountRaiders
 	adds r4, r0, #0
 	bl FunkyGame_CountDown
 	cmp r4, #1
@@ -31908,8 +31963,8 @@ _0808FBB6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808FBBC
-sub_0808FBBC:
+	thumb_func_start FunkyProtect_DrawHud
+FunkyProtect_DrawHud:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -32048,8 +32103,8 @@ _0808FCCC:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8FCDA, 0x2
 
-	thumb_func_start sub_0808FCDC
-sub_0808FCDC:
+	thumb_func_start FunkyDisarm_InitChallenge
+FunkyDisarm_InitChallenge:
 	push {r4, lr}
 	movs r0, #0x14
 	movs r1, #8
@@ -32079,16 +32134,16 @@ _0808FD0A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808FD1C
-sub_0808FD1C:
+	thumb_func_start FunkyDisarm_TickChallenge
+FunkyDisarm_TickChallenge:
 	push {lr}
 	bl FunkyGame_CountDown
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x8FD26, 0x2
 
-	thumb_func_start sub_0808FD28
-sub_0808FD28:
+	thumb_func_start FunkyDisarm_DrawHud
+FunkyDisarm_DrawHud:
 	push {r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -32202,8 +32257,8 @@ _0808FE14:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808FE1C
-sub_0808FE1C:
+	thumb_func_start FunkyRace_InitChallenge
+FunkyRace_InitChallenge:
 	push {r4, lr}
 	movs r0, #0x18
 	movs r1, #8
@@ -32217,33 +32272,33 @@ sub_0808FE1C:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8FE36, 0x2
 
-	thumb_func_start sub_0808FE38
-sub_0808FE38:
+	thumb_func_start FunkyRace_TickChallenge
+FunkyRace_TickChallenge:
 	push {lr}
 	bl FunkyGame_CountUp
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x8FE42, 0x2
 
-	thumb_func_start sub_0808FE44
-sub_0808FE44:
+	thumb_func_start FunkyRace_DrawHud
+FunkyRace_DrawHud:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
-	bl sub_0808ED60
+	bl FunkyTurboSki_GetLaps
 	ldr r1, [r4, #0xc]
 	cmp r0, r1
 	beq _0808FE5E
-	bl sub_0808ED60
+	bl FunkyTurboSki_GetLaps
 	str r0, [r4, #0xc]
 	movs r0, #0
 	str r0, [r4, #8]
 _0808FE5E:
-	bl sub_0808ED74
+	bl FunkyTurboSki_GetPlace
 	ldr r1, [r4, #0x10]
 	cmp r0, r1
 	beq _0808FE72
-	bl sub_0808ED74
+	bl FunkyTurboSki_GetPlace
 	str r0, [r4, #0x10]
 	movs r0, #0
 	str r0, [r4, #8]
@@ -32376,8 +32431,8 @@ _0808FF84:
 _0808FF88:
 	.word 0x030010BC
 
-	thumb_func_start sub_0808FF8C
-sub_0808FF8C:
+	thumb_func_start FunkyGyrocopter_InitChallenge
+FunkyGyrocopter_InitChallenge:
 	push {r4, lr}
 	movs r0, #4
 	movs r1, #8
@@ -32391,21 +32446,21 @@ sub_0808FF8C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808FFA8
-sub_0808FFA8:
+	thumb_func_start FunkyGyrocopter_TickChallenge
+FunkyGyrocopter_TickChallenge:
 	push {lr}
 	bl FunkyGame_CountDown
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0x8FFB2, 0x2
 
-	thumb_func_start sub_0808FFB4
-sub_0808FFB4:
+	thumb_func_start FunkyGyrocopter_DrawHud
+FunkyGyrocopter_DrawHud:
 	bx lr
 	.incbin "baserom_e3.gba", 0x8FFB6, 0x2
 
-	thumb_func_start sub_0808FFB8
-sub_0808FFB8:
+	thumb_func_start FunkyCheckpoints_GetList
+FunkyCheckpoints_GetList:
 	push {lr}
 	movs r1, #0
 	ldr r0, _0808FFD0 @ =gBackground
@@ -32421,24 +32476,24 @@ sub_0808FFB8:
 _0808FFD0:
 	.word gBackground
 _0808FFD4:
-	ldr r1, _0808FFD8 @ =0x0872D770
+	ldr r1, _0808FFD8 @ =gFunkyDestroyCheckpoints
 	b _0808FFDE
 _0808FFD8:
-	.word 0x0872D770
+	.word gFunkyDestroyCheckpoints
 _0808FFDC:
-	ldr r1, _0808FFE4 @ =0x0872D7BC
+	ldr r1, _0808FFE4 @ =gFunkyRaceCheckpoints
 _0808FFDE:
 	adds r0, r1, #0
 	pop {r1}
 	bx r1
 _0808FFE4:
-	.word 0x0872D7BC
+	.word gFunkyRaceCheckpoints
 
-	thumb_func_start sub_0808FFE8
-sub_0808FFE8:
+	thumb_func_start FunkyCheckpoints_GetNext
+FunkyCheckpoints_GetNext:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0808FFB8
+	bl FunkyCheckpoints_GetList
 	adds r2, r0, #0
 	adds r3, r2, #0
 	b _0808FFF8

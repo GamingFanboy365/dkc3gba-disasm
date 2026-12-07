@@ -43,7 +43,7 @@ _080E003E:
 	subs r2, r2, r0
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #0x10]
-	bl sub_080E0A40
+	bl __lshrdi3
 	adds r1, r0, #0
 	ldr r0, [sp, #4]
 	cmp r0, #0
@@ -237,8 +237,8 @@ sub_080E09FC:
 	pop {pc}
 	.incbin "baserom_jp.gba", 0xE0A12, 0x2E
 
-	thumb_func_start sub_080E0A40
-sub_080E0A40:
+	thumb_func_start __lshrdi3
+__lshrdi3:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	adds r5, r0, #0
@@ -269,8 +269,8 @@ _080E0A70:
 	pop {r4, r5, r6, pc}
 	.incbin "baserom_jp.gba", 0xE0A72, 0x72
 
-	thumb_func_start sub_080E0AE4
-sub_080E0AE4:
+	thumb_func_start __negdi2
+__negdi2:
 	push {r4, lr}
 	rsbs r2, r0, #0
 	adds r3, r2, #0

@@ -117,7 +117,7 @@ General formats and version differences are in [`notes.md`](notes.md).
 - Roll: anim 4, sfx 0x43, speed from a table at +0x9C (0x80..0x1E0); A during roll -> jump; rolling off a ledge -> jump. RollChain re-enters with a faster table when B stays held [tentative].
 - Crouch: anim 8; A -> crouch jump. BallJump [tentative]: rolling-ball anim, y vel -0x560, attack hitbox group 4.
 - Swim: A stroke (y vel -0x170; -0xC0 with Down; -0x200 with Up), B raises speed 0x130 -> 0x160, sfx 0x1A, camera style 0xB; A near the surface after 10 frames -> SwimExit.
-- Climb (vertical rope): up -0x1A0 (B: -0x250), down 0x210/0x240; A + direction -> ClimbJump; off the rope -> ClimbFall. Rope test via sub_08084A98(x, y, 7).
+- Climb (vertical rope): up -0x1A0 (B: -0x250), down 0x210/0x240; A + direction -> ClimbJump; off the rope -> ClimbFall. Rope test via Zones_HasTypeAt(x, y, 7).
 - Hang (hand-over-hand): anims 19/20, max 0x150 (B 0x2A0); A drops; a vertical rope found -> Climb.
 - LoseKong: hit while both Kongs present: KO anim 9, sfx 0x53; after 30 frames gGameState+0x14 becomes 2, both actors re-skinned, partner state 0x080592E4, lead continues as Kiddy (0x08048828). Variants for water, riding an animal, and other contexts.
 - TagIn: the surviving partner moves from the stored dead-Kong position (+0x324/+0x328, step +0x32C/+0x330) to the lead over 24 frames, then gets +0x1B4 = 0x82 invulnerability and jumps. Swim variant ends in Swim.
@@ -141,7 +141,7 @@ General formats and version differences are in [`notes.md`](notes.md).
 ### The 0x0803A7A4 / 0x0803A748 / 0x0803B888 / 0x0803D608 cluster
 - 0x0803A748 and 0x0803A7A4 are **not functions**: they are labels inside PlayerKong_ScanSensorHits (0x080382BC, ~9 KB). That function walks the sensor hit list (records: +0x10 other node, +0x14 collision group, +0x18 next) and switches on the group through a 125-entry jump table; the case bodies are so far apart that the compiler used Thumb `bl` as long branches back to the loop-continue label 0x0803A7A4 (and to 0x0803A744/0x0803A748, a shared tail calling Collision_SpawnHitEffect on the hitbox). That is why they look heavily "called". Other internal labels: 0x080382D4 loop head, 0x0803A592/0x0803A5A0 set flag 1/2, 0x0803A7AE epilogue.
 - The results go into a stack flag struct consumed by PlayerKong_ResolveContacts (0x08036E80), which also contains long-branch labels 0x08037CD2 (store new state, clear timer) and 0x08037D9C (common tail).
-- 0x0803B888 = PlayerKong_ApplyKongSprite; 0x0803D608 = PlayerKong_DropHeldObject (per-class drop state: class 20 -> 0x0801C454, 17 -> 0x0801F2A0, 15 -> 0x0801FF3C, 18 -> DkBarrel_StateDropped, several enemies -> sub_08033690; copies x vel when swimming; then HeldObject_ResetMover).
+- 0x0803B888 = PlayerKong_ApplyKongSprite; 0x0803D608 = PlayerKong_DropHeldObject (per-class drop state: class 20 -> 0x0801C454, 17 -> 0x0801F2A0, 15 -> 0x0801FF3C, 18 -> DkBarrel_StateDropped, several enemies -> HeldEnemy_SetDropState; copies x vel when swimming; then HeldObject_ResetMover).
 
 ### Collision groups seen from the player side (CollisionNode_Register immediates)
 - 3 Kong body (jump), 4 Kong attack (ball jump), 26 carryable barrels (classes 15/17/18/20), 27 collectibles (letters, coins, balloons, bear coin, switch barrel), 28 BonusBarrel, 29 StarBarrel, 30 Barrel32 (blast barrel), 31 class 33, 32 class 35, 33 class 34, 34 EllieCrate, 35 animal buddies 22-26, 41 class 28, 42 banana bunch 29, 43 banana 31, 44 class 21, 49 held barrel, 50 DkBarrel19, 53 EnguardeBarrel, 56 level flagpole, 62 class 54.
@@ -176,7 +176,7 @@ seen state for the other Kong (same size, same named callees, same referrers).
   * partner Dixie: 0x08059250-0x0805C1xx;
   * partner Kiddy: 0x0805D26C-0x080600xx (continues into code_06).
 * Player block +0x3F7 = 1 when the block belongs to Dixie. PlayerKong2_Update sets it from gLeadKong. It chooses
-  the copy (`sub_0806493C` Dixie / `sub_08064BEC` Kiddy, physics, replay targets).
+  the copy (`Dixie_UpdateRiderOffset` Dixie / `Kiddy_UpdateRiderOffset` Kiddy, physics, replay targets).
 * Partner predicates 0x0805C778-0x0805CE10 each compare `gPartnerActor+0x5C` with the Dixie and the Kiddy copy of a
   state. They are a convenient pairing table. 0x0805CBA8 and 0x0805C860 are byte-identical copies of 0x0805C778 and
   0x0805C7A4.
@@ -230,7 +230,7 @@ seen state for the other Kong (same size, same named callees, same referrers).
   * forces CatchUp when the lead is in a swim state;
   * handles the gGameState flags;
   * calls Partner_UpdateMotion.
-* Partner_UpdateMotion: if the lead is in its swim-hurt state, the partner moves on its own physics
+* Partner_UpdateMotion: if the lead is in its swim-switch state, the partner moves on its own physics
   (`*_MoveSwimming`). Otherwise it calls Partner_Follow.
 * Partner_Follow (0x08056664-0x08057EAA, one function; 0x08056BC6/0x08057884/0x08057CE6 are internal labels
   reached with b/bl):
@@ -251,7 +251,7 @@ seen state for the other Kong (same size, same named callees, same referrers).
 
 ### Animal buddies (classes outside this range, identified here)
 * Class 37 ("EllieCrate") is a generic animal crate. Placement +8 = 0..4 maps to class 22/23/24/25/26
-  (`sub_08018698`). Lakeside Limbo uses param 0.
+  (`EllieCrate_GetAnimalClass`). Lakeside Limbo uses param 0.
 * Spawned in the emulator: 22 = Ellie, 23 = Enguarde, 24 = Squawks (green parrot), 26 = Squitter, 27 = Parry (small
   bird, not ridden). 25 shares 24's code; it is probably the purple parrot (not checked).
 * Jumping onto 22/23/24/26 enters the matching Dixie_State* group. L/SELECT dismounts (Player_DismountAnimal).
@@ -554,7 +554,7 @@ Most of it is a **player helper library**. It is called mainly from the Kong cod
   callback sprite and collected by distance to the player; flying bananas go to (20,20) in 30 frames.
 - Lives: ExtraLife_Queue(delay, n) slots; Lives_Add1 caps at 99. Bear Coins cap at 99.
 - 0x080DD900+ library: memcpy (0x080DF4AC), fp-bit soft double (__muldf3 = unpack x2 + _fpmul_parts + pack;
-  __floatsidf; __fixdfsi), used only by sub_08071700/sub_08071808 (int * 2.5).
+  __floatsidf; __fixdfsi), used only by RocketRushRocket_ApplyThrust/RocketRushRocket_ApplyBoostThrust (int * 2.5).
 - Lfsr33Step_FromThumb is a Thumb `bx pc` veneer whose ARM half branches to Lfsr33Step (0x08015AF4).
 - Not named (unclear): the frontend raster effect at 0x03001238 (SpriteWave_Init..IrqSafeList_Remove, HBlank-style list),
   per-hut scripts at 0x080A03F8-0x080A1144 (Swanky's hut uses Swanky_GetRoomForMapLocation), HUD panel helpers
@@ -677,8 +677,8 @@ Most of it is a **player helper library**. It is called mainly from the Kong cod
   breaks acorns. So group 0x41 = enemy projectiles/hazards (Kopter uses it too).
 - Squeals on Wheels: class-117 placement +0xA = wheel group; SneekWheel sets placement flag 0x40 when its Sneek is
   knocked out. Gate 118 opens (rises 48 px, solid off) when all wheels of its group are stopped; meter 119 shows
-  10 - running wheels and blinks on a change. When all group-3 wheels are stopped the gate also calls sub_08086A7C.
-- Bonus Coin (68): placed coins start hidden until sub_080AC450 (bonus goal reached) is true, then sparkle effect
+  10 - running wheels and blinks on a change. When all group-3 wheels are stopped the gate also calls SneekWheelGate_UnlockTrapdoors.
+- Bonus Coin (68): placed coins start hidden until Bonus_IsChallengeComplete (bonus goal reached) is true, then sparkle effect
   0x1F; a coin whose bit is already set in gBonusCoinBits uses anim 2 (tick-mark coin). Touch = message 1 or 0x22.
   Collecting stops the bonus timer and requests song 0x10; BonusRoom_Win runs once the song has ended.
 - Green banana (121/122): node group 0x2B (= the single-banana group); life 180 frames, blinks in the last 60.
@@ -697,8 +697,8 @@ Most of it is a **player helper library**. It is called mainly from the Kong cod
   from bank 342 (looks like a sled), a sensor plus Terrain_Sweep, zones, and many checks of the Kong's state
   (PlayerKong_IsAboveTarget, Player_StartJump). Probably the ridden toboggan, but Actor_Spawn(120) in Tearaway
   Toboggan showed nothing, so not named.
-- sub_080A8C1C (plane-room check called by Krimp/Krumple updates), sub_080AC450 (bonus goal reached) and
-  sub_08086A7C are outside my classes.
+- Actor_ClampToPlaneMarker (plane-room check called by Krimp/Krumple updates), Bonus_IsChallengeComplete (bonus goal reached) and
+  SneekWheelGate_UnlockTrapdoors are outside my classes.
 
 ## Actor classes 132-201
 
@@ -758,8 +758,8 @@ message handlers and spawners. 44 classes identified (r2_c132.classes). Many cla
   gone (smoke effect 0x1F, SFX 0x43).
 - 189 TradeItem: 12 item kinds (index at +0x118); TradeItem_Spawn is called from hut and other code with a velocity;
   touching it calls HudItems_Collect (SFX 0x99, HUD item display via 0x03001268).
-- 190 Trapdoor: solid lid; placement +8 = locked; Trapdoor_UnlockAll (called via sub_08086A7C) clears that for all.
-- 191 RoomFxTrigger: commands 1-6 to sub_08080B14 (fields of the state behind 0x030011D8).
+- 190 Trapdoor: solid lid; placement +8 = locked; Trapdoor_UnlockAll (called via SneekWheelGate_UnlockTrapdoors) clears that for all.
+- 191 RoomFxTrigger: commands 1-6 to RoomFxSnow_HandleTrigger (fields of the state behind 0x030011D8).
 - 193/194 Ripsaw Rage: saw rises 0xB0/frame; its +0x130 is the camera anchor used by RoomFxRipsawRage_Update.
   Class 194 stops it once it passes; Ripsaw_Resume is called from player code, Ripsaw_Find from code_01.
 - 197/198 FlameBurst: hidden 60-239 frames, then one burst anim; no collision.
@@ -866,7 +866,7 @@ message handlers and spawners. 44 classes identified (r2_c132.classes). Many cla
 - 313-315 are placed in the Knautilus arena (class 341 in r2_c328) and named structurally: KnautilusArenaBar / KnautilusArenaDeco.
   What they look like in play is not confirmed. Not in .classes.
 - 316 RoomFxTrigger: no placements.
-  - Its code sets the Stormy Seas room-fx state flag at +0x14C (RoomFxStormySeas_SetFlag14C). [tentative] Not in .classes.
+  - Its code sets the Stormy Seas room-fx state flag at +0x14C (RoomFxStormySeas_RequestBigWave). [tentative] Not in .classes.
 
 ### Kroctopus (294-296)
 - Kroctopus_Init spawns three KroctopusTentacle (295).
@@ -943,7 +943,7 @@ message handlers and spawners. 44 classes identified (r2_c132.classes). Many cla
 
 ### Rocket Rush / bananas (344, 345, 347)
 - 344 sits 14 px under the rocket's start (156,1642); 345 sits at the bottom of the shaft (386,5030). The rocket's contact
-  loop (sub_080719DC) handles 0x7E fuel barrel, 0x7F boost barrel (state 0x08070FA8, left/right only, until y <= 330),
+  loop (RocketRushRocket_HandleContacts) handles 0x7E fuel barrel, 0x7F boost barrel (state 0x08070FA8, left/right only, until y <= 330),
   0x49 hazards (hit effect, rocket damage path); 0x1B/0x2A/0x2B contacts are only acknowledged.
 - 08033068 is shared by classes 49 and 347 (class 49 is additionally hidden with flag 0x40). Class 49 itself was not checked.
 
@@ -983,7 +983,7 @@ Scope: code_01 engine helpers, frontend raster effect, HUD panels and counters, 
 - gBgTileAnimLayers (0x03001190): 4 layers of {first timer index, set pointer}. gBgTileAnimTimers (0x030011B0) holds the timers.
 - A set is {u32 count, entries}. Each entry is {u16 first tile, u8 tile count, u8 frame count, frame pointers}.
 - BgTileAnim_SetFrame DMAs the frame's tiles to VRAM at charbase*0x4000 + (layer base + entry tile)*32. BgTileAnim_Advance (BgTileAnim_Advance) steps the timers.
-- gFrameHook (0x030011B4) runs after Camera_Update. gLateFrameHook (0x030011B8) runs in levels and bonus rooms after sub_08085B00. gFlushHook (0x03001180) runs from the *_FlushFrame routines when the game is not paused.
+- gFrameHook (0x030011B4) runs after Camera_Update. gLateFrameHook (0x030011B8) runs in levels and bonus rooms after RoomFx_RefreshOnEnter. gFlushHook (0x03001180) runs from the *_FlushFrame routines when the game is not paused.
 - VBlankCallback_Default (0x080161F0) was missed by the generator.
 - **Correction:** the existing RoomFxKonveyor_VBlank comment says "scanline table 0x080D2230". That data is really a BgTileAnim set (8 entries x 4 frames, layer 3), advanced at speeds taken from gLevelState+0x50/+0x52. Proposed name: gKonveyorTileAnim.
 
@@ -1034,7 +1034,7 @@ Scope: code_01 engine helpers, frontend raster effect, HUD panels and counters, 
   - Collected flags, in item order: 0x30, 0x31, 0x32, (0x31 and 0x32), 0x33, 0x34, 0x35, 0x13, 0x2F, 0x20, 0x37, 0x36.
   - Handed-over flags: item 0 -> 2; 4 -> 0x10; 5 -> 0x15/0x1C/0x1D; 6 -> 0x1A; 7 -> 0x18; 8 -> 0x28; 9 -> 0x21; 10 -> 0x24; 11 -> 0x25. Items 1-3 use flags 5/6.
 - Boss_IsRewardCollected (Boss_IsRewardCollected): tests a boss room's reward flag.
-- sub_080A87A4 (left unnamed): rooms 19/31/38 load boss anim banks 0xD6/0xD7.
+- BossVictory_UsesCranky215 (left unnamed): rooms 19/31/38 load boss anim banks 0xD6/0xD7.
 
 ### Checkpoints and KONG letters
 - gs+0x78 is the current checkpoint room. It is set by the Star Barrel and not saved.
@@ -1048,7 +1048,7 @@ Scope: code_01 engine helpers, frontend raster effect, HUD panels and counters, 
 - HutFunky_*:
   - Menu open/update/close; prize icons; challenge-won flags.
   - IsChoiceUnlocked gates the menu entries. FindVehicleActor and ChoiceToMapVehicle map a menu choice to a map vehicle.
-  - sub_080A069C, 080A06E4 and 080A0F94 are small helpers, left unnamed.
+  - HutFunky_CanSelectPrevVehicle, 080A06E4 and 080A0F94 are small helpers, left unnamed.
 - HutSwanky_*: Init/Update/Draw, menu, prize icons, SayResult. Swanky_IsPrizeScore checks a score against the prize threshold.
 - HutWrinkly_Init/Update: Update sets gs+0x220 (the Banana Queen ride is unlocked) and sets gs+0x210 to 0xE if it was 0.
 - SaveSlotSummary_Create overwrites gGameState with the slot's data (via SaveSlot_Unpack) before it builds the summary sprites.
@@ -1056,7 +1056,7 @@ Scope: code_01 engine helpers, frontend raster effect, HUD panels and counters, 
 ### gGameState field map (gs = gGameState; ends before 0x0300066C)
 | off | size | meaning |
 |---|---|---|
-| +0x00 | u32 | player mode, 0 single / 1 team (set by the PlayerModeMenu handler sub_08077F50; slot +0x10) [tentative] |
+| +0x00 | u32 | player mode, 0 single / 1 team (set by the PlayerModeMenu handler PlayerModeMenu_OnItemEvent; slot +0x10) [tentative] |
 | +0x04/+0x06 | u16 | cheat state |
 | +0x08 | u32 | play time |
 | +0x0C | 3+1 | file name (3 chars; a default is written by GameState_InitNewFile) |
@@ -1120,3 +1120,787 @@ Scope: code_01 engine helpers, frontend raster effect, HUD panels and counters, 
 | +0x21C | | written by the name entries, Options and GameOver |
 | +0x220 | u8 | Banana Queen bird ride unlocked (set by HutWrinkly_Update, read by HutBananaQueen_Init) |
 | +0x221 | u8 | read by KRoolenstein_OpIntroKnautilus |
+
+## Engine core and player Kong (round 3: 0x08000000-0x0801FFFF, 0x08030000-0x0803FFFF)
+The proposed symbols are in `r3_a.sym`: 235 listed functions, 11 functions missed by the generator, and 10 data symbols. No `.classes` file: the one class that could be identified (120) is not certain enough, see below.
+
+### Subsystem notes
+
+#### Collision and grid helpers (code_00)
+- `Grid_GatherLineCells` (0x08002F58) does not depend on terrain. It is called with `(grid, out list, line record {x0,y0,x1,y1})` and returns the cells that the line crosses. The callers are `Grid_CountLineCells`, `Grid_InsertLine` and the terrain/edge builders in code_08 (CameraLines_BuildGrid, WallList_BuildGrid, TerrainList_BuildGrid, ObjGroup4_BuildGrid). See Corrections.
+- The box counterparts at 0x080030EC, 0x0800316C and 0x08003180 have no callers. The generator missed them because nothing references them.
+- `Segment_FlagsFromAngle` gives each segment a single direction bit, stored in segment +0x1C. Floor directions use the bit set 0xA9, ceiling directions 0x56.
+- Edge records carry the unit normal at +0x14/+0x18 (2.14 fixed point). `Grid_SweepPointPushOut` pushes the point back along that normal by the penetration depth plus 0x10, makes at most 3 passes, and restores the start point if the point is still inside. `Edge_CrossDepth` and `Edge_PushOut` (both missed by the generator, no callers) are the same steps written as separate functions.
+- One-frame collision boxes: `Collision_AddTempBox` takes an 0x18-byte node from the pool at 0x03000E68 (the count is at 0x03000E58), sets its world box and links it into gCollisionList. `Collision_TestAll` removes these nodes after its test.
+
+#### World-map surfaces (code_00)
+- The surface records are 0x38 bytes. `gMapSurfaces` (0x03000DFC) points to them and `gMapSurfaceCount` (0x03000E08) holds their number. The records are sorted by +0x18.
+- Surface edges are 0x28 bytes and hold a height at +0x20 (at x0) and +0x24 (at x1).
+- Flag 0x100 means the surface is enabled for the height query. Flag 0x200 means `MapSurface_Sweep` skips the surface or edge; `MapSurface_Enable` and `MapSurface_Disable` toggle it.
+- `Mover_MoveOnMap` is the world-map version of Mover_Move. It is used by WorldMapKong, WorldMapPartner and MapVehicle4.
+
+#### Toboggan fields (class 41, code_01)
+
+| Offset | Meaning |
+|---|---|
+| +0x150 | on ground |
+| +0x151 | on ground in the previous frame |
+| +0x154 | ground angle (`Toboggan_GetGroundAngle`) |
+| +0x158 | ground angle in the previous frame |
+| +0x160 / +0x164 | velocity |
+| +0x168 | buffered jump |
+| +0x16C | tilt |
+| +0x170 | spin speed |
+| +0x174 / +0x178 | rider anchor |
+| +0x182 / +0x184 | tilt limits |
+| +0x192 | tilt threshold for damping |
+
+- In pipe rooms (room flag 0x10000), `Toboggan_SpawnSprayEffect` spawns water spray with sfx 0xB3. In snow rooms (room flag 0x20000) it spawns snow with sfx 0xD.
+
+#### Animal crates
+- `EllieCrate_GetAnimalClass` maps placement +8 values 0-4 to classes 22-26: Ellie, Enguarde, Squawks, Squawks (purple) and Squitter.
+- `ParryCrate_HandleMessage` spawns class 27 (Parry) and stores it in gPlayerData +0x3A8.
+- 0x08018E0C (Init) and 0x08018E90 (Update) have no references. They implement a flying follower that keeps a singleton in gPlayerData +0x39C, and its animations sit next to Parry's. Its three helpers are named `UnusedFollower_*` and marked dead code.
+
+#### Carryable barrels
+Classes 20, 17 (SteelBarrel) and 15 (TntBarrel) share one layout:
+- states: Float (in water, registered as a Solid platform), Idle (resting or falling, node group 26), Held, Thrown and Dropped (TNT only);
+- a HandleHits routine that runs over the sensor hit list.
+
+`Barrel_GroundFriction` is shared by classes 15, 17, 18 and 20. `Barrel_SpawnDebris` spawns the effect-0x25 pieces.
+
+#### Squirt (boss)
+
+Eye records:
+
+| Location / offset | Meaning |
+|---|---|
+| actor +0xB8 | left eye record |
+| actor +0x148 | right eye record |
+| eye +0x24 | collision node, group 0x67 |
+| eye +0x38 | node message (0x14 = hit) |
+| eye +0x3C | anim channel, bank 0xE7 |
+| eye +0x40 | hit count, at most 2 |
+| eye +0x44 | eye state |
+| eye +0x4C | open request |
+| eye +0x50 | close request |
+| eye +0x54 | blink request |
+
+Eye states: 1 open, 2 closed, 3 opening, 4 closing, 5 hit once, 6 hit twice.
+
+Mouth and boss fields:
+
+| Offset | Meaning |
+|---|---|
+| +0x1E4 | mouth part (bank 0xE6) |
+| +0x1F8 | mouth state: 0 open, 1 closed, 2 opening, 3 closing |
+| +0x1D8 / +0x1DC | blink timer / blink request |
+| +0x1E0 | 1 while Squirt can be hit |
+| +0x238 | internal step |
+| +0x240 | rounds left (`Squirt_CountRounds`: 0x1C-byte pattern records at 0x086ED1AC) |
+| +0x244 / +0x254 | 4 spray actor slots and their ids |
+| +0x264 / +0x268 | reward actor and its id |
+| +0xA8 / +0xAC / +0xB0 / +0xB4 | shake strength / shake timer / shake offset |
+
+Boss state order: Attack, then EyesCycle, then Vulnerable. From Vulnerable it goes to NextRound (back to Attack) or to Beaten, then Defeated.
+
+#### Held enemies
+`HeldEnemy_Set{Drop,Held,Released,Thrown}State` choose a state routine by the object's class:
+- 140/141 KnikKnakYellow;
+- 161/162 Knocka/Kracka;
+- 246.
+
+`HeldObject_CopyMover` copies the mover into the slot each class uses: +0x118 for KnikKnakYellow, +0xD4 for Knocka and 246, +0x104 for the others.
+
+#### Class 120 ("Sled120") [tentative]
+- It uses the same sled bank 342 (0x156) as the Toboggan and attaches the lead Kong through gPlayerData +0xBC. It has ride, zone-ride, hop and jump states.
+- It has no placements. Its Init destroys the new actor when another class-120 actor already exists.
+- 0x08033904, missed by the generator and unreferenced, is a second init. It counts class-55 actors and starts `Sled120_StateWaitRiderInZone`.
+- It is probably an older toboggan implementation. That is not certain enough to rename the class, so it is not in a `.classes` file.
+
+#### NpcCranky (class 214)
+- `NpcCranky_SetKeys` lets a cutscene drive the actor with scripted d-pad bits at +0x68/+0x6A.
+- 0x080351BC is a missed entry point that starts `NpcCranky_StatePlayAnim`.
+
+#### Player Kong (0x0803xxxx)
+- `PlayerKong_UpdateFrame` checks for water entry. A submerged Kong in a normal state switches to Dixie_StateSwim, or to 0x080433B4 when riding an animal. It then calls `PlayerKong_UpdateInWater` or `PlayerKong_UpdateOnLand`.
+- `Dixie_StateHangHandle` handles grab handles in node group 0x54 (DoorHandle, KRoolBarrelSwitch). It keeps the handle in gPlayerData +0x1A0.
+- `PlayerKong_ScanTobogganBoxHits` checks the three extra toboggan boxes at data +0x280.
+
+### Fake function starts
+These are listed as functions by the generator, but they are labels inside other functions. Do not name them.
+
+- **Epilogues reached by a long-branch `bl` used as a goto:**
+  - 0x08011130: epilogue of BgLayer_StreamRows;
+  - 0x080119B0: epilogue of BgLayer_StreamColumns.
+- **Internal labels of BgLayer_StreamRowsTiles** (branch targets of `bl`-as-goto): 0x08011B28, 0x08012568, 0x0801257E, 0x08012FE6.
+- **Internal labels of BgLayer_StreamColumnsTiles:** 0x08013168, 0x08013A0E, 0x08013A2E, 0x080142F0.
+- **Thumb halves of the ARM-to-Thumb veneers:** 0x080156DC (AdaptiveHuffman_InitTree_Arm) and 0x080158BC (AdaptiveHuffman_Rescale_Arm).
+- **Mode-switch tail of RandomBelow_impl:** 0x08015AAC and 0x08015ABC (the ARM/Thumb tail).
+- **Particles_BuildOam veneer:** 0x08015C04 (ARM entry) and 0x08015CB4 (exit).
+- **Labels and epilogue in PlayerKong_ResolveContacts:** 0x08037CD2, 0x08037D9C, 0x08037E24.
+- **Labels in PlayerKong_ScanSensorHits:** 0x080382D4, 0x0803A592, 0x0803A5A0, 0x0803A744, 0x0803A748, 0x0803A7A4, 0x0803A7AE.
+
+That makes 26 fake starts.
+
+### Missed by generator, not named
+- **0x0801F544:** an unreferenced class-17 roll state, the counterpart of `Barrel20_StateRoll`. It has no setter, so its role is not confirmed.
+- **0x08033904:** an unreferenced alternate init for Sled120 (see above).
+
+### Corrections
+- **0x08002F58 `Grid_GatherLineCells`:** the routine is a generic grid line walk `(grid, out, line)` and is used for edge grids and camera grids as well as terrain. Suggested name: `Grid_GatherLineCells`. The comment "touched by the sweep" should become "cells crossed by the line".
+- **0x08020F04 (outside this range, unnamed, unreferenced):** it sets the roll/release state for classes 15 and 20. This is the only place `Barrel20_StateRoll` is set.
+
+### Counts
+- **Unnamed functions in range at start:** 261.
+- **Named by me:** 235 of those 261, 55 marked [tentative].
+- **Also named:** 11 missed-by-generator functions and 10 data symbols.
+- **Fake function starts:** 26.
+- **Still unknown:** 0 of the listed functions. The 2 missed starts above (0x0801F544, 0x08033904) are left unnamed because they have no references to confirm their role.
+
+## Barrels, enemies and boss script engines (round 3: 0x08020000-0x0802FFFF)
+This range holds actor-class code, not player code: carryable barrels,
+Bazuka (98-102), Bazza (105/106), Booty Bird (125/126), and the bosses Arich (202/203),
+Barbos (267 plus missile shell), Belcha's Knik (246), Bleak (317-319), Kaos (249-252),
+KRoolenstein (258 and the electric field) and Kroctopus (294). The only player-related pieces are the
+throw speeds (Barrel_SetThrowVelocity, BelchaKnik_SetThrowVelocity) and the HUD animal icon lookup.
+
+### Barrels (classes 15, 17-20)
+- Throw speeds depend on the lead Kong (Dixie, Kiddy) or on Ellie. Holding Up gives a high throw and
+  turns on friction mode 10 (Barrel_ApplyFriction instead of Barrel_UpdateThrownVelX).
+- Barrel data block (actor +0x68): +4 vy, +8 gravity, +0xC max fall speed, +0x10 friction.
+- DkBarrel_UpdateCallSfx plays sfx 0x70/0x71 on a timer while the partner Kong is missing
+  (gGameState+0x1B and +0x1D both 0). Only the first visible barrel plays it, so several barrels do
+  not play it together.
+- AnimalBuddy_GetHudIconAnim maps an animal class to its HUD icon anim. HudAnimalIcon_Start stores the result
+  in gGameState+0x54, which HudAnimalIcon_Update reads.
+- gPlayerData+0x74 seems to hold the object the Kong stands on: Barrel_AnimateRoll copies the barrel's
+  roll speed to the player's anim when it equals the barrel [tentative].
+
+### Unreferenced critter code (0x08022680-0x08022E70)
+There is a group of init/update/destroy routines with their states (0x08022680 setup, inits
+0x080226CC/E4/FC/714/72C, update 0x08022744, destroy 0x08022760; inits 0x08022CA4/BC; a path-follower
+block around 0x08022D54-0x08022DB0). No class table entry or literal pool points to them. The generator
+did not split the inits, so I named only the states it did split, as UnusedCritter_* /
+UnusedPatroller_* / UnusedPathCritter_* [tentative]. These names describe what each state does, not
+which enemy it was.
+
+### ActorList_FindNone / ActorList_UnhideFound
+The search loop always ends with NULL. The caller then clears flag 0x40 on a NULL result, so it does
+nothing. Dixie_StateLevelEnd and others call it. It is probably a search that was left stubbed out.
+
+### Boss script engines
+- Arich: script pointer +0x1AC walks an array of state pointers (table 0x086ECD28). The value
+  0x08023BCD separates phases (Arich_RewindToMarker / Arich_SkipToNextMarker). A barrel hit
+  (message 0xD) skips to the next phase. Pose index +0x198 (0-9) drives the leg/body frames.
+- Barbos: 8-byte steps at 0x080DF9BC (+0xD0 step pointer, +0xD4 index; Barbos_GotoStep).
+  Enguarde attacks (messages 0xB/0x12) are the damage source.
+- Bleak: 12-byte {fn, a, b} steps at 0x086ECE38, index +0x138. Sub-states use +0x130 (fn) and
+  +0x134 (entered flag). The step table refers to three `bx lr` stubs as markers. The generator missed
+  them, and I added them as Bleak_OpLoopStart (0x08028DA4), Bleak_OpLoopEnd (0x08028DA8) and
+  Bleak_StateIdle (0x08028DAC).
+- Kaos: 12-byte steps (+0x114 step pointer, +0x11C index). In Kastle Kaos (room 0x32) with game flag
+  0x67 set, it goes straight to the break-apart op.
+- KRoolenstein: 16-byte steps (+0x15C step pointer, +0x1B0 index). The alternate anim banks 0xFB/0xFC
+  show the tumbling form, and bank 0xFD is the skeleton overlay used when he is electrocuted.
+- Kroctopus: 12-byte steps at 0x080E172C (+0x1A0 record, +0x1A4 index; record +0 = state,
+  +4/+8 = arguments). +0x1A8 = loop index, +0x1B0 = timer, +0x1B4 = bomb fuse, +0x1B8 = double bite
+  flag, +0x1CC = hurt-flash phase, +0x114 = chosen tentacle (0 left, 1 middle, 2 right; see
+  Kroctopus_GetPlayerZone). The eye structs are at +0x120 and +0x160 (+0 mode, +4 saved mode).
+- A common pattern: X_AdvanceOnHit / Kroctopus_OnTentacleHit step forward through the list until the
+  step's state is the hurt state. They set flag 0x400 to re-enter it if it is already active.
+
+### KRoolFx (gKRoolFx 0x030011C0)
+The electric field used in the KRoolenstein fight. Fields: +4 mode, +8 blend, +0xC timer,
++0x10/+0x14 window x, +0x18/+0x1C window x set by the spark, +0x20 on-time, +0x24 delay. It has its own
+VBlank and split-line handlers. a_core's Camera_SplitLineIrq calls KRoolFx_SplitIrq. Hum sfx 0xB5.
+
+### Weak / structural names
+Barbos_OpSet90, Kaos_OpSet1A0, KRoolenstein_OpSetCannon8C and KRoolenstein_OpSetCannonHold only
+store a field, and I do not know what the field means.
+
+### Fake function starts
+None found in this range.
+
+### Corrections
+None.
+
+### Counts
+- Unnamed at start: 287
+- Named by me: 287, plus 3 missed by the generator (Bleak markers), 290 lines in r3_b.sym; 36 marked [tentative]
+- Fake starts: 0
+- Still unknown: 0 (the four structural names above are the weakest)
+
+## Dixie/Kiddy twins and partner states (round 3: 0x08040000-0x0805FFFF)
+Method: I wrote a token matcher over asm/us. It masks labels and literal-pool words but keeps immediates. Each unnamed
+function was paired with its byte-structure twin, usually the other Kong's copy. I named the Dixie side from the code
+and gave the twin the same name with the other prefix. Partner replay states were matched to lead states through the
+action ids. I read the action -> state jump table in Partner_ReplaySnapshot and the action each lead state records
+with Player_RecordAction.
+
+### Layout facts
+* Lead copies: Dixie code_03/04 up to 0x08047F00, Kiddy 0x08047F28-0x08054B00. Order and shape match one-to-one.
+  Animation literals differ: Dixie uses 0x086ED9xx-0x086EDCxx and Kiddy uses 0x086EE2xx-0x086EE44x. Ellie, Squitter,
+  Squawks and Enguarde anims (0x086EC4xx-0x086EC5xx) are on the animal's channel, so their helpers are shared by both
+  Kongs (prefix `Player_`).
+* Some helpers are used across the copies. DixiePartner barrel states call the Kiddy-block decel copy (0x08052ECC).
+  KiddyPartner barrel states call the Dixie-block copy (0x0804629C). DixiePartner_StateRun calls the Kiddy run accel.
+  The two ThrownAccelX copies are each used by the other Kong's Thrown state. I named those by their user.
+  0x08044728 and 0x08044970 are byte-identical functions.
+* Kiddy physics differs from Dixie's: walk max 0x180 (Dixie 0x1B0), swim decel 5 (Dixie 0x14), slower run anim
+  rates (0x2D/0x19 vs 0x41/0x24).
+
+### Action ids completed (Player_RecordAction -> partner state)
+* 2 JumpLow, 3 ClimbJump, 4 JumpAlt, 5 Hop, 6 HangDrop, 7 SwimExit, 8 HandleJump, 9 jump/fall, 0xB Fall, 0xC FallAlt.
+  The Dixie_StateJump entry stubs pick the id from the anim the wrapper set. The partner states for 3-8 and 0xC are
+  tiny stubs that run *Partner_StateJump.
+* 0x12/0x13 BallJump, 0x14/0x15 HardFall, 0x16-0x19 Ellie, 0x24/0x25 fuse climb, 0x26 InBlast, 0x27 InBarrel33,
+  0x28 InBarrel93, 0x29 WarpBarrel, 0x2A InBarrel35, 0x2B InBarrel21, 0x2C ToAnimal, 0x2D HiddenInObject,
+  0x2E/0x2F Blasted, 0x37 barrel-carry fall, 0x38 room entry, 0x3D/0x3E pit deaths, 0x40 InBonus/InBarrel28,
+  0x49/0x4A LevelEnd, 0x50/0x51 Climb, 0x52/0x53 handle, 0x54/0x55 Hang, 0x56/0x57 WalkOut, 0x58/0x59 Offstage,
+  0x5A flagpole.
+* Partner "Match*Anim" helpers convert the lead's snapshot anim (+0x2C, the other Kong's script) to the equivalent
+  own script. The time is rescaled with Anim_RescaleTime, and they return 1 when the anim was recognised.
+
+### New state/field facts
+* Handle hanging: ScanSensorHits stores the DoorHandle (class 135) or KRoolBarrelSwitch (259) in gPlayerData +0x1A0.
+  0x08065C74 returns the grip y offset by class (0x87/0x103). The lead hangs (0x0803FFB0 / Kiddy_StateHangHandle). A
+  partner thrown into a handle pulls the lead after it (`*_StateFlyToPartner`, sfx 0x5F). That partner then holds
+  the handle (data +0x3FC).
+* Fuse rope: FuseFlame (class 179) registers group 95. The Kong climbs it with the climb anims, and +0x310 holds the
+  node pointer, whose +0 is the x the Kong is snapped to. Actions are 0x24/0x25. Rope climbing uses 0x50/0x51.
+* Toboggan: 0x0803F748 / Kiddy_StateRideToboggan is the ride state (group 0x43 contact, data +0x1C8 = sled,
+  actor +0x104 = 4, sfx 0x88). Dying in a pit while on it uses *_StateFallInPitToboggan.
+* Pit death: Mover_TouchesSolidType4 (mover contact list +0x22 count, entries from +0x30) tests for contact type 4. The land
+  physics routine then enters *_StateFallInPit. Ellie_/Squitter_StateRunAway use the same test to stop.
+  Kong-Fused Cliffs forces the pit death via Player_StartFallInPit.
+* Flagpole: group 56 stores the flagpole actor in data +0x3BC, and *_StateFlagpole snaps the Kong to it.
+  LevelFlagpole_UpdateFlag recolours the flag by level status: palette 0x35 for status 2, 0x36 for 3, 0x37 for 1.
+* Ride object: falling (vy > 0) onto a SteelBarrel in state 0x0801F2C0 stores it in data +0x74 and enters
+  *_StateRideObject. With Dixie leading, falling onto the partner does the same, with sfx 0x6E.
+* Ellie: +0x14C drink tick counter, +0x14D water count (max 7), +0x178 drink sfx handle, +0x160 stampede forced run.
+  +0x3A4 holds the Murky Mill Sneek anchor that scares Ellie. That only happens in room 6 when the anchor is within
+  0x31 px.
+* Stampede Sprint (room 51): PlayerKong_UpdateMain starts *_StateEllieStampedeStart while riding Ellie in the x
+  window 0x460-0x2697 px.
+* Enguarde: +0x3B0 dash flag, +0x3B4 brake amount.
+* Rocket Rush: RocketRushRocket code sets gPlayerData +0x1AE (hit with a partner), +0x1AF (hit with no partner) and
+  +0x1B0 (rocket anim done).
+* Star Barrel restart: EnterLevel stores the star barrel record in data +0x1A8 and sets *_StateCheckpointStart. That
+  state is hidden, and Player_TransformIntoAnimal places the Kong by the barrel's type.
+* Krack-Shot Kroc crosshair and Funky's hut put the lead in *_StateOffstage (hidden, still) via Player_EnterHiddenState.
+* Hitbox_SetRotated: gHitboxDefs entries are 8 bytes {s16 x0, x1, y0, y1}. Toboggan_Update rotates the box centre
+  with Sin/Cos (8.8).
+
+### Fake function starts
+* 0x08056BC6, 0x08057884, 0x08057CE6: internal labels of Partner_Follow, reached with b/bl (as documented).
+* 0x08058698: the epilogue of Partner_ReplaySnapshot, used as a long-branch target.
+
+### Generator-missed functions proposed (in r3_c.sym, comment says "missed by generator")
+* Partner hidden states: 0x0805A7B8-0x0805A818 step 0xC (Dixie) and 0x0805E80C-0x0805E86C (Kiddy). Each is 12 bytes
+  and sets flag 0x40.
+* Other stubs: 0x0805ADF0 / 0x0805EE18 (action 0x36, bx lr), 0x0805B2D8 / 0x0805F340 (action 0x3E) and 0x0805BD1C
+  (action 0x58). The Kiddy copy of 0x0805BD1C, at 0x080600AC, is outside my range.
+
+### Suggestions outside my range (not in .sym)
+* code_03: 0x0803FFB0 Dixie_StateHangHandle, 0x0803F748 Dixie_StateRideToboggan, 0x0803AB44 Dixie_StateHurtToboggan,
+  0x0803AC94 Dixie_StateHurtHandOver, 0x0803E190 Dixie_AnimMove, 0x0803FBC8 Dixie_ClimbAccelY,
+  0x0803626C Dixie_UpdateMovement, 0x080363F0 Dixie_PhysicsWater, 0x08036564 Dixie_PhysicsLand.
+* code_06 predicates and helpers, by the state pair each one compares:
+  * 0x08062E18 Player_IsHurtToboggan, 0x08062E70 Player_IsFlyingToPartner, 0x08062EC8 Player_IsAtLevelEnd,
+    0x08062EF4 Player_IsEnteringRoom, 0x08062F20 Player_IsHanging, 0x08062F4C Player_IsClimbing,
+    0x08062FA4 Player_IsInBarrel28, 0x0806302C Player_IsTaggingInSwim, 0x08063098 Player_IsCheckpointStart.
+  * 0x080630C4 Player_IsHurtHandOver, 0x0806311C Player_IsRidingObject, 0x080631F4 Player_IsRidingToboggan,
+    0x080632D0 Player_IsSettingDownBarrel, 0x0806355C Player_IsAtFlagpole, 0x080636D8 Player_IsFallingOffLedge.
+  * 0x0806371C Player_IsHardFalling, 0x080637DC Player_IsTeamHardFalling, 0x0806388C Player_IsHangingOnHandle,
+    0x080638B8 Player_IsWalkingOut, 0x0806393C Player_IsEllieSwimming, 0x08063A44 Player_IsEllieInhaling.
+  * 0x08063A70 Player_IsEllieScared, 0x08063A9C (same test as 0x08054B18), 0x08063B98 Player_IsHiddenInObject,
+    0x08063BC4 Player_IsClimbingFuse, 0x08064454 Player_SetOffstage.
+  * 0x08065C74 Handle_GetGripOffsetY, 0x0806455C Mover_TouchesContactType4.
+
+### Corrections
+* Dixie_StateLoseKong2 (0x0803A864): the comment says it calls Player_PlayAnimalCrySfx. It is only a 12-byte wrapper
+  that runs Dixie_StateLoseKong. The Kiddy twin, 0x08048D64, just runs Kiddy_StateHurt. The name is fine; the
+  comment needs fixing.
+* Player_SlowDownX (0x08040DFC) is the Dixie-block copy, used by Dixie's Ellie states. Its byte-identical copies are
+  Kiddy_SlowDownX and the two *_EnguardeSlowDownX.
+
+### Counts
+* Unnamed at start: 294.
+* Named by me: 290, plus 23 generator-missed stubs (313 lines in r3_c.sym).
+* Fake starts: 4 (above).
+* Still unknown: 0. Weakly understood ones are marked [tentative] in their comments:
+  * Partner_HasFlag400: the meaning of +0x400 is unknown.
+  * SteelBarrel_IsAnim27: structural name only.
+  * the *_StateHardFall family: inherits the tentative Dixie_StateHardFall meaning.
+  * *_StateWalkOut and *_StateRoomEntry: these exit and entry walks were not checked in the emulator.
+* No new actor classes identified, so there is no r3_c.classes file.
+
+## Player helpers, huts and sound internals (round 3: 0x08060000-0x0806FFFF, 0x080A0000+)
+0x0806xxxx is the end of the player library (movement helpers, Kong/animal spawning, the long run of
+`Player_Is*` state predicates, held-object placement, rider offsets, per-room player quirks), followed by
+actor classes: Gleamin' Bream, grab handles, Karbine, Klasp, Knik-Knak, Knocka, KONG letters, Kroc crosshair,
+Kuff 'n' Klout, Lemguin, Lurchin, Nibbla, Nid, the moving platforms, Platform344 and Re-Koil.
+0x080A0000+ is huts (Funky, Swanky, build effects), the save prompt, menu sprite lists, background
+trims, room names, the iris wipe, level pause, boss victory, water splash, HUD panels, bonus rooms, the banana
+drawer, the ARM sound mixer internals, small sound reset helpers and two libgcc helpers.
+
+### Player data block (gPlayerData, 0x428 bytes): fields used here
+- +0x2C/+0x30 velocity, +0x34 gravity, +0x40/+0x44/+0x48 pending push velocity and its flag
+  (PlayerKongs_SetPushVelocity) [tentative], +0x50/+0x52 keys, +0x58 in water, +0x70 held object,
+  +0x74 object the Kong stands on, +0x91 clamp to the screen.
+- +0x1A8 animal barrel / source object (its +0xC names the animal class), +0x1B4 hurt flicker timer,
+  +0x1B6 second timer, +0x1B8 invincibility timer, +0x1BC sfx handle, +0x1C4 low-gravity flag
+  (Player_SetLowGravityRoom: Low-G Labyrinth rooms 24/95/96), +0x2F8 blocking object, +0x30C push x velocity.
+- +0x344/+0x346 position of the barrel's placement (Player_HandleBarrelContact), +0x350/+0x358 ridden animal
+  actor and class, +0x3F7 = 1 for Dixie's block.
+- PlayerKong_GetMoveVelocity scales by 0x90 in low gravity (0xC0 for the class-1 Kong riding animal 0x19).
+
+### Player_Is* predicates (0x08062E18-0x08063DA8)
+Each compares gPlayerActor+0x5C with a Dixie state and its Kiddy twin (some add animal states). I named them
+after what the tested state does. When I identified the state only from its code, the name is marked
+[tentative] and the comment gives the state address. Two predicates (0x08062FFC, 0x08063718) are `return 0`.
+0x08063220 and 0x0806324C are two more predicates. The generator missed them and nothing references them.
+
+### Carry events
+Carryable objects (KnikKnak 140/141, Knocka 161/162, class 246) get four callbacks through dispatchers outside
+this range: 0x08033690 dropped (PlayerKong_DropHeldObject), 0x080336C4 picked up, 0x080336F8 put down
+(called from state 0x08045E3C) and 0x0803372C thrown. CarriedObject_GetCarryData returns actor+0x68+0x10 for
+barrels and 0 for these classes.
+
+### Classes
+- Gleamin' Bream (144/145): a hit lights the room through 0x08084ED0 for placement x 60 frames (+0xDC).
+- GrabHandle_GetHangOffsetY: class 135 uses the hitbox middle - 4 px; class 259 (KRoolBarrelSwitch) -7 px.
+- Karbine (163/164): class 164 follows the player's y; the fire state spawns fireball 165/166 with sfx 0x65.
+- Klasp (97): patrols its rope and chases a player hanging (Player_IsHanging) within 60 px vertically.
+- KrocCrosshair: Seek drifts to the nearest class-175 placement; Target follows the player for 300 frames
+  with sfx 0xA4 beeps, then Fire waits 60 frames and spawns CrosshairShot. When placement +8 is 0, Init sets
+  an empty state at 0x0806B1CC (missed by generator).
+- Lurchin_StateKnockedAway is the Barbos Barrier (room 38) version: it bounces between x 0xA0 and 0x168
+  and goes to Defeated below y 0x190.
+- Nibbla 181: hunger timer at +0x154. The follow point is 48 px behind the player.
+- Moving platforms (classes 127-131 and 344 share Platform_GetSizeParam). Platform344_Init sets an empty
+  state at 0x0806F76C (missed by generator). Platform344_Activate(id) starts the platform with that id.
+- No new classes, so there is no r3_d.classes file.
+
+### 0x080A range notes
+- HutBuildFx_*: the spark (effect 0x31, sfx 0xA2) and wood-chip (effect 0x77, sfx 0x6B) sequence that
+  Bjorn's and Funky's huts run after an item hand-over.
+- NpcFunky_CheckUnlocked: three NPC variants gated by game flags 0x30, 0x31+0x32 and a 46-DK-Coin count.
+- MenuSpriteList_Alloc: n x 0x14-byte nodes {sprite, SpriteWave flag, x, y, next}, used by the
+  0x0807D7xx-0x0807D9xx menus. MenuWidget_FreeSprites frees them.
+- Room_GetNameTextRef: level record +0x30 text id (441 = world names, 4 = hut names), +0x34 line index.
+- IrisWipe table 0x087000E8: one entry {u16 anim 0x4B, u8 0, u8 3}. The meaning of the last byte, which
+  IrisWipe_GetKindPalette returns, is [tentative].
+- Bonus_IsChallengeComplete gates BonusCoin_StateHidden. It reads the boss-victory state
+  (LevelState_GetBossVictoryState, gLevelState+0x68) in boss rooms and the bonus counters for types 1-4.
+- Sound mixer (all ARM, run from IWRAM):
+  - 0x03001410 is the per-frame channel budget. Snd_SetMaxMixChannels sets it to 8.
+  - SndArm_Mix copies the budget, and SndArm_MixChannel calls SndArm_MixChannelSamples for each sfx channel
+    and track channel in state 0x11/0x12.
+  - The first mixed channel stores into the buffer 0x03002850 and later channels add to it. Each mixed
+    channel uses one unit of the budget.
+  - When the budget runs out, the remaining channels only advance (SndArm_SkipChannelFrame).
+  - When no channel was mixed, SndMix_ClearBuffer clears the buffer.
+  - SndArm_HandleSampleEnd handles loop types: 1/3 stop the channel (state 0x10), 2/4 rewind by the loop length.
+- Snd_ResetTrackPitchBends fills 16 words at 0x03001420 with 0x2000. That is the usual pitch-bend centre
+  value, so the name is [tentative].
+- 0x080DF3F0 is a 64-bit logical shift right and 0x080DF494 a 64-bit negate. They are the libgcc helpers of
+  the soft-double code (__fixdfsi, __pack_d, _fpmul_parts), named __lshrdi3 and __negdi2.
+
+### Fake function starts
+- 0x080A0326: tail of HutFunky_Update (already known).
+- 0x080AD224: a default-case tail inside Bananas_InitForRoom's jump table. Bananas_InitForRoom reaches it
+  with `bl` used as a long branch. It is not a separate function.
+- 0x080C01FA: data decoded as Thumb code (meaningless stores into `[rX, #0x64]`, `bx pc` at the end) and
+  never referenced.
+- 0x080C03D0: data (119896 bytes) decoded as ARM. It has `.word`-style garbage and no references.
+- 0x080DF510: everything after memcpy to the end of the ROM (7.4 MB) is data, not one function.
+
+### Corrections
+- 0x08049418 Kiddy_StateSwitchSwim should be Kiddy_StateSwitchSwim. It is entered on L/SELECT while both
+  Kongs swim, is the Kiddy twin of Dixie_StateSwitchSwim, and Player_IsSwitchingSwim tests the two together.
+- docs/subsystems.md (Partner_UpdateMotion): "swim-hurt state" should read "swim-switch state" for the
+  same reason.
+- Player_IsFalling (existing) tests 0x0803D458, which us.sym names Dixie_StateBallJump. One of the two names
+  is wrong. Player_IsInFallState (0x080636D8) tests the real fall states. Someone should check the
+  0x0803D458 state.
+
+### Counts
+- Unnamed at start: 242 (175 in 0x0806xxxx, 67 in 0x080A0000+).
+- Named by me: 228 (173 + 55), plus 4 missed by the generator (0x08063220, 0x0806324C, 0x0806B1CC,
+  0x0806F76C). That is 232 lines in r3_d.sym, 29 of them marked [tentative].
+- Fake starts: 5 (0x080A0326, 0x080AD224, 0x080C01FA, 0x080C03D0, 0x080DF510).
+- Still unknown: 9
+  - 0x0806311C: predicate for Dixie state 0x080467F4. A jumps off at y-20, and sfx 0x6E plays when data
+    +0x74 is the partner. I could not identify the move.
+  - 0x08063BC4: predicate for state 0x080400CC (actions 0x24/0x25). Not identified.
+  - 0x080AC550: empty `bx lr` stub called from EnterLevel. Gives no evidence.
+  - 0x080AC554: empty stub called from PlayerKong_ResolveContacts. Gives no evidence.
+  - 0x080AC55C: empty stub called from Enguarde_HandleAttackHits and 0x080382D4. Gives no evidence.
+  - 0x080AC560: empty stub called from EnterLevel. Gives no evidence.
+  - 0x080AF468: zeroes 16 entries (stride 8) at 0x030012F0 on song start. The table's meaning is unknown.
+  - 0x080AF4E8: fills 16 words at 0x030023F0 with -1 on song start. The table's meaning is unknown.
+  - 0x080AF554: zeroes 16 bytes at 0x030014B0 in Snd_Init. The table's meaning is unknown.
+
+## Rocket Rush, frontend menus and room effects (round 3: 0x08070000-0x0807FFFF)
+### Actor classes
+
+#### ReKoil (111-114)
+- Hop state 0x0806FE84 and air state 0x0806FF30 are outside my range. On landing (+0xA4 bit 0), 0x0806FF30 goes to ReKoil_StateLand. That state plays a landing script once, then goes back to the hop.
+- 0x0806FAF0 (outside my range) is the ReKoil message handler. Its hit codes lead to ReKoil_StateDefeated. Suggested name: ReKoil_HandleMessage.
+- In most actor states, actor flag 0x400 at +0x10 means "first frame in this state". Code tests it to reset the animation channel (+0x20) and do one-time setup.
+
+#### BarrelSpawner (186-188), multi mode
+- Placement +8 = extra barrels allowed. The spawner keeps up to placement +8 + 1 barrels:
+  - 4 slots: +0x70 actor, +0x80 actor id (-1 = free), +0x90 spawn sequence number (counter at +0xA4);
+  - +0x68/+0x6C = the newest barrel and its id.
+- When the newest barrel has left the spawn point:
+  - list not full: spawn another one;
+  - list full: the oldest barrel is removed (Barrel_StartBlinkOut).
+- While the list is full and the newest barrel is still on the spawn point, it blinks (flag 0x40 toggles every 16 frames).
+- This confirms the existing [tentative] on BarrelSpawner_StateMulti.
+
+#### Rocket Rush rocket (342), actor fields
+- Position and velocity:
+  - +0x204/+0x208: position at the start of the frame;
+  - +0x304/+0x308: x/y velocity, clamped to +-0x180 x and +-0x240 y (+-0x300 y while boosting);
+  - +0x30C: deepest y reached. The main jet only pushes up while the rocket is moving down or is within 10 px of that depth.
+- Animation channels:
+  - +0x20C body (bank 0x114, frames 0-8 = movement direction);
+  - +0x210 timer that makes the body frame random;
+  - +0x214 boarding animation.
+- Jets, each a 0x14-byte block {+0 on, +4 flip, +8 phase 0-3, +0xC intensity, +0x10 channel}:
+  - +0x2C8 main jet (bank 0xF5);
+  - +0x2DC jet that pushes right;
+  - +0x2F0 jet that pushes left (bank 0x116 for both side jets).
+  - Each jet also has a sensor (+0xD8, +0x118, +0x158) that sends message 0x26 to group-0x49 hazards. The flames destroy hazards.
+- Fuel:
+  - +0x228 fuel, 0x10000 = full tank. Boarding gives half a tank. A fuel barrel adds a quarter.
+  - Burn per frame: 4 base, +0x28 for the main jet, +0x18 per side jet.
+  - Wall impacts also cost fuel. A wall hit with an empty tank makes the rocket explode.
+  - +0x22C is the fuel level shown on the gauge (three HUD sprites from bank 0xD). It flashes below a quarter tank.
+- +0x318/+0x31C blink flag and timer; +0x320 hidden; +0x324/+0x328 engine loop (sfx 0x66) pitch and volume.
+- State flow: Idle -> (Kong touches it) Board -> Fly.
+  - Boost barrel (class 345, group 0x7F) -> Boost -> AscendToPad (y <= 330 px, steers to x = 205) -> Land (y <= 250 px) -> Exit -> Idle.
+  - Explode -> Crashed. Crashed is at 0x08071230, missed by the generator.
+- Player-side flags set through the code_05 helpers: gPlayerData+0x1AE (hazard hit with a partner present), +0x1AF (crash), +0x1B0 (rocket landed, Kong gets out), +0x1B1 (explosion finished).
+- Pad trigger: Platform344_Activate(id) puts the class-344 actor with placement +8 == id into state 0x0806F770.
+
+#### Sneek (87-89)
+- Shared init: node group 0x40, mover, snapped to the ground.
+- Walk -> Turn at the patrol end. Hit codes -> Defeated.
+- Sneek_SpawnDefeated is the "knocked-out Sneek" spawned by SneekWheel.
+- Class 89 is placed only in Stampede Sprint.
+  - After a turn, a class-89 Sneek checks one player state (Dixie 0x08043514 / Kiddy 0x080506D0). That state sits between the Ellie-barrel and Enguarde states and reads the ridden animal at gPlayerData+0x350, so it is an Ellie state.
+  - If the player is in it, the Sneek stops in a special pose (script 0x086EF078). This is probably the "Ellie is scared of Sneeks" interaction [tentative].
+
+#### Other classes
+- KillerBees (169) fields: +0xB4 start x; +0xB8 start x + placement +0xA px.
+  - The wait state compares the player's *y* with +0xB8, which is an x value. This looks like an original bug.
+- SwitchBarrel (103) placement fields:
+  - +0xA group; +0xC look in the normal state, +0xE look in the switched state (0/1/2 -> banks 0x28/0x2E/0x27);
+  - +0x10 revert timer (value * 60 / 256 frames, 0 = stays switched).
+  - SwitchBarrel_GetGroupType is called from the code_02 barrel code (Bazuka99_FireUp, 080214EC, 08021594).
+- RocketBarrel (185) fields:
+  - +0xD8 = top y (placement +6 - +0xC);
+  - +0xDC = rest y (top + placement +0xA);
+  - +0xD4 = blast speed sqrt(placement +0xE * 0x8C);
+  - +0xE0 = placement +0x12. While it is nonzero, the barrel is hidden (flag 0x40).
+- Bleak's House:
+  - BleakKong walk-in states compare the placement x with half the room width to choose a direction.
+  - After a hit, the Kong walks back out to its placement x and enters again (180 invulnerable frames).
+  - 0x08074224 / 0x0807423C are not trade-item code. They are a height-to-scale helper used by the Bleak snowballs 318/319 (shrinking as they fly into the distance).
+
+#### World map walker (map Kong actor +0x68)
+- Struct fields:
+  - +0 state: 0/2 standing anims, 1 walk with dust (frames 4/7), 4 jump, 5 still pose, -1 none;
+  - +4 previous state; +8 speed; +0xC MapNav block (first word = next path point {+2 x, +4 y});
+  - +0x34 facing 1-8; +0x38/+0x3C from/to node; +0x40 jump frames; +0x44 step counter.
+- Map_GetDirection8 is also used by the map vehicles (WorldMapPartner_StateFollow, WorldMapPartner_StateRoamMove, WorldMapKong_StateWalkFromHut).
+
+### Frontend
+- MenuList widget handlers here follow the existing TextMenuItem_Handler convention: (list, widget, event).
+  - Events: 2 destroy, 3 draw, 4/5 focus change (the text sprite is rebuilt with or without the 0x1000 highlight), 8/9 up/down, 10 A, 11 B.
+- TextMenu screens pass a simpler (id, event) callback to TextMenu_Create. These are named `*_OnItemEvent`.
+  - Screen targets: Main menu: 6 save slots, 4 Extras, B -> 2. Extras: 44 Funky, 47 Swanky, 41 Dojo, B -> 3. Player mode: id -> gGameState+0, then 13 (name), B -> 6.
+- Many screens create a raw sprite whose draw callback is only Frontend_DrawBubbles (`*_DrawBubbles`).
+- Extras record panels use these holder-initial arrays: Funky 0x03000600, Dojo 0x03000580, Swanky 0x030005C4 (3 bytes per entry).
+- Starting a challenge/course/run sets gGameState +0x1B4/+0x1BC (Funky), +0x134/+0x13C (Dojo), +0x178/+0x180 (Swanky): room, then 1. Swanky also forces gGameState+0x1B = 1 (partner present).
+- The menu item text comes from Room_GetNameTextRef (outside my range). It returns level record +0x30/+0x34, the text block/line of a room's name. Suggested name: Room_GetNameText.
+- Name / cheat entry (screens 13/15, one set of callbacks):
+  - Keyboard struct: +0 length; +1 cursor char; +2 character stride; +4 text; +0xE focused key (0-29; 0x1C backspace, 0x1D end); +0x28 30 key sprites; +0x1A8 max length.
+  - Key table 0x080E1C0C (gKeyboardKeys) holds per-key neighbour indices for the d-pad.
+  - Shared by Dojo/Funky/Swanky name entry and TextEntry.
+- Cheat table 0x086EF33C: 7 codes, each with a gGameState+4 bit (0x1, 0x4, 0x100, 0x200, 0x80, 0xC0, 0x400).
+  - Immediate effects on entry: bit 1 starts the credits (room 0xE8, mode 12); 0x100 opens the music player (screen 18); 0x400 sets gGameState+0xC9 bit 0 and goes to screen 16.
+  - This confirms that +0xC9 bit 0 = Extras unlocked (docs had it [tentative]).
+- Options volume: stored 0-255 (+0x216 SFX, +0x218 music), shown as 10 steps (value = step * 25.5).
+- Save slot status 0 = valid. The Erase button needs one valid slot. The Copy button needs one valid and one non-valid slot. The two compilation units each have their own copy of these checks.
+- Game-over screen: six letter sprites (banks 0x162-0x167) that hop and bounce at y = 155.
+- Logo intro:
+  - The camera point comes from map object 1, with two sine bobs added.
+  - The background colour is a per-scanline HDMA gradient from palette 0x1D5, chosen by camera depth.
+  - The same gradient code exists for underwater rooms (DepthGradient_*). It is turned off during bonus-room and level transitions (iris wipe).
+
+### Room effects (gRoomFxState 0x030011D8)
+- RoomFx_Init cases using code here:
+  - room 38 Barbos's Barrier (RoomFxBarbos);
+  - room 31 Bleak's House (BG0 priority split);
+  - room 25 Kaos Karnage (WIN0/WIN1 windows during KaosPart251's bombard);
+  - room 56 Knautilus (BG1 scroll bob; K. Roolenstein reads the bob delta).
+- Barbos effect: state 0x4C8 bytes, with fields +0x250 mode, +0x254 BG2 y offset (moved by Barbos_OpMoveToY), +0x25C phase, +0x25D ripple sign, +0x260 player line.
+- Floodlit Fish: BG2 holds a 144-px light disc. It is positioned per scanline with BG2HOFS/VOFS. Lines outside the disc point at a blank row.
+
+### Unreferenced code
+- 0x08079784-0x0807A813 (about 4 KB, 25 push-lr function starts): not disassembled, with no pointer or bl references.
+  - It writes BLDALPHA and calls 0x0800DB64. It looks like an unused frontend screen. Not named.
+
+### Corrections
+- None to existing names. One comment can be upgraded: BarrelSpawner_StateMulti is no longer tentative (see above).
+
+### Fake function starts
+- 0x0807BD44: the shared epilogue of SaveSlotSelect_Update. That function reaches it with long `bl` branches, so it is not a function.
+
+### Counts
+- Unnamed at start: 202.
+- Named: 201 of them, plus 1 generator-missed state (0x08071230) and 4 data symbols (gRoomFxState, gDepthGradientOn, gCheatCodes, gKeyboardKeys).
+- Fake starts: 1 (0x0807BD44).
+- Still unknown: 0. Weakest names, marked [tentative]:
+  - Sneek_ShouldStop / Sneek_StateStop (Ellie link inferred);
+  - TrackerBarrel_GetWarpEntry;
+  - structural map walker names MapWalker_SetStatePose / MapWalker_ClearStateIfToNode.
+
+## Room effects, object lists and world map (round 3: 0x08080000-0x0808FFFF)
+This range holds the per-room visual effects (RoomFx*, mostly HDMA scanline tables), the object-list
+loader with its collision groups, the Swanky's Dash sprite reveal, and almost all of the world map:
+the map Kong, the partner, the four vehicles, the scripted map events, node and progress helpers,
+and the name panel. r3_f.sym has 322 function names and 19 data symbols (341 lines). 24 names are
+marked [tentative].
+
+### Room effects (RoomFx*)
+- Every effect allocates a state block. The pointer goes into the holder at 0x030011D8 (gRoomFxState,
+  already proposed by another agent and also used in code_07). Several effects also keep a private
+  pointer: 0x030011E8-0x03001208, see the data symbols.
+- Effects write per-line tables through HDma_GetLineTarget(reg, line, &stride). Their "_Frame"
+  routines run from gFrameHook or gLateFrameHook. Water effects register a raw-sprite draw callback
+  with Sprite_CreateRaw, which calls Bubbles_Draw on state +0x18. All the *_DrawBubbles names are those
+  callbacks.
+- WaterWave (WaterWave_Init 0x080828B8): +0 BG mask, +4 phase, +8 phase step, +0xC amplitude/frequency,
+  +0x10. WaterWave_Update picks a writer by mask (Bg0, Bg1, Bg2, Bg3, Bg01, Bg23, or AnyMask for the
+  rest).
+- WaterLineFx_* draws a split at the water line: one writer for a line below the screen, one for a
+  line above it, and a band writer when the line is on screen.
+- Riverside Race / Lightning Lookout share code. The water writers read BLDALPHA from
+  RoomFxLightning_GetBlend, and RoomFx_RefreshOnEnter redraws both after a room change.
+- Lightning state (0x030011F8): +0 state, +8/+0xC strike y/x, +0x10 saved palette, +0x54 blend | 0x1000.
+  The flash runs as SavePalette, DarkenSky, then FlashStep1-3. RandomDelay times the next strike.
+  ClampToWater, AimAhead and FindGround place the bolt.
+- Floodlit Fish (0x030011F0): +0/+4 light position, +8 light level, +0xC brighten frames.
+  GleaminBream code drives it.
+- Murky Mill (0x030011FC): RoomFxMurkyMill_DrawShape writes BG2HOFS/VOFS for a 0xC6-line shape around
+  an anchor (+0x14/+0x18) with a sin/cos wobble. Lines outside the shape use the empty-row trick of
+  RoomFxMurkyMill_HideBg2.
+- OamStretch_* (Swanky's Dash): up to two sprites, one per HDMA channel, with their slots at
+  0x030011E0/E4. Each one rewrites OAM attributes per scanline so the sprite grows into view, bottom
+  edge first, then top edge. State +8 == 2 means done. The visual description is [tentative].
+- LevelMusic_UpdateSwimMix is [tentative]. While song 0xC plays, it ramps the per-channel volumes at
+  0x03001400 (channels 0-3 against 4-8) depending on the swimming / underwater state.
+
+### Object list loader (type-5 resource, Room_LoadObjectList -> ObjectList_Build)
+- gObjectTypeSizes (0x086EF444) is a 16-byte record per type: {id, count fn +4, build fn +8, entry
+  size +0xC, per-point size +0xD}.
+- gObjectListGroups (0x086EF3CC) holds 6 records of 0x14 bytes: {id, reset +4, alloc +8, finalize +0xC,
+  free +0x10}. ObjectList_Build calls reset on every group. It then runs the per-entry count callbacks,
+  each group's alloc, the per-entry build callbacks, and finally each group's finalize (a
+  grid build). ObjectList_FreeGroups runs from GameLoop on room exit.
+  - Group 0: empty.
+  - Group 1: terrain (TerrainList_*, gTerrain, 0x20-byte segments, 0xC-byte polylines).
+    Terrain_DirMatchesMask is the direction filter.
+  - Group 2: type 15, CameraLines_*. Grid 0x03000830 is read by Camera_SweepPoint, so the
+    "camera lines" meaning is [tentative]. CameraLines_Count (0x08083550) was missed by the generator.
+  - Group 3: zones, ZoneList_*. List 0x03000880, count 0x03000878. ZoneList_Count (0x08084718) was
+    missed by the generator.
+  - Group 4: type 2, ObjGroup4_* (0x030011C4-0x030011D0). It builds 0x20-byte segments and a grid, but
+    I found no reader outside the group, so the purpose is unknown.
+  - Group 5: walls, types 0x10/0x11/0x14-0x16/0x1A/0x1B, WallList_*. Records are 0x38 bytes at
+    0x03000DFC (count 0x03000E08). Segments are 0x28 bytes at 0x03000E0C, and the grid is at
+    0x03000DF4. Record flag 0x200 means disabled: MapSurface_Enable clears it and MapSurface_Disable sets it.
+    The map craft code (MapSurface_FindHeightBelow) uses the walls.
+- The solid handler table 0x086EF3B8 is called by Mover_CollideSolids. It is referenced only from
+  code_00, so I did not name it.
+  - Type 1: Solid_CollideBox.
+  - Type 2: Solid_CollideTopLine.
+  - Type 3: Solid_CollideTopBox.
+  - Type 4: Solid_CollideBoxNoCeiling [tentative].
+- Zones_*: zone type 5 is a hang grip and type 6 is a climb grip, both on a 24-px grid phase. Zone
+  types used on the world map are 0xE (hop), 0x17 (actor layer) and 0x19 (WorldMap_CheckZone19,
+  [tentative]).
+
+### World map
+- Map state (gWorldMap 0x03001214) fields:
+  - +0 state
+  - +8 camera actor
+  - +0x10 name panel state
+  - +0xA8 node state array
+  - +0xAC node count
+- Event state: gWorldMapEvent 0x03001210.
+- Node record (0x20 bytes) fields:
+  - +0x18 auto-walk node
+  - +0x1C pointer to up to 4 node ids to unlock (WorldMapNode_GetUnlockList)
+- Node state fields:
+  - +0: 0 hidden, 1 shown, 2 appearing after the delay in +4
+  - +0x18 map entry
+- gGameState fields used here:
+  - +0x14 lead Kong, toggled 1/2 [tentative]
+  - +0x90 level result (WorldMap_RecordLevelResult / GetLevelResultKind)
+  - +0xD0 vehicle dock node
+  - +0xD4/+0xD8/+0xDC vehicle x/y/direction
+  - +0xE8 node to enter after landing
+  - +0xEC/+0xF0/+0xF4 Kong position
+  - +0xFC/+0x100/+0x104 partner position
+- Map Kong (class 57) states:
+  - WalkToNode, Hop, CannonFlight, OnSwingHut, JumpFromHut, WalkFromHut.
+  - RoamMove and RoamIdle are free d-pad movement on the main map.
+  - InVehicle, RideCableCar.
+- Partner states: CannonRide, OnSwingHut, Follow, Wait, Hop, RoamMove, RoamIdle, InVehicle, CableCar.
+- Vehicles 1-4 are classes 59-62. Vehicles 1-3 drive on water through Craft_SetInput, with the states
+  Parked, WaitPartner, Drive and ReturnToDock. Vehicle 4 flies: its altitude is at +8, and its states
+  are Parked, WaitPartner, TakeOff, Fly and LandAndEnter. The Funky menu items 2-5 map to vehicles
+  1/3/2/4. I have not proven which in-game vehicle each class is, so the numbered names are neutral.
+- World-map events (WorldMapEvent_*):
+
+  | Event | What | Room |
+  |---|---|---|
+  | 1 | log, sets flag 0x64 | 0xB0 |
+  | 2 | cable car, flag 0x29 | 0xAE |
+  | 3 | Boomer fuse | 0xAC |
+  | 4 | Knautilus, flag 0x56 | 0xAC |
+  | 5 | uncover MapCover 366 | 0x99 |
+  | 6 | K. Rool escape | none |
+  | 7 | cannon | 0xD5 |
+  | 8 | bird flight | none |
+
+- The pause-screen quit confirmation (PauseScreen_*QuitConfirm) uses the yes/no dialog at
+  SavePrompt_SetLayout/SavePrompt_UpdateYesNo.
+
+### Callees outside the range (notes for whoever owns them)
+- PlayerKongs_SetPushVelocity: sets the player/partner +0x40/+0x44 push (water current, used by Ripcurl Reef).
+- MapSurface_Enable / MapSurface_Disable: enable/disable a wall record (clear/set flag 0x200).
+- Banana348_SetAllBoxShape: sets box shape 2 on class 348 placements.
+- SavePrompt_SetLayout / SavePrompt_UpdateYesNo: yes/no dialog open/update.
+- MapWalker_StartJump / MapWalker_StepJump: map jump arc.
+- MapWalker_CheckReverse / MapWalker_Step: map path walking.
+
+### Unreferenced code
+- 0x080812B0 / 0x08081320 are an Init/Frame pair like the Lakeside effect (wave mask 0xF). Nothing
+  references them, and the generator did not split them as functions.
+- 0x08086C70 (init), 0x08086D24 (frame), 0x08087028, 0x0808706C and 0x0808709C form an unreferenced
+  effect with state 0x0300120C. Only its draw callback 0x08087100 was split, so I named only that one
+  (RoomFxUnused_DrawBubbles) and the state pointer (gRoomFxUnused).
+
+### Fake function starts
+- 0x0808587A (sub_0808587A): the epilogue of RoomFx_Init. It is reached by `b sub_0808587A` from the
+  function body, not called, and has no other references.
+
+### Corrections
+- RoomFxStormySeas_RequestBigWave (0x08081BE4) -> RoomFxStormySeas_RequestBigWave. Setting +0x14C makes
+  the next wave state 3, a big wave with sfx 0x44 (RoomFxStormySeas_UpdateWaves). StormySeasTrigger
+  (class 316) calls it.
+- WorldMapKong_IsRoaming (0x0808C030) -> WorldMapKong_IsRoaming [tentative]. The two states it checks,
+  0x0808C968 and 0x0808CC48, are the free-roam states on the main map (RoamMove/RoamIdle), not path
+  walking.
+- gObjectTypeSizes (0x086EF444): suggest the comment "16-byte record per object type: {id, count fn
+  +4, build fn +8, entry size +0xC, per-point size +0xD}". The current comment only describes +0xC.
+
+### Counts
+- Unnamed at start: 321
+- Named by me: 320 of those, plus 2 missed by the generator (CameraLines_Count, ZoneList_Count), so
+  322 function lines in r3_f.sym; 24 marked [tentative]. Also 19 data symbols for globals used only in
+  code_08.
+- Fake starts: 1 (0x0808587A)
+- Still unknown: 0. ObjGroup4_* are structural names: what the type-2 objects do is not known.
+- No r3_f.classes: I found no class missing from tools/actor_names.py.
+
+## Crafts, Funky/Swanky/Dojo games and huts (round 3: 0x08090000-0x0809FFFF)
+### Craft physics library (control block = actor+0x110, i.e. craft struct +8)
+- The craft struct at actor+0x108 is: +0 animation mode, +4 previous mode, +8 the shared control block. Hit points
+  sit at craft +0xA0 for the boats (actor +0x1A8) and craft +0x9C (actor +0x1A4) for hovercraft / turbo ski.
+- Control block fields found here (adds to the existing notes): +4/+8 previous x/y, +0xC movement angle,
+  +0x10 heading, +0x14 target heading, +0x18 steering target (-1 none), +0x1C/+0x20 velocity x/y,
+  +0x24 vertical speed, +0x28 gravity, +0x2C turn rate, +0x30 thrust, +0x34 base drag, +0x38 max speed,
+  +0x3C slip angle, +0x40 grip, +0x44 slip drag, +0x48 reverse slip bias, +0x50 lap count (AI), +0x54 on the surface,
+  +0x5C control mode (0 = rotate with Left/Right + B thrust; 1 = d-pad gives an absolute direction),
+  +0x60 "no thrust while airborne", +0x64 thrusting, +0x68/+0x6C wake timer / interval.
+- Per-frame order used by every craft drive: wall bounce (mover contact bit 2, wall angle at mover +0x23, 16 damage),
+  Craft_HandleInput, Craft_UpdateHeading, Craft_ApplyDrag, Craft_TurnVelocity, Craft_LimitSpeed, type-specific
+  animation, wake spray, Craft_Move (3D: z at actor +8 with gravity), Craft_UpdateShadow.
+- Craft types (anim banks from gActorClasses): 0x9E boat (classes 59, 229), 0x9F hovercraft (61, 230),
+  0xA0 turbo ski (60, 231), 0xA1 gyrocopter with rotor bank 0xA2 (62, 232). Banks 0xA3/0xA4 are the riding
+  Dixie/Kiddy (16 directions). The type-specific drives are Hovercraft_Drive, TurboSki_Drive, Gyrocopter_Drive;
+  the boats use the existing FunkyEnemyBoat_Drive.
+- Shadow: a second channel using the craft's bank with palette 0x132 at channel +0x1C, shown only when the craft is
+  more than 1 px above the ground, offset by the height and scaled down.
+- Effects: wake spray bank 0x136, impact star 0x31, smoke puff 0xAA, explosion 0xB4.
+
+### Funky's challenges
+- gGameState+0x1B4 = challenge room, +0x1B8 = 1 when started, +0x1BC = replay mode (set to 1 by the challenge
+  select frontend screen, 0 when started from Funky's hut). In replay mode the run ends with "MISSION END" and the
+  record is checked; otherwise "MISSION COMPLETE!/FAILED!".
+- FunkyGame_Update states: 0 fade in, 1 play, 2 fade (quit), 3 fade out to the state in +8, 4 "GET READY!",
+  5 "GO!" (FunkyGame_UnlockInput), 6 failed, 7 complete (StoreResult), 8/9 not examined (9 follows FunkyGame_Quit), 10 replay end with record check,
+  11 replay end without result.
+- Challenge score block (state +0x84) is allocated per room by FunkyGame_InitChallenge. Timers: Destroy 3600 frames,
+  Protect and Disarm 7200, Race counts up, unused Slalom 14400.
+- Laps: every craft counts finish-line crossings at actor +0x160. Destroy (0xB7) and Race (0xEA) have checkpoint
+  lists (gFunkyDestroyCheckpoints / gFunkyRaceCheckpoints); a checkpoint is a type-2 map object id whose linked
+  object defines a line. The player's race place is the number of class-239 boats with more laps, a later checkpoint,
+  or the same checkpoint and a smaller distance to its line.
+- FunkyHovercraft_SpawnById and FunkyTurboSki_SpawnById start their placement search with class 229 (0xE5) and only
+  continue with their own class; FunkyGyrocopter_SpawnById uses its own class throughout.
+- Protect: at most one raider normally; when none is present one is spawned at once.
+- The unused fifth challenge (room 0xEB, class 232, "FunkySlalom") is a gyrocopter: class bank 0xA1, driven by
+  Gyrocopter_Drive. Its win check always returns 0 and its HUD routine is empty. Its rotor channel uses the body bank
+  0xA1 rather than 0xA2 (as in MapVehicle4).
+
+### Swanky's Dash / Cranky's Dojo
+- Swanky exit: gGameState+0x170 = pickups, +0x180 = record mode (frontend screens 0x2F/0x30), else room 0xC9.
+- Dojo exit: gGameState+0x12C = critters deflected, +0x130 = all deflected, +0x13C = record mode (screens 0x29/0x2A),
+  else room 0xC7. State +0xD4 (Dojo) and +0xCC (Swanky) zero the score when set [tentative: quit].
+- Dojo spawner (state +0x4C, 0x24 bytes): +0 wave table (records 0x24 bytes, +0 critter count, +4/+8 RandomRange bounds,
+  +0x14/+0x18 random thresholds), +4 wave count (3), +8 delay, +0x10 wave index, +0x20 first-wave flag, +0x21 done.
+  Tables per room 0xBF-0xC6 and 0xEF at 0x086F2E70.. (0x6C apart).
+- DojoKong (class 331) is a pose graph: three guard poses (up, side, down) entered and left by playing the pose
+  script forwards/backwards (DojoKong_SeekScript sets the start time), plus direct side<->up and side<->down
+  transitions. +0x68 = held side key (Left/Right), +0x6C = the opposite key. A swing box (group 0x78, sensor 0x79)
+  is set per animation frame; contacts on it count deflections at +0x114.
+
+### Huts
+- NpcFunky213 is moved by scripted d-pad bits written to +0x70 (NpcFunky213_SetInput from the Funky hut code),
+  same idea as the class-215 Cranky.
+- NpcBananaQueen290: the reunion raises the scene by 74 px (+0xB8; BG layer offset at gBackground+0xFC and the
+  glyph channels' y offsets); NpcBananaQueen290_SetRisen applies the end position when the flag is already set.
+- Cranky prize icons: thresholds 5/10/15/20/25/30 deflected critters (score gGameState+0x12C).
+
+### Corrections
+- 08093A1C FunkyGame_CheckFailed -> FunkyGame_CheckFailed: it returns 1 on failure only (player wrecked, time up or lap
+  done with fewer than 10 boats, no Kongs left, race finished but not first). Its result leads to state 6
+  "MISSION FAILED!" (state 11 in replay mode). The success test is 08093B24 (FunkyGame_CheckWon).
+- 08092510.. FunkyGyrocopter_* (class 232): the craft is the gyrocopter (bank 0xA1, Gyrocopter_Drive); consider
+  FunkyGyrocopter_*. "Slalom" is not supported by the code.
+- MapVehicle1-4 (classes 59-62) are boat, turbo ski, hovercraft and gyrocopter (banks 0x9E, 0xA0, 0x9F, 0xA1);
+  names could become MapBoat/MapTurboSki/MapHovercraft/MapGyrocopter.
+- 08090A10 FunkyEnemyBoat_ShouldStop: +0x160 is the lap counter (finish-line crossings, Craft_AiFollowCheckpoints),
+  so the [tentative] can go.
+
+### Fake function starts
+- None found: every listed start is a real routine (0809441C is a referenced `bx lr`, 08094514 a referenced
+  `return 0`).
+
+### Generator-missed
+- 0809B550 NpcBananaQueen290_StateIdle: `bx lr` state routine installed by NpcBananaQueen290_Init.
+
+### Counts
+- Unnamed at start: 167. Named: 167 functions + 1 generator-missed function + 11 data symbols (179 lines).
+- Fake starts: 0. Still unknown: 0. Weak names are marked [tentative] (BG tile animation = water,
+  SwankyDash_LoadCommonData, Brash "beaten" animation).

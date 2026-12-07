@@ -13,7 +13,7 @@
 	beq _080B01BC
 _080B0030:
 	str r4, [sp, #0x24]
-	bl arm_080B01C4
+	bl SndArm_CalcChannelStep
 	str r7, [r0, #8]
 	ldr r4, [sp, #0x24]
 	ldrb r3, [r0, #3]
@@ -54,7 +54,7 @@ _080B00A4:
 	add r0, r0, r6, lsr #23
 	and r6, r6, fp
 	cmp r0, sl
-	blge arm_080B0160
+	blge SndArm_HandleSampleEnd
 	cmp r5, sb
 	bne _080B00A4
 	b _080B01B0
@@ -72,7 +72,7 @@ _080B00E4:
 	add r0, r0, r6, lsr #23
 	and r6, r6, fp
 	cmp r0, sl
-	blge arm_080B0160
+	blge SndArm_HandleSampleEnd
 	ldrsb r1, [r0]
 	ldrsb r2, [r0, #1]
 	sub r2, r2, r1
@@ -86,13 +86,13 @@ _080B00E4:
 	add r0, r0, r6, lsr #23
 	and r6, r6, fp
 	cmp r0, sl
-	blge arm_080B0160
+	blge SndArm_HandleSampleEnd
 	cmp r5, sb
 	bne _080B00E4
 	b _080B01B0
 
-	arm_func_start arm_080B0160
-arm_080B0160:
+	arm_func_start SndArm_HandleSampleEnd
+SndArm_HandleSampleEnd:
 	ldr r8, [sp, #0x20]
 	ldrb r3, [r8, #1]
 	cmp r3, #1
@@ -124,8 +124,8 @@ _080B01BC:
 	ldr lr, [sp, #0x1c]
 	bx lr
 
-	arm_func_start arm_080B01C4
-arm_080B01C4:
+	arm_func_start SndArm_CalcChannelStep
+SndArm_CalcChannelStep:
 	ldr r4, [r0, #0x20]
 	ldr r3, [r4, #0x34]
 	ldr r7, _080B0348 @ =0x028F5C29
@@ -271,7 +271,7 @@ Snd_Init:
 	movs r2, #0x40
 	orrs r1, r2
 	strb r1, [r0]
-	bl sub_080B0B30
+	bl Snd_ResetMusicChannels
 	bl Snd_ResetSfxChannels
 	movs r0, #0x80
 	bl Snd_SetMusicVolume
@@ -304,7 +304,7 @@ _080B0480:
 	ldr r0, _080B064C @ =0x00003443
 	bl Snd_SetMixRate
 	movs r0, #8
-	bl sub_080B0A7A
+	bl Snd_SetMaxMixChannels
 	add sp, #4
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -385,13 +385,13 @@ _080B04E0:
 	mvns r1, r1
 	str r1, [r0]
 _080B053E:
-	bl sub_080B0B30
+	bl Snd_ResetMusicChannels
 	bl Snd_ResetTrackPans
-	bl sub_080B0A90
+	bl Snd_ResetTrackPitchBends
 	bl sub_080B0AA0
 	bl sub_080B0B20
 _080B0552:
-	bl sub_080B0AAE
+	bl SndMix_ClearBuffer
 	ldr r0, _080B0688 @ =0x030013E8
 	ldr r1, [r0]
 	cmp r1, #1
@@ -773,7 +773,7 @@ Snd_StopSong:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	bl sub_080B0B30
+	bl Snd_ResetMusicChannels
 	ldr r0, _080B097C @ =gCurrentSong
 	movs r1, #0
 	mvns r1, r1
@@ -1004,8 +1004,8 @@ Snd_GetCurrentSong:
 	ldr r0, [r0]
 	bx lr
 
-	thumb_func_start sub_080B0A7A
-sub_080B0A7A:
+	thumb_func_start Snd_SetMaxMixChannels
+Snd_SetMaxMixChannels:
 	ldr r1, _080B0C10 @ =0x03001410
 	str r0, [r1]
 	bx lr
@@ -1023,8 +1023,8 @@ _080B0A88:
 	bne _080B0A88
 	mov pc, lr
 
-	thumb_func_start sub_080B0A90
-sub_080B0A90:
+	thumb_func_start Snd_ResetTrackPitchBends
+Snd_ResetTrackPitchBends:
 	movs r1, #0x20
 	lsls r1, r1, #8
 	ldr r0, _080B0C18 @ =0x03001420
@@ -1046,8 +1046,8 @@ _080B0AA6:
 	bne _080B0AA6
 	bx lr
 
-	thumb_func_start sub_080B0AAE
-sub_080B0AAE:
+	thumb_func_start SndMix_ClearBuffer
+SndMix_ClearBuffer:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
@@ -1123,8 +1123,8 @@ _080B0B28:
 	bne _080B0B28
 	bx lr
 
-	thumb_func_start sub_080B0B30
-sub_080B0B30:
+	thumb_func_start Snd_ResetMusicChannels
+Snd_ResetMusicChannels:
 	ldr r0, _080B0C2C @ =0x030014C0
 	ldr r3, _080B0C30 @ =0x030014C6
 	ldr r6, _080B0C34 @ =0x030014C8

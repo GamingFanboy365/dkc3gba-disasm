@@ -112,6 +112,9 @@ CLASSES = {
     361: ("MapCover", "code"), 362: ("MapCover", "code"), 363: ("MapCover", "code"), 364: ("MapSmoke", "anim"),
     366: ("MapCover", "code"), 367: ("MapCover", "code"), 369: ("MapSwingHut", "anim"), 370: ("MapCover", "code"),
     371: ("MapCannon", "anim"), 372: ("MapFish", "anim"),
+    # identified later (sources: emu = spawned on screen, anim = animation bank render, dist = rooms, code)
+    59: ("MapBoat", "anim"), 60: ("MapTurboSki", "anim"), 61: ("MapHovercraft", "anim"),
+    62: ("MapGyrocopter", "anim"), 232: ("FunkyGyrocopter", "code"),
 }
 
 SLOTS = ((0x0C, "Init"), (0x10, "Update"), (0x14, "Destroy"))

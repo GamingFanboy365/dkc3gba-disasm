@@ -342,8 +342,8 @@ _0801027C:
 	bx r0
 	.incbin "baserom_us.gba", 0x10284, 0x128
 
-	thumb_func_start sub_080103AC
-sub_080103AC:
+	thumb_func_start Background_DrawStaticLayers
+Background_DrawStaticLayers:
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	ldr r0, _080103C8 @ =gBackground
@@ -387,7 +387,7 @@ _080103DE:
 	cmp r0, #0
 	beq _08010400
 	adds r0, r1, #0
-	bl sub_08010410
+	bl BgLayer_DrawStaticMap
 _08010400:
 	adds r4, #1
 	cmp r4, #3
@@ -399,8 +399,8 @@ _08010406:
 _0801040C:
 	.word gBackground
 
-	thumb_func_start sub_08010410
-sub_08010410:
+	thumb_func_start BgLayer_DrawStaticMap
+BgLayer_DrawStaticMap:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10587,7 +10587,7 @@ AdaptiveHuffman_Setup:
 	movs r1, #4
 	bl AllocA
 	str r0, [r7]
-	ldr r6, _0801506C @ =0x03001160
+	ldr r6, _0801506C @ =gAdaptiveHuffmanState
 	ldr r4, _08015070 @ =0x00001224
 	adds r0, r4, #0
 	movs r1, #4
@@ -10629,7 +10629,7 @@ _08015064:
 _08015068:
 	.word 0x03001164
 _0801506C:
-	.word 0x03001160
+	.word gAdaptiveHuffmanState
 _08015070:
 	.word 0x00001224
 
@@ -10726,7 +10726,7 @@ AdaptiveHuffman_Teardown:
 	beq _0801511A
 	bl Free
 _0801511A:
-	ldr r4, _08015134 @ =0x03001160
+	ldr r4, _08015134 @ =gAdaptiveHuffmanState
 	ldr r0, [r4]
 	bl Free
 	movs r0, #0
@@ -10739,7 +10739,7 @@ _0801511A:
 _08015130:
 	.word 0x03001164
 _08015134:
-	.word 0x03001160
+	.word gAdaptiveHuffmanState
 
 	thumb_func_start AdaptiveHuffman_InitTree
 AdaptiveHuffman_InitTree:
@@ -11382,13 +11382,13 @@ _080155DC:
 	arm_func_start AdaptiveHuffman_DecodeBytes
 AdaptiveHuffman_DecodeBytes:
 	push {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
-	ldr fp, _0801565C @ =0x03001160
+	ldr fp, _0801565C @ =gAdaptiveHuffmanState
 	ldr fp, [fp]
 	add sb, fp, #0x20c
 	mov r4, r1
 	mov r8, r0
-	bl arm_080158E4
-	bl arm_080156D0
+	bl AdaptiveHuffman_SetInput
+	bl AdaptiveHuffman_InitTree_Arm
 _08015600:
 	bl AdaptiveHuffman_DecodeSymbol
 	cmp r0, #0x100
@@ -11415,18 +11415,18 @@ _08015654:
 	pop {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	bx lr
 _0801565C:
-	.word 0x03001160
+	.word gAdaptiveHuffmanState
 
 	arm_func_start AdaptiveHuffman_DecodeHalfwords
 AdaptiveHuffman_DecodeHalfwords:
 	push {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
-	ldr fp, _080156C8 @ =0x03001160
+	ldr fp, _080156C8 @ =gAdaptiveHuffmanState
 	ldr fp, [fp]
 	add sb, fp, #0x20c
 	mov r4, r1
 	mov r8, r0
-	bl arm_080158E4
-	bl arm_080156D0
+	bl AdaptiveHuffman_SetInput
+	bl AdaptiveHuffman_InitTree_Arm
 _08015680:
 	bl AdaptiveHuffman_DecodeSymbol
 	cmp r0, #0x100
@@ -11449,11 +11449,11 @@ _080156B8:
 	pop {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	bx lr
 _080156C8:
-	.word 0x03001160
+	.word gAdaptiveHuffmanState
 	.incbin "baserom_us.gba", 0x156CC, 0x4
 
-	arm_func_start arm_080156D0
-arm_080156D0:
+	arm_func_start AdaptiveHuffman_InitTree_Arm
+AdaptiveHuffman_InitTree_Arm:
 	push {r7, r8, sb, sl, fp, ip, lr}
 	add r0, pc, #1
 	bx r0
@@ -11464,7 +11464,7 @@ sub_080156DC:
 	movs r0, r0
 	ldr r0, _080156F8 @ =0x080156EC
 	mov lr, r0
-	ldr r0, _080156FC @ =0x03001160
+	ldr r0, _080156FC @ =gAdaptiveHuffmanState
 	ldr r0, [r0]
 	ldr r1, _08015700 @ =0x08015139
 	bx r1
@@ -11472,7 +11472,7 @@ sub_080156DC:
 _080156F8:
 	.word 0x080156EC
 _080156FC:
-	.word 0x03001160
+	.word gAdaptiveHuffmanState
 _08015700:
 	.word AdaptiveHuffman_InitTree+1
 
@@ -11563,7 +11563,7 @@ _08015800:
 	pop {r4, r5, pc}
 _08015820:
 	push {r0, r4}
-	bl arm_080158B0
+	bl AdaptiveHuffman_Rescale_Arm
 	pop {r0, r4}
 	b _080157D4
 
@@ -11600,8 +11600,8 @@ AdaptiveHuffman_SwapNodes:
 	bx lr
 	.incbin "baserom_us.gba", 0x158A4, 0xC
 
-	arm_func_start arm_080158B0
-arm_080158B0:
+	arm_func_start AdaptiveHuffman_Rescale_Arm
+AdaptiveHuffman_Rescale_Arm:
 	push {r7, r8, sb, sl, fp, ip, lr}
 	add r0, pc, #1
 	bx r0
@@ -11612,7 +11612,7 @@ sub_080158BC:
 	movs r0, r0
 	ldr r0, _080158D8 @ =0x080158CC
 	mov lr, r0
-	ldr r0, _080158DC @ =0x03001160
+	ldr r0, _080158DC @ =gAdaptiveHuffmanState
 	ldr r0, [r0]
 	ldr r1, _080158E0 @ =0x080151D5
 	bx r1
@@ -11620,19 +11620,19 @@ sub_080158BC:
 _080158D8:
 	.word 0x080158CC
 _080158DC:
-	.word 0x03001160
+	.word gAdaptiveHuffmanState
 _080158E0:
 	.word AdaptiveHuffman_Rescale+1
 
-	arm_func_start arm_080158E4
-arm_080158E4:
-	ldr r1, _080158F8 @ =0x03001160
+	arm_func_start AdaptiveHuffman_SetInput
+AdaptiveHuffman_SetInput:
+	ldr r1, _080158F8 @ =gAdaptiveHuffmanState
 	ldr r1, [r1]
 	str r0, [r1]
 	mov sl, #0
 	bx lr
 _080158F8:
-	.word 0x03001160
+	.word gAdaptiveHuffmanState
 	.incbin "baserom_us.gba", 0x158FC, 0x4
 
 	arm_func_start AdaptiveHuffman_ReadByte
@@ -11733,8 +11733,8 @@ _08015A4C:
 _08015A54:
 	.word 0x0300116C
 
-	thumb_func_start sub_08015A58
-sub_08015A58:
+	thumb_func_start Vec2_Length_impl
+Vec2_Length_impl:
 	push {lr}
 	ldr r1, [r0]
 	ldr r2, [r0, #4]
@@ -13091,7 +13091,7 @@ _0801678C:
 	adds r1, #0x41
 	mov r3, sl
 	lsrs r2, r3, #0x10
-	bl sub_0805C1B8
+	bl Hitbox_SetRotated
 	mov r0, sb
 	ldr r2, [r0]
 	adds r0, r2, r7
@@ -13122,7 +13122,7 @@ _080167D2:
 	adds r0, #0x6c
 	ldr r3, [sp]
 	lsrs r2, r3, #0x10
-	bl sub_0805C1B8
+	bl Hitbox_SetRotated
 	ldr r2, [r4]
 	adds r0, r2, #0
 	adds r0, #0x74
@@ -13206,7 +13206,7 @@ _08016884:
 	bl Partner_IsFrozen
 	cmp r0, #0
 	beq _080168C2
-	bl sub_08062E18
+	bl Player_IsLosingKongOnToboggan
 	cmp r0, #0
 	beq _080168C2
 _08016894:
@@ -13346,7 +13346,7 @@ _08016978:
 	ands r0, r1
 	cmp r0, #0
 	beq _080169D8
-	bl sub_080631F4
+	bl Player_IsRidingToboggan
 	cmp r0, #0
 	beq _080169D8
 	bl Player_IsLosingLife
@@ -13421,8 +13421,8 @@ _08016A1C:
 _08016A20:
 	.word 0xFFFFF400
 
-	thumb_func_start sub_08016A24
-sub_08016A24:
+	thumb_func_start Hitbox_IsBottomAbove
+Hitbox_IsBottomAbove:
 	push {lr}
 	ldr r2, [r0, #0x14]
 	ldr r0, [r0, #0x10]
@@ -13527,7 +13527,7 @@ _08016AD0:
 	bl CollisionNode_Register
 _08016AE4:
 	adds r0, r4, #0
-	bl sub_08017CDC
+	bl Toboggan_PlaceAtAnchor2
 _08016AEA:
 	add sp, #0x14
 	pop {r4, r5}
@@ -13602,7 +13602,7 @@ _08016B4A:
 	beq _08016BD4
 _08016B72:
 	adds r0, r7, #0
-	bl sub_0801A8D4
+	bl Toboggan_GetGroundAngle
 	adds r6, r0, #0
 	ldr r0, [r7]
 	ldr r1, [r7, #4]
@@ -13617,7 +13617,7 @@ _08016B72:
 	str r4, [sp, #4]
 	add r4, sp, #0x10
 	str r4, [sp, #8]
-	bl sub_0801740C
+	bl Toboggan_RotateOffset
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #0x10]
 	movs r3, #0x80
@@ -13625,7 +13625,7 @@ _08016B72:
 	str r3, [sp]
 	str r5, [sp, #4]
 	adds r2, r6, #0
-	bl sub_08017318
+	bl Toboggan_SpawnSprayEffect
 	ldr r1, _08016BD0 @ =0x08017111
 	str r1, [r7, #0x5c]
 	mov r0, r8
@@ -13648,9 +13648,9 @@ _08016BD0:
 	.word Toboggan_StateAirborne+1
 _08016BD4:
 	adds r0, r7, #0
-	bl sub_08017518
+	bl Toboggan_UpdateGroundPhysics
 	adds r0, r7, #0
-	bl sub_080178EC
+	bl Toboggan_UpdateTilt
 	movs r2, #0xb0
 	lsls r2, r2, #1
 	adds r1, r7, r2
@@ -13675,7 +13675,7 @@ _08016BD4:
 	ands r0, r1
 	cmp r0, #0
 	beq _08016C4C
-	bl sub_080631F4
+	bl Player_IsRidingToboggan
 	cmp r0, #0
 	beq _08016C4C
 	ldr r0, _08016D04 @ =gPlayerData
@@ -13703,7 +13703,7 @@ _08016BD4:
 	bl Toboggan_SpawnCrashEffect
 _08016C4C:
 	adds r0, r7, #0
-	bl sub_0801746C
+	bl Toboggan_BufferJump
 	ldr r0, _08016D08 @ =gBackground
 	ldr r0, [r0]
 	movs r4, #6
@@ -13754,7 +13754,7 @@ _08016C8E:
 	str r4, [sp, #4]
 	add r4, sp, #0x18
 	str r4, [sp, #8]
-	bl sub_0801740C
+	bl Toboggan_RotateOffset
 	ldr r0, [sp, #0x14]
 	ldr r1, [sp, #0x18]
 	movs r3, #0x80
@@ -13763,7 +13763,7 @@ _08016C8E:
 	movs r2, #1
 	str r2, [sp, #4]
 	adds r2, r5, #0
-	bl sub_08017318
+	bl Toboggan_SpawnSprayEffect
 	movs r1, #0x28
 	strb r1, [r0]
 	movs r4, #0xb0
@@ -13855,7 +13855,7 @@ _08016D64:
 	cmp r0, #0
 	beq _08016DA4
 	adds r0, r5, #0
-	bl sub_08017C80
+	bl Toboggan_PlaceAtAnchor
 	ldr r1, _08016DA0 @ =0x080170DD
 	str r1, [r5, #0x5c]
 	mov r2, sl
@@ -14054,22 +14054,22 @@ _08016EFA:
 	adds r1, r6, #0
 	adds r2, r4, #0
 	ldr r3, [sp, #0x20]
-	bl sub_08016F5C
+	bl Toboggan_UpdateZoneSpin
 	adds r0, r5, #0
 	bl Toboggan_MoveOnTerrain
 	adds r0, r5, #0
-	bl sub_08017CDC
+	bl Toboggan_PlaceAtAnchor2
 	b _08016F48
 _08016F26:
 	adds r0, r5, #0
 	movs r1, #0
 	movs r2, #0
 	ldr r3, [sp, #0x20]
-	bl sub_08016F5C
+	bl Toboggan_UpdateZoneSpin
 	adds r0, r5, #0
 	bl Toboggan_ClampVelX
 	adds r0, r5, #0
-	bl sub_08017C80
+	bl Toboggan_PlaceAtAnchor
 	ldr r0, _08016F58 @ =0x080170DD
 	str r0, [r5, #0x5c]
 	mov r1, r8
@@ -14087,8 +14087,8 @@ _08016F48:
 _08016F58:
 	.word Toboggan_LeaveZone+1
 
-	thumb_func_start sub_08016F5C
-sub_08016F5C:
+	thumb_func_start Toboggan_UpdateZoneSpin
+Toboggan_UpdateZoneSpin:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -14134,7 +14134,7 @@ sub_08016F5C:
 	cmp r6, r8
 	bge _08016FF8
 	adds r0, r7, #0
-	bl sub_08017060
+	bl Toboggan_DampSpin
 	adds r0, r6, #0
 	bl Sin
 	lsls r0, r0, #0x10
@@ -14167,7 +14167,7 @@ _08016FF4:
 	.word 0x0000FFFF
 _08016FF8:
 	adds r0, r7, #0
-	bl sub_08017060
+	bl Toboggan_DampSpin
 	lsls r0, r6, #0x10
 	lsrs r0, r0, #0x10
 	bl Sin
@@ -14221,8 +14221,8 @@ _08017058:
 _0801705C:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_08017060
-sub_08017060:
+	thumb_func_start Toboggan_DampSpin
+Toboggan_DampSpin:
 	push {lr}
 	movs r2, #0xb8
 	lsls r2, r2, #1
@@ -14247,13 +14247,13 @@ _08017084:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08017088
-sub_08017088:
+	thumb_func_start Toboggan_RideStep
+Toboggan_RideStep:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08017518
+	bl Toboggan_UpdateGroundPhysics
 	adds r0, r4, #0
-	bl sub_080178EC
+	bl Toboggan_UpdateTilt
 	movs r0, #0xb0
 	lsls r0, r0, #1
 	adds r1, r4, r0
@@ -14473,7 +14473,7 @@ _08017224:
 	cmp r0, #0
 	ble _08017288
 	adds r0, r4, #0
-	bl sub_0801A8D4
+	bl Toboggan_GetGroundAngle
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	bl Sin
@@ -14509,9 +14509,9 @@ _08017284:
 	.word Toboggan_StateRide+1
 _08017288:
 	adds r0, r4, #0
-	bl sub_080174E8
+	bl Toboggan_AirGravity
 	adds r0, r4, #0
-	bl sub_08017858
+	bl Toboggan_UpdateAirTilt
 	movs r2, #0xb0
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -14536,7 +14536,7 @@ _08017288:
 	ands r0, r1
 	cmp r0, #0
 	beq _08017300
-	bl sub_080631F4
+	bl Player_IsRidingToboggan
 	cmp r0, #0
 	beq _08017300
 	ldr r0, _08017314 @ =gPlayerData
@@ -14564,7 +14564,7 @@ _08017288:
 	bl Toboggan_SpawnCrashEffect
 _08017300:
 	adds r0, r4, #0
-	bl sub_0801746C
+	bl Toboggan_BufferJump
 _08017306:
 	add sp, #4
 	pop {r3}
@@ -14576,8 +14576,8 @@ _08017306:
 _08017314:
 	.word gPlayerData
 
-	thumb_func_start sub_08017318
-sub_08017318:
+	thumb_func_start Toboggan_SpawnSprayEffect
+Toboggan_SpawnSprayEffect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -14692,8 +14692,8 @@ _080173E0:
 	bx r1
 	.incbin "baserom_us.gba", 0x1740A, 0x2
 
-	thumb_func_start sub_0801740C
-sub_0801740C:
+	thumb_func_start Toboggan_RotateOffset
+Toboggan_RotateOffset:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -14741,8 +14741,8 @@ sub_0801740C:
 	bx r0
 	.incbin "baserom_us.gba", 0x1746A, 0x2
 
-	thumb_func_start sub_0801746C
-sub_0801746C:
+	thumb_func_start Toboggan_BufferJump
+Toboggan_BufferJump:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _080174CC @ =gTerrain
@@ -14808,8 +14808,8 @@ _080174E2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080174E8
-sub_080174E8:
+	thumb_func_start Toboggan_AirGravity
+Toboggan_AirGravity:
 	push {lr}
 	bl Toboggan_ApplyGravity
 	pop {r0}
@@ -14838,8 +14838,8 @@ _08017512:
 	bx r0
 	.incbin "baserom_us.gba", 0x17516, 0x2
 
-	thumb_func_start sub_08017518
-sub_08017518:
+	thumb_func_start Toboggan_UpdateGroundPhysics
+Toboggan_UpdateGroundPhysics:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -14855,7 +14855,7 @@ sub_08017518:
 	b _0801780A
 _08017532:
 	adds r0, r6, #0
-	bl sub_0801A8D4
+	bl Toboggan_GetGroundAngle
 	mov sb, r0
 	ldr r2, _08017564 @ =0x00000151
 	adds r0, r6, r2
@@ -14999,7 +14999,7 @@ _08017628:
 	str r4, [sp, #4]
 	add r4, sp, #0x10
 	str r4, [sp, #8]
-	bl sub_0801740C
+	bl Toboggan_RotateOffset
 	b _08017688
 _0801766C:
 	.word 0x00003FFF
@@ -15014,7 +15014,7 @@ _08017670:
 	str r4, [sp, #4]
 	add r4, sp, #0x10
 	str r4, [sp, #8]
-	bl sub_0801740C
+	bl Toboggan_RotateOffset
 _08017688:
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #0x10]
@@ -15023,7 +15023,7 @@ _08017688:
 	str r2, [sp, #4]
 	mov r2, sb
 	mov r3, r8
-	bl sub_08017318
+	bl Toboggan_SpawnSprayEffect
 _0801769A:
 	movs r1, #0xa8
 	lsls r1, r1, #1
@@ -15034,7 +15034,7 @@ _0801769A:
 	b _0801780A
 _080176A8:
 	adds r0, r6, #0
-	bl sub_0801A8D4
+	bl Toboggan_GetGroundAngle
 	adds r4, r0, #0
 	ldr r2, _08017714 @ =0x00000151
 	adds r0, r6, r2
@@ -15055,7 +15055,7 @@ _080176A8:
 	adds r2, r0, #0
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_08017BE8
+	bl Toboggan_SetVelocityFromAngle
 _080176DC:
 	movs r0, #0x80
 	lsls r0, r0, #7
@@ -15251,8 +15251,8 @@ _08017852:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08017858
-sub_08017858:
+	thumb_func_start Toboggan_UpdateAirTilt
+Toboggan_UpdateAirTilt:
 	push {lr}
 	adds r3, r0, #0
 	movs r1, #0xb6
@@ -15295,12 +15295,12 @@ _08017892:
 	adds r0, r0, r1
 	str r0, [r2]
 	adds r0, r3, #0
-	bl sub_080178B0
+	bl Toboggan_ClampTilt
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080178B0
-sub_080178B0:
+	thumb_func_start Toboggan_ClampTilt
+Toboggan_ClampTilt:
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r0, #0xb6
@@ -15334,8 +15334,8 @@ _080178DA:
 	bx r0
 	.incbin "baserom_us.gba", 0x178EA, 0x2
 
-	thumb_func_start sub_080178EC
-sub_080178EC:
+	thumb_func_start Toboggan_UpdateTilt
+Toboggan_UpdateTilt:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -15343,7 +15343,7 @@ sub_080178EC:
 	movs r0, #0
 	mov r8, r0
 	adds r0, r6, #0
-	bl sub_0801A8D4
+	bl Toboggan_GetGroundAngle
 	adds r7, r0, #0
 	movs r1, #0
 	movs r2, #0xa8
@@ -15650,7 +15650,7 @@ _08017B2A:
 	str r0, [r2]
 _08017B3C:
 	adds r0, r6, #0
-	bl sub_080178B0
+	bl Toboggan_ClampTilt
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -15737,8 +15737,8 @@ _08017BE0:
 _08017BE4:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_08017BE8
-sub_08017BE8:
+	thumb_func_start Toboggan_SetVelocityFromAngle
+Toboggan_SetVelocityFromAngle:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -15815,8 +15815,8 @@ Toboggan_UpdateRiderAnchor:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08017C80
-sub_08017C80:
+	thumb_func_start Toboggan_PlaceAtAnchor
+Toboggan_PlaceAtAnchor:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0xb6
@@ -15862,8 +15862,8 @@ sub_08017C80:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08017CDC
-sub_08017CDC:
+	thumb_func_start Toboggan_PlaceAtAnchor2
+Toboggan_PlaceAtAnchor2:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0xb6
@@ -15977,7 +15977,7 @@ EnguardeBarrel_Update:
 	ldr r4, [r6, #0x68]
 	ldr r7, [r6, #0x14]
 	adds r1, r4, #0
-	bl sub_08017E7C
+	bl EnguardeBarrel_HandleMessage
 	adds r0, r6, #0
 	bl Actor_CommitState
 	ldr r0, [r6, #0x1c]
@@ -16023,7 +16023,7 @@ _08017E12:
 	ldr r1, [r6, #0x1c]
 	ldrb r1, [r1]
 	subs r1, #1
-	ldr r2, _08017E4C @ =0x03000320
+	ldr r2, _08017E4C @ =gSpriteDefaultOrder
 	ldr r2, [r2]
 	bl Sprite_SetOrder
 	movs r3, #8
@@ -16045,7 +16045,7 @@ _08017E36:
 	bl Sprite_SetPosition
 	b _08017E5C
 _08017E4C:
-	.word 0x03000320
+	.word gSpriteDefaultOrder
 _08017E50:
 	.word 0xFFFFF400
 _08017E54:
@@ -16073,8 +16073,8 @@ _08017E78:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08017E7C
-sub_08017E7C:
+	thumb_func_start EnguardeBarrel_HandleMessage
+EnguardeBarrel_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x98
@@ -16102,11 +16102,11 @@ _08017EA0:
 	bx r0
 	.incbin "baserom_us.gba", 0x17EAE, 0x2
 _08017EB0:
-	.word sub_08017EB8+1
+	.word EnguardeBarrel_StateEntered+1
 	.incbin "baserom_us.gba", 0x17EB4, 0x4
 
-	thumb_func_start sub_08017EB8
-sub_08017EB8:
+	thumb_func_start EnguardeBarrel_StateEntered
+EnguardeBarrel_StateEntered:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x68]
@@ -16711,7 +16711,7 @@ NoAnimalSignPrize_Update:
 	adds r1, r4, #0
 	adds r1, #0xb8
 	adds r0, r4, #0
-	bl sub_0801E540
+	bl Barrel_AddBOverlay
 _08018330:
 	ldr r0, [r5, #8]
 	adds r2, r4, #0
@@ -17037,7 +17037,7 @@ _08018594:
 	strb r0, [r1]
 	movs r1, #8
 	ldrsh r0, [r2, r1]
-	bl sub_0801865C
+	bl EllieCrate_GetIconBank
 	adds r2, r0, #0
 	adds r0, r6, #0
 	adds r0, #0x1c
@@ -17088,7 +17088,7 @@ _0801860C:
 EllieCrate_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080186D8
+	bl EllieCrate_HandleMessage
 	adds r0, r4, #0
 	adds r0, #0xe4
 	ldr r1, [r0]
@@ -17126,8 +17126,8 @@ _08018656:
 	bx r0
 	.incbin "baserom_us.gba", 0x1865A, 0x2
 
-	thumb_func_start sub_0801865C
-sub_0801865C:
+	thumb_func_start EllieCrate_GetIconBank
+EllieCrate_GetIconBank:
 	push {lr}
 	cmp r0, #4
 	bhi _08018692
@@ -17159,8 +17159,8 @@ _08018692:
 	bx r1
 	.incbin "baserom_us.gba", 0x18696, 0x2
 
-	thumb_func_start sub_08018698
-sub_08018698:
+	thumb_func_start EllieCrate_GetAnimalClass
+EllieCrate_GetAnimalClass:
 	push {lr}
 	cmp r0, #4
 	bhi _080186D2
@@ -17195,8 +17195,8 @@ _080186D2:
 	bx r1
 	.incbin "baserom_us.gba", 0x186D6, 0x2
 
-	thumb_func_start sub_080186D8
-sub_080186D8:
+	thumb_func_start EllieCrate_HandleMessage
+EllieCrate_HandleMessage:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r0, #0x98
@@ -17238,7 +17238,7 @@ _080186F0:
 	bl AnimChannel_Remove
 	movs r1, #8
 	ldrsh r0, [r4, r1]
-	bl sub_08018698
+	bl EllieCrate_GetAnimalClass
 	ldr r1, [r6]
 	asrs r1, r1, #8
 	ldr r2, [r6, #4]
@@ -17325,7 +17325,7 @@ _080187D0:
 	thumb_func_start ParryCrate_Update
 ParryCrate_Update:
 	push {lr}
-	bl sub_080187E8
+	bl ParryCrate_HandleMessage
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x187E2, 0x2
@@ -17335,8 +17335,8 @@ ParryCrate_Destroy:
 	bx lr
 	.incbin "baserom_us.gba", 0x187E6, 0x2
 
-	thumb_func_start sub_080187E8
-sub_080187E8:
+	thumb_func_start ParryCrate_HandleMessage
+ParryCrate_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x94
@@ -18050,8 +18050,8 @@ _08018E06:
 	bx r0
 	.incbin "baserom_us.gba", 0x18E0C, 0x298
 
-	thumb_func_start sub_080190A4
-sub_080190A4:
+	thumb_func_start UnusedFollower_StateFollow
+UnusedFollower_StateFollow:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -18106,7 +18106,7 @@ _080190FA:
 	adds r3, r3, r0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080191DC
+	bl UnusedFollower_MoveToward
 	ldr r0, [r5]
 	ldr r3, _08019148 @ =0x086EC418
 	cmp r0, r3
@@ -18147,7 +18147,7 @@ _08019150:
 	lsls r2, r2, #1
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080191C4
+	bl UnusedFollower_PlayScript
 	cmp r0, #0
 	beq _0801917E
 	str r6, [r5]
@@ -18201,8 +18201,8 @@ _080191BC:
 _080191C0:
 	.word 0x086EC418
 
-	thumb_func_start sub_080191C4
-sub_080191C4:
+	thumb_func_start UnusedFollower_PlayScript
+UnusedFollower_PlayScript:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	ldr r1, [r1]
@@ -18217,8 +18217,8 @@ _080191D8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080191DC
-sub_080191DC:
+	thumb_func_start UnusedFollower_MoveToward
+UnusedFollower_MoveToward:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -18910,7 +18910,7 @@ _0801978E:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	bne _080197BC
-	bl sub_08063098
+	bl Player_IsStartingAsAnimal
 	cmp r0, #0
 	bne _080197BC
 	bl Player_IsExitingRoom
@@ -19011,7 +19011,7 @@ _0801985A:
 	bl Enguarde_SwimAwayAccel
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080199E0
+	bl Enguarde_SwimAwayStub
 	ldr r1, [r4]
 	ldr r0, _08019884 @ =0x086EC54C
 	cmp r1, r0
@@ -19218,8 +19218,8 @@ _080199D6:
 _080199DC:
 	.word 0xFFFFFE00
 
-	thumb_func_start sub_080199E0
-sub_080199E0:
+	thumb_func_start Enguarde_SwimAwayStub
+Enguarde_SwimAwayStub:
 	bx lr
 	.incbin "baserom_us.gba", 0x199E2, 0x2
 
@@ -19392,7 +19392,7 @@ Ellie_Update:
 _08019B42:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08019C20
+	bl Ellie_PreStateStub
 	ldr r2, [r4, #0x5c]
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -19417,7 +19417,7 @@ _08019B42:
 	adds r2, #0x10
 	adds r3, r5, #0
 	adds r3, #0x14
-	bl sub_080626BC
+	bl Player_ApproachSpeed
 	b _08019BBE
 	.incbin "baserom_us.gba", 0x19B82, 0x2
 _08019B84:
@@ -19482,7 +19482,7 @@ _08019BCE:
 	cmp r0, #0
 	beq _08019C02
 	adds r0, r4, #0
-	bl sub_080A8C1C
+	bl Actor_ClampToPlaneMarker
 _08019C02:
 	ldr r0, [r4, #0x6c]
 	adds r0, #1
@@ -19502,8 +19502,8 @@ Ellie_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08019C20
-sub_08019C20:
+	thumb_func_start Ellie_PreStateStub
+Ellie_PreStateStub:
 	bx lr
 	.incbin "baserom_us.gba", 0x19C22, 0x2
 
@@ -19881,7 +19881,7 @@ _08019EEA:
 	str r0, [r6]
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl sub_0806455C
+	bl Mover_TouchesSolidType4
 	adds r1, r4, #0
 	adds r1, #0x54
 	cmp r0, #0
@@ -20213,7 +20213,7 @@ Squitter_Update:
 	str r0, [r1]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0801A1FC
+	bl Squitter_PreStateStub
 	ldr r2, [r4, #0x5c]
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -20288,8 +20288,8 @@ Squitter_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801A1FC
-sub_0801A1FC:
+	thumb_func_start Squitter_PreStateStub
+Squitter_PreStateStub:
 	bx lr
 	.incbin "baserom_us.gba", 0x1A1FE, 0x2
 
@@ -20476,7 +20476,7 @@ _0801A352:
 	str r0, [r6]
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl sub_0806455C
+	bl Mover_TouchesSolidType4
 	adds r1, r4, #0
 	adds r1, #0x54
 	cmp r0, #0
@@ -20718,7 +20718,7 @@ Squawks_Update:
 	str r0, [r1]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_0801A610
+	bl Squawks_PreStateStub
 	ldr r2, [r6, #0x5c]
 	adds r0, r6, #0
 	adds r1, r5, #0
@@ -20833,8 +20833,8 @@ Squawks_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801A610
-sub_0801A610:
+	thumb_func_start Squawks_PreStateStub
+Squawks_PreStateStub:
 	bx lr
 	.incbin "baserom_us.gba", 0x1A612, 0x2
 
@@ -21219,8 +21219,8 @@ Toboggan_GetSpeed:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0801A8D4
-sub_0801A8D4:
+	thumb_func_start Toboggan_GetGroundAngle
+Toboggan_GetGroundAngle:
 	movs r1, #0xaa
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -21287,10 +21287,10 @@ DrainpipeDecor_Destroy:
 	bx lr
 	.incbin "baserom_us.gba", 0x1A92E, 0x2
 
-	thumb_func_start sub_0801A930
-sub_0801A930:
+	thumb_func_start BonusRoom_IsEnemyGoalMet
+BonusRoom_IsEnemyGoalMet:
 	push {r4, lr}
-	bl sub_080AB7F8
+	bl HudEnemyCount_GetCount
 	adds r4, r0, #0
 	bl Placements_CountEnemies
 	cmp r4, r0
@@ -21303,7 +21303,31 @@ _0801A946:
 	pop {r4}
 	pop {r1}
 	bx r1
-	.incbin "baserom_us.gba", 0x1A94C, 0x2C
+
+	thumb_func_start Placements_CountAllEnemies
+Placements_CountAllEnemies:
+	push {r4, r5, lr}
+	movs r5, #0
+	bl Placement_GetFirst
+	b _0801A96A
+_0801A956:
+	movs r1, #2
+	ldrsh r0, [r4, r1]
+	bl Class_IsDefeatableEnemy
+	cmp r0, #0
+	beq _0801A964
+	adds r5, #1
+_0801A964:
+	adds r0, r4, #0
+	bl Placement_GetNext
+_0801A96A:
+	adds r4, r0, #0
+	cmp r4, #0
+	bne _0801A956
+	adds r0, r5, #0
+	pop {r4, r5}
+	pop {r1}
+	bx r1
 
 	thumb_func_start Placements_CountEnemies
 Placements_CountEnemies:
@@ -22935,7 +22959,7 @@ Barrel35_StateIdle:
 _0801B610:
 	ldr r1, [r5, #0x68]
 	adds r0, r5, #0
-	bl sub_0801B8D0
+	bl Barrel35_UpdatePath
 	ldrh r0, [r4, #0x24]
 	strh r0, [r4, #0x22]
 	ldrh r1, [r4, #0x36]
@@ -23010,7 +23034,7 @@ Barrel35_StateOccupied:
 _0801B6A2:
 	ldr r1, [r6, #0x68]
 	adds r0, r6, #0
-	bl sub_0801B8D0
+	bl Barrel35_UpdatePath
 	ldr r0, _0801B6E0 @ =gPlayerData
 	ldr r1, [r0]
 	movs r2, #0xd0
@@ -23173,7 +23197,7 @@ Barrel35_DrawLetterOverlay:
 	ldr r1, [r5, #0x1c]
 	ldrb r1, [r1]
 	subs r1, #1
-	ldr r2, _0801B818 @ =0x03000320
+	ldr r2, _0801B818 @ =gSpriteDefaultOrder
 	ldr r2, [r2]
 	bl Sprite_SetOrder
 _0801B806:
@@ -23186,7 +23210,7 @@ _0801B806:
 	bl Sprite_SetPosition
 	b _0801B82C
 _0801B818:
-	.word 0x03000320
+	.word gSpriteDefaultOrder
 _0801B81C:
 	.word 0xFFFFF400
 _0801B820:
@@ -23219,7 +23243,7 @@ Barrel35_DrawDigitOverlay:
 	ldr r1, [r6, #0x1c]
 	ldrb r1, [r1]
 	subs r1, #1
-	ldr r2, _0801B874 @ =0x03000320
+	ldr r2, _0801B874 @ =gSpriteDefaultOrder
 	ldr r2, [r2]
 	bl Sprite_SetOrder
 _0801B85E:
@@ -23235,7 +23259,7 @@ _0801B85E:
 	b _0801B89A
 	.incbin "baserom_us.gba", 0x1B872, 0x2
 _0801B874:
-	.word 0x03000320
+	.word gSpriteDefaultOrder
 _0801B878:
 	cmp r1, #0x77
 	bgt _0801B880
@@ -23285,8 +23309,8 @@ _0801B8C8:
 	bx r0
 	.incbin "baserom_us.gba", 0x1B8CE, 0x2
 
-	thumb_func_start sub_0801B8D0
-sub_0801B8D0:
+	thumb_func_start Barrel35_UpdatePath
+Barrel35_UpdatePath:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -23313,7 +23337,7 @@ _0801B8E8:
 _0801B910:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801B98C
+	bl Barrel35_StepPathX
 	ldr r0, [r5]
 	ldr r1, [r4, #4]
 	b _0801B96C
@@ -23325,7 +23349,7 @@ _0801B91E:
 _0801B926:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801B98C
+	bl Barrel35_StepPathX
 	b _0801B984
 _0801B930:
 	movs r2, #0x20
@@ -23335,7 +23359,7 @@ _0801B930:
 _0801B938:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801BA34
+	bl Barrel35_StepPathY
 	b _0801B984
 _0801B942:
 	movs r1, #0x20
@@ -23344,7 +23368,7 @@ _0801B942:
 	beq _0801B984
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801B98C
+	bl Barrel35_StepPathX
 	ldr r0, [r5]
 	ldr r1, [r4, #4]
 	b _0801B96C
@@ -23356,7 +23380,7 @@ _0801B958:
 _0801B960:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801B98C
+	bl Barrel35_StepPathX
 	ldr r0, [r4, #8]
 	ldr r1, [r5]
 _0801B96C:
@@ -23377,8 +23401,8 @@ _0801B984:
 	bx r0
 	.incbin "baserom_us.gba", 0x1B98A, 0x2
 
-	thumb_func_start sub_0801B98C
-sub_0801B98C:
+	thumb_func_start Barrel35_StepPathX
+Barrel35_StepPathX:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r2, r1, #0
@@ -23472,8 +23496,8 @@ _0801BA2A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801BA34
-sub_0801BA34:
+	thumb_func_start Barrel35_StepPathY
+Barrel35_StepPathY:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r2, r1, #0
@@ -23702,7 +23726,7 @@ _0801BBE2:
 _0801BBF8:
 	.word gTerrain
 _0801BBFC:
-	.word sub_0801C2E0+1
+	.word Barrel20_StateIdle+1
 
 	thumb_func_start Barrel20_Update
 Barrel20_Update:
@@ -23731,7 +23755,7 @@ _0801BC24:
 	cmp r0, #0
 	beq _0801BC3C
 	adds r0, r4, #0
-	bl sub_0801C144
+	bl Barrel20_Break
 	b _0801BDD8
 _0801BC38:
 	.word 0xFFFFFDFF
@@ -23781,7 +23805,7 @@ _0801BC8A:
 	str r0, [r5, #0xc]
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl sub_0801BE10
+	bl Barrel20_HandleHits
 	ldr r1, [r4, #0x5c]
 	ldr r0, _0801BD0C @ =0x0801C475
 	cmp r1, r0
@@ -23835,13 +23859,13 @@ _0801BCBC:
 	str r0, [r5, #8]
 	b _0801BD2C
 _0801BD04:
-	.word sub_0801C184+1
+	.word Barrel20_StateFloat+1
 _0801BD08:
 	.word gPlayerData
 _0801BD0C:
-	.word sub_0801C474+1
+	.word Barrel20_StateThrown+1
 _0801BD10:
-	.word sub_0801C2E0+1
+	.word Barrel20_StateIdle+1
 _0801BD14:
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x2c]
@@ -23902,7 +23926,7 @@ _0801BD74:
 	cmp r0, #0
 	beq _0801BDA4
 	adds r0, r4, #0
-	bl sub_080A8C1C
+	bl Actor_ClampToPlaneMarker
 	b _0801BDA4
 	.incbin "baserom_us.gba", 0x1BD8E, 0x2
 _0801BD90:
@@ -23956,7 +23980,7 @@ _0801BDD8:
 _0801BDE8:
 	.word gPlayerActor
 _0801BDEC:
-	.word sub_0801C184+1
+	.word Barrel20_StateFloat+1
 
 	thumb_func_start Barrel20_Destroy
 Barrel20_Destroy:
@@ -23976,8 +24000,8 @@ _0801BE02:
 	bx r0
 	.incbin "baserom_us.gba", 0x1BE0E, 0x2
 
-	thumb_func_start sub_0801BE10
-sub_0801BE10:
+	thumb_func_start Barrel20_HandleHits
+Barrel20_HandleHits:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -24265,7 +24289,7 @@ _0801C104:
 _0801C10C:
 	.word gBackground
 _0801C110:
-	bl sub_080A7928
+	bl Room_IsRipsawRage
 	cmp r0, #0
 	beq _0801C12A
 	cmp r4, #0
@@ -24284,7 +24308,7 @@ _0801C12A:
 	beq _0801C136
 _0801C12E:
 	adds r0, r5, #0
-	bl sub_0801C144
+	bl Barrel20_Break
 	b _0801C13C
 _0801C136:
 	adds r0, r5, #0
@@ -24296,8 +24320,8 @@ _0801C13C:
 	bx r0
 	.incbin "baserom_us.gba", 0x1C142, 0x2
 
-	thumb_func_start sub_0801C144
-sub_0801C144:
+	thumb_func_start Barrel20_Break
+Barrel20_Break:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x10]
@@ -24331,8 +24355,8 @@ _0801C17A:
 _0801C180:
 	.word gPlayerData
 
-	thumb_func_start sub_0801C184
-sub_0801C184:
+	thumb_func_start Barrel20_StateFloat
+Barrel20_StateFloat:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -24354,7 +24378,7 @@ sub_0801C184:
 	movs r0, #1
 	strb r0, [r1, #4]
 	adds r0, r5, #0
-	bl sub_08007008
+	bl Actor_GetAnimFrameCount
 	ldr r1, [r5, #0x1c]
 	subs r0, #1
 	lsls r0, r0, #8
@@ -24465,7 +24489,7 @@ _0801C25C:
 _0801C290:
 	.word gPlayerData
 _0801C294:
-	.word sub_0801C2E0+1
+	.word Barrel20_StateIdle+1
 _0801C298:
 	cmp r7, #0
 	bne _0801C2A2
@@ -24489,7 +24513,7 @@ _0801C2B2:
 	adds r0, r5, #0
 	mov r1, r8
 	adds r2, r6, #0
-	bl sub_08020EB8
+	bl Barrel_ApplyFriction
 	adds r1, r5, #0
 	adds r1, #0xc0
 	movs r0, #0x3b
@@ -24507,8 +24531,8 @@ _0801C2D2:
 	bx r0
 	.incbin "baserom_us.gba", 0x1C2DE, 0x2
 
-	thumb_func_start sub_0801C2E0
-sub_0801C2E0:
+	thumb_func_start Barrel20_StateIdle
+Barrel20_StateIdle:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -24530,7 +24554,7 @@ _0801C302:
 	cmp r0, #0
 	beq _0801C30E
 	adds r0, r4, #0
-	bl sub_08020E18
+	bl Actor_SavePlacementPosition
 _0801C30E:
 	adds r2, r4, #0
 	adds r2, #0xfc
@@ -24579,7 +24603,7 @@ _0801C324:
 _0801C368:
 	.word gBackground
 _0801C36C:
-	.word sub_0801C428+1
+	.word Barrel20_StartThrow+1
 _0801C370:
 	ldr r0, [r4, #0x6c]
 	cmp r0, #2
@@ -24606,7 +24630,7 @@ _0801C39A:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x20
-	bl sub_0801C3B0
+	bl Barrel_GroundFriction
 _0801C3A4:
 	pop {r3}
 	mov r8, r3
@@ -24615,8 +24639,8 @@ _0801C3A4:
 	bx r0
 	.incbin "baserom_us.gba", 0x1C3AE, 0x2
 
-	thumb_func_start sub_0801C3B0
-sub_0801C3B0:
+	thumb_func_start Barrel_GroundFriction
+Barrel_GroundFriction:
 	push {lr}
 	adds r3, r1, #0
 	adds r0, #0xfc
@@ -24645,8 +24669,8 @@ _0801C3DC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801C3E0
-sub_0801C3E0:
+	thumb_func_start Barrel20_StateHeld
+Barrel20_StateHeld:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -24667,7 +24691,7 @@ _0801C3F6:
 	lsls r1, r1, #2
 	orrs r0, r1
 	str r0, [r4, #0x10]
-	bl sub_080632D0
+	bl Player_IsPuttingDownBarrel
 	ldrb r0, [r5, #6]
 	cmp r0, #0
 	beq _0801C41A
@@ -24683,8 +24707,8 @@ _0801C41A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801C428
-sub_0801C428:
+	thumb_func_start Barrel20_StartThrow
+Barrel20_StartThrow:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r4, #0x2c
@@ -24705,10 +24729,10 @@ sub_0801C428:
 _0801C44C:
 	.word 0x086ECAA4
 _0801C450:
-	.word sub_0801C474+1
+	.word Barrel20_StateThrown+1
 
-	thumb_func_start sub_0801C454
-sub_0801C454:
+	thumb_func_start Barrel20_Drop
+Barrel20_Drop:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r4, #0x2c
@@ -24723,10 +24747,10 @@ sub_0801C454:
 	pop {r0}
 	bx r0
 _0801C470:
-	.word sub_0801C474+1
+	.word Barrel20_StateThrown+1
 
-	thumb_func_start sub_0801C474
-sub_0801C474:
+	thumb_func_start Barrel20_StateThrown
+Barrel20_StateThrown:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -24798,7 +24822,7 @@ _0801C4F4:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_08020F64
+	bl Barrel_SetThrowVelocity
 _0801C4FE:
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
@@ -24914,7 +24938,7 @@ _0801C5C0:
 _0801C5D6:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0801C624
+	bl Barrel20_UpdateRollSfx
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x1f
 	strb r1, [r0]
@@ -24945,14 +24969,14 @@ _0801C614:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_08020DCC
+	bl Barrel_AnimateRoll
 _0801C61E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801C624
-sub_0801C624:
+	thumb_func_start Barrel20_UpdateRollSfx
+Barrel20_UpdateRollSfx:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -24998,8 +25022,8 @@ _0801C676:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801C67C
-sub_0801C67C:
+	thumb_func_start Barrel20_StateRoll
+Barrel20_StateRoll:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -25107,7 +25131,7 @@ _0801C732:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_08020DCC
+	bl Barrel_AnimateRoll
 _0801C74C:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -25131,7 +25155,7 @@ Barrel_SpawnBreakEffects:
 	adds r4, r4, r0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801C7DC
+	bl Barrel_SpawnDebris
 	movs r0, #0x1f
 	bl Effect_Spawn
 	str r5, [r0, #0x2c]
@@ -25158,8 +25182,8 @@ _0801C7A8:
 	.word 0xFFFFF600
 	.incbin "baserom_us.gba", 0x1C7AC, 0x30
 
-	thumb_func_start sub_0801C7DC
-sub_0801C7DC:
+	thumb_func_start Barrel_SpawnDebris
+Barrel_SpawnDebris:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -25653,7 +25677,7 @@ ReturnBarrel_Update:
 	ldr r1, [r4, #4]
 	bl Barrel_SpawnBreakEffects
 	adds r0, r4, #0
-	bl sub_0801CC50
+	bl ReturnBarrel_BreakStub
 	b _0801CC1C
 	.incbin "baserom_us.gba", 0x1CBFA, 0x2
 _0801CBFC:
@@ -25703,8 +25727,8 @@ ReturnBarrel_Destroy:
 	bx r0
 	.incbin "baserom_us.gba", 0x1CC4E, 0x2
 
-	thumb_func_start sub_0801CC50
-sub_0801CC50:
+	thumb_func_start ReturnBarrel_BreakStub
+ReturnBarrel_BreakStub:
 	bx lr
 	.incbin "baserom_us.gba", 0x1CC52, 0x6
 
@@ -25995,7 +26019,7 @@ Barrel32_Init:
 	ldr r0, _0801CE84 @ =0x0801D479
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
-	bl sub_0801CEF8
+	bl Barrel32_ReadPlacement
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -26003,13 +26027,13 @@ Barrel32_Init:
 _0801CE80:
 	.word 0x0000FFD8
 _0801CE84:
-	.word sub_0801D478+1
+	.word Barrel32_StateMain+1
 
 	thumb_func_start Barrel32_Update
 Barrel32_Update:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
-	bl sub_0801D490
+	bl Barrel32_HandleMessage
 	ldr r2, [r6, #0x5c]
 	ldr r1, [r6, #0x68]
 	adds r0, r6, #0
@@ -26064,8 +26088,8 @@ Barrel32_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801CEF8
-sub_0801CEF8:
+	thumb_func_start Barrel32_ReadPlacement
+Barrel32_ReadPlacement:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r2, [r4, #0x68]
@@ -26186,8 +26210,8 @@ _0801CFC2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801CFD8
-sub_0801CFD8:
+	thumb_func_start Barrel32_UpdatePath
+Barrel32_UpdatePath:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -26214,7 +26238,7 @@ _0801CFF0:
 _0801D018:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D094
+	bl Barrel32_StepPathX
 	ldr r0, [r5]
 	ldr r1, [r4, #4]
 	b _0801D074
@@ -26226,7 +26250,7 @@ _0801D026:
 _0801D02E:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D094
+	bl Barrel32_StepPathX
 	b _0801D08C
 _0801D038:
 	movs r2, #0x36
@@ -26236,7 +26260,7 @@ _0801D038:
 _0801D040:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D13C
+	bl Barrel32_StepPathY
 	b _0801D08C
 _0801D04A:
 	movs r1, #0x36
@@ -26245,7 +26269,7 @@ _0801D04A:
 	beq _0801D08C
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D094
+	bl Barrel32_StepPathX
 	ldr r0, [r5]
 	ldr r1, [r4, #4]
 	b _0801D074
@@ -26257,7 +26281,7 @@ _0801D060:
 _0801D068:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D094
+	bl Barrel32_StepPathX
 	ldr r0, [r4, #8]
 	ldr r1, [r5]
 _0801D074:
@@ -26278,8 +26302,8 @@ _0801D08C:
 	bx r0
 	.incbin "baserom_us.gba", 0x1D092, 0x2
 
-	thumb_func_start sub_0801D094
-sub_0801D094:
+	thumb_func_start Barrel32_StepPathX
+Barrel32_StepPathX:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r2, r1, #0
@@ -26373,8 +26397,8 @@ _0801D132:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801D13C
-sub_0801D13C:
+	thumb_func_start Barrel32_StepPathY
+Barrel32_StepPathY:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r2, r1, #0
@@ -26468,8 +26492,8 @@ _0801D1DA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801D1E4
-sub_0801D1E4:
+	thumb_func_start Barrel32_RotateBetween
+Barrel32_RotateBetween:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -26478,7 +26502,7 @@ sub_0801D1E4:
 	adds r7, r1, #0
 	adds r6, r2, #0
 	adds r5, r3, #0
-	bl sub_08007008
+	bl Actor_GetAnimFrameCount
 	adds r3, r0, #0
 	movs r0, #0
 	mov ip, r0
@@ -26653,8 +26677,8 @@ _0801D326:
 	bx r0
 	.incbin "baserom_us.gba", 0x1D332, 0x2
 
-	thumb_func_start sub_0801D334
-sub_0801D334:
+	thumb_func_start Barrel32_UpdateAim
+Barrel32_UpdateAim:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -26701,7 +26725,7 @@ _0801D360:
 	movs r0, #0x2a
 	ldrsh r3, [r4, r0]
 	adds r0, r6, #0
-	bl sub_0801D1E4
+	bl Barrel32_RotateBetween
 	b _0801D39C
 _0801D392:
 	movs r3, #0x20
@@ -26776,7 +26800,7 @@ _0801D3F8:
 	movs r0, #0x2a
 	ldrsh r3, [r4, r0]
 	adds r0, r5, #0
-	bl sub_0801D1E4
+	bl Barrel32_RotateBetween
 	b _0801D42A
 _0801D420:
 	movs r3, #0x20
@@ -26827,21 +26851,21 @@ _0801D472:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801D478
-sub_0801D478:
+	thumb_func_start Barrel32_StateMain
+Barrel32_StateMain:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x68]
-	bl sub_0801CFD8
+	bl Barrel32_UpdatePath
 	ldr r1, [r4, #0x68]
 	adds r0, r4, #0
-	bl sub_0801D334
+	bl Barrel32_UpdateAim
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801D490
-sub_0801D490:
+	thumb_func_start Barrel32_HandleMessage
+Barrel32_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xc4
@@ -26956,8 +26980,8 @@ _0801D54E:
 _0801D558:
 	.word 0xFFFFF300
 
-	thumb_func_start sub_0801D55C
-sub_0801D55C:
+	thumb_func_start Barrel_GetDiagonalDir
+Barrel_GetDiagonalDir:
 	push {r4, lr}
 	ldr r0, [r0, #0x1c]
 	movs r2, #6
@@ -27353,7 +27377,7 @@ _0801D834:
 _0801D85C:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D8D8
+	bl AutoFireBarrel_StepPathX
 	ldr r0, [r5]
 	ldr r1, [r4, #0xc]
 	b _0801D8B8
@@ -27365,7 +27389,7 @@ _0801D86A:
 _0801D872:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D8D8
+	bl AutoFireBarrel_StepPathX
 	b _0801D8D0
 _0801D87C:
 	movs r2, #0x3c
@@ -27375,7 +27399,7 @@ _0801D87C:
 _0801D884:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D980
+	bl AutoFireBarrel_StepPathY
 	b _0801D8D0
 _0801D88E:
 	movs r1, #0x3c
@@ -27384,7 +27408,7 @@ _0801D88E:
 	beq _0801D8D0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D8D8
+	bl AutoFireBarrel_StepPathX
 	ldr r0, [r5]
 	ldr r1, [r4, #0xc]
 	b _0801D8B8
@@ -27396,7 +27420,7 @@ _0801D8A4:
 _0801D8AC:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0801D8D8
+	bl AutoFireBarrel_StepPathX
 	ldr r0, [r4, #0x10]
 	ldr r1, [r5]
 _0801D8B8:
@@ -27417,8 +27441,8 @@ _0801D8D0:
 	bx r0
 	.incbin "baserom_us.gba", 0x1D8D6, 0x2
 
-	thumb_func_start sub_0801D8D8
-sub_0801D8D8:
+	thumb_func_start AutoFireBarrel_StepPathX
+AutoFireBarrel_StepPathX:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r2, r1, #0
@@ -27512,8 +27536,8 @@ _0801D976:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801D980
-sub_0801D980:
+	thumb_func_start AutoFireBarrel_StepPathY
+AutoFireBarrel_StepPathY:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r2, r1, #0
@@ -28099,7 +28123,7 @@ StarBarrel_Init:
 _0801DDCC:
 	.word 0x0000FFD8
 _0801DDD0:
-	.word sub_0801DE9C+1
+	.word StarBarrel_StateRestart+1
 _0801DDD4:
 	ldr r0, _0801DE00 @ =0x0801E11D
 	str r0, [r6, #0x5c]
@@ -28123,7 +28147,7 @@ _0801DDF8:
 	bx r0
 	.incbin "baserom_us.gba", 0x1DDFE, 0x2
 _0801DE00:
-	.word sub_0801E11C+1
+	.word StarBarrel_StateIdle+1
 _0801DE04:
 	.word gGameState
 
@@ -28131,7 +28155,7 @@ _0801DE04:
 StarBarrel_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0801DE30
+	bl StarBarrel_HandleMessage
 	adds r0, r4, #0
 	bl Actor_CommitState
 	ldr r0, [r4, #0x6c]
@@ -28150,8 +28174,8 @@ StarBarrel_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801DE30
-sub_0801DE30:
+	thumb_func_start StarBarrel_HandleMessage
+StarBarrel_HandleMessage:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xc4
@@ -28174,7 +28198,7 @@ sub_0801DE30:
 	str r0, [r5, #0x5c]
 	movs r0, #0
 	str r0, [r5, #0x6c]
-	bl sub_0801E12C
+	bl StarBarrel_SetCheckpoint
 	bl KongLetters_SnapshotCheckpoint
 	ldr r0, _0801DE94 @ =gBackground
 	ldr r1, [r0]
@@ -28197,14 +28221,14 @@ _0801DE80:
 	bx r0
 	.incbin "baserom_us.gba", 0x1DE8E, 0x2
 _0801DE90:
-	.word sub_0801E180+1
+	.word StarBarrel_StateBroken+1
 _0801DE94:
 	.word gBackground
 _0801DE98:
 	.word gGameState
 
-	thumb_func_start sub_0801DE9C
-sub_0801DE9C:
+	thumb_func_start StarBarrel_StateRestart
+StarBarrel_StateRestart:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -28353,7 +28377,7 @@ _0801DFA8:
 _0801DFAC:
 	.word gPlayerActor
 _0801DFB0:
-	.word sub_0801E180+1
+	.word StarBarrel_StateBroken+1
 _0801DFB4:
 	.word gGameState
 _0801DFB8:
@@ -28369,14 +28393,14 @@ _0801DFD0:
 	b _0801E080
 	.incbin "baserom_us.gba", 0x1DFD6, 0x2
 _0801DFD8:
-	.word sub_08041F7C+1
+	.word Dixie_StateEllieFall+1
 _0801DFDC:
 	ldr r0, [r7]
 	ldr r1, _0801DFE4 @ =0x08044AA1
 	b _0801E080
 	.incbin "baserom_us.gba", 0x1DFE2, 0x2
 _0801DFE4:
-	.word sub_08044AA0+1
+	.word Dixie_StateSquitterFall+1
 _0801DFE8:
 	ldr r0, [r7]
 	ldr r1, _0801DFF0 @ =0x08044DE9
@@ -28445,14 +28469,14 @@ _0801E064:
 	b _0801E080
 	.incbin "baserom_us.gba", 0x1E06A, 0x2
 _0801E06C:
-	.word sub_0804F258+1
+	.word Kiddy_StateEllieFall+1
 _0801E070:
 	ldr r0, [r7]
 	ldr r1, _0801E078 @ =0x08051A19
 	b _0801E080
 	.incbin "baserom_us.gba", 0x1E076, 0x2
 _0801E078:
-	.word sub_08051A18+1
+	.word Kiddy_StateSquitterFall+1
 _0801E07C:
 	ldr r0, [r7]
 	ldr r1, _0801E088 @ =0x08051D61
@@ -28467,7 +28491,7 @@ _0801E08C:
 	ldr r0, _0801E090 @ =0x0804A1A5
 	b _0801E0A8
 _0801E090:
-	.word sub_0804A1A4+1
+	.word Kiddy_StateFall+1
 _0801E094:
 	ldr r1, [r4]
 	cmp r1, #0
@@ -28540,8 +28564,8 @@ _0801E114:
 _0801E118:
 	.word gPlayerData
 
-	thumb_func_start sub_0801E11C
-sub_0801E11C:
+	thumb_func_start StarBarrel_StateIdle
+StarBarrel_StateIdle:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x80
@@ -28550,8 +28574,8 @@ sub_0801E11C:
 	bx r0
 	.incbin "baserom_us.gba", 0x1E12A, 0x2
 
-	thumb_func_start sub_0801E12C
-sub_0801E12C:
+	thumb_func_start StarBarrel_SetCheckpoint
+StarBarrel_SetCheckpoint:
 	push {r4, r5, lr}
 	ldr r4, _0801E178 @ =gGameState
 	ldr r5, _0801E17C @ =gBackground
@@ -28596,8 +28620,8 @@ _0801E178:
 _0801E17C:
 	.word gBackground
 
-	thumb_func_start sub_0801E180
-sub_0801E180:
+	thumb_func_start StarBarrel_StateBroken
+StarBarrel_StateBroken:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x6c]
@@ -28870,7 +28894,7 @@ BonusBarrel_Init:
 	adds r1, r7, #0
 	adds r1, #0xc8
 	adds r0, r7, #0
-	bl sub_0801E540
+	bl Barrel_AddBOverlay
 	adds r5, r7, #0
 	adds r5, #0x70
 	adds r0, r7, #0
@@ -28988,7 +29012,7 @@ BonusBarrel_Update:
 	str r0, [r2, #0x28]
 _0801E4A2:
 	adds r0, r4, #0
-	bl sub_0801E4CC
+	bl BonusBarrel_HandleMessage
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -29009,8 +29033,8 @@ BonusBarrel_Destroy:
 	bx r0
 	.incbin "baserom_us.gba", 0x1E4CA, 0x2
 
-	thumb_func_start sub_0801E4CC
-sub_0801E4CC:
+	thumb_func_start BonusBarrel_HandleMessage
+BonusBarrel_HandleMessage:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xc4
@@ -29067,8 +29091,8 @@ _0801E538:
 _0801E53C:
 	.word gReturnMarkerId
 
-	thumb_func_start sub_0801E540
-sub_0801E540:
+	thumb_func_start Barrel_AddBOverlay
+Barrel_AddBOverlay:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x1c
@@ -29192,7 +29216,7 @@ _0801E620:
 	ldr r1, [r4, #0x1c]
 	ldrb r1, [r1]
 	subs r1, #1
-	ldr r2, _0801E694 @ =0x03000320
+	ldr r2, _0801E694 @ =gSpriteDefaultOrder
 	ldr r2, [r2]
 	bl Sprite_SetOrder
 _0801E63C:
@@ -29240,7 +29264,7 @@ _0801E686:
 	bx r0
 	.incbin "baserom_us.gba", 0x1E692, 0x2
 _0801E694:
-	.word 0x03000320
+	.word gSpriteDefaultOrder
 _0801E698:
 	.word 0xFFFFF500
 
@@ -29417,7 +29441,7 @@ _0801E7CA:
 _0801E7FC:
 	.word gTerrain
 _0801E800:
-	.word sub_0801F104+1
+	.word SteelBarrel_StateIdle+1
 _0801E804:
 	.word 0x086ED388
 _0801E808:
@@ -29504,7 +29528,7 @@ _0801E89C:
 	str r0, [r5, #0xc]
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl sub_0801EAC0
+	bl SteelBarrel_HandleHits
 	ldr r1, [r4, #0x5c]
 	ldr r0, _0801E944 @ =0x0801F2C1
 	cmp r1, r0
@@ -29574,17 +29598,17 @@ _0801E8EC:
 _0801E934:
 	.word 0xFFFFFDFF
 _0801E938:
-	.word sub_0801F2A0+1
+	.word SteelBarrel_Drop+1
 _0801E93C:
-	.word sub_0801EFC8+1
+	.word SteelBarrel_StateFloat+1
 _0801E940:
 	.word gPlayerData
 _0801E944:
-	.word sub_0801F2C0+1
+	.word SteelBarrel_StateThrown+1
 _0801E948:
-	.word sub_0801F104+1
+	.word SteelBarrel_StateIdle+1
 _0801E94C:
-	.word sub_0801F614+1
+	.word SteelBarrel_StateKnockedAway+1
 _0801E950:
 	.word gBackground
 _0801E954:
@@ -29675,7 +29699,7 @@ _0801E9F4:
 	ands r0, r1
 _0801E9FC:
 	str r0, [r2, #0x10]
-	bl sub_0805C700
+	bl Partner_IsRidingObject
 	cmp r0, #0
 	beq _0801EA2A
 	ldr r0, _0801EA4C @ =gPartnerActor
@@ -29710,7 +29734,7 @@ _0801EA32:
 	cmp r0, #0
 	beq _0801EA68
 	adds r0, r4, #0
-	bl sub_080A8C1C
+	bl Actor_ClampToPlaneMarker
 	b _0801EA68
 	.incbin "baserom_us.gba", 0x1EA4A, 0x2
 _0801EA4C:
@@ -29767,7 +29791,7 @@ _0801EA96:
 _0801EAAC:
 	.word gPlayerActor
 _0801EAB0:
-	.word sub_0801EFC8+1
+	.word SteelBarrel_StateFloat+1
 
 	thumb_func_start SteelBarrel_Destroy
 SteelBarrel_Destroy:
@@ -29777,8 +29801,8 @@ SteelBarrel_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801EAC0
-sub_0801EAC0:
+	thumb_func_start SteelBarrel_HandleHits
+SteelBarrel_HandleHits:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -30027,7 +30051,7 @@ _0801ED6E:
 	b _0801EEEE
 	.incbin "baserom_us.gba", 0x1ED72, 0x2
 _0801ED74:
-	.word sub_0801F104+1
+	.word SteelBarrel_StateIdle+1
 _0801ED78:
 	movs r7, #1
 	ldr r1, [r4, #0x10]
@@ -30160,7 +30184,7 @@ _0801EE30:
 	b _0801EF1A
 	.incbin "baserom_us.gba", 0x1EE72, 0x2
 _0801EE74:
-	.word sub_0801F104+1
+	.word SteelBarrel_StateIdle+1
 _0801EE78:
 	.word gPlayerData
 _0801EE7C:
@@ -30184,7 +30208,7 @@ _0801EE9C:
 	movs r7, #1
 	b _0801EEEE
 _0801EEA0:
-	.word sub_0801F2C0+1
+	.word SteelBarrel_StateThrown+1
 _0801EEA4:
 	adds r0, r5, #0
 	mov r1, r8
@@ -30347,10 +30371,10 @@ _0801EFAC:
 	bx r0
 	.incbin "baserom_us.gba", 0x1EFC2, 0x2
 _0801EFC4:
-	.word sub_0801F614+1
+	.word SteelBarrel_StateKnockedAway+1
 
-	thumb_func_start sub_0801EFC8
-sub_0801EFC8:
+	thumb_func_start SteelBarrel_StateFloat
+SteelBarrel_StateFloat:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -30369,7 +30393,7 @@ sub_0801EFC8:
 	bne _0801EFF8
 	strb r2, [r1, #4]
 	adds r0, r5, #0
-	bl sub_08007008
+	bl Actor_GetAnimFrameCount
 	ldr r1, [r5, #0x1c]
 	subs r0, #1
 	lsls r0, r0, #8
@@ -30466,7 +30490,7 @@ _0801F082:
 _0801F0B4:
 	.word gPlayerData
 _0801F0B8:
-	.word sub_0801F104+1
+	.word SteelBarrel_StateIdle+1
 _0801F0BC:
 	cmp r7, #0
 	bne _0801F0C6
@@ -30490,7 +30514,7 @@ _0801F0D6:
 	adds r0, r5, #0
 	mov r1, r8
 	adds r2, r6, #0
-	bl sub_08020EB8
+	bl Barrel_ApplyFriction
 	adds r1, r5, #0
 	adds r1, #0xc0
 	movs r0, #0x3b
@@ -30508,8 +30532,8 @@ _0801F0F6:
 	bx r0
 	.incbin "baserom_us.gba", 0x1F102, 0x2
 
-	thumb_func_start sub_0801F104
-sub_0801F104:
+	thumb_func_start SteelBarrel_StateIdle
+SteelBarrel_StateIdle:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -30531,7 +30555,7 @@ _0801F126:
 	cmp r0, #0
 	beq _0801F138
 	adds r0, r4, #0
-	bl sub_08020E18
+	bl Actor_SavePlacementPosition
 	adds r3, r6, #0
 	adds r3, #0x2e
 	b _0801F164
@@ -30607,7 +30631,7 @@ _0801F17A:
 _0801F1BC:
 	.word gBackground
 _0801F1C0:
-	.word sub_0801F250+1
+	.word SteelBarrel_StartThrow+1
 _0801F1C4:
 	ldr r0, [r4, #0x6c]
 	cmp r0, #2
@@ -30634,7 +30658,7 @@ _0801F1EE:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x20
-	bl sub_0801C3B0
+	bl Barrel_GroundFriction
 _0801F1F8:
 	pop {r3}
 	mov r8, r3
@@ -30643,8 +30667,8 @@ _0801F1F8:
 	bx r0
 	.incbin "baserom_us.gba", 0x1F202, 0x2
 
-	thumb_func_start sub_0801F204
-sub_0801F204:
+	thumb_func_start SteelBarrel_StateHeld
+SteelBarrel_StateHeld:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -30669,7 +30693,7 @@ _0801F222:
 	lsls r1, r1, #2
 	orrs r0, r1
 	str r0, [r5, #0x10]
-	bl sub_080632D0
+	bl Player_IsPuttingDownBarrel
 	ldrb r0, [r6, #6]
 	cmp r0, #0
 	beq _0801F240
@@ -30684,8 +30708,8 @@ _0801F240:
 	bx r0
 	.incbin "baserom_us.gba", 0x1F24E, 0x2
 
-	thumb_func_start sub_0801F250
-sub_0801F250:
+	thumb_func_start SteelBarrel_StartThrow
+SteelBarrel_StartThrow:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -30695,7 +30719,7 @@ sub_0801F250:
 	movs r6, #1
 	strb r6, [r0]
 	adds r0, r4, #0
-	bl sub_0805C750
+	bl SteelBarrel_IsAnim27
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _0801F27C
@@ -30725,10 +30749,10 @@ _0801F282:
 	bx r0
 	.incbin "baserom_us.gba", 0x1F29A, 0x2
 _0801F29C:
-	.word sub_0801F2C0+1
+	.word SteelBarrel_StateThrown+1
 
-	thumb_func_start sub_0801F2A0
-sub_0801F2A0:
+	thumb_func_start SteelBarrel_Drop
+SteelBarrel_Drop:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r4, #0x2c
@@ -30743,10 +30767,10 @@ sub_0801F2A0:
 	pop {r0}
 	bx r0
 _0801F2BC:
-	.word sub_0801F2C0+1
+	.word SteelBarrel_StateThrown+1
 
-	thumb_func_start sub_0801F2C0
-sub_0801F2C0:
+	thumb_func_start SteelBarrel_StateThrown
+SteelBarrel_StateThrown:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -30825,7 +30849,7 @@ _0801F34C:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_08020F64
+	bl Barrel_SetThrowVelocity
 _0801F356:
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
@@ -30991,7 +31015,7 @@ _0801F486:
 _0801F48C:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0801F4DC
+	bl SteelBarrel_UpdateRollSound
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x1f
 	strb r1, [r0]
@@ -31023,14 +31047,14 @@ _0801F4CC:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_08020DCC
+	bl Barrel_AnimateRoll
 _0801F4D6:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801F4DC
-sub_0801F4DC:
+	thumb_func_start SteelBarrel_UpdateRollSound
+SteelBarrel_UpdateRollSound:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -31088,8 +31112,8 @@ _0801F540:
 	.word gFrameCount
 	.incbin "baserom_us.gba", 0x1F544, 0xD0
 
-	thumb_func_start sub_0801F614
-sub_0801F614:
+	thumb_func_start SteelBarrel_StateKnockedAway
+SteelBarrel_StateKnockedAway:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -31115,7 +31139,7 @@ sub_0801F614:
 	str r2, [r0, #0x20]
 	b _0801F65C
 _0801F644:
-	.word sub_0801F104+1
+	.word SteelBarrel_StateIdle+1
 _0801F648:
 	.word 0x086ECAAC
 _0801F64C:
@@ -31226,7 +31250,7 @@ _0801F710:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl sub_08020DCC
+	bl Barrel_AnimateRoll
 _0801F722:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -31352,7 +31376,7 @@ _0801F820:
 _0801F824:
 	.word gTerrain
 _0801F828:
-	.word sub_0801FDAC+1
+	.word TntBarrel_StateIdle+1
 
 	thumb_func_start TntBarrel_Update
 TntBarrel_Update:
@@ -31407,7 +31431,7 @@ _0801F87A:
 	str r0, [r5, #0xc]
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl sub_0801F9D8
+	bl TntBarrel_HandleHits
 	ldr r1, [r4, #0x5c]
 	ldr r0, _0801F914 @ =0x0801FE75
 	cmp r1, r0
@@ -31469,15 +31493,15 @@ _0801F8BA:
 	str r0, [r5, #8]
 	b _0801F93A
 _0801F90C:
-	.word sub_08020018+1
+	.word TntBarrel_StateExplode+1
 _0801F910:
-	.word sub_0801FC44+1
+	.word TntBarrel_StateFloat+1
 _0801F914:
-	.word sub_0801FE74+1
+	.word TntBarrel_StateThrown+1
 _0801F918:
-	.word sub_0801FDAC+1
+	.word TntBarrel_StateIdle+1
 _0801F91C:
-	.word sub_0801FF3C+1
+	.word TntBarrel_StateDropped+1
 _0801F920:
 	.word gPlayerData
 _0801F924:
@@ -31567,7 +31591,7 @@ _0801F9B0:
 	bx r0
 	.incbin "baserom_us.gba", 0x1F9C6, 0x2
 _0801F9C8:
-	.word sub_0801FC44+1
+	.word TntBarrel_StateFloat+1
 
 	thumb_func_start TntBarrel_Destroy
 TntBarrel_Destroy:
@@ -31577,8 +31601,8 @@ TntBarrel_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801F9D8
-sub_0801F9D8:
+	thumb_func_start TntBarrel_HandleHits
+TntBarrel_HandleHits:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -31786,10 +31810,10 @@ _0801FC36:
 _0801FC3C:
 	.word gPlayerData
 _0801FC40:
-	.word sub_08020018+1
+	.word TntBarrel_StateExplode+1
 
-	thumb_func_start sub_0801FC44
-sub_0801FC44:
+	thumb_func_start TntBarrel_StateFloat
+TntBarrel_StateFloat:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -31811,7 +31835,7 @@ sub_0801FC44:
 	movs r0, #1
 	strb r0, [r1, #4]
 	adds r0, r5, #0
-	bl sub_08007008
+	bl Actor_GetAnimFrameCount
 	ldr r1, [r5, #0x1c]
 	subs r0, #1
 	lsls r0, r0, #8
@@ -31928,7 +31952,7 @@ _0801FD58:
 _0801FD5C:
 	.word gPlayerData
 _0801FD60:
-	.word sub_0801FDAC+1
+	.word TntBarrel_StateIdle+1
 _0801FD64:
 	cmp r7, #0
 	bne _0801FD6E
@@ -31952,7 +31976,7 @@ _0801FD7E:
 	adds r0, r5, #0
 	mov r1, r8
 	adds r2, r6, #0
-	bl sub_08020EB8
+	bl Barrel_ApplyFriction
 	adds r1, r5, #0
 	adds r1, #0xc0
 	movs r0, #0x3b
@@ -31970,8 +31994,8 @@ _0801FD9E:
 	bx r0
 	.incbin "baserom_us.gba", 0x1FDAA, 0x2
 
-	thumb_func_start sub_0801FDAC
-sub_0801FDAC:
+	thumb_func_start TntBarrel_StateIdle
+TntBarrel_StateIdle:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -31989,7 +32013,7 @@ _0801FDC6:
 	cmp r0, #0
 	beq _0801FDE0
 	adds r0, r4, #0
-	bl sub_08020E18
+	bl Actor_SavePlacementPosition
 	ldr r0, [r4, #0x10]
 	ldr r1, _0801FDDC @ =0xFFFFFDFF
 	ands r0, r1
@@ -32041,13 +32065,13 @@ _0801FE28:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x20
-	bl sub_0801C3B0
+	bl Barrel_GroundFriction
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801FE38
-sub_0801FE38:
+	thumb_func_start TntBarrel_StateHeld
+TntBarrel_StateHeld:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x6c]
@@ -32068,7 +32092,7 @@ _0801FE4C:
 	orrs r0, r1
 	str r0, [r5, #0x10]
 	adds r0, r5, #0
-	bl sub_08020E30
+	bl Barrel_InitHeldHitbox
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -32078,8 +32102,8 @@ _0801FE4C:
 	bx r0
 	.incbin "baserom_us.gba", 0x1FE72, 0x2
 
-	thumb_func_start sub_0801FE74
-sub_0801FE74:
+	thumb_func_start TntBarrel_StateThrown
+TntBarrel_StateThrown:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r7, r1, #0
@@ -32097,7 +32121,7 @@ sub_0801FE74:
 	str r5, [r6, #0x18]
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl sub_08020F64
+	bl Barrel_SetThrowVelocity
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
 	beq _0801FEAE
@@ -32164,12 +32188,12 @@ _0801FEF8:
 	bl CallViaR3
 	b _0801FF34
 _0801FF20:
-	.word sub_08020018+1
+	.word TntBarrel_StateExplode+1
 _0801FF24:
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r2, r6, #0
-	bl sub_08020E64
+	bl Barrel_UpdateThrownVelX
 	ldr r1, [r4, #0x1c]
 	movs r0, #0x1f
 	strb r0, [r1]
@@ -32179,8 +32203,8 @@ _0801FF34:
 	bx r0
 	.incbin "baserom_us.gba", 0x1FF3A, 0x2
 
-	thumb_func_start sub_0801FF3C
-sub_0801FF3C:
+	thumb_func_start TntBarrel_StateDropped
+TntBarrel_StateDropped:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -32257,7 +32281,7 @@ _0801FFA8:
 	bl CallViaR3
 	b _08020012
 _0801FFD0:
-	.word sub_08020018+1
+	.word TntBarrel_StateExplode+1
 _0801FFD4:
 	ldr r0, [r5]
 	cmp r0, #0

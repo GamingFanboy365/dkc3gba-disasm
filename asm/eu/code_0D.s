@@ -777,7 +777,7 @@ _080DEF2C:
 _080DEF30:
 	adds r1, r5, #0
 	adds r0, r4, #0
-	bl sub_080E05A0
+	bl __lshrdi3
 	adds r5, r1, #0
 	adds r4, r0, #0
 	b _080DEF9E
@@ -1217,7 +1217,7 @@ _080DF23C:
 	beq _080DF25E
 	adds r1, r7, #0
 	adds r0, r6, #0
-	bl sub_080E0644
+	bl __negdi2
 	adds r3, r1, #0
 	adds r2, r0, #0
 	ldr r4, [sp]
@@ -1252,7 +1252,7 @@ _080DF280:
 	str r0, [r6, #8]
 	adds r1, r3, #0
 	adds r0, r2, #0
-	bl sub_080E0644
+	bl __negdi2
 	mov r2, sl
 	str r0, [r2, #0xc]
 	str r1, [r2, #0x10]
@@ -1500,7 +1500,7 @@ _080DFB9E:
 	subs r2, r2, r0
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #0x10]
-	bl sub_080E05A0
+	bl __lshrdi3
 	adds r1, r0, #0
 	ldr r0, [sp, #4]
 	cmp r0, #0
