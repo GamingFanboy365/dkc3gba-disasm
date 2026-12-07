@@ -13299,9 +13299,9 @@ _08016634:
 	str r0, [r1]
 	adds r0, r7, #0
 	bl Toboggan_UpdateRiderAnchor
-	ldr r0, _080166A4 @ =0x03000880
+	ldr r0, _080166A4 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _080166A8 @ =0x03000878
+	ldr r1, _080166A8 @ =gZoneCount
 	ldr r1, [r1]
 	movs r2, #0xba
 	lsls r2, r2, #1
@@ -13329,9 +13329,9 @@ _08016634:
 	str r0, [r1]
 	b _080166CA
 _080166A4:
-	.word 0x03000880
+	.word gZones
 _080166A8:
-	.word 0x03000878
+	.word gZoneCount
 _080166AC:
 	.word Toboggan_StateIdleInZone+1
 _080166B0:
@@ -13841,9 +13841,9 @@ Toboggan_StateIdleInZone:
 	ldr r0, [r5]
 	cmp r0, #0
 	bne _08016AE4
-	ldr r0, _08016ABC @ =0x03000880
+	ldr r0, _08016ABC @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08016AC0 @ =0x03000878
+	ldr r1, _08016AC0 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r2, [r4]
 	ldr r3, _08016AC4 @ =0xFFFFFC00
@@ -13867,9 +13867,9 @@ Toboggan_StateIdleInZone:
 	b _08016AEA
 	.incbin "baserom_us.gba", 0x16ABA, 0x2
 _08016ABC:
-	.word 0x03000880
+	.word gZones
 _08016AC0:
-	.word 0x03000878
+	.word gZoneCount
 _08016AC4:
 	.word 0xFFFFFC00
 _08016AC8:
@@ -14179,9 +14179,9 @@ Toboggan_StateRideZone:
 	ldr r6, [r0]
 	cmp r6, #0
 	bne _08016D64
-	ldr r0, _08016D94 @ =0x03000880
+	ldr r0, _08016D94 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08016D98 @ =0x03000878
+	ldr r1, _08016D98 @ =gZoneCount
 	ldr r1, [r1]
 	movs r3, #0xba
 	lsls r3, r3, #1
@@ -14226,9 +14226,9 @@ _08016D64:
 	b _08016F48
 	.incbin "baserom_us.gba", 0x16D92, 0x2
 _08016D94:
-	.word 0x03000880
+	.word gZones
 _08016D98:
-	.word 0x03000878
+	.word gZoneCount
 _08016D9C:
 	.word gPlayerData
 _08016DA0:
@@ -14249,9 +14249,9 @@ _08016DA4:
 	ldr r2, [r0]
 	add r2, sb
 	str r2, [r6]
-	ldr r0, _08016E3C @ =0x03000880
+	ldr r0, _08016E3C @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08016E40 @ =0x03000878
+	ldr r1, _08016E40 @ =gZoneCount
 	ldr r1, [r1]
 	add r7, sp, #0x14
 	str r2, [sp]
@@ -14308,9 +14308,9 @@ _08016DE4:
 	b _08016E9E
 	.incbin "baserom_us.gba", 0x16E3A, 0x2
 _08016E3C:
-	.word 0x03000880
+	.word gZones
 _08016E40:
-	.word 0x03000878
+	.word gZoneCount
 _08016E44:
 	.word 0x00003FFF
 _08016E48:
@@ -14738,9 +14738,9 @@ _0801716C:
 	ble _080171E4
 	adds r0, r4, #0
 	bl Toboggan_UpdateRiderAnchor
-	ldr r0, _080171D8 @ =0x03000880
+	ldr r0, _080171D8 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _080171DC @ =0x03000878
+	ldr r1, _080171DC @ =gZoneCount
 	ldr r1, [r1]
 	movs r2, #0xba
 	lsls r2, r2, #1
@@ -14780,9 +14780,9 @@ _0801716C:
 	bl CallViaR1
 	b _08017306
 _080171D8:
-	.word 0x03000880
+	.word gZones
 _080171DC:
-	.word 0x03000878
+	.word gZoneCount
 _080171E0:
 	.word Toboggan_StateRideZone+1
 _080171E4:
@@ -20586,7 +20586,7 @@ _08019EEA:
 	str r0, [r6]
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl Mover_TouchesSolidType4
+	bl Mover_IsInPitZone
 	adds r1, r4, #0
 	adds r1, #0x54
 	cmp r0, #0
@@ -21181,7 +21181,7 @@ _0801A352:
 	str r0, [r6]
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl Mover_TouchesSolidType4
+	bl Mover_IsInPitZone
 	adds r1, r4, #0
 	adds r1, #0x54
 	cmp r0, #0
@@ -30275,7 +30275,7 @@ _0801E89C:
 	bne _0801E8EC
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl Zones2_FindAt
+	bl Terrain_FindSolidPolygonAt
 	cmp r0, #0
 	bne _0801E8EC
 _0801E8DA:

@@ -6,20 +6,26 @@ Sources (docs/notes.md, docs/subsystems.md; addresses US):
   object list      archive type 5, record +0x0A (Room_LoadObjectList 0x08002EF4 -> ObjectList_Build 0x0808433C):
                    s16 count, `count` entries {u16 type, s16 x, s16 y, s16 points, ...} sized by gObjectTypeSizes
                    (+0xC entry size, +0xD per-point size), then, 4-byte aligned, the points of each entry in order.
-                   Entry layouts from the build callbacks: TerrainList_Build / ObjGroup4_Build (+8 flags),
-                   ZoneList_Build (+8..+0xE bounds, +0x10 id), CameraLines_Build, WallList_Build (+8 flags,
-                   +0xA..+0x10 bounds, +0x12/+0x14/+0x16 depth values). Point = s8 dx, s8 dy (x2 px) [, extras].
+                   Entry layouts from the build callbacks: TerrainList_Build / ObjGroup4_Build (+8 flags = edge
+                   direction mask | 0x400 hazard | 0x800 | 0x2000 back plane), ZoneList_Build (+8..+0xE bounds
+                   x0,y0,x1,y1, +0x10 id), CameraLines_Build, WallList_Build (+8 flags, +0xA..+0x10 bounds,
+                   +0x12/+0x14/+0x16 heights). Point = s8 dx, s8 dy (x2 px) [, s8 dz (x2 px), pad] [, s16 nx, ny =
+                   the edge's unit normal in 2.14 fixed point, pointing to the open side]. Every polygon is closed.
+                   Zone types, wall types and the meaning of each field: OBJECT_TYPES / ZONE_TYPES below.
   actor list       archive type 6, record +0x0C (tools/actors.py): u16 count, {u16 flags, u16 class, s16 x, s16 y, ...}
                    sized by the class record +0x18. Class names: tools/actor_names.py (US numbering; prototype
                    classes are matched to US ones through their callback symbols).
   map data         archive type 7, record +0x0E (Room_LoadType7 0x080057E0): s16 count, entries grouped by type
-                   {s16 type, s16 x, s16 y, s16 id, s16 links[]}, size per type from gMapDataTypeInfo (+4).
+                   {s16 type, s16 x, s16 y, s16 id, s16 links[]}, size per type from gMapDataTypeInfo (+4); type 3
+                   is {s16 type, s16 x}. A link is the index of another entry of the same type (MapData_GetLink),
+                   -1 = none. Entry types: MAP_DATA_TYPES below.
   banana layouts   gBananaLayouts, selected per room by Bananas_InitForRoom's switch (case = room - 1):
                    {u16 cells, u16 bananas, ptr cell[]}; cell {s16 x0, x1, y0, y1, n} + n x {u8 dx, u8 dy, u16 i<<1|f}.
   world-map nodes  the 10 per-area 0x20-byte node tables of WorldMapNode_Find ({id, up, right, down, left, room,
                    auto-walk node, unlock list ptr}), id -1 ends a table.
 Output (outdir = <root>/<ver>/levels/): levels.json (overview), room_<id>_<name>.json, banana_layouts.json,
-world_map_nodes.json, object_types.json, index.json.
+world_map_nodes.json, object_types.json, index.json, and overlays/room_<id>_<name>.png (terrain, walls, zones,
+camera lines and map data drawn on the composite from the backgrounds module, when that has been run first).
 
 Usage: extract_levels.py <ver> [-o outdir]
 """
@@ -59,18 +65,102 @@ BONUS_TYPES = {1: "collect bananas", 2: "bash the baddies", 3: "find the coin", 
 PLACEMENT_FLAGS = {"0x0007": "movement type (Motion_InitFromPlacement)", "0x0008": "done, no respawn "
                    "(Actor_MarkPlacementDone)", "0x0010": "spawned", "0x0020": "group (id at +8) leaves together",
                    "0xF800": "box shape = flags >> 11 (gBoxShapeTable)"}
-ZONE_TYPES = {5: "hang grip (Zones_GetHangGrip)", 6: "climb grip (Zones_IsClimbGripAt)",
-              7: "climbing rope (Zones_HasTypeAt 7, Dixie climb states)", 8: "rope/web stop (SquitterWebPlatform)",
-              0xA: "camera zone (camera code)", 0xB: "camera zone (camera code)", 0xE: "world-map hop",
-              0x12: "safe/disarm zone (Funky's challenges)", 0x13: "water splash (KrocCrosshair)",
-              0x17: "world-map actor layer", 0x19: "world-map zone 0x19 (WorldMap_CheckZone19)"}
+# zone type (= object type) -> meaning; "id" says what the zone's +0x10 id is used for. No data = no entry of that
+# type in any of the four versions.
+ZONE_TYPES = {
+    3: "toboggan slide: the sled (class 55, Toboggan_Init/StateIdleInZone/StateRideZone/StateAirborne) rides along "
+       "the zone's top edge (pipe slides of Demolition Drain-Pipe and Surf's Up)",
+    4: "pit: a mover with flag 0x20000 collects the zones it is in (Mover_Move -> Zones_CollectAt); "
+       "Mover_TouchesSolidType4 finds type 4 -> Kong falls in the pit (Dixie/Kiddy_StateFallInPit), thrown partner "
+       "or runaway animal is lost",
+    5: "vertical climbing rope: grabbed from a jump or from a hanging rope (Zones_GetHangGrip), climbed in "
+       "Dixie/Kiddy_StateClimb; the rope is the x where (x - id - 11) mod 24 <= 4 (Zones_GetGridPhase)",
+    6: "rope drop-off: a climbing Kong inside it falls off (Zones_IsClimbGripAt -> Dixie_StateClimbFall) "
+       "[tentative; no data]",
+    7: "horizontal hanging rope: hand-over-hand hang (Dixie/Kiddy_StateHang), entered from climbing or jumping "
+       "(Zones_HasTypeAt 7 at y - 27 px); y on a 24-px grid in rooms with flag 0x2000",
+    8: "web-platform stop: a Squitter web platform touching it shrinks (SquitterWebPlatform_Update) [no data]",
+    9: "jump zone of the unused toboggan: A jumps (UnusedToboggan_StateRide) [no data]",
+    0xA: "camera zone: while the player is inside, Camera_ApplyZones clamps the camera with Camera_ClampToZone and "
+         "the player with Camera_ClampPlayerToScreen, as the id bits say (CAMERA_ZONE_BITS)",
+    0xB: "free-camera zone: while the player is inside, Camera_ApplyZones does nothing (no zone clamp, no camera "
+         "lines) [no data]",
+    0xC: "no reader found [no data]",
+    0xD: "no reader found [no data]",
+    0xE: "world-map hop zone: the walking Kong / partner hops (WorldMap_IsInHopZone); id 1-16 = destination "
+         "(WorldMap_ZoneIndexToNode -> node id)",
+    0x12: "Funky's challenges: id 0 = start / safe zone (FunkyKong_IsInSafeZone, FunkyMine_IsInStartZone; a mine "
+          "brought back here by the thief returns home), id 1 = disposal zone (a towed mine goes to its centre and "
+          "is disarmed, FunkyMine_StateTowed)",
+    0x13: "water pool: a Krack Shot Kroc crosshair shot landing inside splashes (CrosshairShot_StateFlyIn)",
+    0x17: "world-map sprite layer: actors inside take the zone id as their layer (WorldMapKong/Partner_UpdateLayer, "
+          "WorldMap_UpdateActorLayer)",
+    0x18: "no reader found [no data]",
+    0x19: "world-map trigger: WorldMap_CheckZone19 reports entering an id-2 zone (map Kong +0x12A += 0x10) or "
+          "leaving an id-1 zone (hovercraft/turbo ski +0x10C = 0x100) [tentative: effect]",
+}
+CAMERA_ZONE_BITS = {0x01: "camera top >= zone top", 0x02: "camera bottom <= zone bottom",
+                    0x04: "camera left >= zone left", 0x08: "camera right <= zone right",
+                    0x10: "player y >= camera y + 16", 0x20: "player y <= camera y + 160",
+                    0x40: "player x >= camera x + 8", 0x80: "player x <= camera x + 232"}
+# wall-record (group 5) types: which code enables them (they start disabled with flag 0x200 unless type 0x10)
+WALL_TYPES = {0x10: "wall: always on; edges block map movers (MapSurface_Sweep)",
+              0x11: "surface type 0x11: no data, no code",
+              0x14: "boat-only walls (MapBoat_EnableWalls)", 0x15: "hovercraft-only walls (MapHovercraft_EnableWalls)",
+              0x16: "walls for the Kong on foot (WorldMapKong_EnableWalls; disabled when boarding a vehicle)",
+              0x1A: "walls enabled when the volcano has risen (WorldMap_EnableVolcanoWalls, flag 0x65)",
+              0x1B: "walls enabled by WorldMap_EnableCoverWalls (flag 0x70) [tentative]"}
+OBJECT_TYPES = {0: "none (no callbacks)", 1: "terrain polygon (collision)",
+                2: "second terrain-like segment set (ObjGroup4): built into its own grid that nothing reads; "
+                   "no data in any version",
+                15: "camera boundary polygon: screen corners are pushed out of it (Camera_SweepPoint) while the "
+                    "player is in no camera zone"}
+OBJECT_TYPES.update({t: "zone: " + m for t, m in ZONE_TYPES.items()})
+OBJECT_TYPES.update({t: "wall / map surface: " + m for t, m in WALL_TYPES.items()})
+# Segment_FlagsFromAngle: direction class of an edge from ArcTan2(dx, dy) (direction of travel, clockwise from +x,
+# screen y down). Polygons are wound clockwise, so the outward normal is the direction minus 90 degrees.
+DIR_CLASSES = {0x01: "top face (travel -44..45 deg)", 0x80: "steep top face (45..56 deg either way)",
+               0x20: "right side (travel 56..91 deg)", 0x10: "right overhang (91..124 deg)",
+               0x40: "steep bottom face (124..135 / 226..238 deg)", 0x02: "bottom face (135..226 deg)",
+               0x04: "left overhang (238..270 deg)", 0x08: "left side (270..305 deg)"}
+DIR_MASKS = {0xFF: "solid on all sides", 0xA9: "tops and sides only (floor class): passable from below",
+             0x56: "undersides only (ceiling class)"}
+TERRAIN_BITS = {0x400: "hazard surface (molten vats): contact hurts the Kong / loses a thrown partner",
+                0x800: "terrain: never set; walls (EU/JP): edge blocks only movers with flag 0x800 (Funky's hovercraft)",
+                0x2000: "back plane: Terrain_Sweep skips it for movers whose +8 bit 1 is set (barrel levels)"}
+WALL_BITS = {0x100: "set by WallList_Build for every type but 0x10: surface with a height (MapSurface_FindHeightBelow)",
+             0x200: "disabled (MapSurface_Enable clears it)", 0x1000: "edges block (MapSurface_Sweep)"}
+MAP_DATA_TYPES = {
+    0: "world-map path point: id = world-map node id (WorldMapNode_Find tables), 0 = bend of a path; 4 links = "
+       "the path graph (MapData_SearchPath, MapWalker, WorldMap_OpenPath, vehicle docks)",
+    1: "level path point: id >= 0 starts path <id>, -1 = later point; 1 link = next point (PathFollower: Kopter, "
+       "Swoopy, unused critter; camera goals of the logo intro; unused RoomFxUnused path in Surf's Up)",
+    2: "race checkpoint line: id = checkpoint number, line from the point to its link (MapLine_IsCrossed, "
+       "Craft_AiFollowCheckpoints, FunkyTurboSki_UpdateRace; Cobra Track 0 and 3)",
+    3: "plane-swap marker {type, x}: an odd number of markers left of x puts actors on the other plane "
+       "(Room_IsPlaneSwappedAtX; barrel levels)",
+    4: "moving-platform path (Platform344, Rocket Rush): id >= 0 starts a path, link = next point (MapNav)",
+    5: "world-map actor path / spot: id >= 0 starts a path (cable car, K. Rool's hovercraft, Banana Queen, Boomer's "
+       "fuse, Kremwood log; EU/JP raider-boat escape points in Cobra Track 1), link = next point",
+}
 GROUP_OF_PREFIX = {"TerrainList": "terrain", "ObjGroup4": "group4_segments", "ZoneList": "zone",
                    "CameraLines": "camera_lines", "WallList": "wall"}
-GROUP_NOTES = {"terrain": "group 1: floor/ceiling polylines -> gTerrain grid (Mover/Terrain_Sweep)",
-               "group4_segments": "group 4: 0x20-byte segments + grid, no reader found (purpose unknown)",
-               "zone": "group 3: polygon zones (Zones_*), type = object type",
-               "camera_lines": "group 2: lines in grid gCameraBoundGrid read by Camera_SweepPoint [tentative]",
-               "wall": "group 5: wall / map-surface records (WallList_*, MapSurface_*), with depth values"}
+GROUP_NOTES = {"terrain": "group 1: closed collision polygons -> gTerrain grid (Terrain_Sweep, Terrain_Find*); "
+                          "flags = edge direction mask | 0x2C00 bits copied to the segments",
+               "group4_segments": "group 4: type 2, built like terrain into its own grid (gObjGroup4Grid) that "
+                                  "nothing reads; no type-2 entries in any version",
+               "zone": "group 3: polygon zones (Zones_*), zone type = object type, +0x10 id per type",
+               "camera_lines": "group 2: camera boundary polygons in gCameraBoundGrid; Camera_ApplyZones pushes the "
+                               "four screen corners out of them when the player is in no type-0xA zone",
+               "wall": "group 5: world-map / Cobra Track wall polygons (MapSurface_*), with heights"}
+
+
+def _bits(v, names):
+    return [names[b] for b in sorted(names) if v & b]
+
+
+def _dir_names(mask):
+    return DIR_MASKS.get(mask) or [DIR_CLASSES[b] for b in sorted(DIR_CLASSES) if mask & b]
 # kinds whose record +0x30/+0x34 names the room (other records hold 0 / line 0 there)
 NAMED_KINDS = ("level", "boss", "exit_room", "world_map", "hut", "cave")
 EXIT_CLASSES = {3: "entry marker (+8 id: 0 start, 1/2 bonus returns, 9/99 warp returns)",
@@ -182,7 +272,7 @@ def object_type_table(ver, d):
         types.append({"type": t, "entry_size": d[r + 12], "point_size": d[r + 13], "group": group,
                       "count_fn": S.get(cnt, "0x%08X" % cnt) if cnt else None,
                       "build_fn": S.get(bld, "0x%08X" % bld) if bld else None,
-                      "zone_meaning": ZONE_TYPES.get(t) if group == "zone" else None})
+                      "meaning": OBJECT_TYPES.get(t)})
         t += 1
     return types
 
@@ -196,7 +286,18 @@ def _polyline(x, y, pts):
     return verts
 
 
-def parse_objects(x, otypes):
+def _normal_ok(p):
+    """The stored normal is (dy, -dx) / |(dx, dy)| in 2.14 fixed point (0 for a zero-length step)."""
+    dx, dy = p["dx"], p["dy"]
+    ln = (dx * dx + dy * dy) ** 0.5
+    if not ln:
+        return p["nx"] == 0 and p["ny"] == 0
+    return abs(p["nx"] - dy * 0x4000 / ln) < 64 and abs(p["ny"] + dx * 0x4000 / ln) < 64
+
+
+def parse_objects(x, otypes, stats=None):
+    """stats (dict) collects data checks: points whose normal is not the computed one, open polygons."""
+    stats = stats if stats is not None else {}
     n = struct.unpack_from("<h", x, 0)[0]
     p = 2
     ents = []
@@ -213,8 +314,8 @@ def parse_objects(x, otypes):
         es, ps = ot["entry_size"], ot["point_size"]
         e = x[p:p + es]
         npts = struct.unpack_from("<h", e, 6)[0]
-        rec = {"index": k, "type": t, "group": ot["group"], "x": s16(u16(e, 2)), "y": s16(u16(e, 4)),
-               "points": npts}
+        rec = {"index": k, "type": t, "group": ot["group"], "meaning": OBJECT_TYPES.get(t),
+               "x": s16(u16(e, 2)), "y": s16(u16(e, 4)), "points": npts}
         g = ot["group"]
         pts_raw = [x[q + i * ps:q + (i + 1) * ps] for i in range(max(npts, 0))]
         q += max(npts, 0) * ps
@@ -222,30 +323,61 @@ def parse_objects(x, otypes):
         for pr in pts_raw:
             pt = {"dx": struct.unpack_from("<b", pr, 0)[0], "dy": struct.unpack_from("<b", pr, 1)[0]}
             if ps == 6:
-                pt["a"], pt["b"] = struct.unpack_from("<hh", pr, 2)
+                pt["nx"], pt["ny"] = struct.unpack_from("<hh", pr, 2)
             elif ps == 8:
                 pt["dz"] = struct.unpack_from("<b", pr, 2)[0]
                 pt["pad"] = pr[3]
-                pt["a"], pt["b"] = struct.unpack_from("<hh", pr, 4)
+                pt["nx"], pt["ny"] = struct.unpack_from("<hh", pr, 4)
             elif ps > 2:
                 pt["extra"] = pr[2:].hex()
+            if "nx" in pt:
+                stats["normals"] = stats.get("normals", 0) + 1
+                if not _normal_ok(pt):
+                    stats["normal_mismatches"] = stats.get("normal_mismatches", 0) + 1
             pts.append(pt)
         if g in ("terrain", "group4_segments") and es == 10:
-            rec["flags"] = "0x%04X" % u16(e, 8)
-            rec["flags_note"] = "direction-class mask (Terrain_DirMatchesMask) | 0x2C00 bits copied to the segments"
+            fl = u16(e, 8)
+            rec["flags"] = "0x%04X" % fl
+            rec["edge_mask"] = "0x%02X" % (fl & 0xFF)
+            rec["edge_mask_meaning"] = _dir_names(fl & 0xFF)
+            rec["flag_bits"] = _bits(fl & 0xFF00, TERRAIN_BITS)
+            if fl & 0xD300:
+                rec["flag_bits"].append("unknown bits 0x%04X" % (fl & 0xD300))
         elif g == "zone" and es == 18:
             rec["bounds"] = [s16(u16(e, o)) for o in (8, 10, 12, 14)]
             rec["id"] = u16(e, 16)
             rec["zone_type"] = t
-            if t in ZONE_TYPES:
-                rec["zone_meaning"] = ZONE_TYPES[t]
+            if t == 0xA:
+                rec["camera_bits"] = _bits(rec["id"], CAMERA_ZONE_BITS)
+                if rec["id"] & ~0xFF:
+                    rec["camera_bits"].append("unknown bits 0x%X" % (rec["id"] & ~0xFF))
+            elif t == 5:
+                rec["id"] = s16(rec["id"])
+                rec["id_meaning"] = "24-px rope grid offset (rope at x with (x - id - 11) mod 24 <= 4)"
         elif g == "wall" and es == 24:
-            rec["flags"] = "0x%04X" % u16(e, 8)
+            fl = u16(e, 8)
+            rec["flags"] = "0x%04X" % fl
+            rec["edge_mask"] = "0x%02X" % (fl & 0xFF)
+            rec["flag_bits"] = _bits(fl & 0xFF00, {**WALL_BITS, **TERRAIN_BITS})
+            if t != 0x10:
+                rec["flag_bits"].append(WALL_BITS[0x100])
             rec["bounds"] = [s16(u16(e, o)) for o in (10, 12, 14, 16)]
-            rec["depth"] = {"base_negated": s16(u16(e, 18)), "d1": s16(u16(e, 20)), "d2": s16(u16(e, 22))}
+            h12, h14, h16 = (s16(u16(e, o)) for o in (18, 20, 22))
+            # WallList_Build: record +0x20 z0 = -h12, +0x24 = z0 + 2*h14 (highest point of a sloped top; equal to z0
+            # = flat top), +0x28 = z0 - 2*h16 (bottom); edge heights run z0 + 2*sum(dz). z grows upwards (altitude).
+            rec["height"] = {"raw_12_14_16": [h12, h14, h16], "top_z": -h12, "top_max_z": -h12 + 2 * h14,
+                             "bottom_z": -h12 - 2 * h16}
+            z = -h12
+            vz = [z]
+            for pt in pts:
+                z += 2 * pt["dz"]
+                vz.append(z)
+            rec["vertex_z"] = vz
         elif es > 8:
             rec["extra_hex"] = e[8:].hex()
         rec["vertices"] = _polyline(rec["x"], rec["y"], pts)
+        if rec["vertices"][0] != rec["vertices"][-1]:
+            stats["open_polygons"] = stats.get("open_polygons", 0) + 1
         rec["point_data"] = pts
         out.append(rec)
     return out, len(x) - q
@@ -275,15 +407,25 @@ def parse_mapdata(x, mtypes):
             raise ValueError("entry %d: bad map-data type %d" % (k, t))
         size = mtypes[t]["entry_size"]
         e = x[p:p + size]
-        rec = {"type": t, "index_in_type": per_type.get(t, 0)}
+        rec = {"index": k, "type": t, "index_in_type": per_type.get(t, 0)}
         per_type[t] = per_type.get(t, 0) + 1
         vals = [s16(u16(e, o)) for o in range(2, size, 2)]
         if size >= 8:
             rec.update(x=vals[0], y=vals[1], id=vals[2], links=vals[3:])
+        elif t == 3 and len(vals) == 1:
+            rec["x"] = vals[0]
         else:
             rec["values"] = vals
         out.append(rec)
         p += size
+    # links are indices within the same type (MapData_GetLink: type's first entry + link * entry size)
+    first = {}
+    for r in out:
+        first.setdefault(r["type"], r["index"])
+    for r in out:
+        if "links" in r:
+            r["link_entries"] = [first[r["type"]] + li if 0 <= li < per_type[r["type"]] else None
+                                 for li in r["links"] if li != -1]
     return out
 
 
@@ -390,6 +532,70 @@ def world_map_nodes(ver, d):
                 o += 0x20
         areas.append({"area": k, "table": "0x%08X" % tab if tab else None, "nodes": nodes})
     return areas
+
+
+# ---------------------------------------------------------------------------------------------- overlays
+
+OVERLAY_LEGEND = ("composite background with: terrain white (0xA9 floor-class green, 0x56 ceiling-class blue, "
+                  "hazard 0x400 red, back plane 0x2000 grey), camera polygons cyan, walls magenta "
+                  "(disabled-at-start pink), zones coloured by type with 'type/id' labels, map data: yellow dots "
+                  "and link lines, labelled 'type:id'")
+_ZONE_COL = {3: (255, 160, 0), 4: (255, 0, 0), 5: (255, 0, 200), 6: (200, 0, 255), 7: (255, 255, 0), 8: (0, 160, 255),
+             9: (0, 255, 160), 0xA: (0, 200, 0), 0xB: (0, 120, 0), 0xE: (255, 128, 64), 0x12: (0, 255, 255),
+             0x13: (64, 128, 255), 0x17: (255, 200, 128), 0x19: (255, 64, 64)}
+
+
+def _composite_png(bg_dir, room_id):
+    try:
+        names = [n for n in os.listdir(bg_dir) if n.startswith("%03d_" % room_id) and n.endswith(".png")
+                 and not re.search(r"_L\d\.png$", n)]
+    except OSError:
+        return None
+    return os.path.join(bg_dir, min(names, key=len)) if names else None
+
+
+def draw_overlay(room, bg_dir, path):
+    """Draw the room's object list and map data on its composite; returns True when a PNG was written."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return False
+    src = _composite_png(bg_dir, room["room"])
+    if not src:
+        return False
+    img = Image.open(src).convert("RGB")
+    dr = ImageDraw.Draw(img)
+    for o in room.get("objects", {}).get("entries", []):
+        v = [tuple(p) for p in o["vertices"]]
+        g = o["group"]
+        if g == "zone":
+            col = _ZONE_COL.get(o["type"], (255, 255, 255))
+            dr.line(v, fill=col, width=1)
+            dr.text((o["bounds"][0] + 2, o["bounds"][1] + 1), "%d/%d" % (o["type"], o["id"]), fill=col)
+        elif g == "wall":
+            dr.line(v, fill=(255, 160, 220) if int(o["flags"], 16) & 0x200 else (255, 0, 255), width=2)
+            dr.text(v[0], "W%X" % o["type"], fill=(255, 0, 255))
+        elif g == "camera_lines":
+            dr.line(v, fill=(0, 255, 255), width=1)
+        else:
+            fl = int(o.get("flags", "0xFF"), 16)
+            col = ((255, 0, 0) if fl & 0x400 else (160, 160, 160) if fl & 0x2000 else
+                   (0, 255, 0) if fl & 0xFF == 0xA9 else (64, 128, 255) if fl & 0xFF == 0x56 else (255, 255, 255))
+            dr.line(v, fill=col, width=2)
+    md = room.get("map_data", {}).get("entries", [])
+    for e in md:
+        for li in e.get("link_entries", []):
+            if li is not None and "y" in md[li]:
+                dr.line([(e["x"], e["y"]), (md[li]["x"], md[li]["y"])], fill=(255, 255, 0), width=1)
+    for e in md:
+        if "y" in e:
+            dr.ellipse([e["x"] - 3, e["y"] - 3, e["x"] + 3, e["y"] + 3], outline=(255, 255, 0))
+            dr.text((e["x"] + 4, e["y"] - 4), "%d:%d" % (e["type"], e["id"]), fill=(255, 255, 0))
+        elif "x" in e:
+            dr.line([(e["x"], 0), (e["x"], img.height)], fill=(255, 255, 0), width=1)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    img.save(path)
+    return True
 
 
 # ---------------------------------------------------------------------------------------------- records
@@ -532,6 +738,11 @@ def extract(ver, outdir, log=print):
     overview = []
     nfiles = 0
     counts = {"objects": 0, "actors": 0, "map_entries": 0, "rooms_with_bananas": 0}
+    checks = {"normals": 0, "normal_mismatches": 0, "open_polygons": 0}
+    # overlays need the composites of the backgrounds module (<root>/<ver>/backgrounds/rooms/NNN_name.png)
+    bg_dir = os.path.join(os.path.dirname(os.path.abspath(outdir)), "backgrounds", "rooms")
+    ov_dir = os.path.join(outdir, "overlays")
+    noverlays = 0
     for i, f in enumerate(recs):
         try:
             kind = room_kind(f)
@@ -566,7 +777,7 @@ def extract(ver, outdir, log=print):
             # object list
             if f["object_list"] != 0xFFFF:
                 try:
-                    objs, trailing = parse_objects(ar.load(5, f["object_list"]), otypes)
+                    objs, trailing = parse_objects(ar.load(5, f["object_list"]), otypes, checks)
                     groups = {}
                     for o in objs:
                         groups[o["group"]] = groups.get(o["group"], 0) + 1
@@ -641,6 +852,12 @@ def extract(ver, outdir, log=print):
             fn = "room_%03d_%s.json" % (i, _safe(f["name"]))
             _write_json(os.path.join(outdir, fn), room)
             nfiles += 1
+            if room.get("objects", {}).get("entries") or room.get("map_data", {}).get("entries"):
+                try:
+                    if draw_overlay(room, bg_dir, os.path.join(ov_dir, fn[:-5] + ".png")):
+                        noverlays += 1
+                except Exception as e:  # noqa: BLE001
+                    err("room %d overlay: %s" % (i, e))
             overview.append({"room": i, "name": f["name"], "display_name": room["display_name"], "kind": kind,
                              "world": world, "world_name": room["world_name"], "music": f["music"],
                              "music_name": room["music_name"], "flags": "0x%X" % fl,
@@ -663,7 +880,13 @@ def extract(ver, outdir, log=print):
                  "areas": areas})
     _write_json(os.path.join(outdir, "object_types.json"),
                 {"version": ver, "object_types": otypes, "groups": GROUP_NOTES, "zone_types": ZONE_TYPES,
-                 "map_data_types": mtypes, "placement_flags": PLACEMENT_FLAGS})
+                 "camera_zone_id_bits": {"0x%02X" % b: v for b, v in CAMERA_ZONE_BITS.items()},
+                 "edge_direction_classes": {"0x%02X" % b: v for b, v in DIR_CLASSES.items()},
+                 "edge_masks": {"0x%02X" % b: v for b, v in DIR_MASKS.items()},
+                 "terrain_flag_bits": {"0x%04X" % b: v for b, v in TERRAIN_BITS.items()},
+                 "wall_flag_bits": {"0x%04X" % b: v for b, v in WALL_BITS.items()}, "wall_types": WALL_TYPES,
+                 "map_data_types": {t: dict(v, meaning=MAP_DATA_TYPES.get(t)) for t, v in mtypes.items()},
+                 "placement_flags": PLACEMENT_FLAGS})
     _write_json(os.path.join(outdir, "index.json"),
                 {"version": ver, "kind": KIND,
                  "files": {"levels.json": "overview: room id, name, world, kind, music, list ids",
@@ -672,13 +895,18 @@ def extract(ver, outdir, log=print):
                                                     "nodes, exits",
                            "banana_layouts.json": "every layout reached from Bananas_InitForRoom, by room",
                            "world_map_nodes.json": "WorldMapNode_Find tables per area",
-                           "object_types.json": "gObjectTypeSizes / gMapDataTypeInfo decoded, zone meanings"},
-                 "rooms": nrec, "counts": counts, "errors": errors,
+                           "object_types.json": "gObjectTypeSizes / gMapDataTypeInfo decoded, zone meanings",
+                           "overlays/room_<id>_<name>.png": OVERLAY_LEGEND},
+                 "rooms": nrec, "counts": counts, "overlays": noverlays, "errors": errors,
+                 "data_checks": dict(checks, note="normal = (dy, -dx)/len in 2.14 for every terrain, camera-line "
+                                                  "and wall point; every polygon closed"),
                  "coordinates": "pixels; object-list points are s8 steps of 2 px; 'vertices' are absolute"})
     log("%s levels: %d rooms, %d objects, %d actors, %d map entries, %d rooms with bananas, %d errors"
         % (ver, nrec, counts["objects"], counts["actors"], counts["map_entries"], counts["rooms_with_bananas"],
            len(errors)))
-    return dict(rooms=nrec, files=nfiles + 5, errors=len(errors), **counts)
+    if checks["normal_mismatches"] or checks["open_polygons"]:
+        err("data checks: %r" % checks)
+    return dict(rooms=nrec, files=nfiles + 5 + noverlays, errors=len(errors), overlays=noverlays, **counts)
 
 
 if __name__ == "__main__":

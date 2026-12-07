@@ -40,11 +40,23 @@
 	.set gPlayerHistorySeq, 0x0300082C
 	.set gCameraBoundGrid, 0x03000830
 	.set gPlayerActor, 0x03000834
+	.set gZoneEdges, 0x03000838
 	.set gPlayerHistoryWrite, 0x0300083C
+	.set gCameraLineSegments, 0x03000840
+	.set gZonePointCountPass, 0x03000844
+	.set gZoneEdgeCount, 0x0300084C
+	.set gCameraLineSegmentCount, 0x03000850
 	.set gPlayerData, 0x0300085C
+	.set gCameraLinePointCountPass, 0x03000860
+	.set gCameraLines, 0x03000868
+	.set gCameraLineCountPass, 0x0300086C
 	.set gPlayerHistory, 0x03000870
 	.set gPlayerHistoryRead, 0x03000874
+	.set gZoneCount, 0x03000878
 	.set gPartnerActor, 0x0300087C
+	.set gZones, 0x03000880
+	.set gCameraLineCount, 0x03000884
+	.set gZoneCountPass, 0x03000888
 	.set gPlayerClass47Actor, 0x03000890
 	.set gPartnerData, 0x03000894
 	.set gKongSwapFlag, 0x0300089C
@@ -53,10 +65,19 @@
 	.set gRoomLeaving, 0x030008A8
 	.set gActorFreeze, 0x030008B0
 	.set gTextCache, 0x03000DC0
+	.set gTerrainSegmentCountPass, 0x03000DF0
 	.set gMapSurfaceGrid, 0x03000DF4
 	.set gMapSurfaces, 0x03000DFC
+	.set gMapSurfaceEdgeCount, 0x03000E00
+	.set gTerrainPolygonCount, 0x03000E04
 	.set gMapSurfaceCount, 0x03000E08
+	.set gMapSurfaceEdges, 0x03000E0C
+	.set gTerrainSegmentCount, 0x03000E14
+	.set gTerrainPolygons, 0x03000E18
+	.set gTerrainPolygonCountPass, 0x03000E1C
+	.set gTerrainSegments, 0x03000E20
 	.set gTerrain, 0x03000E24
+	.set gMapData, 0x03000E28
 	.set gPlacementList, 0x03000E40
 	.set gCollisionHits, 0x03000E54
 	.set gTempCollisionNodeCount, 0x03000E58
@@ -165,7 +186,20 @@
 	.set gMapDataTypeInfo, 0x0870D25C
 	.set gFunkyDestroyCheckpoints, 0x0870EC44
 	.set gFunkyRaceCheckpoints, 0x0870EC8C
+	.set gSwankySpikeBallBox, 0x0870ECF0
+	.set gSwankyStarBox, 0x0870ECF8
+	.set gSwankyCourses, 0x0870ED00
+	.set gSwankyCourseObjects, 0x0870ED40
+	.set gSwankyDixieBoxes, 0x08710A6C
 	.set gCrankyPrizeIcons, 0x08711544
+	.set gSwankyGreetingTexts, 0x08711704
+	.set gSwankyGoodbyeTexts, 0x08711722
+	.set gSwankyWinTexts, 0x08711726
+	.set gSwankyLoseTexts, 0x0871172E
+	.set gSwankyNoCoinsTexts, 0x08711736
+	.set gSwankyPrizeIcons, 0x08711748
+	.set gSwankyConsolationIcons, 0x087117E8
+	.set gSwankyHutMenu, 0x087117F8
 	.set gUnusedTourMapEvents, 0x08711A84
 	.set gBoxShapeTable, 0x08711B7C
 	.set gHitboxDefs, 0x08711BC0

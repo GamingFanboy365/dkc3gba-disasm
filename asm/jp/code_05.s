@@ -19514,7 +19514,7 @@ _080594E6:
 	ldr r0, [r4]
 	adds r0, r0, r6
 	adds r1, r2, #0
-	bl Zones2_FindAt
+	bl Terrain_FindSolidPolygonAt
 	cmp r0, #0
 	bne _08059524
 	b _0805966C
@@ -19570,7 +19570,7 @@ _08059556:
 	ldr r0, [r4]
 	adds r0, r0, r6
 	adds r1, r2, #0
-	bl Zones2_FindAt
+	bl Terrain_FindSolidPolygonAt
 	cmp r0, #0
 	beq _0805966C
 _08059590:
@@ -19627,7 +19627,7 @@ _080595B0:
 	ldr r0, [r4]
 	adds r0, r0, r5
 	adds r1, r2, #0
-	bl Zones2_FindAt
+	bl Terrain_FindSolidPolygonAt
 	cmp r0, #0
 	beq _0805966C
 _08059600:
@@ -19677,7 +19677,7 @@ _08059618:
 	ldr r0, [r4]
 	adds r0, r0, r5
 	adds r1, r2, #0
-	bl Zones2_FindAt
+	bl Terrain_FindSolidPolygonAt
 	cmp r0, #0
 	beq _0805966C
 _08059664:
@@ -25728,7 +25728,7 @@ _0805C436:
 	adds r4, r5, #0
 	adds r4, #0xcc
 	adds r0, r4, #0
-	bl Mover_TouchesSolidType4
+	bl Mover_IsInPitZone
 	mov r8, r4
 	cmp r0, #0
 	bne _0805C458

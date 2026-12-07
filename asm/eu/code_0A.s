@@ -3153,7 +3153,7 @@ _080A1932:
 	bl GetGameFlag
 	cmp r0, #0
 	beq _080A1954
-	ldr r4, _080A1950 @ =0x08711704
+	ldr r4, _080A1950 @ =gSwankyGreetingTexts
 	movs r0, #0xf
 	bl RandomBelow
 	lsls r0, r0, #1
@@ -3163,7 +3163,7 @@ _080A1932:
 	b _080A1956
 	.incbin "baserom_eu.gba", 0xA194E, 0x2
 _080A1950:
-	.word 0x08711704
+	.word gSwankyGreetingTexts
 _080A1954:
 	movs r0, #0x3c
 _080A1956:
@@ -3238,16 +3238,16 @@ _080A19D2:
 _080A19D8:
 	cmp r4, #0
 	beq _080A1A02
-	ldr r4, _080A19E4 @ =0x08711722
+	ldr r4, _080A19E4 @ =gSwankyGoodbyeTexts
 	movs r0, #2
 	b _080A19F0
 	.incbin "baserom_eu.gba", 0xA19E2, 0x2
 _080A19E4:
-	.word 0x08711722
+	.word gSwankyGoodbyeTexts
 _080A19E8:
 	cmp r4, #0
 	beq _080A1A02
-	ldr r4, _080A1A24 @ =0x08711736
+	ldr r4, _080A1A24 @ =gSwankyNoCoinsTexts
 	movs r0, #8
 _080A19F0:
 	bl RandomBelow
@@ -3273,7 +3273,7 @@ _080A1A14:
 	bl Hut_ExitToRoom
 	b _080A1BCC
 _080A1A24:
-	.word 0x08711736
+	.word gSwankyNoCoinsTexts
 _080A1A28:
 	.word gGameState
 _080A1A2C:
@@ -3379,7 +3379,7 @@ _080A1AE8:
 _080A1AF8:
 	cmp r4, #0
 	beq _080A1B3A
-	ldr r4, _080A1B18 @ =0x08711726
+	ldr r4, _080A1B18 @ =gSwankyWinTexts
 	movs r0, #4
 	bl RandomBelow
 	lsls r0, r0, #1
@@ -3392,11 +3392,11 @@ _080A1AF8:
 	b _080A1B38
 	.incbin "baserom_eu.gba", 0xA1B16, 0x2
 _080A1B18:
-	.word 0x08711726
+	.word gSwankyWinTexts
 _080A1B1C:
 	cmp r4, #0
 	beq _080A1B3A
-	ldr r4, _080A1B4C @ =0x0871172E
+	ldr r4, _080A1B4C @ =gSwankyLoseTexts
 	movs r0, #4
 	bl RandomBelow
 	lsls r0, r0, #1
@@ -3418,7 +3418,7 @@ _080A1B3A:
 	b _080A1BCC
 	.incbin "baserom_eu.gba", 0xA1B4A, 0x2
 _080A1B4C:
-	.word 0x0871172E
+	.word gSwankyLoseTexts
 _080A1B50:
 	bl Hut_GetNpcActor
 	adds r6, r0, #0
@@ -3541,7 +3541,7 @@ HutSwanky_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
-	ldr r1, _080A1C68 @ =0x087117F8
+	ldr r1, _080A1C68 @ =gSwankyHutMenu
 	adds r0, r4, #0
 	bl ChoiceMenu_Init
 	ldr r1, _080A1C6C @ =0x08711808
@@ -3557,7 +3557,7 @@ HutSwanky_OpenMenu:
 	pop {r0}
 	bx r0
 _080A1C68:
-	.word 0x087117F8
+	.word gSwankyHutMenu
 _080A1C6C:
 	.word 0x08711808
 _080A1C70:
@@ -3592,10 +3592,10 @@ HutSwanky_InitPrizeIcons:
 	adds r3, r0, #0
 	cmp r2, #0
 	beq _080A1CAC
-	ldr r1, _080A1CA8 @ =0x087117E8
+	ldr r1, _080A1CA8 @ =gSwankyConsolationIcons
 	b _080A1D1A
 _080A1CA8:
-	.word 0x087117E8
+	.word gSwankyConsolationIcons
 _080A1CAC:
 	cmp r1, #7
 	bhi _080A1D18
@@ -3651,7 +3651,7 @@ _080A1D10:
 _080A1D14:
 	.word 0x087117D4
 _080A1D18:
-	ldr r1, _080A1D28 @ =0x08711748
+	ldr r1, _080A1D28 @ =gSwankyPrizeIcons
 _080A1D1A:
 	adds r0, r3, #0
 	adds r0, #0x38
@@ -3660,7 +3660,7 @@ _080A1D1A:
 	pop {r0}
 	bx r0
 _080A1D28:
-	.word 0x08711748
+	.word gSwankyPrizeIcons
 
 	thumb_func_start HutSwanky_SayResult
 HutSwanky_SayResult:

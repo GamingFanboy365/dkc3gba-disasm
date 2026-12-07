@@ -720,7 +720,7 @@ _080405A4:
 _080405A8:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl Zones_IsClimbGripAt
+	bl Zones_IsRopeDropAt
 	cmp r0, #0
 	beq _080405C0
 	ldr r2, _080405BC @ =0x0803D425
@@ -860,7 +860,7 @@ _080406AC:
 	adds r4, r4, r0
 	ldr r0, [r5]
 	adds r1, r4, #0
-	bl Zones_IsHangGripAt
+	bl Zones_IsClimbRopeAt
 	cmp r0, #0
 	bne _08040718
 _080406C6:
@@ -869,7 +869,7 @@ _080406C6:
 	adds r4, r4, r1
 	ldr r0, [r5]
 	adds r1, r4, #0
-	bl Zones_IsHangGripAt
+	bl Zones_IsClimbRopeAt
 	cmp r0, #0
 	beq _080406C6
 	ldr r0, _080406F0 @ =0xFFFFFF00
@@ -891,7 +891,7 @@ _080406F4:
 	ble _08040718
 	ldr r0, [r5]
 	adds r1, r4, #0
-	bl Zones_IsHangGripAt
+	bl Zones_IsClimbRopeAt
 	cmp r0, #0
 	bne _08040718
 	ldr r2, _08040714 @ =0x0803D34D
@@ -1230,7 +1230,7 @@ Dixie_StateHang:
 _08040972:
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
-	bl Zones_GetHangGrip
+	bl Zones_GetClimbRope
 	cmp r0, #0
 	blt _08040994
 	movs r2, #0xbf
@@ -19342,7 +19342,7 @@ _080490CC:
 	bne _0804910E
 	adds r0, r5, #0
 	adds r0, #0xcc
-	bl Mover_TouchesSolidType4
+	bl Mover_IsInPitZone
 	cmp r0, #0
 	beq _0804910E
 	bl Player_IsRidingToboggan
@@ -19404,7 +19404,7 @@ _0804913A:
 _0804914E:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl Zones_IsClimbGripAt
+	bl Zones_IsRopeDropAt
 	adds r7, r0, #0
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -19446,7 +19446,7 @@ _0804918C:
 	movs r2, #0x80
 	lsls r2, r2, #5
 	movs r3, #0
-	bl Zones_GetHangGripInBox
+	bl Zones_GetClimbRopeInBox
 	adds r1, r0, #0
 	cmp r1, #0
 	blt _080491C8
@@ -29636,7 +29636,7 @@ _0804DF18:
 _0804DF1C:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl Zones_IsClimbGripAt
+	bl Zones_IsRopeDropAt
 	cmp r0, #0
 	beq _0804DF34
 	ldr r2, _0804DF30 @ =0x0804B03D
@@ -29779,7 +29779,7 @@ _0804E020:
 	lsls r2, r2, #5
 	adds r1, r4, #0
 	movs r3, #0
-	bl Zones_IsHangGripInBox
+	bl Zones_IsClimbRopeInBox
 	cmp r0, #0
 	bne _0804E0A0
 _0804E040:
@@ -29791,7 +29791,7 @@ _0804E040:
 	movs r2, #0x80
 	lsls r2, r2, #5
 	movs r3, #0
-	bl Zones_IsHangGripInBox
+	bl Zones_IsClimbRopeInBox
 	cmp r0, #0
 	beq _0804E040
 	ldr r0, _0804E070 @ =0xFFFFFF00
@@ -29816,7 +29816,7 @@ _0804E074:
 	lsls r2, r2, #5
 	adds r1, r4, #0
 	movs r3, #0
-	bl Zones_IsHangGripInBox
+	bl Zones_IsClimbRopeInBox
 	cmp r0, #0
 	bne _0804E0A0
 	ldr r2, _0804E09C @ =0x0804AF65
@@ -30156,7 +30156,7 @@ Kiddy_StateHang:
 _0804E2FA:
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
-	bl Zones_GetHangGrip
+	bl Zones_GetClimbRope
 	cmp r0, #0
 	blt _0804E31C
 	movs r2, #0xbf

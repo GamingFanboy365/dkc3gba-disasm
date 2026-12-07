@@ -6356,9 +6356,9 @@ FunkyMine_Update:
 	adds r5, #0xe0
 	ldr r0, [r5]
 	str r0, [r1]
-	ldr r0, _080931EC @ =0x03000880
+	ldr r0, _080931EC @ =gZones
 	ldr r0, [r0]
-	ldr r1, _080931F0 @ =0x03000878
+	ldr r1, _080931F0 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r4]
 	ldr r2, [r4, #4]
@@ -6377,9 +6377,9 @@ FunkyMine_Update:
 	bx r0
 	.incbin "baserom_us.gba", 0x931EA, 0x2
 _080931EC:
-	.word 0x03000880
+	.word gZones
 _080931F0:
-	.word 0x03000878
+	.word gZoneCount
 
 	thumb_func_start FunkyMine_Destroy
 FunkyMine_Destroy:
@@ -6482,9 +6482,9 @@ _08093284:
 FunkyMine_IsInStartZone:
 	push {lr}
 	sub sp, #4
-	ldr r1, _080932B4 @ =0x03000880
+	ldr r1, _080932B4 @ =gZones
 	ldr r2, [r1]
-	ldr r1, _080932B8 @ =0x03000878
+	ldr r1, _080932B8 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r0]
 	ldr r0, [r0, #4]
@@ -6502,9 +6502,9 @@ FunkyMine_IsInStartZone:
 	b _080932BE
 	.incbin "baserom_us.gba", 0x932B2, 0x2
 _080932B4:
-	.word 0x03000880
+	.word gZones
 _080932B8:
-	.word 0x03000878
+	.word gZoneCount
 _080932BC:
 	movs r0, #0
 _080932BE:
@@ -9239,9 +9239,9 @@ _080946F2:
 FunkyKong_IsInSafeZone:
 	push {lr}
 	sub sp, #4
-	ldr r1, _0809471C @ =0x03000880
+	ldr r1, _0809471C @ =gZones
 	ldr r2, [r1]
-	ldr r1, _08094720 @ =0x03000878
+	ldr r1, _08094720 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r0]
 	ldr r0, [r0, #4]
@@ -9255,9 +9255,9 @@ FunkyKong_IsInSafeZone:
 	b _08094726
 	.incbin "baserom_us.gba", 0x9471A, 0x2
 _0809471C:
-	.word 0x03000880
+	.word gZones
 _08094720:
-	.word 0x03000878
+	.word gZoneCount
 _08094724:
 	movs r0, #1
 _08094726:
@@ -13339,7 +13339,7 @@ SwankySpikeBall_SetSize:
 	ble _080965FC
 	adds r4, r0, #0
 _080965FC:
-	ldr r3, _08096648 @ =0x086F10B0
+	ldr r3, _08096648 @ =gSwankySpikeBallBox
 	movs r1, #0
 	ldrsh r0, [r3, r1]
 	muls r0, r4, r0
@@ -13377,7 +13377,7 @@ _080965FC:
 	bx r0
 	.incbin "baserom_us.gba", 0x96646, 0x2
 _08096648:
-	.word 0x086F10B0
+	.word gSwankySpikeBallBox
 
 	thumb_func_start SwankySpikeBall_Spawn
 SwankySpikeBall_Spawn:
@@ -13425,7 +13425,7 @@ SwankyStar_Init:
 	bl Actor_SetBoxShape
 	adds r6, r4, #0
 	adds r6, #0x78
-	ldr r2, _080966CC @ =0x086F10B8
+	ldr r2, _080966CC @ =gSwankyStarBox
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl Hitbox_Set
@@ -13445,7 +13445,7 @@ SwankyStar_Init:
 _080966C8:
 	.word gSpriteDefaultOrder
 _080966CC:
-	.word 0x086F10B8
+	.word gSwankyStarBox
 _080966D0:
 	.word SwankyStar_StateTrack+1
 
@@ -13714,7 +13714,7 @@ _080968C0:
 SwankyDash_GetTrackObjects:
 	push {lr}
 	bl Swanky_GetWorld
-	ldr r1, _080968D8 @ =0x086F10C0
+	ldr r1, _080968D8 @ =gSwankyCourses
 	lsls r0, r0, #3
 	adds r1, #4
 	adds r0, r0, r1
@@ -13722,13 +13722,13 @@ SwankyDash_GetTrackObjects:
 	pop {r1}
 	bx r1
 _080968D8:
-	.word 0x086F10C0
+	.word gSwankyCourses
 
 	thumb_func_start SwankyDash_GetTimeLimit
 SwankyDash_GetTimeLimit:
 	push {lr}
 	bl Swanky_GetWorld
-	ldr r1, _080968F0 @ =0x086F10C0
+	ldr r1, _080968F0 @ =gSwankyCourses
 	lsls r0, r0, #3
 	adds r0, r0, r1
 	ldr r0, [r0]
@@ -13736,7 +13736,7 @@ SwankyDash_GetTimeLimit:
 	bx r1
 	.incbin "baserom_us.gba", 0x968EE, 0x2
 _080968F0:
-	.word 0x086F10C0
+	.word gSwankyCourses
 
 	thumb_func_start SwankyDash_CountStars
 SwankyDash_CountStars:
@@ -14072,7 +14072,7 @@ SwankyDixie_Init:
 	str r0, [r5, #0x10]
 	adds r6, r5, #0
 	adds r6, #0x80
-	ldr r2, _08096B98 @ =0x086F2E2C
+	ldr r2, _08096B98 @ =gSwankyDixieBoxes
 	adds r0, r6, #0
 	bl Hitbox_Set
 	adds r4, r5, #0
@@ -14099,7 +14099,7 @@ SwankyDixie_Init:
 _08096B94:
 	.word gSpriteDefaultOrder
 _08096B98:
-	.word 0x086F2E2C
+	.word gSwankyDixieBoxes
 _08096B9C:
 	.word SwankyDixie_StateEnter+1
 
@@ -14235,7 +14235,7 @@ SwankyDixie_StateRun:
 	adds r0, #0x80
 	movs r1, #0x80
 	lsls r1, r1, #1
-	ldr r2, _08096CB8 @ =0x086F2E2C
+	ldr r2, _08096CB8 @ =gSwankyDixieBoxes
 	bl Hitbox_Set
 _08096C9C:
 	adds r1, r6, #0
@@ -14252,7 +14252,7 @@ _08096C9C:
 	b _08096CCE
 	.incbin "baserom_us.gba", 0x96CB6, 0x2
 _08096CB8:
-	.word 0x086F2E2C
+	.word gSwankyDixieBoxes
 _08096CBC:
 	movs r0, #0x10
 	ands r0, r2

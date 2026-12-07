@@ -1609,44 +1609,44 @@ RoomFxWorldMap_AnimateTiles:
 
 	thumb_func_start CameraLines_Reset
 CameraLines_Reset:
-	ldr r0, _08080C3C @ =0x030008D0
+	ldr r0, _08080C3C @ =gCameraLineSegments
 	movs r1, #0
 	str r1, [r0]
-	ldr r0, _08080C40 @ =0x030008F8
+	ldr r0, _08080C40 @ =gCameraLines
 	str r1, [r0]
 	ldr r0, _08080C44 @ =gCameraBoundGrid
 	str r1, [r0]
-	ldr r0, _08080C48 @ =0x030008E0
+	ldr r0, _08080C48 @ =gCameraLineSegmentCount
 	str r1, [r0]
-	ldr r0, _08080C4C @ =0x03000914
+	ldr r0, _08080C4C @ =gCameraLineCount
 	str r1, [r0]
-	ldr r0, _08080C50 @ =0x030008F0
+	ldr r0, _08080C50 @ =gCameraLinePointCountPass
 	str r1, [r0]
-	ldr r0, _08080C54 @ =0x030008FC
+	ldr r0, _08080C54 @ =gCameraLineCountPass
 	str r1, [r0]
 	bx lr
 _08080C3C:
-	.word 0x030008D0
+	.word gCameraLineSegments
 _08080C40:
-	.word 0x030008F8
+	.word gCameraLines
 _08080C44:
 	.word gCameraBoundGrid
 _08080C48:
-	.word 0x030008E0
+	.word gCameraLineSegmentCount
 _08080C4C:
-	.word 0x03000914
+	.word gCameraLineCount
 _08080C50:
-	.word 0x030008F0
+	.word gCameraLinePointCountPass
 _08080C54:
-	.word 0x030008FC
+	.word gCameraLineCountPass
 
 	thumb_func_start CameraLines_Count
 CameraLines_Count:
-	ldr r2, _08080C70 @ =0x030008FC
+	ldr r2, _08080C70 @ =gCameraLineCountPass
 	ldr r1, [r2]
 	adds r1, #1
 	str r1, [r2]
-	ldr r2, _08080C74 @ =0x030008F0
+	ldr r2, _08080C74 @ =gCameraLinePointCountPass
 	movs r3, #6
 	ldrsh r1, [r0, r3]
 	ldr r0, [r2]
@@ -1655,18 +1655,18 @@ CameraLines_Count:
 	bx lr
 	.incbin "baserom_e3.gba", 0x80C6E, 0x2
 _08080C70:
-	.word 0x030008FC
+	.word gCameraLineCountPass
 _08080C74:
-	.word 0x030008F0
+	.word gCameraLinePointCountPass
 
 	thumb_func_start CameraLines_Alloc
 CameraLines_Alloc:
 	push {r4, lr}
-	ldr r0, _08080CB0 @ =0x030008FC
+	ldr r0, _08080CB0 @ =gCameraLineCountPass
 	ldr r2, [r0]
 	cmp r2, #0
 	ble _08080CA8
-	ldr r4, _08080CB4 @ =0x030008F0
+	ldr r4, _08080CB4 @ =gCameraLinePointCountPass
 	ldr r1, [r4]
 	lsls r0, r1, #3
 	subs r0, r0, r1
@@ -1675,9 +1675,9 @@ CameraLines_Alloc:
 	adds r0, r0, r1
 	movs r1, #8
 	bl AllocA
-	ldr r1, _08080CB8 @ =0x030008D0
+	ldr r1, _08080CB8 @ =gCameraLineSegments
 	str r0, [r1]
-	ldr r3, _08080CBC @ =0x030008F8
+	ldr r3, _08080CBC @ =gCameraLines
 	ldr r2, [r4]
 	lsls r1, r2, #3
 	subs r1, r1, r2
@@ -1690,13 +1690,13 @@ _08080CA8:
 	bx r0
 	.incbin "baserom_e3.gba", 0x80CAE, 0x2
 _08080CB0:
-	.word 0x030008FC
+	.word gCameraLineCountPass
 _08080CB4:
-	.word 0x030008F0
+	.word gCameraLinePointCountPass
 _08080CB8:
-	.word 0x030008D0
+	.word gCameraLineSegments
 _08080CBC:
-	.word 0x030008F8
+	.word gCameraLines
 
 	thumb_func_start CameraLines_Build
 CameraLines_Build:
@@ -1708,8 +1708,8 @@ CameraLines_Build:
 	sub sp, #4
 	adds r5, r1, #0
 	mov r8, r0
-	ldr r2, _08080D54 @ =0x030008F8
-	ldr r3, _08080D58 @ =0x03000914
+	ldr r2, _08080D54 @ =gCameraLines
+	ldr r3, _08080D58 @ =gCameraLineCount
 	ldr r0, [r3]
 	lsls r1, r0, #3
 	ldr r2, [r2]
@@ -1720,8 +1720,8 @@ CameraLines_Build:
 	movs r3, #6
 	ldrsh r0, [r1, r3]
 	str r0, [r2]
-	ldr r3, _08080D5C @ =0x030008D0
-	ldr r4, _08080D60 @ =0x030008E0
+	ldr r3, _08080D5C @ =gCameraLineSegments
+	ldr r4, _08080D60 @ =gCameraLineSegmentCount
 	ldr r0, [r4]
 	lsls r1, r0, #3
 	subs r1, r1, r0
@@ -1750,7 +1750,7 @@ _08080D16:
 	lsls r0, r2, #3
 	subs r0, r0, r2
 	lsls r0, r0, #2
-	ldr r4, _08080D5C @ =0x030008D0
+	ldr r4, _08080D5C @ =gCameraLineSegments
 	ldr r1, [r4]
 	adds r4, r1, r0
 	adds r2, #1
@@ -1776,13 +1776,13 @@ _08080D16:
 	b _08080D78
 	.incbin "baserom_e3.gba", 0x80D52, 0x2
 _08080D54:
-	.word 0x030008F8
+	.word gCameraLines
 _08080D58:
-	.word 0x03000914
+	.word gCameraLineCount
 _08080D5C:
-	.word 0x030008D0
+	.word gCameraLineSegments
 _08080D60:
-	.word 0x030008E0
+	.word gCameraLineSegmentCount
 _08080D64:
 	movs r0, #0
 	ldrsb r0, [r5, r0]
@@ -1832,7 +1832,7 @@ CameraLines_BuildGrid:
 	mov r7, r8
 	push {r7}
 	sub sp, #8
-	ldr r0, _08080E4C @ =0x030008FC
+	ldr r0, _08080E4C @ =gCameraLineCountPass
 	ldr r0, [r0]
 	cmp r0, #0
 	ble _08080E40
@@ -1854,11 +1854,11 @@ CameraLines_BuildGrid:
 	bl Grid_Create
 	ldr r2, _08080E58 @ =gCameraBoundGrid
 	str r0, [r2]
-	ldr r0, _08080E5C @ =0x030008D0
+	ldr r0, _08080E5C @ =gCameraLineSegments
 	ldr r4, [r0]
 	movs r6, #0
 	movs r5, #0
-	ldr r1, _08080E60 @ =0x030008E0
+	ldr r1, _08080E60 @ =gCameraLineSegmentCount
 	ldr r0, [r1]
 	cmp r6, r0
 	bge _08080E14
@@ -1880,10 +1880,10 @@ _08080E14:
 	ldr r0, [r7]
 	adds r1, r6, #0
 	bl Grid_InitNodePool
-	ldr r0, _08080E5C @ =0x030008D0
+	ldr r0, _08080E5C @ =gCameraLineSegments
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r1, _08080E60 @ =0x030008E0
+	ldr r1, _08080E60 @ =gCameraLineSegmentCount
 	ldr r0, [r1]
 	cmp r5, r0
 	bge _08080E40
@@ -1905,7 +1905,7 @@ _08080E40:
 	pop {r0}
 	bx r0
 _08080E4C:
-	.word 0x030008FC
+	.word gCameraLineCountPass
 _08080E50:
 	.word 0xFFFF8000
 _08080E54:
@@ -1913,14 +1913,14 @@ _08080E54:
 _08080E58:
 	.word gCameraBoundGrid
 _08080E5C:
-	.word 0x030008D0
+	.word gCameraLineSegments
 _08080E60:
-	.word 0x030008E0
+	.word gCameraLineSegmentCount
 
 	thumb_func_start CameraLines_Free
 CameraLines_Free:
 	push {lr}
-	ldr r0, _08080E84 @ =0x030008D0
+	ldr r0, _08080E84 @ =gCameraLineSegments
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08080E7E
@@ -1934,20 +1934,20 @@ _08080E7E:
 	bx r0
 	.incbin "baserom_e3.gba", 0x80E82, 0x2
 _08080E84:
-	.word 0x030008D0
+	.word gCameraLineSegments
 _08080E88:
 	.word gCameraBoundGrid
 
 	thumb_func_start WallList_Reset
 WallList_Reset:
-	ldr r0, _08080EAC @ =0x03000E9C
+	ldr r0, _08080EAC @ =gMapSurfaceEdges
 	movs r1, #0
 	str r1, [r0]
 	ldr r0, _08080EB0 @ =gMapSurfaces
 	str r1, [r0]
 	ldr r0, _08080EB4 @ =gMapSurfaceGrid
 	str r1, [r0]
-	ldr r0, _08080EB8 @ =0x03000E90
+	ldr r0, _08080EB8 @ =gMapSurfaceEdgeCount
 	str r1, [r0]
 	ldr r0, _08080EBC @ =gMapSurfaceCount
 	str r1, [r0]
@@ -1957,13 +1957,13 @@ WallList_Reset:
 	str r1, [r0]
 	bx lr
 _08080EAC:
-	.word 0x03000E9C
+	.word gMapSurfaceEdges
 _08080EB0:
 	.word gMapSurfaces
 _08080EB4:
 	.word gMapSurfaceGrid
 _08080EB8:
-	.word 0x03000E90
+	.word gMapSurfaceEdgeCount
 _08080EBC:
 	.word gMapSurfaceCount
 _08080EC0:
@@ -2046,7 +2046,7 @@ WallList_Alloc:
 	lsls r0, r0, #3
 	movs r1, #8
 	bl AllocA
-	ldr r1, _08080F74 @ =0x03000E9C
+	ldr r1, _08080F74 @ =gMapSurfaceEdges
 	str r0, [r1]
 	ldr r3, _08080F78 @ =gMapSurfaces
 	ldr r2, [r4]
@@ -2064,7 +2064,7 @@ _08080F6C:
 _08080F70:
 	.word 0x03000E88
 _08080F74:
-	.word 0x03000E9C
+	.word gMapSurfaceEdges
 _08080F78:
 	.word gMapSurfaces
 
@@ -2091,8 +2091,8 @@ WallList_Build:
 	movs r1, #6
 	ldrsh r0, [r6, r1]
 	str r0, [r7]
-	ldr r2, _080810F4 @ =0x03000E9C
-	ldr r0, _080810F8 @ =0x03000E90
+	ldr r2, _080810F4 @ =gMapSurfaceEdges
+	ldr r0, _080810F8 @ =gMapSurfaceEdgeCount
 	ldr r0, [r0]
 	lsls r1, r0, #2
 	adds r1, r1, r0
@@ -2164,8 +2164,8 @@ _0808101E:
 	bl Terrain_DirMatchesMask
 	cmp r0, #0
 	beq _080810FC
-	ldr r1, _080810F4 @ =0x03000E9C
-	ldr r3, _080810F8 @ =0x03000E90
+	ldr r1, _080810F4 @ =gMapSurfaceEdges
+	ldr r3, _080810F8 @ =gMapSurfaceEdgeCount
 	ldr r2, [r3]
 	lsls r0, r2, #2
 	adds r0, r0, r2
@@ -2256,9 +2256,9 @@ _080810EC:
 _080810F0:
 	.word gMapSurfaceCount
 _080810F4:
-	.word 0x03000E9C
+	.word gMapSurfaceEdges
 _080810F8:
-	.word 0x03000E90
+	.word gMapSurfaceEdgeCount
 _080810FC:
 	movs r0, #0
 	ldrsb r0, [r5, r0]
@@ -2450,11 +2450,11 @@ WallList_BuildGrid:
 	bl Grid_Create
 	ldr r1, _080812FC @ =gMapSurfaceGrid
 	str r0, [r1]
-	ldr r0, _08081300 @ =0x03000E9C
+	ldr r0, _08081300 @ =gMapSurfaceEdges
 	ldr r4, [r0]
 	movs r6, #0
 	movs r5, #0
-	ldr r0, _08081304 @ =0x03000E90
+	ldr r0, _08081304 @ =gMapSurfaceEdgeCount
 	ldr r0, [r0]
 	cmp r6, r0
 	bge _080812AC
@@ -2474,7 +2474,7 @@ _0808128C:
 _080812A0:
 	adds r4, #0x28
 	adds r5, #1
-	ldr r0, _08081304 @ =0x03000E90
+	ldr r0, _08081304 @ =gMapSurfaceEdgeCount
 	ldr r0, [r0]
 	cmp r5, r0
 	blt _0808128C
@@ -2483,10 +2483,10 @@ _080812AC:
 	ldr r0, [r0]
 	adds r1, r6, #0
 	bl Grid_InitNodePool
-	ldr r0, _08081300 @ =0x03000E9C
+	ldr r0, _08081300 @ =gMapSurfaceEdges
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r0, _08081304 @ =0x03000E90
+	ldr r0, _08081304 @ =gMapSurfaceEdgeCount
 	ldr r0, [r0]
 	cmp r5, r0
 	bge _080812E8
@@ -2505,7 +2505,7 @@ _080812CA:
 _080812DC:
 	adds r4, #0x28
 	adds r5, #1
-	ldr r0, _08081304 @ =0x03000E90
+	ldr r0, _08081304 @ =gMapSurfaceEdgeCount
 	ldr r0, [r0]
 	cmp r5, r0
 	blt _080812CA
@@ -2523,14 +2523,14 @@ _080812F8:
 _080812FC:
 	.word gMapSurfaceGrid
 _08081300:
-	.word 0x03000E9C
+	.word gMapSurfaceEdges
 _08081304:
-	.word 0x03000E90
+	.word gMapSurfaceEdgeCount
 
 	thumb_func_start WallList_Free
 WallList_Free:
 	push {lr}
-	ldr r0, _08081328 @ =0x03000E9C
+	ldr r0, _08081328 @ =gMapSurfaceEdges
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08081322
@@ -2544,7 +2544,7 @@ _08081322:
 	bx r0
 	.incbin "baserom_e3.gba", 0x81326, 0x2
 _08081328:
-	.word 0x03000E9C
+	.word gMapSurfaceEdges
 _0808132C:
 	.word gMapSurfaceGrid
 
@@ -3038,36 +3038,36 @@ _080816C8:
 
 	thumb_func_start TerrainList_Reset
 TerrainList_Reset:
-	ldr r0, _080816F0 @ =0x03000EB0
+	ldr r0, _080816F0 @ =gTerrainSegments
 	movs r1, #0
 	str r1, [r0]
-	ldr r0, _080816F4 @ =0x03000EA8
+	ldr r0, _080816F4 @ =gTerrainPolygons
 	str r1, [r0]
 	ldr r0, _080816F8 @ =gTerrain
 	str r1, [r0]
-	ldr r0, _080816FC @ =0x03000EA4
+	ldr r0, _080816FC @ =gTerrainSegmentCount
 	str r1, [r0]
-	ldr r0, _08081700 @ =0x03000E94
+	ldr r0, _08081700 @ =gTerrainPolygonCount
 	str r1, [r0]
-	ldr r0, _08081704 @ =0x03000E80
+	ldr r0, _08081704 @ =gTerrainSegmentCountPass
 	str r1, [r0]
-	ldr r0, _08081708 @ =0x03000EAC
+	ldr r0, _08081708 @ =gTerrainPolygonCountPass
 	str r1, [r0]
 	bx lr
 _080816F0:
-	.word 0x03000EB0
+	.word gTerrainSegments
 _080816F4:
-	.word 0x03000EA8
+	.word gTerrainPolygons
 _080816F8:
 	.word gTerrain
 _080816FC:
-	.word 0x03000EA4
+	.word gTerrainSegmentCount
 _08081700:
-	.word 0x03000E94
+	.word gTerrainPolygonCount
 _08081704:
-	.word 0x03000E80
+	.word gTerrainSegmentCountPass
 _08081708:
-	.word 0x03000EAC
+	.word gTerrainPolygonCountPass
 
 	thumb_func_start TerrainList_Count
 TerrainList_Count:
@@ -3076,7 +3076,7 @@ TerrainList_Count:
 	push {r7}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	ldr r1, _0808176C @ =0x03000EAC
+	ldr r1, _0808176C @ =gTerrainPolygonCountPass
 	ldr r0, [r1]
 	adds r0, #1
 	str r0, [r1]
@@ -3085,7 +3085,7 @@ TerrainList_Count:
 	ldrsh r0, [r5, r1]
 	cmp r6, r0
 	bge _08081762
-	ldr r7, _08081770 @ =0x03000E80
+	ldr r7, _08081770 @ =gTerrainSegmentCountPass
 	ldr r0, _08081774 @ =gObjectTypeSizes
 	mov r8, r0
 _0808172E:
@@ -3121,20 +3121,20 @@ _08081762:
 	pop {r0}
 	bx r0
 _0808176C:
-	.word 0x03000EAC
+	.word gTerrainPolygonCountPass
 _08081770:
-	.word 0x03000E80
+	.word gTerrainSegmentCountPass
 _08081774:
 	.word gObjectTypeSizes
 
 	thumb_func_start TerrainList_Alloc
 TerrainList_Alloc:
 	push {r4, lr}
-	ldr r0, _080817AC @ =0x03000EAC
+	ldr r0, _080817AC @ =gTerrainPolygonCountPass
 	ldr r2, [r0]
 	cmp r2, #0
 	ble _080817A4
-	ldr r4, _080817B0 @ =0x03000E80
+	ldr r4, _080817B0 @ =gTerrainSegmentCountPass
 	ldr r0, [r4]
 	lsls r0, r0, #5
 	lsls r1, r2, #1
@@ -3143,9 +3143,9 @@ TerrainList_Alloc:
 	adds r0, r0, r1
 	movs r1, #8
 	bl AllocA
-	ldr r1, _080817B4 @ =0x03000EB0
+	ldr r1, _080817B4 @ =gTerrainSegments
 	str r0, [r1]
-	ldr r2, _080817B8 @ =0x03000EA8
+	ldr r2, _080817B8 @ =gTerrainPolygons
 	ldr r1, [r4]
 	lsls r1, r1, #5
 	adds r0, r0, r1
@@ -3156,13 +3156,13 @@ _080817A4:
 	bx r0
 	.incbin "baserom_e3.gba", 0x817AA, 0x2
 _080817AC:
-	.word 0x03000EAC
+	.word gTerrainPolygonCountPass
 _080817B0:
-	.word 0x03000E80
+	.word gTerrainSegmentCountPass
 _080817B4:
-	.word 0x03000EB0
+	.word gTerrainSegments
 _080817B8:
-	.word 0x03000EA8
+	.word gTerrainPolygons
 
 	thumb_func_start TerrainList_Build
 TerrainList_Build:
@@ -3174,8 +3174,8 @@ TerrainList_Build:
 	sub sp, #4
 	adds r5, r1, #0
 	mov sb, r0
-	ldr r1, _080818B4 @ =0x03000EA8
-	ldr r3, _080818B8 @ =0x03000E94
+	ldr r1, _080818B4 @ =gTerrainPolygons
+	ldr r3, _080818B8 @ =gTerrainPolygonCount
 	ldr r2, [r3]
 	lsls r0, r2, #1
 	adds r0, r0, r2
@@ -3190,8 +3190,8 @@ TerrainList_Build:
 	ldrsh r0, [r1, r2]
 	mov r3, sl
 	str r0, [r3]
-	ldr r2, _080818BC @ =0x03000EB0
-	ldr r0, _080818C0 @ =0x03000EA4
+	ldr r2, _080818BC @ =gTerrainSegments
+	ldr r0, _080818C0 @ =gTerrainSegmentCount
 	ldr r1, [r0]
 	lsls r1, r1, #5
 	ldr r0, [r2]
@@ -3228,8 +3228,8 @@ _0808181C:
 	bl Terrain_DirMatchesMask
 	cmp r0, #0
 	beq _080818C4
-	ldr r0, _080818BC @ =0x03000EB0
-	ldr r3, _080818C0 @ =0x03000EA4
+	ldr r0, _080818BC @ =gTerrainSegments
+	ldr r3, _080818C0 @ =gTerrainSegmentCount
 	ldr r1, [r3]
 	lsls r2, r1, #5
 	ldr r0, [r0]
@@ -3288,13 +3288,13 @@ _0808187C:
 	b _080818DC
 	.incbin "baserom_e3.gba", 0x818B2, 0x2
 _080818B4:
-	.word 0x03000EA8
+	.word gTerrainPolygons
 _080818B8:
-	.word 0x03000E94
+	.word gTerrainPolygonCount
 _080818BC:
-	.word 0x03000EB0
+	.word gTerrainSegments
 _080818C0:
-	.word 0x03000EA4
+	.word gTerrainSegmentCount
 _080818C4:
 	movs r0, #0
 	ldrsb r0, [r5, r0]
@@ -3341,7 +3341,7 @@ TerrainList_BuildGrid:
 	mov r7, r8
 	push {r7}
 	sub sp, #8
-	ldr r0, _080819A4 @ =0x03000EAC
+	ldr r0, _080819A4 @ =gTerrainPolygonCountPass
 	ldr r0, [r0]
 	cmp r0, #0
 	ble _08081998
@@ -3363,11 +3363,11 @@ TerrainList_BuildGrid:
 	bl Grid_Create
 	ldr r2, _080819B0 @ =gTerrain
 	str r0, [r2]
-	ldr r0, _080819B4 @ =0x03000EB0
+	ldr r0, _080819B4 @ =gTerrainSegments
 	ldr r4, [r0]
 	movs r6, #0
 	movs r5, #0
-	ldr r1, _080819B8 @ =0x03000EA4
+	ldr r1, _080819B8 @ =gTerrainSegmentCount
 	ldr r0, [r1]
 	cmp r6, r0
 	bge _0808196C
@@ -3389,10 +3389,10 @@ _0808196C:
 	ldr r0, [r7]
 	adds r1, r6, #0
 	bl Grid_InitNodePool
-	ldr r0, _080819B4 @ =0x03000EB0
+	ldr r0, _080819B4 @ =gTerrainSegments
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r1, _080819B8 @ =0x03000EA4
+	ldr r1, _080819B8 @ =gTerrainSegmentCount
 	ldr r0, [r1]
 	cmp r5, r0
 	bge _08081998
@@ -3414,7 +3414,7 @@ _08081998:
 	pop {r0}
 	bx r0
 _080819A4:
-	.word 0x03000EAC
+	.word gTerrainPolygonCountPass
 _080819A8:
 	.word 0xFFFF8000
 _080819AC:
@@ -3422,14 +3422,14 @@ _080819AC:
 _080819B0:
 	.word gTerrain
 _080819B4:
-	.word 0x03000EB0
+	.word gTerrainSegments
 _080819B8:
-	.word 0x03000EA4
+	.word gTerrainSegmentCount
 
 	thumb_func_start TerrainList_Free
 TerrainList_Free:
 	push {lr}
-	ldr r0, _080819DC @ =0x03000EB0
+	ldr r0, _080819DC @ =gTerrainSegments
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080819D6
@@ -3443,7 +3443,7 @@ _080819D6:
 	bx r0
 	.incbin "baserom_e3.gba", 0x819DA, 0x2
 _080819DC:
-	.word 0x03000EB0
+	.word gTerrainSegments
 _080819E0:
 	.word gTerrain
 
@@ -3454,10 +3454,10 @@ TerrainList_ContainsPoint:
 	push {r7}
 	mov r8, r0
 	adds r7, r1, #0
-	ldr r0, _08081A1C @ =0x03000EA8
+	ldr r0, _08081A1C @ =gTerrainPolygons
 	ldr r4, [r0]
 	movs r5, #0
-	ldr r0, _08081A20 @ =0x03000E94
+	ldr r0, _08081A20 @ =gTerrainPolygonCount
 	ldr r0, [r0]
 	cmp r5, r0
 	bge _08081A34
@@ -3478,15 +3478,15 @@ _080819FE:
 	b _08081A36
 	.incbin "baserom_e3.gba", 0x81A1A, 0x2
 _08081A1C:
-	.word 0x03000EA8
+	.word gTerrainPolygons
 _08081A20:
-	.word 0x03000E94
+	.word gTerrainPolygonCount
 _08081A24:
 	.word 0x000004FF
 _08081A28:
 	adds r4, #0xc
 	adds r5, #1
-	ldr r0, _08081A40 @ =0x03000E94
+	ldr r0, _08081A40 @ =gTerrainPolygonCount
 	ldr r0, [r0]
 	cmp r5, r0
 	blt _080819FE
@@ -3499,7 +3499,7 @@ _08081A36:
 	pop {r1}
 	bx r1
 _08081A40:
-	.word 0x03000E94
+	.word gTerrainPolygonCount
 
 	thumb_func_start ObjectList_Build
 ObjectList_Build:
@@ -4005,40 +4005,40 @@ _08081DE8:
 
 	thumb_func_start ZoneList_Reset
 ZoneList_Reset:
-	ldr r0, _08081E08 @ =0x030008C8
+	ldr r0, _08081E08 @ =gZoneEdges
 	movs r1, #0
 	str r1, [r0]
-	ldr r0, _08081E0C @ =0x03000910
+	ldr r0, _08081E0C @ =gZones
 	str r1, [r0]
-	ldr r0, _08081E10 @ =0x030008DC
+	ldr r0, _08081E10 @ =gZoneEdgeCount
 	str r1, [r0]
-	ldr r0, _08081E14 @ =0x03000908
+	ldr r0, _08081E14 @ =gZoneCount
 	str r1, [r0]
-	ldr r0, _08081E18 @ =0x030008D4
+	ldr r0, _08081E18 @ =gZonePointCountPass
 	str r1, [r0]
-	ldr r0, _08081E1C @ =0x03000918
+	ldr r0, _08081E1C @ =gZoneCountPass
 	str r1, [r0]
 	bx lr
 _08081E08:
-	.word 0x030008C8
+	.word gZoneEdges
 _08081E0C:
-	.word 0x03000910
+	.word gZones
 _08081E10:
-	.word 0x030008DC
+	.word gZoneEdgeCount
 _08081E14:
-	.word 0x03000908
+	.word gZoneCount
 _08081E18:
-	.word 0x030008D4
+	.word gZonePointCountPass
 _08081E1C:
-	.word 0x03000918
+	.word gZoneCountPass
 
 	thumb_func_start ZoneList_Count
 ZoneList_Count:
-	ldr r2, _08081E38 @ =0x03000918
+	ldr r2, _08081E38 @ =gZoneCountPass
 	ldr r1, [r2]
 	adds r1, #1
 	str r1, [r2]
-	ldr r2, _08081E3C @ =0x030008D4
+	ldr r2, _08081E3C @ =gZonePointCountPass
 	movs r3, #6
 	ldrsh r1, [r0, r3]
 	ldr r0, [r2]
@@ -4047,18 +4047,18 @@ ZoneList_Count:
 	bx lr
 	.incbin "baserom_e3.gba", 0x81E36, 0x2
 _08081E38:
-	.word 0x03000918
+	.word gZoneCountPass
 _08081E3C:
-	.word 0x030008D4
+	.word gZonePointCountPass
 
 	thumb_func_start ZoneList_Alloc
 ZoneList_Alloc:
 	push {r4, lr}
-	ldr r0, _08081E78 @ =0x03000918
+	ldr r0, _08081E78 @ =gZoneCountPass
 	ldr r2, [r0]
 	cmp r2, #0
 	ble _08081E72
-	ldr r4, _08081E7C @ =0x030008D4
+	ldr r4, _08081E7C @ =gZonePointCountPass
 	ldr r0, [r4]
 	lsls r1, r0, #2
 	adds r1, r1, r0
@@ -4068,9 +4068,9 @@ ZoneList_Alloc:
 	lsls r0, r0, #2
 	movs r1, #8
 	bl AllocA
-	ldr r1, _08081E80 @ =0x030008C8
+	ldr r1, _08081E80 @ =gZoneEdges
 	str r0, [r1]
-	ldr r3, _08081E84 @ =0x03000910
+	ldr r3, _08081E84 @ =gZones
 	ldr r2, [r4]
 	lsls r1, r2, #2
 	adds r1, r1, r2
@@ -4082,13 +4082,13 @@ _08081E72:
 	pop {r0}
 	bx r0
 _08081E78:
-	.word 0x03000918
+	.word gZoneCountPass
 _08081E7C:
-	.word 0x030008D4
+	.word gZonePointCountPass
 _08081E80:
-	.word 0x030008C8
+	.word gZoneEdges
 _08081E84:
-	.word 0x03000910
+	.word gZones
 
 	thumb_func_start ZoneList_Build
 ZoneList_Build:
@@ -4100,8 +4100,8 @@ ZoneList_Build:
 	sub sp, #4
 	mov r8, r1
 	adds r7, r0, #0
-	ldr r2, _08081F44 @ =0x03000910
-	ldr r3, _08081F48 @ =0x03000908
+	ldr r2, _08081F44 @ =gZones
+	ldr r3, _08081F48 @ =gZoneCount
 	ldr r1, [r3]
 	lsls r0, r1, #3
 	subs r0, r0, r1
@@ -4113,8 +4113,8 @@ ZoneList_Build:
 	movs r1, #6
 	ldrsh r0, [r7, r1]
 	str r0, [r2]
-	ldr r4, _08081F4C @ =0x030008C8
-	ldr r0, _08081F50 @ =0x030008DC
+	ldr r4, _08081F4C @ =gZoneEdges
+	ldr r0, _08081F50 @ =gZoneEdgeCount
 	mov sb, r0
 	ldr r0, [r0]
 	lsls r1, r0, #2
@@ -4188,13 +4188,13 @@ _08081F06:
 	b _08081F6A
 	.incbin "baserom_e3.gba", 0x81F42, 0x2
 _08081F44:
-	.word 0x03000910
+	.word gZones
 _08081F48:
-	.word 0x03000908
+	.word gZoneCount
 _08081F4C:
-	.word 0x030008C8
+	.word gZoneEdges
 _08081F50:
-	.word 0x030008DC
+	.word gZoneEdgeCount
 _08081F54:
 	mov r2, r8
 	movs r0, #0
@@ -4233,7 +4233,7 @@ _08081F90:
 	thumb_func_start ZoneList_Free
 ZoneList_Free:
 	push {lr}
-	ldr r0, _08081FAC @ =0x030008C8
+	ldr r0, _08081FAC @ =gZoneEdges
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08081FA6
@@ -4244,12 +4244,12 @@ _08081FA6:
 	bx r0
 	.incbin "baserom_e3.gba", 0x81FAA, 0x2
 _08081FAC:
-	.word 0x030008C8
+	.word gZoneEdges
 
-	thumb_func_start Zones_IsHangGripAt
-Zones_IsHangGripAt:
+	thumb_func_start Zones_IsClimbRopeAt
+Zones_IsClimbRopeAt:
 	push {lr}
-	bl Zones_GetHangGrip
+	bl Zones_GetClimbRope
 	cmp r0, #0
 	blt _08081FBE
 	movs r0, #1
@@ -4260,10 +4260,10 @@ _08081FC0:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Zones_IsHangGripInBox
-Zones_IsHangGripInBox:
+	thumb_func_start Zones_IsClimbRopeInBox
+Zones_IsClimbRopeInBox:
 	push {lr}
-	bl Zones_GetHangGripInBox
+	bl Zones_GetClimbRopeInBox
 	cmp r0, #0
 	blt _08081FD2
 	movs r0, #1
@@ -4274,16 +4274,16 @@ _08081FD4:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Zones_GetHangGrip
-Zones_GetHangGrip:
+	thumb_func_start Zones_GetClimbRope
+Zones_GetClimbRope:
 	push {lr}
 	movs r2, #5
 	bl Zones_GetGridPhase
 	pop {r1}
 	bx r1
 
-	thumb_func_start Zones_GetHangGripInBox
-Zones_GetHangGripInBox:
+	thumb_func_start Zones_GetClimbRopeInBox
+Zones_GetClimbRopeInBox:
 	push {r4, lr}
 	sub sp, #4
 	movs r4, #5
@@ -4294,8 +4294,8 @@ Zones_GetHangGripInBox:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Zones_IsClimbGripAt
-Zones_IsClimbGripAt:
+	thumb_func_start Zones_IsRopeDropAt
+Zones_IsRopeDropAt:
 	push {lr}
 	movs r2, #6
 	bl Zones_GetGridPhase
@@ -4319,10 +4319,10 @@ Zones_GetGridPhase:
 	adds r5, r0, #0
 	adds r7, r1, #0
 	adds r6, r2, #0
-	ldr r0, _0808207C @ =0x03000908
+	ldr r0, _0808207C @ =gZoneCount
 	ldr r0, [r0]
 	str r0, [sp, #4]
-	ldr r0, _08082080 @ =0x03000910
+	ldr r0, _08082080 @ =gZones
 	ldr r0, [r0]
 	str r7, [sp]
 	add r1, sp, #4
@@ -4367,9 +4367,9 @@ _08082070:
 	pop {r1}
 	bx r1
 _0808207C:
-	.word 0x03000908
+	.word gZoneCount
 _08082080:
-	.word 0x03000910
+	.word gZones
 
 	thumb_func_start Zones_GetGridPhaseInBox
 Zones_GetGridPhaseInBox:
@@ -4385,10 +4385,10 @@ Zones_GetGridPhaseInBox:
 	adds r6, r3, #0
 	ldr r0, [sp, #0x30]
 	mov sl, r0
-	ldr r0, _0808210C @ =0x03000908
+	ldr r0, _0808210C @ =gZoneCount
 	ldr r0, [r0]
 	str r0, [sp, #0xc]
-	ldr r0, _08082110 @ =0x03000910
+	ldr r0, _08082110 @ =gZones
 	ldr r0, [r0]
 	str r1, [sp]
 	str r7, [sp, #4]
@@ -4442,14 +4442,14 @@ _080820FA:
 	bx r1
 	.incbin "baserom_e3.gba", 0x8210A, 0x2
 _0808210C:
-	.word 0x03000908
+	.word gZoneCount
 _08082110:
-	.word 0x03000910
+	.word gZones
 
-	thumb_func_start Zones_IsType7GridAt
-Zones_IsType7GridAt:
+	thumb_func_start Zones_IsHangRopeRowAt
+Zones_IsHangRopeRowAt:
 	push {lr}
-	bl Zones_GetType7GridPhase
+	bl Zones_GetHangRopeRow
 	cmp r0, #0
 	blt _08082122
 	movs r0, #1
@@ -4460,8 +4460,8 @@ _08082124:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Zones_GetType7GridPhase
-Zones_GetType7GridPhase:
+	thumb_func_start Zones_GetHangRopeRow
+Zones_GetHangRopeRow:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -4491,11 +4491,11 @@ _0808215A:
 	movs r7, #1
 	rsbs r7, r7, #0
 _0808215E:
-	ldr r0, _08082164 @ =0x03000910
+	ldr r0, _08082164 @ =gZones
 	ldr r0, [r0]
 	b _08082182
 _08082164:
-	.word 0x03000910
+	.word gZones
 _08082168:
 	asrs r1, r5, #8
 	movs r2, #0x1a
@@ -4532,9 +4532,9 @@ Zones_HasTypeAt:
 	sub sp, #4
 	adds r3, r0, #0
 	adds r4, r1, #0
-	ldr r0, _080821C0 @ =0x03000910
+	ldr r0, _080821C0 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _080821C4 @ =0x03000908
+	ldr r1, _080821C4 @ =gZoneCount
 	ldr r1, [r1]
 	str r4, [sp]
 	bl Zones_FindAt
@@ -4544,9 +4544,9 @@ Zones_HasTypeAt:
 	b _080821CA
 	.incbin "baserom_e3.gba", 0x821BE, 0x2
 _080821C0:
-	.word 0x03000910
+	.word gZones
 _080821C4:
-	.word 0x03000908
+	.word gZoneCount
 _080821C8:
 	movs r0, #1
 _080821CA:
@@ -11975,9 +11975,9 @@ WorldMapPartner_IsInHopZone:
 	sub sp, #4
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _08085CD8 @ =0x03000910
+	ldr r0, _08085CD8 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08085CDC @ =0x03000908
+	ldr r1, _08085CDC @ =gZoneCount
 	ldr r1, [r1]
 	str r2, [sp]
 	movs r2, #0xe
@@ -11987,9 +11987,9 @@ WorldMapPartner_IsInHopZone:
 	movs r0, #0
 	b _08085CE2
 _08085CD8:
-	.word 0x03000910
+	.word gZones
 _08085CDC:
-	.word 0x03000908
+	.word gZoneCount
 _08085CE0:
 	movs r0, #1
 _08085CE2:
@@ -12006,9 +12006,9 @@ WorldMapPartner_UpdateLayer:
 	ldr r0, _08085D1C @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
-	ldr r0, _08085D20 @ =0x03000910
+	ldr r0, _08085D20 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08085D24 @ =0x03000908
+	ldr r1, _08085D24 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r4]
 	ldr r2, [r4, #4]
@@ -12028,9 +12028,9 @@ _08085D14:
 _08085D1C:
 	.word gSpriteDefaultOrder
 _08085D20:
-	.word 0x03000910
+	.word gZones
 _08085D24:
-	.word 0x03000908
+	.word gZoneCount
 
 	thumb_func_start WorldMapPartner_GetFollowPoint
 WorldMapPartner_GetFollowPoint:
@@ -17776,9 +17776,9 @@ WorldMapKong_UpdateLayer:
 	ldr r0, _08088970 @ =gSpriteDefaultOrder
 	ldr r0, [r0]
 	strb r0, [r1, #1]
-	ldr r0, _08088974 @ =0x03000910
+	ldr r0, _08088974 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08088978 @ =0x03000908
+	ldr r1, _08088978 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r4]
 	ldr r2, [r4, #4]
@@ -17798,9 +17798,9 @@ _08088968:
 _08088970:
 	.word gSpriteDefaultOrder
 _08088974:
-	.word 0x03000910
+	.word gZones
 _08088978:
-	.word 0x03000908
+	.word gZoneCount
 
 	thumb_func_start WorldMapKong_Find
 WorldMapKong_Find:
@@ -18034,9 +18034,9 @@ WorldMap_IsInHopZone:
 	sub sp, #4
 	adds r3, r0, #0
 	adds r2, r1, #0
-	ldr r0, _08088B20 @ =0x03000910
+	ldr r0, _08088B20 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08088B24 @ =0x03000908
+	ldr r1, _08088B24 @ =gZoneCount
 	ldr r1, [r1]
 	str r2, [sp]
 	movs r2, #0xe
@@ -18046,9 +18046,9 @@ WorldMap_IsInHopZone:
 	movs r0, #0
 	b _08088B2A
 _08088B20:
-	.word 0x03000910
+	.word gZones
 _08088B24:
-	.word 0x03000908
+	.word gZoneCount
 _08088B28:
 	movs r0, #1
 _08088B2A:
@@ -19392,9 +19392,9 @@ _0808955E:
 	bl WorldMapKong_IsBlockedAhead
 	cmp r0, #0
 	beq _080895C0
-	ldr r0, _080895B4 @ =0x03000910
+	ldr r0, _080895B4 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _080895B8 @ =0x03000908
+	ldr r1, _080895B8 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r5]
 	ldr r2, [r5, #4]
@@ -19427,9 +19427,9 @@ _0808955E:
 	b _080895EE
 	.incbin "baserom_e3.gba", 0x895B2, 0x2
 _080895B4:
-	.word 0x03000910
+	.word gZones
 _080895B8:
-	.word 0x03000908
+	.word gZoneCount
 _080895BC:
 	.word WorldMapKong_StateWalkToNode+1
 _080895C0:
@@ -19691,9 +19691,9 @@ _080897B4:
 	ands r0, r1
 	cmp r0, #0
 	beq _08089850
-	ldr r0, _0808981C @ =0x03000910
+	ldr r0, _0808981C @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08089820 @ =0x03000908
+	ldr r1, _08089820 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r5]
 	ldr r2, [r5, #4]
@@ -19732,9 +19732,9 @@ _080897B4:
 _08089818:
 	.word gKeysNew
 _0808981C:
-	.word 0x03000910
+	.word gZones
 _08089820:
-	.word 0x03000908
+	.word gZoneCount
 _08089824:
 	ldr r0, [r4]
 	bl WorldMapNode_GetUp
@@ -19757,9 +19757,9 @@ _08089824:
 _0808984C:
 	.word WorldMapKong_StateWalkToNode+1
 _08089850:
-	ldr r0, _080898A8 @ =0x03000910
+	ldr r0, _080898A8 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _080898AC @ =0x03000908
+	ldr r1, _080898AC @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r5]
 	ldr r2, [r5, #4]
@@ -19797,9 +19797,9 @@ _0808989E:
 	bx r0
 	.incbin "baserom_e3.gba", 0x898A6, 0x2
 _080898A8:
-	.word 0x03000910
+	.word gZones
 _080898AC:
-	.word 0x03000908
+	.word gZoneCount
 
 	thumb_func_start WorldMapKong_StateRideCableCar
 WorldMapKong_StateRideCableCar:
@@ -20386,8 +20386,8 @@ WorldMap_UpdateActorLayer:
 	sub sp, #4
 	adds r4, r0, #0
 	ldr r2, [r4, #0x1c]
-	ldr r1, _08089CF0 @ =0x03000910
-	ldr r5, _08089CF4 @ =0x03000908
+	ldr r1, _08089CF0 @ =gZones
+	ldr r5, _08089CF4 @ =gZoneCount
 	cmp r2, #0
 	beq _08089CC0
 	ldr r3, _08089CF8 @ =gSpriteDefaultOrder
@@ -20424,9 +20424,9 @@ _08089CE6:
 	bx r0
 	.incbin "baserom_e3.gba", 0x89CEE, 0x2
 _08089CF0:
-	.word 0x03000910
+	.word gZones
 _08089CF4:
-	.word 0x03000908
+	.word gZoneCount
 _08089CF8:
 	.word gSpriteDefaultOrder
 
@@ -20437,9 +20437,9 @@ WorldMap_CheckZone19:
 	adds r5, r0, #0
 	adds r3, r1, #0
 	movs r4, #0
-	ldr r0, _08089D2C @ =0x03000910
+	ldr r0, _08089D2C @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08089D30 @ =0x03000908
+	ldr r1, _08089D30 @ =gZoneCount
 	ldr r1, [r1]
 	str r2, [sp]
 	movs r2, #0x19
@@ -20456,9 +20456,9 @@ WorldMap_CheckZone19:
 	movs r4, #2
 	b _08089D44
 _08089D2C:
-	.word 0x03000910
+	.word gZones
 _08089D30:
-	.word 0x03000908
+	.word gZoneCount
 _08089D34:
 	ldr r0, [r5]
 	cmp r0, #0
@@ -30676,9 +30676,9 @@ FunkyMine_Update:
 	adds r5, #0xe0
 	ldr r0, [r5]
 	str r0, [r1]
-	ldr r0, _0808EF3C @ =0x03000910
+	ldr r0, _0808EF3C @ =gZones
 	ldr r0, [r0]
-	ldr r1, _0808EF40 @ =0x03000908
+	ldr r1, _0808EF40 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r4]
 	ldr r2, [r4, #4]
@@ -30697,9 +30697,9 @@ FunkyMine_Update:
 	bx r0
 	.incbin "baserom_e3.gba", 0x8EF3A, 0x2
 _0808EF3C:
-	.word 0x03000910
+	.word gZones
 _0808EF40:
-	.word 0x03000908
+	.word gZoneCount
 
 	thumb_func_start FunkyMine_Destroy
 FunkyMine_Destroy:
@@ -30802,9 +30802,9 @@ _0808EFD4:
 FunkyMine_IsInStartZone:
 	push {lr}
 	sub sp, #4
-	ldr r1, _0808F004 @ =0x03000910
+	ldr r1, _0808F004 @ =gZones
 	ldr r2, [r1]
-	ldr r1, _0808F008 @ =0x03000908
+	ldr r1, _0808F008 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r0]
 	ldr r0, [r0, #4]
@@ -30822,9 +30822,9 @@ FunkyMine_IsInStartZone:
 	b _0808F00E
 	.incbin "baserom_e3.gba", 0x8F002, 0x2
 _0808F004:
-	.word 0x03000910
+	.word gZones
 _0808F008:
-	.word 0x03000908
+	.word gZoneCount
 _0808F00C:
 	movs r0, #0
 _0808F00E:

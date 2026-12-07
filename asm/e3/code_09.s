@@ -352,9 +352,9 @@ _08090256:
 FunkyKong_IsInSafeZone:
 	push {lr}
 	sub sp, #4
-	ldr r1, _08090280 @ =0x03000910
+	ldr r1, _08090280 @ =gZones
 	ldr r2, [r1]
-	ldr r1, _08090284 @ =0x03000908
+	ldr r1, _08090284 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r0]
 	ldr r0, [r0, #4]
@@ -368,9 +368,9 @@ FunkyKong_IsInSafeZone:
 	b _0809028A
 	.incbin "baserom_e3.gba", 0x9027E, 0x2
 _08090280:
-	.word 0x03000910
+	.word gZones
 _08090284:
-	.word 0x03000908
+	.word gZoneCount
 _08090288:
 	movs r0, #1
 _0809028A:
@@ -4167,7 +4167,7 @@ SwankySpikeBall_SetSize:
 	ble _08091F30
 	adds r4, r0, #0
 _08091F30:
-	ldr r3, _08091F7C @ =0x0872D81C
+	ldr r3, _08091F7C @ =gSwankySpikeBallBox
 	movs r1, #0
 	ldrsh r0, [r3, r1]
 	muls r0, r4, r0
@@ -4205,7 +4205,7 @@ _08091F30:
 	bx r0
 	.incbin "baserom_e3.gba", 0x91F7A, 0x2
 _08091F7C:
-	.word 0x0872D81C
+	.word gSwankySpikeBallBox
 
 	thumb_func_start SwankySpikeBall_Spawn
 SwankySpikeBall_Spawn:
@@ -4253,7 +4253,7 @@ SwankyStar_Init:
 	bl Actor_SetBoxShape
 	adds r6, r4, #0
 	adds r6, #0x78
-	ldr r2, _08092000 @ =0x0872D824
+	ldr r2, _08092000 @ =gSwankyStarBox
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl Hitbox_Set
@@ -4273,7 +4273,7 @@ SwankyStar_Init:
 _08091FFC:
 	.word gSpriteDefaultOrder
 _08092000:
-	.word 0x0872D824
+	.word gSwankyStarBox
 _08092004:
 	.word SwankyStar_StateTrack+1
 
@@ -4542,7 +4542,7 @@ _080921F4:
 SwankyDash_GetTrackObjects:
 	push {lr}
 	bl Swanky_GetWorld
-	ldr r1, _0809220C @ =0x0872D82C
+	ldr r1, _0809220C @ =gSwankyCourses
 	lsls r0, r0, #3
 	adds r1, #4
 	adds r0, r0, r1
@@ -4550,13 +4550,13 @@ SwankyDash_GetTrackObjects:
 	pop {r1}
 	bx r1
 _0809220C:
-	.word 0x0872D82C
+	.word gSwankyCourses
 
 	thumb_func_start SwankyDash_GetTimeLimit
 SwankyDash_GetTimeLimit:
 	push {lr}
 	bl Swanky_GetWorld
-	ldr r1, _08092224 @ =0x0872D82C
+	ldr r1, _08092224 @ =gSwankyCourses
 	lsls r0, r0, #3
 	adds r0, r0, r1
 	ldr r0, [r0]
@@ -4564,7 +4564,7 @@ SwankyDash_GetTimeLimit:
 	bx r1
 	.incbin "baserom_e3.gba", 0x92222, 0x2
 _08092224:
-	.word 0x0872D82C
+	.word gSwankyCourses
 
 	thumb_func_start SwankyDash_CountStars
 SwankyDash_CountStars:
@@ -4900,7 +4900,7 @@ SwankyDixie_Init:
 	str r0, [r5, #0x10]
 	adds r6, r5, #0
 	adds r6, #0x80
-	ldr r2, _080924CC @ =0x0872F598
+	ldr r2, _080924CC @ =gSwankyDixieBoxes
 	adds r0, r6, #0
 	bl Hitbox_Set
 	adds r4, r5, #0
@@ -4927,7 +4927,7 @@ SwankyDixie_Init:
 _080924C8:
 	.word gSpriteDefaultOrder
 _080924CC:
-	.word 0x0872F598
+	.word gSwankyDixieBoxes
 _080924D0:
 	.word SwankyDixie_StateEnter+1
 
@@ -5063,7 +5063,7 @@ SwankyDixie_StateRun:
 	adds r0, #0x80
 	movs r1, #0x80
 	lsls r1, r1, #1
-	ldr r2, _080925EC @ =0x0872F598
+	ldr r2, _080925EC @ =gSwankyDixieBoxes
 	bl Hitbox_Set
 _080925D0:
 	adds r1, r6, #0
@@ -5080,7 +5080,7 @@ _080925D0:
 	b _08092602
 	.incbin "baserom_e3.gba", 0x925EA, 0x2
 _080925EC:
-	.word 0x0872F598
+	.word gSwankyDixieBoxes
 _080925F0:
 	movs r0, #0x10
 	ands r0, r2
@@ -22770,7 +22770,7 @@ _0809ADC6:
 	bl GetGameFlag
 	cmp r0, #0
 	beq _0809ADE8
-	ldr r4, _0809ADE4 @ =0x087300E0
+	ldr r4, _0809ADE4 @ =gSwankyGreetingTexts
 	movs r0, #0x10
 	bl RandomBelow
 	lsls r0, r0, #1
@@ -22780,7 +22780,7 @@ _0809ADC6:
 	b _0809ADEA
 	.incbin "baserom_e3.gba", 0x9ADE2, 0x2
 _0809ADE4:
-	.word 0x087300E0
+	.word gSwankyGreetingTexts
 _0809ADE8:
 	movs r0, #0x37
 _0809ADEA:
@@ -22846,16 +22846,16 @@ _0809AE56:
 _0809AE5C:
 	cmp r4, #0
 	beq _0809AE86
-	ldr r4, _0809AE68 @ =0x08730100
+	ldr r4, _0809AE68 @ =gSwankyGoodbyeTexts
 	movs r0, #2
 	b _0809AE74
 	.incbin "baserom_e3.gba", 0x9AE66, 0x2
 _0809AE68:
-	.word 0x08730100
+	.word gSwankyGoodbyeTexts
 _0809AE6C:
 	cmp r4, #0
 	beq _0809AE86
-	ldr r4, _0809AEA8 @ =0x08730114
+	ldr r4, _0809AEA8 @ =gSwankyNoCoinsTexts
 	movs r0, #8
 _0809AE74:
 	bl RandomBelow
@@ -22881,7 +22881,7 @@ _0809AE98:
 	bl Hut_ExitToRoom
 	b _0809B050
 _0809AEA8:
-	.word 0x08730114
+	.word gSwankyNoCoinsTexts
 _0809AEAC:
 	.word gGameState
 _0809AEB0:
@@ -22987,7 +22987,7 @@ _0809AF6C:
 _0809AF7C:
 	cmp r4, #0
 	beq _0809AFBE
-	ldr r4, _0809AF9C @ =0x08730104
+	ldr r4, _0809AF9C @ =gSwankyWinTexts
 	movs r0, #4
 	bl RandomBelow
 	lsls r0, r0, #1
@@ -23000,11 +23000,11 @@ _0809AF7C:
 	b _0809AFBC
 	.incbin "baserom_e3.gba", 0x9AF9A, 0x2
 _0809AF9C:
-	.word 0x08730104
+	.word gSwankyWinTexts
 _0809AFA0:
 	cmp r4, #0
 	beq _0809AFBE
-	ldr r4, _0809AFD0 @ =0x0873010C
+	ldr r4, _0809AFD0 @ =gSwankyLoseTexts
 	movs r0, #4
 	bl RandomBelow
 	lsls r0, r0, #1
@@ -23026,7 +23026,7 @@ _0809AFBE:
 	b _0809B050
 	.incbin "baserom_e3.gba", 0x9AFCE, 0x2
 _0809AFD0:
-	.word 0x0873010C
+	.word gSwankyLoseTexts
 _0809AFD4:
 	bl Hut_GetNpcActor
 	adds r6, r0, #0
@@ -23149,7 +23149,7 @@ HutSwanky_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
-	ldr r1, _0809B0EC @ =0x087301F4
+	ldr r1, _0809B0EC @ =gSwankyHutMenu
 	adds r0, r4, #0
 	bl ChoiceMenu_Init
 	ldr r1, _0809B0F0 @ =0x08730204
@@ -23165,7 +23165,7 @@ HutSwanky_OpenMenu:
 	pop {r0}
 	bx r0
 _0809B0EC:
-	.word 0x087301F4
+	.word gSwankyHutMenu
 _0809B0F0:
 	.word 0x08730204
 _0809B0F4:
@@ -23200,10 +23200,10 @@ HutSwanky_InitPrizeIcons:
 	adds r3, r0, #0
 	cmp r2, #0
 	beq _0809B130
-	ldr r1, _0809B12C @ =0x087301E4
+	ldr r1, _0809B12C @ =gSwankyConsolationIcons
 	b _0809B19E
 _0809B12C:
-	.word 0x087301E4
+	.word gSwankyConsolationIcons
 _0809B130:
 	cmp r1, #7
 	bhi _0809B19C
@@ -23259,7 +23259,7 @@ _0809B194:
 _0809B198:
 	.word 0x087301CC
 _0809B19C:
-	ldr r1, _0809B1AC @ =0x08730124
+	ldr r1, _0809B1AC @ =gSwankyPrizeIcons
 _0809B19E:
 	adds r0, r3, #0
 	adds r0, #0x38
@@ -23268,7 +23268,7 @@ _0809B19E:
 	pop {r0}
 	bx r0
 _0809B1AC:
-	.word 0x08730124
+	.word gSwankyPrizeIcons
 
 	thumb_func_start HutSwanky_SayResult
 HutSwanky_SayResult:

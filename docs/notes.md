@@ -343,20 +343,9 @@ Decoded for `tools/extract_levels.py` (US addresses).
 * **Object list (type 5)**: `Room_LoadObjectList` (`0x08002EF4`) -> `ObjectList_Build` (`0x0808433C`).
   * Layout: s16 count, then entries `{u16 type, s16 x, s16 y, s16 point count, ...}` sized by
     `gObjectTypeSizes[type] +0xC`; then, aligned to 4, each entry's points in entry order.
-  * The 28 types fall into groups by their build callbacks: type 1 terrain, 2 `ObjGroup4` segments,
-    3-14/18/19/23-25 zones, 15 camera lines, 16/17/20-22/26/27 walls.
-  * Terrain and group 4 (`TerrainList_Build` `0x080840B4`): `+8` flags (direction mask; bits 0x2C00 copied to the
-    segments); 6-byte points `{s8 dx, s8 dy, s16 a, s16 b}`. Camera lines (`CameraLines_Build` `0x080835B8`) use the
-    same point format.
-  * Zones (`ZoneList_Build` `0x08084780`): `+8..+0xE` bounds, `+0x10` id; points `{s8 dx, s8 dy}`. Known zone types:
-    5 hang grip, 6 climb grip, 7 rope, 8 web stop, 0xA/0xB camera, 0xE map hop, 0x12 Funky safe zone, 0x13 splash,
-    0x17 map actor layer, 0x19 map zone.
-  * Walls (`WallList_Build` `0x08083874`): `+8` flags, `+0xA..+0x10` bounds, `+0x12/+0x14/+0x16` depth values;
-    8-byte points `{s8 dx, s8 dy, s8 dz, pad, s16 a, s16 b}`.
-  * Point steps are 2 px. Every list in every version parses exactly to its end.
-  * Unknown: the terrain/camera extras `a`/`b`, the wall depths and most zone types.
-* **Map data (type 7)**: `Room_LoadType7` (`0x080057E0`): s16 count, entries grouped by type and sized
-  by `gMapDataTypeInfo +4`: `{s16 type, x, y, id, links...}` (type 0 has 4 links, types 1/2/4/5 one; type 3 is 4 bytes).
+  * The 28 types and their meanings, the point normals, edge classes, flags and wall heights are in the details below.
+* **Map data (type 7)**: `Room_LoadType7` (`0x080057E0`): s16 count, entries grouped by type and sized by
+  `gMapDataTypeInfo +4`: `{s16 type, x, y, id, links...}`; links index entries of the same type (details below).
 * **Banana layouts**: the jump table of `Bananas_InitForRoom` (case = room - 1) gives each room's layout:
   `{u16 cells, u16 bananas, ptr cell[]}`, cell `{s16 x0, x1, y0, y1, n}` followed by n × `{u8 dx, u8 dy, u16 index << 1 | flag}`;
   a banana sits at (x0 + dx, y0 + dy). 144 layouts in every version (US 5532 bananas).
@@ -365,6 +354,152 @@ Decoded for `tools/extract_levels.py` (US addresses).
 * **World-map nodes**: the switch in `WorldMapNode_Find` selects one of 10 area tables of 0x20-byte records (id -1
   ends): neighbours, room entered with A, auto-walk node and up to 4 unlock ids. Area 9 is the main map, 0-8 the
   map rooms in `+0x0E` order.
+
+#### Object list (type 5), details
+
+* **Data checks, all 4 versions** (`tools/extract_levels.py`): every list parses exactly. Every polygon is
+  **closed**. For all 24998 (US), 25406 (EU/JP) and 25620 (prototype) terrain, camera and wall points, the stored
+  normal equals the computed one.
+* **Point extras `a`/`b`** (terrain, type 2, camera lines and walls) are the edge's **unit normal `(nx, ny)` in 2.14
+  fixed point**: `(dy, -dx) / |(dx, dy)| * 0x4000`, and `(0, 0)` for a zero-length step. It points to the open side,
+  because the polygons are wound clockwise on screen.
+  * The builders copy it to segment `+0x14/+0x18`: `TerrainList_Build` `0x080840B4`, `CameraLines_Build`
+    `0x080835B8`, `WallList_Build` `0x08083874`.
+  * `Terrain_Sweep` (`0x08003278`) and `Grid_SweepPointPushOut` (`0x08004238`) use it for the side test and to push
+    the point out by `depth + 16`.
+* **Edge direction classes** (`Segment_FlagsFromAngle` `0x080031E8`): the class comes from the high byte of
+  `ArcTan2(dx, dy)`, the direction of travel measured clockwise from +x.
+
+  | bit | direction of travel | face |
+  |---|---|---|
+  | `0x01` | -44..45 deg | top |
+  | `0x80` | 45..56 deg, either way | steep top |
+  | `0x20` | 56..91 deg | right side |
+  | `0x10` | 91..124 deg | right overhang |
+  | `0x40` | 124..135 / 226..238 deg | steep underside |
+  | `0x02` | 135..226 deg | underside |
+  | `0x04` | 238..270 deg | left overhang |
+  | `0x08` | 270..305 deg | left side |
+
+  Floor class `0xA9` = normals pointing up or sideways. Ceiling class `0x56` = normals pointing down.
+* **Terrain flags (entry `+8`)**:
+  * Low byte = **edge mask**. `TerrainList_Count`/`_Build` keep only the edges whose class is in the mask
+    (`Terrain_DirMatchesMask` `0x08083FA4`). The full value is kept in the polygon record `+8`.
+  * Masks in the data:
+    * `0xFF`: solid block.
+    * `0xA9`: tops and sides only, passable from below.
+    * `0x56`: undersides only.
+  * The bits `0x2C00` are ORed into each segment's `+0x1C` (`TerrainList_Build`). On contact, `Terrain_Sweep` ORs
+    them into the mover's contact bits (`+0xC`).
+  * **`0x400` = hazard surface.** It is set on the tops of the molten-metal vats in Murky Mill, Fire-Ball Frenzy,
+    Blazing Bazukas (and its BR1) and Krack Shot Kroc (checked on the overlays).
+    * `PlayerKong_ResolveContacts` (`0x08036E80`; mover contact `+0xD8 & 0x400`): smoke effect `0xAA` and a hit
+      star on the Kong.
+    * `DixiePartner_StateThrown` / `KiddyPartner_StateThrown`: the thrown partner is lost
+      (`DixiePartner_StateHitWhileThrown`).
+    * `ReKoil_HandleMessage` also tests it.
+  * **`0x2000` = back plane.** `Terrain_Sweep` maps it to plane bit 2 (front edges: bit 1) and skips the edge when
+    the mover's `+8` byte has that bit. It is set only on floors (`0x20A9`) of Rocket Barrel Ride, Tracker Barrel
+    Trek and Barrel Drop Bounce. Actors pick their plane from it (`Actor_SetPlaneFromTerrain`).
+  * `0x800` is never set on terrain. Values seen: `0x56`, `0xA9`, `0xFF`, `0x4FF`, `0x20A9`.
+* **`Zones2_FindAt` `0x08004128` is a terrain query.** It walks the 0xC-byte terrain polygons at `0x03000E18`
+  (`{segment count, first segment, flags}`) and returns the first one whose edge mask is `0xFF` and that contains
+  the point. Proposed name: `Terrain_FindSolidPolygonAt`.
+* **Type 2 (`ObjGroup4`)**: it is built exactly like terrain (6-byte points with normals, edge mask, `0x2C00` bits)
+  into its own segments and grid `gObjGroup4Grid`, but nothing reads that grid. **No room in any version has a
+  type-2 entry**, so the type is unused.
+* **Camera polygons (type 15)**:
+  * `Camera_ApplyZones` (`0x08000B80`) uses them only when the player is in no camera zone (`gCamera +0x40 == 0`)
+    and `0x03000884` (polygon count) != 0.
+  * It then moves the four screen corners with `Camera_SweepPoint`, which pushes them out of the polygons
+    (`gCameraBoundGrid`).
+  * Result: the camera view cannot enter them. The old [tentative] is resolved.
+* **Zones**: the record `+0x18` type is the object type. Bounds are `x0, y0, x1, y1`. The record `+0x1A` is the entry
+  `+0x10` id.
+  * Queries by type: `Zones_FindAt`/`FindNext`/`FindAtOrBelow`/`HasTypeAt`/`GetGridPhase`, scanned in all 4
+    versions with the same constants (EU/JP add `Camera_ClampPartnerToScreen`, type 0xA).
+  * One more reader: a mover with flag `0x20000` (`+0x10`) gets every zone at its position each move
+    (`Mover_Move` -> `Zones_CollectAt`: count `+0x22`, ids `+0x24`, types `+0x30`). `0x0806455C` reads that list.
+
+  | type | US entries | meaning (code) |
+  |---|---|---|
+  | 3 | 20 | **toboggan slide**: the sled (class 55) rides the zone's top edge (`Toboggan_Init`, `_StateIdleInZone`, `_StateRideZone`, `_StateAirborne`; `UnusedToboggan_*`). Only in rooms with sled placements: Demolition Drain-Pipe and its two bonus rooms, Surf's Up and its BR2 |
+  | 4 | 105 | **pit**: `0x0806455C` (now `Mover_TouchesSolidType4`, proposed `Mover_IsInPitZone`) -> `Dixie/Kiddy_StateFallInPit`; also thrown partners and runaway animals (`Ellie_StateRunAway`, `Squitter_StateRunAway`). The data are flat strips under the gaps at the level bottom (Skidda's Row, Lemguin Lunge, Koindozer Klamber, bonus rooms...) |
+  | 5 | 38 | **vertical climbing rope** (the data are 14-px-wide tall strips, e.g. Doorstop Dash). Grabbed from a jump (`PlayerKong_UpdateOnLand`) or from a hanging rope (`Dixie_StateHang`), then `Dixie_StateClimb`, which keeps the Kong on it with `Zones_IsHangGripAt`. The rope x is where `(x - id - 11) mod 24 <= 4` (`Zones_GetGridPhase` `0x08084908`); ids 0, 12, -12. The current names (`Zones_GetHangGrip`...) have hang and climb swapped |
+  | 6 | 0 | rope drop-off [tentative]: a climbing Kong inside one falls (`Zones_IsClimbGripAt` -> `Dixie_StateClimbFall`) |
+  | 7 | 217 | **horizontal hanging rope** (16-px-high strips): `Dixie/Kiddy_StateHang` tests type 7 1 px left and right, and climbing up into one 27 px above the Kong starts the hang. In rooms with flag 0x2000 the y snaps to a 24-px grid (`Kiddy_PhysicsLand`). `Zones_GetType7GridPhase`/`Zones_IsType7GridAt` (unreferenced) are the y-grid twins |
+  | 8 | 0 | Squitter web platform shrinks on touching it (`SquitterWebPlatform_Update`) |
+  | 9 | 0 | unused toboggan: A jumps inside it (`UnusedToboggan_StateRide`) |
+  | 0xA | 1270 | **camera zone**: `Camera_ClampToZone` + `Camera_ClampPlayerToScreen`, controlled by the id bits below |
+  | 0xB | 0 | free-camera zone: `Camera_ApplyZones` returns at once (no zone clamp, no camera polygons) |
+  | 0xC, 0xD, 0x18 | 0 | no reader in any version |
+  | 0xE | 37 | world-map hop (`WorldMap_IsInHopZone`, `WorldMapPartner_IsInHopZone`; roaming and vehicle states). The id 1-16 is mapped to a node by `WorldMap_ZoneIndexToNode` |
+  | 0x12 | 3 | Funky's challenges. **id 0** = start/safe zone (`FunkyKong_IsInSafeZone` in Cobra Track 1; `FunkyMine_IsInStartZone`; a mine brought back by the thief returns home). **id 1** = disposal zone (`FunkyMine_StateTowed`: go to `Polygon_GetCentroid`, then disarmed). Cobra Track 1/2 |
+  | 0x13 | 10 | water pool in Krack Shot Kroc (and its BR2): the crosshair shot splashes (`CrosshairShot_StateFlyIn`) |
+  | 0x17 | 37 | world-map sprite layer = zone id (all 3), used while roaming (`WorldMapKong/Partner_UpdateLayer`, `WorldMap_UpdateActorLayer`) |
+  | 0x19 | 6 | world-map trigger (`WorldMap_CheckZone19`). Entering an id-2 zone returns 2 (map Kong: `+0x12A += 0x10`). Leaving an id-1 zone returns 1 (hovercraft/turbo ski: `+0x10C = 0x100`) [tentative: visible effect]. Main map and Kaos Kore |
+
+  * Camera-zone id bits:
+    * Camera (`Camera_ClampToZone` `0x08000E68`): `1` top, `2` bottom, `4` left, `8` right edge of the zone.
+    * Player (`Camera_ClampPlayerToScreen`): `0x10` y >= camera y + 16, `0x20` y <= camera y + 160, `0x40`
+      x >= camera x + 8, `0x80` x <= camera x + 232.
+    * Ids in the data: 0..15, 19, 29, 31, 43, 66, 68, 70, 131, 136, 138. Bits above `0x80` are never set.
+* **Wall / map-surface records (group 5)**, `WallList_Build`, record 0x38 bytes:
+  * Record fields: `+8` flags, `+0xC` object type, bounds `+0x10..+0x1C`.
+  * Heights in 8.8; z grows upwards (altitude, as used by `MapSurface_Sweep`):
+    * `+0x20` z0 = `-entry +0x12` (the top at the first vertex).
+    * `+0x24` = z0 + 2 * `entry +0x14` (highest point of a sloped top; equal to z0 = flat).
+    * `+0x28` = z0 - 2 * `entry +0x16` (bottom).
+    * Sloped tops get a plane normal in `+0x2C..+0x34` (`FixedSqrt`).
+  * **Point `dz`** (s8, 2-px steps): the height step along the polygon. Edge `+0x20/+0x24` = vertex z.
+    `MapSurface_HeightAt` interpolates it for `MapSurface_FindHeightBelow` (craft shadows).
+  * `MapSurface_Sweep` treats a surface as a prism from bottom to top. Rising through the bottom: contact 8. At or
+    below the top: put on the top, contact 1.
+  * **In every version every height and every dz is 0**, so all surfaces are flat at z 0.
+  * Flags:
+    * low byte = edge mask (always `0xFF`);
+    * `0x1000` = edges block movers in `MapSurface_Sweep`;
+    * `0x200` = disabled (`MapSurface_Enable`/`Disable`);
+    * `0x100` = surface, set by the builder for every type but 0x10;
+    * `0x2C00` copied to edges like terrain.
+  * Wall types:
+    * **0x10** (`0x10FF`, always on): the world-map shores/river banks and the Cobra Track banks.
+    * The others start disabled (`0x12FF`):
+      * 0x14: boat (`MapBoat_EnableWalls`);
+      * 0x15: hovercraft (`MapHovercraft_EnableWalls`);
+      * 0x16: Kong on foot (`WorldMapKong_EnableWalls`; `WorldMapKong_DisableWalls` on boarding);
+      * 0x1A: after the volcano rises (`WorldMap_EnableVolcanoWalls`);
+      * 0x1B: `WorldMap_EnableCoverWalls` (flag 0x70);
+      * 0x11: no data, no code.
+  * **EU/JP only**: `MapSurface_Sweep` skips edges with `0x800` unless the mover's `+0x10` has `0x800`.
+    `FunkyHovercraft_Init` sets mover flags `0x2008FF` (US `0x2000FF`), and four islands in Cobra Track 1 carry
+    `0x18FF`. So in EU/JP those islands block only Funky's hovercraft. US and the prototype have `0x10FF` there
+    and no such test.
+* Per-version entry counts (types 1/3/4/5/7/10/14/15/16/18/19/20/21/22/23/25/26/27):
+  * US: 3148/20/105/38/217/1270/37/39/121/3/10/2/2/3/37/6/1/1.
+  * EU = JP: terrain 3184, camera zones 1272, walls 125. Everything else as US.
+  * Prototype: terrain 3309, type 7 220, camera zones 1261, hop zones 36, type 0x17 36, type 0x19 5, walls 125.
+
+#### Map data (type 7), details
+
+* Links are **indices among the entries of the same type** (`MapData_GetLink` `0x08005B58`: the type's first entry +
+  link * entry size). -1 = none.
+  * The backgrounds overlay in `extract_backgrounds.py` uses the link as an index into the whole list. That is only
+  right for the type that comes first in the file.
+* Readers were found by scanning the type argument of `MapData_FindById`/`GetFirst`/`GetCount`/`FindNearest`,
+  `PathFollower_Init` and `MapNav_Init`.
+
+| type | size | id | links | used by / where |
+|---|---|---|---|---|
+| 0 | 16 | world-map node id (same ids as the `WorldMapNode_Find` tables); 0 = a bend of a path | 4, undirected path graph (not the d-pad directions) | `MapWalker`/`MapNav`, `MapData_SearchPath`, `WorldMap_OpenPath`/`RevealPath`, `WorldMapKong` cannon/hut states (ids 0x23, 0x24, 0xF), vehicle `Spawn`/`ReturnToDock`, `WorldMapKong_StateRideCableCar` (nearest). All 10 map rooms |
+| 1 | 10 | path start (>= 0) or -1 for later points | 1 = next point | `PathFollower` paths: `Kopter_Init`/`StateFollowPath` (placement `+0xA`), `SwoopySpawner_Update`/`Swoopy_SpawnOnPath`, `UnusedPathCritter_Init`. Also `LogoIntro_SetCameraPoint` (camera goals, Diddymask Frontend ids 0-3) and `RoomFxUnused_Frame` (path 0; Surf's Up carries 48 points for this unregistered effect). Buzzer Barrage, Pot Hole Panic, Swoopy Salvo and its BR2; Cliffside Blast has one stray point |
+| 2 | 10 | checkpoint number | 1 = other end of the checkpoint line | race checkpoint lines: `MapLine_IsCrossed`, `MapLine_GetDistance`, `Craft_AiFollowCheckpoints`, `FunkyBoat_CrossedFinishLine`, `FunkyTurboSki_UpdateRace`, `FunkyEnemyBoat239_Init`. Cobra Track 0 and 3. The overlays show bank-to-bank lines across the river |
+| 3 | 4 | none: `{s16 type, s16 x}` | none | plane-swap markers: `Room_IsPlaneSwappedAtX` (odd count left of x), `Actor_ClampToPlaneMarker`. Rocket Barrel Ride, Tracker Barrel Trek, Barrel Drop Bounce (and their bonus rooms), Squirt's Showdown |
+| 4 | 10 | path start / -1 | 1 | `Platform344_Init`/`StartPath` (`MapNav`): the Rocket Rush pad path |
+| 5 | 10 | path start / spot id | 1 | world-map actor paths and spots. `MapCableCar_Init` (Razor Ridge, placement `+8`), `MapKRoolHovercraft_Init` and `MapBananaQueen_Init` (path 0), `BoomerFuse_Init` (path 0, main map), `KremwoodMapLog_StateInPlace` (id 1). EU/JP Cobra Track 1: 4 raider-boat escape points (`FunkyRaiderBoat_StateFlee`, EU/JP only) |
+
+* Version differences: only EU/JP Cobra Track 1 has map data (type 5). In the prototype, Kaos Kore has 27 type-0
+  points instead of 29 and Cobra Track 3 has 83 checkpoint points instead of 89.
 
 ## Backgrounds
 

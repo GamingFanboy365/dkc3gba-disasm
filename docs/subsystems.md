@@ -1371,7 +1371,7 @@ with Player_RecordAction.
   node pointer, whose +0 is the x the Kong is snapped to. Actions are 0x24/0x25. Rope climbing uses 0x50/0x51.
 * Toboggan: 0x0803F748 / Kiddy_StateRideToboggan is the ride state (group 0x43 contact, data +0x1C8 = sled,
   actor +0x104 = 4, sfx 0x88). Dying in a pit while on it uses *_StateFallInPitToboggan.
-* Pit death: Mover_TouchesSolidType4 (mover contact list +0x22 count, entries from +0x30) tests for contact type 4. The land
+* Pit death: Mover_IsInPitZone (mover contact list +0x22 count, entries from +0x30) tests for contact type 4. The land
   physics routine then enters *_StateFallInPit. Ellie_/Squitter_StateRunAway use the same test to stop.
   Kong-Fused Cliffs forces the pit death via Player_StartFallInPit.
 * Flagpole: group 56 stores the flagpole actor in data +0x3BC, and *_StateFlagpole snaps the Kong to it.

@@ -1422,9 +1422,9 @@ Camera_ApplyZones:
 	bne _08000B9E
 	b _08000DC4
 _08000B9E:
-	ldr r6, _08000BFC @ =0x03000880
+	ldr r6, _08000BFC @ =gZones
 	ldr r0, [r6]
-	ldr r7, _08000C00 @ =0x03000878
+	ldr r7, _08000C00 @ =gZoneCount
 	ldr r1, [r7]
 	ldr r2, _08000C04 @ =gPlayerActor
 	mov r8, r2
@@ -1467,9 +1467,9 @@ _08000BD6:
 _08000BF8:
 	.word gCamera
 _08000BFC:
-	.word 0x03000880
+	.word gZones
 _08000C00:
-	.word 0x03000878
+	.word gZoneCount
 _08000C04:
 	.word gPlayerActor
 _08000C08:
@@ -1483,7 +1483,7 @@ _08000C08:
 	movs r2, #0xa
 	bl Zones_FindAt
 	str r0, [r4, #0x40]
-	ldr r0, _08000D1C @ =0x03000884
+	ldr r0, _08000D1C @ =gCameraLineCount
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _08000C28
@@ -1615,7 +1615,7 @@ _08000D14:
 	b _08000D56
 	.incbin "baserom_us.gba", 0xD1A, 0x2
 _08000D1C:
-	.word 0x03000884
+	.word gCameraLineCount
 _08000D20:
 	.word 0x030006DD
 _08000D24:
@@ -8114,16 +8114,16 @@ _08004116:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Zones2_FindAt
-Zones2_FindAt:
+	thumb_func_start Terrain_FindSolidPolygonAt
+Terrain_FindSolidPolygonAt:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	mov r8, r0
 	adds r7, r1, #0
-	ldr r0, _08004158 @ =0x03000E04
+	ldr r0, _08004158 @ =gTerrainPolygonCount
 	ldr r6, [r0]
-	ldr r0, _0800415C @ =0x03000E18
+	ldr r0, _0800415C @ =gTerrainPolygons
 	ldr r4, [r0]
 	movs r5, #0
 	cmp r5, r6
@@ -8141,9 +8141,9 @@ _08004140:
 	adds r0, r4, #0
 	b _0800416A
 _08004158:
-	.word 0x03000E04
+	.word gTerrainPolygonCount
 _0800415C:
-	.word 0x03000E18
+	.word gTerrainPolygons
 _08004160:
 	adds r4, #0xc
 	adds r5, #1
@@ -11248,7 +11248,7 @@ Vec2_QuadBezier:
 
 	thumb_func_start MapData_GetCount
 MapData_GetCount:
-	ldr r1, _08005780 @ =0x03000E28
+	ldr r1, _08005780 @ =gMapData
 	ldr r1, [r1]
 	lsls r0, r0, #2
 	adds r1, #0x34
@@ -11257,7 +11257,7 @@ MapData_GetCount:
 	bx lr
 	.incbin "baserom_us.gba", 0x577E, 0x2
 _08005780:
-	.word 0x03000E28
+	.word gMapData
 
 	thumb_func_start MapData_IsValidEntry
 MapData_IsValidEntry:
@@ -11276,7 +11276,7 @@ MapData_IsValidEntry:
 	ands r1, r0
 	cmp r1, #0
 	bne _080057BE
-	ldr r0, _080057C8 @ =0x03000E28
+	ldr r0, _080057C8 @ =gMapData
 	ldr r1, [r0]
 	lsls r2, r2, #2
 	adds r0, r1, #4
@@ -11297,7 +11297,7 @@ _080057BE:
 _080057C4:
 	.word gMapDataTypeInfo
 _080057C8:
-	.word 0x03000E28
+	.word gMapData
 _080057CC:
 	movs r0, #1
 _080057CE:
@@ -11307,18 +11307,18 @@ _080057CE:
 
 	thumb_func_start MapData_Reset
 MapData_Reset:
-	ldr r1, _080057DC @ =0x03000E28
+	ldr r1, _080057DC @ =gMapData
 	movs r0, #0
 	str r0, [r1]
 	bx lr
 _080057DC:
-	.word 0x03000E28
+	.word gMapData
 
 	thumb_func_start Room_LoadType7
 Room_LoadType7:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
-	ldr r5, _080058C8 @ =0x03000E28
+	ldr r5, _080058C8 @ =gMapData
 	movs r0, #0x64
 	movs r1, #8
 	bl AllocA
@@ -11381,7 +11381,7 @@ _08005850:
 	cmp r4, #0
 	bne _0800580E
 _0800585E:
-	ldr r0, _080058C8 @ =0x03000E28
+	ldr r0, _080058C8 @ =gMapData
 	ldr r0, [r0]
 	str r2, [r0]
 	movs r4, #0
@@ -11404,7 +11404,7 @@ _08005876:
 	adds r0, r4, #0
 	movs r1, #8
 	bl AllocA
-	ldr r2, _080058C8 @ =0x03000E28
+	ldr r2, _080058C8 @ =gMapData
 	ldr r1, [r2]
 	str r0, [r1, #0x4c]
 	movs r3, #1
@@ -11438,14 +11438,14 @@ _080058B0:
 	bx r0
 	.incbin "baserom_us.gba", 0x58C6, 0x2
 _080058C8:
-	.word 0x03000E28
+	.word gMapData
 _080058CC:
 	.word gMapDataTypeInfo
 
 	thumb_func_start MapData_Free
 MapData_Free:
 	push {r4, lr}
-	ldr r4, _080058EC @ =0x03000E28
+	ldr r4, _080058EC @ =gMapData
 	ldr r0, [r4]
 	ldr r0, [r0]
 	bl Free
@@ -11456,7 +11456,7 @@ MapData_Free:
 	pop {r0}
 	bx r0
 _080058EC:
-	.word 0x03000E28
+	.word gMapData
 
 	thumb_func_start MapData_IsVisited
 MapData_IsVisited:
@@ -11471,7 +11471,7 @@ _08005900:
 	asrs r3, r3, #3
 	movs r2, #7
 	ands r2, r0
-	ldr r0, _08005928 @ =0x03000E28
+	ldr r0, _08005928 @ =gMapData
 	ldr r1, [r0]
 	movs r5, #0
 	ldrsh r0, [r4, r5]
@@ -11489,7 +11489,7 @@ _08005900:
 	bx r1
 	.incbin "baserom_us.gba", 0x5926, 0x2
 _08005928:
-	.word 0x03000E28
+	.word gMapData
 
 	thumb_func_start MapData_GetIndex
 MapData_GetIndex:
@@ -11497,7 +11497,7 @@ MapData_GetIndex:
 	adds r4, r0, #0
 	movs r0, #0
 	ldrsh r1, [r4, r0]
-	ldr r0, _08005978 @ =0x03000E28
+	ldr r0, _08005978 @ =gMapData
 	ldr r2, [r0]
 	lsls r1, r1, #2
 	adds r0, r2, #4
@@ -11535,14 +11535,14 @@ _0800596E:
 	bx r1
 	.incbin "baserom_us.gba", 0x5976, 0x2
 _08005978:
-	.word 0x03000E28
+	.word gMapData
 _0800597C:
 	.word gMapDataTypeInfo
 
 	thumb_func_start MapData_ClearVisited
 MapData_ClearVisited:
 	push {r4, r5, lr}
-	ldr r4, _080059BC @ =0x03000E28
+	ldr r4, _080059BC @ =gMapData
 	ldr r1, [r4]
 	lsls r0, r0, #2
 	adds r1, #0x34
@@ -11575,7 +11575,7 @@ _080059B6:
 	pop {r0}
 	bx r0
 _080059BC:
-	.word 0x03000E28
+	.word gMapData
 
 	thumb_func_start MapData_SetVisited
 MapData_SetVisited:
@@ -11590,7 +11590,7 @@ _080059D0:
 	asrs r4, r4, #3
 	movs r3, #7
 	ands r3, r0
-	ldr r0, _080059F8 @ =0x03000E28
+	ldr r0, _080059F8 @ =gMapData
 	ldr r1, [r0]
 	movs r2, #0
 	ldrsh r0, [r5, r2]
@@ -11608,7 +11608,7 @@ _080059D0:
 	pop {r0}
 	bx r0
 _080059F8:
-	.word 0x03000E28
+	.word gMapData
 
 	thumb_func_start MapData_FindNearest
 MapData_FindNearest:
@@ -11619,7 +11619,7 @@ MapData_FindNearest:
 	adds r7, r2, #0
 	movs r5, #0
 	movs r6, #0
-	ldr r1, _08005A68 @ =0x03000E28
+	ldr r1, _08005A68 @ =gMapData
 	ldr r1, [r1]
 	lsls r0, r0, #2
 	adds r1, #4
@@ -11651,7 +11651,7 @@ _08005A38:
 	adds r0, r0, r1
 	movs r3, #4
 	ldrsh r1, [r0, r3]
-	ldr r0, _08005A68 @ =0x03000E28
+	ldr r0, _08005A68 @ =gMapData
 	ldr r0, [r0]
 	lsls r2, r2, #2
 	adds r0, #0x1c
@@ -11670,7 +11670,7 @@ _08005A5A:
 	bx r1
 	.incbin "baserom_us.gba", 0x5A66, 0x2
 _08005A68:
-	.word 0x03000E28
+	.word gMapData
 _08005A6C:
 	.word gMapDataTypeInfo
 
@@ -11678,7 +11678,7 @@ _08005A6C:
 MapData_FindById:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
-	ldr r1, _08005AC0 @ =0x03000E28
+	ldr r1, _08005AC0 @ =gMapData
 	ldr r2, [r1]
 	lsls r0, r0, #2
 	adds r1, r2, #4
@@ -11720,7 +11720,7 @@ _08005AB8:
 	pop {r1}
 	bx r1
 _08005AC0:
-	.word 0x03000E28
+	.word gMapData
 _08005AC4:
 	.word gMapDataTypeInfo
 
@@ -11735,7 +11735,7 @@ MapData_FindNextSameId:
 	adds r0, r0, r6
 	movs r3, #4
 	ldrsh r2, [r0, r3]
-	ldr r0, _08005B34 @ =0x03000E28
+	ldr r0, _08005B34 @ =gMapData
 	ldr r0, [r0]
 	lsls r1, r1, #2
 	adds r5, r0, #0
@@ -11785,7 +11785,7 @@ _08005B28:
 _08005B30:
 	.word gMapDataTypeInfo
 _08005B34:
-	.word 0x03000E28
+	.word gMapData
 
 	thumb_func_start MapData_GetOtherLink
 MapData_GetOtherLink:
@@ -11826,7 +11826,7 @@ MapData_GetLink:
 	adds r0, r0, r2
 	movs r3, #4
 	ldrsh r2, [r0, r3]
-	ldr r0, _08005B9C @ =0x03000E28
+	ldr r0, _08005B9C @ =gMapData
 	ldr r0, [r0]
 	lsls r1, r1, #2
 	adds r0, #4
@@ -11842,7 +11842,7 @@ MapData_GetLink:
 _08005B98:
 	.word gMapDataTypeInfo
 _08005B9C:
-	.word 0x03000E28
+	.word gMapData
 _08005BA0:
 	movs r0, #0
 _08005BA2:
@@ -12586,7 +12586,7 @@ _080060FC:
 
 	thumb_func_start MapData_GetFirst
 MapData_GetFirst:
-	ldr r1, _08006110 @ =0x03000E28
+	ldr r1, _08006110 @ =gMapData
 	ldr r1, [r1]
 	lsls r0, r0, #2
 	adds r1, #4
@@ -12595,7 +12595,7 @@ MapData_GetFirst:
 	bx lr
 	.incbin "baserom_us.gba", 0x610E, 0x2
 _08006110:
-	.word 0x03000E28
+	.word gMapData
 
 	thumb_func_start MapData_GetNext
 MapData_GetNext:
@@ -12609,7 +12609,7 @@ MapData_GetNext:
 	movs r2, #4
 	ldrsh r0, [r0, r2]
 	adds r3, r3, r0
-	ldr r0, _08006140 @ =0x03000E28
+	ldr r0, _08006140 @ =gMapData
 	ldr r0, [r0]
 	lsls r1, r1, #2
 	adds r0, #0x1c
@@ -12622,7 +12622,7 @@ MapData_GetNext:
 _0800613C:
 	.word gMapDataTypeInfo
 _08006140:
-	.word 0x03000E28
+	.word gMapData
 _08006144:
 	movs r0, #0
 _08006146:
@@ -16123,9 +16123,9 @@ _08007994:
 	ands r0, r1
 	cmp r0, #0
 	beq _080079B0
-	ldr r0, _080079C0 @ =0x03000880
+	ldr r0, _080079C0 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _080079C4 @ =0x03000878
+	ldr r1, _080079C4 @ =gZoneCount
 	ldr r1, [r1]
 	adds r2, r5, #0
 	adds r2, #0x14
@@ -16140,9 +16140,9 @@ _080079B0:
 	pop {r0}
 	bx r0
 _080079C0:
-	.word 0x03000880
+	.word gZones
 _080079C4:
-	.word 0x03000878
+	.word gZoneCount
 
 	thumb_func_start Mover_MoveOnMap
 Mover_MoveOnMap:
@@ -16269,9 +16269,9 @@ _08007AAA:
 	ands r0, r1
 	cmp r0, #0
 	beq _08007AC6
-	ldr r0, _08007AE4 @ =0x03000880
+	ldr r0, _08007AE4 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08007AE8 @ =0x03000878
+	ldr r1, _08007AE8 @ =gZoneCount
 	ldr r1, [r1]
 	adds r2, r5, #0
 	adds r2, #0x14
@@ -16293,9 +16293,9 @@ _08007AC6:
 	bx r0
 	.incbin "baserom_us.gba", 0x7AE2, 0x2
 _08007AE4:
-	.word 0x03000880
+	.word gZones
 _08007AE8:
-	.word 0x03000878
+	.word gZoneCount
 
 	thumb_func_start Actor_InitHitbox
 Actor_InitHitbox:

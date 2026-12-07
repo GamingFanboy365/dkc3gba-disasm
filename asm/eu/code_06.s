@@ -10629,8 +10629,8 @@ Level_ExitToGameMode3:
 _08064D3C:
 	.word gLevelState
 
-	thumb_func_start Mover_TouchesSolidType4
-Mover_TouchesSolidType4:
+	thumb_func_start Mover_IsInPitZone
+Mover_IsInPitZone:
 	push {lr}
 	adds r1, r0, #0
 	adds r1, #0x22
@@ -25047,9 +25047,9 @@ _0806BC48:
 	ldr r0, [r5]
 	cmp r0, r3
 	bne _0806BCDC
-	ldr r0, _0806BCD0 @ =0x03000880
+	ldr r0, _0806BCD0 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _0806BCD4 @ =0x03000878
+	ldr r1, _0806BCD4 @ =gZoneCount
 	ldr r1, [r1]
 	str r2, [sp]
 	movs r2, #0x13
@@ -25083,9 +25083,9 @@ _0806BC48:
 	bl Actor_Destroy
 	b _0806BCDC
 _0806BCD0:
-	.word 0x03000880
+	.word gZones
 _0806BCD4:
-	.word 0x03000878
+	.word gZoneCount
 _0806BCD8:
 	ldr r0, _0806BCE4 @ =0x0806BCE9
 	str r0, [r4, #0x5c]

@@ -921,10 +921,14 @@ def extract_mapdata(c, out, rooms_dir):
                     continue
                 img = Image.open(src).convert("RGB")
                 dr = ImageDraw.Draw(img)
+                bytype = {}
+                for a in ents:   # links index entries of the same type (MapData_GetLink)
+                    bytype.setdefault(a["type"], []).append(a)
                 for a in ents:
+                    same = bytype[a["type"]]
                     for li in a.get("links", []):
-                        if 0 <= li < len(ents) and "y" in ents[li] and "y" in a:
-                            b = ents[li]
+                        if 0 <= li < len(same) and "y" in same[li] and "y" in a:
+                            b = same[li]
                             dr.line([(a["x"], a["y"]), (b["x"], b["y"])], fill=colors[a["type"] % 6], width=2)
                 for a in ents:
                     if "y" in a:

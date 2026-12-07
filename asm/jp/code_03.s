@@ -9049,9 +9049,9 @@ UnusedToboggan_InitInZone:
 	lsls r2, r2, #1
 	adds r0, r4, r2
 	str r1, [r0]
-	ldr r0, _0803449C @ =0x03000880
+	ldr r0, _0803449C @ =gZones
 	ldr r0, [r0]
-	ldr r1, _080344A0 @ =0x03000878
+	ldr r1, _080344A0 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r4]
 	ldr r2, [r4, #4]
@@ -9066,9 +9066,9 @@ UnusedToboggan_InitInZone:
 	b _080344AE
 	.incbin "baserom_jp.gba", 0x3449A, 0x2
 _0803449C:
-	.word 0x03000880
+	.word gZones
 _080344A0:
-	.word 0x03000878
+	.word gZoneCount
 _080344A4:
 	.word 0xFFFFDC00
 _080344A8:
@@ -9911,9 +9911,9 @@ UnusedToboggan_StateWaitRiderInZone:
 	ands r0, r1
 	cmp r0, #0
 	beq _08034AFC
-	ldr r0, _08034B60 @ =0x03000880
+	ldr r0, _08034B60 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08034B64 @ =0x03000878
+	ldr r1, _08034B64 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r2, [r4]
 	str r2, [sp]
@@ -9992,9 +9992,9 @@ _08034B56:
 	bx r0
 	.incbin "baserom_jp.gba", 0x34B5E, 0x2
 _08034B60:
-	.word 0x03000880
+	.word gZones
 _08034B64:
-	.word 0x03000878
+	.word gZoneCount
 _08034B68:
 	.word 0xFFFFCC00
 _08034B6C:
@@ -10076,9 +10076,9 @@ _08034BF0:
 	ands r0, r1
 	cmp r0, #0
 	beq _08034C4C
-	ldr r0, _08034C40 @ =0x03000880
+	ldr r0, _08034C40 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08034C44 @ =0x03000878
+	ldr r1, _08034C44 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r4]
 	ldr r2, [r4, #4]
@@ -10102,9 +10102,9 @@ _08034C38:
 _08034C3C:
 	.word gKeysNew
 _08034C40:
-	.word 0x03000880
+	.word gZones
 _08034C44:
-	.word 0x03000878
+	.word gZoneCount
 _08034C48:
 	ldr r0, _08034C54 @ =0x08034F61
 	str r0, [r4, #0x5c]
@@ -10150,9 +10150,9 @@ _08034C86:
 	bl Motion_Apply
 	adds r0, r4, #0
 	bl UnusedToboggan_SetMoved
-	ldr r0, _08034CD0 @ =0x03000880
+	ldr r0, _08034CD0 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08034CD4 @ =0x03000878
+	ldr r1, _08034CD4 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r2, [r4]
 	str r2, [sp]
@@ -10177,9 +10177,9 @@ _08034C86:
 	str r0, [r4, #0x5c]
 	b _08034CEA
 _08034CD0:
-	.word 0x03000880
+	.word gZones
 _08034CD4:
-	.word 0x03000878
+	.word gZoneCount
 _08034CD8:
 	.word 0xFFFFCC00
 _08034CDC:
@@ -10349,9 +10349,9 @@ _08034E12:
 	ands r0, r1
 	cmp r0, #0
 	beq _08034E52
-	ldr r0, _08034E6C @ =0x03000880
+	ldr r0, _08034E6C @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08034E70 @ =0x03000878
+	ldr r1, _08034E70 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r5]
 	ldr r2, [r5, #4]
@@ -10381,9 +10381,9 @@ _08034E64:
 _08034E68:
 	.word gKeysNew
 _08034E6C:
-	.word 0x03000880
+	.word gZones
 _08034E70:
-	.word 0x03000878
+	.word gZoneCount
 
 	thumb_func_start UnusedToboggan_StateHop
 UnusedToboggan_StateHop:
@@ -10422,9 +10422,9 @@ _08034EAE:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	ble _08034F38
-	ldr r0, _08034F24 @ =0x03000880
+	ldr r0, _08034F24 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08034F28 @ =0x03000878
+	ldr r1, _08034F28 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r5]
 	ldr r2, [r5, #4]
@@ -10471,9 +10471,9 @@ _08034EDC:
 _08034F20:
 	.word 0xFFFFF800
 _08034F24:
-	.word 0x03000880
+	.word gZones
 _08034F28:
-	.word 0x03000878
+	.word gZoneCount
 _08034F2C:
 	.word 0xFFFFDC00
 _08034F30:
@@ -10574,9 +10574,9 @@ _08034FD8:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	ble _08035074
-	ldr r0, _08035060 @ =0x03000880
+	ldr r0, _08035060 @ =gZones
 	ldr r0, [r0]
-	ldr r1, _08035064 @ =0x03000878
+	ldr r1, _08035064 @ =gZoneCount
 	ldr r1, [r1]
 	ldr r3, [r5]
 	ldr r2, [r5, #4]
@@ -10624,9 +10624,9 @@ _08035058:
 _0803505C:
 	.word gKeysHeld
 _08035060:
-	.word 0x03000880
+	.word gZones
 _08035064:
-	.word 0x03000878
+	.word gZoneCount
 _08035068:
 	.word 0xFFFFDC00
 _0803506C:
@@ -15004,7 +15004,7 @@ _080371B4:
 	bne _080371F6
 	adds r0, r5, #0
 	adds r0, #0xcc
-	bl Mover_TouchesSolidType4
+	bl Mover_IsInPitZone
 	cmp r0, #0
 	beq _080371F6
 	bl Player_IsRidingToboggan
@@ -15066,7 +15066,7 @@ _08037222:
 _08037236:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl Zones_IsClimbGripAt
+	bl Zones_IsRopeDropAt
 	adds r7, r0, #0
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -15105,7 +15105,7 @@ _08037274:
 	bne _080372AA
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl Zones_GetHangGrip
+	bl Zones_GetClimbRope
 	adds r1, r0, #0
 	cmp r1, #0
 	blt _080372AA
