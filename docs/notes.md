@@ -901,6 +901,12 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
   * HARDER: no Star Barrels.
   * TUFFER: no DK or Star Barrels on new games.
   * KREDITS: plays the credits.
+  * Table `gCheatCodes` (US 0x086EF33C, EU 0x0870CF7C, JP 0x086F56F0): 7 entries of 12 bytes, {char name[8], u32 bit},
+    each bit ORed into gGameState+4: KREDITS 0x1, MONKEY 0x4, MUSIC 0x100, AQUA 0x200, HARDER 0x80,
+    TUFFER 0xC0 (HARDER's bit plus 0x40), EXTRAS 0x400. Three act at once: KREDITS starts the credits (room 0xE8,
+    mode 12), MUSIC opens the music player (frontend screen 18), EXTRAS sets gGameState+0xC9 bit 0 (Extras unlocked)
+    and goes to screen 16. The entry screen uses the shared name-entry keyboard (`Keyboard_*`, key layout
+    `gKeyboardKeys`).
 
 ## Prototype (v0.6) differences, reported
 
