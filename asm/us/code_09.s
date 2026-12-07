@@ -32665,7 +32665,7 @@ _0809FB34:
 	ldr r0, [r6]
 	cmp r0, #0x1a
 	bls _0809FB3E
-	bl sub_080A0326
+	bl HutFunky_Update_L0326
 _0809FB3E:
 	lsls r0, r0, #2
 	ldr r1, _0809FB48 @ =0x0809FB4C
@@ -32733,7 +32733,7 @@ _0809FBF2:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809FBFE
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FBFE:
 	movs r0, #0xa
 	bl Placement_FindClass3ById
@@ -32910,7 +32910,7 @@ _0809FD6C:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809FD78
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FD78:
 	ldr r0, [r6, #8]
 	b _080A0324
@@ -32927,14 +32927,14 @@ _0809FD8A:
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809FD98
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FD98:
 	adds r0, r6, #0
 	bl HutFunky_CloseMenu
 	adds r0, r4, #1
 	cmp r0, #8
 	bls _0809FDA6
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FDA6:
 	lsls r0, r0, #2
 	ldr r1, _0809FDB0 @ =0x0809FDB4
@@ -32985,7 +32985,7 @@ _0809FDFE:
 	bl HutFunky_WalkPlayerTo
 	cmp r0, #0
 	bne _0809FE0E
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FE0E:
 	ldr r0, [r6, #0xc]
 	b _080A0324
@@ -33005,18 +33005,18 @@ _0809FE2A:
 	bl GetGameFlag
 	cmp r0, #0
 	bne _0809FE36
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FE36:
 	bl HudItems_IsGiving
 	cmp r0, #0
 	beq _0809FE40
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FE40:
 	movs r0, #3
 	str r0, [r6]
 	movs r0, #6
 	str r0, [r6, #0xc]
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FE4A:
 	adds r5, r6, #0
 	adds r5, #0x84
@@ -33031,13 +33031,13 @@ _0809FE5E:
 	bl HutBuildFx_Update
 	cmp r0, #0
 	bne _0809FE6A
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FE6A:
 	movs r0, #4
 	str r0, [r6]
 	movs r0, #2
 	str r0, [r6, #8]
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FE74:
 	adds r5, r6, #0
 	adds r5, #0x84
@@ -33054,13 +33054,13 @@ _0809FE8E:
 	bl HutBuildFx_Update
 	cmp r0, #0
 	bne _0809FE9A
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FE9A:
 	movs r0, #4
 	str r0, [r6]
 	movs r0, #8
 	str r0, [r6, #8]
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FEA4:
 	cmp r4, #0
 	beq _0809FEB0
@@ -33072,7 +33072,7 @@ _0809FEB0:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _0809FEBC
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FEBC:
 	movs r0, #2
 	b _080A0324
@@ -33082,7 +33082,7 @@ _0809FEC0:
 	bl HutFunky_WalkPlayerTo
 	cmp r0, #0
 	bne _0809FECE
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FECE:
 	ldr r0, [r6, #8]
 	b _080A0324
@@ -33148,7 +33148,7 @@ _0809FF38:
 	bl Camera_SetMode
 	movs r0, #1
 	bl Camera_SetStyle
-	b sub_080A0326
+	b HutFunky_Update_L0326
 	.incbin "baserom_us.gba", 0x9FF4E, 0x2
 _0809FF50:
 	.word gPlayerActor
@@ -33198,7 +33198,7 @@ _0809FF98:
 	bl Player_IsLaunchJumping
 	cmp r0, #0
 	bne _0809FFB6
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _0809FFB6:
 	movs r2, #0x80
 	lsls r2, r2, #9

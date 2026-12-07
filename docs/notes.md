@@ -459,6 +459,9 @@ Side findings from running the prototype:
 * **Data symbols:** symbols whose comment starts with `data` (e.g. `gLevelTable`, `gKeysHeld`) are written to
   `asm/<ver>/data_syms.inc` and used by name in literal pools. RAM symbols differ per version.
   `tools/symbols.py port` carries them over by pairing literal pools of functions matched in both versions.
+* **Local symbols:** a comment starting with `local` names an address inside a function (an epilogue or label that
+  other code reaches with a long `bl` used as a jump). `tools/gen_asm.py` emits it as a plain label, not a function
+  entry, so it does not count as a function in the progress table.
 
 ## Actor (object) system
 

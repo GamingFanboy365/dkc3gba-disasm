@@ -11348,7 +11348,7 @@ _080A5726:
 	bne _080A5738
 	strh r4, [r1]
 _080A5738:
-	ldr r1, _080A5774 @ =0x03002790
+	ldr r1, _080A5774 @ =gSongSection
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r1]
@@ -11379,7 +11379,7 @@ _080A576C:
 _080A5770:
 	.word 0x0300074C
 _080A5774:
-	.word 0x03002790
+	.word gSongSection
 _080A5778:
 	.word gNextGameMode
 _080A577C:
@@ -12685,7 +12685,7 @@ Bananas_InitForRoom:
 	subs r0, #1
 	cmp r0, #0xe8
 	bls _080A61C0
-	bl sub_080A6E74
+	bl Bananas_InitForRoom_LD224
 _080A61C0:
 	lsls r0, r0, #2
 	ldr r1, _080A61CC @ =0x080A61D0
@@ -14193,9 +14193,7 @@ _080A6E6C:
 	.word 0x030010A0
 _080A6E70:
 	.word 0x080D6B60
-
-	thumb_func_start sub_080A6E74
-sub_080A6E74:
+Bananas_InitForRoom_LD224:
 _080A6E74:
 	ldr r1, _080A6E94 @ =0x030010A0
 	movs r0, #0
@@ -15650,7 +15648,7 @@ sub_080A8C96:
 	str r1, [r0]
 	ldr r0, _080A8F8C @ =gCurrentSong
 	str r1, [r0]
-	ldr r0, _080A8F90 @ =0x03002790
+	ldr r0, _080A8F90 @ =gSongSection
 	str r1, [r0]
 	ldr r0, _080A8F94 @ =0x04000082
 	movs r1, #0
@@ -15820,12 +15818,12 @@ _080A8E46:
 	ldr r0, _080A9028 @ =0x03004404
 	movs r1, #0
 	str r1, [r0]
-	ldr r0, _080A902C @ =0x03002790
+	ldr r0, _080A902C @ =gSongSection
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _080A8E8A
 	bl Snd_SeekToSection
-	ldr r0, _080A9030 @ =0x03002790
+	ldr r0, _080A9030 @ =gSongSection
 	movs r1, #0
 	mvns r1, r1
 	str r1, [r0]
@@ -15907,7 +15905,7 @@ _080A8F88:
 _080A8F8C:
 	.word gCurrentSong
 _080A8F90:
-	.word 0x03002790
+	.word gSongSection
 _080A8F94:
 	.word 0x04000082
 _080A8F98:
@@ -15985,9 +15983,9 @@ _080A9024:
 _080A9028:
 	.word 0x03004404
 _080A902C:
-	.word 0x03002790
+	.word gSongSection
 _080A9030:
-	.word 0x03002790
+	.word gSongSection
 _080A9034:
 	.word 0x030014B8
 _080A9038:
@@ -16781,7 +16779,7 @@ _080A96AC:
 
 	thumb_func_start Snd_SeekToSection
 Snd_SeekToSection:
-	ldr r0, _080A9734 @ =0x03002790
+	ldr r0, _080A9734 @ =gSongSection
 	ldr r1, [r0]
 	ldr r0, _080A9738 @ =0x03001474
 	ldr r2, _080A973C @ =0x03001380
@@ -16833,7 +16831,7 @@ _080A9708:
 	bx lr
 	.incbin "baserom_e3.gba", 0xA9724, 0x10
 _080A9734:
-	.word 0x03002790
+	.word gSongSection
 _080A9738:
 	.word 0x03001474
 _080A973C:
@@ -16846,4 +16844,4 @@ _080A9748:
 	.word 0x080A96FF
 _080A974C:
 	.word sub_080A9474+1
-	.incbin "baserom_e3.gba", 0xA9750, 0x2DC68
+	.incbin "baserom_e3.gba", 0xA9750, 0x10B5A

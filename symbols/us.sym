@@ -1,5 +1,6 @@
 # DKC3 GBA (USA, BDQE) symbols. Format: <address> <name> [; comment]
 # Thumb functions are listed at their even address. ARM code is marked "; arm".
+# A comment starting with "data" makes a data symbol; one starting with "local" a label inside a function.
 03000010 gRandomState                    ; data. 33-bit LFSR state (low word)
 03000014 gRandomStateHi                  ; data. LFSR bit 32
 03000240 gFrameCount                     ; data
@@ -5447,3 +5448,40 @@
 086F3904 gCrankyPrizeIcons               ; data. 6 x {u32 icon, u8 minimum score} (5, 10, 15, 20, 25, 30) for HutCranky_InitPrizeIcons
 0806311C Player_IsRidingObject           ; suggested from the Dixie/Kiddy twin analysis [tentative]
 08063BC4 Player_IsClimbingFuse           ; suggested from the Dixie/Kiddy twin analysis [tentative]
+08011130 BgLayer_StreamRows_L1130        ; local. inside BgLayer_StreamRows (reached by a long bl used as a jump, or not a function start)
+080119B0 BgLayer_StreamColumns_L19B0     ; local. inside BgLayer_StreamColumns (reached by a long bl used as a jump, or not a function start)
+08011B28 BgLayer_StreamRowsTiles_L1B28   ; local. inside BgLayer_StreamRowsTiles (reached by a long bl used as a jump, or not a function start)
+08012568 BgLayer_StreamRowsTiles_L2568   ; local. inside BgLayer_StreamRowsTiles (reached by a long bl used as a jump, or not a function start)
+0801257E BgLayer_StreamRowsTiles_L257E   ; local. inside BgLayer_StreamRowsTiles (reached by a long bl used as a jump, or not a function start)
+08012FE6 BgLayer_StreamRowsTiles_L2FE6   ; local. inside BgLayer_StreamRowsTiles (reached by a long bl used as a jump, or not a function start)
+08013168 BgLayer_StreamColumnsTiles_L3168 ; local. inside BgLayer_StreamColumnsTiles (reached by a long bl used as a jump, or not a function start)
+08013A0E BgLayer_StreamColumnsTiles_L3A0E ; local. inside BgLayer_StreamColumnsTiles (reached by a long bl used as a jump, or not a function start)
+08013A2E BgLayer_StreamColumnsTiles_L3A2E ; local. inside BgLayer_StreamColumnsTiles (reached by a long bl used as a jump, or not a function start)
+080142F0 BgLayer_StreamColumnsTiles_L42F0 ; local. inside BgLayer_StreamColumnsTiles (reached by a long bl used as a jump, or not a function start)
+080156DC AdaptiveHuffman_InitTree_Arm_L56DC ; local. inside AdaptiveHuffman_InitTree_Arm (reached by a long bl used as a jump, or not a function start)
+080158BC AdaptiveHuffman_Rescale_Arm_L58BC ; local. inside AdaptiveHuffman_Rescale_Arm (reached by a long bl used as a jump, or not a function start)
+08015AAC RandomBelow_impl_L5AAC          ; local. inside RandomBelow_impl (reached by a long bl used as a jump, or not a function start)
+08015ABC RandomBelow_impl_L5ABC          ; local. inside RandomBelow_impl (reached by a long bl used as a jump, or not a function start)
+08015C04 Particles_BuildOam_Thumb_L5C04  ; local. inside Particles_BuildOam_Thumb (reached by a long bl used as a jump, or not a function start)
+08015CB4 Particles_BuildOam_L5CB4        ; local. inside Particles_BuildOam (reached by a long bl used as a jump, or not a function start)
+08037CD2 PlayerKong_ResolveContacts_L7CD2 ; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
+08037D9C PlayerKong_ResolveContacts_L7D9C ; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
+08037E24 PlayerKong_ResolveContacts_L7E24 ; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
+080382D4 PlayerKong_ScanSensorHits_L82D4 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A592 PlayerKong_ScanSensorHits_LA592 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A5A0 PlayerKong_ScanSensorHits_LA5A0 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A744 PlayerKong_ScanSensorHits_LA744 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A748 PlayerKong_ScanSensorHits_LA748 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A7A4 PlayerKong_ScanSensorHits_LA7A4 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A7AE PlayerKong_ScanSensorHits_LA7AE ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+08056BC6 Partner_Follow_L6BC6            ; local. inside Partner_Follow (reached by a long bl used as a jump, or not a function start)
+08057884 Partner_Follow_L7884            ; local. inside Partner_Follow (reached by a long bl used as a jump, or not a function start)
+08057CE6 Partner_Follow_L7CE6            ; local. inside Partner_Follow (reached by a long bl used as a jump, or not a function start)
+08058698 Partner_ReplaySnapshot_L8698    ; local. inside Partner_ReplaySnapshot (reached by a long bl used as a jump, or not a function start)
+0807BD44 SaveSlotSelect_Update_LBD44     ; local. inside SaveSlotSelect_Update (reached by a long bl used as a jump, or not a function start)
+0808587A RoomFx_Init_L587A               ; local. inside RoomFx_Init (reached by a long bl used as a jump, or not a function start)
+080A0326 HutFunky_Update_L0326           ; local. inside HutFunky_Update (reached by a long bl used as a jump, or not a function start)
+080AD224 Bananas_InitForRoom_LD224       ; local. inside Bananas_InitForRoom (reached by a long bl used as a jump, or not a function start)
+080C01FA Snd_SeekToSection_L01FA         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
+080C03D0 Snd_SeekToSection_L03D0         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
+080DF510 Lfsr33Step_FromThumb_LF510      ; local. inside Lfsr33Step_FromThumb (reached by a long bl used as a jump, or not a function start)

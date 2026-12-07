@@ -14771,7 +14771,7 @@ _08056EBC:
 	str r2, [sp]
 	cmp r0, #0
 	bne _08056EDA
-	b sub_0805727A
+	b Partner_Follow_L6BC6
 _08056EDA:
 	ldr r0, _08056F40 @ =gPlayerHistoryRead
 	ldr r0, [r0]
@@ -15027,7 +15027,7 @@ _080571D4:
 	adds r3, r5, #0
 	adds r3, #0x74
 	str r3, [sp]
-	b sub_0805727A
+	b Partner_Follow_L6BC6
 	.incbin "baserom_eu.gba", 0x571E2, 0x2
 _080571E4:
 	.word 0x000003F7
@@ -15045,7 +15045,7 @@ _080571F2:
 	adds r0, r5, #0
 	adds r0, #0x74
 	str r0, [sp]
-	b sub_0805727A
+	b Partner_Follow_L6BC6
 _08057200:
 	.word sub_0805EA58+1
 _08057204:
@@ -15065,7 +15065,7 @@ _08057214:
 	adds r2, r5, #0
 	adds r2, #0x74
 	str r2, [sp]
-	b sub_0805727A
+	b Partner_Follow_L6BC6
 	.incbin "baserom_eu.gba", 0x57222, 0x2
 _08057224:
 	.word 0x000003F7
@@ -15083,7 +15083,7 @@ _08057232:
 	adds r4, r5, #0
 	adds r4, #0x74
 	str r4, [sp]
-	b sub_0805727A
+	b Partner_Follow_L6BC6
 _08057240:
 	.word KiddyPartner_StateHangHandle+1
 _08057244:
@@ -15116,9 +15116,7 @@ _0805726E:
 	adds r1, r5, #0
 	adds r1, #0x74
 	str r1, [sp]
-
-	thumb_func_start sub_0805727A
-sub_0805727A:
+Partner_Follow_L6BC6:
 _0805727A:
 	ldr r0, _080572A4 @ =gPlayerHistoryRead
 	ldr r0, [r0]
@@ -15696,7 +15694,7 @@ _080576C0:
 	mov sl, r1
 	cmp r0, #0x5a
 	bls _080576D0
-	bl sub_08057F4C
+	bl Partner_Follow_L7884
 _080576D0:
 	lsls r0, r0, #2
 	ldr r1, _080576E8 @ =0x080576EC
@@ -15808,22 +15806,22 @@ _08057858:
 	ldr r6, _0805789C @ =0x08059929
 	cmp r1, r6
 	bne _08057862
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057862:
 	ldr r0, _080578A0 @ =0x080599BD
 	cmp r1, r0
 	bne _0805786A
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _0805786A:
 	ldr r4, _080578A4 @ =0x0805DA55
 	cmp r1, r4
 	bne _08057872
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057872:
 	ldr r0, _080578A8 @ =0x0805D999
 	cmp r1, r0
 	bne _0805787A
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _0805787A:
 	ldr r0, _080578AC @ =0x0805E8A5
 	cmp r1, r0
@@ -15841,7 +15839,7 @@ _0805788E:
 	cmp r0, #0
 	beq _080578B4
 	str r6, [r5, #0x5c]
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _0805789C:
 	.word DixiePartner_StateFrozen+1
 _080578A0:
@@ -15856,7 +15854,7 @@ _080578B0:
 	.word 0x000003F7
 _080578B4:
 	str r4, [r5, #0x5c]
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _080578B8:
 	ldr r0, _080578C8 @ =gGameState
 	ldr r0, [r0, #0x14]
@@ -16002,7 +16000,7 @@ _080579BE:
 	str r0, [r5, #0x5c]
 	ldr r0, _080579CC @ =gPlayerHistoryRead
 	ldr r1, [r0]
-	bl sub_080583AE
+	bl Partner_Follow_L7CE6
 _080579C8:
 	.word KiddyPartner_StateBarrelIdle+1
 _080579CC:
@@ -16026,7 +16024,7 @@ _080579EA:
 	str r0, [r5, #0x5c]
 	ldr r0, _080579F8 @ =gPlayerHistoryRead
 	ldr r1, [r0]
-	bl sub_080583AE
+	bl Partner_Follow_L7CE6
 _080579F4:
 	.word KiddyPartner_StateIdle+1
 _080579F8:
@@ -16037,7 +16035,7 @@ _080579FC:
 	bl Partner_ReplaySnapshot
 	ldr r0, _08057A0C @ =gPlayerHistoryRead
 	ldr r1, [r0]
-	bl sub_080583AE
+	bl Partner_Follow_L7CE6
 _08057A0C:
 	.word gPlayerHistoryRead
 _08057A10:
@@ -16081,7 +16079,7 @@ _08057A52:
 	ldr r0, [r1]
 	cmp r2, r0
 	beq _08057A62
-	bl sub_0805727A
+	bl Partner_Follow_L6BC6
 _08057A62:
 	bl PlayerHistory_ReadPrev
 	ldr r0, _08057A78 @ =gPlayerHistoryRead
@@ -16108,7 +16106,7 @@ _08057A7C:
 	mov r1, r8
 	bl Partner_ReplaySnapshot
 	ldr r1, [r6]
-	bl sub_080583AE
+	bl Partner_Follow_L7CE6
 _08057A9C:
 	.word gPlayerHistoryRead
 _08057AA0:
@@ -16178,7 +16176,7 @@ _08057B0A:
 	str r1, [r2, #0x2c]
 	str r1, [r2, #0x30]
 	str r1, [r2, #0x34]
-	b sub_08057F4C
+	b Partner_Follow_L7884
 	.incbin "baserom_eu.gba", 0x57B1E, 0x2
 _08057B20:
 	.word KiddyPartner_StateSwim+1
@@ -16222,7 +16220,7 @@ _08057B6A:
 	bl Partner_ReplaySnapshot
 	ldr r0, _08057B7C @ =gPlayerHistoryRead
 	ldr r1, [r0]
-	bl sub_080583AE
+	bl Partner_Follow_L7CE6
 	movs r0, r0
 _08057B7C:
 	.word gPlayerHistoryRead
@@ -16269,7 +16267,7 @@ _08057BC8:
 	adds r0, r5, #0
 	mov r1, r8
 	bl Partner_BlockUnsafeWalk
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057BD2:
 	adds r0, r5, #0
 	bl PlayerHistory_ApplyDelta
@@ -16278,7 +16276,7 @@ _08057BD2:
 	bl Partner_ReplaySnapshot
 	ldr r0, _08057BE8 @ =gPlayerHistoryRead
 	ldr r1, [r0]
-	bl sub_080583AE
+	bl Partner_Follow_L7CE6
 _08057BE8:
 	.word gPlayerHistoryRead
 _08057BEC:
@@ -16368,7 +16366,7 @@ _08057C82:
 _08057C92:
 	orrs r0, r1
 	strh r0, [r6]
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057C98:
 	.word gPlayerHistoryWrite
 _08057C9C:
@@ -16381,22 +16379,22 @@ _08057CA4:
 	bl Partner_IsRidingEllie
 	cmp r0, #0
 	beq _08057CB4
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057CB4:
 	bl Partner_IsRidingEnguarde
 	cmp r0, #0
 	beq _08057CBE
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057CBE:
 	bl Partner_IsRidingSquitter
 	cmp r0, #0
 	beq _08057CC8
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057CC8:
 	bl Partner_IsRidingSquawks
 	cmp r0, #0
 	beq _08057CD2
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057CD2:
 	ldr r0, _08057D00 @ =gPlayerHistoryRead
 	ldr r2, [r0]
@@ -16419,7 +16417,7 @@ _08057CEE:
 	movs r0, #1
 	str r0, [r2]
 	bl PlayerHistory_ReadNext
-	b sub_08057F4C
+	b Partner_Follow_L7884
 	.incbin "baserom_eu.gba", 0x57CFE, 0x2
 _08057D00:
 	.word gPlayerHistoryRead
@@ -16466,7 +16464,7 @@ _08057D46:
 	adds r0, r5, #0
 	adds r0, #0xd8
 	strh r1, [r0]
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057D5C:
 	.word gPlayerHistoryRead
 _08057D60:
@@ -16515,42 +16513,42 @@ _08057DAC:
 	bl Partner_IsHiddenInBlast
 	cmp r0, #0
 	beq _08057DBC
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057DBC:
 	bl Partner_IsHiddenInBarrel33
 	cmp r0, #0
 	beq _08057DC6
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057DC6:
 	bl Partner_IsHiddenInBarrel93
 	cmp r0, #0
 	beq _08057DD0
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057DD0:
 	bl Partner_IsHiddenInWarpBarrel
 	cmp r0, #0
 	beq _08057DDA
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057DDA:
 	bl Partner_IsHiddenInBarrel35
 	cmp r0, #0
 	beq _08057DE4
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057DE4:
 	bl Partner_IsHiddenInBarrel21
 	cmp r0, #0
 	beq _08057DEE
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057DEE:
 	bl Partner_IsHiddenToAnimal
 	cmp r0, #0
 	beq _08057DF8
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057DF8:
 	bl Partner_IsHiddenInObject
 	cmp r0, #0
 	beq _08057E02
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057E02:
 	bl Partner_HasAnimal
 	cmp r0, #0
@@ -16604,12 +16602,12 @@ _08057E60:
 	bl Partner_IsAtFlagpole
 	adds r4, r0, #0
 	cmp r4, #0
-	bne sub_08057F4C
+	bne Partner_Follow_L7884
 	adds r0, r5, #0
 	mov r1, r8
 	bl Partner_ReplaySnapshot
 	str r4, [r5, #0x68]
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057E76:
 	bl PlayerHistory_CountPending
 	adds r1, r0, #0
@@ -16685,7 +16683,7 @@ _08057EF8:
 	mov r1, r8
 	adds r1, #0x52
 	strh r0, [r1]
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057F00:
 	.word KiddyPartner_StateStill+1
 _08057F04:
@@ -16699,7 +16697,7 @@ _08057F12:
 	adds r0, r5, #0
 	mov r1, r8
 	bl Partner_ReplaySnapshot
-	b sub_08057F4C
+	b Partner_Follow_L7884
 _08057F1C:
 	ldr r0, _08057F38 @ =0x000003F7
 	add r0, r8
@@ -16710,11 +16708,11 @@ _08057F1C:
 	ldr r1, _08057F3C @ =0x0805B685
 _08057F2A:
 	cmp r0, r1
-	beq sub_08057F4C
+	beq Partner_Follow_L7884
 	str r1, [r5, #0x5c]
 	movs r0, #0
 	str r0, [r5, #0x68]
-	b sub_08057F4C
+	b Partner_Follow_L7884
 	.incbin "baserom_eu.gba", 0x57F36, 0x2
 _08057F38:
 	.word 0x000003F7
@@ -16725,12 +16723,10 @@ _08057F40:
 	ldr r1, _08057F8C @ =0x0805F701
 _08057F44:
 	cmp r0, r1
-	beq sub_08057F4C
+	beq Partner_Follow_L7884
 	str r1, [r5, #0x5c]
 	str r2, [r5, #0x68]
-
-	thumb_func_start sub_08057F4C
-sub_08057F4C:
+Partner_Follow_L7884:
 _08057F4C:
 	bl Partner_IsHidden
 	cmp r0, #0
@@ -17054,7 +17050,7 @@ _08058258:
 	strh r4, [r6]
 	mov r0, sl
 	ldr r1, [r0]
-	b sub_080583AE
+	b Partner_Follow_L7CE6
 _0805827C:
 	bl PlayerHistory_CountPending
 	cmp r0, #0x18
@@ -17225,11 +17221,9 @@ _080583A2:
 	ldr r1, [r0]
 	ldr r0, [r1]
 	cmp r0, #3
-	beq sub_080583AE
+	beq Partner_Follow_L7CE6
 	b _080584D2
-
-	thumb_func_start sub_080583AE
-sub_080583AE:
+Partner_Follow_L7CE6:
 _080583AE:
 	ldr r0, _080583CC @ =gFrameCount
 	ldr r0, [r0]
@@ -17237,7 +17231,7 @@ _080583AE:
 	movs r0, #1
 	str r0, [r1]
 	bl PlayerHistory_ReadNext
-	bl sub_0805727A
+	bl Partner_Follow_L6BC6
 _080583C0:
 	.word DixiePartner_StateCatchUp+1
 _080583C4:
@@ -17397,7 +17391,7 @@ _080584D2:
 	adds r0, r5, #0
 	bl Mover_Init
 	strh r4, [r6]
-	bl sub_0805727A
+	bl Partner_Follow_L6BC6
 _080584F4:
 	.word DixiePartner_StateCatchUp+1
 _080584F8:
@@ -17516,7 +17510,7 @@ Partner_ReplaySnapshot:
 	cmp r0, #0x58
 	bls _080585EA
 _080585E6:
-	bl sub_08058D60
+	bl Partner_ReplaySnapshot_L8698
 _080585EA:
 	lsls r0, r0, #2
 	ldr r1, _080585F8 @ =0x080585FC
@@ -18478,9 +18472,7 @@ _08058D5C:
 	ldr r0, _08058D68 @ =0x0805DA55
 _08058D5E:
 	str r0, [r6, #0x5c]
-
-	thumb_func_start sub_08058D60
-sub_08058D60:
+Partner_ReplaySnapshot_L8698:
 _08058D60:
 	pop {r4, r5, r6}
 	pop {r0}

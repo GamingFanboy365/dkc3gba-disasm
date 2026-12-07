@@ -1622,7 +1622,7 @@ _080DF506:
 Lfsr33Step_FromThumb:
 	bx pc
 	.incbin "baserom_us.gba", 0xDF50E, 0x2
-
-	arm_func_start arm_080DF510
-arm_080DF510:
+Lfsr33Step_FromThumb_LF510:
+_080DF510:
+	.arm
 	b Lfsr33Step

@@ -22972,7 +22972,7 @@ _0807C056:
 	ldr r0, [r2]
 	cmp r0, #9
 	bls _0807C060
-	bl sub_0807CDB8
+	bl SaveSlotSelect_Update_LBD44
 _0807C060:
 	lsls r0, r0, #2
 	ldr r1, _0807C06C @ =0x0807C070
@@ -23355,7 +23355,7 @@ _0807C35A:
 	ldrsh r0, [r7, r2]
 	cmp r0, #3
 	bne _0807C366
-	bl sub_0807CDB8
+	bl SaveSlotSelect_Update_LBD44
 _0807C366:
 	ldr r0, [r7, #0xc]
 	bl TextSprite_ResetWave
@@ -23363,7 +23363,7 @@ _0807C366:
 	bl TextSprite_ResetWave
 	ldr r0, [r7, #0x14]
 	bl TextSprite_ResetWave
-	bl sub_0807CDB8
+	bl SaveSlotSelect_Update_LBD44
 _0807C37C:
 	.word gGameState
 _0807C380:
@@ -23512,7 +23512,7 @@ _0807C486:
 	ands r0, r1
 	cmp r0, #0
 	bne _0807C494
-	bl sub_0807CDB8
+	bl SaveSlotSelect_Update_LBD44
 _0807C494:
 	ldr r0, [r7, #0x10]
 	b _0807CC08
@@ -23897,7 +23897,7 @@ _0807C7BC:
 	adds r1, #0xb0
 	movs r0, #8
 	str r0, [r1]
-	b sub_0807CDB8
+	b SaveSlotSelect_Update_LBD44
 	.incbin "baserom_jp.gba", 0x7C7C6, 0x2
 _0807C7C8:
 	.word 0x04000050
@@ -23916,7 +23916,7 @@ _0807C7DC:
 	str r0, [r1]
 	bl SaveManager_FreeSlots
 	bl LoadAllSaves
-	b sub_0807CDB8
+	b SaveSlotSelect_Update_LBD44
 _0807C7EE:
 	ldrh r1, [r1]
 	movs r0, #2
@@ -24439,7 +24439,7 @@ _0807CBFC:
 	ands r0, r1
 	cmp r0, #0
 	bne _0807CC06
-	b sub_0807CDB8
+	b SaveSlotSelect_Update_LBD44
 _0807CC06:
 	ldr r0, [r7, #0xc]
 _0807CC08:
@@ -24462,7 +24462,7 @@ _0807CC08:
 	str r0, [r1]
 	movs r0, #3
 	strh r0, [r7, #0x38]
-	b sub_0807CDB8
+	b SaveSlotSelect_Update_LBD44
 _0807CC34:
 	.word gKeysNew
 _0807CC38:
@@ -24539,7 +24539,7 @@ _0807CCCC:
 	adds r0, r7, #0
 	adds r0, #0xb0
 	str r4, [r0]
-	b sub_0807CDB8
+	b SaveSlotSelect_Update_LBD44
 _0807CCD4:
 	.word 0x04000050
 _0807CCD8:
@@ -24569,7 +24569,7 @@ _0807CCF6:
 _0807CD02:
 	movs r3, #4
 	bl Sprite_SetPosition
-	b sub_0807CDB8
+	b SaveSlotSelect_Update_LBD44
 _0807CD0A:
 	adds r0, r7, #0
 	adds r0, #0xae
@@ -24628,7 +24628,7 @@ _0807CD5C:
 	adds r0, r7, #0
 	adds r0, #0xb0
 	str r1, [r0]
-	b sub_0807CDB8
+	b SaveSlotSelect_Update_LBD44
 _0807CD84:
 	.word 0x04000050
 _0807CD88:
@@ -24655,9 +24655,7 @@ _0807CD98:
 	movs r2, #0x4c
 	movs r3, #4
 	bl Sprite_SetPosition
-
-	thumb_func_start sub_0807CDB8
-sub_0807CDB8:
+SaveSlotSelect_Update_LBD44:
 _0807CDB8:
 	add sp, #8
 	pop {r3, r4, r5}

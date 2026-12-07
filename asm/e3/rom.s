@@ -15,5 +15,6 @@
 	.include "asm/e3/code_08.s"
 	.include "asm/e3/code_09.s"
 	.include "asm/e3/code_0A.s"
+	.include "asm/e3/code_0B.s"
 	.include "asm/e3/code_0D.s"
 	.incbin "baserom_e3.gba", 0xDD7C0

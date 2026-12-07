@@ -1,5 +1,6 @@
 # Prototype 2005-05-06 (A5NE) symbols, ported from us by tools/symbols.py (edit freely).
 # Format: <address> <name> [; comment]
+# A comment starting with "data" makes a data symbol; one starting with "local" a label inside a function.
 03000004 gMusicPrevChannelStatus         ; data. 6 bytes: previous status of each sound channel, kept by MusicPlayer_TrackHasNewNotes
 0300000C gMusicNewNoteCount              ; data. u32: last channel count returned by MusicPlayer_TrackHasNewNotes
 03000010 gRandomState                    ; data. 33-bit LFSR state (low word)
@@ -123,6 +124,7 @@
 03001390 gCurrentSong                    ; data
 030014B4 gSfxVolume                      ; data. sfx-channel volume (Snd_SetSfxVolume)
 03001534 gSongRequest                    ; data
+03002790 gSongSection                    ; data. marker value the tracks seek to when a song starts (-1 = start); bonus rooms cycle 0-2
 03002794 gMusicVolume                    ; data. track-channel volume (Snd_SetMusicVolume)
 030027A0 gSfxHandles                     ; data. per-channel handle
 03002800 gSfxTimers                      ; data. per-channel timer (PlaySfxTimed)
@@ -636,9 +638,19 @@
 08010300 Background_DrawStaticLayers     ; for every map-only layer that is on and static (flag 8), BgLayer_DrawStaticMap
 08010550 Background_Update               ; streams map edges and writes scroll registers
 0801062C BgLayer_StreamRows              
+08011074 BgLayer_StreamRows_L1130        ; local. inside BgLayer_StreamRows (reached by a long bl used as a jump, or not a function start)
 08011084 BgLayer_StreamColumns           
+080118F4 BgLayer_StreamColumns_L19B0     ; local. inside BgLayer_StreamColumns (reached by a long bl used as a jump, or not a function start)
 08011904 BgLayer_StreamRowsTiles         ; variant that also streams char tiles
+08011A6C BgLayer_StreamRowsTiles_L1B28   ; local. inside BgLayer_StreamRowsTiles (reached by a long bl used as a jump, or not a function start)
+080124AC BgLayer_StreamRowsTiles_L2568   ; local. inside BgLayer_StreamRowsTiles (reached by a long bl used as a jump, or not a function start)
+080124C2 BgLayer_StreamRowsTiles_L257E   ; local. inside BgLayer_StreamRowsTiles (reached by a long bl used as a jump, or not a function start)
+08012F2A BgLayer_StreamRowsTiles_L2FE6   ; local. inside BgLayer_StreamRowsTiles (reached by a long bl used as a jump, or not a function start)
 08012F3C BgLayer_StreamColumnsTiles      ; variant that also streams char tiles
+080130AC BgLayer_StreamColumnsTiles_L3168; local. inside BgLayer_StreamColumnsTiles (reached by a long bl used as a jump, or not a function start)
+08013952 BgLayer_StreamColumnsTiles_L3A0E; local. inside BgLayer_StreamColumnsTiles (reached by a long bl used as a jump, or not a function start)
+08013972 BgLayer_StreamColumnsTiles_L3A2E; local. inside BgLayer_StreamColumnsTiles (reached by a long bl used as a jump, or not a function start)
+08014234 BgLayer_StreamColumnsTiles_L42F0; local. inside BgLayer_StreamColumnsTiles (reached by a long bl used as a jump, or not a function start)
 08014244 ResCache_SetEnabled             ; (u8) gResCacheEnabled; called by EnterFrontend
 08014250 ResCache_IsEnabled              ; missed by generator; no callers
 08014268 ResCache_Init                   ; missed by generator; no callers. marks the 12 entries free, disables the cache
@@ -695,24 +707,30 @@
 08015520 AdaptiveHuffman_DecodeBytes     ; arm. copied to RAM before use
 080155A0 AdaptiveHuffman_DecodeHalfwords ; arm. VRAM-safe variant
 08015610 AdaptiveHuffman_InitTree_Arm    ; arm. ARM-to-Thumb call veneer: saves registers, calls AdaptiveHuffman_InitTree(*0x03001160), returns to ARM (0x080156DC is its Thumb half)
+0801561C AdaptiveHuffman_InitTree_Arm_L56DC; local. inside AdaptiveHuffman_InitTree_Arm (reached by a long bl used as a jump, or not a function start)
 08015644 AdaptiveHuffman_DecodeSymbol    ; arm
 0801568C AdaptiveHuffman_AddSymbol       ; arm
 08015700 AdaptiveHuffman_Update          ; arm
 08015770 AdaptiveHuffman_SwapNodes       ; arm
 080157F0 AdaptiveHuffman_Rescale_Arm     ; arm. ARM-to-Thumb call veneer for AdaptiveHuffman_Rescale (0x080158BC is its Thumb half)
+080157FC AdaptiveHuffman_Rescale_Arm_L58BC; local. inside AdaptiveHuffman_Rescale_Arm (reached by a long bl used as a jump, or not a function start)
 08015824 AdaptiveHuffman_SetInput        ; arm. state +0 = source pointer, clears the bit buffer (sl)
 08015840 AdaptiveHuffman_ReadByte        ; arm. 8 raw bits, bit-reversed via nibble table
 080158B0 StaticHuffman_DecodeBytes       ; arm
 08015910 StaticHuffman_DecodeHalfwords   ; arm
 08015998 Vec2_Length_impl                ; (vec*): Thumb entry, ARM x*x + y*y (smull), back to Thumb for FixedSqrt
 080159E0 RandomBelow_impl                ; umull scaling: (Random() * n) >> 32 (ARM tail)
+080159EC RandomBelow_impl_L5AAC          ; local. inside RandomBelow_impl (reached by a long bl used as a jump, or not a function start)
+080159FC RandomBelow_impl_L5ABC          ; local. inside RandomBelow_impl (reached by a long bl used as a jump, or not a function start)
 08015A34 Lfsr33Step                      ; arm. ARM's classic 33-bit LFSR generator
 08015A60 FixedMul16_Thumb                ; Thumb-state entry veneer (bx pc) into FixedMul16
 08015A64 FixedMul16                      ; arm. (a * b) >> 16 via smull
 08015AC0 Dma_Stop                        
 08015AF0 HDma_Start                      
 08017400 Particles_BuildOam_Thumb        ; [tentative] Thumb-to-ARM veneer for routine at 0x08015C04
+08017404 Particles_BuildOam_Thumb_L5C04  ; local. inside Particles_BuildOam_Thumb (reached by a long bl used as a jump, or not a function start)
 0801741C Particles_BuildOam              ; Thumb body entered from the ARM wrapper at 0x08015C10 (Particles_BuildOam_Thumb): emitter particles -> OAM (attr0 +0x38, attr1 +0x3A, priority +0x3C, size +0x40)
+080174B4 Particles_BuildOam_L5CB4        ; local. inside Particles_BuildOam (reached by a long bl used as a jump, or not a function start)
 080174D0 Grid_Create                     ; (x0, y0, x1, y1, xshift, yshift): allocates the grid header + cell heads
 0801752C Grid_FreeNode                   ; (grid, node): pushes the node on the free list +0x20
 08017538 Grid_AllocNode                  ; (grid) -> node popped from the free list +0x20
@@ -1739,10 +1757,19 @@
 08037490 PlayerKong_SyncRiddenAnimal     ; copies the Kong's mover (+0xE0, 0x34 bytes) and position into the ridden animal (data +0x350)
 080374D0 Actor_IsPointInFront            ; (pos, hit record): 1 when the point is on the side the hit actor faces [tentative]
 080374FC PlayerKong_ResolveContacts      ; reacts to PlayerKong_ScanSensorHits results (hurt, barrels, items, animals)
+08038198 PlayerKong_ResolveContacts_L7D9C; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
+0803820E PlayerKong_ResolveContacts_L7E24; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
 08038228 PlayerKong_ScanAnimalHits       ; ridden animal's hit list: carryable barrels (group 26) the animal can pick up -> data +0x6C (Ellie on ground, Squawks) [tentative]
 0803830C PlayerKong_ScanTobogganHits     ; hit list while riding the toboggan: items (Player_CollectItem), hit effects [tentative]
 080384E8 PlayerKong_ScanTobogganBoxHits  ; (actor, hit list, flags, box): same for the three extra toboggan boxes (data +0x280); uses Hitbox_IsBottomAbove [tentative]
 080386B0 PlayerKong_ScanSensorHits       ; (actor, hit list +0xC8, flags out): jump table on collision group; contains labels 0803A748/0803A7A4
+080386C8 PlayerKong_ScanSensorHits_L82D4 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A7F6 PlayerKong_ScanSensorHits_LA592 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A804 PlayerKong_ScanSensorHits_LA5A0 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A9A8 PlayerKong_ScanSensorHits_LA744 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803A9AC PlayerKong_ScanSensorHits_LA748 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803AA08 PlayerKong_ScanSensorHits_LA7A4 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
+0803AA12 PlayerKong_ScanSensorHits_LA7AE ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
 0803AA2C PlayerKong_CanStomp             ; wrapper of sub_0803A7D4 [tentative]
 0803AA38 PlayerKong_CanStompImpl         ; 0 when walking into target on ground, else PlayerKong_IsAboveTarget [tentative]
 0803AA90 PlayerKong_IsAboveTarget        ; Kong box bottom vs target box top [tentative]
@@ -2114,7 +2141,9 @@
 08055CC0 Partner_UpdateMotion            ; PlayerKong2_Update body: hitbox reset, then Partner_Follow, or free movement while the lead is in a swim-hurt state
 08055D78 PlayerHistory_ApplyDelta        ; (actor): adds the read snapshot's s16 (+0x24,+0x26) offset to actor x/y and clears it
 08055D9C Partner_Follow                  ; huge (to 0x08057EAA; sub_08056BC6/08057884/08057CE6 are labels inside it): resync/rejoin checks, consumes snapshots, picks replay states
+08056F44 Partner_Follow_L7884            ; local. inside Partner_Follow (reached by a long bl used as a jump, or not a function start)
 0805753C Partner_ReplaySnapshot          ; copies the read snapshot (pos, keys, velocity, flags, contact bits) into the partner and picks its state from the action id (jump table, actions 2-0x5A)
+08057D28 Partner_ReplaySnapshot_L8698    ; local. inside Partner_ReplaySnapshot (reached by a long bl used as a jump, or not a function start)
 08057D34 Partner_BlockUnsafeWalk         ; clears Left/Right in the partner keys when no ground (Terrain_FindGround) or a Zones2 region is 0x600 ahead [tentative]
 08057EF8 PlayerHistory_FindGroundX       ; scans pending snapshots for the first ground move (action table) and returns its x; read cursor restored [tentative]
 080580C8 DixiePartner_MoveSwimming       ; free movement while data +0x58 (underwater) is set: gravity 8, max fall 0xD8, runs the state, integrates velocity
@@ -3248,6 +3277,7 @@
 08078AF8 GameOverSave_Exit               ; frontend screen 19 exit
 08078B08 SaveSlotSelect_Init             ; frontend screen 5 init
 08078BD4 SaveSlotSelect_Update           ; frontend screen 5 update
+08079974 SaveSlotSelect_Update_LBD44     ; local. inside SaveSlotSelect_Update (reached by a long bl used as a jump, or not a function start)
 08079984 SaveSlotSelect_Draw             ; frontend screen 5 draw
 08079BBC SaveSlotSelect_VBlank           ; frontend screen 5 vblank
 08079BC8 SaveSlotSelect_Exit             ; frontend screen 5 exit
@@ -3560,6 +3590,7 @@
 080826E4 KongFusedScrollStop_Update      ; class 199: when the scroll line passes its y, sets the room effect state to 2 (camera stops)
 08082708 KongFusedScrollStop_Destroy     ; class 199; bx lr stub, missed by generator
 0808270C RoomFx_Init                     ; per-room scanline/BG effect setup: switch on gBackground+6 (room - 2); called by EnterWorldMap, ReturnToWorldMap, EnterGameMode11 and EnterLevel
+08082E96 RoomFx_Init_L587A               ; local. inside RoomFx_Init (reached by a long bl used as a jump, or not a function start)
 08082EA0 RoomFx_Update                   ; per-frame room effect logic: switch on room (Riverside Race timer, Lightning Lookout flashes, Kong-Fused Cliffs, Floodlit Fish, Ripsaw Rage, BG drift in Fire-Ball Frenzy/Blazing Bazukas/Kaos Karnage/Krack Shot Kroc)
 08083148 RoomFx_HdmaVBlank               ; VBlank callback installed by most RoomFx_Init cases: runs the scanline-table update (sub_08014670)
 08083154 Room_PlayMusic                  ; (room): requests the level record's song (+0x38) and sets its volume (Music_GetVolume)
@@ -4854,6 +4885,7 @@
 080A6170 Room_TestFlag20                 ; (room) -> record +0x14 bit 5 (used by EnterGameMode3)
 080A6188 Room_IsBonusRoom                ; (room) -> level record +0x14 bit 0 (all BR rooms)
 080A61B4 Bananas_InitForRoom             ; (room): per-room banana layout table -> Bananas_Init
+080A6E74 Bananas_InitForRoom_LD224       ; local. inside Bananas_InitForRoom (reached by a long bl used as a jump, or not a function start)
 080A6E78 Bananas_Init                    ; (layout): collected-flag array, banana tiles
 080A6EBC Banana_GetAnim                  ; (room) -> 0x6E in bonus type 1 rooms, else 0x1A
 080A7068 Bananas_UpdateAnimSprite        ; 0x03000FF4, anim 0x1B
@@ -4894,6 +4926,8 @@
 080A9554 Snd_ResetSfxChannels            ; prototype: 0x30 bytes/channel (retail 0x28)
 080A956C Snd_ResetTrackVolumes           ; 16 x 0x7F
 080A96C0 Snd_SeekToSection               ; tracks skip to the marker event whose value is gSongSection
+080BA2AA Snd_SeekToSection_L01FA         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
+080BA480 Snd_SeekToSection_L03D0         ; local. inside Snd_SeekToSection (reached by a long bl used as a jump, or not a function start)
 080D73B8 GetFont                         ; (flags) -> font descriptor gFontTable[flags & 0xFF]
 080D73CC TextCache_LoadForGameMode       ; (mode): loads the text groups a game mode needs (boss rooms load group 5 too)
 080D7494 Bios_ArcTan2                    ; swi 0x0A

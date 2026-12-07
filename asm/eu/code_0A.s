@@ -27654,7 +27654,7 @@ Bananas_InitForRoom:
 	subs r0, r5, #1
 	cmp r0, #0xe8
 	bls _080AD72A
-	bl sub_080AE3DC
+	bl Bananas_InitForRoom_LD224
 _080AD72A:
 	lsls r0, r0, #2
 	ldr r1, _080AD734 @ =0x080AD738
@@ -29161,9 +29161,7 @@ _080AE3D4:
 	.word 0x03000FF8
 _080AE3D8:
 	.word 0x080DE180
-
-	thumb_func_start sub_080AE3DC
-sub_080AE3DC:
+Bananas_InitForRoom_LD224:
 _080AE3DC:
 	ldr r1, _080AE3FC @ =0x03000FF8
 	movs r0, #0

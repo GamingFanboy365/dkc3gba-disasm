@@ -122,6 +122,7 @@
 	.set gCurrentSong, 0x03001390
 	.set gSfxVolume, 0x030014B4
 	.set gSongRequest, 0x03001534
+	.set gSongSection, 0x03002790
 	.set gMusicVolume, 0x03002794
 	.set gSfxHandles, 0x030027A0
 	.set gSfxTimers, 0x03002800

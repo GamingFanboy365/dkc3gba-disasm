@@ -1069,4 +1069,4 @@ _080B0854:
 	.word 0x030013A0
 _080B0858:
 	.word 0x030012B0
-	.incbin "baserom_eu.gba", 0xB085C, 0x2E17C
+	.incbin "baserom_eu.gba", 0xB085C, 0x10B5E

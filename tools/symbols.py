@@ -43,6 +43,7 @@ def read_syms(ver):
 def write_syms(ver, syms, header):
     with open(os.path.join(SYMDIR, ver + ".sym"), "w") as f:
         f.write(header)
+        f.write('# A comment starting with "data" makes a data symbol; one starting with "local" a label inside a function.\n')
         for a, n, c in sorted(syms):
             f.write("%08X %-32s%s\n" % (a, n, ("; " + c) if c else ""))
 
@@ -360,7 +361,7 @@ def progress():
     print("| Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |")
     print("|---------|-----------------------|-------------------|-----------------|------------------|")
     for v in VERSIONS:
-        named = {a for a, _, c in read_syms(v) if not c.startswith("data")}
+        named = {a for a, _, c in read_syms(v) if not c.startswith(("data", "local"))}
         st_path = os.path.join(REPO_ROOT, "asm", v, "stats.json")
         if os.path.exists(st_path):
             st = json.load(open(st_path))

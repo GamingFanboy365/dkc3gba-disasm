@@ -10548,7 +10548,7 @@ RoomFx_Init:
 	asrs r0, r0, #0x10
 	cmp r0, #0xe2
 	bls _08085094
-	bl sub_0808587A
+	bl RoomFx_Init_L587A
 _08085094:
 	lsls r0, r0, #2
 	ldr r1, _080850A4 @ =0x080850A8
@@ -10824,7 +10824,7 @@ _0808546C:
 	ldr r0, _0808548C @ =0x08085C71
 	movs r1, #0
 	bl FlushHook_Set
-	b sub_0808587A
+	b RoomFx_Init_L587A
 _08085488:
 	.word gKonveyorTileAnim
 _0808548C:
@@ -10873,7 +10873,7 @@ _080854DA:
 	ldr r1, _08085514 @ =0x0808127D
 	bl FrameHooks_Set
 	bl WaitForVBlank
-	b sub_0808587A
+	b RoomFx_Init_L587A
 	.incbin "baserom_us.gba", 0x854FE, 0x2
 _08085500:
 	.word 0x0400000C
@@ -10919,7 +10919,7 @@ _08085518:
 	ldr r0, _08085578 @ =0x080811F9
 	ldr r1, _0808557C @ =0x0808127D
 	bl FrameHooks_Set
-	b sub_0808587A
+	b RoomFx_Init_L587A
 	.incbin "baserom_us.gba", 0x8556A, 0x2
 _0808556C:
 	.word 0x0400000C
@@ -10999,7 +10999,7 @@ _08085608:
 	movs r1, #0
 	bl FrameHooks_Set
 	bl RoomFxFloodlitFish_Init
-	b sub_0808587A
+	b RoomFx_Init_L587A
 	.incbin "baserom_us.gba", 0x85622, 0x2
 _08085624:
 	.word RoomFxUnderwater_VBlank+1
@@ -11094,7 +11094,7 @@ _080856EC:
 	.word RoomFxMurkyMill_Frame+1
 _080856F0:
 	bl RoomFxRipsawRage_Init
-	b sub_0808587A
+	b RoomFx_Init_L587A
 _080856F6:
 	bl RoomFxDingyDrainpipe_Init
 	ldr r0, _08085700 @ =0x08084D79
@@ -11127,12 +11127,12 @@ _0808572C:
 _08085730:
 	movs r0, #0xc0
 	bl RoomFxKongFused_Init
-	b sub_0808587A
+	b RoomFx_Init_L587A
 _08085738:
 	movs r0, #0xc0
 	lsls r0, r0, #1
 	bl RoomFxKongFused_Init
-	b sub_0808587A
+	b RoomFx_Init_L587A
 _08085742:
 	bl RoomFxWorldMap_Init
 	ldr r0, _08085788 @ =0x08083451
@@ -11147,11 +11147,11 @@ _08085742:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0xa2
 	ble _08085764
-	b sub_0808587A
+	b RoomFx_Init_L587A
 _08085764:
 	cmp r0, #0x99
 	bge _0808576A
-	b sub_0808587A
+	b RoomFx_Init_L587A
 _0808576A:
 	bl ResetBlendRegs
 	movs r0, #1
@@ -11162,7 +11162,7 @@ _0808576A:
 	movs r0, #0x3f
 	movs r1, #0xc
 	bl Blend_SetSecondTarget
-	b sub_0808587A
+	b RoomFx_Init_L587A
 	.incbin "baserom_us.gba", 0x85786, 0x2
 _08085788:
 	.word RoomFxWorldMap_Frame+1
@@ -11229,7 +11229,7 @@ _0808580A:
 _08085812:
 	movs r0, #0
 	bl FlushHook_Set
-	b sub_0808587A
+	b RoomFx_Init_L587A
 	.incbin "baserom_us.gba", 0x8581A, 0x2
 _0808581C:
 	.word RoomFxLowG_Frame+1
@@ -11245,7 +11245,7 @@ _08085824:
 	movs r0, #0x3e
 	movs r1, #3
 	bl Blend_SetSecondTarget
-	b sub_0808587A
+	b RoomFx_Init_L587A
 _08085840:
 	bl RoomFxBleak_Init
 	ldr r1, _08085858 @ =0x08085B61
@@ -11255,7 +11255,7 @@ _08085840:
 _0808584E:
 	movs r1, #0
 	bl FrameHooks_Set
-	b sub_0808587A
+	b RoomFx_Init_L587A
 	.incbin "baserom_us.gba", 0x85856, 0x2
 _08085858:
 	.word RoomFx_HdmaVBlank+1
@@ -11271,9 +11271,7 @@ _08085860:
 	movs r0, #0x1a
 	movs r1, #8
 	bl Blend_SetSecondTarget
-
-	thumb_func_start sub_0808587A
-sub_0808587A:
+RoomFx_Init_L587A:
 _0808587A:
 	add sp, #4
 	pop {r4}

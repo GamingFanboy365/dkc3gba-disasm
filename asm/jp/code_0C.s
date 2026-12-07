@@ -256,4 +256,10 @@ _080C03FA:
 	.incbin "baserom_jp.gba", 0xC0422, 0x72
 _080C0494:
 	.word 0xA75DB83B
-	.incbin "baserom_jp.gba", 0xC0498, 0x1E9C0
+	.incbin "baserom_jp.gba", 0xC0498, 0x13A2
+Snd_SeekToSection_L01FA:
+_080C183A:
+	.incbin "baserom_jp.gba", 0xC183A, 0x1D6
+Snd_SeekToSection_L03D0:
+_080C1A10:
+	.incbin "baserom_jp.gba", 0xC1A10, 0x1D448

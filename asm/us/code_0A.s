@@ -20,7 +20,7 @@ _080A0020:
 	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	bne _080A002C
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A002C:
 	movs r0, #0xe
 	b _080A0324
@@ -38,7 +38,7 @@ _080A003C:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080A004E
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A004E:
 	ldr r0, _080A0060 @ =gGameState
 	adds r0, #0xe4
@@ -46,7 +46,7 @@ _080A0052:
 	ldr r0, [r0]
 	bl WorldMap_GetRoom
 	bl Hut_ExitToRoom
-	b sub_080A0326
+	b HutFunky_Update_L0326
 	.incbin "baserom_us.gba", 0xA005E, 0x2
 _080A0060:
 	.word gGameState
@@ -89,7 +89,7 @@ _080A00B8:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080A00C4
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A00C4:
 	movs r0, #2
 	b _080A0324
@@ -108,7 +108,7 @@ _080A00DC:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080A00E8
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A00E8:
 	movs r0, #0x15
 	b _080A0324
@@ -125,7 +125,7 @@ _080A00FC:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080A0108
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A0108:
 	movs r0, #0x15
 	b _080A0324
@@ -142,7 +142,7 @@ _080A011C:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080A0128
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A0128:
 	movs r0, #0x15
 	b _080A0324
@@ -159,7 +159,7 @@ _080A013C:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080A0148
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A0148:
 	movs r0, #0x15
 	b _080A0324
@@ -176,7 +176,7 @@ _080A015C:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080A0168
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A0168:
 	movs r0, #0x15
 	b _080A0324
@@ -195,7 +195,7 @@ _080A016C:
 	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	bne _080A0194
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A0194:
 	ldr r3, _080A01BC @ =gGameState
 	movs r2, #0xda
@@ -214,7 +214,7 @@ _080A0194:
 	movs r1, #0
 	str r1, [r2]
 	bl Hut_ExitToRoom
-	b sub_080A0326
+	b HutFunky_Update_L0326
 	.incbin "baserom_us.gba", 0xA01BA, 0x2
 _080A01BC:
 	.word gGameState
@@ -271,7 +271,7 @@ _080A0216:
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080A0222
-	b sub_080A0326
+	b HutFunky_Update_L0326
 _080A0222:
 	movs r0, #0x18
 	b _080A0324
@@ -327,7 +327,7 @@ _080A027A:
 	ldr r0, [r6, #0x38]
 	bl DialogBox_Update
 	cmp r0, #0
-	beq sub_080A0326
+	beq HutFunky_Update_L0326
 	movs r0, #2
 	b _080A0324
 _080A0288:
@@ -340,7 +340,7 @@ _080A0288:
 _080A0298:
 	bl FlyingIcon_AllDone
 	cmp r0, #0
-	beq sub_080A0326
+	beq HutFunky_Update_L0326
 	adds r0, r6, #0
 	adds r0, #0x3c
 	ldr r1, [r5]
@@ -352,7 +352,7 @@ _080A0298:
 	str r4, [sp]
 	bl FlyingIconSeq_Step
 	cmp r0, #0
-	beq sub_080A0326
+	beq HutFunky_Update_L0326
 	bl HutFunky_AllChallengesWon
 	cmp r0, #0
 	beq _080A0322
@@ -374,7 +374,7 @@ _080A02E0:
 	ldr r0, [r6, #0x38]
 	bl DialogBox_Update
 	cmp r0, #0
-	beq sub_080A0326
+	beq HutFunky_Update_L0326
 	movs r0, #0x1a
 	b _080A0324
 	.incbin "baserom_us.gba", 0xA02EE, 0x2
@@ -397,17 +397,15 @@ _080A02F4:
 _080A0312:
 	bl HudBananaBird_IsFlying
 	cmp r0, #0
-	bne sub_080A0326
+	bne HutFunky_Update_L0326
 	bl FlyingIcon_AllDone
 	cmp r0, #0
-	beq sub_080A0326
+	beq HutFunky_Update_L0326
 _080A0322:
 	movs r0, #0xc
 _080A0324:
 	str r0, [r6]
-
-	thumb_func_start sub_080A0326
-sub_080A0326:
+HutFunky_Update_L0326:
 _080A0326:
 	add sp, #4
 	pop {r4, r5, r6}
@@ -25447,7 +25445,7 @@ Bananas_InitForRoom:
 	subs r0, r5, #1
 	cmp r0, #0xe8
 	bls _080AC572
-	bl sub_080AD224
+	bl Bananas_InitForRoom_LD224
 _080AC572:
 	lsls r0, r0, #2
 	ldr r1, _080AC57C @ =0x080AC580
@@ -26954,9 +26952,7 @@ _080AD21C:
 	.word 0x03000FF8
 _080AD220:
 	.word 0x080DCFD0
-
-	thumb_func_start sub_080AD224
-sub_080AD224:
+Bananas_InitForRoom_LD224:
 _080AD224:
 	ldr r1, _080AD244 @ =0x03000FF8
 	movs r0, #0

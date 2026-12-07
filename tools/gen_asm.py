@@ -61,7 +61,11 @@ class Disasm:
         self.forced_raw = set() # offsets that must be emitted raw
         allsyms = read_syms(ver)
         self.data_syms = {a: n for a, n, c in allsyms if c.startswith("data")}   # absolute value -> name
-        self.syms = {a - ROM_BASE: n for a, n, c in allsyms if not c.startswith("data")}
+        # 'local.' symbols name an address inside a function (an epilogue or label reached by a long bl used
+        # as a goto): emitted as a plain label, never as a function entry
+        self.local_syms = {a - ROM_BASE: n for a, n, c in allsyms if c.startswith("local")}
+        self.syms = {a - ROM_BASE: n for a, n, c in allsyms
+                     if not c.startswith("data") and not c.startswith("local")}
         self.arm_syms = {a - ROM_BASE for a, n, c in allsyms if c.startswith("arm")}
 
     # ---------------------------------------------------------------- decoding
@@ -233,11 +237,16 @@ class Disasm:
                     entries.append((t, "t"))
                     self.funcs.add(t)
         self.explore(entries)
+        self.funcs -= set(self.local_syms)
+        for off, name in self.local_syms.items():
+            self.labels[off] = name
 
     # ---------------------------------------------------------------- emission
     def label_name(self, off):
         if off in self.syms:
             return self.syms[off]
+        if off in self.local_syms:
+            return self.local_syms[off]
         if off in self.funcs:
             return ("arm_" if off in self.arm_syms else "sub_") + "%08X" % (ROM_BASE + off)
         return "_%08X" % (ROM_BASE + off)

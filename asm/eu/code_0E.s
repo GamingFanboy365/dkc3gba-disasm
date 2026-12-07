@@ -109,8 +109,8 @@ _080E06B6:
 Lfsr33Step_FromThumb:
 	bx pc
 	.incbin "baserom_eu.gba", 0xE06BE, 0x2
-
-	arm_func_start arm_080E06C0
-arm_080E06C0:
+Lfsr33Step_FromThumb_LF510:
+_080E06C0:
+	.arm
 	b Lfsr33Step
 	.incbin "baserom_eu.gba", 0xE06C4, 0x1257E

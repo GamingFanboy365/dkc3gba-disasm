@@ -1060,7 +1060,7 @@ BgLayer_StreamRows:
 	ands r0, r1
 	cmp r0, #0
 	bne _0801090C
-	bl sub_08011338
+	bl BgLayer_StreamRows_L1130
 _0801090C:
 	movs r0, #4
 	ands r0, r1
@@ -1083,7 +1083,7 @@ _0801091E:
 	adds r4, r3, #0
 	cmp r1, r0
 	bne _08010938
-	bl sub_08011338
+	bl BgLayer_StreamRows_L1130
 _08010938:
 	mov r1, r8
 	ldr r1, [r1]
@@ -1194,7 +1194,7 @@ _080109EE:
 	ands r1, r4
 	cmp r1, r0
 	bne _08010A04
-	bl sub_08011338
+	bl BgLayer_StreamRows_L1130
 _08010A04:
 	ldr r1, [sp, #8]
 	lsls r0, r1, #1
@@ -1795,7 +1795,7 @@ _08010E74:
 	beq _08010E88
 	b _08010A04
 _08010E88:
-	b sub_08011338
+	b BgLayer_StreamRows_L1130
 _08010E8A:
 	adds r5, #4
 	str r5, [sp, #0x30]
@@ -1806,7 +1806,7 @@ _08010E8A:
 	ands r1, r4
 	cmp r1, r0
 	bne _08010E9E
-	b sub_08011338
+	b BgLayer_StreamRows_L1130
 _08010E9E:
 	ldr r2, [sp, #8]
 	lsls r0, r2, #1
@@ -2415,11 +2415,9 @@ _08011324:
 	ldr r1, [sp, #0x20]
 	ands r1, r2
 	cmp r0, r1
-	beq sub_08011338
+	beq BgLayer_StreamRows_L1130
 	b _08010E9E
-
-	thumb_func_start sub_08011338
-sub_08011338:
+BgLayer_StreamRows_L1130:
 _08011338:
 	add sp, #0x40
 	pop {r3, r4, r5}
@@ -2444,7 +2442,7 @@ BgLayer_StreamColumns:
 	ands r0, r1
 	cmp r0, #0
 	bne _08011364
-	bl sub_08011BB8
+	bl BgLayer_StreamColumns_L19B0
 _08011364:
 	movs r0, #2
 	ands r0, r1
@@ -2466,7 +2464,7 @@ _08011376:
 	ands r0, r2
 	cmp r1, r0
 	bne _0801138E
-	bl sub_08011BB8
+	bl BgLayer_StreamColumns_L19B0
 _0801138E:
 	mov r1, r8
 	ldr r1, [r1]
@@ -2575,7 +2573,7 @@ _08011440:
 	ands r1, r3
 	cmp r1, r0
 	bne _08011454
-	b sub_08011BB8
+	b BgLayer_StreamColumns_L19B0
 _08011454:
 	ldr r2, [sp, #0xc]
 	mov r1, sb
@@ -3060,7 +3058,7 @@ _080117E0:
 	beq _080117F4
 	b _0801145C
 _080117F4:
-	b sub_08011BB8
+	b BgLayer_StreamColumns_L19B0
 _080117F6:
 	adds r5, #4
 	str r5, [sp, #0x30]
@@ -3071,7 +3069,7 @@ _080117F6:
 	ands r1, r3
 	cmp r1, r0
 	bne _0801180A
-	b sub_08011BB8
+	b BgLayer_StreamColumns_L19B0
 _0801180A:
 	ldr r0, [sp, #0xc]
 	mov r2, sb
@@ -3560,11 +3558,9 @@ _08011BA4:
 	ldr r1, [sp, #0x1c]
 	ands r1, r2
 	cmp r0, r1
-	beq sub_08011BB8
+	beq BgLayer_StreamColumns_L19B0
 	b _08011812
-
-	thumb_func_start sub_08011BB8
-sub_08011BB8:
+BgLayer_StreamColumns_L19B0:
 _08011BB8:
 	add sp, #0x44
 	pop {r3, r4, r5}
@@ -3589,7 +3585,7 @@ BgLayer_StreamRowsTiles:
 	ands r0, r1
 	cmp r0, #0
 	bne _08011BE4
-	bl sub_080131EE
+	bl BgLayer_StreamRowsTiles_L2FE6
 _08011BE4:
 	movs r0, #4
 	ands r0, r1
@@ -3612,7 +3608,7 @@ _08011BF6:
 	adds r5, r3, #0
 	cmp r1, r0
 	bne _08011C10
-	bl sub_080131EE
+	bl BgLayer_StreamRowsTiles_L2FE6
 _08011C10:
 	ldr r0, _08011CC4 @ =gBackground
 	ldr r0, [r0]
@@ -3753,7 +3749,7 @@ _08011D02:
 	ands r0, r1
 	cmp r0, #0
 	bne _08011D1A
-	bl sub_08012770
+	bl BgLayer_StreamRowsTiles_L2568
 _08011D1A:
 	adds r3, #4
 	str r3, [sp, #0x40]
@@ -3763,11 +3759,9 @@ _08011D1A:
 	ands r0, r1
 	ands r1, r5
 	cmp r1, r0
-	bne sub_08011D30
-	bl sub_080131EE
-
-	thumb_func_start sub_08011D30
-sub_08011D30:
+	bne BgLayer_StreamRowsTiles_L1B28
+	bl BgLayer_StreamRowsTiles_L2FE6
+BgLayer_StreamRowsTiles_L1B28:
 _08011D30:
 	ldr r0, _08011D40 @ =0x0000029F
 	ldr r1, [sp, #0x38]
@@ -5099,12 +5093,11 @@ _08012756:
 	ands r1, r2
 	cmp r0, r1
 	beq _0801276C
-	bl sub_08011D30
+	bl BgLayer_StreamRowsTiles_L1B28
 _0801276C:
-	bl sub_080131EE
-
-	thumb_func_start sub_08012770
-sub_08012770:
+	bl BgLayer_StreamRowsTiles_L2FE6
+BgLayer_StreamRowsTiles_L2568:
+_08012770:
 	adds r3, #4
 	str r3, [sp, #0x58]
 	movs r1, #8
@@ -5113,11 +5106,9 @@ sub_08012770:
 	ands r0, r1
 	ands r1, r5
 	cmp r1, r0
-	bne sub_08012786
-	bl sub_080131EE
-
-	thumb_func_start sub_08012786
-sub_08012786:
+	bne BgLayer_StreamRowsTiles_L257E
+	bl BgLayer_StreamRowsTiles_L2FE6
+BgLayer_StreamRowsTiles_L257E:
 _08012786:
 	ldr r0, _08012798 @ =0x0000029F
 	ldr r3, [sp, #0x38]
@@ -6470,11 +6461,9 @@ _080131D8:
 	ldr r1, [sp, #0x3c]
 	ands r1, r2
 	cmp r0, r1
-	beq sub_080131EE
-	bl sub_08012786
-
-	thumb_func_start sub_080131EE
-sub_080131EE:
+	beq BgLayer_StreamRowsTiles_L2FE6
+	bl BgLayer_StreamRowsTiles_L257E
+BgLayer_StreamRowsTiles_L2FE6:
 _080131EE:
 	add sp, #0x74
 	pop {r3, r4, r5}
@@ -6500,7 +6489,7 @@ BgLayer_StreamColumnsTiles:
 	ands r0, r1
 	cmp r0, #0
 	bne _0801321C
-	bl sub_080144F8
+	bl BgLayer_StreamColumnsTiles_L42F0
 _0801321C:
 	movs r0, #2
 	ands r0, r1
@@ -6522,7 +6511,7 @@ _0801322E:
 	ands r0, r2
 	cmp r1, r0
 	bne _08013246
-	bl sub_080144F8
+	bl BgLayer_StreamColumnsTiles_L42F0
 _08013246:
 	ldr r0, _08013304 @ =gBackground
 	ldr r0, [r0]
@@ -6664,7 +6653,7 @@ _08013340:
 	ands r0, r1
 	cmp r0, #0
 	bne _08013350
-	bl sub_08013C16
+	bl BgLayer_StreamColumnsTiles_L3A0E
 _08013350:
 	adds r4, #4
 	str r4, [sp, #0x40]
@@ -6675,16 +6664,15 @@ _08013350:
 	ands r1, r3
 	cmp r1, r0
 	bne _08013366
-	bl sub_080144F8
+	bl BgLayer_StreamColumnsTiles_L42F0
 _08013366:
 	ldr r2, [sp, #0x24]
 	ldr r3, [sp, #0x28]
 	adds r1, r2, #0
 	muls r1, r3, r1
 	str r1, [sp, #0x70]
-
-	thumb_func_start sub_08013370
-sub_08013370:
+BgLayer_StreamColumnsTiles_L3168:
+_08013370:
 	movs r1, #0x1f
 	ldr r5, [sp, #0x38]
 	ands r5, r1
@@ -7824,12 +7812,11 @@ _08013BFC:
 	ands r1, r2
 	cmp r0, r1
 	beq _08013C12
-	bl sub_08013370
+	bl BgLayer_StreamColumnsTiles_L3168
 _08013C12:
-	bl sub_080144F8
-
-	thumb_func_start sub_08013C16
-sub_08013C16:
+	bl BgLayer_StreamColumnsTiles_L42F0
+BgLayer_StreamColumnsTiles_L3A0E:
+_08013C16:
 	adds r4, #4
 	str r4, [sp, #0x58]
 	movs r1, #8
@@ -7839,16 +7826,15 @@ sub_08013C16:
 	ands r1, r3
 	cmp r1, r0
 	bne _08013C2C
-	bl sub_080144F8
+	bl BgLayer_StreamColumnsTiles_L42F0
 _08013C2C:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	adds r5, r0, #0
 	muls r5, r1, r5
 	str r5, [sp, #0x70]
-
-	thumb_func_start sub_08013C36
-sub_08013C36:
+BgLayer_StreamColumnsTiles_L3A2E:
+_08013C36:
 	movs r1, #0x1f
 	ldr r2, [sp, #0x38]
 	ands r2, r1
@@ -9004,11 +8990,9 @@ _080144E2:
 	ldr r1, [sp, #0x3c]
 	ands r1, r2
 	cmp r0, r1
-	beq sub_080144F8
-	bl sub_08013C36
-
-	thumb_func_start sub_080144F8
-sub_080144F8:
+	beq BgLayer_StreamColumnsTiles_L42F0
+	bl BgLayer_StreamColumnsTiles_L3A2E
+BgLayer_StreamColumnsTiles_L42F0:
 _080144F8:
 	add sp, #0x74
 	pop {r3, r4, r5}
@@ -11731,9 +11715,9 @@ AdaptiveHuffman_InitTree_Arm:
 	push {r7, r8, sb, sl, fp, ip, lr}
 	add r0, pc, #1
 	bx r0
-
-	thumb_func_start sub_080158EC
-sub_080158EC:
+AdaptiveHuffman_InitTree_Arm_L56DC:
+_080158EC:
+	.thumb
 	movs r0, r0
 	movs r0, r0
 	ldr r0, _08015908 @ =0x080158FC
@@ -11879,9 +11863,9 @@ AdaptiveHuffman_Rescale_Arm:
 	push {r7, r8, sb, sl, fp, ip, lr}
 	add r0, pc, #1
 	bx r0
-
-	thumb_func_start sub_08015ACC
-sub_08015ACC:
+AdaptiveHuffman_Rescale_Arm_L58BC:
+_08015ACC:
+	.thumb
 	movs r0, r0
 	movs r0, r0
 	ldr r0, _08015AE8 @ =0x08015ADC
@@ -12026,16 +12010,16 @@ RandomBelow_impl:
 	bl Random
 	pop {r3}
 	bx pc
-
-	arm_func_start arm_08015CBC
-arm_08015CBC:
+RandomBelow_impl_L5AAC:
+_08015CBC:
+	.arm
 	andeq r0, r0, r0
 	umull r1, r0, r3, r0
 	add r1, pc, #1
 	bx r1
-
-	thumb_func_start sub_08015CCC
-sub_08015CCC:
+RandomBelow_impl_L5ABC:
+_08015CCC:
+	.thumb
 	movs r0, r0
 	movs r0, r0
 	pop {r1}
@@ -12130,9 +12114,9 @@ _08015E04:
 Particles_BuildOam_Thumb:
 	bx pc
 	.incbin "baserom_eu.gba", 0x15E12, 0x2
-
-	arm_func_start arm_08015E14
-arm_08015E14:
+Particles_BuildOam_Thumb_L5C04:
+_08015E14:
+	.arm
 	andeq r0, r0, r0
 	andeq r0, r0, r0
 	andeq r0, r0, r0
@@ -12221,9 +12205,9 @@ _08015EBC:
 _08015EC0:
 	bx pc
 	.incbin "baserom_eu.gba", 0x15EC2, 0x2
-
-	arm_func_start arm_08015EC4
-arm_08015EC4:
+Particles_BuildOam_L5CB4:
+_08015EC4:
+	.arm
 	andeq r0, r0, r0
 	andeq r0, r0, r0
 	andeq r0, r0, r0

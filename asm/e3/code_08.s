@@ -5110,7 +5110,7 @@ RoomFx_Init:
 	asrs r0, r0, #0x10
 	cmp r0, #0xe2
 	bls _0808272E
-	b _08082E96
+	b RoomFx_Init_L587A
 _0808272E:
 	lsls r0, r0, #2
 	ldr r1, _0808273C @ =0x08082740
@@ -5415,7 +5415,7 @@ _08082B4E:
 	ldr r0, _08082B78 @ =0x0807EF65
 	ldr r1, _08082B7C @ =0x0807EFE9
 	bl FrameHooks_Set
-	b _08082E96
+	b RoomFx_Init_L587A
 	.incbin "baserom_e3.gba", 0x82B66, 0x2
 _08082B68:
 	.word 0x0400000C
@@ -5439,7 +5439,7 @@ _08082B80:
 	movs r0, #0x17
 	movs r1, #0xa
 	bl Blend_SetSecondTarget
-	b _08082E96
+	b RoomFx_Init_L587A
 _08082B9C:
 	bl ResetBlendRegs
 	movs r0, #1
@@ -5508,7 +5508,7 @@ _08082C24:
 	movs r1, #0
 	bl FrameHooks_Set
 	bl sub_080824E8
-	b _08082E96
+	b RoomFx_Init_L587A
 	.incbin "baserom_e3.gba", 0x82C3E, 0x2
 _08082C40:
 	.word sub_08080424+1
@@ -5603,7 +5603,7 @@ _08082D08:
 	.word RoomFxMurkyMill_Frame+1
 _08082D0C:
 	bl RoomFxRipsawRage_Init
-	b _08082E96
+	b RoomFx_Init_L587A
 _08082D12:
 	bl RoomFxDingyDrainpipe_Init
 	ldr r0, _08082D1C @ =0x08082481
@@ -5636,12 +5636,12 @@ _08082D48:
 _08082D4C:
 	movs r0, #0xc0
 	bl RoomFxKongFused_Init
-	b _08082E96
+	b RoomFx_Init_L587A
 _08082D54:
 	movs r0, #0xc0
 	lsls r0, r0, #1
 	bl RoomFxKongFused_Init
-	b _08082E96
+	b RoomFx_Init_L587A
 _08082D5E:
 	bl RoomFxWorldMap_Init
 	ldr r0, _08082DA4 @ =0x08080B59
@@ -5656,11 +5656,11 @@ _08082D5E:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0xa2
 	ble _08082D80
-	b _08082E96
+	b RoomFx_Init_L587A
 _08082D80:
 	cmp r0, #0x99
 	bge _08082D86
-	b _08082E96
+	b RoomFx_Init_L587A
 _08082D86:
 	bl ResetBlendRegs
 	movs r0, #1
@@ -5671,7 +5671,7 @@ _08082D86:
 	movs r0, #0x3f
 	movs r1, #0xc
 	bl Blend_SetSecondTarget
-	b _08082E96
+	b RoomFx_Init_L587A
 	.incbin "baserom_e3.gba", 0x82DA2, 0x2
 _08082DA4:
 	.word RoomFxWorldMap_Frame+1
@@ -5738,7 +5738,7 @@ _08082E26:
 _08082E2E:
 	movs r0, #0
 	bl FlushHook_Set
-	b _08082E96
+	b RoomFx_Init_L587A
 	.incbin "baserom_e3.gba", 0x82E36, 0x2
 _08082E38:
 	.word RoomFxLowG_Frame+1
@@ -5754,7 +5754,7 @@ _08082E40:
 	movs r0, #0x3e
 	movs r1, #3
 	bl Blend_SetSecondTarget
-	b _08082E96
+	b RoomFx_Init_L587A
 _08082E5C:
 	bl RoomFxBleak_Init
 	ldr r1, _08082E74 @ =0x08083149
@@ -5764,7 +5764,7 @@ _08082E5C:
 _08082E6A:
 	movs r1, #0
 	bl FrameHooks_Set
-	b _08082E96
+	b RoomFx_Init_L587A
 	.incbin "baserom_e3.gba", 0x82E72, 0x2
 _08082E74:
 	.word RoomFx_HdmaVBlank+1
@@ -5780,6 +5780,7 @@ _08082E7C:
 	movs r0, #0x1a
 	movs r1, #8
 	bl Blend_SetSecondTarget
+RoomFx_Init_L587A:
 _08082E96:
 	add sp, #4
 	pop {r4}

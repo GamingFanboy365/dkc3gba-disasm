@@ -14884,7 +14884,7 @@ PlayerKong_ResolveContacts:
 	asrs r0, r0, #0x18
 	cmp r0, #0
 	beq _0803732C
-	bl sub_080382D0
+	bl PlayerKong_ResolveContacts_L7E24
 _0803732C:
 	movs r3, #0xf0
 	lsls r3, r3, #2
@@ -14892,7 +14892,7 @@ _0803732C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0803733C
-	bl sub_080382D0
+	bl PlayerKong_ResolveContacts_L7E24
 _0803733C:
 	movs r7, #0
 	mov r0, sp
@@ -15333,7 +15333,7 @@ _080376B0:
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _080376BE
-	bl sub_08038248
+	bl PlayerKong_ResolveContacts_L7D9C
 _080376BE:
 	ldr r3, [sp, #0x88]
 	str r1, [r3, #0x74]
@@ -15358,7 +15358,7 @@ _080376DE:
 	subs r0, #0x16
 	cmp r0, #4
 	bls _080376EE
-	bl sub_08038248
+	bl PlayerKong_ResolveContacts_L7D9C
 _080376EE:
 	lsls r0, r0, #2
 	ldr r1, _080376FC @ =0x08037700
@@ -15407,7 +15407,7 @@ _08037744:
 	cmp r1, #0
 	beq _08037760
 	ldr r0, _0803775C @ =0x0803AD8D
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 _08037758:
 	.word gGameState
 _0803775C:
@@ -15422,7 +15422,7 @@ _08037768:
 	cmp r1, #0
 	beq _08037778
 	ldr r0, _08037774 @ =0x0804938D
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 _08037774:
 	.word Kiddy_StateHurt2+1
 _08037778:
@@ -15471,7 +15471,7 @@ _080377C0:
 	cmp r1, #0
 	beq _080377DC
 	ldr r0, _080377D8 @ =0x0803AD8D
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 _080377D4:
 	.word gGameState
 _080377D8:
@@ -15486,7 +15486,7 @@ _080377E4:
 	cmp r1, #0
 	beq _080377F4
 	ldr r0, _080377F0 @ =0x0804938D
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 _080377F0:
 	.word Kiddy_StateHurt2+1
 _080377F4:
@@ -15517,7 +15517,7 @@ _080377FC:
 _08037824:
 	movs r0, #0x64
 	strh r0, [r1]
-	bl sub_08038248
+	bl PlayerKong_ResolveContacts_L7D9C
 _0803782C:
 	.word Squitter_StateRunAway+1
 _08037830:
@@ -15529,7 +15529,7 @@ _08037830:
 	cmp r1, #0
 	beq _0803784C
 	ldr r0, _08037848 @ =0x0803AD8D
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 _08037844:
 	.word gGameState
 _08037848:
@@ -15544,7 +15544,7 @@ _08037854:
 	cmp r1, #0
 	beq _08037864
 	ldr r0, _08037860 @ =0x0804938D
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 _08037860:
 	.word Kiddy_StateHurt2+1
 _08037864:
@@ -15608,7 +15608,7 @@ _080378C8:
 	cmp r1, #0
 	beq _080378E4
 	ldr r0, _080378E0 @ =0x0803AD8D
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 _080378DC:
 	.word gGameState
 _080378E0:
@@ -15623,7 +15623,7 @@ _080378EC:
 	cmp r1, #0
 	beq _080378FC
 	ldr r0, _080378F8 @ =0x0804938D
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 _080378F8:
 	.word Kiddy_StateHurt2+1
 _080378FC:
@@ -15645,7 +15645,7 @@ _08037904:
 	cmp r0, #0
 	beq _0803792C
 	ldr r0, _08037928 @ =0x0803B2B1
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 	movs r0, r0
 _08037924:
 	.word gGameState
@@ -15653,7 +15653,7 @@ _08037928:
 	.word Dixie_StateWaterLoss+1
 _0803792C:
 	ldr r0, _08037934 @ =0x0803E401
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 	movs r0, r0
 _08037934:
 	.word Dixie_StateDieAlt+1
@@ -15720,7 +15720,7 @@ _080379A4:
 _080379A8:
 	cmp r0, #2
 	beq _080379B0
-	bl sub_08038248
+	bl PlayerKong_ResolveContacts_L7D9C
 _080379B0:
 	ldr r0, [sp, #0x88]
 	adds r0, #0x58
@@ -15731,13 +15731,13 @@ _080379B0:
 	cmp r0, #0
 	beq _080379CC
 	ldr r0, _080379C8 @ =0x080498BD
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 	movs r0, r0
 _080379C8:
 	.word Kiddy_StateWaterLoss+1
 _080379CC:
 	ldr r0, _080379D4 @ =0x0804BD95
-	bl sub_0803817E
+	bl PlayerKong_ResolveContacts_L7CD2
 	movs r0, r0
 _080379D4:
 	.word Kiddy_StateDeath+1
@@ -15767,7 +15767,7 @@ _080379EE:
 _08037A08:
 	str r0, [r6, #0x5c]
 	str r7, [r6, #0x68]
-	bl sub_08038248
+	bl PlayerKong_ResolveContacts_L7D9C
 _08037A10:
 	.word 0xFFFFEC00
 _08037A14:
@@ -15790,7 +15790,7 @@ _08037A26:
 	adds r0, r0, r2
 	str r3, [r0]
 	str r3, [r1]
-	bl sub_08038248
+	bl PlayerKong_ResolveContacts_L7D9C
 _08037A3C:
 	.word Kiddy_StateDeath+1
 _08037A40:
@@ -15806,7 +15806,7 @@ _08037A44:
 _08037A54:
 	str r0, [r6, #0x5c]
 	str r5, [r6, #0x68]
-	bl sub_08038248
+	bl PlayerKong_ResolveContacts_L7D9C
 _08037A5C:
 	.word Kiddy_StateHurtHandOver+1
 _08037A60:
@@ -15814,7 +15814,7 @@ _08037A60:
 _08037A62:
 	str r0, [r6, #0x5c]
 	str r1, [r6, #0x68]
-	bl sub_08038248
+	bl PlayerKong_ResolveContacts_L7D9C
 	movs r0, r0
 _08037A6C:
 	.word Kiddy_StateDeath+1
@@ -15823,13 +15823,13 @@ _08037A70:
 	cmp r0, #0
 	beq _08037A80
 	ldr r0, _08037A7C @ =0x08049399
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 	.incbin "baserom_eu.gba", 0x37A7A, 0x2
 _08037A7C:
 	.word Kiddy_StateHurt+1
 _08037A80:
 	ldr r0, _08037A84 @ =0x0804BD95
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037A84:
 	.word Kiddy_StateDeath+1
 _08037A88:
@@ -15849,7 +15849,7 @@ _08037A88:
 	cmp r0, #1
 	bne _08037AB4
 	ldr r0, _08037AB0 @ =0x08047235
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 	.incbin "baserom_eu.gba", 0x37AAA, 0x2
 _08037AAC:
 	.word gGameState
@@ -15857,7 +15857,7 @@ _08037AB0:
 	.word Dixie_StateFlagpole+1
 _08037AB4:
 	ldr r0, _08037AB8 @ =0x08053E91
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037AB8:
 	.word Kiddy_StateFlagpole+1
 _08037ABC:
@@ -15870,14 +15870,14 @@ _08037ABC:
 	cmp r0, #1
 	bne _08037AD8
 	ldr r0, _08037AD4 @ =0x08047389
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037AD0:
 	.word gGameState
 _08037AD4:
 	.word Dixie_StateWalkOut+1
 _08037AD8:
 	ldr r0, _08037ADC @ =0x08053FE5
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037ADC:
 	.word Kiddy_StateWalkOut+1
 _08037AE0:
@@ -15896,7 +15896,7 @@ _08037AE0:
 	cmp r0, #1
 	bne _08037B0C
 	ldr r0, _08037B08 @ =0x0803E7B1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 	.incbin "baserom_eu.gba", 0x37B02, 0x2
 _08037B04:
 	.word gGameState
@@ -15904,7 +15904,7 @@ _08037B08:
 	.word Dixie_StateInBonus+1
 _08037B0C:
 	ldr r0, _08037B10 @ =0x0804C14D
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037B10:
 	.word Kiddy_StateInBonus+1
 _08037B14:
@@ -15923,7 +15923,7 @@ _08037B14:
 	cmp r0, #1
 	bne _08037B40
 	ldr r0, _08037B3C @ =0x0803E825
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 	.incbin "baserom_eu.gba", 0x37B36, 0x2
 _08037B38:
 	.word gGameState
@@ -15931,7 +15931,7 @@ _08037B3C:
 	.word Dixie_StateInBarrel28+1
 _08037B40:
 	ldr r0, _08037B44 @ =0x0804C1C1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037B44:
 	.word Kiddy_StateInBarrel28+1
 _08037B48:
@@ -15948,14 +15948,14 @@ _08037B48:
 	cmp r0, #1
 	bne _08037B6C
 	ldr r0, _08037B68 @ =0x08048425
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037B64:
 	.word gGameState
 _08037B68:
 	.word Dixie_StateHiddenInObject+1
 _08037B6C:
 	ldr r0, _08037B70 @ =0x0805509D
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037B70:
 	.word Kiddy_StateHiddenInObject+1
 _08037B74:
@@ -15974,14 +15974,14 @@ _08037B74:
 	cmp r0, #1
 	bne _08037B9C
 	ldr r0, _08037B98 @ =0x0803F1CD
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037B94:
 	.word gGameState
 _08037B98:
 	.word Dixie_StateToAnimal+1
 _08037B9C:
 	ldr r0, _08037BA0 @ =0x0804CB69
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037BA0:
 	.word Kiddy_StateToAnimal+1
 _08037BA4:
@@ -16003,7 +16003,7 @@ _08037BA4:
 	cmp r0, #1
 	bne _08037BD4
 	ldr r0, _08037BD0 @ =0x0803F341
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 	.incbin "baserom_eu.gba", 0x37BCA, 0x2
 _08037BCC:
 	.word gGameState
@@ -16011,7 +16011,7 @@ _08037BD0:
 	.word Dixie_StateInBarrel93+1
 _08037BD4:
 	ldr r0, _08037BD8 @ =0x0804CCDD
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037BD8:
 	.word Kiddy_StateInBarrel93+1
 _08037BDC:
@@ -16030,14 +16030,14 @@ _08037BDC:
 	cmp r0, #1
 	bne _08037C04
 	ldr r0, _08037C00 @ =0x0803F3A1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037BFC:
 	.word gGameState
 _08037C00:
 	.word Dixie_StateInBlast+1
 _08037C04:
 	ldr r0, _08037C08 @ =0x0804CD3D
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037C08:
 	.word Kiddy_StateInBlast+1
 _08037C0C:
@@ -16056,14 +16056,14 @@ _08037C0C:
 	cmp r0, #1
 	bne _08037C34
 	ldr r0, _08037C30 @ =0x0803EAAD
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037C2C:
 	.word gGameState
 _08037C30:
 	.word Dixie_StateInBarrel33+1
 _08037C34:
 	ldr r0, _08037C38 @ =0x0804C449
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037C38:
 	.word Kiddy_StateInBarrel33+1
 _08037C3C:
@@ -16082,14 +16082,14 @@ _08037C3C:
 	cmp r0, #1
 	bne _08037C64
 	ldr r0, _08037C60 @ =0x0803ED05
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037C5C:
 	.word gGameState
 _08037C60:
 	.word Dixie_StateWarpBarrel+1
 _08037C64:
 	ldr r0, _08037C68 @ =0x0804C6A1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037C68:
 	.word Kiddy_StateWarpBarrel+1
 _08037C6C:
@@ -16108,14 +16108,14 @@ _08037C6C:
 	cmp r0, #1
 	bne _08037C94
 	ldr r0, _08037C90 @ =0x0803F5C9
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037C8C:
 	.word gGameState
 _08037C90:
 	.word Dixie_StateInBarrel35+1
 _08037C94:
 	ldr r0, _08037C98 @ =0x0804CF65
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037C98:
 	.word Kiddy_StateInBarrel35+1
 _08037C9C:
@@ -16134,14 +16134,14 @@ _08037C9C:
 	cmp r0, #1
 	bne _08037CC4
 	ldr r0, _08037CC0 @ =0x0803EECD
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037CBC:
 	.word gGameState
 _08037CC0:
 	.word Dixie_StateInBarrel21+1
 _08037CC4:
 	ldr r0, _08037CC8 @ =0x0804C869
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037CC8:
 	.word Kiddy_StateInBarrel21+1
 _08037CCC:
@@ -16155,7 +16155,7 @@ _08037CCC:
 	ldr r0, [r1]
 	cmp r0, #0
 	beq _08037CE2
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08037CE2:
 	str r2, [r1]
 	ldr r0, _08037CF0 @ =gGameState
@@ -16163,14 +16163,14 @@ _08037CE2:
 	cmp r0, #1
 	bne _08037CF8
 	ldr r0, _08037CF4 @ =0x08040561
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037CF0:
 	.word gGameState
 _08037CF4:
 	.word Dixie_StateHangHandle+1
 _08037CF8:
 	ldr r0, _08037CFC @ =0x0804DF71
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037CFC:
 	.word Kiddy_StateHangHandle+1
 _08037D00:
@@ -16191,7 +16191,7 @@ _08037D00:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _08037D24
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08037D24:
 	ldr r0, _08037D30 @ =gGameState
 	ldr r0, [r0, #0x14]
@@ -16208,7 +16208,7 @@ _08037D38:
 _08037D3A:
 	str r0, [r6, #0x5c]
 	str r2, [r6, #0x68]
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08037D40:
 	.word Kiddy_StateClimbFuse+1
 _08037D44:
@@ -16258,7 +16258,7 @@ _08037D98:
 _08037DA6:
 	ldr r0, [sp, #0x54]
 	bl Player_MountAnimal
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08037DAE:
 	ldr r0, [sp]
 	ldr r1, _08037DDC @ =0xFF00FF00
@@ -16340,7 +16340,7 @@ _08037E22:
 	adds r0, r0, r2
 	movs r1, #0
 	str r1, [r0]
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 	.incbin "baserom_eu.gba", 0x37E46, 0x2
 _08037E48:
 	.word gBackground
@@ -16362,7 +16362,7 @@ _08037E58:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08037E72
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08037E72:
 	ldr r1, [sp, #0x88]
 	movs r2, #0xd4
@@ -16379,7 +16379,7 @@ _08037E72:
 	beq _08037E98
 	cmp r0, #0x1a
 	beq _08037ED0
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 	.incbin "baserom_eu.gba", 0x37E92, 0x2
 _08037E94:
 	.word gPartnerData
@@ -16398,7 +16398,7 @@ _08037EAA:
 	cmp r0, #1
 	bne _08037EC8
 	ldr r0, _08037EC4 @ =0x080425C1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 	.incbin "baserom_eu.gba", 0x37EB6, 0x2
 _08037EB8:
 	.word gPlayerData
@@ -16410,7 +16410,7 @@ _08037EC4:
 	.word Dixie_StateEllieJump+1
 _08037EC8:
 	ldr r0, _08037ECC @ =0x0804F8E1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037ECC:
 	.word Kiddy_StateEllieJump+1
 _08037ED0:
@@ -16419,14 +16419,14 @@ _08037ED0:
 	cmp r0, #1
 	bne _08037EE4
 	ldr r0, _08037EE0 @ =0x080450A1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037EDC:
 	.word gGameState
 _08037EE0:
 	.word Dixie_StateSquitterJump+1
 _08037EE4:
 	ldr r0, _08037EE8 @ =0x080520A9
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037EE8:
 	.word Kiddy_StateSquitterJump+1
 _08037EEC:
@@ -16454,14 +16454,14 @@ _08037F10:
 	cmp r0, #1
 	bne _08037F24
 	ldr r0, _08037F20 @ =0x0803D9F9
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037F1C:
 	.word gGameState
 _08037F20:
 	.word Dixie_StateBallJump+1
 _08037F24:
 	ldr r0, _08037F28 @ =0x0804B3E5
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037F28:
 	.word Kiddy_StateBallJump+1
 _08037F2C:
@@ -16482,7 +16482,7 @@ _08037F36:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08037F50
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08037F50:
 	ldr r2, [sp, #0x88]
 	movs r3, #0xd4
@@ -16499,7 +16499,7 @@ _08037F50:
 	beq _08037F74
 	cmp r0, #0x1a
 	beq _08037F90
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08037F70:
 	.word gPartnerData
 _08037F74:
@@ -16508,14 +16508,14 @@ _08037F74:
 	cmp r0, #1
 	bne _08037F88
 	ldr r0, _08037F84 @ =0x080425C1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037F80:
 	.word gGameState
 _08037F84:
 	.word Dixie_StateEllieJump+1
 _08037F88:
 	ldr r0, _08037F8C @ =0x0804F8E1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037F8C:
 	.word Kiddy_StateEllieJump+1
 _08037F90:
@@ -16537,7 +16537,7 @@ sub_08037FA6:
 _08037FA6:
 	str r0, [r6, #0x5c]
 	str r4, [r6, #0x68]
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08037FAC:
 	.word Kiddy_StateSquitterJump+1
 _08037FB0:
@@ -16549,14 +16549,14 @@ _08037FB0:
 	cmp r0, #1
 	bne _08037FCC
 	ldr r0, _08037FC8 @ =0x08047D99
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037FC4:
 	.word gGameState
 _08037FC8:
 	.word Dixie_StateTeamJump+1
 _08037FCC:
 	ldr r0, _08037FD0 @ =0x080549F5
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037FD0:
 	.word Kiddy_StateTeamJump+1
 _08037FD4:
@@ -16569,14 +16569,14 @@ _08037FD4:
 	cmp r0, #1
 	bne _08037FF0
 	ldr r0, _08037FEC @ =0x08046A61
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037FE8:
 	.word gGameState
 _08037FEC:
 	.word Dixie_StateBarrelCarryJump+1
 _08037FF0:
 	ldr r0, _08037FF4 @ =0x08053721
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08037FF4:
 	.word Kiddy_StateBarrelCarryJump+1
 _08037FF8:
@@ -16585,14 +16585,14 @@ _08037FF8:
 	cmp r0, #1
 	bne _0803800C
 	ldr r0, _08038008 @ =0x0803CD6D
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08038004:
 	.word gGameState
 _08038008:
 	.word Dixie_StateJump+1
 _0803800C:
 	ldr r0, _08038010 @ =0x0804A9C9
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08038010:
 	.word Kiddy_StateJump+1
 _08038014:
@@ -16607,7 +16607,7 @@ _08038014:
 	bne _08038034
 	ldr r0, _08038030 @ =0x0803DD29
 	str r0, [r6, #0x5c]
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _0803802C:
 	.word gGameState
 _08038030:
@@ -16615,7 +16615,7 @@ _08038030:
 _08038034:
 	ldr r0, _0803803C @ =0x0804B5B1
 	str r0, [r6, #0x5c]
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 	.incbin "baserom_eu.gba", 0x3803A, 0x2
 _0803803C:
 	.word Kiddy_StateRollChain+1
@@ -16646,7 +16646,7 @@ _0803804A:
 	adds r0, r0, r1
 	str r0, [r6, #4]
 	ldr r0, _08038080 @ =0x0803D8BD
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08038074:
 	.word gPlayerData
 _08038078:
@@ -16696,7 +16696,7 @@ _080380CC:
 	cmp r0, #1
 	bne _080380E4
 	ldr r0, _080380E0 @ =0x080482BD
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _080380D8:
 	.word gPartnerData
 _080380DC:
@@ -16705,7 +16705,7 @@ _080380E0:
 	.word Dixie_StateTeamHardFall+1
 _080380E4:
 	ldr r0, _080380E8 @ =0x08054F35
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _080380E8:
 	.word Kiddy_StateTeamHardFall+1
 _080380EC:
@@ -16722,17 +16722,17 @@ _080380EC:
 	ldr r0, [r0]
 	cmp r0, #0x17
 	bne _08038108
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08038108:
 	cmp r0, #0x17
 	bgt _08038112
 	cmp r0, #0x16
 	beq _08038118
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08038112:
 	cmp r0, #0x1a
 	beq _08038140
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 _08038118:
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0x88]
@@ -16744,7 +16744,7 @@ _08038118:
 	cmp r0, #1
 	bne _08038138
 	ldr r0, _08038134 @ =0x08043861
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 	.incbin "baserom_eu.gba", 0x3812E, 0x2
 _08038130:
 	.word gGameState
@@ -16752,7 +16752,7 @@ _08038134:
 	.word Dixie_StateEllieHardFall+1
 _08038138:
 	ldr r0, _0803813C @ =0x08050AAD
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _0803813C:
 	.word Kiddy_StateEllieHardFall+1
 _08038140:
@@ -16766,7 +16766,7 @@ _08038140:
 	cmp r0, #1
 	bne _08038160
 	ldr r0, _0803815C @ =0x080452A1
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 	.incbin "baserom_eu.gba", 0x38156, 0x2
 _08038158:
 	.word gGameState
@@ -16774,7 +16774,7 @@ _0803815C:
 	.word Dixie_StateSquitterHardFall+1
 _08038160:
 	ldr r0, _08038164 @ =0x080522A9
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08038164:
 	.word Kiddy_StateSquitterHardFall+1
 _08038168:
@@ -16783,21 +16783,19 @@ _08038168:
 	cmp r0, #1
 	bne _0803817C
 	ldr r0, _08038178 @ =0x0803D8BD
-	b sub_0803817E
+	b PlayerKong_ResolveContacts_L7CD2
 _08038174:
 	.word gGameState
 _08038178:
 	.word Dixie_StateHardFall+1
 _0803817C:
 	ldr r0, _08038188 @ =0x0804B2A9
-
-	thumb_func_start sub_0803817E
-sub_0803817E:
+PlayerKong_ResolveContacts_L7CD2:
 _0803817E:
 	str r0, [r6, #0x5c]
 	movs r0, #0
 	str r0, [r6, #0x68]
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 	.incbin "baserom_eu.gba", 0x38186, 0x2
 _08038188:
 	.word Kiddy_StateHardFall+1
@@ -16837,7 +16835,7 @@ _080381C6:
 	ldr r1, _080381D8 @ =gGameState
 	movs r0, #0
 	strb r0, [r1, #0x1e]
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 	.incbin "baserom_eu.gba", 0x381D2, 0x2
 _080381D4:
 	.word Dixie_StateToboggan+1
@@ -16866,7 +16864,7 @@ _080381FA:
 	str r0, [r6, #0x68]
 	ldr r0, [sp, #0x88]
 	str r1, [r0, #0x74]
-	b sub_08038248
+	b PlayerKong_ResolveContacts_L7D9C
 	.incbin "baserom_eu.gba", 0x38206, 0x2
 _08038208:
 	.word Kiddy_StateRideObject+1
@@ -16874,7 +16872,7 @@ _0803820C:
 	mov r0, sp
 	ldrb r0, [r0, #4]
 	cmp r0, #0
-	beq sub_08038248
+	beq PlayerKong_ResolveContacts_L7D9C
 	ldr r0, _08038228 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
@@ -16903,9 +16901,7 @@ _0803823E:
 	str r0, [r6, #0x68]
 	ldr r3, [sp, #0x88]
 	str r0, [r3, #0x74]
-
-	thumb_func_start sub_08038248
-sub_08038248:
+PlayerKong_ResolveContacts_L7D9C:
 _08038248:
 	ldr r0, _08038278 @ =gBackground
 	ldr r0, [r0]
@@ -16977,9 +16973,8 @@ _080382CA:
 	movs r0, #0
 	ldr r1, [sp, #0x94]
 	str r0, [r1]
-
-	thumb_func_start sub_080382D0
-sub_080382D0:
+PlayerKong_ResolveContacts_L7E24:
+_080382D0:
 	add sp, #0x98
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -17456,11 +17451,9 @@ PlayerKong_ScanSensorHits:
 	adds r6, r1, #0
 	mov r8, r2
 	cmp r6, #0
-	bne sub_08038780
-	bl sub_0803ACD6
-
-	thumb_func_start sub_08038780
-sub_08038780:
+	bne PlayerKong_ScanSensorHits_L82D4
+	bl PlayerKong_ScanSensorHits_LA7AE
+PlayerKong_ScanSensorHits_L82D4:
 _08038780:
 	ldr r5, [r6, #0xc]
 	ldr r0, [r6, #0x10]
@@ -17469,12 +17462,12 @@ _08038780:
 	adds r2, r0, #0
 	cmp r1, #0
 	beq _08038792
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038792:
 	ldr r3, [r6, #0x14]
 	cmp r3, #0x7c
 	bls _0803879C
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803879C:
 	lsls r0, r3, #2
 	ldr r1, _080387A8 @ =0x080387AC
@@ -17613,7 +17606,7 @@ _080389A0:
 	bl Player_IsHanging
 	cmp r0, #0
 	bne _080389AC
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080389AC:
 	ldr r0, [r5, #0x14]
 	mov r1, r8
@@ -17621,7 +17614,7 @@ _080389AC:
 	movs r2, #0x12
 	ldrsh r0, [r0, r2]
 	str r0, [r1]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080389BC:
 	ldr r0, _08038A4C @ =gPlayerData
 	ldr r1, [r0]
@@ -17631,17 +17624,17 @@ _080389BC:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080389D0
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080389D0:
 	ldr r0, [r1, #0x70]
 	cmp r0, #0
 	beq _080389DA
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080389DA:
 	ldr r0, [r1, #0x74]
 	cmp r0, #0
 	beq _080389E4
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080389E4:
 	bl Player_IsJumping
 	cmp r0, #0
@@ -17655,12 +17648,12 @@ _080389E4:
 	bl Player_IsBarrelBlasted
 	cmp r0, #0
 	bne _08038A08
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038A08:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _08038A14
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038A14:
 	bl Partner_IsThrown
 	cmp r0, #0
@@ -17668,22 +17661,22 @@ _08038A14:
 	bl Partner_IsThrownMode13
 	cmp r0, #0
 	bne _08038A28
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038A28:
 	bl Partner_IsReturningToLead
 	cmp r0, #0
 	beq _08038A34
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038A34:
 	bl Player_IsClearingLevel
 	cmp r0, #0
 	beq _08038A40
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038A40:
 	mov r0, r8
 	adds r0, #0x80
 	str r5, [r0]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 	movs r0, r0
 _08038A4C:
 	.word gPlayerData
@@ -17696,7 +17689,7 @@ _08038A50:
 	bl Player_IsJoiningPartner
 	cmp r0, #0
 	bne _08038A66
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038A66:
 	ldr r1, [r4]
 	movs r4, #0xce
@@ -17705,7 +17698,7 @@ _08038A66:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08038A78
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038A78:
 	movs r2, #0xd4
 	lsls r2, r2, #2
@@ -17764,12 +17757,12 @@ _08038AF0:
 	ldr r1, [r6, #0x10]
 	movs r0, #4
 	str r0, [r1, #0x14]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038AFA:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _08038B06
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038B06:
 	ldr r0, _08038B40 @ =gPlayerData
 	ldr r0, [r0]
@@ -17783,7 +17776,7 @@ _08038B06:
 	ldr r0, [r2, #0x44]
 	cmp r0, r5
 	bne _08038B22
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038B22:
 	ldr r0, [r6, #0x10]
 	adds r0, #0x14
@@ -17796,7 +17789,7 @@ _08038B22:
 	bl Collision_SpawnHitEffect
 	mov r1, r8
 	adds r1, #0x40
-	bl sub_0803AABA
+	bl PlayerKong_ScanSensorHits_LA592
 	movs r0, r0
 _08038B40:
 	.word gPlayerData
@@ -17805,7 +17798,7 @@ _08038B44:
 _08038B48:
 	mov r1, r8
 	adds r1, #0x40
-	bl sub_0803AAC8
+	bl PlayerKong_ScanSensorHits_LA5A0
 _08038B50:
 	ldr r0, _08038BC4 @ =gGameState
 	ldr r0, [r0, #0x14]
@@ -17848,7 +17841,7 @@ _08038B7E:
 _08038BA0:
 	cmp r3, r2
 	blt _08038BA8
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038BA8:
 	ldr r0, _08038BC8 @ =gPlayerData
 	ldr r1, [r0]
@@ -17856,12 +17849,12 @@ _08038BA8:
 	adds r4, r0, #0
 	cmp r1, #0
 	blt _08038BB8
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038BB8:
 	ldr r1, [r4]
 	movs r0, #0
 	str r0, [r1, #0x2c]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 	movs r0, r0
 _08038BC4:
 	.word gGameState
@@ -17879,12 +17872,12 @@ _08038BDC:
 	bl Player_IsLanding
 	cmp r0, #0
 	beq _08038BE8
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038BE8:
 	bl Player_IsTeamLanding
 	cmp r0, #0
 	beq _08038BF4
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038BF4:
 	mov r3, sb
 	ldr r0, [r3]
@@ -17894,7 +17887,7 @@ _08038BF4:
 	ldr r1, [r6, #0x10]
 	movs r0, #3
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _08038C0A:
 	bl Player_IsLanding
 	cmp r0, #0
@@ -17902,13 +17895,13 @@ _08038C0A:
 	bl Player_IsLanding
 	cmp r0, #0
 	bne _08038C1E
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038C1E:
 	mov r4, sb
 	ldr r0, [r4, #0x68]
 	cmp r0, #4
 	bgt _08038C2A
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038C2A:
 	movs r1, #0x18
 	ldrsh r0, [r5, r1]
@@ -17999,7 +17992,7 @@ _08038CD4:
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #7]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 	movs r0, r0
 _08038CE0:
 	.word 0xFFFFFD80
@@ -18016,7 +18009,7 @@ _08038CEC:
 	adds r7, r0, #0
 	cmp r1, #0x16
 	bls _08038D00
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038D00:
 	lsls r0, r1, #2
 	ldr r1, _08038D10 @ =0x08038D14
@@ -18099,12 +18092,12 @@ _08038DB8:
 	ldr r0, [r5]
 	cmp r1, r0
 	blt _08038DD6
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038DD6:
 	ldr r0, _08038DE8 @ =0xFFFFFE00
 	mov r3, r8
 	str r0, [r3, #8]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038DE0:
 	.word gPlayerData
 _08038DE4:
@@ -18120,7 +18113,7 @@ _08038DEC:
 	adds r7, r0, #0
 	cmp r1, #0x26
 	bls _08038E00
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038E00:
 	lsls r0, r1, #2
 	ldr r1, _08038E10 @ =0x08038E14
@@ -18184,7 +18177,7 @@ _08038EB0:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08038ECE:
 	bl Player_IsLanding
 	cmp r0, #0
@@ -18199,13 +18192,13 @@ _08038EDE:
 	bl Player_IsTeamLanding
 	cmp r0, #0
 	bne _08038EF2
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038EF2:
 	mov r1, sb
 	ldr r0, [r1, #0x68]
 	cmp r0, #5
 	bgt _08038EFE
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038EFE:
 	movs r0, #1
 	mov r2, r8
@@ -18226,7 +18219,7 @@ _08038F1C:
 	ldr r1, [r6, #0x10]
 	movs r0, #3
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 	movs r0, r0
 _08038F28:
 	.word 0xFFFFFD00
@@ -18270,7 +18263,7 @@ _08038F70:
 	movs r0, #3
 _08038F74:
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 	movs r0, r0
 _08038F7C:
 	.word 0xFFFFFD00
@@ -18284,7 +18277,7 @@ _08038F84:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08038F96:
 	ldr r0, _08038FB4 @ =gPlayerActor
 	ldr r1, [r0]
@@ -18294,7 +18287,7 @@ _08038F96:
 	adds r7, r0, #0
 	cmp r1, #0x16
 	bls _08038FAA
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08038FAA:
 	lsls r0, r1, #2
 	ldr r1, _08038FB8 @ =0x08038FBC
@@ -18341,7 +18334,7 @@ _08039018:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039036:
 	ldr r0, _0803905C @ =gPlayerData
 	ldr r0, [r0]
@@ -18351,7 +18344,7 @@ _08039036:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803904A
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803904A:
 	movs r0, #1
 	mov r3, r8
@@ -18360,7 +18353,7 @@ _0803904A:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803905C:
 	.word gPlayerData
 _08039060:
@@ -18372,7 +18365,7 @@ _08039060:
 	adds r7, r0, #0
 	cmp r1, #0x16
 	bls _08039074
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039074:
 	lsls r0, r1, #2
 	ldr r1, _08039084 @ =0x08039088
@@ -18413,14 +18406,14 @@ _080390E4:
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
 	bgt _080390F2
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080390F2:
 	ldr r0, [r7]
 	adds r1, r2, #0
 	bl PlayerKong_CanStomp
 	cmp r0, #0
 	bne _08039102
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039102:
 	movs r0, #1
 	mov r4, r8
@@ -18429,7 +18422,7 @@ _08039102:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039114:
 	.word gPlayerData
 _08039118:
@@ -18440,7 +18433,7 @@ _08039118:
 	subs r0, #1
 	cmp r0, #0x16
 	bls _0803912A
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803912A:
 	lsls r0, r0, #2
 	ldr r1, _08039138 @ =0x0803913C
@@ -18485,14 +18478,14 @@ _08039198:
 	bl PlayerKong_CanStomp
 	cmp r0, #0
 	bne _080391B4
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080391B4:
 	ldr r0, _080391D8 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
 	bge _080391C2
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080391C2:
 	movs r0, #1
 	mov r1, r8
@@ -18501,7 +18494,7 @@ _080391C2:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r4]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _080391D4:
 	.word gPlayerActor
 _080391D8:
@@ -18511,7 +18504,7 @@ _080391DC:
 	bl BelchaKnik_IsFlipping
 	cmp r0, #0
 	beq _080391EA
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080391EA:
 	ldr r4, _0803920C @ =gPlayerActor
 	ldr r0, [r4]
@@ -18526,7 +18519,7 @@ _080391EA:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r4]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _0803920C:
 	.word gPlayerActor
@@ -18539,7 +18532,7 @@ _08039210:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039224
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039224:
 	movs r0, #1
 	mov r1, r8
@@ -18548,7 +18541,7 @@ _08039224:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r4]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _08039238:
 	.word gPlayerData
@@ -18566,7 +18559,7 @@ _0803923C:
 	ands r0, r1
 	cmp r0, #0
 	bne _0803925C
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803925C:
 	movs r3, #0xd4
 	lsls r3, r3, #2
@@ -18574,7 +18567,7 @@ _0803925C:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803926C
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803926C:
 	ldr r0, _080392AC @ =gPlayerActor
 	ldr r0, [r0]
@@ -18584,26 +18577,26 @@ _0803926C:
 	ands r0, r1
 	cmp r0, #0
 	bne _08039280
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039280:
 	ldr r0, [r2, #0x70]
 	cmp r0, #0
 	beq _0803928A
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803928A:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _08039296
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039296:
 	ldr r1, [r4]
 	ldr r0, [r1, #0x74]
 	cmp r0, #0
 	beq _080392A2
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080392A2:
 	str r5, [r1, #0x6c]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080392A8:
 	.word gPlayerData
 _080392AC:
@@ -18618,7 +18611,7 @@ _080392B0:
 	ldr r1, [r6, #0x10]
 	movs r0, #8
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _080392C8:
 	bl Player_IsWalking
 	cmp r0, #0
@@ -18642,10 +18635,10 @@ _080392F0:
 	ldr r1, [r6, #0x10]
 	movs r0, #2
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _08039300:
 	bl Player_IsPuttingDownBarrel
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039308:
 	ldr r0, _0803932C @ =gPlayerData
 	ldr r1, [r0]
@@ -18662,7 +18655,7 @@ _08039308:
 	movs r0, #1
 	mov r1, r8
 	strb r0, [r1, #6]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 	movs r0, r0
 _0803932C:
 	.word gPlayerData
@@ -18675,7 +18668,7 @@ _08039330:
 	adds r7, r0, #0
 	cmp r1, #0x27
 	bls _08039344
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039344:
 	lsls r0, r1, #2
 	ldr r1, _08039354 @ =0x08039358
@@ -18754,7 +18747,7 @@ _08039414:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _08039434:
 	.word gPlayerData
@@ -18766,7 +18759,7 @@ _08039438:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803944A:
 	ldr r0, [r4]
 	movs r1, #0xda
@@ -18775,7 +18768,7 @@ _0803944A:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803945C
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803945C:
 	movs r0, #1
 	mov r2, r8
@@ -18784,7 +18777,7 @@ _0803945C:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803946E:
 	ldr r0, _0803948C @ =gPlayerActor
 	ldr r0, [r0]
@@ -18793,7 +18786,7 @@ _0803946E:
 	subs r0, #1
 	cmp r0, #0x27
 	bls _08039480
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039480:
 	lsls r0, r0, #2
 	ldr r1, _08039490 @ =0x08039494
@@ -18849,7 +18842,7 @@ _08039534:
 	movs r0, #1
 	mov r3, r8
 	strb r0, [r3, #5]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803953E:
 	ldr r0, _0803955C @ =gPlayerData
 	ldr r1, [r0]
@@ -18863,7 +18856,7 @@ _0803953E:
 	beq _08039560
 	movs r0, #0x16
 	str r0, [r2, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 	movs r0, r0
 _0803955C:
 	.word gPlayerData
@@ -18876,7 +18869,7 @@ _08039560:
 	adds r7, r0, #0
 	cmp r1, #0x27
 	bls _08039574
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039574:
 	lsls r0, r1, #2
 	ldr r1, _08039584 @ =0x08039588
@@ -18944,7 +18937,7 @@ _08039628:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803964E:
 	ldr r0, _08039674 @ =gPlayerData
 	ldr r0, [r0]
@@ -18954,7 +18947,7 @@ _0803964E:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039662
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039662:
 	movs r0, #1
 	mov r2, r8
@@ -18963,7 +18956,7 @@ _08039662:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039674:
 	.word gPlayerData
 _08039678:
@@ -18975,12 +18968,12 @@ _08039678:
 	bl Player_IsLanding
 	cmp r0, #0
 	beq _08039690
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039690:
 	bl Player_IsTeamLanding
 	cmp r0, #0
 	beq _0803969C
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803969C:
 	ldr r0, [r7]
 	ldr r1, [r0]
@@ -19008,7 +19001,7 @@ _080396BC:
 	ldr r1, [r6, #0x10]
 	movs r0, #3
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _080396D0:
 	.word 0xFFFFFD00
 _080396D4:
@@ -19020,7 +19013,7 @@ _080396D4:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080396E8
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080396E8:
 	movs r0, #1
 	mov r3, r8
@@ -19029,7 +19022,7 @@ _080396E8:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _080396FC:
 	.word gPlayerData
@@ -19061,7 +19054,7 @@ _08039720:
 	movs r0, #3
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _08039738:
 	.word 0xFFFFFD00
@@ -19073,7 +19066,7 @@ _0803973C:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803974E
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803974E:
 	movs r0, #1
 	mov r4, r8
@@ -19082,7 +19075,7 @@ _0803974E:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039760:
 	ldr r0, [r4]
 	movs r1, #0xd6
@@ -19105,7 +19098,7 @@ _08039776:
 	ldr r1, [r6, #0x10]
 	movs r0, #7
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 	movs r0, r0
 _08039790:
 	.word gGameState
@@ -19126,12 +19119,12 @@ _080397AE:
 	bl Player_IsLanding
 	cmp r0, #0
 	beq _080397BA
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080397BA:
 	bl Player_IsTeamLanding
 	cmp r0, #0
 	beq _080397C6
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080397C6:
 	ldr r0, [r7]
 	ldr r1, [r0]
@@ -19158,7 +19151,7 @@ _080397E4:
 	ldr r1, [r6, #0x10]
 	movs r0, #3
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _080397F8:
 	.word 0xFFFFFD00
 _080397FC:
@@ -19169,7 +19162,7 @@ _080397FC:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803980E:
 	ldr r0, [r7]
 	adds r1, r2, #0
@@ -19186,7 +19179,7 @@ _0803980E:
 	movs r0, #0x11
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039834:
 	ldr r0, _0803985C @ =gPlayerData
 	ldr r0, [r0]
@@ -19196,7 +19189,7 @@ _08039834:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039848
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039848:
 	movs r0, #1
 	mov r2, r8
@@ -19205,7 +19198,7 @@ _08039848:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _0803985C:
 	.word gPlayerData
@@ -19230,7 +19223,7 @@ _08039860:
 	ldr r0, [r6, #0x14]
 	cmp r0, #0x49
 	beq _0803988E
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803988E:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x1c
@@ -19240,7 +19233,7 @@ _0803988E:
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 	movs r0, r0
 _080398A4:
 	.word gPlayerData
@@ -19253,7 +19246,7 @@ _080398AC:
 	subs r0, #3
 	cmp r0, #0x14
 	bls _080398BC
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080398BC:
 	lsls r0, r0, #2
 	ldr r1, _080398C8 @ =0x080398CC
@@ -19293,7 +19286,7 @@ _08039920:
 	adds r7, r0, #0
 	cmp r1, #0x27
 	bls _08039934
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039934:
 	lsls r0, r1, #2
 	ldr r1, _08039944 @ =0x08039948
@@ -19353,7 +19346,7 @@ _080399E8:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080399FA
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _080399FA:
 	movs r0, #1
 	mov r1, r8
@@ -19362,7 +19355,7 @@ _080399FA:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039A0C:
 	ldr r0, [r4]
 	movs r2, #0xda
@@ -19371,7 +19364,7 @@ _08039A0C:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039A1E
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039A1E:
 	movs r0, #1
 	mov r3, r8
@@ -19380,12 +19373,12 @@ _08039A1E:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039A30:
 	movs r0, #0x12
 	str r0, [r2, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039A3A:
 	movs r0, #1
 	mov r4, r8
@@ -19394,7 +19387,7 @@ _08039A3A:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039A4C:
 	ldr r0, _08039A84 @ =gPlayerData
 	ldr r1, [r0]
@@ -19406,7 +19399,7 @@ _08039A4C:
 	adds r4, r0, #0
 	cmp r1, #0
 	beq _08039A64
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039A64:
 	ldr r0, _08039A88 @ =gPlayerActor
 	ldr r1, [r0]
@@ -19416,7 +19409,7 @@ _08039A64:
 	adds r7, r0, #0
 	cmp r1, #0x27
 	bls _08039A78
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039A78:
 	lsls r0, r1, #2
 	ldr r1, _08039A8C @ =0x08039A90
@@ -19479,7 +19472,7 @@ _08039B30:
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
 	bgt _08039B46
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039B46:
 	movs r0, #1
 	mov r4, r8
@@ -19487,7 +19480,7 @@ _08039B46:
 	ldr r1, [r6, #0x10]
 	movs r0, #7
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 	movs r0, r0
 _08039B58:
 	.word gPlayerData
@@ -19499,7 +19492,7 @@ _08039B5C:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039B6E
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039B6E:
 	movs r0, #1
 	mov r2, r8
@@ -19508,7 +19501,7 @@ _08039B6E:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039B80:
 	bl Player_IsLanding
 	cmp r0, #0
@@ -19516,13 +19509,13 @@ _08039B80:
 	bl Player_IsLanding
 	cmp r0, #0
 	bne _08039B94
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039B94:
 	mov r3, sb
 	ldr r0, [r3, #0x68]
 	cmp r0, #5
 	bgt _08039BA0
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039BA0:
 	movs r0, #1
 	mov r4, r8
@@ -19536,7 +19529,7 @@ _08039BA0:
 	ldr r1, [r6, #0x10]
 	movs r0, #3
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _08039BBC:
 	.word gPlayerData
 _08039BC0:
@@ -19554,7 +19547,7 @@ _08039BC4:
 	beq _08039BE4
 	movs r0, #0x16
 	str r0, [r2, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _08039BE0:
 	.word gPlayerData
 _08039BE4:
@@ -19566,7 +19559,7 @@ _08039BE4:
 	adds r7, r0, #0
 	cmp r1, #0x27
 	bls _08039BF8
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039BF8:
 	lsls r0, r1, #2
 	ldr r1, _08039C08 @ =0x08039C0C
@@ -19626,7 +19619,7 @@ _08039CAC:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039CBE
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039CBE:
 	movs r0, #1
 	mov r2, r8
@@ -19635,7 +19628,7 @@ _08039CBE:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039CD0:
 	ldr r0, [r4]
 	movs r3, #0xda
@@ -19644,7 +19637,7 @@ _08039CD0:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039CE2
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039CE2:
 	movs r0, #1
 	mov r4, r8
@@ -19653,12 +19646,12 @@ _08039CE2:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039CF4:
 	movs r0, #0x12
 	str r0, [r2, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039CFE:
 	ldr r0, [r7]
 	adds r1, r6, #0
@@ -19675,7 +19668,7 @@ _08039CFE:
 	movs r0, #8
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039D24:
 	ldr r0, _08039D4C @ =gPlayerData
 	ldr r0, [r0]
@@ -19685,7 +19678,7 @@ _08039D24:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039D38
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039D38:
 	movs r0, #1
 	mov r3, r8
@@ -19694,7 +19687,7 @@ _08039D38:
 	movs r0, #0xa
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _08039D4C:
 	.word gPlayerData
@@ -19705,7 +19698,7 @@ _08039D50:
 	ldr r1, [r6, #0x10]
 	movs r0, #7
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _08039D60:
 	ldr r0, _08039D7C @ =gPlayerData
 	ldr r1, [r0]
@@ -19719,7 +19712,7 @@ _08039D60:
 	beq _08039D80
 	movs r0, #0x16
 	str r0, [r2, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _08039D7C:
 	.word gPlayerData
 _08039D80:
@@ -19731,7 +19724,7 @@ _08039D80:
 	adds r7, r0, #0
 	cmp r1, #0x27
 	bls _08039D94
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039D94:
 	lsls r0, r1, #2
 	ldr r1, _08039DA4 @ =0x08039DA8
@@ -19799,7 +19792,7 @@ _08039E48:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039E6E:
 	ldr r0, _08039E94 @ =gPlayerData
 	ldr r0, [r0]
@@ -19809,7 +19802,7 @@ _08039E6E:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039E82
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039E82:
 	movs r0, #1
 	mov r3, r8
@@ -19818,7 +19811,7 @@ _08039E82:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039E94:
 	.word gPlayerData
 _08039E98:
@@ -19829,7 +19822,7 @@ _08039E98:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039EAA
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039EAA:
 	movs r0, #1
 	mov r1, r8
@@ -19838,7 +19831,7 @@ _08039EAA:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039EBC:
 	ldr r0, [r7]
 	adds r1, r2, #0
@@ -19855,7 +19848,7 @@ _08039EBC:
 	movs r0, #0x11
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039EE2:
 	ldr r0, _08039F08 @ =gPlayerData
 	ldr r0, [r0]
@@ -19865,7 +19858,7 @@ _08039EE2:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08039EF6
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039EF6:
 	movs r0, #1
 	mov r4, r8
@@ -19874,14 +19867,14 @@ _08039EF6:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039F08:
 	.word gPlayerData
 _08039F0C:
 	movs r0, #0x12
 	str r0, [r2, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039F16:
 	movs r2, #0
 	cmp r3, #0x47
@@ -19945,12 +19938,12 @@ _08039F78:
 	movs r0, #8
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039F8A:
 	ldr r0, [r1]
 	cmp r0, #0
 	beq _08039F94
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039F94:
 	movs r0, #1
 	mov r4, r8
@@ -19959,14 +19952,14 @@ _08039F94:
 	movs r0, #0xa
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _08039FA6:
 	ldr r0, _08039FDC @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
 	bgt _08039FB4
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039FB4:
 	bl Player_IsJumping
 	cmp r0, #0
@@ -19977,12 +19970,12 @@ _08039FB4:
 	bl Player_IsInFallState
 	cmp r0, #0
 	bne _08039FD0
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039FD0:
 	ldr r1, [r6, #0x10]
 	movs r0, #7
 	str r0, [r1, #0x14]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 	movs r0, r0
 _08039FDC:
 	.word gPlayerData
@@ -19993,7 +19986,7 @@ _08039FE0:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	str r4, [r0]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _08039FF0:
 	.word gPlayerData
 _08039FF4:
@@ -20073,7 +20066,7 @@ _0803A0BC:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803A0E2:
 	ldr r0, _0803A100 @ =gPlayerData
 	ldr r1, [r0]
@@ -20088,7 +20081,7 @@ _0803A0E2:
 	movs r0, #0x16
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803A100:
 	.word gPlayerData
 _0803A104:
@@ -20098,7 +20091,7 @@ _0803A104:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A114
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A114:
 	movs r0, #1
 	mov r3, r8
@@ -20107,7 +20100,7 @@ _0803A114:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803A126:
 	ldr r0, _0803A144 @ =gPlayerData
 	ldr r1, [r0]
@@ -20121,7 +20114,7 @@ _0803A126:
 	movs r0, #0x16
 	str r0, [r2, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _0803A144:
 	.word gPlayerData
@@ -20132,7 +20125,7 @@ _0803A148:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A158
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A158:
 	movs r0, #1
 	mov r1, r8
@@ -20141,7 +20134,7 @@ _0803A158:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803A16A:
 	adds r0, r5, #0
 	movs r1, #0
@@ -20152,7 +20145,7 @@ _0803A16A:
 	ldr r1, [r6, #0x10]
 	movs r0, #8
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _0803A182:
 	adds r0, r5, #0
 	movs r1, #1
@@ -20163,7 +20156,7 @@ _0803A182:
 	ldr r1, [r6, #0x10]
 	movs r0, #7
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _0803A19A:
 	ldr r0, _0803A1B8 @ =gPlayerData
 	ldr r1, [r0]
@@ -20177,7 +20170,7 @@ _0803A19A:
 	movs r0, #0x16
 	str r0, [r2, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _0803A1B8:
 	.word gPlayerData
@@ -20188,7 +20181,7 @@ _0803A1BC:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A1CC
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A1CC:
 	movs r0, #1
 	mov r1, r8
@@ -20197,7 +20190,7 @@ _0803A1CC:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803A1DE:
 	ldr r0, _0803A1FC @ =gPlayerData
 	ldr r1, [r0]
@@ -20211,7 +20204,7 @@ _0803A1DE:
 	movs r0, #0x16
 	str r0, [r2, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _0803A1FC:
 	.word gPlayerData
@@ -20222,7 +20215,7 @@ _0803A200:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A210
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A210:
 	movs r0, #1
 	mov r3, r8
@@ -20231,7 +20224,7 @@ _0803A210:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803A222:
 	ldr r0, [r7]
 	adds r1, r2, #0
@@ -20251,7 +20244,7 @@ _0803A222:
 	ldr r1, [r6, #0x10]
 	movs r0, #0x11
 	str r0, [r1, #0x14]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A250:
 	ldr r0, _0803A270 @ =gPlayerData
 	ldr r1, [r0]
@@ -20266,7 +20259,7 @@ _0803A250:
 	movs r0, #0x16
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _0803A270:
 	.word gPlayerData
@@ -20277,7 +20270,7 @@ _0803A274:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A284
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A284:
 	movs r0, #1
 	mov r1, r8
@@ -20286,7 +20279,7 @@ _0803A284:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803A296:
 	mov r1, r8
 	adds r1, #0x7c
@@ -20296,7 +20289,7 @@ _0803A296:
 	movs r0, #0x12
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803A2AA:
 	ldr r0, _0803A2C8 @ =gPlayerData
 	ldr r1, [r0]
@@ -20310,7 +20303,7 @@ _0803A2AA:
 	movs r0, #0x16
 	str r0, [r2, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _0803A2C8:
 	.word gPlayerData
@@ -20321,7 +20314,7 @@ _0803A2CC:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A2DC
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A2DC:
 	movs r0, #1
 	mov r3, r8
@@ -20330,7 +20323,7 @@ _0803A2DC:
 	movs r0, #2
 	str r0, [r1, #0x14]
 	ldr r0, [r7]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 _0803A2EE:
 	ldr r0, _0803A32C @ =gPlayerData
 	ldr r1, [r0]
@@ -20360,7 +20353,7 @@ _0803A2EE:
 	bl HitEffect_SpawnAt
 _0803A324:
 	bl Ripsaw_Resume
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A32C:
 	.word gPlayerData
 _0803A330:
@@ -20370,14 +20363,14 @@ _0803A330:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _0803A340
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A340:
 	b _0803A324
 _0803A342:
 	bl Nibbla181_IsAttackingOrAbsent
 	cmp r0, #0
 	bne _0803A34E
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A34E:
 	ldr r0, _0803A36C @ =gPlayerData
 	ldr r1, [r0]
@@ -20391,7 +20384,7 @@ _0803A34E:
 	ldr r1, [r6, #0x10]
 	movs r0, #0x16
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 	movs r0, r0
 _0803A36C:
 	.word gPlayerData
@@ -20402,7 +20395,7 @@ _0803A370:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A380
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A380:
 	movs r0, #1
 	mov r3, r8
@@ -20410,7 +20403,7 @@ _0803A380:
 	ldr r1, [r6, #0x10]
 	movs r0, #2
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _0803A390:
 	ldr r0, _0803A3AC @ =gPlayerData
 	ldr r1, [r0]
@@ -20423,7 +20416,7 @@ _0803A390:
 	beq _0803A3B0
 	movs r0, #0x16
 	str r0, [r2, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 	movs r0, r0
 _0803A3AC:
 	.word gPlayerData
@@ -20434,7 +20427,7 @@ _0803A3B0:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A3C0
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A3C0:
 	movs r0, #1
 	mov r1, r8
@@ -20442,7 +20435,7 @@ _0803A3C0:
 	ldr r1, [r6, #0x10]
 	movs r0, #2
 	str r0, [r1, #0x14]
-	bl sub_0803AC6C
+	bl PlayerKong_ScanSensorHits_LA744
 _0803A3D0:
 	ldrh r0, [r5, #0x18]
 	subs r0, #0x8c
@@ -20468,7 +20461,7 @@ _0803A3D0:
 	movs r0, #7
 	str r0, [r1, #0x14]
 	ldr r0, [r4]
-	bl sub_0803AC70
+	bl PlayerKong_ScanSensorHits_LA748
 	movs r0, r0
 _0803A408:
 	.word gPlayerActor
@@ -20487,7 +20480,7 @@ _0803A420:
 	bl Player_IsInLevelEnd2
 	cmp r0, #0
 	beq _0803A42C
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A42C:
 	ldr r4, _0803A478 @ =gBackground
 	ldr r0, [r4]
@@ -20517,14 +20510,14 @@ _0803A44C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0803A46A
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A46A:
 	movs r1, #1
 	mov r3, r8
 	strb r1, [r3, #0x10]
 	ldr r0, [r6, #0x10]
 	str r1, [r0, #0x14]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A478:
 	.word gBackground
 _0803A47C:
@@ -20534,25 +20527,25 @@ _0803A480:
 _0803A484:
 	mov r4, r8
 	str r6, [r4, #0x74]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A48C:
 	mov r0, r8
 	str r6, [r0, #0x70]
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A494:
 	ldr r0, _0803A4A4 @ =gPlayerActor
 	ldr r0, [r0]
 	adds r1, r5, #0
 	adds r2, r6, #0
 	bl Collision_SendCollectWithEffect
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A4A4:
 	.word gPlayerActor
 _0803A4A8:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _0803A4B4
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A4B4:
 	ldr r0, _0803A4EC @ =gPlayerData
 	ldr r0, [r0]
@@ -20566,7 +20559,7 @@ _0803A4B4:
 	ldr r0, [r2, #0x3c]
 	cmp r0, r5
 	bne _0803A4D0
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 _0803A4D0:
 	ldr r1, [r6, #0x10]
 	movs r0, #4
@@ -20579,7 +20572,7 @@ _0803A4D0:
 	bl Collision_SpawnHitEffect
 	mov r1, r8
 	adds r1, #0x38
-	b sub_0803AABA
+	b PlayerKong_ScanSensorHits_LA592
 	.incbin "baserom_eu.gba", 0x3A4EA, 0x2
 _0803A4EC:
 	.word gPlayerData
@@ -20588,14 +20581,14 @@ _0803A4F0:
 _0803A4F4:
 	mov r1, r8
 	adds r1, #0x38
-	b sub_0803AAC8
+	b PlayerKong_ScanSensorHits_LA5A0
 _0803A4FA:
 	ldr r0, _0803A50C @ =gPlayerActor
 	ldr r0, [r0]
 	adds r1, r5, #0
 	adds r2, r6, #0
 	bl Player_GrantInvincibility
-	bl sub_0803ACCC
+	bl PlayerKong_ScanSensorHits_LA7A4
 	movs r0, r0
 _0803A50C:
 	.word gPlayerActor
@@ -20603,7 +20596,7 @@ _0803A510:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _0803A51A
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A51A:
 	ldr r7, _0803A568 @ =gPlayerData
 	ldr r0, [r7]
@@ -20617,7 +20610,7 @@ _0803A51A:
 	ldr r0, [r4, #0x14]
 	cmp r0, r5
 	bne _0803A534
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A534:
 	ldr r4, [r5, #0x68]
 	ldr r1, [r6, #0x10]
@@ -20643,7 +20636,7 @@ _0803A534:
 	ldr r4, _0803A570 @ =0x00000346
 	adds r1, r1, r4
 	strh r0, [r1]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A568:
 	.word gPlayerData
 _0803A56C:
@@ -20654,13 +20647,13 @@ _0803A574:
 	movs r0, #2
 	mov r1, r8
 	strb r0, [r1, #0x11]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A57C:
 	bl Player_IsInBarrel
 	adds r7, r0, #0
 	cmp r7, #0
 	beq _0803A588
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A588:
 	ldr r2, _0803A5E4 @ =gPlayerData
 	ldr r0, [r2]
@@ -20674,7 +20667,7 @@ _0803A588:
 	ldr r0, [r4, #0x1c]
 	cmp r0, r5
 	bne _0803A5A2
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A5A2:
 	ldr r4, [r5, #0x68]
 	ldr r1, [r6, #0x10]
@@ -20706,7 +20699,7 @@ _0803A5A2:
 	adds r4, #0x40
 	strh r7, [r4]
 	str r7, [r5, #0x6c]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3A5E2, 0x2
 _0803A5E4:
 	.word gPlayerData
@@ -20718,7 +20711,7 @@ _0803A5F0:
 	movs r0, #2
 	mov r3, r8
 	strb r0, [r3, #0x18]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A5F8:
 	ldr r0, _0803A608 @ =gPlayerActor
 	ldr r0, [r0]
@@ -20726,7 +20719,7 @@ _0803A5F8:
 	adds r2, r6, #0
 	mov r3, r8
 	bl Player_HandleBarrelContact
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A608:
 	.word gPlayerActor
 _0803A60C:
@@ -20734,7 +20727,7 @@ _0803A60C:
 	adds r7, r0, #0
 	cmp r7, #0
 	beq _0803A618
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A618:
 	ldr r2, _0803A670 @ =gPlayerData
 	ldr r0, [r2]
@@ -20748,7 +20741,7 @@ _0803A618:
 	ldr r0, [r1, #0x2c]
 	cmp r0, r5
 	bne _0803A632
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A632:
 	ldr r4, [r5, #0x68]
 	ldr r1, [r6, #0x10]
@@ -20779,7 +20772,7 @@ _0803A632:
 	strh r0, [r1]
 	strh r7, [r4, #0x34]
 	strh r7, [r4, #0x36]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A670:
 	.word gPlayerData
 _0803A674:
@@ -20789,13 +20782,13 @@ _0803A678:
 _0803A67C:
 	mov r1, r8
 	adds r1, #0x28
-	b sub_0803AAC8
+	b PlayerKong_ScanSensorHits_LA5A0
 _0803A682:
 	bl Player_IsInBarrel
 	adds r7, r0, #0
 	cmp r7, #0
 	beq _0803A68E
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A68E:
 	ldr r2, _0803A6DC @ =gPlayerData
 	ldr r0, [r2]
@@ -20809,7 +20802,7 @@ _0803A68E:
 	ldr r0, [r4, #0x34]
 	cmp r0, r5
 	bne _0803A6A8
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A6A8:
 	ldr r3, [r5, #0x68]
 	ldr r1, [r6, #0x10]
@@ -20835,7 +20828,7 @@ _0803A6A8:
 	strh r7, [r3, #0xe]
 	strh r4, [r3, #0x12]
 	str r7, [r5, #0x6c]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3A6DA, 0x2
 _0803A6DC:
 	.word gPlayerData
@@ -20844,16 +20837,16 @@ _0803A6E0:
 _0803A6E4:
 	mov r1, r8
 	adds r1, #0x30
-	b sub_0803AAC8
+	b PlayerKong_ScanSensorHits_LA5A0
 _0803A6EA:
 	adds r0, r5, #0
 	adds r1, r2, #0
 	bl Player_CollectItem
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A6F4:
 	movs r0, #1
 	str r0, [r2, #0x14]
-	b sub_0803AC6C
+	b PlayerKong_ScanSensorHits_LA744
 _0803A6FA:
 	ldr r0, _0803A710 @ =gPlayerData
 	ldr r1, [r0]
@@ -20864,7 +20857,7 @@ _0803A6FA:
 	beq _0803A714
 	movs r0, #1
 	str r0, [r2, #0x14]
-	b sub_0803AC6C
+	b PlayerKong_ScanSensorHits_LA744
 	.incbin "baserom_eu.gba", 0x3A70E, 0x2
 _0803A710:
 	.word gPlayerData
@@ -20872,7 +20865,7 @@ _0803A714:
 	ldr r0, [r1, #0x30]
 	cmp r0, #0
 	bgt _0803A71C
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A71C:
 	ldr r0, _0803A738 @ =gPlayerActor
 	ldr r0, [r0]
@@ -20881,7 +20874,7 @@ _0803A71C:
 	subs r0, #3
 	cmp r0, #0xc
 	bls _0803A72C
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A72C:
 	lsls r0, r0, #2
 	ldr r1, _0803A73C @ =0x0803A740
@@ -20915,7 +20908,7 @@ _0803A774:
 	strb r1, [r3, #1]
 	ldr r0, [r6, #0x10]
 	str r1, [r0, #0x14]
-	b sub_0803AC6C
+	b PlayerKong_ScanSensorHits_LA744
 _0803A788:
 	ldr r4, _0803A800 @ =gPlayerData
 	ldr r1, [r4]
@@ -20925,22 +20918,22 @@ _0803A788:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A79A
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A79A:
 	ldr r0, [r1, #0x70]
 	cmp r0, #0
 	beq _0803A7A2
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A7A2:
 	ldr r0, [r1, #0x74]
 	cmp r0, #0
 	beq _0803A7AA
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A7AA:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _0803A7B4
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A7B4:
 	bl Partner_IsThrown
 	cmp r0, #0
@@ -20948,12 +20941,12 @@ _0803A7B4:
 	bl Partner_IsThrownMode13
 	cmp r0, #0
 	bne _0803A7C6
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A7C6:
 	bl Partner_IsReturningToLead
 	cmp r0, #0
 	beq _0803A7D0
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A7D0:
 	ldr r1, [r4]
 	adds r0, r1, #0
@@ -20967,7 +20960,7 @@ _0803A7D0:
 	beq _0803A808
 	cmp r0, #0x17
 	beq _0803A7EA
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A7EA:
 	ldr r4, _0803A804 @ =0x0000035E
 	adds r0, r1, r4
@@ -20975,11 +20968,11 @@ _0803A7EA:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0803A7F8
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A7F8:
 	mov r2, r8
 	str r5, [r2, #0x54]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3A7FE, 0x2
 _0803A800:
 	.word gPlayerData
@@ -20995,14 +20988,14 @@ _0803A808:
 	bl Player_IsBarrelBlasted
 	cmp r0, #0
 	bne _0803A822
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A822:
 	ldr r0, _0803A840 @ =gPlayerData
 	ldr r1, [r0]
 	ldr r0, [r1, #0x30]
 	cmp r0, #0
 	bgt _0803A82E
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A82E:
 	ldr r3, _0803A844 @ =0x0000035E
 	adds r0, r1, r3
@@ -21010,7 +21003,7 @@ _0803A82E:
 	ldrsh r0, [r0, r4]
 	cmp r0, #0
 	beq _0803A83C
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A83C:
 	b _0803A8AE
 	.incbin "baserom_eu.gba", 0x3A83E, 0x2
@@ -21031,20 +21024,20 @@ _0803A848:
 	bl Player_IsRolling
 	cmp r0, #0
 	bne _0803A86A
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A86A:
 	movs r1, #0x18
 	ldrsh r0, [r5, r1]
 	cmp r0, #0x19
 	beq _0803A874
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A874:
 	ldr r0, _0803A8A4 @ =gPlayerData
 	ldr r2, [r0]
 	ldr r0, [r2, #0x30]
 	cmp r0, #0
 	bgt _0803A880
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A880:
 	movs r3, #0xd9
 	lsls r3, r3, #2
@@ -21053,7 +21046,7 @@ _0803A880:
 	ldr r0, [r5, #0xc]
 	cmp r1, r0
 	bne _0803A890
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A890:
 	movs r4, #0x18
 	ldrsh r0, [r5, r4]
@@ -21063,18 +21056,18 @@ _0803A890:
 	bgt _0803A8A8
 	cmp r0, #0x16
 	beq _0803A8AE
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3A8A2, 0x2
 _0803A8A4:
 	.word gPlayerData
 _0803A8A8:
 	cmp r0, #0x1a
 	ble _0803A8AE
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A8AE:
 	mov r0, r8
 	str r5, [r0, #0x54]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A8B4:
 	ldr r1, _0803A8C8 @ =0x0000035E
 	adds r0, r2, r1
@@ -21082,24 +21075,24 @@ _0803A8B4:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	beq _0803A8C2
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A8C2:
 	mov r3, r8
 	str r5, [r3, #0x54]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A8C8:
 	.word 0x0000035E
 _0803A8CC:
 	movs r0, #1
 	str r0, [r2, #0x14]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A8D2:
 	ldr r4, _0803A928 @ =gPlayerData
 	ldr r1, [r4]
 	ldr r0, [r1, #0x70]
 	cmp r0, #0
 	beq _0803A8DE
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A8DE:
 	movs r2, #0xd4
 	lsls r2, r2, #2
@@ -21107,12 +21100,12 @@ _0803A8DE:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A8EC
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A8EC:
 	ldr r0, [r1, #0x74]
 	cmp r0, #0
 	beq _0803A8F4
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A8F4:
 	bl Player_IsJumping
 	cmp r0, #0
@@ -21120,19 +21113,19 @@ _0803A8F4:
 	bl Player_IsFalling
 	cmp r0, #0
 	bne _0803A906
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A906:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
 	bgt _0803A910
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A910:
 	ldr r1, [r5, #0x5c]
 	ldr r0, _0803A92C @ =0x0801C679
 	cmp r1, r0
 	beq _0803A91A
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A91A:
 	ldr r0, [r6, #0x10]
 	movs r1, #7
@@ -21141,7 +21134,7 @@ _0803A920:
 	movs r0, #1
 	mov r3, r8
 	strb r0, [r3, #1]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A928:
 	.word gPlayerData
 _0803A92C:
@@ -21158,7 +21151,7 @@ _0803A930:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A948
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A948:
 	ldr r0, [r1, #0x74]
 	cmp r0, #0
@@ -21203,7 +21196,7 @@ _0803A99C:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803A9A4
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A9A4:
 	ldr r0, _0803AA08 @ =gPlayerActor
 	ldr r0, [r0]
@@ -21213,28 +21206,28 @@ _0803A9A4:
 	ands r0, r1
 	cmp r0, #0
 	bne _0803A9B6
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A9B6:
 	ldr r0, [r2, #0x70]
 	cmp r0, #0
 	beq _0803A9BE
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A9BE:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _0803A9C8
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A9C8:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x74]
 	cmp r0, #0
 	beq _0803A9D2
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A9D2:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _0803A9DC
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A9DC:
 	bl Partner_IsThrown
 	cmp r0, #0
@@ -21242,16 +21235,16 @@ _0803A9DC:
 	bl Partner_IsThrownMode13
 	cmp r0, #0
 	bne _0803A9EE
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A9EE:
 	bl Partner_IsReturningToLead
 	cmp r0, #0
 	beq _0803A9F8
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803A9F8:
 	ldr r0, [r4]
 	str r5, [r0, #0x6c]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3A9FE, 0x2
 _0803AA00:
 	.word gPlayerData
@@ -21268,27 +21261,27 @@ _0803AA0C:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0803AA1E
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA1E:
 	ldr r0, [r1, #0x70]
 	cmp r0, #0
 	beq _0803AA26
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA26:
 	ldr r0, [r1, #0x74]
 	cmp r0, #0
 	beq _0803AA2E
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA2E:
 	bl Player_IsStartingAsAnimal
 	cmp r0, #0
 	beq _0803AA38
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA38:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _0803AA42
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA42:
 	bl Partner_IsThrown
 	cmp r0, #0
@@ -21296,12 +21289,12 @@ _0803AA42:
 	bl Partner_IsThrownMode13
 	cmp r0, #0
 	bne _0803AA54
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA54:
 	bl Partner_IsReturningToLead
 	cmp r0, #0
 	beq _0803AA5E
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA5E:
 	bl Player_IsRolling
 	cmp r0, #0
@@ -21309,13 +21302,13 @@ _0803AA5E:
 	bl Player_IsRolling
 	cmp r0, #0
 	bne _0803AA70
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA70:
 	ldr r0, [r4]
 	ldr r0, [r0]
 	cmp r0, #1
 	bne _0803AA7A
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA7A:
 	ldr r0, [r6, #0x10]
 	ldr r1, [r0, #0xc]
@@ -21324,12 +21317,12 @@ _0803AA7A:
 	ldr r0, [r1, #0x14]
 	cmp r2, r0
 	blt _0803AA8A
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA8A:
 	ldr r0, [r1, #0x10]
 	cmp r2, r0
 	bge _0803AA92
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AA92:
 	ldr r0, [r4]
 	movs r4, #0xc6
@@ -21339,7 +21332,7 @@ _0803AA92:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0803AAA4
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AAA4:
 	bl Player_IsClimbingFuse
 	cmp r0, #0
@@ -21351,31 +21344,27 @@ _0803AAA4:
 	str r0, [r1, #0x14]
 	mov r1, r8
 	adds r1, #0x4c
-
-	thumb_func_start sub_0803AABA
-sub_0803AABA:
+PlayerKong_ScanSensorHits_LA592:
 _0803AABA:
 	movs r0, #1
 	strb r0, [r1]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AAC0:
 	.word gPlayerData
 _0803AAC4:
 	mov r1, r8
 	adds r1, #0x4c
-
-	thumb_func_start sub_0803AAC8
-sub_0803AAC8:
+PlayerKong_ScanSensorHits_LA5A0:
 _0803AAC8:
 	movs r0, #2
 	strb r0, [r1]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AACE:
 	bl Player_IsTeamThrowing
 	adds r3, r0, #0
 	cmp r3, #0
 	beq _0803AADA
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AADA:
 	ldr r0, _0803AB04 @ =gGameState
 	ldr r1, [r0, #0x14]
@@ -21423,7 +21412,7 @@ _0803AB18:
 _0803AB2E:
 	movs r0, #0
 	strb r0, [r4, #0x1e]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AB34:
 	.word gPartnerData
 _0803AB38:
@@ -21444,7 +21433,7 @@ _0803AB44:
 	ldr r0, [r1, #0x30]
 	cmp r0, #0
 	bgt _0803AB5C
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 _0803AB5C:
 	ldr r0, _0803AB94 @ =gGameState
 	ldr r2, [r0, #0x14]
@@ -21470,7 +21459,7 @@ _0803AB5C:
 	mov r4, sb
 	str r0, [r4, #0x5c]
 	str r3, [r4, #0x68]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3AB8E, 0x2
 _0803AB90:
 	.word gPartnerData
@@ -21489,7 +21478,7 @@ _0803ABA8:
 	mov r1, sb
 	str r0, [r1, #0x5c]
 	str r3, [r1, #0x68]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3ABB2, 0x2
 _0803ABB4:
 	.word Dixie_StateTeamIdle+1
@@ -21514,7 +21503,7 @@ _0803ABB8:
 	bne _0803ABF4
 	ldr r0, _0803ABF0 @ =0x08054985
 	str r0, [r3, #0x5c]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3ABE2, 0x2
 _0803ABE4:
 	.word 0x0870B5B8
@@ -21529,7 +21518,7 @@ _0803ABF4:
 	mov r4, sb
 	str r0, [r4, #0x5c]
 	str r2, [r4, #0x68]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3ABFE, 0x2
 _0803AC00:
 	.word Kiddy_StateTeamIdle+1
@@ -21537,35 +21526,35 @@ _0803AC04:
 	ldr r0, _0803AC48 @ =gGameState
 	ldr r0, [r0, #0x14]
 	cmp r0, #1
-	bne sub_0803ACCC
+	bne PlayerKong_ScanSensorHits_LA7A4
 	ldr r4, _0803AC4C @ =gPlayerData
 	ldr r1, [r4]
 	ldr r0, [r1, #0x70]
 	cmp r0, #0
-	bne sub_0803ACCC
+	bne PlayerKong_ScanSensorHits_LA7A4
 	movs r2, #0xd4
 	lsls r2, r2, #2
 	adds r0, r1, r2
 	ldr r0, [r0]
 	cmp r0, #0
-	bne sub_0803ACCC
+	bne PlayerKong_ScanSensorHits_LA7A4
 	ldr r0, [r1, #0x74]
 	cmp r0, #0
-	bne sub_0803ACCC
+	bne PlayerKong_ScanSensorHits_LA7A4
 	bl Player_IsJumping
 	cmp r0, #0
 	bne _0803AC38
 	bl Player_IsFalling
 	cmp r0, #0
-	beq sub_0803ACCC
+	beq PlayerKong_ScanSensorHits_LA7A4
 _0803AC38:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
-	ble sub_0803ACCC
+	ble PlayerKong_ScanSensorHits_LA7A4
 	mov r3, r8
 	str r5, [r3, #0x58]
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3AC46, 0x2
 _0803AC48:
 	.word gGameState
@@ -21579,25 +21568,22 @@ _0803AC50:
 	adds r0, r0, r4
 	ldr r0, [r0]
 	cmp r0, #0
-	bne sub_0803ACCC
+	bne PlayerKong_ScanSensorHits_LA7A4
 	bl Player_IsLosingLife
 	cmp r0, #0
-	bne sub_0803ACCC
+	bne PlayerKong_ScanSensorHits_LA7A4
 	mov r0, r8
 	str r5, [r0, #0x5c]
-
-	thumb_func_start sub_0803AC6C
-sub_0803AC6C:
+PlayerKong_ScanSensorHits_LA744:
 _0803AC6C:
 	ldr r0, _0803AC80 @ =gPlayerActor
 	ldr r0, [r0]
-
-	thumb_func_start sub_0803AC70
-sub_0803AC70:
+PlayerKong_ScanSensorHits_LA748:
+_0803AC70:
 	adds r0, #0x74
 	adds r1, r6, #0
 	bl Collision_SpawnHitEffect
-	b sub_0803ACCC
+	b PlayerKong_ScanSensorHits_LA7A4
 	.incbin "baserom_eu.gba", 0x3AC7A, 0x2
 _0803AC7C:
 	.word gPlayerData
@@ -21607,7 +21593,7 @@ _0803AC84:
 	bl Player_IsInBarrel
 	adds r4, r0, #0
 	cmp r4, #0
-	bne sub_0803ACCC
+	bne PlayerKong_ScanSensorHits_LA7A4
 	ldr r0, _0803ACE4 @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0xcf
@@ -21615,11 +21601,11 @@ _0803AC84:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	cmp r0, r5
-	beq sub_0803ACCC
+	beq PlayerKong_ScanSensorHits_LA7A4
 	mov r2, r8
 	ldr r0, [r2, #0x68]
 	cmp r0, r5
-	beq sub_0803ACCC
+	beq PlayerKong_ScanSensorHits_LA7A4
 	str r5, [r2, #0x68]
 	ldr r0, _0803ACE8 @ =gPlayerActor
 	ldr r0, [r0]
@@ -21631,22 +21617,18 @@ _0803AC84:
 	strb r4, [r0, #0x1e]
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
-	beq sub_0803ACCC
+	beq PlayerKong_ScanSensorHits_LA7A4
 	mov r3, sb
 	ldr r0, [r3]
 	ldr r1, [r3, #4]
 	bl HudAnimalIcon_StartFixedAnim
-
-	thumb_func_start sub_0803ACCC
-sub_0803ACCC:
+PlayerKong_ScanSensorHits_LA7A4:
 _0803ACCC:
 	ldr r6, [r6, #0x18]
 	cmp r6, #0
-	beq sub_0803ACD6
-	bl sub_08038780
-
-	thumb_func_start sub_0803ACD6
-sub_0803ACD6:
+	beq PlayerKong_ScanSensorHits_LA7AE
+	bl PlayerKong_ScanSensorHits_L82D4
+PlayerKong_ScanSensorHits_LA7AE:
 _0803ACD6:
 	add sp, #4
 	pop {r3, r4}
