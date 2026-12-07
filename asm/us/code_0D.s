@@ -13,8 +13,8 @@ GetFont:
 _080DD838:
 	.word gFontTable
 
-	thumb_func_start sub_080DD83C
-sub_080DD83C:
+	thumb_func_start TextCache_LoadForGameMode
+TextCache_LoadForGameMode:
 	push {lr}
 	cmp r0, #0xd
 	bhi _080DD8FC
@@ -60,7 +60,7 @@ _080DD8A4:
 	ldr r0, _080DD8C0 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A87D4
+	bl Room_IsBoss
 	cmp r0, #0
 	beq _080DD8FC
 	movs r0, #5
@@ -707,8 +707,8 @@ CallViaR6:
 	bx r6
 	.incbin "baserom_us.gba", 0xDDCE6, 0x22
 
-	thumb_func_start sub_080DDD08
-sub_080DDD08:
+	thumb_func_start __pack_d
+__pack_d:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r1, r0, #0
@@ -888,8 +888,8 @@ _080DDE48:
 _080DDE4C:
 	.word 0xFFFF800F
 
-	thumb_func_start sub_080DDE50
-sub_080DDE50:
+	thumb_func_start __unpack_d
+__unpack_d:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r2, r0, #0
@@ -1007,8 +1007,8 @@ _080DDF20:
 _080DDF24:
 	.word 0x10000000
 
-	thumb_func_start sub_080DDF28
-sub_080DDF28:
+	thumb_func_start _fpmul_parts
+_fpmul_parts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1350,8 +1350,8 @@ _080DE184:
 _080DE190:
 	.word 0x1FFFFFFF
 
-	thumb_func_start sub_080DE194
-sub_080DE194:
+	thumb_func_start __muldf3
+__muldf3:
 	push {r4, lr}
 	sub sp, #0x4c
 	str r0, [sp, #0x3c]
@@ -1360,22 +1360,22 @@ sub_080DE194:
 	str r3, [sp, #0x48]
 	add r0, sp, #0x3c
 	mov r1, sp
-	bl sub_080DDE50
+	bl __unpack_d
 	add r0, sp, #0x44
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080DDE50
+	bl __unpack_d
 	add r2, sp, #0x28
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080DDF28
-	bl sub_080DDD08
+	bl _fpmul_parts
+	bl __pack_d
 	add sp, #0x4c
 	pop {r4, pc}
 	.incbin "baserom_us.gba", 0xDE1C4, 0x75C
 
-	thumb_func_start sub_080DE920
-sub_080DE920:
+	thumb_func_start __floatsidf
+__floatsidf:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r2, r0, #0
@@ -1438,22 +1438,22 @@ _080DE972:
 	str r4, [sp, #8]
 _080DE98E:
 	mov r0, sp
-	bl sub_080DDD08
+	bl __pack_d
 _080DE994:
 	add sp, #0x14
 	pop {r4, r5, pc}
 _080DE998:
 	.word 0x0FFFFFFF
 
-	thumb_func_start sub_080DE99C
-sub_080DE99C:
+	thumb_func_start __fixdfsi
+__fixdfsi:
 	push {lr}
 	sub sp, #0x1c
 	str r0, [sp, #0x14]
 	str r1, [sp, #0x18]
 	add r0, sp, #0x14
 	mov r1, sp
-	bl sub_080DDE50
+	bl __unpack_d
 	movs r1, #0
 	ldr r0, [sp]
 	cmp r0, #2
@@ -1561,8 +1561,8 @@ _080DF4A2:
 	pop {r4, pc}
 	.incbin "baserom_us.gba", 0xDF4AA, 0x2
 
-	thumb_func_start sub_080DF4AC
-sub_080DF4AC:
+	thumb_func_start memcpy
+memcpy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -1618,8 +1618,8 @@ _080DF506:
 	pop {r4, r5, pc}
 	.incbin "baserom_us.gba", 0xDF50A, 0x2
 
-	thumb_func_start sub_080DF50C
-sub_080DF50C:
+	thumb_func_start Lfsr33Step_FromThumb
+Lfsr33Step_FromThumb:
 	bx pc
 	.incbin "baserom_us.gba", 0xDF50E, 0x2
 

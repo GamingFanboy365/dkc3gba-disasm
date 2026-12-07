@@ -5,6 +5,7 @@
 03000240 gFrameCount                     ; data
 03000244 gSoundVBlankDisabled            ; data
 03000248 gVBlankFlag                     ; data
+03000258 gExtraLifeQueue                 ; data. pointer: 6 x 8 {s16 delay, s32 count} pending extra lives
 0300025C gCurrentRoom                    ; data. level-table index of the room being entered (US)
 03000260 gSoftResetDisabled              ; data
 030002B0 gVBlankCount                    ; data
@@ -24,19 +25,27 @@
 030003AC gSaveInProgress                 ; data
 030003B4 gKeysHeld                       ; data
 030003BC gGameMode3Room                  ; data. room used by EnterGameMode3
+03000434 gLevelState                     ; data. pointer: 0x98-byte state of the room being played (Level_AllocState): +0x14 next game mode, +0x18 paused, +0x1C transition phase (0 opening, 1-3 leaving, 4 active), +0x28 room, +0x3C/+0x40/+0x44 water level/target/speed, +0x4C water sfx, +0x58.. screen shake, +0x70 boss state
 03000438 gLoadedAnimBanks                ; data. table of loaded animation banks (8-byte entries, -1 terminated)
 03000440 gGameState                      ; data. large game state block (current file/progress; +0xBA flag bits, +0xE4 map position)
 0300044C gPlayerName                     ; data. 3 letters + NUL (gGameState + 0x0C); default "DKC"
+030004E5 gBonusCoinBits                  ; data. 13 bytes, one bit per Bonus Coin (98) [emulator]
 0300066C gLoadedAnimBankCount            ; data
 030006A0 gCamera                         ; data. camera top-left (x, y) in 24.8 fixed point
+0300082C gPlayerHistorySeq               ; data. u32 counter stored in each snapshot (+0x10) by Player_RecordActionAt, then incremented
 03000834 gPlayerActor                    ; data. lead Kong actor (set by PlayerKong1_Init)
 0300083C gPlayerHistoryWrite             ; data. pointer: next snapshot to write (PlayerHistory_Advance)
 0300085C gPlayerData                     ; data. lead Kong's 0x428-byte player block (actor +0x114)
 03000870 gPlayerHistory                  ; data. pointer: 50 x 0x3C snapshots of the lead Kong (position, action, anim...) replayed by the partner
 03000874 gPlayerHistoryRead              ; data. pointer: snapshot the partner Kong is replaying
+0300087C gPartnerActor                   ; data. pointer: partner Kong actor (class 2; set by PlayerKong2_Init)
+03000890 gPlayerClass47Actor             ; data. pointer: class-47 actor spawned by PlayerKong1_Init that follows the lead Kong; the jump state registers its hitbox (group 3) too [tentative purpose]
+03000894 gPartnerData                    ; data. pointer: partner Kong's 0x428-byte player block (same layout as gPlayerData)
+0300089C gKongSwapFlag                   ; data. u8: set to 1 when the lead Kong changes (switch, loss of a Kong) [tentative]
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03000DC0 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
+03000E24 gTerrain                        ; data. pointer: terrain collision world used by Terrain_Sweep
 03000E40 gPlacementList                  ; data. current room's placement list: +4 first entry, +8 end
 03000E54 gCollisionHits                  ; data. hit records filled by Collision_TestAll
 03000E5C gCollisionList                  ; data. registered collision nodes
@@ -46,13 +55,21 @@
 03000EC0 gSaveManager                    ; data. slot status words; +0x10 pointers to the 3 loaded slots
 03000EDC gGlobalSave                     ; data. 0x88-byte global save (in-RAM copy)
 03000F64 gCurrentSaveSlot                ; data. 0x78-byte slot being played (+0x7C = slot index)
+03000FEC gFlyingBananas                  ; data. pointer: 25 x 0x18 bananas flying to the HUD
 03000FFC gFreeSprites                    ; data. free sprite pool (next at +0x30)
 03001004 gSpriteList                     ; data. sorted display list of sprite objects
 0300101C gLanguage                       ; data. text bank index (EU 0-4: English, French, Spanish, Italian, German); saved in the global block +8
 03001184 gVBlankCallback                 ; data
+030011BC gIrisWipe                       ; data. pointer: iris transition state (IrisWipe_Start), NULL when idle
 03001234 gFrontend                       ; data. pointer to the frontend state
+0300124C gLevelPauseMenu                 ; data. pointer: in-level pause overlay (LevelPause_Open)
+03001274 gFlyingIcons                    ; data. pointer: 5 x 0x24 icons flying between two screen points (FlyingIcon_Start)
+03001284 gBonusRoom                      ; data. pointer: bonus-room state (BonusRoom_Init): +0 state, +0x14 timer running, +0x16 seconds, +0x18 frames
 030012A0 gCurrentSong                    ; data
+030013E4 gSfxVolume                      ; data. sfx-channel volume (Snd_SetSfxVolume)
 03001464 gSongRequest                    ; data
+030023C0 gSongSection                    ; data. marker value the tracks seek to when a song starts (-1 = start); bonus rooms cycle 0-2
+030023C4 gMusicVolume                    ; data. track-channel volume (Snd_SetMusicVolume)
 030023D0 gSfxHandles                     ; data. per-channel handle
 03002430 gSfxTimers                      ; data. per-channel timer (PlaySfxTimed)
 03003C60 gSfxChannels                    ; data. 0x28 bytes per channel
@@ -68,16 +85,38 @@
 08000384 AckVBlank                       ; IF |= VBlank, gVBlankFlag = 1
 0800039C WaitForVBlank                   ; clears gVBlankFlag, spins until IrqVBlank sets it
 080003B4 IrqVCount                       ; IRQ table slot 2
+08000400 Camera_SplitLineIrq             ; [tentative] interrupt-time handler, no bl callers; reprograms VCOUNT compare from camera Y then calls sub_0802DAB4
 0800046C IrqDma1                         ; IRQ table slot 9 (sound DMA)
 08000470 IrqDummy                        ; default handler for unused slots
 08000474 SetIrqHandler                   ; (slot, fn) with IME off
+080004A0 Camera_SetTarget                ; stores x,y into camera +0x18/+0x1C
+080004AC Camera_SetTargetObject          ; stores followed object pointer at camera +0x38
 080004B8 Camera_SetStyle                 ; (n) gCamera+0x34: per-situation framing (2 player, 8 player data pos, 9/10 wide margins, 0xB...)
 080004C4 Camera_Init                     ; (mode): clears offsets, snaps to the target with one Camera_Update, then switches to smooth
 080004EC Camera_SetMode                  ; (mode) gCamera+0x30: 0 off, 1-3 follow target, 4 scripted
 080004F8 Camera_SetTracking              ; (n) gCamera+0x44: 1 = jump straight to the target, else ease towards it
 08000504 Camera_SetOffset                ; (dx, dy) gCamera+0x28/+0x2C, pixels added to the framing target
 08000510 Camera_Update                   ; target (+0x18/+0x1C) -> clamped to gBackground size -> +0x20/+0x24 -> eased into x/y (+0/+4)
+08000B24 Camera_SweepPoint               ; [tentative] tests one camera corner point against the world zone set
+08000B80 Camera_ApplyZones               ; [tentative] restricts camera using zone types 0xA/0xB, checking all four screen corners
+08001028 Effects_Init                    ; allocates 100-slot pool of 0x40-byte one-shot animated effects
+080010A8 Effects_UpdateAll               ; walks active effect list, frees finished ones
+080010E0 Effect_UpdateStatic             ; update path for effects with flag 0x40000 (no motion)
+08001200 Effect_Update                   ; moves (vel+gravity), animates, draws one effect; returns nonzero when finished
+08001590 Effect_Spawn                    ; takes anim bank; returns free 0x40-byte effect slot or 0
+08001648 Effect_Destroy                  ; unlinks effect, releases sprite/palette, marks slot free (+0x20=-1)
+080016D4 StrCat                          ; appends src to end of dest
+0800172C StrCmp                          ; byte compare, returns difference
+08001794 StrCpy                          ; copies including terminator; returns dest
+080017E4 StrFind                         ; returns pointer to first occurrence of needle or 0
+08001830 StrFind16                       ; same as StrFind on u16 strings terminated by 0xFFFD
+0800188C String_ReplaceToken16           ; replaces a token in a u16 string (handles 0x2000 flag path)
+08001984 String_ReplaceToken8            ; byte-string variant of String_ReplaceToken16
 08001A54 String_ReplaceToken             ; (str, token, replacement, flags) -> new string (used for XXXXX -> Kong name)
+08001A78 SPrintf                         ; supports %d (width, '.' = zero pad) and %s; output bounded by destination heap block size
+08001B60 SPrintf_PutString               ; SPrintf helper: copies %s argument
+08001B9C SPrintf_PutInt                  ; SPrintf helper: decimal digits via powers-of-ten table
+08001C3C StrLen                          
 08001C78 CharIsLower                     ; 'a'-'z' or accented lowercase (> 0xDC)
 08001C9C CharIsUpper                     ; 'A'-'Z' or accented uppercase (0xC0-0xDC)
 08001E64 MemFill32                       ; (value, dest, size) via CpuSet fill
@@ -113,36 +152,115 @@
 08002AD8 LoadResource                    ; (dest, type, index, *size) decompress by header method
 08002BC8 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
 08002CE4 Resource_LoadUnpacked           ; (type, index, heap, u32 *size): GetResource, then unpack into a new AllocA block (stored types return the ROM data)
+08002DE4 Palette_GetResource             ; [tentative] resolves palette id; ids with bit 31 encode entry<<8 plus sub-palette
 08002E28 TextCache_Reset                 ; marks the gTextCache slots empty (called by GameLoop)
 08002E9C TextCache_LoadGroup             ; loads a string group into one of the cache slots
 08003068 GetText                         ; (id): id >= 10000 -> secondary bank (type 8 entry 1, id - 10000)
 080030FC Room_LoadObjectList             ; record +0x0A -> type 5 list
 08003160 Terrain_GatherCells             ; (terrain, out list): grid cells touched by the sweep [tentative]
+08003458 Segment_XAtY                    ; x on terrain segment at given y using +0x10 slope
 08003480 Terrain_Sweep                   ; (terrain, mover state, new x, new y, flags, mask): moves against the solid segments in the grid cells crossed, returns contact bits [tentative]
+08003990 Terrain_GetGroundY              ; ground y below (x,y); returns y unchanged when none
+080039B0 Terrain_GetGroundDistance       ; distance from y down to ground, -1 when none
+080039D0 Terrain_GetGroundDistanceEx     ; as Terrain_GetGroundDistance with layer/type flags arg
+080039F0 Terrain_FindGroundBelow         ; (terrain,x,y,flags) scans grid cells from 8px above y downwards; returns segment or 0
+08003AF0 Terrain_FindGround              ; Terrain_FindGroundBelow with flags 0
+08003AFC Terrain_GetGroundFlags          ; returns segment +0x1C flags of ground below
+08003BD4 Terrain_FindCeilingAbove        ; uses ceiling-type mask 0x56, scans upward from 8px below y
+08003CAC Terrain_FindSegmentRight        ; nearest wall/segment to the right of point
+08003D54 Terrain_FindSegmentLeft         ; nearest wall/segment to the left of point
+08003DE8 Terrain_GetGroundAttr           ; returns segment +0x1E attribute of ground below [tentative meaning]
+08003ECC Zones_CollectAt                 ; collects ids (+0x10) and types (+0x1C) of all zones containing point; count at +0xE
+08003F30 Zones_SetTypeById               ; generator-missed start (no bl callers); sets +0x18 type of zones whose +0x1A id matches
+08003F50 Polygon_GetCentroid             ; average of zone edge start points
+08003F9C Zones_FindAt                    ; first zone of type containing (x,y)
+08003FB4 Zones_FindNext                  ; (zones,&count,type(-1 any),x,y) continues search through x-sorted zone list
+08004038 Zones_FindNextMarginY           ; [tentative] variant of Zones_FindNext with vertical margin
+080040C4 Zones_FindAtOrBelow             ; fills {zone,top,bottom} for zone at or below point
+08004168 Zone_ContainsPointGetSpan       ; point-in-polygon also returning vertical span
+0800421C Polygon_ContainsPoint           ; odd edge-crossing test on 0x14-byte edges
+080042AC Polygon32_ContainsPoint         ; same test on 0x20-stride edges
+08004330 Zones2_FindAt                   ; [tentative] searches 0xC-byte region list at 0x03000E18 (byte +8 == 0xFF terminates)
+0800437C Segment_Intersect               ; generator-missed start; segment/segment intersection test [tentative]
 08004CDC InitHeap                        ; EWRAM heap at 0x02000000
 08004D4C nullsub_08004B1C                
+08004D50 Realloc                         ; resizes heap block, copying contents
 08004D94 AllocA                          ; malloc wrapper -> 0x08004B84
 08004DA4 AllocB                          ; malloc wrapper (alt heap) -> 0x08004B84
 08004DB4 HeapAlloc                       
+08004FE8 Heap_ClearKeep                  ; clears header bit1 (keep) of block
+08005030 Heap_SetKeep                    ; sets header bit1 (keep) of block
 08005074 Free                            
+0800512C Heap_IsValidBlock               ; generator-missed start; checks block header checksum (sum + 0xABAB)
+0800515C Heap_GetBlockSize               ; usable size of block from header
+08005168 Heap_ReleaseUnkept              ; frees every used block of one heap that lacks the keep bit
+080051FC Heap_ReleaseAllUnkept           ; Heap_ReleaseUnkept on EWRAM and IWRAM heaps
+08005220 FreeIfHeapPtr                   ; frees pointer only if inside a heap; returns 1 if freed
+080052C4 Heap_GetLargestFree             ; largest free block size (flag 4 = IWRAM heap)
+08005304 AllocLargest                    ; allocates largest free block, writes its size to *out
+08005320 Heap_ShrinkTo                   ; generator-missed start; trims block so it ends at given pointer, splitting off free tail [tentative]
+08005414 Angle8_TurnDir                  ; [tentative] sign of shortest turn between two 8-bit angles
+08005478 FixedSqrt                       ; square root of 24.8 value
+080054A8 Vec2_Length                     ; length of (x,y) via ARM helper 0x08015A58
+080054B4 Vec2_Normalize                  ; generator-missed start [tentative]
 080058E8 ApproxDistance                  ; octagonal |dx|,|dy| approximation
+080059A0 MapData_GetCount                ; entry count for a map-data type
+080059B4 MapData_IsValidEntry            ; generator-missed start; pointer lies within type's entry range
+08005A04 MapData_Reset                   ; clears per-type tables in map-data state (0x03000E28)
 08005A10 Room_LoadType7                  ; record +0x0E -> type 7 (world-map data)
+08005B00 MapData_Free                    ; generator-missed start; frees map-data state
+08005B20 MapData_IsVisited               ; tests visited bit of entry
+08005B5C MapData_GetIndex                ; entry pointer to index within its type
+08005BB0 MapData_ClearVisited            ; clears visited bitset of a type
+08005BF0 MapData_SetVisited              ; sets visited bit of entry
+08005C2C MapData_FindNearest             ; (type,x,y) closest entry
+08005CA0 MapData_FindById                ; (type,id) first entry with +6 id
+08005CF8 MapData_FindNextSameId          ; next entry after given one with same id
+08005D68 MapData_GetOtherLink            ; link of a 2-link node that is not the one we came from
+08005D88 MapData_GetLink                 ; (entry,n) linked node or 0
+08005DD8 MapData_CountLinks              ; number of non -1 links
+08005E20 MapData_WalkPath                ; steps along links toward target
+08005E70 MapData_SearchPath              ; recursive path distance; -1 if unreachable
+08005EE4 MapData_IsReachable             ; wrapper over MapData_SearchPath
+08005F3C MapData_NextNodeTowards         ; neighbour on shortest path to target
+08005FA8 PathFollower_Init               ; sets up follower from start node to target
+08005FF0 PathFollower_Step               ; advances follower; returns 1 at end
+08006058 MapNav_Init                     ; map navigation state init
+080060C0 MapNav_Step                     ; map navigation per-frame step
+08006120 MapNav_Reverse                  ; reverses direction of map navigation
+08006150 LineStep_Init                   ; (x0,y0,x1,y1) integer line stepper setup
+080061EC LineStep_Advance                ; advances line stepper; returns 1 when done
+08006330 MapData_GetFirst                ; first entry of a type
+08006344 MapData_GetNext                 ; next entry of same type (size from table)
 080063C8 Placement_FindFirst             ; (class) -> first entry of that class in gPlacementList, or NULL
 08006414 Placement_FindNext              ; (class, entry) -> next entry of that class after entry, or NULL
+0800646C Placement_SetPosition           ; moves placement and re-links it into cell lists
+080064A4 Placement_SetBoxShape           ; sets placement bounding box
 080064E0 CollectGridCellsInBox           ; appends grid cells covered by a box to a list. NO bounds check
 0800657C CellList_Query0                 ; 0x124-byte stack list (72 cells); prototype had 0x104 (64)
 08006590 CellList_Query1                 ; same
 080065C4 CellList_Query2                 ; same
 080065F8 Room_BuildCellLists             
+080066A8 PlacementList_Load              ; [tentative] builds placement list for a room
+08006828 Placement_CopyEntry             ; copies one placement record
+0800685C PlacementList_Reset             ; clears room (-1) and list pointers
+08006870 PlacementList_ClearSaved        ; drops saved copy pointer (0x03000E30)
 08006884 Room_LoadType6                  ; record +0x0C -> type 6 region list
+080068A4 PlacementList_ReleaseSaved      ; frees saved copy
+080068F0 PlacementList_HasSaved          ; nonzero if saved copy exists
+08006910 PlacementList_Save              ; keeps current list as saved copy (sets heap keep bit)
+08006948 PlacementList_Restore           ; restores list from saved copy
 08006968 Actor_SpawnFromPlacement        ; (placement entry: +2 class, +4 x, +6 y) -> actor (+0x14 = entry) or NULL
 080069B0 Actor_SetBoxShape               ; (actor, shape) +0x1A: which BoxShapeN_ActorInRange test keeps it alive (-1 = take it from the placement)
 080069B4 Actors_UpdateStreaming          ; Placements_SpawnInRange, then Actors_DespawnOutOfRange
 080069C4 Placement_Spawn                 ; Actor_SpawnFromPlacement; shape from placement flags >> 11 unless set; flags |= 0x10 (spawned)
+080069F4 Placement_SpawnGroup            ; spawns placements with flag 0x20 whose group (+8) matches
 08006AA8 Placements_SpawnInRange         ; grid cells around the screen: entries without flags 0x18 whose BoxShapeN_PlacementInRange passes
 08006B5C Actor_DespawnGroup              ; despawns the actor and the following members of its placement group
 08006B9C Actor_Despawn                   ; clears placement flag 0x10 (may respawn later) and destroys the actor
 08006BB4 Actors_DespawnOutOfRange        ; actors with a placement leave when their shape test fails; group members (flag 0x20, group id +8) leave together
+08006D04 Placement_GetFirst              ; first placement record
+08006D10 Placement_GetNext               ; next placement record
 08006D5C ActorPool_Alloc                 ; size from gActorClasses[class] +0x1A
 08006D98 ActorList_RemoveAndFree         
 08006DAC ActorList_Append                
@@ -166,39 +284,102 @@
 08007288 Collision_Reset                 ; clears gCollisionList, gCollisionSensors and the hit table (gCollisionHits)
 080072F8 Collision_UpdateAll             ; refreshes the world boxes of all nodes and sensors, then Collision_TestAll
 08007374 Collision_TestAll               ; every node in gCollisionList vs every sensor whose group mask (+0x11 bits) has the node's group
+0800742C Mover_CollideSolids             ; resolves mover against registered solids
 080074C4 List_PushFront                  
 080074D8 List_Remove                     ; (head, node): singly linked through +4; clears node +0/+4
 080075CC CollisionNode_Init              ; (actor, node = actor+0x80, hitbox)
 080075D8 Sensor_Init                     ; (actor, sensor, hitbox): +8 actor, +0xC hitbox
+080075E0 Solid_Init                      ; (actor,solid,hitbox) init moving-platform record
+080075EC Mover_SetHitbox                 ; (actor,mover,hitbox)
 080075F0 CollisionNode_Register          ; (node, group) -> linked into gCollisionList
 08007620 Sensor_Register                 ; links into gCollisionSensors and updates its box
+08007650 Solid_Register                  ; (solid,type) links into solid list; type picks handler table entry
 08007680 CollisionNode_Unregister        
 080076D4 Sensor_Unregister               ; clears +0x24 (hit result) and unlinks
+080076F8 Solid_Unregister                ; removes solid from list
 0800771C Collision_RemoveActor           ; unregisters every node and sensor owned by an actor
+080077B4 Sensor_ClearGroups              ; clears group mask bytes +0x11..
+080077CC Sensor_AddGroup                 ; sets one group byte
+080077E4 Sensor_RemoveGroup              ; clears one group byte
+080077FC Sensor_AddGroups                ; (sensor,groups[],n)
+0800781C Sensor_HasGroup                 ; generator-missed start
+08007834 Mover_ClearSolidTypes           ; clears +0xA solid-type mask
+0800783C Mover_AddSolidType              ; ORs bit into +0xA mask
+08007848 Mover_AddSolidTypes             ; ORs several bits
+08007868 Mover_RemoveSolidType           ; clears bit in +0xA mask
+08007874 Mover_HasSolidType              ; generator-missed start
 08007880 Hitbox_UpdateWorld              ; box offsets + position, mirrored when facing left
+0800797C Collision_TestPair              ; tests sensor vs node, appends hit record to sensor +0x24
+08007A50 Sensor_FindHitByGroup           ; hit record whose node group matches
+08007A70 Sensor_WasHitByActor            ; nonzero if hit list contains actor
+08007A90 Solid_HasRider                  ; mover already riding solid
+08007ABC Solid_AddRider                  ; (mover,solid) up to 4 riders
 08007ADC Mover_Init                      ; (owner, mover, a, b): +4 owner, +0x14/+0x18 = a/b, clears contact state
 08007B00 Mover_Move                      ; (mover, s32 *x, s32 *y): optional clamp to the level edges (10 px), Terrain_Sweep, contact bits -> +0xC
 08007D1C Actor_InitHitbox                ; (actor, hitbox = actor+0x68) from the class's default box (gActorClasses +0x08)
 08007D48 Hitbox_Init                     ; (hitbox, scale 0x100, box id) -> gHitboxDefs[id]
+08007D5C Hitbox_SetScale                 ; stores scale used for hitbox offsets
+08007D60 Solids_GetTopAt                 ; top y of solid under (x,y)
+08007E58 CollisionNode_IsRegistered      ; [tentative] list membership test
+08007E6C Sensor_IsRegistered             ; [tentative] list membership test
+08007E80 Solid_IsRegistered              ; [tentative] list membership test
+08007E94 Hitbox_Set                      ; (hitbox,scale,def)
+08007EA8 Palettes_Init                   ; allocates BG/OBJ palette work and output buffers
 08007F04 Palette_IsFadeExempt            ; (palette id) -> bit set in gPalFadeExempt
 08007F28 Palette_SetFadeExempt           ; (palette id): sets the bit and flags matching OBJ slots exempt (+dirty)
+08007F8C Palette_ClearFadeExempt         ; clears per-palette fade-exempt flags
+08007FC4 BgPalette_StartCrossFade        ; (id) begins blend from current BG palette to new one
+08008170 BgPalette_CrossFadeStep         ; advances cross-fade one step
+08008198 BgPalette_CrossFadeStepTo       ; advances toward limit; returns 1 when reached
+080081CC BgPalette_CrossFadeApply        ; writes interpolated colours to BG work palette
+0800830C Palette_ScaleRange              ; [tentative] scales colour range by brightness
+080083AC BgPalette_SetBrightnessRange    ; brightness for range of BG colours
+080083E0 ObjPalette_SetBrightnessRange   ; brightness for range of OBJ colours
+08008420 ObjPalette_FindSlot             ; (id) OBJ palette slot holding id, or -1
+0800844C ObjPaletteFade_Init             ; sets up 0x90-byte OBJ palette fade state
+080084F8 ObjPaletteFade_Apply            ; [tentative] writes faded OBJ colours
+08008624 ObjPaletteFade_Finish           ; ends OBJ palette fade
+08008658 Color_Pack                      ; 0x00BBGGRR work colour to RGB555
+08008674 ObjPalettes_MarkFollowFade      ; flags OBJ palettes to follow global fade
 080086E0 ObjPalettes_SetTint             ; (r, g, b 8.8): re-tints every slot flagged for update (exempt slots stay 1.0)
 08008750 ObjPalettes_SetBrightness       ; (level 8.8) = SetTint(level, level, level)
 080087B4 ObjPalette_ApplyTint            ; (r, g, b, slot): scales the slot's work colours into the OBJ palette buffer
+0800881C BgPalettes_SetTint              ; stores current r,g,b tint
+08008834 BgPalettes_SetBrightness        ; (level,bankmask)
+08008850 BgPalettes_ApplyTint            ; (r,g,b,bankmask) recomputes BG palettes
+0800897C BgPalette_Load                  ; (id) loads BG palette resource into work buffer
 080089F0 ObjPalette_LoadSlot             ; (slot, palette id): GetResource(0, id) -> 16 colours, expanded to 0x00BBGGRR words in the work buffer
 08008A30 BgPalette_Flush                 ; copies the BG palette buffer to 0x05000000 when dirty (DMA or CpuFastSet)
 08008A90 ObjPalette_Flush                ; copies each dirty OBJ slot (flag bit 2) to 0x05000200 + 32*slot
 08008AD8 ObjPalette_Acquire              ; (palette id) -> slot: reuses a slot holding the id (refcount++) or loads a free one; -1 if full
 08008B90 ObjPalette_Release              ; (slot): refcount--, frees the slot (id 0xFFFF) at 0
+08008BC0 PaletteFade_Apply               ; applies fader struct (flags,level,rgb,BG mask) to palettes
+08008CD8 Palette_LoadExpanded            ; (id,dest) unpacks palette into work-word format
+08008DCC DigitCounter_SetValue           ; splits value into digits (powers of ten table)
+08008E54 DigitCounter_Init               ; digit counter display init
+08008EA0 DigitCounter_Draw               ; [tentative]
+08008F70 TimerDisplay_Init               ; [tentative]
+08009008 TimerDisplay_Draw               ; [tentative] frame count to hours/min/sec/hundredths
+08009208 SaveManager_Init                ; allocates slot buffers, reads save status
 08009250 AnySaveFileUsed                 
 08009284 LoadSaveSlots                   ; allocates 360 bytes, reads the 3 slots (0x78 bytes each, blocks 0/15/30)
+08009304 SaveManager_FreeSlots           ; frees slot buffers
 08009330 InitNewSaveSlot                 ; fill 0xEE + "D315" signature (template 0x080DF570)
 0800936C InitNewGlobalSave               ; fill 0xEE + "G315" signature (template 0x080DF578)
 080093A8 LoadGlobalSave                  ; 0x88 bytes from block 45 into gGlobalSave
+080093D8 SaveManager_SelectSlot          ; selects slot as current
+080093F4 SaveManager_SetSlotIndex        ; stores current slot index (+0x120)
+08009404 SaveManager_StoreSlot           ; copies current slot into slot buffer
+08009428 SaveManager_CopySlotToCurrent   ; copies slot buffer into current slot
 0800944C StoreCurrentSlotInManager       ; copy gCurrentSaveSlot into loaded slot i
 08009470 GetSaveSlotStatus               
+08009480 GetGlobalSaveStatus             ; returns save manager +0xC status
 0800949C GetGlobalSave                   
 080094A4 GetCurrentSaveSlot              
+080094AC GlobalSave_Validate             ; 0 ok, 3 bad signature, 4 bad checksum, 6 erased
+0800951C SaveSlot_Validate               ; per-slot validation, same codes
+08009594 GlobalSave_ResetIfInvalid       ; re-initialises global block when invalid
+080095D4 EraseCorruptSaveSlots           ; clears slots failing validation, sets 0x03000FDC
 08009610 SaveIo_Begin                    ; IME=0, sound VBlank off, gSaveInProgress=1, wait VBlank, Snd_HaltDma
 08009644 SaveIo_End                      
 08009664 WriteGlobalSave                 ; checksum -> +6, write 0x88 bytes at block 45
@@ -210,59 +391,182 @@
 08009774 EraseGlobalSave                 ; fill 0xEE, write
 080097B0 SaveWriteBlocks                 ; (buf, size, first 8-byte block) via EEPROMWrite1_check
 08009828 SaveReadBlocks                  ; (buf, size, first 8-byte block) via EEPROMRead
+08009890 LoopSfx_Init                    ; 5 shared looping-sound channels at 0x03000FE8
+080098E4 LoopSfx_UpdateAll               ; applies requested volume/pitch, stops unreferenced loops
+080099A0 LoopSfx_Acquire                 ; refcounted start of looping sound id
+08009AA8 LoopSfx_Release                 ; drops reference
+08009AE8 LoopSfx_RequestVolume           ; keeps maximum request this frame
+08009B0C LoopSfx_RequestPitch            ; averages pitch requests
+08009B5C LoopSfx_Find                    ; slot playing sfx id
+08009B8C LoopSfx_FindFree                ; free slot
+08009BBC LoopSfx_PauseAll                
+08009BEC LoopSfx_ResumeAll               
+08009C08 PlaySfxDelayed                  ; (delay,sfx,vol,pitch) queued in 5-entry list at 0x03000FE4
 08009C4C GetPositionalVolume             ; (x, y, max volume, range): volume falls off with distance from the screen centre
 08009CD4 GetAnimBank                     ; (bank) -> animation bank (archive type 1), unpacked through the cache if compressed
+08009D3C SpriteSystem_Init               ; sprite pool, OAM buffers, VRAM map init
+08009E50 SpritePool_Init                 ; allocates 0x34-byte sprite records
 08009E90 Sprite_ReturnToPool             ; pushes onto gFreeSprites
 08009EC0 Sprite_AllocFromPool            ; pops gFreeSprites (linked through +0x30)
 08009EE0 ObjPalette_ResetAll             ; all 16 slots free
 08009F20 Sprite_CreateDefault            ; (bank) = Sprite_Create(bank, -1)
+08009F30 Sprite_CreateCustom             ; creates sprite from explicit parameters
 08009FFC Sprite_Create                   ; (anim bank, ?) -> sprite object; flags at +0x0C
+0800A178 Sprite_CreateRaw                ; creates sprite from bank/anim/frame
 0800A1E4 AnimBank_GetFrameCount          ; (bank, anim) -> first byte of the animation
 0800A200 AnimBank_GetAnimCount           ; (bank) -> byte +2
 0800A20C Sprite_SetPosition              ; (sprite, x, y, draw flags byte 0/4/0x40/0x80): flags change sets dirty bit 0x4000
 0800A254 SpriteList_InsertSorted         ; inserts into gSpriteList ordered by byte +0x20
 0800A2F4 SpriteList_Remove               ; unlink from gSpriteList (+0x2C prev / +0x30 next)
+0800A328 SpriteList_InsertAfter          
+0800A35C SpriteList_InsertBefore         
+0800A39C Sprite_SetScale                 ; (sprite,sx,sy) +0x18/+0x1A
+0800A3D0 AnimBank_GetFrameTile           ; [tentative] tile index for bank anim frame
 0800A414 Sprite_BuildOam                 ; (sprite, anim, frame record): one OBJ per piece, positions accumulate the pieces' s8 dx/dy (flip subtracts dx)
 0800A7B8 Sprite_BuildOamAffine           ; same with an affine matrix, used when the scale (+0x18/+0x1A, 8.8) is <= 1.0
 0800ACF4 Sprite_BuildOamAffineBig        ; affine variant used when scaled above 1.0 or +0x1E is set [tentative: double-size OBJs]
 0800B294 Sprite_UpdatePalette            ; moves the sprite to a slot for its requested palette (+0x12) after Sprite_SetPalette
 0800B41C Sprite_Draw                     ; frame = (+0x16 >> 8); picks Sprite_BuildOam / Affine / AffineBig from the scale
+0800B808 Sprite_DestroySafe              ; destroys if non-null
+0800B818 Sprite_DestroyAndClear          ; (Sprite**) destroys and zeroes pointer
 0800B830 Sprite_Destroy                  ; frees VRAM tiles / shared tiles, palette slot, owned anim copy; unlinks and returns to the pool
+0800B8B8 Oam_FinishFrame                 ; hides unused OAM entries, commits buffer
+0800B8FC Oam_AddAffineMatrix             ; max 32; returns index
+0800B93C Oam_GetFreeCount                ; OAM entries left this frame
+0800B958 ObjTileQueue_Add                ; queues OBJ tile upload (64 entries of 12 bytes)
+0800B994 SpriteGfx_FlushDma              ; uploads queued OBJ tiles with DMA
+0800BA70 SpriteGfx_FlushCpu              ; uploads queued OBJ tiles with CPU copy
+0800BB34 SharedTiles_Init                
 0800BB74 SharedTiles_Find                ; (anim bank) -> index in gSharedTiles (10 x 8 bytes) or -1
+0800BBB0 AnimBank_IsShared               ; bit0 of per-bank flag byte
+0800BBC0 AnimBank_SetShared              ; sets bit0 of per-bank flag byte
 0800BD0C SharedTiles_Acquire             ; (anim bank): one VRAM copy per bank flagged in 0x03000038, refcounted (+6)
 0800BD74 SharedTiles_Release             ; (anim bank): refcount--, frees the tiles at 0
+0800BDC0 SharedTiles_GetFirstTile        ; first VRAM tile of shared bank
+0800BDF0 AnimBanks_Init                  
 0800BE30 AnimBank_NeedsLoading           ; type-1 resource is compressed (must be unpacked to RAM)
 0800BE78 AnimBank_IsLoaded               
 0800BEB8 AnimBank_Load                   ; load if not already in gLoadedAnimBanks
+0800BFB0 AnimBank_Unload                 
+0800BFFC AnimBank_GetLoaded              ; loaded bank data pointer or 0
+0800C04C ObjVram_ClearMap                ; clears OBJ VRAM allocation bitmap
+0800C068 ObjVram_ReserveFirst            ; [tentative]
+0800C084 ObjVram_MarkRange               ; (first,count,set) bitmap at 0x03000270
+0800C0DC ObjVram_FindFromStart           ; [tentative] free tile run searching upward
+0800C1B4 ObjVram_FindFromEnd             ; [tentative] free tile run searching downward
 0800C298 ObjVram_Alloc                   ; (tiles) -> first tile or -1; blocks over 0x60 tiles and small ones come from different ends
 0800C2AC ObjVram_Free                    ; (first tile, tiles)
 0800C2B8 ObjVram_Compact                 ; called when ObjVram_Alloc fails, then the allocation is retried [tentative]
 0800C4B8 Sprite_SetOrder                 ; (sprite, order +0x20, +0x21): re-sorts gSpriteList when the order changes
+0800C4F0 Sprite_SetAnimFrame             ; (sprite,anim,frame)
+0800C51C Sprite_SetFrame                 ; (sprite,frame)
 0800C540 Sprite_SetPalette               ; (sprite, palette id): stores +0x12, sets flag 0x4000 if the slot must change
+0800C58C Sprite_AdvanceFrame             ; returns 1 at end of anim
+0800C678 Sprite_AdvanceFrameLooped       ; wraps to frame 0
+0800C780 Sprite_AdvanceFramePingPong     ; direction in flag 0x100
+0800C88C Oam_AddEntry                    ; appends to OAM buffer
+0800C8AC Sprite_GetFrameGfx              ; [tentative]
+0800CA00 Anim_CreateSingleFrame          ; [tentative]
+0800CA40 ObjSize_FromDims                ; width/height to OBJ shape/size
+0800CA84 ObjSize_RoundUp                 ; rounds dims to legal OBJ size
+0800CB24 AnimPiece_Set                   
+0800CB58 AnimFrame_GetBounds             
+0800CC14 AnimBank_GetAnim                
+0800CC24 Anim_GetFrameRecord             
 0800CC2C AnimFrame_GetPieceCount         ; (frame record) -> u16 +4
 0800CC40 AnimFrame_GetPieces             ; (anim, frame record) -> anim + u16 +2
+0800CC48 AnimChannel_Init                ; 0x38-byte channel defaults (margins -40/+40)
+0800CC98 AnimChannel_GetFrameCount       
 0800CCCC AnimChannel_New                 ; (list, anim, flags): allocates a 0x38-byte animation channel and appends it [tentative]
+0800CCF4 AnimChannel_Delete              ; unlinks and frees channel
 0800CD08 AnimChannel_InitAppend          ; init + append to a list linked through +0x30 next / +0x34 prev
 0800CD38 AnimChannel_Remove              ; unlink (+0x30/+0x34)
+0800CD90 AnimChannel_Draw                ; (ch,x,y,flags) creates or drops sprite depending on visibility
+0800CEBC AnimChannel_HideSprite          
 0800CED0 AnimChannel_Advance             ; time +6 (8.8) += speed * +0x10 >> 8 [tentative]
 0800CF94 AnimChannel_AdvanceLooped       ; same, wrapping at the animation length [tentative]
-0800D25C Sprite_SetAnimKeepTime          ; (sprite, anim script, speed): switch animation at the current time position
-0800D2E8 Sprite_SetAnim                  ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
+0800D088 AnimChannel_AdvancePingPong     
+0800D0F4 AnimChannel_AdvanceRange        
+0800D25C AnimChannel_SetScriptKeepTime   ; (sprite, anim script, speed): switch animation at the current time position
+0800D2E8 AnimChannel_SetScript           ; (sprite = actor+0x1C, anim script in ROM, speed/transition)
+0800D36C AnimChannel_PlayScriptLooped    ; script {s16 len, u8 *frames, u8 *anims}
+0800D3DC AnimChannel_PlayScript          ; one-shot; returns 1 at end
+0800D460 AnimChannel_ScriptTickChanged   ; nonzero when script time crossed integer step
+0800D478 ClearGameFlags                  
 0800D494 GetGameFlag                     ; (n): bit n of the progress flag array at gGameState + 0xBA
 0800D4B0 SetGameFlag                     ; (bit): sets a progress bit at gGameState+0xBA (see GetGameFlag)
+0800D4CC ClearGameFlag                   
+0800D4E8 TextIcons_Reset                 
+0800D4F4 TextIcons_Init                  ; 4 inline-icon sprite slots (0x0300100C)
+0800D52C TextIcons_Update                ; animates inline icons
+0800D5F4 TextIcon_Free                   
+0800D610 TextIcon_AllocSlot              
+0800D634 TextIcon_GetWidth               ; width of control-char icon
+0800D660 TextIcon_Place                  
+0800D6DC TextLayer_Init                  ; finds BG layer flagged 0x100 and sets up text map
+0800D890 TextLayer_SetupRegs             ; [tentative]
+0800D998 Clamp                           ; (v,lo,hi)
+0800D9AC DialogBox_DrawFrame             ; [tentative]
+0800DDF0 TextFrame_Create                
+0800DE28 TextFrame_Draw                  
+0800E368 TextFrame_Destroy               
+0800E37C TextFrame_Erase                 
+0800E408 TextBox_CreateFromId            
 0800E46C TextBox_Create                  ; (str, flags, x, y): measures and renders the text into a window
+0800E4F8 Text_AtEnd                      
+0800E52E TextBox_RenderPage              ; stops at 0x0C page break; plays sfx 0x87
+0800E6A8 TextBox_NextPage                ; returns 1 when text finished (box destroyed)
+0800E708 TextBox_Update                  ; [tentative]
+0800E920 TextBox_Destroy                 
+0800E93C DialogBox_CreateFromId          
 0800E9A0 DialogBox_Create                ; (str, flags, x, y, tail) -> 0x34-byte box; +0x20 text box, +0x30 state; sets BLDALPHA
 0800EA04 DialogBox_Update                ; per-frame state machine (+0x30: 0 open, 1 shown / wait for keys, 2 close)
 0800EF58 Text_CopyToBuffer               ; (buf, text id) -> record flags: GetText + strcpy
+0800EFC0 Text_CopyLine                   ; (dst,id,line)
 0800F074 Text_GetReplaced                ; (id, token id, replacement id, u32 *flags) -> AllocA'd text with the token replaced
+0800F114 Text_CountLines                 
+0800F170 IntToStr                        ; decimal, no leading zeros
+0800F27C TextSprite_Wave                 
+0800F2E8 TextSprite_ResetWave            
 0800F56C TextSprite_Create               ; (str, flags): measures the text, allocates a sprite and renders the glyphs into OBJ VRAM
+0800F734 TextSprite_CreateFromLine       
 0800F780 TextSprite_CreateFromId         ; (text id, extra flags) = TextSprite_Create(GetText(id), flags | extra)
+0800F79C Text_GetAlignOffset             ; flag 0x100 centre, 0x200 right
+0800F7D8 Text_MeasureLine                ; pixel width of line
 0800F854 MeasureText                     ; (str, flags): 8-bit or, with flag 0x2000, 16-bit text (0xFFFF = new line)
+0800F960 TextSprite_PickSize             ; smallest fitting size from 28-entry table
 0800F9A4 DrawGlyph                       ; (code, flags, x, y): low byte = glyph, high byte 0x0E/0x0F = dakuten/handakuten overlay
 08010238 Background_Init                 ; (layer descriptor built by LoadBackground): allocates gBackground (0x164 bytes), loads the layers
 080106F0 LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
+08010820 BgLayer_RedrawAll               ; [tentative]
+08010924 BgLayer_WriteBgCnt              ; builds BGxCNT from layer block
+08010960 Background_Free                 
+08010A5C Background_LoadLayer            ; (desc,layer,tile)
+08010B9C Background_LoadLayerMap         
+08010F68 Background_Update               ; streams map edges and writes scroll registers
+08011044 BgLayer_StreamRows              
+08011A9C BgLayer_StreamColumns           
+0801231C BgLayer_StreamRowsTiles         ; variant that also streams char tiles
+08013954 BgLayer_StreamColumnsTiles      ; variant that also streams char tiles
 08014E40 IsVramAddress                   
+08014E60 HDma_Nullsub                    ; empty
+08014E84 HDma_Init                       
+08014EA8 HDma_ResetAll                   
+08014EFC HDma_Setup                      ; (ch,count,destreg,heapflags,doublebuffer)
+08014FAC HDma_SwapBuffers                
+08014FCC HDma_FrameUpdate                
+08015018 HDma_Stop                       
+0801503C HDma_IsActive                   
+0801505C HDma_Disable                    
+0801506C HDma_Enable                     
+080150B4 HDma_GetLineTarget              ; (reg,line,*count) pointer into back buffer for scanline
 08015750 ResetBlendRegs                  ; BLDCNT/BLDALPHA/BLDY = 0
+08015764 Blend_SetEffect                 ; BLDCNT effect bits (0-3)
+080157A4 Blend_SetFirstTarget            ; (mask,EVA) mask bits 1 OBJ,2-0x10 BG0-3,0x20 backdrop
+08015838 Blend_SetEva                    
+08015854 Blend_SetSecondTarget           ; (mask,EVB)
+08015904 Blend_SetEvb                    
+08015920 Blend_SetBrightness             ; generator-missed start; writes BLDY
 0801595C AdaptiveHuffman_Setup           ; copies ARM decoder to RAM, allocs 0x1224-byte workspace
 080159D0 AdaptiveHuffman_DecodeToWram    
 08015A1C AdaptiveHuffman_DecodeToVram    
@@ -286,7 +590,15 @@
 08016330 StaticHuffman_DecodeHalfwords   ; arm
 08016400 RandomBelow_impl                ; umull scaling: (Random() * n) >> 32 (ARM tail)
 08016454 Lfsr33Step                      ; arm. ARM's classic 33-bit LFSR generator
+08016480 FixedMul16_Thumb                ; Thumb-state entry veneer (bx pc) into FixedMul16
 08016484 FixedMul16                      ; arm. (a * b) >> 16 via smull
+080164E0 Dma_Stop                        
+08016510 HDma_Start                      
+08016560 Particles_BuildOam_Thumb        ; [tentative] Thumb-to-ARM veneer for routine at 0x08015C04
+08016770 Grid_CellX                      ; clamped column index
+08016790 Grid_CellY                      ; clamped row index
+080167B0 Grid_GetCell                    ; (grid,cx,cy)
+080167C8 Grid_CollectCellsInRect         ; (grid,out,x0,y0,x1,y1)
 08016880 ResetVBlankCallback             ; gVBlankCallback = default (0x080161F1)
 08016900 RunVBlankCallback               
 08018688 EnguardeBarrel_Init             ; class 45 [emu]
@@ -322,25 +634,99 @@
 08020080 TntBarrel_Init                  ; class 15 [emu]
 08020184 TntBarrel_Update                ; class 15 [emu]
 08020324 TntBarrel_Destroy               ; class 15 [emu]
+08020AA0 DkBarrel_Init                   ; class 18; carryable barrel (registers group 26) whose break calls Player_RestorePartner
+08020BFC DkBarrel_Update                 ; class 18
+08020F08 DkBarrel_Destroy                ; class 18
+080211D0 DkBarrel_Break                  ; class 18/19: clears gPlayerData+0x70 if held, restores partner (sub_08020B0C), destroys actor
+08021214 DkBarrel_StateIdle              ; class 18 default state (set by init and DkBarrel_Spawn); registers group 26 on entry [tentative]
+0802128C DkBarrel_StateHeld              ; class 18 state set by Kong pick-up code; registers group 49, sets actor flag 0x200 [tentative]
+080212C4 DkBarrel_StartThrow             ; class 18: sets anim 0x086ECABC, state -> DkBarrel_StateThrown [tentative]
+080212F0 DkBarrel_StateThrown            ; class 18 [tentative]
+08021438 DkBarrel_StateDropped           ; class 18 state set by PlayerKong_DropHeldObject; x speed 0x180 by facing
+0802152C DkBarrel_ReleasePartner         ; calls Player_RestorePartner at barrel x,y (sub_08020D90) plus break effect sub_0801C754
+08021570 DkBarrel19_Init                 ; class 19; same barrel art as class 18, group 50; breaks -> Player_RestorePartner; self-removes when both Kongs present in some rooms [tentative]
+0802169C DkBarrel19_Update               ; class 19
+080216B8 DkBarrel19_Destroy              ; class 19
+080216E0 DkBarrel19_CheckBreak           ; class 19: breaks on sensor hit 0x69 or contact flag +0xC4 when DkBarrel_CanRestorePartner
+080217B8 DkBarrel_RestorePartnerHere     ; calls Player_RestorePartner(actor x, actor y)
+080217C8 DkBarrel_CanRestorePartner      ; 1 if not dying (sub_08063C88), partner absent (gGameState+0x1B==0) and not losing a Kong (sub_08063D2C)
+08021AC0 DkBarrel_Spawn                  ; (x, y): spawns class 18 in DkBarrel_StateIdle; drop item type 12
+08021B40 Barrel20_Spawn                  ; (x, y): spawns class 20; drop item type 13
+08021B5C SteelBarrel_Spawn               ; (x, y): spawns class 17; drop item type 14
+08021BCC TntBarrel_Spawn                 ; (x, y): spawns class 15; drop item type 15
+08021C88 Bazuka99_Init                   ; class 99 (Bazuka graphics; shares sub_08021238 with Bazuka)
+08021CD8 Bazuka99_Update                 ; class 99
+08021CF4 Bazuka99_Destroy                ; class 99; empty bx lr stub, not split by generator
 08021CF8 Bazuka_Init                     ; class 98 [emu]
 08021DC0 Bazuka_Update                   ; class 98 [emu]
 08021DF8 Bazuka_Destroy                  ; class 98 [emu]
+08022438 Bazuka_SpawnBarrel              ; (x, y, dir, speed): spawns class 100 (dir 0 right, 1 left/flipped, 2 up)
+0802254C BazukaBarrel_Init               ; class 100; wooden barrel fired by Bazuka
+0802254C BazukaTnt_Init                  ; class 101; TNT barrel fired by Bazuka
+080225C8 BazukaBarrel_Update             ; class 100
+08022614 BazukaBarrel_Destroy            ; class 100; empty bx lr stub, not split by generator
+08022618 Bazuka_SpawnTnt                 ; (x, y, dir, speed): spawns class 101
+080227D8 BazukaTnt_Update                ; class 101
+0802283C BazukaTnt_Destroy               ; class 101; empty bx lr stub, not split by generator
+08022840 Bazuka_SpawnKeg                 ; (x, y, dir, speed): spawns class 102
+080229BC BazukaKeg_Init                  ; class 102; steel keg fired by Bazuka
+08022A58 BazukaKeg_Update                ; class 102
+08022AAC BazukaKeg_Destroy               ; class 102; empty bx lr stub, not split by generator
 08022C08 Bazza_Init                      ; class 105 [emu]
 08022D48 Bazza_Update                    ; class 105 [emu]
 08022D54 Bazza_Destroy                   ; class 105 [emu]
+08022D58 Bazza_SpawnFish                 ; spawns class 106 (called by Bazza_Init)
+08022DD8 BazzaFish_Init                  ; class 106 [tentative]
+08022E28 BazzaFish_Update                ; class 106 [tentative]
+08022E60 BazzaFish_Destroy               ; class 106 [tentative]; empty bx lr stub, not split by generator
+08023A90 Actor_SetFlag40                 ; sets actor flag 0x40
 08023B04 BootyBird125_Init               ; class 125 [emu]
 08023B24 BootyBird126_Init               ; class 126 [emu]
 08023B50 BootyBird_Update                ; classes 125,126 [emu]
 08023B64 BootyBird_Destroy               ; classes 125,126 [emu]
+08023C10 Actor_GetDropItemType           ; drop item type from placement: classes 125,142 -> +0xA; 126,143 -> +0x10 (types as DropItem_Spawn)
+08023C44 DropItem_Spawn                  ; (type, x, y): 1 banana, 2 bunch, 3 class 68, 4 bear coin, 5-7 classes 7-9, 8-11 KONG letters (10-13), 12 DkBarrel, 13 Barrel20, 14 SteelBarrel, 15 TntBarrel
 08023FFC Arich_Init                      ; class 202 (only in Arich's Ambush)
 08024310 Arich_Update                    
 080243A0 Arich_Destroy                   
+080257C4 ArichShot_Init                  ; class 203; spawned by Arich code (sub_08024CE8) [tentative]
+08025828 ArichShot_Update                ; class 203 [tentative]
+08025848 ArichShot_Destroy               ; class 203 [tentative]; empty bx lr stub, not split by generator
 08025A50 Barbos_Init                     ; class 267 [emu]
 08025E50 Barbos_Update                   ; class 267 [emu]
 08025EB8 Barbos_Destroy                  ; class 267 [emu]
 080271F4 Belcha_Init                     ; class 244 [emu]
 080274BC Belcha_Update                   ; class 244 [emu]
 080274F0 Belcha_Destroy                  ; class 244 [emu]
+08027FF4 BelchaBarrel_Init               ; class 245; barrel spawned by Belcha (sub_08026FB8) [tentative]
+080280A0 BelchaBarrel_Update             ; class 245; spawns class 246 [tentative]
+08028204 BelchaBarrel_Destroy            ; class 245 [tentative]; empty bx lr stub, not split by generator
+08028208 BelchaKnik_Init                 ; class 246; Knik-Knak-graphics actor spawned from Belcha barrel [tentative]
+08028444 BelchaKnik_Update               ; class 246 [tentative]
+08028464 BelchaKnik_Destroy              ; class 246 [tentative]
+08028C00 Bleak_Init                      ; class 317 (only actor besides class 3 in Bleak's House) [tentative]
+08028C6C Bleak_Update                    ; class 317 [tentative]
+08028CB8 Bleak_Destroy                   ; class 317 [tentative]; empty bx lr stub, not split by generator
+08029DE0 BleakSnowball318_Init           ; class 318 [tentative]
+08029E48 BleakSnowball318_Update         ; class 318 [tentative]
+08029E74 BleakSnowball318_Destroy        ; class 318 [tentative]; empty bx lr stub, not split by generator
+08029E78 BleakSnowball319_Init           ; class 319 [tentative]
+08029EE0 BleakSnowball319_Update         ; class 319 [tentative]
+08029F0C BleakSnowball319_Destroy        ; class 319 [tentative]; empty bx lr stub, not split by generator
+08029F10 Bleak_SpawnSnowball318          ; spawns class 318 [tentative]
+08029F54 Bleak_SpawnSnowball319          ; spawns class 319 [tentative]
+0802A080 KaosFlame250_Init               ; class 250; spawned by Kaos_Init [tentative]
+0802A0E8 KaosFlame250_Update             ; class 250 [tentative]; separate function not split by generator
+0802A0F0 KaosFlame250_Destroy            ; class 250 [tentative]
+0802A170 KaosPart251_Init                ; class 251; spawned by Kaos_Init
+0802A254 KaosPart251_Update              ; class 251
+0802A28C KaosPart251_Destroy             ; class 251
+0802A84C KaosFlame252_Init               ; class 252; spawned by sub_0802AA28 (Kaos_Update) [tentative]
+0802A8E8 KaosFlame252_Update             ; class 252 [tentative]
+0802A91C KaosFlame252_Destroy            ; class 252 [tentative]
+0802AD78 KaosChain_Init                  ; class 257; spawned by sub_0802B6CC (Kaos state) [tentative]
+0802ADF0 KaosChain_Update                ; class 257 [tentative]
+0802AE0C KaosChain_Destroy               ; class 257 [tentative]
 0802AE90 Kaos_Init                       ; class 249 (only in Kaos Karnage + Kastle Kaos)
 0802B20C Kaos_Update                     
 0802B2EC Kaos_Destroy                    
@@ -351,14 +737,27 @@
 0802FFB4 Kroctopus_Update                
 0802FFF0 Kroctopus_Destroy               
 08033198 KocoRed_Init                    ; class 142 [emu]
+080331D0 KocoRed143_Init                 ; class 143 (variant of KocoRed, drop from placement +0x10)
+08033218 KocoRed_Update                  ; classes 142,143
+0803322C KocoRed_Destroy                 ; classes 142,143; empty bx lr stub, not split by generator
 080336C8 Bristles74_Init                 ; class 74 [emu]
 08033700 Bristles76_Init                 ; class 76 [emu]
 0803373C Bristles75_Init                 ; class 75 [emu]
 08033768 Bristles_Update                 ; classes 74,75,76 [emu]
 08033798 Bristles_Destroy                ; classes 74,75,76 [emu]
+08033A84 BananaBunch_Init                ; class 29
+08033AE4 BananaBunch_Update              ; class 29
+08033BB0 BananaBunch_Destroy             ; class 29; empty bx lr stub, not split by generator
+08033C40 BananaBunch30_Init              ; class 30 (same graphics as class 29) [tentative]
+08033C94 BananaBunch30_Update            ; class 30 [tentative]
+08033D2C BananaBunch30_Destroy           ; class 30 [tentative]; separate function not split by generator
+08033D3C Banana_Init                     ; classes 31,346,348
+08033DC4 Banana_Update                   ; classes 31,346,348
+08033E2C Banana_Destroy                  ; classes 31,346,348; empty bx lr stub, not split by generator
 08033EC8 FuseFlame_Init                  ; class 179 [emu]
 08033F64 FuseFlame_Update                ; class 179 [emu]
 08033F94 FuseFlame_Destroy               ; class 179 [emu]
+08035508 BearCoin_Spawn                  ; (x, y, vx, vy, accel): spawns class 69
 08035570 BearCoin_Init                   ; class 69 [emu]
 08035600 BearCoin_Update                 ; class 69 [emu]
 08035628 BearCoin_Destroy                ; class 69 [emu]
@@ -366,22 +765,320 @@
 08035CC0 NpcCranky_Update                ; class 214 [emu]
 08035CCC NpcCranky_Destroy               ; class 214 [emu]
 08035E3C PlayerKong1_Init                ; class 1 [emu]
+08036044 PlayerKong_InitLeadState        ; picks first state: Dixie -> sub_08035520, Kiddy -> 0x08047F28 (by gGameState+0x14)
+0803606C PlayerKong_InitDixieState       ; Dixie first state: swim if gPlayerData+0x58, else stand/other
 08036108 PlayerKong1_Update              ; class 1 [emu]
 08036620 PlayerKong1_Destroy             ; class 1 [emu]
+08036660 PlayerKong_UpdateMain           ; per-frame core of PlayerKong1_Update: contacts, sensors, state call [tentative]
+08037A58 PlayerKong_ResolveContacts      ; reacts to PlayerKong_ScanSensorHits results (hurt, barrels, items, animals)
+08038EB8 PlayerKong_ScanSensorHits       ; (actor, hit list +0xC8, flags out): jump table on collision group; contains labels 0803A748/0803A7A4
+0803B440 PlayerKong_CanStomp             ; wrapper of sub_0803A7D4 [tentative]
+0803B44C PlayerKong_CanStompImpl         ; 0 when walking into target on ground, else PlayerKong_IsAboveTarget [tentative]
+0803B4A4 PlayerKong_IsAboveTarget        ; Kong box bottom vs target box top [tentative]
+0803B4DC Dixie_StateLoseKong2            ; enters LoseKong after sub_0805C444(+0x358) (animal/riding path) [tentative]
+0803B4E8 Dixie_StateLoseKong             ; Dixie hit with partner: KO anim 9, sfx 0x53, after 30 frames lead becomes Kiddy
+0803BA00 Dixie_StateWaterLoss            ; LoseKong variant used when gPlayerData+0x58 (water)
+0803BB84 Dixie_StateSwitchSwim           ; switch Kongs while swimming
+0803BE40 Dixie_StateTagInSwim            ; partner takes over in water, ends in swim
+0803BF60 Dixie_StateTagIn                ; partner moves from dead Kong pos to lead over 24 frames, then invulnerable (+0x1B4=0x82) and jump
+0803C1A8 Dixie_StateTagInAlt             ; take-over variant [tentative]
+0803C240 Dixie_StateSwitch               ; switch Kongs on land (RecordAction 0x4B)
+0803C578 PlayerKong_ApplyKongSprite      ; class 1/2: anim channel +0x1A Dixie 0/Kiddy 1, +0x1C 14/15 by gGameState+0x14
+0803C5FC Dixie_StateSwim                 ; A strokes up, B swims faster (0x160 vs 0x130), sfx 0x1A
+0803C844 PlayerKong_AnimSwimTurn         ; swim turn anim
+0803C87C PlayerKong_AnimSwimSpeed        ; swim anim rate from x speed [tentative]
+0803C8BC PlayerKong_SwimDecelX           ; decelerate x by 0x14
+0803C8E0 PlayerKong_SwimAccelX           ; accelerate x toward d-pad direction in water
+0803C954 Dixie_StateStand                ; idle/stand: A jump, B roll, d-pad walk/run, Down crouch, ledge teeter
+0803CC38 PlayerKong_AnimTeeter           ; ledge teeter anim 37 (sfx 0xA8/0x55)
+0803CCD0 PlayerKong_AnimIdle             ; idle anim script with sfx 0x4C
+0803CD94 PlayerKong_GetPointAhead        ; x +-0x14 px in facing direction
+0803CDCC PlayerKong_GetGroundYAhead      ; terrain probe +-10 px ahead; -1 when no ground
+0803CE6C PlayerKong_DecelX               ; decelerate x by 0x32
+0803CE90 PlayerKong_AnimWalk             ; walk anim rate 0x5A/0x32 by +0x1C4
+0803CEC8 Dixie_StateWalk                 ; d-pad held, max speed 0x1B0; B -> run
+0803D050 PlayerKong_WalkAccelX           ; max x speed 0x1B0
+0803D0B8 Dixie_StateRun                  ; B + d-pad, max speed 0x240
+0803D224 PlayerKong_AnimTurn             ; turn anim; flips facing at end, clears gPlayerData+0x54 bit0
+0803D26C PlayerKong_RunAccelX            ; max x speed 0x240
+0803D2CC PlayerKong_AnimRun              ; run anim rate
+0803D304 Dixie_StateFall                 ; enter airborne state without jump impulse (walked off ledge)
+0803D34C Dixie_StateFallAlt              ; as Fall, RecordAction 0xC [tentative]
+0803D394 Dixie_StateJumpLow              ; airborne entry with y vel -0x380 [tentative]
+0803D3B8 Dixie_StateClimbJump            ; jump off climb (A + direction)
+0803D3DC Dixie_StateJumpAlt              ; airborne entry, other anim script [tentative]
+0803D400 Dixie_StateHop                  ; airborne entry y vel -0x100, keys cleared [tentative]
+0803D424 Dixie_StateClimbFall            ; fall off climbable without anim
+0803D43C Dixie_StateHangDrop             ; drop from hang (A)
+0803D48C Dixie_StateSwimExit             ; jump out of water surface
+0803D4BC Dixie_StateJump                 ; airborne: jump -0x550, variable height, B spin (helicopter), lands -> stand
+0803D9C8 Dixie_StateJumpToPos            ; ballistic jump to gPlayerData+0x40C/+0x410
+0803DB88 PlayerKong_BufferSpin           ; sets gPlayerData+0x1C2 spin request
+0803DBDC PlayerKong_SpinAccelX           ; air control during spin, max 0x230
+0803DC44 PlayerKong_SpinDecelX           ; air decel during spin
+0803DC68 PlayerKong_AnimAirborne         ; picks rising/falling frames [tentative]
+0803DDCC PlayerKong_AnimLanding          ; landing anim handling [tentative]
+0803E00C Dixie_StateHardFall             ; anim 0x086EDB5C, drops held object, RecordAction 0x14/0x15 [tentative]
+0803E148 Dixie_StateBallJump             ; rolling-ball anim, y vel -0x560, attack hitbox group 4 [tentative]
+0803E2F8 PlayerKong_DropHeldObject       ; releases gPlayerData+0x70 object, sets its per-class drop state
+0803E390 HeldObject_ResetMover           ; Mover_Init at object position (per-class mover offset)
+0803E434 Barrel_ResetMover               ; classes 15,17,18,20: mover at +0xF0
+0803E45C PlayerKong_AnimBall             ; rolling-ball anim helper [tentative]
+0803E478 Dixie_StateRollChain            ; re-roll with B held, faster speed table [tentative]
+0803E524 Dixie_StateRoll                 ; roll attack (anim 4 hair twirl, sfx 0x43); A -> jump
+0803E854 PlayerKong_BufferRoll           ; sets gPlayerData+0xA2 when B pressed close to ground
+0803E8AC Dixie_StateCrouch               ; Down on ground (anim 8); A -> crouch jump
+0803E9B8 PlayerKong_AnimCrouch           ; crouch anim helper
+0803EA00 Dixie_StateDie                  ; last Kong hit (gGameState+0x1B==0)
+0803EB50 Dixie_StateDieAlt               ; death variant (sfx 0x53/0x55/0x49) [tentative]
+0803EF00 Dixie_StateInBonus              ; entered BonusBarrel (group 28): hidden, after 120 frames sub_08064548 sets gLevelState+0x14=3 (leave to game mode 3)
+0803EF74 Dixie_StateInBarrel28           ; as Dixie_StateInBonus for class 28 (group 41), game mode 2 [tentative]
+0803EFF4 Dixie_StateLevelEnd             ; walks right (x vel 0x100), camera style 3 [tentative]
+0803F1FC Dixie_StateInBarrel33           ; inside barrel of class 33 (group 31)
+0803F454 Dixie_StateWarpBarrel           ; barrel with destination room (placement +0x16 -> gPlayerData+0x34A) [tentative]
+0803F61C Dixie_StateInBarrel21           ; inside class 21 barrel (group 44); sine-based aim [tentative]
+0803F91C Dixie_StateToAnimal             ; inside animal barrel (group 53, EnguardeBarrel); spawns animal, sfx 0x74/0x60
+0803FA90 Dixie_StateInBarrel93           ; inside barrel of group 93 [tentative]
+0803FAF0 Dixie_StateInBlast              ; inside Barrel32 (group 30); fires in 8 directions, speed 0x700 (0x300 in water)
+0803FD18 Dixie_StateInBarrel35           ; inside barrel of class 35 (group 32)
+0803FEE8 Dixie_StateBlasted              ; flying after being fired from a barrel
+080404B0 Dixie_StateClimb                ; vertical rope climb: up -0x1A0 (B -0x250), down 0x210/0x240
+08040938 Dixie_StateHang                 ; hand-over-hand horizontal hang (anims 19/20)
+08040C10 PlayerKong_HangAccelX           ; max 0x150, 0x2A0 with B
+08041184 Player_DismountAnimalNoRun      ; Player_LeaveAnimal(run=0)
+08041190 Player_DismountAnimal           ; Player_LeaveAnimal(run=1) + delayed sfx 0x27 (5 frames); L/SELECT while riding [emu]
+080411AC Player_LeaveAnimal              ; (actor, data, run): sends the ridden animal (+0x350, type +0x358 = 0x16-0x1A) back to its riderless state, offsets the Kong, picks jump/swim state, records action 0x3B
+08041634 Dixie_StateEllieIdle            ; Dixie riding Ellie [emu]
+080419B8 Dixie_UpdateRiderAnim           ; Dixie on an animal: idle/stop/walk anims, walk speed from abs(vx); halved underwater
+08041B04 Player_SlowDownX                ; data +0x2C (vx) moves 0x0F towards 0
+08041D10 Dixie_StateEllieDrink           ; R+Down, checks gTerrain [tentative]
+08042228 Dixie_StateEllieSquirt          ; R with water count (+0x14D), spawns an actor [tentative]
+08042674 Dixie_EllieTryGrabBarrel        ; data +0x6C set and B held -> Dixie_StateEllieGrabBarrel; returns 1 when it switched
+080426B0 Dixie_StateEllieWalk            ; [emu]
+080428C4 Dixie_StateEllieRun             ; B + direction [emu]
+08042D10 Dixie_StateEllieJump            ; [emu]
+08043028 Dixie_StateEllieGrabBarrel      ; [emu: B next to a barrel]
+080431E0 Dixie_StateEllieBarrelIdle      ; [emu]
+08043524 Dixie_StateEllieBarrelWalk      ; [emu]
+08043C10 Dixie_StateEllieBarrelThrow     ; on B release [emu]
+08044418 Dixie_StateEnguardeIdle         ; [emu]
+0804474C Dixie_StateEnguardeMove         ; [emu]
+080449C8 Dixie_StateEnguardeAttack       ; A or B, ~16 frames [emu; tentative: attack]
+08044BD8 Dixie_StateEnguardeCharge       ; while R held [emu; tentative: charge]
+08044FBC Dixie_StateSquitterIdle         ; [emu]
+08045250 Dixie_StateSquitterWalk         ; [emu]
+08045460 Dixie_StateSquitterRun          ; B + direction [emu]
+080457F0 Dixie_StateSquitterJump         ; [emu]
+08045AF0 Dixie_StateSquawks              ; only state seen while held by Squawks; spawns actors [emu]
+08046570 Dixie_StateBarrelPickUp         ; [emu]
+0804670C Dixie_StateBarrelCarryIdle      ; [emu]
+08046DE8 Dixie_StateBarrelCarryWalk      ; [emu]
+080471B0 Dixie_StateBarrelCarryJump      ; [emu]
+08047358 Dixie_StateBarrelThrow          ; on B release [emu]
+08047D10 Dixie_StateTeamUp               ; R: lifts the partner [emu]
+08047E9C Dixie_StateTeamSplit            ; R again: puts the partner down [emu]
+08048014 Dixie_StateTeamIdle             ; carrying the partner [emu]
+08048278 Dixie_StateTeamWalk             ; [emu]
+08048478 Dixie_StateTeamJumpStart        ; sets the jump fields (+0xAC/+0xB0/+0xB4) and runs Dixie_StateTeamJump
+080484E8 Dixie_StateTeamJump             ; [emu]
+080486A0 Dixie_StateTeamThrow            ; B: throws the partner [emu]
+08049580 Kiddy_StateTakeOver             ; Kiddy becomes lead after Dixie is knocked off on land [emu]
+0804979C Kiddy_StateSwapOut              ; L/SELECT: hands the lead to Dixie (action 0x4B) [emu]
+08049AE8 Kiddy_StateHurt                 ; twin of Dixie's 0x0803A870 (hit, loses the partner) [tentative]
+0804A190 Kiddy_StateHurtSwimming         ; twin of Dixie's 0x0803AF0C (hurt in water) [tentative]
+0804A44C Kiddy_StateSwim                 ; [emu]
+0804A79C Kiddy_StateIdle                 ; [emu]
+0804AB04 Kiddy_StateWalk                 ; [emu]
+0804B118 Kiddy_StateJump                 ; [emu]
+0804BDB0 Kiddy_StateRoll                 ; B + direction [emu]
+0804C238 Kiddy_StateCrouch               ; Down [emu]
+0804C4E4 Kiddy_StateDeath                ; twin of Dixie's 0x0803DE60 (hit with no partner) [tentative]
+0804EC00 Kiddy_StateEllieIdle            ; twin of Dixie_StateEllieIdle
+0804EF84 Kiddy_UpdateRiderAnim           ; Kiddy copy of Dixie_UpdateRiderAnim
+0804F27C Kiddy_StateEllieDrink           ; twin [tentative]
+0804F794 Kiddy_StateEllieSquirt          ; twin [tentative]
+0804FAC0 Kiddy_StateEllieWalk            ; twin
+0804FCD4 Kiddy_StateEllieRun             ; twin
+08050030 Kiddy_StateEllieJump            ; twin
+080502CC Kiddy_StateEllieGrabBarrel      ; twin
+0805045C Kiddy_StateEllieBarrelIdle      ; twin
+080507A0 Kiddy_StateEllieBarrelWalk      ; twin
+08050EC4 Kiddy_StateEllieBarrelThrow     ; twin
+080515C4 Kiddy_StateEnguardeIdle         ; twin
+080517DC Kiddy_StateEnguardeMove         ; twin
+08051AB0 Kiddy_StateEnguardeAttack       ; twin [tentative]
+08051CC0 Kiddy_StateEnguardeCharge       ; twin [tentative]
+080520A4 Kiddy_StateSquitterIdle         ; twin
+08052338 Kiddy_StateSquitterWalk         ; twin
+08052518 Kiddy_StateSquitterRun          ; twin
+080527F8 Kiddy_StateSquitterJump         ; twin
+08052AF8 Kiddy_StateSquawks              ; twin
+0805327C Kiddy_StateBarrelPickUp         ; twin
+08053404 Kiddy_StateBarrelCarryIdle      ; twin
+08053AAC Kiddy_StateBarrelCarryWalk      ; twin
+08053E70 Kiddy_StateBarrelCarryJump      ; twin
+08054014 Kiddy_StateBarrelThrow          ; twin
+0805496C Kiddy_StateTeamUp               ; [emu]
+08054AC0 Kiddy_StateTeamSplit            ; twin
+08054C38 Kiddy_StateTeamIdle             ; [emu]
+08054EC8 Kiddy_StateTeamWalk             ; twin
+080550D4 Kiddy_StateTeamJumpStart        ; twin
+08055144 Kiddy_StateTeamJump             ; twin
+08055310 Kiddy_StateTeamThrow            ; twin
 08056794 LevelFlagpole_Init              ; class 50 [emu]
 08056898 LevelFlagpole_Update            ; class 50 [emu]
 080569B8 LevelFlagpole_Destroy           ; class 50 [emu]
 08057000 PlayerKong2_Init                ; class 2 [emu]
 080571C8 PlayerKong2_Update              ; class 2 [emu]
 0805737C PlayerKong2_Destroy             ; class 2 [emu]
+08057390 Partner_UpdateMotion            ; PlayerKong2_Update body: hitbox reset, then Partner_Follow, or free movement while the lead is in a swim-hurt state
+08057438 PlayerHistory_ApplyDelta        ; (actor): adds the read snapshot's s16 (+0x24,+0x26) offset to actor x/y and clears it
+0805745C Partner_Follow                  ; huge (to 0x08057EAA; sub_08056BC6/08057884/08057CE6 are labels inside it): resync/rejoin checks, consumes snapshots, picks replay states
+08058CC4 Partner_ReplaySnapshot          ; copies the read snapshot (pos, keys, velocity, flags, contact bits) into the partner and picks its state from the action id (jump table, actions 2-0x5A)
+08059850 DixiePartner_MoveSwimming       ; free movement while data +0x58 (underwater) is set: gravity 8, max fall 0xD8, runs the state, integrates velocity
+08059910 DixiePartner_MoveOnLand         ; free movement on land: gravity 0x46 (0x28 with +0x1C4), max fall 0x580
+0805A078 DixiePartner_StateFrozen        ; velocity 0, visibility follows the lead (action 0x4E, lead hurt)
+0805A10C DixiePartner_StateLost          ; knocked-off Kong after the lead was hit [emu]
+0805A438 DixiePartner_StateAbsent        ; no partner (action 0x4C) [emu]
+0805A454 DixiePartner_StateCatchUp       ; flies at 0x500 towards the read snapshot's position
+0805A5B0 DixiePartner_StateSwap          ; while Kiddy swaps the lead [emu]
+0805A5C4 DixiePartner_StateSwim          ; actions 0x39-0x3B
+0805A684 DixiePartner_StateIdle          ; [emu]
+0805A928 DixiePartner_StateWalk          ; [emu]
+0805AA8C DixiePartner_StateJump          ; replays actions 2, 9-0x0B, 0x33, 0x36 [emu]
+0805AE64 DixiePartner_StateRoll          ; actions 0x0D/0x0E [emu]
+0805B1C8 DixiePartner_StateCrouch        ; actions 0x10/0x11 [emu]
+0805B2B4 DixiePartner_StateRideEllie     ; actions 0x16-0x19
+0805B320 DixiePartner_EllieRiderAnim     ; Ellie ride-along: uses the rider anim (Dixie_UpdateRiderAnim) while the lead shows a rider anim
+0805B360 DixiePartner_StateRideEnguarde  ; actions 0x1A-0x1E
+0805B40C DixiePartner_StateRideSquitter  ; actions 0x1F-0x22
+0805B4B8 DixiePartner_StateRideSquawks   ; action 0x23
+0805B730 DixiePartner_StateBarrelIdle    ; lead carries a barrel (action 0x31)
+0805B948 DixiePartner_StateBarrelWalk    ; lead carries a barrel and walks
+0805BAA4 DixiePartner_StateBarrelJump    ; action 0x34
+0805BE34 DixiePartner_StateRejoin        ; action 0x3C [tentative]
+0805C1D0 DixiePartner_StateCarried       ; team-up [emu]
+0805C3D4 DixiePartner_StateThrown        ; [emu]
+0805C764 DixiePartner_StateReturnToLead  ; after a team throw [emu]
+0805D0FC Player_UpdateJumpBuffer         ; data +0xB4 latched by a new A press while falling (vy>0, actor +0xEC <= 11), cleared when A is released; states jump on A-new or +0xB4
+0805D154 Player_SquitterShootWeb         ; spawns class 39 at the Kong with sfx 0x11, 20-frame cooldown (+0x370) [tentative]
+0805D18C Player_SquitterWebPlatform      ; spawns class 40 (kept in +0x374); a second press stops it [tentative]
+0805D2C0 Player_PlayAnimalCrySfx         ; (animal type 0x16-0x1A): sfx 0x5E Ellie, 0x58 Enguarde, 0x62 Squawks (0x18/0x19), 0xA3 Squitter; hurt/death states [tentative: cry]
+0805D498 Partner_SyncAnimToLead          ; (actor, data): own anim at the lead's time position, rescaled by Anim_RescaleTime
+0805D4D0 Partner_SyncAnimToLeadAlt       ; same with Anim_RescaleTimeAlt and sub_0800D150
+0805D508 Anim_RescaleTimeAlt             ; same using the s16 at +0
+0805D530 Anim_RescaleTime                ; (animA, animB, time 8.8): clamps to A's length (s16 +2) and scales to B's length
+0805D5A8 Partner_HasAnimal               ; gPartnerData +0x350 (animal actor) != NULL
+0805D5F4 Partner_IsCarried               ; partner state is DixiePartner_StateCarried / KiddyPartner_StateCarried (team-up)
+0805D620 Partner_IsThrown                ; partner state is the thrown state (either Kong)
+0805D64C Partner_IsThrownMode13          ; Partner_IsThrown and partner actor +0x9C == 0x13 [tentative meaning of +0x9C]
+0805D684 Partner_IsReturningToLead       ; partner walks back after a team throw
+0805D6DC Partner_IsThrownDup             ; byte-identical duplicate of Partner_IsThrown
+0805D708 Partner_IsFrozen                ; partner in the frozen (zero velocity) state
+0805D734 Partner_IsCatchingUp            ; partner in the catch-up (fly to snapshot position) state
+0805D760 Partner_IsSwimming              ; partner replaying the lead's swim (actions 0x39-0x3B)
+0805D78C Partner_IsRejoining             ; partner replaying action 0x3C (re-appears at the lead)
+0805D7E4 Partner_IsIdle                  ; partner idle state (either Kong)
+0805D83C Partner_IsHidden                ; partner in any of the hidden states used while the lead replays actions 0x26-0x2D
+0805D91C Partner_IsWalking               ; partner follow-walk state (either Kong)
+0805D948 Partner_IsCrouching             ; partner crouch replay (actions 0x10/0x11)
+0805D9A0 Partner_IsBarrelWalking         ; partner walk replay while the lead carries a barrel
+0805D9F8 Partner_IsRolling               ; partner roll replay (actions 0x0D/0x0E)
+0805DA24 Partner_IsCarriedDup            ; byte-identical duplicate of Partner_IsCarried
+0805DC08 Partner_IsRidingEllie           ; partner rides along on Ellie (Partner_Follow then sets its animal type 0x16)
+0805DC34 Partner_IsRidingEnguarde        ; animal type 0x17
+0805DC60 Partner_IsRidingSquitter        ; animal type 0x1A
+0805DC8C Partner_IsRidingSquawks         ; animal type 0x18
 0805DCB8 PlayerHistory_Init              ; 0xBB8-byte ring = 50 x 0x3C-byte snapshots, all marked empty; both cursors at the start
+0805DD08 Player_RecordActionAtMasked     ; (player, x, y, action, u16 key mask): thin wrapper of Player_RecordActionAt
+0805DD20 Player_RecordActionMasked       ; (player, action, key mask) at the player's position
+0805DD3C Player_RecordActionAtXY         ; (player, x, y, action) with all keys; used to make the partner reappear next to the lead
 0805DD54 Player_RecordAction             ; (player, action) at the player's position, see Player_RecordActionAt
 0805DD74 Player_RecordActionAt           ; (player, x, y, action, mask): 0x3C-byte snapshot into a 50-entry history ring (partner follows?) [tentative]
 0805DE38 PlayerHistory_Advance           ; next 0x3C-byte slot in the 0xBB8-byte ring
+0805DEB0 PlayerHistory_CountPending      ; number of snapshots between the read and write cursors
+0805DEF0 PlayerHistory_ReadNext          ; read cursor += 1 snapshot (wraps); returns 1 (no move) if it already equals the write cursor
+0805DF30 PlayerHistory_ReadPrev          ; read cursor -= 1 snapshot (wraps to the last slot)
 0805DF58 PlayerHistory_Resync            ; read cursor = write cursor (the partner Kong stops replaying old moves)
+0805DF6C KiddyPartner_MoveSwimming       ; Kiddy copy of DixiePartner_MoveSwimming
+0805E02C KiddyPartner_MoveOnLand         ; Kiddy copy of DixiePartner_MoveOnLand
+0805E0E8 KiddyPartner_StateLost          ; twin of DixiePartner_StateLost
+0805E1A4 KiddyPartner_StateFrozen        ; [emu: while the lead is hurt]
+0805E4A8 KiddyPartner_StateAbsent        ; [emu]
+0805E4C4 KiddyPartner_StateCatchUp       ; Kiddy copy
+0805E620 KiddyPartner_StateSwap          ; [emu]
+0805E634 KiddyPartner_StateSwim          ; [emu]
+0805E6F4 KiddyPartner_StateIdle          ; [emu]
+0805E924 KiddyPartner_StateWalk          ; [emu]
+0805EA80 KiddyPartner_StateJump          ; [emu]
+0805EE98 KiddyPartner_StateRoll          ; [emu]
+0805F288 KiddyPartner_StateCrouch        ; actions 0x10/0x11
+0805F374 KiddyPartner_StateRideEllie     ; [emu]
+0805F3A8 KiddyPartner_EllieRiderAnim     ; Kiddy copy (calls Kiddy_UpdateRiderAnim)
+0805F3FC KiddyPartner_StateRideEnguarde  ; actions 0x1A-0x1E
+0805F484 KiddyPartner_StateRideSquitter  ; actions 0x1F-0x22
+0805F560 KiddyPartner_StateRideSquawks   ; action 0x23
+0805F7D8 KiddyPartner_StateBarrelIdle    ; [emu]
+0805F9BC KiddyPartner_StateBarrelWalk    ; [emu]
+0805FB18 KiddyPartner_StateBarrelJump    ; [emu]
+0805FEB0 KiddyPartner_StateRejoin        ; [tentative]
+08060284 KiddyPartner_StateCarried       ; [emu]
+08060538 KiddyPartner_StateThrown        ; [emu]
+08060B3C KiddyPartner_StateReturnToLead  ; [emu]
+08063438 Collision_GetContactPoint       ; (hitbox, hit record, *x, *y): point between the hitbox and the touched node's box, from the record's side bits (+0) and overlaps (+2..+8)
+08063560 Collision_SpawnHitEffect        ; (hitbox, hit record): HitEffect_SpawnAt(Collision_GetContactPoint) on the player sprite's layer; callers first post a message code to the touched node (+0x14)
+08063588 HitEffect_SpawnDefault          ; (x, y): HitEffect_Create with the layer byte from 0x03000320
+0806359C HitEffect_SpawnAt               ; (x, y, layer) = HitEffect_Create
+080635A8 Player_FaceMoveDirection        ; (actor, player data): facing bit 0 of actor and ridden animal (+0x350) from the sign of x velocity (+0x2C)
+0806364C Player_UpdateInWater            ; player data +0x58 = submerged flag (depth depends on ridden animal class at +0x358)
+080636CC Player_IsSubmerged              ; Room_HasWater and lead Kong y + 20 px >= surface + depth(animal class +0x358)
+080636F8 Partner_IsSubmerged             ; same as Player_IsSubmerged for gPartnerActor
+08063724 Water_GetSubmergeDepth          ; (animal class) -> 0x2C00 for class 0x16, else 0x1C00 (24.8)
+08063738 Water_IsSubmergedAt             ; (y, animal class): level has water and y >= surface y (gLevelState +0x3C) + Water_GetSubmergeDepth
+08063764 Water_IsBelowSurface            ; (y): level has water (record flag 8) and y >= surface y
+08063784 Player_IsStandingOnPlatform     ; (rider list of a platform actor): player mover (+0xCC) is in the list and y velocity >= 0; never while riding animal class 0x18/0x19
+08063818 Player_PromptStartToContinue    ; (actor, player data): blinking 'Press START to continue.' (text 5) when gGameState +0 == 1; returns 1 once START is held or in other modes [tentative]
+08063910 Player_MountAnimal              ; (animal actor): player data +0x350 animal, +0x354 id, +0x358 class (0x16-0x1A); player moves onto it and both get per-class ride states
+08063B78 Player_RemountSavedAnimal       ; spawns the animal class saved in gGameState +0x20 (0x16-0x1A) at the player, mounts it and clears the field [tentative: after a room change]
+08063EAC Player_IsExitingRoom            ; 0x0803E210 / 0x0804BB24: stops, then Level_ExitToGameMode3 after 0x78 frames [tentative]
+08063F34 Player_IsSwappingKongs          ; [emulator: SELECT -> 0x0803B558]
+08063F8C Player_IsSwimming               ; swim states, incl. riding animal 0x16 in water [emulator: underwater room -> 0x0803B90C]
+08064024 Player_IsTakingOver             ; 0x0803B2D8 / 0x08048828 [emulator: new lead Kong after the other one was hit; tentative]
+0806407C Player_IsRolling                ; roll states [emulator: B on the ground -> 0x0803D834]
+080640BC Player_IsBarrelBlasted          ; the state Player_BlastFromBarrel enters (0x0803F1F8 / 0x0804CB0C)
+080640E8 Player_IsLosingLife             ; death states that fade out and call Level_ExitAfterDeath [tentative]
+08064230 Player_IsWalking                ; walk states incl. team-up walk [emulator: 0x0803C1D8]
+080642C0 Player_IsRunning                ; run states (B held) incl. team-up [emulator: 0x0803C3C8]
+08064394 Player_IsIdle                   ; lead Kong state routine is a standing state (normal, team-up, riding) [emulator: 0x0803BC64]
+080644BC Player_IsJumping                ; jump states incl. team-up / riding [emulator: 0x0803C7CC]
+080645E0 Player_IsFalling                ; single state per Kong 0x0803D458 / 0x0804ADBC [emulator, tentative: seen in the air after a hop]
+080646B8 Player_IsTeamUpIdle             ; [emulator: R -> pick up partner, then 0x08053E80 (Kiddy)]
+080646E4 Player_IsTeamUpJumping          ; [emulator: A while teamed up -> 0x0805438C (Kiddy)]
+0806473C Player_IsTeamUpWalking          ; state also listed by Player_IsWalking / Player_IsRunning [tentative]
+080649FC Player_IsInBarrel               ; barrel/cannon states: collision unregistered, history resync, barrel code (class 32) helpers [tentative]
+08064B24 Player_IsCrouching              ; [emulator: DOWN -> 0x0803DBBC]
+08064B90 Player_IsTeamThrowing           ; [emulator: B in the air while teamed up -> 0x08054558 (Kiddy); tentative]
+08064BBC Player_IsDying                  ; death states [emulator: last Kong hit or fell in water -> 0x0803DE60]; enemies skip the player while set
+08064C3C Player_IsRidingAnimal           ; player data +0x350 (ridden animal) != NULL
+08064C60 Player_IsHurt                   ; hit states that cost a Kong [emulator: enemy contact with partner -> 0x0803A870]
+08064F8C Player_SetScriptedInput         ; (new keys, held keys): player data +0x408 = 1 (override), +0x52 new, +0x50 held; huts use RIGHT/LEFT to walk the Kong
+0806517C Player_BlastFromBarrel          ; (direction 0-15 clockwise from up, speed, arg): sets player velocity (+0x2C/+0x30), resyncs history, enters the barrel-blast state
+080653C0 Player_StartJump                ; player state = jump (Dixie 0x0803C7CC / Kiddy 0x0804A3A0) [emulator]
+080653FC Player_StartLaunchJump          ; (a, b): jump variant state 0x0803CCD8/0x0804A788 with player data +0x40C = a, +0x410 = b [tentative]
+08065458 Level_ExitAfterDeath            ; bonus room: end the bonus (0x03001284 = 4); else gGameState +0x90 = 1 and gLevelState exit to game mode 4
+0806547C Level_ExitToGameMode3           ; gLevelState +0x14 (next game mode) = 3, +0x1C (exit phase) = 1 [tentative: room change]
+08065DAC Player_RestorePartner           ; (x, y): if allowed (sub_08020DA0), sets both-Kongs flags gGameState +0x1B/+0x1C and moves gPartnerActor to x, y
+08065F30 HitEffect_Create                ; (x, y, layer): effect-pool object (sub_08001444) type 0x31 at x/y (+0x2C/+0x30); layer 0 in room 0x26 [tentative: impact sparkle]
 08065F78 GhostBarrel_Init                ; class 180 [emu]
 08065FD0 GhostBarrel_Update              ; class 180 [emu]
 08065FE4 GhostBarrel_Destroy             ; class 180 [emu]
+08065FE8 GhostBarrel_HandleMessage       ; +0x94 code 4 (player entered) -> GhostBarrel_StateLoaded
+0806600C GhostBarrel_GetShownTime        ; placement +0x0A * 60 / 256 (frames)
+08066028 GhostBarrel_GetHiddenTime       ; placement +0x0C * 60 / 256 (frames)
+08066044 GhostBarrel_PickDirection       ; random allowed direction from the placement +0x14 mask (or fixed high byte); sets facing and frame
+080660B0 GhostBarrel_StateHidden         ; invisible (flag 0x40), collision off, counts down
+080660FC GhostBarrel_StateShown          ; sfx 0x30, node group 0x5D, new direction, flickers before hiding again
+080661A0 GhostBarrel_StateLoaded         ; holds the Kongs at the barrel; then sfx 9 and Player_BlastFromBarrel in its direction
 080662E4 GleaminBream_Init               ; class 144: Gleamin' Bream with light radius (Floodlit Fish) [emulator]
 08066318 GleaminBream2_Init              ; class 145: second Gleamin' Bream variant [emulator]
 08066374 GleaminBream_Update             ; shared by classes 144/145
@@ -400,14 +1097,28 @@
 08068754 KnikKnak139_Init                ; class 139 [emu]
 08069294 Knocka_Init                     ; class 161 [emu]
 080692AC Kracka_Init                     ; class 162 (only in Stormy Seas); update/destroy shared with 1 other class
+0806A4A0 Koin_HandleMessage              ; +0x94 code 3 -> Koin_StateShieldHit; 0x0C-0x10 -> Koin_StateDefeated
 0806A4D4 Koin_Init                       ; class 115 [emu]
 0806A5A4 Koin_Update                     ; class 115 [emu]
 0806A5F8 Koin_Destroy                    ; class 115 [emu]
+0806A60C Koin_ShieldBlocks               ; (projectile, Koin): 1 + sfx 0x28 when the hit comes from the side the Koin faces (shield frame/height checks)
+0806A6A8 Koin_StateAimShield             ; shield frame from ArcTan2 to the player [tentative]
+0806A7E0 Koin_StateGuard                 ; faces the player; turns (Koin_StateTurn) when the player is behind [tentative]
+0806A888 Koin_StateTurn                  ; turn animation forward then back, flips facing, back to Koin_StateGuard
+0806A8FC Koin_StateShieldHit             ; sfx 0xA1, recoil animation, back to Koin_StateGuard
+0806A96C Koin_StateDefeated              ; collision off, knocked away with gravity, placement done, destroyed after the fall
 0806B1E8 KocoGreen_Init                  ; class 134 [emu]
 0806B560 KongLetterK_Init                ; class 10 [emu]
 0806B5D0 KongLetterO_Init                ; class 11 [emu]
 0806B644 KongLetterN_Init                ; class 12 [emu]
 0806B6B8 KongLetterG_Init                ; class 13 [emu]
+0806B72C KongLetter_Update               ; classes 10-13: KongLetter_HandleMessage, commit state, counter +0x9C
+0806B748 KongLetter_Destroy              ; classes 10-13 (empty; separate function the generator missed)
+0806B74C KongLetter_HandleMessage        ; +0x94 code 1 (collected) -> KongLetter_StateCollected
+0806B778 KongLetter_StateIdle            ; looped spin animation
+0806B788 KongLetter_StateCollected       ; placement done, collision off, flies in 30 frames to its HUD slot (75 + 30 * letter, 30)
+0806B93C KongLetter_DespawnIfCollected   ; (actor, letter): placement done + destroy when already collected
+0806B964 KongLetter_IsCollected          ; (letter 0-3): flag at 0x030003C4 + 4 * letter, or gGameState +0xCA >= 0
 0806BB88 Kopter_Init                     ; class 91 (only Buzzer Barrage + Pot Hole Panic); update/destroy shared with 3 other classes
 0806BDF4 NoKrocSign_Init                 ; class 176: "No Kroc" sign (Krack Shot Kroc) [emulator]
 0806BE18 NoKrocSign_Update               
@@ -435,6 +1146,7 @@
 08070298 Platform131_Init                ; class 131: wooden platform (Fire-Ball Frenzy) [emulator]
 08070364 Platform_Update                 ; shared by classes 127-131 (platform family; 131 seen in emulator)
 0807039C Platform_Destroy                ; shared by classes 127-131
+0807058C Platform_CarryRiders            ; (rider list, new x, new y, old x, old y): moves each rider's actor by the platform displacement (whole pixels), then empties the list
 08070C70 ReKoil111_Init                  ; class 111 [emu]
 08070C90 ReKoil113_Init                  ; class 113 [emu]
 08070CF0 ReKoil112_Init                  ; class 112 [emu]
@@ -603,22 +1315,251 @@
 0807F440 SwankyWorldSelect_Draw          ; frontend screen 47 draw
 0807F478 SwankyWorldSelect_VBlank        ; frontend screen 47 vblank
 0807F484 SwankyWorldSelect_Exit          ; frontend screen 47 exit
+0808149C RoomFxRiversideRace_Init        ; effect for Riverside Race and Bobbing Barrel Brawl (+ their bonus rooms): scanline tables on BG2CNT/BLDCNT, state in 0x030011D8
+08081554 RoomFxLightning_Init            ; Lightning Lookout variant of RoomFxRiversideRace_Init (same layout, other callbacks)
+0808160C RoomFxRiversideRace_Frame       ; frame callback (0x030011B4) registered with RoomFxRiversideRace_Init
+08081678 RoomFxLightning_Frame           ; frame callback for Lightning Lookout (RoomFxRiversideRace_Frame + its own scanline pass)
+08081AF4 RoomFxSnow_Init                 ; effect for the snow levels Skidda's Row, Tearaway Toboggan, Lemguin Lunge (exactly the rooms with level flag 0x40) [tentative: snowfall]
+08081B98 RoomFxSnow_Frame                ; frame callback registered for the snow levels
+0808221C RoomFxLakeside_Init             ; (strength 0x80, 0x200 in Tidal Trouble/End Sequence) effect for Lakeside Limbo, Tidal Trouble, Kreeping Klasps, End Sequence
+080822A0 RoomFxLakeside_Frame            ; frame callback for RoomFxLakeside_Init
+08082B00 RoomFxStormySeas_Init           ; effect for Stormy Seas (+ bonus rooms); its frame code plays random thunder SFX
+08082B9C RoomFxStormySeas_Frame          ; frame callback for Stormy Seas
+08083684 RoomFxUnderwater_Init           ; effect for Bazza's Blockade, Fish Food Frenzy, Floodlit Fish, Ripcurl Reef bonus rooms [tentative: underwater]
+08083720 RoomFxUnderwater_Frame          ; frame callback for RoomFxUnderwater_Init
+08083774 RoomFxUnderwater_VBlank         ; VBlank callback for RoomFxUnderwater_Init
+08083780 RoomFxRipcurlReef_Init          ; effect for Ripcurl Reef (main level)
+0808382C RoomFxRipcurlReef_Frame         ; frame callback for Ripcurl Reef
+08083904 RoomFxRipcurlReef_VBlank        ; VBlank callback for Ripcurl Reef
+08084408 RoomFxBarrelRide_Init           ; effect for Rocket Barrel Ride, Tracker Barrel Trek, Squirt's Showdown, Barrel Drop Bounce (= rooms with level flag 0x400); BG3 Y scroll table
+08084420 RoomFxBarrelRide_Frame          ; frame callback for RoomFxBarrelRide_Init
+08084494 RoomFxWorldMap_Init             ; effect for the ten world-map rooms (153-162)
+08084504 RoomFxWorldMap_Frame            ; frame callback for RoomFxWorldMap_Init
+08085B80 RoomFxPotHole_Init              ; (variant, 0): variant 1 = Pot Hole Panic and the four "Exit ..." rooms, 2 = Kroctopus Krush
+08085C5C RoomFxPotHole_Frame             ; frame callback for RoomFxPotHole_Init
+08085D94 RoomFxDingyDrainpipe_Init       ; effect for Dingy Drainpipe (+ bonus) and Surf's Up bonus 1
+08085E2C RoomFxDingyDrainpipe_Frame      ; frame callback for RoomFxDingyDrainpipe_Init
+08085E94 RoomFxFloodlitFish_Init         ; extra Floodlit Fish state (0x030011F0): BLDCNT setup
+08085EC8 RoomFxFloodlitFish_Update       ; per-frame Floodlit Fish palette/blend work (case of RoomFx_Update)
+08085FA0 RoomFxKongFused_Init            ; (0xC0 main level, 0x180 bonus rooms) Kong-Fused Cliffs state (0x030011F4, keeps gCamera)
+08085FD4 RoomFxKongFused_Update          ; Kong-Fused Cliffs per-frame camera handling (Camera_SetMode/Style/Offset)
+08086124 RoomFx_Init                     ; per-room scanline/BG effect setup: switch on gBackground+6 (room - 2); called by EnterWorldMap, ReturnToWorldMap, EnterGameMode11 and EnterLevel
+08086938 RoomFx_Update                   ; per-frame room effect logic: switch on room (Riverside Race timer, Lightning Lookout flashes, Kong-Fused Cliffs, Floodlit Fish, Ripsaw Rage, BG drift in Fire-Ball Frenzy/Blazing Bazukas/Kaos Karnage/Krack Shot Kroc)
+08086C14 RoomFx_HdmaVBlank               ; VBlank callback installed by most RoomFx_Init cases: runs the scanline-table update (sub_08014670)
+08086C20 Room_PlayMusic                  ; (room): requests the level record's song (+0x38) and sets its volume (Music_GetVolume)
+08086C4C Music_GetVolume                 ; base volume of the pending/current song (0x5A none, 0x28 song 2, 0x50 songs 3-4, else 0x46) * gGameState+0x218 >> 8
+08086D24 RoomFxKonveyor_VBlank           ; VBlank callback for Konveyor Rope Klash / Koindozer Klamber (scanline table 0x080D2230)
+08086EC4 RoomFxLightning_InitFlash       ; Lightning Lookout lightning state (0x030011F8)
+08086EF8 RoomFxLightning_Update          ; Lightning Lookout per-frame lightning logic (case of RoomFx_Update)
+080874A4 RoomFxMurkyMill_Init            ; effect for Murky Mill (0x030011FC)
+080874D4 RoomFxMurkyMill_Frame           ; frame callback for Murky Mill
+0808752C RoomFxLowG_Init                 ; effect for Low-G Labyrinth and Poisonous Pipeline: sine-wobbled BG3 scroll table
+080875A8 RoomFxLowG_Frame                ; frame callback for RoomFxLowG_Init
+08087690 RoomFxRipsawRage_Init           ; Ripsaw Rage: loads one animation bank
+0808769C RoomFxRipsawRage_Update         ; Ripsaw Rage per-frame camera on a tracked actor
+080876F8 RiversideRace_Init              ; Riverside Race timer HUD (state 0x03001204)
+08087748 RiversideRace_Update            ; race timer HUD: "Current record"/"Brash's record"/"Split time"/"New record!" (texts 20-23)
+08087980 RiversideRace_Draw              ; positions the time/record displays for the current state
+080879B8 RiversideRace_TickTimer         ; gGameState+0x9C++ (frames, capped 35940) unless frozen/paused
+08087A0C RiversideRace_DrawTime          ; draws gGameState+0x9C
+08087A4C RiversideRace_DrawRecord        ; draws the record value (blinks)
+08087A90 RiversideRace_HasBeatenBrash    ; gGameState+0x98 (best time) <= 4499 frames (Brash's 01:15:00)
+08087AB4 RiversideRace_SplitTime         ; called mid-course: gGameState+0xA0 = current time, HUD state 1/2
+08087AE8 RiversideRace_Finish            ; called by LevelFlagpole_Update: HUD state 5 (no record) / 6 (new record)
+08087B48 RoomFxSunkenSpruce_Init         ; effect for Sunken Spruce (+ bonus rooms)
+08087BD0 RoomFxSunkenSpruce_Frame        ; frame callback for Sunken Spruce
+080881EC MapVehicle1_Spawn               ; spawns class 59 at the saved map position (gGameState+0xCC == 1)
+0808826C MapVehicle1_Init                ; class 59 world-map vehicle 1
+0808846C MapVehicle1_Update              ; class 59
+080884C8 MapVehicle1_Destroy             ; class 59
+080886F0 MapVehicle1_Find                ; FindActorByClass(59)
+08088F90 WorldMapEvent_Init              ; allocates 0x03001210 and starts scripted event gGameState+0x108 (1-8)
+08089018 WorldMapEvent_Update            ; per-frame dispatch of the running world-map event
+080894E8 WorldMapNode_GetUp              ; record +0x04: neighbour taken with Up
+080894F4 WorldMapNode_GetDown            ; record +0x0C: neighbour taken with Down
+08089500 WorldMapNode_GetLeft            ; record +0x10: neighbour taken with Left
+0808950C WorldMapNode_GetRight           ; record +0x08: neighbour taken with Right
+08089518 WorldMapNode_GetRoom            ; record +0x14: room entered with A (-1 none)
+0808953C WorldMapNode_Find               ; (area, node id) -> 0x20-byte node record in the area's table (0x086EF65C...)
+080895DC WorldMapNode_Get                ; (node id) in the current area (gGameState+0xE4)
+08089EE8 WorldMapPartner_Init            ; class 58: partner Kong on the world map (spawned only when gGameState+0x1B)
+08089F4C WorldMapPartner_Update          ; class 58
+08089F80 WorldMapPartner_Destroy         ; class 58 (generator-missed 4-byte bx lr stub; class table callback)
+0808A848 MapVehicle4_Spawn               ; spawns class 62 (gGameState+0xCC == 4)
+0808A8B0 MapVehicle4_Init                ; class 62 world-map vehicle 4
+0808AAD4 MapVehicle4_Update              ; class 62
+0808AB44 MapVehicle4_Destroy             ; class 62
+0808AF14 MapVehicle4_Find                ; FindActorByClass(62)
+0808B0A4 MapVehicle3_Spawn               ; spawns class 61 (gGameState+0xCC == 3)
+0808B124 MapVehicle3_Init                ; class 61 world-map vehicle 3
+0808B334 MapVehicle3_Update              ; class 61
+0808B3AC MapVehicle3_Destroy             ; class 61
+0808B5E4 MapVehicle3_Find                ; FindActorByClass(61)
+0808B878 MapVehicle2_Spawn               ; spawns class 60 (gGameState+0xCC == 2)
+0808B8F8 MapVehicle2_Init                ; class 60 world-map vehicle 2
+0808BAE8 MapVehicle2_Update              ; class 60
+0808BBB8 MapVehicle2_Destroy             ; class 60
+0808BDE0 MapVehicle2_Find                ; FindActorByClass(60)
 0808C2A4 PauseScreen_Init                ; frontend screen 39 init
 0808C338 PauseScreen_Update              ; frontend screen 39 update
 0808C434 PauseScreen_Draw                ; frontend screen 39 draw
 0808C450 PauseScreen_VBlank              ; frontend screen 39 vblank
 0808C460 PauseScreen_Exit                ; frontend screen 39 exit
+0808C464 PauseScreen_PlaySfx             ; stops the screen's previous SFX (+0x170) and plays a new one
+0808C4B8 PauseScreen_CreateMenu          ; Save game / Return to game / Quit game (texts 15-17)
+0808C508 PauseScreen_UpdateMenu          ; menu input + draw; returns the choice
+0808C524 PauseScreen_DestroyMenu         ; SFX 0x78, frees the menu
+0808C544 PauseScreen_CreateSprites       ; collectible grid sprites (Bear/Bonus/DK coins, cogs...)
+0808CAD0 PauseScreen_PositionSprites     ; places the collectible grid sprites
+0808CD6C PauseScreen_CreateNameSprite    ; text sprite from gPlayerName
+0808CE18 PauseScreen_DrawInfo            ; play time (gGameState+8) and the name/title sprites
+0808CE98 WorldMapKong_Init               ; class 57: lead Kong on the world map (spawned by WorldMap_Init)
+0808CF38 WorldMapKong_Update             ; class 57
+0808CF90 WorldMapKong_Destroy            ; class 57 (generator-missed 4-byte bx lr stub; class table callback)
+0808D01C WorldMapKong_Find               ; FindActorByClass(57) (NULL if no actors)
+0808D0E4 WorldMapKong_IsWalking          ; class 57 state is one of the two walking states (0x0808C968 / 0x0808CC48) [tentative]
+0808D698 WorldMapKong_StateAtNode        ; class 57 state: standing on node +0xA0; Up/Down/Left/Right pick a neighbour, A enters the node's room
 0808EB70 EnterWorldMap                   ; game mode 4 (prototype: 0x0808A118)
 0808ED74 ReturnToWorldMap                ; game mode 5: world map + song request [emulator]
+0808EF28 WorldMap_FlushVideo             ; per-frame after AdvanceFrame: palette flushes, OAM upload, frame callback 0x03001180 unless paused
+0808EF8C WorldMap_GetArrivalKind         ; from the previous room (0x03000234): 0 special rooms, 6 frontend, 3 another map, else 0/1/2/4 by level result [tentative]
+0808F058 WorldMap_Init                   ; (arrival kind): allocates 0xB0-byte state at 0x03001214, nodes, spawns map Kongs (57/58) and the vehicle (gGameState+0xCC)
+0808F358 WorldMap_Update                 ; mode 4 per-frame state machine (fade in, play, leave via +0x90 room)
+0808F48C WorldMap_UpdateEvent            ; mode 5 (ReturnToWorldMap) variant: runs WorldMapEvent_Update
+0808F5A8 WorldMap_FindNodeState          ; (node id) -> node state whose type-7 entry +6 matches
+0808F5D8 WorldMap_FindNodeStateByEntry   ; (type-7 entry) -> node state
+0808F624 WorldMap_IsPathOpen             ; (node, neighbour): open if either end has the path flag (+8..+0xB: up, right, down, left)
+0808FCFC WorldMap_BuildNodes             ; node states (0x1C bytes each, +0xA8 array, +0xAC count) from type-7 list 0
+08090508 WorldMap_OpenNamePanel          ; panel state +0x10 -> 2 (SFX 0x93 if it was closed) [tentative: level-name banner]
+08090538 WorldMap_CloseNamePanel         ; panel state +0x10 -> 4 (SFX 0x94 if it was open) [tentative]
+0809086C WorldMap_IsAreaBossDone         ; (area 0-8): level status of its boss room (7,13,19,25,31,38,44,50,56) is 2 or 3 [tentative]
+08090930 WorldMapEvent_Set               ; gGameState+0x108 = event id (1-8, picked by WorldMapEvent_Init)
+08090940 WorldMapEvent_Clear             ; gGameState+0x108 = 0
+0809094C WorldMapEvent_IsPending         ; gGameState+0x108 != 0
+08090C08 WorldMap_EnterRoom              ; (room): unless a fade is running, +0x90 = room and state 2 (leave)
+08090C2C Room_IsWorldMap                 ; level record +0x14 flag 0x10 (rooms 153-162)
+08090CB8 WorldMap_GetRoom                ; (area 0-8 -> rooms 154-162 Lake Orangatanga..Krematoa, 9 -> 153 Main World Map); area = gGameState+0xE4
+080923D4 FunkyGame_Init                  ; mode 6 (Funky's challenges, Cobra Track rooms): allocates state 0x03001218, spawns the player craft
+08092624 FunkyGame_Update                ; mode 6 per-frame logic ("MISSION COMPLETE!/FAILED!/END", texts 24-26, 29-30), back to Funky's hut (room 0xBB)
 08092E14 EnterGameMode6                  
+08092F84 FunkyGame_FlushVideo            ; mode 6 per-frame palette/OAM flush
+08092FAC Room_IsFunkyChallenge           ; room 0xB7, 0xB8, 0xB9, 0xEA or 0xEB (Cobra Track 0-4)
+08092FD4 FunkyGame_SetTimer              ; state +0x38
+08092FE0 FunkyGame_GetTimer              ; state +0x38
+08092FEC FunkyGame_CountUp               ; +0x38++ (cap 35940 frames)
+0809300C FunkyGame_CountDown             ; +0x38-- (stops at 0)
 08093024 FunkyChallenge_GetRoom          ; (0-3) -> Cobra Track room 0xB7/0xB9/0xB8/0xEA (prototype: 5 challenges, 4 -> 0xEB)
 08093058 FunkyRoom_GetChallenge          ; inverse of FunkyChallenge_GetRoom
+0809308C FunkyRecords_Reset              ; 4 records: gGameState+0x1CC.. = -1, names (0x03000600) cleared; called by GlobalState_SetDefaults
+080930C8 FunkyRecord_IsBetter            ; (room, value): no record yet, or higher (challenges 1-3) / lower (Race) than the stored one
+0809311C FunkyRecord_Set                 ; (room, value, name): stores the record and the 3-letter name ('_' -> ' ')
+08093168 FunkyRecord_Get                 ; (room) -> gGameState+0x1CC + 4*challenge
+080931F4 FunkyBoat_Init                  ; class 229: player craft in Challenge 1 Destroy (0xB7) and 2 Disarm (0xB9)
+08093378 FunkyBoat_Update                ; class 229
+08093384 FunkyBoat_Destroy               ; class 229
+080933E8 FunkyBoat_Find                  ; FindActorByClass(229)
+0809356C FunkyBoat_StateDrive            ; class 229 initial state: player input, engine sound
+080936F8 FunkyBoat_StateWrecked          ; class 229: unregisters its collision, hidden (tested by FunkyGame_IsPlayerWrecked)
+08093788 FunkySlalom_Init                ; class 232: player craft of the unused fifth challenge (room 0xEB)
+080938D4 FunkySlalom_Update              ; class 232
+08093928 FunkySlalom_Destroy             ; class 232
+08093964 FunkySlalom_Find                ; FindActorByClass(232)
+080939EC FunkyHovercraft_Init            ; class 230: player craft in Challenge 3 Protect (0xB8, "Hovercraft" briefing text 169)
+08093B64 FunkyHovercraft_Update          ; class 230
+08093B70 FunkyHovercraft_Destroy         ; class 230
+08093BE0 FunkyHovercraft_Find            ; FindActorByClass(230)
+08093EBC FunkyTurboSki_Init              ; class 231: player craft in Challenge 4 Race (0xEA, "Turbo Ski" briefing text 170)
+0809404C FunkyTurboSki_Update            ; class 231
+08094058 FunkyTurboSki_Destroy           ; class 231
+08094234 FunkyTurboSki_Find              ; FindActorByClass(231)
+0809487C FunkyGame_IsPlayerWrecked       ; player craft of this challenge is in its wrecked state
+080948C0 FunkyGame_SpawnPlayer           ; spawns the challenge's player craft from its placement (229 / 230 / 231 / 232)
+08094914 FunkyGame_FindPlayer            ; player craft of the current challenge
+08094ABC FunkyGame_LockInput             ; sets the input-lock flag (+0x168) of the player crafts 229-232
+08094C94 FunkyGame_CheckEnd              ; per-challenge end test (player wrecked, timer out, 10 targets...); locks input and returns 1 when over
+08094E9C FunkyGame_GetResult             ; challenge result: Destroy state +0x10, Disarm +0x14, Protect = count from sub_08093E48 [tentative: Kongs left], Race/Slalom = timer
+08094EE8 FunkyGame_StoreResult           ; gGameState+0x1AC = result, +0x1B0 = 1
+08094F0C FunkyGame_ClearResult           ; gGameState+0x1B0 = 0
+08096348 Craft_InitEngineSound           ; (control, sound, idle pitch, thrust pitch, ramp, range) -> +0x70..+0x88
+0809636C Craft_StopEngineSound           ; stops the looping sound +0x70 if playing (+0x74)
+08096390 Craft_UpdateEngineSound         ; ramps the pitch towards idle/thrust (+0x64), positional volume
+0809678C Craft_GetControl                ; (actor) -> shared vehicle control block: actor+0xE8 for classes 59-62, actor+0x110 for Funky classes 229-232/234/235/238/239
+080967F0 Craft_GetHeading                ; Craft_GetControl(actor)->+0x14
+08096D30 Craft_SteerToward               ; (control, angle): sets Right (0x10) / Left (0x20) in the held keys when off by more than +0x4C (AI steering)
+08096D90 AnimChannel_SetFrameFromAngle   ; (channel, angle): 32 directions, 17-31 mirrored (+0x28 bit 0), frame -> +6
+08096DC4 AnimChannel_SetAnimFromAngle    ; same but stores the direction in +4 (animation index)
+08096EB8 Craft_SetHeading                ; (control, dir 0-31): +0x10 = +0x14 = dir << 11
+08096EC0 Craft_SetInput                  ; (control, keys new, keys held) -> +0/+2; both 0 while +0x58 (input locked) is set
 08096F9C EnterSwankysDash                ; game mode 7 [emulator]
+080970DC SwankyDash_FlushVideo           ; mode 7 per-frame palette/OAM flush
+080970F0 SwankyDash_VBlankIrq            ; IRQ slot 0 handler during mode 7: IrqVBlank + scanline tables
+08097100 SwankyDash_Init                 ; loads the mode-7 animation banks
+0809723C SwankyDash_LoadGraphics         ; ClearAllVram, then unpacks the mode-7 graphics and tables (state 0x0300121C)
+08097380 SwankyDash_Update               ; mode 7 per-frame logic ("GET READY!", "GO!", "TIME UP!", texts 35-37)
+08097670 SwankyDash_GetRotation          ; state +0x18 (wraps within -1.0..1.0)
+0809767C SwankyDash_GetDistance          ; state +0x1C
+08097688 SwankyDash_AddDistance          ; +0x1C += n
+08097698 SwankyDash_AddRotation          ; +0x18 += n, wrapped into (-0x10000, 0x10000)
+080977F8 SwankyDash_IncPickups           ; +0x2C++ (called when a pickup is collected)
+08097808 SwankyDash_ResetPickups         ; +0x2C = 0
+08097818 SwankyDash_SubtractTime         ; +0x28 -= 3*n (min 0)
+08097838 SwankyDash_GetTime              ; +0x28
+08097C80 SwankyDash_GetTrackObjects      ; (room) -> 8-byte object list {class, a, b, distance} from 0x086F10C0
+08097CEC SwankyDash_SpawnTrackObjects    ; spawns classes 327/329/330 whose distance is within 0x3FF ahead
 08098648 EnterCrankysDojo                ; game mode 8 [emulator]
+08098750 Dojo_FlushVideo                 ; mode 8 per-frame palette/OAM flush
+0809877C Dojo_Init                       ; mode 8 (Cranky's Dojo): allocates state 0x03001220
+0809887C Dojo_Update                     ; mode 8 per-frame logic (texts 31-34 "GET READY!/GO!/TRAINING COMPLETE!/OVER!")
+08098D10 DojoCritter_Init                ; class 332: projectile thrown in from the side (text 184 "deflect all those spiky critters")
+08098DC8 DojoCritter_Update              ; class 332: gravity + Mover_Move
+08098E70 DojoCritter_Destroy             ; class 332 (generator-missed 4-byte bx lr stub; class table callback)
+08098F50 Dojo_SpawnCritter               ; (speed, lane 0-3, from right, ?): spawns class 332 off-screen left/right at the lane height
+08099168 Dojo_UpdateSpawner              ; random critter spawning
+080992E0 DojoKong_Init                   ; class 331: the player in Cranky's Dojo rooms
+08099398 DojoKong_Update                 ; class 331
+080993B8 DojoKong_Destroy                ; class 331 (generator-missed 4-byte bx lr stub; class table callback)
+080993BC DojoKong_SetState               ; (actor, state): +0x5C = state, Actor_CommitState (14 callers, all class 331)
+08099C08 DojoKong_Find                   ; FindActorByClass(331)
+08099C50 Room_IsBananaBirdCave           ; level record +0x14 flag 0x1000 (rooms 204-218)
 08099C68 EnterBananaBirdCave             ; game mode 9: secret cave crystal game [emulator]
+08099D98 BirdCave_FlushVideo             ; mode 9 per-frame palette/OAM flush
+08099DC4 BirdCave_FindActors             ; caches the four crystals (classes 276-279) and the bird (275)
+08099EC4 BirdCave_GetIndex               ; (room 204..218) -> cave number
+08099F58 BirdCave_IsCleared              ; (cave) -> GetGameFlag(table 0x080E2040[cave])
+08099F70 BirdCave_Init                   ; mode 9 (Banana Bird cave): allocates state 0x03001224
+0809A010 BirdCave_Update                 ; mode 9 per-frame logic: crystal sequence game
+0809A2C0 BirdCave_LightCrystal           ; (crystal 0-3, on): plays its note (table 0x080E2078) and shows/hides it
+0809A31C BirdCave_PlaySequence           ; shows the sequence to copy
+0809A418 BirdCave_ReadInput              ; Up/Right/Left/Down choose crystal 0-3
+0809A6A8 BirdCaveBird_Init               ; class 275: the imprisoned Banana Bird [tentative]
+0809A6DC BirdCaveBird_Update             ; class 275 [tentative] (generator-missed 4-byte bx lr stub; class table callback)
+0809A6E0 BirdCaveBird_Destroy            ; class 275 [tentative] (generator-missed 4-byte bx lr stub; class table callback)
+0809A6EC BirdCaveCrystal_Init            ; classes 276-279: the four crystals
+0809A72C BirdCaveCrystal_Update          ; classes 276-279 (generator-missed 4-byte bx lr stub; class table callback)
+0809A730 BirdCaveCrystal_Destroy         ; classes 276-279 (generator-missed 4-byte bx lr stub; class table callback)
+0809A9BC Room_IsCredits                  ; level record +0x14 flag 0x80000 (room 232 CREDITS)
+0809A9D4 Credits_Init                    ; mode 12: allocates state 0x03001228
 0809AA44 EnterCredits                    ; game mode 12 [emulator]
+0809AB70 Credits_FlushVideo              ; mode 12 per-frame palette/OAM flush
+0809AB9C Credits_Update                  ; mode 12 per-frame logic
+0809AC5C Credits_LoadPictureBanks        ; loads the 14 animation banks of the picture table 0x086F3314
+0809AC90 Credits_FindPicture             ; (line) -> picture entry for that credits line, or NULL
+0809ACB4 Credits_BuildRows               ; (all): 18 rows 12 px apart; text rows from string 10000 or pictures
+0809AD7C Credits_PositionRows            ; places the row sprites at the scroll position
+0809ADDC Credits_Scroll                  ; 1 px per frame (3 with A held); returns 1 after the last line
+0809AE64 Room_IsHeroPage                 ; level record +0x14 flag 0x100000 (rooms 236-238 HEROPAGE, All-Time Greats)
+0809AE80 AllTimeGreats_SetDefaults       ; 5 default entries (names, times, ratings from 0x080E20AC..); called by GlobalState_SetDefaults
+0809AF1C AllTimeGreats_Init              ; mode 13: allocates state 0x0300122C
 0809AF74 EnterAllTimeGreats              ; game mode 13: "ALL-TIME GREATS" ranking screen [emulator]
+0809B0A0 AllTimeGreats_FlushVideo        ; mode 13 per-frame palette/OAM flush
+0809B0CC AllTimeGreats_Update            ; mode 13 per-frame logic
+0809B174 AllTimeGreats_InsertCurrent     ; ranks the current game (rating = completion/4, then play time in minutes) into the 5-entry table
+0809B268 AllTimeGreats_CreateSprites     ; text sprites for the ranking table
+0809B4A8 Room_IsEndSequence              ; level record +0x14 flag 0x8000 (room 227 End Sequence)
 0809B4C0 EnterGameMode11                 
+0809B618 EndSequence_FlushVideo          ; mode 11 per-frame palette/OAM flush + frame callback
+0809B648 EndSequence_Init                ; mode 11 (room 227 End Sequence): banks 0x157/0x158, state 0x03001230
+0809B6D0 EndSequence_Update              ; fade in, wait for A/START, fade out, set flag 0x4F, then room 237 or 238 at random
 0809C6B4 NpcBachelor_Init                ; class 218 [emu]
 0809C6D8 NpcBachelor_Update              ; class 218 [emu]
 0809C6E8 NpcBachelor_Destroy             ; class 218 [emu]
@@ -637,6 +1578,12 @@
 0809CC80 NpcBarter_Init                  ; class 221 [emu]
 0809CCA4 NpcBarter_Update                ; class 221 [emu]
 0809CCB4 NpcBarter_Destroy               ; class 221 [emu]
+0809CCB8 NpcBazaarBazooka_Init           ; classes 204 (Bazaar) and 210 (Bazooka) share these callbacks [emu names]
+0809CCDC NpcBazaarBazooka_Update         ; classes 204,210
+0809CCEC NpcBazaarBazooka_Destroy        ; classes 204,210 (generator-missed 4-byte bx lr stub; class table callback)
+0809CD28 NpcBenny_Init                   ; class 208: hut NPC of Benny's Chairlift (NPC table 0x086F3D04 entry 4)
+0809CD4C NpcBenny_Update                 ; class 208
+0809CD5C NpcBenny_Destroy                ; class 208 (generator-missed 4-byte bx lr stub; class table callback)
 0809CD60 NpcBjorn_Init                   ; class 209 [emu]
 0809CD84 NpcBjorn_Update                 ; class 209 [emu]
 0809CD9C NpcBjorn_Destroy                ; class 209 [emu]
@@ -670,17 +1617,103 @@
 0809D28C NpcBlue228_Init                 ; class 228 [emu]
 0809D294 NpcBlue228_Update               ; class 228 [emu]
 0809D2A4 NpcBlue228_Destroy              ; class 228 [emu]
+0809D2A8 HutBachelor_Init                ; hut 14 (Bachelor Pad)
+0809D370 HutBachelor_Update              ; hut 14
+0809D624 HutBachelor_OpenMenu            ; "Sure will." / "Nah, I kinda like them." (text 283)
+0809D65C HutBachelor_UpdateMenu          ; menu input + draw (Menu at state +0x14); returns the choice
+0809D678 HutBachelor_CloseMenu           ; frees the menu
+0809D684 HutBaffle_Init                  ; hut 9 (Baffle's Code Room)
+0809D6D8 HutBaffle_Update                ; hut 9
+0809D8BC HutBaffle_OpenMenu              ; "No problem!" / "It's a picture frame!" (text 366)
+0809D8F4 HutBaffle_UpdateMenu            ; menu input + draw (Menu at state +0x14); returns the choice
+0809D910 HutBaffle_CloseMenu             ; frees the menu
+0809D91C HutBananaQueen_Init             ; hut 18 (Banana Queen, room 203)
+0809DCC0 HutBarnacle_Init                ; hut 15 (Barnacle's Island)
+0809DD50 HutBarnacle_Update              ; hut 15
+0809DF10 HutBarnacle_OpenMenu            ; "Aarrrr, that I will." / "Nah, I like my shell." (text 291)
+0809DF48 HutBarnacle_UpdateMenu          ; menu input + draw (Menu at state +0x14); returns the choice
+0809DF64 HutBarnacle_CloseMenu           ; frees the menu
+0809DF70 HutBarter_Init                  ; hut 16 (Barter's Swap Shop)
+0809E028 HutBarter_Update                ; hut 16
+0809E368 HutBarter_OpenMirrorMenu        ; "Why, certainly!" / "Hands off, buster!" (text 264)
+0809E3A0 HutBarter_OpenWrenchMenu        ; "Well, it is mine!" / "You can keep it." (text 269) [tentative: wrench]
+0809E3D8 HutBarter_OpenSwapMenu          ; "Yes, you swindler!" / "Take a hike, buster!" (text 272)
+0809E410 HutBarter_UpdateMenu            ; menu input + draw (Menu at state +0x14); returns the choice
+0809E42C HutBarter_CloseMenu             ; frees the menu
+0809E438 HutBazaar_Init                  ; hut 0 (Bazaar's General Store) init (table 0x086F3C20)
+0809E4E0 HutBazaar_Update                ; hut 0 update (table 0x086F3C6C)
+0809E9DC HutBazaar_OpenTopicMenu         ; shell / mirror / chocolate / castle / secret caves / nothing (text 200)
+0809EA64 HutBazaar_UpdateMenu            ; menu input + draw (all Bazaar menus)
+0809EA80 HutBazaar_CloseMenu             ; frees the Bazaar menu
+0809EA8C HutBazaar_OpenCastleMenu        ; "Oh, do tell!" / "I'm saving for Swanky's!" (texts 217/218)
+0809EAEC HutBazaar_OpenCavesMenu         ; "Tell me, oh wise one!" / "I'll find them myself!" (222/223)
+0809EB4C HutBazaar_OpenBuyShellMenu      ; Yes / No after the shell offer (202/203)
+0809EBAC HutBazaar_OpenBuyChocolateMenu  ; Yes / No after the chocolates offer (212/213)
+0809EC0C HutBazaar_OpenBuyMirrorMenu     ; Yes / No after the mirror offer (207/208)
+0809EC6C HutBazooka_Init                 ; hut 6 (Brigadier Bazooka Bear)
+0809ECBC HutBazooka_Update               ; hut 6
+0809EF0C HutBazooka_OpenMenu             ; "Lock and load, sir!" / "Hold fire, Brigadier!" (text 325)
+0809EF44 HutBazooka_UpdateMenu           ; menu input + draw (Menu at state +0x14); returns the choice
+0809EF60 HutBazooka_CloseMenu            ; frees the menu
+0809EF6C HutBenny_Init                   ; hut 4 (Benny's Chairlift)
+0809EF94 HutBenny_Update                 ; hut 4
+0809F0F0 HutBenny_OpenMenu               ; "Err...okay!" / "I'll walk, thanks." (text 345)
+0809F128 HutBenny_UpdateMenu             ; menu input + draw (Menu at state +0x14); returns the choice
+0809F144 HutBenny_CloseMenu              ; frees the menu
+0809F150 HutBjorn_Init                   ; hut 5 (Bjorn's Chairlift)
+0809F1CC HutBjorn_Update                 ; hut 5
+0809F578 HutBjorn_OpenWrenchMenu         ; "It's yours anyway!" / "Finders keepers, man!" (text 352)
+0809F5B0 HutBjorn_UpdateWrenchMenu       ; menu input + draw (Menu at state +0x14); returns the choice
+0809F5CC HutBjorn_CloseWrenchMenu        ; frees the menu
+0809F5D8 HutBjorn_OpenRideMenu           ; "Yeah! You betcha!" / "Naaah - not today." (text 357)
+0809F610 HutBjorn_UpdateRideMenu         ; menu input + draw (Menu at state +0x14); returns the choice
+0809F62C HutBjorn_CloseRideMenu          ; frees the menu
+0809F638 HutBlizzard_Init                ; hut 8 (Blizzard's Basecamp)
+0809F678 HutBlizzard_Update              ; hut 8
+0809F834 HutBlizzard_OpenMenu            ; "Snow problem!" / "Snow way!" (text 332)
+0809F86C HutBlizzard_UpdateMenu          ; menu input + draw (Menu at state +0x14); returns the choice
+0809F888 HutBlizzard_CloseMenu           ; frees the menu
+0809F894 HutBlue_Init                    ; hut 1 (Blue's Beach Hut)
+0809F8E4 HutBlue_Update                  ; hut 1
+0809FACC HutBlunder_Init                 ; hut 2 (Blunder's Booth)
+0809FAF8 HutBlunder_Update               ; hut 2
+0809FC7C HutBoomer_Init                  ; hut 3 (Boomer's Bomb Shelter)
+0809FD40 HutBoomer_Update                ; hut 3
+080A00AC HutBoomer_Draw                  ; hut 3 draw callback (table 0x086F3CB8)
+080A0114 HutBoomer_OpenMenu              ; "Let's do it, Boomer!" / "No way..." (text 377)
+080A014C HutBoomer_UpdateMenu            ; menu input + draw (Menu at state +0x14); returns the choice
+080A0168 HutBoomer_CloseMenu             ; frees the menu
+080A0198 HutBramble_Init                 ; hut 17 (Bramble's Bungalow)
+080A0254 HutBramble_Update               ; hut 17
+080A0440 HutBramble_OpenMenu             ; "Oh, okay then." / "No, I want it!" (text 254)
+080A0478 HutBramble_UpdateMenu           ; menu input + draw (Menu at state +0x14); returns the choice
+080A0494 HutBramble_CloseMenu            ; frees the menu
+080A04C4 HutBrash_Init                   ; hut 7 (Brash's Stadium)
+080A0564 HutBrash_Update                 ; hut 7
+080A06C0 HutBrash_Draw                   ; hut 7 draw: best Riverside Race time gGameState+0x98, or Brash's 4500 frames while unset (35940)
+080A0724 HutCranky_Init                  ; hut 11 (Cranky, room 199)
+080A08E8 HutCranky_Update                ; hut 11
+080A0BE0 HutCranky_Draw                  ; hut 11 draw callback
+080A0C58 HutCranky_OpenMenu              ; "Let's train!" / "Not today, thanks." (text 176)
+080A0C90 HutCranky_UpdateMenu            ; menu input + draw (Menu at state +0x14); returns the choice
+080A0CAC HutCranky_CloseMenu             ; frees the menu
+080A0D04 HutFunky_Init                   ; hut 10 (Funky's Rentals hut, room 187)
 080A229C NpcFunky223_Init                ; classes 223,224 [emu]
 080A22F8 NpcFunky225_Init                ; class 225 [emu]
 080A2354 NpcFunky226_Init                ; class 226 [emu]
 080A23D0 NpcFunky223_Update              ; classes 223,224,225 [emu]
 080A23E8 NpcFunky226_Update              ; class 226 [emu]
 080A23FC NpcFunky223_Destroy             ; classes 223,224,225,226 [emu]
+080A2770 Room_IsHut                      ; (room) -> record +0x14 bit 9 (Bear huts, Funky, Wrinkly, Swanky, Cranky, Banana Queen, backdrops)
 080A2788 Hut_GetNpcSpeechPos             ; (npc actor, out x, y, tail): per-class (0xCC..0x122) speech anchor
 080A2AAC Hut_GetNpcActor                 ; FindActorByClass(class from 0x086F3D04[screen data +0xC]) or NULL
 080A2B18 Hut_Say                         ; (str, flags) -> DialogBox_Create at the hut NPC
 080A2B48 Hut_SayText                     ; (text id): Text_GetWithKongName + Hut_Say + Free
 080A2B70 Hut_SayString                   ; wrapper of Hut_Say
+080A2B7C Hut_SetState                    ; screen data +0 = state (5 = leaving)
+080A2BB0 Hut_WalkKongToMarker            ; (marker id): steers the lead Kong toward a class-3 marker; 1 when within 4 px
+080A2C1C Hut_ExitToRoom                  ; (room): next room (or pushed for return when screen data +0x10), state 5
+080A2C4C Hut_ExitToMap                   ; (exit 1-8) -> world map room (155/157/160/162/153), state 5 [tentative]
 080A2CB4 HutScreen_Init                  ; frontend screen 20 init
 080A2F24 HutScreen_Update                ; frontend screen 20 update
 080A305C HutScreen_Draw                  ; frontend screen 20 draw
@@ -692,10 +1725,47 @@
 080A3398 NpcWrinkly216_Init              ; class 216 [emu]
 080A33BC NpcWrinkly216_Update            ; class 216 [emu]
 080A33CC NpcWrinkly216_Destroy           ; class 216 [emu]
+080A33D0 ChoiceMenu_Init                 ; (menu, params): item array (count x 0x18), optional window box (params +4..+0xA)
+080A344C ChoiceMenu_Update               ; Up/Down skip disabled items; A -> item value (def +0x10), B -> -1, else 0
+080A3560 ChoiceMenu_Layout               ; positions the item sprites, vertically centred on params +0xC/+0xE
+080A3688 ChoiceMenu_CloseWindow          ; frees the window box (if the params define one)
+080A36C0 ChoiceMenu_AddItem              ; (menu, def): first free 0x18-byte slot, builds its text/sprite
+080A36FC ChoiceMenu_SetCursor            ; (menu, index)
+080A38D4 SavePrompt_Init                 ; (prompt, kind) save-game prompt used by the pause and game-over screens [tentative]
+080A390C SavePrompt_Update               ; state machine: question, saving message, SaveGame / SaveGlobalData [tentative]
+080A3AD8 ChoiceMenuItem_CreateSprite     ; (item, colour): text (def type 0) or plain sprite (type 1)
+080A3B54 ChoiceMenu_HighlightCursor      ; rebuilds the cursor item's text with colour | 0x1000
+080A3B88 ChoiceMenu_UnhighlightCursor    ; rebuilds the cursor item's text with the normal colour
+080A3BB4 ChoiceMenu_AnimateCursor        
+080A3BD8 MenuList_Clear                  ; zeroes the 16-byte list header
+080A3BF4 MenuList_DestroyItems           ; sends event 2 to each widget, unlinks and frees it
+080A3C28 MenuList_Create                 ; allocates an empty widget list {head, tail, focus, count}
+080A3C40 MenuList_Delete                 ; MenuList_DestroyItems + Free
+080A3C54 MenuList_AddItem                ; (list, id, a, b, handler): 0x30-byte widget, event 1; first item gets focus
+080A3CB8 MenuList_Draw                   ; event 3 to every widget
+080A3CD8 MenuList_HandleInput            ; keys -> event to the focused widget: Up 8, Down 9, Left 6, Right 7, A 10, B 11
+080A3D50 MenuList_SetFocus               ; event 5 to the old focus, event 4 to the new one
+080A3D90 MenuList_FocusNext              ; next widget (wraps to head)
+080A3DD4 MenuList_FocusPrev              ; previous widget (wraps to tail)
+080A3E00 MenuList_FocusById              ; (list, id)
+080A3EEC MenuItem_SendEvent              ; (list, widget, event) -> widget +0x24 handler
+080A3F00 MenuList_Link                   ; appends a widget (+0x28 prev, +0x2C next)
+080A3F20 MenuList_Unlink                 
+080A3F50 TextMenu_Create                 ; MenuList with layout (centre 120,80, spacing 0x20) for MainMenu/ExtrasMenu/PlayerModeMenu
+080A3F78 TextMenu_Delete                 
+080A3F8C TextMenu_AddItem                ; (menu, item def) with TextMenuItem_Handler
+080A3FB4 TextMenu_Draw                   
+080A3FC0 TextMenu_HandleInput            
+080A3FCC TextMenu_FocusById              
+080A3FD8 TextMenuItem_Handler            ; (list, widget, event): text sprite create/destroy/highlight/move
 080A4140 GetFrontendScreen               ; (index) -> 28-byte record in gFrontendScreens
 080A4154 FrontendScreen_GetRoom          ; record +0: level-table room used as the background
 080A4164 FrontendScreen_GetByte2         ; record +2
+080A4170 Frontend_ClearPointer           ; gFrontend = NULL
 080A417C EnterFrontend                   ; game mode 0: title, menus, name entry, pause/inventory, Brothers Bear huts/shops [emulator]
+080A43DC Frontend_FlushFrame             ; post-VBlank: BG/palette/window uploads for the frontend
+080A4410 Frontend_RunFrame               ; one frontend frame: input, enter screen, actors, Frontend_Update, camera, draw
+080A44A8 Frontend_Alloc                  ; allocates the 0x144-byte gFrontend block
 080A44D0 Frontend_EnterScreen            ; screen index from gGameState+0x10E; calls Init, installs the VBlank handler
 080A4568 Frontend_ExitScreen             ; calls the screen Exit callback
 080A4594 Frontend_Update                 ; phase machine: 1 fade in, 2 active (Update+Draw), 3 fade out then leave
@@ -703,8 +1773,27 @@
 080A4690 FindFrontendScreenByRoom        ; (room) -> screen index or -1
 080A46B8 IsFrontendRoom                  ; (room) -> 1 if a frontend screen uses the room
 080A46E0 Frontend_SetNextRoom            ; sets gFrontend->+0x2C (room for the next game mode)
+080A46EC Frontend_LeaveToNextRoom        ; game mode for gFrontend->+0x2C room (frontend rooms also set the screen); mode 4 becomes 5 when gGameState+0x108 is set
+080A473C Frontend_SetScreenData          ; gFrontend->+0x24 = data
 080A4748 Frontend_GetScreenData          ; gFrontend->+0x24: the active screen's private data (freed on exit)
+080A4754 Frontend_SetNextGameMode        ; gFrontend->+0x20 = mode
+080A4760 Frontend_GoToScreen             ; (screen): gGameState+0x10E = screen, next mode 0
+080A4780 Frontend_PushScreen             ; (value) onto the stack at gGameState+0x11C (count +0x118)
+080A47A8 Frontend_PopScreen              ; -> value popped from the gGameState+0x11C stack
+080A480C Frontend_ScreenRoomNotLoaded    ; room of screen +0x10E (or +0x110) != loaded room gGameState+0x114
+080A4854 Frontend_ScreenRoomChanged      ; room of screen +0x10E != gGameState+0x112 (or no screen)
+080A4AB0 Frontend_GoToScreenOrMainMenu   ; (screen): screen 3 (main menu) when gGameState+0xC9 bit 0 is set, else screen
+080A4EFC GameState_InitNewFile           ; defaults for a new file: play time 0, lives 5, lead Kong 1, map location 9, all levels status 1, coins/flags cleared, per-file minigame bests cleared
 080A5084 GlobalState_SetDefaults         ; language 0, volumes 0x100 (new global save)
+080A50CC BonusCoins_SetAll               ; sets all 98 Bonus Coin bits (gGameState+0xA5)
+080A50EC Cheats_Apply                    ; gGameState+6 bits: 2/4 lives +10/+50, 0x10/0x20 Bear Coins +10/+50 (cap 99), 8 all levels status 3 + all Bonus Coins, 0x200 all Bonus Coins, 0x800 game flags 1-6 [tentative: cheat meaning from the Options menu]
+080A51AC Game_LoadFromSlot               ; (slot): GameState_InitNewFile, select slot, SaveSlot_Unpack, copy cheat bits +4 -> +6, Cheats_Apply
+080A5204 Game_NewInSlot                  ; (slot): GameState_InitNewFile, select slot, cheat bits +6 = +4, Cheats_Apply
+080A523C GetCompletionQuarters           ; completion in 1/4 percent (callers >> 2): 4 per cleared level, 1 per Bonus Coin and DK Coin, flags 1-3 (6 each), flags 0x3A-0x4D, flag 0x4F (10), cheat bits with flag 0x69
+080A52E4 Room_SetLevelStatus             ; (room, status): 2-bit entry at gLevelStatus[record +0x1C]
+080A5330 Room_GetLevelStatus             ; (room) -> 2-bit status (1 = not cleared on a new file, 2/3 = cleared)
+080A5378 LevelStatus_SetAll              ; (status) for every record with a level number
+080A53B0 LevelStatus_Count               ; (status) -> number of levels 0-54 with that status
 080A54F0 BoxShape0_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
 080A54F4 BoxShape0_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
 080A54F8 BoxShape0_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
@@ -722,12 +1811,15 @@
 080A5820 BoxShape12_GetBounds            ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
 080A5850 BoxShape2_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
 080A5888 BoxShape2_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+080A58C0 View_PointNear                  ; (x, y): within 40 px horizontally / 80 px vertically of the view (gBackground +0x58/+0x5C)
+080A58F0 View_PointInRange150            ; (x, y): within 150 px of the view
 080A5924 BoxShape2_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
 080A5958 BoxShape3_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
 080A5994 BoxShape3_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
 080A59D0 BoxShape3_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
 080A5A04 BoxShape6_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
 080A5A38 BoxShape6_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
+080A5A6C View_PointVisible               ; (x, y): within 8 px of the 240x160 view
 080A5A98 BoxShape6_GetBounds             ; (entry, *x0, *y0, *x1, *y1): world box for registering the entry in grid cells
 080A5ACC BoxShape7_PlacementInRange      ; (placement entry) -> 1 if its spawn box overlaps the active area
 080A5B04 BoxShape7_ActorInRange          ; (actor) -> 1 while the actor stays in its active area
@@ -761,7 +1853,10 @@
 080A621C Motion_Init                     ; (motion, params, arg, type 1-6): Motion_Reset, then per-type setup (+0x10 = type)
 080A6324 Motion_Apply                    ; position += velocity (+0x2C/+0x2E) scaled by +0x34 (x/256)
 080A63E8 Motion_StepCounter              ; +2 moves towards +0 by +4 * speed scale (+4 = -1: jump) [tentative]
+080A6428 Motion_UpdatePatrol             ; (pos, ?, motion): per-type (1-6) path movement using the speed counter [tentative]
 080A66E8 Motion_ApplyGravity             ; (motion, flags): target y velocity += +0x24 * scale, capped at +0x26; flag 1 zeroes y velocity first
+080A6728 Motion_Reverse                  ; mirrors direction +0xC (0<->1, 2<->3, 4<->5), negates speed +2, sets +6 bit 0
+080A6784 Motion_SetPatrolAccel           ; (motion, accel): +4; shrinks the patrol bounds by the stopping distance [tentative]
 080A67DC Motion_SetDecelX                ; +0x30
 080A67E0 Motion_SetDecelY                ; +0x32
 080A67E4 Motion_SetVelX                  ; current (+0x2C) and target (+0x28) x velocity
@@ -775,14 +1870,171 @@
 080A688C Motion_CanStopWithinX           ; (motion, pos, target): v^2 / (2*decel) >= |pos - target|
 080A68C4 Motion_CanStopWithinY           ; same for y
 080A68FC Placement_FindClass3ById        ; (id) -> class-3 placement entry whose +8 == id (path/target markers?) [tentative]
+080A6C20 Room_LoadActorAnimBanks         ; loads the anim bank of every class in the placement list, plus extras
+080A6E80 Placement_HasClass              ; (class) -> 1 if gPlacementList has an entry of that class
 080A6EAC GameLoop                        ; per-frame updates, then dispatch on gNextGameMode (0-13)
+080A7028 GameMode_ResetGlobals           ; called by GameLoop before each mode: clears actor/sprite/player pointers, pause flags, frame counters; flushes queued bananas and extra lives
+080A7250 GameMode_EnterFrontendScreen    ; (screen): gNextGameMode = 0, gGameState+0x10E = screen
+080A726C GameMode_GoToRoom               ; (room): picks gNextGameMode from the room kind (level 1, map 4, Cobra 6, cave 9, credits 12, ranking 13, mode 11, hut/frontend 0 + screen), sets gCurrentRoom
+080A7360 GameMode_ForRoom                ; (room) -> game mode that shows the room (same tests as GameMode_GoToRoom, plus Dojo 8 / Swanky 7), -1 if none
+080A73F8 SaveGame                        ; packs gGameState into the current slot, writes it and the global block -> write result
+080A7434 SaveGlobalData                  ; GlobalSave_Pack + WriteGlobalSave -> write result
+080A746C LoadAllSaves                    ; LoadSaveSlots, then GlobalSave_Unpack
+080A7480 GlobalSave_Pack                 ; game state -> gGlobalSave
+080A7608 GlobalSave_Unpack               ; gGlobalSave -> game state
 080A77B0 SaveSlot_Unpack                 ; gCurrentSaveSlot -> gGameState (field table in docs/notes.md)
 080A7964 SaveSlot_Pack                   ; gGameState -> gCurrentSaveSlot
+080A7B50 IrisWipe_Start                  ; (shape, open): four scaled quarter sprites + window at screen centre (0x030011BC)
+080A7DD4 IrisWipe_Update                 ; -> 1 when the iris has fully opened/closed (frees the state)
+080A7F7C IrisWipe_ApplyWindow            ; WIN0H/WIN0V from the current radius
+080A8000 IrisWipe_IsActive               
+080A802C Level_AllocState                ; allocates the 0x98-byte gLevelState: room, water level 0x3FFFFFFF (none), sfx handle -1
 080A806C EnterLevel                      ; game modes 1/2: normal rooms and levels [emulator]
+080A86E8 Level_FlushFrame                ; post-VBlank uploads (window, palettes, BG) for level mode
+080A874C Level_UpdateTransition          ; iris open (phase 0 -> 4), iris close (phases 1-3) then commit the next game mode
+080A8888 Level_CommitNextMode            ; gNextGameMode = gLevelState->+0x14
+080A889C ScreenShake_Update              ; random BG offsets on the layers in masks +0x64/+0x65 while timer +0x58 runs
+080A898C ScreenShake_Start               ; (frames): gLevelState->+0x58, all four layers
+080A89C0 GameMode_IsLeaving              ; frontend / level / bonus room variant by gGameMode
+080A8A1C Level_IsLeaving                 ; gLevelState->+0x1C in 1..3
+080A8AC8 PlayTime_Tick                   ; gGameState+8 += 1 frame, capped at 0xC5B2F0 (59:59:00 at 60 fps)
+080A8BD0 Level_QuitToMap                 ; exit type gGameState+0x90 = 4 (pause menu quit), Level_ExitToMap
+080A8BE8 Level_ExitToMap                 ; next mode 4, phase 1
+080A8C20 Level_FinishToMap               ; exit type gGameState+0x90 = 1, Level_ExitToMap [tentative]
+080A8C38 Room_GetLevelSlot               ; (room) -> index in the 47-entry non-boss level list at 0x087000EC (Exit rooms map to their level), -1 if absent [tentative]
+080A8C94 Room_GetBonusCoinId             ; (room) -> record +0x2C (bit index into gBonusCoinBits; BR rooms 0..97, some bosses too)
+080A8CA8 Room_GetDkCoinId                ; (room) -> record +0x28 (DK Coin bit index 0..45, -1 none)
+080A8CBC Level_AllBonusCoinsCollected    ; (level room) -> every BR room of the level has its Bonus Coin (used by LevelFlagpole_Update)
+080A8CDC CountRoomsInGroup               ; (n) -> records whose +0x20 == n (BR rooms carry their parent level's room index)
+080A8D10 CountCollectedBonusCoinsInGroup ; (n) -> records with +0x20 == n whose Bonus Coin is collected
+080A8D50 Room_IsIcy                      ; (room) -> record +0x14 bit 6: Skidda's Row, Tearaway Toboggan, Lemguin Lunge + their BRs [tentative meaning]
+080A8D68 Room_TestFlag20000              ; (room) -> record +0x14 bit 17: same rooms as bit 6 (Skidda's Row, Tearaway Toboggan, Lemguin Lunge)
+080A8D80 Room_TestFlag10000              ; (room) -> record +0x14 bit 16: Demolition/Dingy Drainpipe, Low-G Labyrinth, Surf's Up, Poisonous Pipeline (+BRs)
+080A8D98 Room_IsLevel                    ; (room) -> record +0x14 bit 2 (levels, bosses, Exit rooms); GameMode_GoToRoom sends these to mode 1
+080A8DB0 Room_TestFlag80                 ; (room) -> record +0x14 bit 7: Demolition Drainpipe, Surf's Up, Tearaway Toboggan (+BRs)
+080A8DC8 Room_TestFlag100                ; (room) -> record +0x14 bit 8
+080A8DE0 Room_IsBleaksHouse              ; (room) -> record +0x14 bit 11 (only Bleak's House)
+080A8DF8 Room_TestFlag2000               ; (room) -> record +0x14 bit 13: Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc (+BRs)
+080A8E10 Room_TestFlag4000               ; (room) -> record +0x14 bit 14
+080A8E50 Room_TestFlag40000              ; (room) -> record +0x14 bit 18: Trev's Test Level, Bobbing Barrel Brawl, Tracker Barrel Trek, Squirt's Showdown
+080A8E94 Room_IsLevelCleared             ; (room) -> level status is 2 or 3
+080A8EB0 FindRoomByLevelNumber           ; (level number, record +0x1C) -> room index, 0 if none
 080A8EE8 Text_GetWithKongName            ; (id, u32 *flags): replaces "XXXXX" (text 423) with Dixie / Kiddy / Kongs (424-426) from gGameState +0x14/+0x1B
+080A8F98 LevelPause_Reset                
+080A8FD8 LevelPause_SelectType           ; 0 normal, 1 when gGameState+0 == 1, 2 in Cobra Track rooms
+080A9010 LevelPause_Update               ; Start toggles gLevelState->+0x18 while phase 4; opens/updates/closes the pause overlay
+080A9154 LevelPause_Open                 ; pause sfx, "exit" hint when the level is cleared
+080A91F8 LevelPause_Run                  ; Select on a cleared level: quit (bonus room / Cobra Track / Level_QuitToMap); releases looping sfx
+080A93F0 CobraPause_Open                 ; [tentative]
+080A944C CobraPause_Run                  ; [tentative]
+080A94DC CobraPause_Close                ; [tentative]
+080A94DC LevelPause_Close                
+080A966C Room_IsLevelCleared2            ; duplicate of Room_IsLevelCleared (status 2 or 3)
+080A9684 Boss_InitRoom                   ; loads anim bank 0xD6/0xD7; +0x70 = 1 when the level is already cleared
+080A971C Boss_UpdateVictory              ; gLevelState->+0x70 state machine after a boss (Bonus Coin / Bear Coin reward, exit) [tentative]
+080A98A4 BossVictory_Alloc               ; allocates 0x03001258
+080A98C4 BossVictory_Update              ; reward sequence using 0x03001258; special path for Bleak's House [tentative]
+080A9DDC Room_IsBoss                     ; (room) -> record +0x14 bit 1 (the 9 boss rooms)
+080A9E38 WaterLevel_Get                  ; gLevelState->+0x3C: water surface y (24.8), 0x3FFFFFFF = no water
+080A9E44 WaterLevel_Set                  ; (y pixels): current and target, speed 0
+080A9E58 WaterLevel_Update               ; moves +0x3C toward +0x40; looping sfx 0xA7 with positional volume while moving
+080A9F10 Room_HasWater                   ; current room: record +0x14 bit 3; gates WaterLevel_Update and water-surface checks
+080A9FB0 WaterLevel_SpawnSplash          ; (actor): effect at the actor x on the water surface, sfx 0x44
+080AA040 WaterLevel_SetTarget            ; (y pixels) -> +0x40
+080AA050 WaterLevel_SetSpeed             ; (24.8 per frame) -> +0x44
+080AA07C Room_HasPlanes                  ; current room: record +0x14 bit 10 (Rocket Barrel Ride, Tracker Barrel Trek, Barrel Drop Bounce, Squirt's Showdown) [tentative: two depth planes]
+080AA0A0 Room_IsPlaneSwappedAtX          ; (x): odd number of type-3 room markers left of x [tentative]
+080AA0D0 Actor_SetPlaneBack              ; actor +8 = 2, sprite priorities +1 [tentative]
+080AA0F8 Actor_SetPlaneFront             ; actor +8 = 1 [tentative]
+080AA10C Actor_SetPlaneFromTerrain       ; terrain bit 0x2000 at the actor -> back, else front [tentative]
+080AA148 Actor_UpdatePlane               ; per-frame plane handling in plane rooms (players, barrels, Bristles) [tentative]
+080AA2B8 IsDojoRoom                      ; (room) -> rooms 191-198 and 239 (Cranky's Dojo 1-9); GameMode_ForRoom -> mode 8
+080AA2D0 Dojo_GetRoom                    ; (course 0-8) -> Dojo room
+080AA338 Dojo_GetCourse                  ; (Dojo room) -> course 0-8, -1 otherwise
+080AA440 Dojo_GetCurrentCourse           ; course for gGameState+0xE4 (map location)
+080AA45C Dojo_GetRoomForMapLocation      ; (world-map location 1-8) -> Dojo room, else Dojo 1
+080AA4BC DojoRecords_Clear               ; clears the 9 global best scores (gGameState+0x15B)
+080AA4E0 DojoFileBests_Clear             ; clears the 9 per-file best scores (gGameState+0x164, saved in the slot)
+080AA500 Dojo_IsNewRecord                ; (room, score) -> score > global best
+080AA52C Dojo_SetRecord                  ; (room, score, name): global best + 3-letter name ('_' -> ' ') at 0x03000580
+080AA578 Dojo_IsNewFileBest              ; (room, score) -> score > per-file best
+080AA5A0 Dojo_SetFileBest                ; (room, score)
+080AA5C0 Dojo_GetRecord                  ; (room) -> global best
+080AA5DC Dojo_GetFileBest                ; (room) -> per-file best
+080AA5F8 IsSwankyRoom                    ; (room) -> rooms 219-226 (Swanky's World 1-8); GameMode_ForRoom -> mode 7
+080AA60C Swanky_GetRoom                  ; (world 0-7) -> Swanky room
+080AA66C Swanky_GetWorld                 ; (Swanky room) -> 0-7, -1 otherwise
+080AA6D0 Swanky_GetRoomForMapLocation    ; (1-7) -> Swanky room, else world 1
+080AA728 SwankyRecords_Clear             ; clears the 8 global best scores (gGameState+0x19C)
+080AA74C SwankyFileBests_Clear           ; clears the 8 per-file best scores (gGameState+0x1A4)
+080AA770 Swanky_IsNewRecord              ; (room, score) -> score > global best
+080AA798 Swanky_SetRecord                ; (room, score, name): names at 0x030005C4
+080AA7E4 Swanky_IsNewFileBest            ; (room, score)
+080AA80C Swanky_SetFileBest              ; (room, score)
+080AA82C Swanky_GetRecord                ; (room)
+080AA848 Swanky_GetFileBest              ; (room)
+080AA890 Hud_Init                        ; allocates every HUD counter block (Bonus Coin, DK Coin, Bear Coin, cogs, bananas, extra lives...)
+080AAA78 Hud_Update                      ; per-frame HUD update (skipped while paused/frozen)
+080AAB10 Hud_CountActive                 ; -> number of HUD effects still running (used by boss exits) [tentative]
+080AAFC8 HudFly_Clear                    
+080AAFD0 HudFly_Start                    ; (fly, x0, y0, x1, y1): +0x12 progress 0..256
+080AB014 HudFly_Step                     ; (fly, speed) -> 1 on arrival; +6/+8 = interpolated position
+080AB6EC HudBonusCoin_Init               ; (layout)
+080AB77C HudBonusCoin_Collect            ; (id, x, y) from the Bonus Coin class 68; stops the bonus timer
+080AB7D4 HudBonusCoin_Update             ; sets the coin bit in gBonusCoinBits on arrival, shows the count
+080AB950 HudDkCoin_Init                  ; (layout)
+080AB9C4 HudDkCoin_Collect               ; from Koin (class 115)
+080ABA48 HudDkCoin_Update                ; sets the DK Coin bit (gDkCoinBits), shows the count
+080ABB94 HudBearCoin_Init                ; (layout)
+080ABC08 HudBearCoin_Collect             ; from BearCoin_Update
+080ABC6C HudBearCoin_Update              ; BearCoins_Add1 on arrival
+080ABFB8 HudCog_Init                     ; (layout) [tentative]
+080AC02C HudCog_Collect                  ; from class 71 [tentative]
+080AC0B0 HudCog_Update                   ; sets gCogBits (5 bits) on arrival [tentative]
+080AC1C0 HudBonusStar_Init               ; bonus type 4 rooms [tentative]
+080AC1E4 HudBonusStar_Collect            ; from classes 121/122 [tentative]
+080AC26C HudBonusStar_Update             ; [tentative]
+080AC914 ExtraLife_Queue                 ; (delay, n) into one of 6 slots at 0x03000258
+080AC940 ExtraLife_FlushQueue            ; grants queued single lives (mode change)
+080AC974 BearCoins_Add1                  ; capped at 99
+080AC998 Lives_Add1                      ; gLives + 1, capped at 99
+080AC9B4 Lives_Sub1                      
+080AC9C4 FlyingIcon_Start                ; (anim, kind, x0, y0, x1, y1): 5 slots x 0x24 at 0x03001274 (hut payments)
+080ACB1C FlyingIcon_AllDone              
+080ACB44 FlyingIcon_Update               
+080ACD00 FlyingIconSeq_Init              ; (seq, list, interval)
+080ACD0C FlyingIconSeq_Step              ; launches the next icon every interval frames; 1 when finished
 080ACE10 EnterGameMode3                  
+080AD0F0 BonusRoom_FlushFrame            ; same for game mode 3
+080AD12C BonusRoom_Init                  ; allocates 0x03001284: timer from record +0x44, target from +0x48
+080AD1E8 BonusRoom_Update                ; states: 0 iris open, 1 play, 2 won, 3 back to level, 4 failed, 5 quit to map
+080AD390 BonusRoom_UpdateTimer           ; seconds countdown (+0x16/+0x18); at 0: song 7, BonusRoom_Fail
+080AD404 BonusRoom_DrawTimer             
+080AD634 BonusIntro_Init                 
+080AD7EC BonusIntro_Update               
+080AD8A4 BonusIntro_Run                  ; bonus-room intro screen (challenge text with count)
+080AD9A0 BonusRoom_IsLeaving             ; state 2..5
+080AD9C0 BonusRoom_IsFailed              ; in a bonus room and state 4/5
+080ADA18 BonusRoom_Quit                  ; (arg): state 5 (pause menu)
+080ADA2C BonusRoom_Win                   ; state 2 (Bonus Coin collected)
+080ADA3C BonusRoom_Fail                  ; state 4
+080ADA78 BonusRoom_StopTimer             
+080ADB1C Room_GetBonusType               ; (room) -> record +0x40
+080ADB30 Room_GetBonusTime               ; (room) -> record +0x44 (seconds)
+080ADB44 Room_GetBonusTarget             ; (room) -> record +0x48
+080ADB58 Room_TestFlag20                 ; (room) -> record +0x14 bit 5 (used by EnterGameMode3)
+080ADB70 Room_IsBonusRoom                ; (room) -> level record +0x14 bit 0 (all BR rooms)
+080ADB9C Bananas_InitForRoom             ; (room): per-room banana layout table -> Bananas_Init
+080AE860 Bananas_Init                    ; (layout): collected-flag array, banana tiles
+080AE8A8 Banana_GetAnim                  ; (room) -> 0x6E in bonus type 1 rooms, else 0x1A
+080AEA94 Bananas_CreateDrawSprite        ; callback sprite that draws/collects the room's bananas
+080AEFE4 Banana_Collect                  ; (room): bonus type 1 counts gGameState+0x70 down; else +0x6E += 1, at 100 -> ExtraLife_Queue(60, 1)
+080AF030 FlyingBanana_Add                ; (x, y, arg): 25 slots at 0x03000FEC, flies to (20,20) in 30 frames
+080AF0AC FlyingBanana_FlushAll           ; collects every banana still flying (mode change)
 080AF0E4 SoundInit                       ; -> Snd_Init
 080AF0F0 SoundVBlank                     ; -> Snd_VBlankSwapBuffers
+080AF0FC SoundVCount                     ; IrqVCount -> Snd_ProcessSongRequest
+080AF108 PlaySong                        ; (song): requests it unless already current; songs 10 and 12 restart from section -1
 080AF138 SndArm_StartChannel             ; arm. copied to IWRAM 0x03002A20; sets volume(+3), pitch(+0x24), state 0x11
 080AF17C SndArm_Mix                      ; arm. software mixer (runs from IWRAM)
 080B036C Snd_RequestSong                 ; stores song id in 0x03001464 (picked up by Snd_ProcessSongRequest)
@@ -798,6 +2050,9 @@
 080B082A Sfx_Stop                        ; (handle) -> state 0x10
 080B0858 Sfx_StopAll                     
 080B087C Snd_StopSong                    ; current song = -1
+080B08A8 Snd_SetMusicVolume              ; 0x030023C4 (scales track channels)
+080B08AE Snd_SetSfxVolume                ; 0x030013E4 (scales sfx channels; Options SFX volume)
+080B08F6 Sfx_Release                     ; (handle): playing channel (state 0x11) -> 0x12, so it ends / can be reused
 080B092A PlaySfx                         ; (id, volume 0-127, pitch 16.16) -> handle (-1 if volume 0)
 080B092E PlaySfxTimed                    ; same + r3 = timer (frames)
 080B09DC Snd_HaltDma                     ; DMA1 -> FIFO A reset, SOUNDCNT_X = 0
@@ -807,7 +2062,9 @@
 080B0B58 Snd_ResetSfxChannels            
 080B0B70 Snd_ResetTrackVolumes           ; 16 x 0x7F
 080B0B7E Snd_ResetTrackPans              ; 16 x 0x80 (centre)
+080B0C54 Snd_SeekToSection               ; tracks skip to the marker event whose value is gSongSection
 080DEE58 GetFont                         ; (flags) -> descriptor; flag 0x2000 (JP text) picks font 4 (8x8) or 5 (8x16)
+080DEE8C TextCache_LoadForGameMode       ; (mode): loads the text groups a game mode needs (boss rooms load group 5 too)
 080DEF50 Bios_ArcTan2                    ; swi 0x0A
 080DEF54 Bios_CpuFastSet                 ; swi 0x0C
 080DEF58 Bios_CpuSet                     ; swi 0x0B
@@ -834,6 +2091,14 @@
 080DF32C CallViaR4                       ; bx r4 veneer
 080DF330 CallViaR5                       
 080DF334 CallViaR6                       
+080DF358 __pack_d                        
+080DF4A0 __unpack_d                      
+080DF578 _fpmul_parts                    
+080DF7E4 __muldf3                        ; double multiply (unpack, multiply, pack)
+080DFF70 __floatsidf                     ; int -> double
+080DFFEC __fixdfsi                       ; double -> int
+080E0AFC memcpy                          ; word copy when aligned, then bytes; returns dst
+080E0B5C Lfsr33Step_FromThumb            ; bx pc veneer to Lfsr33Step (ARM); used by Random / Random_r
 080E3780 gFrontendScreens                ; data. frontend screen records (see us.sym)
 080E4F1C gEepromType4K                   ; data. EEPROM_V124 descriptor, 512 bytes (used by this game)
 080E4F28 gEepromType64K                  ; data. EEPROM_V124 descriptor, 8 KiB
@@ -847,4 +2112,3 @@
 086FD258 gLevelTable                     ; data. 240 x 0x9C-byte level/room records (docs/notes.md)
 08707E74 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
 08F34318 gFontTable                      ; data. 6 font descriptors (US/EU: 4); 4 and 5 are the Japanese fonts
-03000E24 gTerrain                        ; data. pointer: terrain collision world used by Terrain_Sweep

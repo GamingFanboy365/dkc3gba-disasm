@@ -285,8 +285,8 @@ _080E0AF2:
 	pop {r4, pc}
 	.incbin "baserom_jp.gba", 0xE0AFA, 0x2
 
-	thumb_func_start sub_080E0AFC
-sub_080E0AFC:
+	thumb_func_start memcpy
+memcpy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -342,8 +342,8 @@ _080E0B56:
 	pop {r4, r5, pc}
 	.incbin "baserom_jp.gba", 0xE0B5A, 0x2
 
-	thumb_func_start sub_080E0B5C
-sub_080E0B5C:
+	thumb_func_start Lfsr33Step_FromThumb
+Lfsr33Step_FromThumb:
 	bx pc
 	.incbin "baserom_jp.gba", 0xE0B5E, 0x2
 

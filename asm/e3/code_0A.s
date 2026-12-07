@@ -5,28 +5,28 @@
 	b _080A0046
 _080A000A:
 	adds r0, r4, #0
-	bl sub_08095298
+	bl Room_IsHeroPage
 	cmp r0, #0
 	beq _080A0018
 	movs r0, #0xd
 	b _080A0046
 _080A0018:
 	adds r0, r4, #0
-	bl sub_080954CC
+	bl Room_IsEndSequence
 	cmp r0, #0
 	beq _080A0026
 	movs r0, #0xb
 	b _080A0046
 _080A0026:
 	adds r0, r4, #0
-	bl sub_080A2AA0
+	bl IsDojoRoom
 	cmp r0, #0
 	beq _080A0034
 	movs r0, #8
 	b _080A0046
 _080A0034:
 	adds r0, r4, #0
-	bl sub_080A2D0C
+	bl IsSwankyRoom
 	cmp r0, #0
 	bne _080A0044
 	movs r0, #1
@@ -39,53 +39,53 @@ _080A0046:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A004C
-sub_080A004C:
+	thumb_func_start SaveGame
+SaveGame:
 	push {r4, lr}
 	movs r0, #0
-	bl sub_08014638
+	bl HDma_Disable
 	movs r0, #1
-	bl sub_08014638
+	bl HDma_Disable
 	bl AdvanceFrame
-	bl sub_08008FC0
+	bl InitNewSaveSlot
 	bl SaveSlot_Pack
 	bl WriteCurrentSaveSlot
 	adds r4, r0, #0
-	bl sub_080A0088
+	bl SaveGlobalData
 	movs r0, #0
-	bl sub_08014648
+	bl HDma_Enable
 	movs r0, #1
-	bl sub_08014648
+	bl HDma_Enable
 	bl AdvanceFrame
 	adds r0, r4, #0
 	pop {r4}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A0088
-sub_080A0088:
+	thumb_func_start SaveGlobalData
+SaveGlobalData:
 	push {r4, lr}
 	movs r0, #0
-	bl sub_08014638
+	bl HDma_Disable
 	movs r0, #1
-	bl sub_08014638
+	bl HDma_Disable
 	bl AdvanceFrame
-	bl sub_08008FFC
+	bl InitNewGlobalSave
 	bl GlobalSave_Pack
 	bl WriteGlobalSave
 	adds r4, r0, #0
 	movs r0, #0
-	bl sub_08014648
+	bl HDma_Enable
 	movs r0, #1
-	bl sub_08014648
+	bl HDma_Enable
 	bl AdvanceFrame
 	adds r0, r4, #0
 	pop {r4}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A00C0
-sub_080A00C0:
+	thumb_func_start LoadAllSaves
+LoadAllSaves:
 	push {lr}
 	bl LoadSaveSlots
 	bl sub_0800911C
@@ -800,8 +800,8 @@ _080A063E:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA0642, 0x2
 
-	thumb_func_start sub_080A0644
-sub_080A0644:
+	thumb_func_start IrisWipe_Start
+IrisWipe_Start:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -809,7 +809,7 @@ sub_080A0644:
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	mov r8, r1
-	ldr r6, _080A072C @ =0x030012AC
+	ldr r6, _080A072C @ =gIrisWipe
 	movs r0, #0x28
 	movs r1, #8
 	bl AllocA
@@ -826,7 +826,7 @@ sub_080A0644:
 	ldr r0, [r6]
 	str r5, [r0]
 	adds r0, r4, #0
-	bl sub_0800B880
+	bl AnimBank_SetShared
 	adds r0, r4, #0
 	bl Sprite_CreateDefault
 	ldr r1, [r6]
@@ -907,7 +907,7 @@ _080A071C:
 	b _080A081A
 	.incbin "baserom_e3.gba", 0xA072A, 0x2
 _080A072C:
-	.word 0x030012AC
+	.word gIrisWipe
 _080A0730:
 	cmp r7, #2
 	beq _080A07A4
@@ -920,7 +920,7 @@ _080A073A:
 	cmp r0, #0
 	beq _080A0748
 	movs r1, #0
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A0748:
 	ldr r0, [r6]
 	ldr r0, [r0, #8]
@@ -928,7 +928,7 @@ _080A0748:
 	beq _080A0758
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A0758:
 	ldr r0, [r6]
 	ldr r0, [r0, #0xc]
@@ -936,7 +936,7 @@ _080A0758:
 	beq _080A0768
 	movs r1, #0x80
 	lsls r1, r1, #2
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A0768:
 	ldr r0, [r6]
 	ldr r0, [r0, #0x10]
@@ -944,7 +944,7 @@ _080A0768:
 	beq _080A081A
 	movs r1, #0xc0
 	lsls r1, r1, #2
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 	b _080A081A
 _080A077A:
 	ldr r0, [r6]
@@ -952,7 +952,7 @@ _080A077A:
 	cmp r0, #0
 	beq _080A0788
 	movs r1, #0
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A0788:
 	ldr r0, [r6]
 	ldr r0, [r0, #8]
@@ -960,7 +960,7 @@ _080A0788:
 	beq _080A0798
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A0798:
 	ldr r0, [r6]
 	ldr r0, [r0, #0xc]
@@ -974,14 +974,14 @@ _080A07A4:
 	cmp r0, #0
 	beq _080A07B2
 	movs r1, #0
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A07B2:
 	ldr r0, [r6]
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	beq _080A07C0
 	movs r1, #0
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A07C0:
 	ldr r0, [r6]
 	ldr r0, [r0, #0xc]
@@ -990,7 +990,7 @@ _080A07C0:
 	movs r1, #0x80
 	lsls r1, r1, #1
 _080A07CC:
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A07D0:
 	ldr r0, [r6]
 	ldr r0, [r0, #0x10]
@@ -998,7 +998,7 @@ _080A07D0:
 	beq _080A081A
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 	b _080A081A
 _080A07E2:
 	ldr r0, [r6]
@@ -1006,28 +1006,28 @@ _080A07E2:
 	cmp r0, #0
 	beq _080A07F0
 	movs r1, #0
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A07F0:
 	ldr r0, [r6]
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	beq _080A07FE
 	movs r1, #0
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A07FE:
 	ldr r0, [r6]
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	beq _080A080C
 	movs r1, #0
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A080C:
 	ldr r0, [r6]
 	ldr r0, [r0, #0x10]
 	cmp r0, #0
 	beq _080A081A
 	movs r1, #0
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A081A:
 	movs r3, #0x80
 	lsls r3, r3, #0x13
@@ -1040,7 +1040,7 @@ _080A081A:
 	mov r0, r8
 	cmp r0, #0
 	beq _080A0884
-	ldr r4, _080A0870 @ =0x030012AC
+	ldr r4, _080A0870 @ =gIrisWipe
 	ldr r1, [r4]
 	movs r2, #0
 	movs r0, #0x20
@@ -1067,12 +1067,12 @@ _080A081A:
 	ldr r0, [r2]
 	str r0, [r1, #0x20]
 	ldr r0, [r2]
-	bl sub_08008390
+	bl Color_Pack
 	ldr r1, [r4]
 	strh r0, [r1, #0x24]
 	b _080A0892
 _080A0870:
-	.word 0x030012AC
+	.word gIrisWipe
 _080A0874:
 	.word 0x0000BFFF
 _080A0878:
@@ -1082,7 +1082,7 @@ _080A087C:
 _080A0880:
 	.word 0x03000764
 _080A0884:
-	ldr r0, _080A08B8 @ =0x030012AC
+	ldr r0, _080A08B8 @ =gIrisWipe
 	ldr r1, [r0]
 	ldr r0, _080A08BC @ =0x0000FFE0
 	strh r0, [r1, #0x16]
@@ -1110,7 +1110,7 @@ _080A0892:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA08B6, 0x2
 _080A08B8:
-	.word 0x030012AC
+	.word gIrisWipe
 _080A08BC:
 	.word 0x0000FFE0
 _080A08C0:
@@ -1118,13 +1118,13 @@ _080A08C0:
 _080A08C4:
 	.word 0x0000BFFF
 
-	thumb_func_start sub_080A08C8
-sub_080A08C8:
+	thumb_func_start IrisWipe_Update
+IrisWipe_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	movs r3, #0
-	ldr r0, _080A08F8 @ =0x030012AC
+	ldr r0, _080A08F8 @ =gIrisWipe
 	ldr r2, [r0]
 	movs r4, #0x16
 	ldrsh r1, [r2, r4]
@@ -1145,7 +1145,7 @@ sub_080A08C8:
 	strh r3, [r2, #0x14]
 	b _080A0946
 _080A08F8:
-	.word 0x030012AC
+	.word gIrisWipe
 _080A08FC:
 	ldrh r0, [r2, #0x14]
 	adds r0, #0x20
@@ -1260,7 +1260,7 @@ _080A09C0:
 	ldrsh r2, [r1, r3]
 	adds r1, r2, #0
 	movs r3, #0
-	bl sub_0800A064
+	bl Sprite_SetScale
 	ldr r0, [r4]
 	ldr r0, [r0, #4]
 	movs r1, #0x78
@@ -1276,7 +1276,7 @@ _080A09E4:
 	ldrsh r2, [r1, r3]
 	adds r1, r2, #0
 	movs r3, #0
-	bl sub_0800A064
+	bl Sprite_SetScale
 	ldr r0, [r4]
 	ldr r0, [r0, #8]
 	movs r1, #0x78
@@ -1292,7 +1292,7 @@ _080A0A06:
 	ldrsh r2, [r1, r3]
 	adds r1, r2, #0
 	movs r3, #0
-	bl sub_0800A064
+	bl Sprite_SetScale
 	ldr r0, [r4]
 	ldr r0, [r0, #0xc]
 	movs r1, #0x78
@@ -1308,7 +1308,7 @@ _080A0A28:
 	ldrsh r2, [r1, r4]
 	adds r1, r2, #0
 	movs r3, #0
-	bl sub_0800A064
+	bl Sprite_SetScale
 	ldr r0, [r5]
 	ldr r0, [r0, #0x10]
 	movs r1, #0x78
@@ -1325,10 +1325,10 @@ _080A0A4C:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA0A56, 0x2
 
-	thumb_func_start sub_080A0A58
-sub_080A0A58:
+	thumb_func_start IrisWipe_ApplyWindow
+IrisWipe_ApplyWindow:
 	push {r4, r5, lr}
-	ldr r0, _080A0AD0 @ =0x030012AC
+	ldr r0, _080A0AD0 @ =gIrisWipe
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080A0AC8
@@ -1392,16 +1392,16 @@ _080A0AC8:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA0ACE, 0x2
 _080A0AD0:
-	.word 0x030012AC
+	.word gIrisWipe
 _080A0AD4:
 	.word 0x04000042
 _080A0AD8:
 	.word 0x04000048
 
-	thumb_func_start sub_080A0ADC
-sub_080A0ADC:
+	thumb_func_start IrisWipe_IsActive
+IrisWipe_IsActive:
 	push {lr}
-	ldr r0, _080A0AEC @ =0x030012AC
+	ldr r0, _080A0AEC @ =gIrisWipe
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080A0AF0
@@ -1409,7 +1409,7 @@ sub_080A0ADC:
 	b _080A0AF2
 	.incbin "baserom_e3.gba", 0xA0AEA, 0x2
 _080A0AEC:
-	.word 0x030012AC
+	.word gIrisWipe
 _080A0AF0:
 	movs r0, #1
 _080A0AF2:
@@ -1417,10 +1417,10 @@ _080A0AF2:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA0AF6, 0x12
 
-	thumb_func_start sub_080A0B08
-sub_080A0B08:
+	thumb_func_start Level_AllocState
+Level_AllocState:
 	push {r4, lr}
-	ldr r4, _080A0B3C @ =0x03000544
+	ldr r4, _080A0B3C @ =gLevelState
 	movs r0, #0x90
 	movs r1, #8
 	bl AllocA
@@ -1445,7 +1445,7 @@ sub_080A0B08:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA0B3A, 0x2
 _080A0B3C:
-	.word 0x03000544
+	.word gLevelState
 _080A0B40:
 	.word gCurrentRoom
 _080A0B44:
@@ -1459,18 +1459,18 @@ EnterLevel:
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0xc
-	bl sub_080A0B08
+	bl Level_AllocState
 	movs r0, #0
 	mov r8, r0
 	mov sl, r0
 	movs r1, #0
 	str r1, [sp, #8]
-	ldr r0, _080A0C30 @ =0x03000544
+	ldr r0, _080A0C30 @ =gLevelState
 	ldr r0, [r0]
 	adds r0, #0x2a
 	mov r2, r8
 	strb r2, [r0]
-	bl sub_08006690
+	bl PlacementList_HasSaved
 	rsbs r1, r0, #0
 	orrs r1, r0
 	lsrs r1, r1, #0x1f
@@ -1478,7 +1478,7 @@ EnterLevel:
 	ldr r4, _080A0C34 @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r0, [r4, r3]
-	bl sub_080A25B0
+	bl Room_IsBoss
 	cmp r0, #0
 	bne _080A0BAA
 	bl sub_080A1570
@@ -1501,7 +1501,7 @@ _080A0BAA:
 	ldr r4, _080A0C34 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_080A25B0
+	bl Room_IsBoss
 	cmp r0, #0
 	bne _080A0C08
 	ldr r5, _080A0C38 @ =gGameState
@@ -1515,11 +1515,11 @@ _080A0BAA:
 	beq _080A0C08
 	movs r3, #0
 	ldrsh r0, [r4, r3]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	adds r4, r0, #0
 	movs r1, #0
 	ldrsh r0, [r6, r1]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	cmp r4, r0
 	beq _080A0C08
 	ldr r0, _080A0C3C @ =0x0000FFFF
@@ -1554,14 +1554,14 @@ _080A0C08:
 	ldr r6, _080A0C34 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r6, r1]
-	bl sub_080A25B0
+	bl Room_IsBoss
 	cmp r0, #0
 	beq _080A0C44
 	movs r2, #1
 	mov sl, r2
 	b _080A0C90
 _080A0C30:
-	.word 0x03000544
+	.word gLevelState
 _080A0C34:
 	.word gCurrentRoom
 _080A0C38:
@@ -1573,13 +1573,13 @@ _080A0C40:
 _080A0C44:
 	movs r3, #0
 	ldrsh r0, [r6, r3]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x7c
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	cmp r4, r0
 	bne _080A0C68
 	movs r2, #1
@@ -1589,13 +1589,13 @@ _080A0C44:
 _080A0C68:
 	movs r3, #0
 	ldrsh r0, [r6, r3]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x78
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	cmp r4, r0
 	bne _080A0C8C
 	movs r2, #1
@@ -1642,7 +1642,7 @@ _080A0CCC:
 	ldr r4, _080A0D98 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_08083154
+	bl Room_PlayMusic
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	bl LoadBackground
@@ -1651,11 +1651,11 @@ _080A0CCC:
 	movs r3, #6
 	ldrsh r0, [r0, r3]
 	bl Room_LoadObjectList
-	bl sub_08009524
+	bl LoopSfx_Init
 	bl ObjPalette_ResetAll
 	movs r0, #0x30
-	bl sub_08009A04
-	bl sub_08000FBC
+	bl SpriteSystem_Init
+	bl Effects_Init
 	ldr r2, _080A0DA0 @ =0x03000428
 	ldr r6, _080A0DA4 @ =gLevelTable
 	ldr r0, [r4]
@@ -1670,7 +1670,7 @@ _080A0CCC:
 	str r0, [r2]
 	movs r0, #0x40
 	bl ActorSystem_Reset
-	ldr r0, _080A0DA8 @ =0x03000544
+	ldr r0, _080A0DA8 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #0
 	str r0, [r1, #0x1c]
@@ -1709,8 +1709,8 @@ _080A0D44:
 	mov r3, sb
 	cmp r3, #0
 	beq _080A0DC0
-	bl sub_080066E8
-	bl sub_08006AA4
+	bl PlacementList_Restore
+	bl Placement_GetFirst
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _080A0DD2
@@ -1726,7 +1726,7 @@ _080A0D7C:
 	strh r0, [r1]
 _080A0D8A:
 	adds r0, r1, #0
-	bl sub_08006AB0
+	bl Placement_GetNext
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _080A0D7C
@@ -1740,7 +1740,7 @@ _080A0DA0:
 _080A0DA4:
 	.word gLevelTable
 _080A0DA8:
-	.word 0x03000544
+	.word gLevelState
 _080A0DAC:
 	.word 0x0000FFFF
 _080A0DB0:
@@ -1835,7 +1835,7 @@ _080A0E5C:
 	ldrb r0, [r0, #0x1b]
 	cmp r0, #0
 	beq _080A0E70
-	ldr r0, _080A0E88 @ =0x03000924
+	ldr r0, _080A0E88 @ =gPartnerData
 	ldr r0, [r0]
 	ldr r2, _080A0E8C @ =0x000003DE
 	adds r0, r0, r2
@@ -1855,7 +1855,7 @@ _080A0E80:
 _080A0E84:
 	.word gGameState
 _080A0E88:
-	.word 0x03000924
+	.word gPartnerData
 _080A0E8C:
 	.word 0x000003DE
 _080A0E90:
@@ -1868,7 +1868,7 @@ _080A0E90:
 	ldr r0, [r7]
 	movs r4, #6
 	ldrsh r0, [r0, r4]
-	bl sub_080A1868
+	bl Room_IsBleaksHouse
 	cmp r0, #0
 	beq _080A0ECC
 	movs r1, #4
@@ -1906,11 +1906,11 @@ _080A0EEC:
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	beq _080A0F5A
-	ldr r0, _080A0F90 @ =0x030004B8
+	ldr r0, _080A0F90 @ =gGameMode
 	ldr r0, [r0]
 	cmp r0, #2
 	bne _080A0F04
-	ldr r0, _080A0F94 @ =0x03000544
+	ldr r0, _080A0F94 @ =gLevelState
 	ldr r0, [r0]
 	adds r0, #0x2a
 	movs r1, #1
@@ -1961,14 +1961,14 @@ _080A0F5A:
 	ldr r0, _080A0FA0 @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r0, [r0, r3]
-	bl sub_0809F87C
+	bl Room_LoadActorAnimBanks
 	ldr r0, _080A0FA4 @ =gBackground
 	ldr r0, [r0]
 	movs r4, #6
 	ldrsh r0, [r0, r4]
-	bl sub_080A61B4
-	bl sub_080A2F8C
-	bl sub_080616D4
+	bl Bananas_InitForRoom
+	bl Hud_Init
+	bl Player_RemountSavedAnimal
 	mov r0, r8
 	cmp r0, #0
 	beq _080A0FBC
@@ -1982,9 +1982,9 @@ _080A0F5A:
 	b _080A0FBA
 	.incbin "baserom_e3.gba", 0xA0F8E, 0x2
 _080A0F90:
-	.word 0x030004B8
+	.word gGameMode
 _080A0F94:
-	.word 0x03000544
+	.word gLevelState
 _080A0F98:
 	.word 0x030004C4
 _080A0F9C:
@@ -2042,13 +2042,13 @@ _080A0FEC:
 	ldr r0, [r0]
 	movs r4, #6
 	ldrsh r0, [r0, r4]
-	bl sub_080A25B0
+	bl Room_IsBoss
 	cmp r0, #0
 	beq _080A1010
-	bl sub_080A1F38
+	bl Boss_InitRoom
 _080A1010:
 	bl sub_08017738
-	bl sub_0808270C
+	bl RoomFx_Init
 	b _080A10C8
 	.incbin "baserom_e3.gba", 0xA101A, 0x2
 _080A101C:
@@ -2063,18 +2063,18 @@ _080A102C:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
 	bl AdvanceFrame
-	bl sub_080A117C
+	bl Level_FlushFrame
 	bl UpdateKeys
 	bl sub_080A1E2C
-	bl sub_080A19D4
+	bl LevelPause_Update
 	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	ldr r0, _080A106C @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A1070
-	bl sub_080A1320
-	bl sub_08082EA0
+	bl ScreenShake_Update
+	bl RoomFx_Update
 	bl Camera_Update
 	bl sub_08017760
 	b _080A1078
@@ -2085,25 +2085,25 @@ _080A1070:
 	bl sub_080830F8
 	bl sub_08017778
 _080A1078:
-	bl sub_080A3178
-	bl sub_080A11E0
+	bl Hud_Update
+	bl Level_UpdateTransition
 	bl DrawAllActors
-	bl sub_0800103C
+	bl Effects_UpdateAll
 	bl sub_080A61B0
-	bl sub_080A70B4
-	bl sub_08014448
+	bl Bananas_CreateDrawSprite
+	bl HDma_Nullsub
 	bl Sprite_Draw
-	bl sub_0800B578
-	bl sub_08009578
-	bl sub_080A154C
-	ldr r0, _080A1120 @ =0x03000544
+	bl Oam_FinishFrame
+	bl LoopSfx_UpdateAll
+	bl PlayTime_Tick
+	ldr r0, _080A1120 @ =gLevelState
 	ldr r0, [r0]
-	bl sub_080088F8
+	bl PaletteFade_Apply
 	ldr r0, _080A1124 @ =0x030002F8
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A10C8
-	bl sub_080A14A0
+	bl Level_IsLeaving
 	cmp r0, #0
 	bne _080A10C8
 	bl sub_080A14C0
@@ -2119,12 +2119,12 @@ _080A10C8:
 	beq _080A102C
 	movs r0, #0
 	movs r1, #0
-	bl sub_0800856C
-	bl sub_080083AC
+	bl BgPalettes_SetBrightness
+	bl ObjPalettes_MarkFollowFade
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_080A117C
+	bl Level_FlushFrame
 	ldr r2, _080A112C @ =gGameState
 	movs r0, #0x18
 	ldrsh r1, [r2, r0]
@@ -2147,10 +2147,10 @@ _080A110C:
 	cmp r0, #1
 	bhi _080A1130
 	bl sub_080A11B8
-	bl sub_080066B0
+	bl PlacementList_Save
 	b _080A113A
 _080A1120:
-	.word 0x03000544
+	.word gLevelState
 _080A1124:
 	.word 0x030002F8
 _080A1128:
@@ -2198,23 +2198,23 @@ _080A1174:
 _080A1178:
 	.word gGamePaused
 
-	thumb_func_start sub_080A117C
-sub_080A117C:
+	thumb_func_start Level_FlushFrame
+Level_FlushFrame:
 	push {lr}
-	bl sub_080A0A58
+	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_08010550
+	bl Background_Update
 	ldr r0, _080A119C @ =0x03000394
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A11A0
-	bl sub_0800B730
+	bl SpriteGfx_FlushCpu
 	b _080A11A4
 _080A119C:
 	.word 0x03000394
 _080A11A0:
-	bl sub_0800B654
+	bl SpriteGfx_FlushDma
 _080A11A4:
 	ldr r0, _080A11B4 @ =gGamePaused
 	ldrb r0, [r0]
@@ -2251,10 +2251,10 @@ _080A11D8:
 _080A11DC:
 	.word gGameState
 
-	thumb_func_start sub_080A11E0
-sub_080A11E0:
+	thumb_func_start Level_UpdateTransition
+Level_UpdateTransition:
 	push {r4, lr}
-	ldr r1, _080A1214 @ =0x03000544
+	ldr r1, _080A1214 @ =gLevelState
 	ldr r2, [r1]
 	movs r0, #0
 	strb r0, [r2, #0x19]
@@ -2282,7 +2282,7 @@ _080A120A:
 	ldr r0, [r0]
 	mov pc, r0
 _080A1214:
-	.word 0x03000544
+	.word gLevelState
 _080A1218:
 	.word 0x080A121C
 	.word _080A1230
@@ -2297,7 +2297,7 @@ _080A1230:
 	beq _080A1260
 	movs r0, #0
 	movs r1, #1
-	bl sub_080A0644
+	bl IrisWipe_Start
 	ldr r0, _080A1254 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
@@ -2317,10 +2317,10 @@ _080A1258:
 _080A125E:
 	strh r0, [r1, #4]
 _080A1260:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A1306
-	ldr r0, _080A127C @ =0x03000544
+	ldr r0, _080A127C @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #4
 	str r0, [r1, #0x1c]
@@ -2331,7 +2331,7 @@ _080A1260:
 	b _080A1306
 	.incbin "baserom_e3.gba", 0xA127A, 0x2
 _080A127C:
-	.word 0x03000544
+	.word gLevelState
 _080A1280:
 	.word 0x03000774
 _080A1284:
@@ -2341,9 +2341,9 @@ _080A1284:
 	beq _080A1294
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A0644
+	bl IrisWipe_Start
 _080A1294:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A1306
 	ldr r1, [r4]
@@ -2359,7 +2359,7 @@ _080A12A0:
 	bne _080A12C0
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A0644
+	bl IrisWipe_Start
 	b _080A12C8
 	.incbin "baserom_e3.gba", 0xA12BA, 0x2
 _080A12BC:
@@ -2367,21 +2367,21 @@ _080A12BC:
 _080A12C0:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A0644
+	bl IrisWipe_Start
 _080A12C8:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A1306
-	ldr r0, _080A12E0 @ =0x03000544
+	ldr r0, _080A12E0 @ =gLevelState
 	ldr r1, [r0]
 _080A12D4:
 	movs r0, #0
 	strh r0, [r1, #4]
-	bl sub_080A130C
+	bl Level_CommitNextMode
 	b _080A1306
 	.incbin "baserom_e3.gba", 0xA12DE, 0x2
 _080A12E0:
-	.word 0x03000544
+	.word gLevelState
 _080A12E4:
 	ldr r0, [r4]
 	ldrb r0, [r0, #0x19]
@@ -2389,24 +2389,24 @@ _080A12E4:
 	beq _080A12F4
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A0644
+	bl IrisWipe_Start
 _080A12F4:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A1306
 	ldr r1, [r4]
 	movs r0, #0
 	strh r0, [r1, #4]
-	bl sub_080A130C
+	bl Level_CommitNextMode
 _080A1306:
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A130C
-sub_080A130C:
+	thumb_func_start Level_CommitNextMode
+Level_CommitNextMode:
 	ldr r1, _080A1318 @ =gNextGameMode
-	ldr r0, _080A131C @ =0x03000544
+	ldr r0, _080A131C @ =gLevelState
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	str r0, [r1]
@@ -2414,10 +2414,10 @@ sub_080A130C:
 _080A1318:
 	.word gNextGameMode
 _080A131C:
-	.word 0x03000544
+	.word gLevelState
 
-	thumb_func_start sub_080A1320
-sub_080A1320:
+	thumb_func_start ScreenShake_Update
+ScreenShake_Update:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080A13F4 @ =gGamePaused
 	ldrb r0, [r0]
@@ -2427,7 +2427,7 @@ sub_080A1320:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A1408
-	ldr r0, _080A13FC @ =0x03000544
+	ldr r0, _080A13FC @ =gLevelState
 	ldr r3, [r0]
 	ldr r1, [r3, #0x50]
 	adds r7, r0, #0
@@ -2491,7 +2491,7 @@ _080A137E:
 	str r0, [r2, #0x58]
 	movs r6, #0
 _080A13B0:
-	ldr r0, _080A13FC @ =0x03000544
+	ldr r0, _080A13FC @ =gLevelState
 	ldr r5, [r0]
 	adds r0, r5, #0
 	adds r0, #0x5d
@@ -2531,7 +2531,7 @@ _080A13F4:
 _080A13F8:
 	.word gActorFreeze
 _080A13FC:
-	.word 0x03000544
+	.word gLevelState
 _080A1400:
 	.word gBackground
 _080A1404:
@@ -2543,9 +2543,9 @@ _080A1408:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA140E, 0x2
 
-	thumb_func_start sub_080A1410
-sub_080A1410:
-	ldr r3, _080A1424 @ =0x03000544
+	thumb_func_start ScreenShake_Start
+ScreenShake_Start:
+	ldr r3, _080A1424 @ =gLevelState
 	ldr r1, [r3]
 	str r0, [r1, #0x50]
 	adds r1, #0x5c
@@ -2556,13 +2556,13 @@ sub_080A1410:
 	strb r2, [r0]
 	bx lr
 _080A1424:
-	.word 0x03000544
+	.word gLevelState
 	.incbin "baserom_e3.gba", 0xA1428, 0x1C
 
-	thumb_func_start sub_080A1444
-sub_080A1444:
+	thumb_func_start GameMode_IsLeaving
+GameMode_IsLeaving:
 	push {lr}
-	ldr r0, _080A1458 @ =0x030004B8
+	ldr r0, _080A1458 @ =gGameMode
 	ldr r0, [r0]
 	cmp r0, #2
 	bhi _080A145C
@@ -2571,26 +2571,26 @@ sub_080A1444:
 	bl Frontend_IsLeaving
 	b _080A146E
 _080A1458:
-	.word 0x030004B8
+	.word gGameMode
 _080A145C:
 	cmp r0, #3
 	beq _080A146A
 	movs r0, #0
 	b _080A146E
 _080A1464:
-	bl sub_080A14A0
+	bl Level_IsLeaving
 	b _080A146E
 _080A146A:
-	bl sub_080A5FB8
+	bl BonusRoom_IsLeaving
 _080A146E:
 	pop {r1}
 	bx r1
 	.incbin "baserom_e3.gba", 0xA1472, 0x2E
 
-	thumb_func_start sub_080A14A0
-sub_080A14A0:
+	thumb_func_start Level_IsLeaving
+Level_IsLeaving:
 	push {lr}
-	ldr r0, _080A14B4 @ =0x03000544
+	ldr r0, _080A14B4 @ =gLevelState
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
 	cmp r0, #3
@@ -2600,7 +2600,7 @@ sub_080A14A0:
 	movs r0, #1
 	b _080A14BA
 _080A14B4:
-	.word 0x03000544
+	.word gLevelState
 _080A14B8:
 	movs r0, #0
 _080A14BA:
@@ -2611,7 +2611,7 @@ _080A14BA:
 	thumb_func_start sub_080A14C0
 sub_080A14C0:
 	push {lr}
-	ldr r0, _080A14D0 @ =0x03000544
+	ldr r0, _080A14D0 @ =gLevelState
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
 	cmp r0, #0
@@ -2619,7 +2619,7 @@ sub_080A14C0:
 	movs r0, #0
 	b _080A14D6
 _080A14D0:
-	.word 0x03000544
+	.word gLevelState
 _080A14D4:
 	movs r0, #1
 _080A14D6:
@@ -2656,11 +2656,11 @@ _080A150A:
 	ldr r0, [r3]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	adds r4, r0, #0
 	movs r1, #0
 	ldrsh r0, [r5, r1]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	cmp r4, r0
 	bne _080A1528
 	ldrh r0, [r5]
@@ -2679,8 +2679,8 @@ _080A1538:
 	.word gBackground
 	.incbin "baserom_e3.gba", 0xA153C, 0x10
 
-	thumb_func_start sub_080A154C
-sub_080A154C:
+	thumb_func_start PlayTime_Tick
+PlayTime_Tick:
 	push {lr}
 	ldr r2, _080A1564 @ =gGameState
 	ldr r0, [r2, #8]
@@ -2707,13 +2707,13 @@ sub_080A1570:
 	ldr r0, _080A1594 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	adds r4, r0, #0
 	ldr r0, _080A1598 @ =gGameState
 	adds r0, #0x7a
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	cmp r4, r0
 	bgt _080A159C
 	movs r0, #0
@@ -2743,12 +2743,12 @@ sub_080A161C:
 	adds r0, #0x7a
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	adds r5, r0, #0
 	adds r4, #0x7c
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_080A16C0
+	bl Room_GetLevelSlot
 	cmp r5, r0
 	ble _080A1650
 	movs r0, #1
@@ -2763,23 +2763,23 @@ _080A1652:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A1658
-sub_080A1658:
+	thumb_func_start Level_QuitToMap
+Level_QuitToMap:
 	push {lr}
 	ldr r0, _080A166C @ =gGameState
 	adds r0, #0x90
 	movs r1, #4
 	str r1, [r0]
-	bl sub_080A1670
+	bl Level_ExitToMap
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA166A, 0x2
 _080A166C:
 	.word gGameState
 
-	thumb_func_start sub_080A1670
-sub_080A1670:
-	ldr r0, _080A1680 @ =0x03000544
+	thumb_func_start Level_ExitToMap
+Level_ExitToMap:
+	ldr r0, _080A1680 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #4
 	str r0, [r1, #0x14]
@@ -2788,25 +2788,25 @@ sub_080A1670:
 	bx lr
 	.incbin "baserom_e3.gba", 0xA167E, 0x2
 _080A1680:
-	.word 0x03000544
+	.word gLevelState
 	.incbin "baserom_e3.gba", 0xA1684, 0x24
 
-	thumb_func_start sub_080A16A8
-sub_080A16A8:
+	thumb_func_start Level_FinishToMap
+Level_FinishToMap:
 	push {lr}
 	ldr r0, _080A16BC @ =gGameState
 	adds r0, #0x90
 	movs r1, #1
 	str r1, [r0]
-	bl sub_080A1670
+	bl Level_ExitToMap
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA16BA, 0x2
 _080A16BC:
 	.word gGameState
 
-	thumb_func_start sub_080A16C0
-sub_080A16C0:
+	thumb_func_start Room_GetLevelSlot
+Room_GetLevelSlot:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	cmp r2, #0x97
@@ -2863,8 +2863,8 @@ _080A1716:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A171C
-sub_080A171C:
+	thumb_func_start Room_GetBonusCoinId
+Room_GetBonusCoinId:
 	ldr r1, _080A172C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -2876,8 +2876,8 @@ sub_080A171C:
 _080A172C:
 	.word gLevelTable
 
-	thumb_func_start sub_080A1730
-sub_080A1730:
+	thumb_func_start Room_GetDkCoinId
+Room_GetDkCoinId:
 	ldr r1, _080A1740 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -2889,14 +2889,14 @@ sub_080A1730:
 _080A1740:
 	.word gLevelTable
 
-	thumb_func_start sub_080A1744
-sub_080A1744:
+	thumb_func_start Level_AllBonusCoinsCollected
+Level_AllBonusCoinsCollected:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_080A1798
+	bl CountCollectedBonusCoinsInGroup
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A1764
+	bl CountRoomsInGroup
 	movs r1, #0
 	cmp r5, r0
 	bne _080A175C
@@ -2907,8 +2907,8 @@ _080A175C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A1764
-sub_080A1764:
+	thumb_func_start CountRoomsInGroup
+CountRoomsInGroup:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _080A1790 @ =gLevelTable
@@ -2939,8 +2939,8 @@ _080A1790:
 _080A1794:
 	.word 0x0873C578
 
-	thumb_func_start sub_080A1798
-sub_080A1798:
+	thumb_func_start CountCollectedBonusCoinsInGroup
+CountCollectedBonusCoinsInGroup:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r4, _080A17D0 @ =gLevelTable
@@ -2976,8 +2976,8 @@ _080A17D0:
 _080A17D4:
 	.word 0x0873C578
 
-	thumb_func_start sub_080A17D8
-sub_080A17D8:
+	thumb_func_start Room_IsIcy
+Room_IsIcy:
 	ldr r1, _080A17EC @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -2991,8 +2991,8 @@ sub_080A17D8:
 _080A17EC:
 	.word gLevelTable
 
-	thumb_func_start sub_080A17F0
-sub_080A17F0:
+	thumb_func_start Room_TestFlag20000
+Room_TestFlag20000:
 	ldr r1, _080A1804 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -3006,8 +3006,8 @@ sub_080A17F0:
 _080A1804:
 	.word gLevelTable
 
-	thumb_func_start sub_080A1808
-sub_080A1808:
+	thumb_func_start Room_TestFlag10000
+Room_TestFlag10000:
 	ldr r1, _080A181C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -3021,8 +3021,8 @@ sub_080A1808:
 _080A181C:
 	.word gLevelTable
 
-	thumb_func_start sub_080A1820
-sub_080A1820:
+	thumb_func_start Room_IsLevel
+Room_IsLevel:
 	ldr r1, _080A1834 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -3036,8 +3036,8 @@ sub_080A1820:
 _080A1834:
 	.word gLevelTable
 
-	thumb_func_start sub_080A1838
-sub_080A1838:
+	thumb_func_start Room_TestFlag80
+Room_TestFlag80:
 	ldr r1, _080A184C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -3051,8 +3051,8 @@ sub_080A1838:
 _080A184C:
 	.word gLevelTable
 
-	thumb_func_start sub_080A1850
-sub_080A1850:
+	thumb_func_start Room_TestFlag100
+Room_TestFlag100:
 	ldr r1, _080A1864 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -3066,8 +3066,8 @@ sub_080A1850:
 _080A1864:
 	.word gLevelTable
 
-	thumb_func_start sub_080A1868
-sub_080A1868:
+	thumb_func_start Room_IsBleaksHouse
+Room_IsBleaksHouse:
 	ldr r1, _080A187C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -3081,8 +3081,8 @@ sub_080A1868:
 _080A187C:
 	.word gLevelTable
 
-	thumb_func_start sub_080A1880
-sub_080A1880:
+	thumb_func_start Room_TestFlag2000
+Room_TestFlag2000:
 	ldr r1, _080A1894 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -3096,8 +3096,8 @@ sub_080A1880:
 _080A1894:
 	.word gLevelTable
 
-	thumb_func_start sub_080A1898
-sub_080A1898:
+	thumb_func_start Room_TestFlag4000
+Room_TestFlag4000:
 	ldr r1, _080A18AC @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -3111,8 +3111,8 @@ sub_080A1898:
 _080A18AC:
 	.word gLevelTable
 
-	thumb_func_start sub_080A18B0
-sub_080A18B0:
+	thumb_func_start Room_TestFlag40000
+Room_TestFlag40000:
 	ldr r1, _080A18C4 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -3126,10 +3126,10 @@ sub_080A18B0:
 _080A18C4:
 	.word gLevelTable
 
-	thumb_func_start sub_080A18C8
-sub_080A18C8:
+	thumb_func_start Room_IsLevelCleared
+Room_IsLevelCleared:
 	push {lr}
-	bl sub_0809E064
+	bl Room_GetLevelStatus
 	cmp r0, #1
 	beq _080A18DE
 	cmp r0, #1
@@ -3144,8 +3144,8 @@ _080A18E0:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A18E4
-sub_080A18E4:
+	thumb_func_start FindRoomByLevelNumber
+FindRoomByLevelNumber:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, _080A1904 @ =gLevelTable
@@ -3215,9 +3215,9 @@ _080A1954:
 _080A1958:
 	.word 0x000001A3
 
-	thumb_func_start sub_080A195C
-sub_080A195C:
-	ldr r0, _080A1980 @ =0x03001334
+	thumb_func_start LevelPause_Reset
+LevelPause_Reset:
+	ldr r0, _080A1980 @ =gLevelPauseMenu
 	movs r1, #0
 	str r1, [r0]
 	ldr r0, _080A1984 @ =gGamePaused
@@ -3236,7 +3236,7 @@ sub_080A195C:
 	strb r1, [r0]
 	bx lr
 _080A1980:
-	.word 0x03001334
+	.word gLevelPauseMenu
 _080A1984:
 	.word gGamePaused
 _080A1988:
@@ -3250,8 +3250,8 @@ _080A1994:
 _080A1998:
 	.word 0x03000938
 
-	thumb_func_start sub_080A199C
-sub_080A199C:
+	thumb_func_start LevelPause_SelectType
+LevelPause_SelectType:
 	push {r4, lr}
 	ldr r4, _080A19C8 @ =0x03001330
 	movs r0, #0
@@ -3266,7 +3266,7 @@ _080A19AE:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0808DE98
+	bl Room_IsFunkyChallenge
 	cmp r0, #0
 	beq _080A19C2
 	movs r0, #2
@@ -3282,14 +3282,14 @@ _080A19CC:
 _080A19D0:
 	.word gBackground
 
-	thumb_func_start sub_080A19D4
-sub_080A19D4:
+	thumb_func_start LevelPause_Update
+LevelPause_Update:
 	push {lr}
 	ldr r0, _080A19E8 @ =0x03000928
 	ldrb r1, [r0]
 	cmp r1, #0
 	bne _080A19F0
-	ldr r0, _080A19EC @ =0x03000544
+	ldr r0, _080A19EC @ =gLevelState
 	ldr r0, [r0]
 	strb r1, [r0, #0x18]
 	b _080A1A1C
@@ -3297,9 +3297,9 @@ sub_080A19D4:
 _080A19E8:
 	.word 0x03000928
 _080A19EC:
-	.word 0x03000544
+	.word gLevelState
 _080A19F0:
-	ldr r0, _080A1A10 @ =0x03000544
+	ldr r0, _080A1A10 @ =gLevelState
 	ldr r2, [r0]
 	ldr r0, [r2, #0x1c]
 	cmp r0, #4
@@ -3316,7 +3316,7 @@ _080A19F0:
 	b _080A1A1A
 	.incbin "baserom_e3.gba", 0xA1A0E, 0x2
 _080A1A10:
-	.word 0x03000544
+	.word gLevelState
 _080A1A14:
 	.word gKeysNew
 _080A1A18:
@@ -3324,7 +3324,7 @@ _080A1A18:
 _080A1A1A:
 	strb r0, [r2, #0x18]
 _080A1A1C:
-	ldr r0, _080A1A44 @ =0x03000544
+	ldr r0, _080A1A44 @ =gLevelState
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x18]
 	cmp r0, #0
@@ -3333,7 +3333,7 @@ _080A1A1C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A1A94
-	bl sub_080A199C
+	bl LevelPause_SelectType
 	ldr r0, _080A1A4C @ =0x03001330
 	ldr r0, [r0]
 	cmp r0, #1
@@ -3344,19 +3344,19 @@ _080A1A1C:
 	beq _080A1A5C
 	b _080A1A94
 _080A1A44:
-	.word 0x03000544
+	.word gLevelState
 _080A1A48:
 	.word 0x03001338
 _080A1A4C:
 	.word 0x03001330
 _080A1A50:
-	bl sub_080A1B18
+	bl LevelPause_Open
 	b _080A1A94
 _080A1A56:
 	bl sub_080A1CD4
 	b _080A1A94
 _080A1A5C:
-	bl sub_080A1CF8
+	bl CobraPause_Open
 	b _080A1A94
 _080A1A62:
 	ldr r0, _080A1A7C @ =0x03001338
@@ -3377,16 +3377,16 @@ _080A1A7C:
 _080A1A80:
 	.word 0x03001330
 _080A1A84:
-	bl sub_080A1C8C
+	bl LevelPause_Close
 	b _080A1A94
 _080A1A8A:
 	bl sub_080A1CEC
 	b _080A1A94
 _080A1A90:
-	bl sub_080A1DE4
+	bl CobraPause_Close
 _080A1A94:
 	ldr r2, _080A1AB8 @ =0x03001338
-	ldr r0, _080A1ABC @ =0x03000544
+	ldr r0, _080A1ABC @ =gLevelState
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x18]
 	strb r0, [r2]
@@ -3406,17 +3406,17 @@ _080A1A94:
 _080A1AB8:
 	.word 0x03001338
 _080A1ABC:
-	.word 0x03000544
+	.word gLevelState
 _080A1AC0:
 	.word 0x03001330
 _080A1AC4:
-	bl sub_080A1BBC
+	bl LevelPause_Run
 	b _080A1AD4
 _080A1ACA:
 	bl sub_080A1CE0
 	b _080A1AD4
 _080A1AD0:
-	bl sub_080A1D54
+	bl CobraPause_Run
 _080A1AD4:
 	ldr r1, _080A1B04 @ =0x03000928
 	movs r0, #1
@@ -3424,7 +3424,7 @@ _080A1AD4:
 	ldr r1, _080A1B08 @ =gGamePaused
 	movs r0, #0
 	strb r0, [r1]
-	ldr r0, _080A1B0C @ =0x03000544
+	ldr r0, _080A1B0C @ =gLevelState
 	ldr r0, [r0]
 	ldrb r0, [r0, #0x18]
 	cmp r0, #0
@@ -3449,16 +3449,16 @@ _080A1B04:
 _080A1B08:
 	.word gGamePaused
 _080A1B0C:
-	.word 0x03000544
+	.word gLevelState
 _080A1B10:
 	.word 0x03000390
 _080A1B14:
 	.word 0x03000938
 
-	thumb_func_start sub_080A1B18
-sub_080A1B18:
+	thumb_func_start LevelPause_Open
+LevelPause_Open:
 	push {r4, r5, r6, lr}
-	ldr r6, _080A1BA0 @ =0x03001334
+	ldr r6, _080A1BA0 @ =gLevelPauseMenu
 	movs r0, #0x14
 	movs r1, #8
 	bl AllocA
@@ -3478,7 +3478,7 @@ _080A1B38:
 	movs r1, #0x7f
 	bl PlaySfx
 	str r0, [r4]
-	bl sub_08009850
+	bl LoopSfx_PauseAll
 	ldr r1, [r6]
 	movs r0, #0
 	str r0, [r1]
@@ -3486,7 +3486,7 @@ _080A1B38:
 	ldr r0, _080A1BA8 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_0809E064
+	bl Room_GetLevelStatus
 	adds r1, r0, #0
 	ldr r0, _080A1BAC @ =0x0300093C
 	ldrb r0, [r0]
@@ -3524,7 +3524,7 @@ _080A1B92:
 	pop {r0}
 	bx r0
 _080A1BA0:
-	.word 0x03001334
+	.word gLevelPauseMenu
 _080A1BA4:
 	.word 0x0300133C
 _080A1BA8:
@@ -3538,10 +3538,10 @@ _080A1BB4:
 _080A1BB8:
 	.word 0x03000774
 
-	thumb_func_start sub_080A1BBC
-sub_080A1BBC:
+	thumb_func_start LevelPause_Run
+LevelPause_Run:
 	push {r4, lr}
-	ldr r4, _080A1C04 @ =0x03001334
+	ldr r4, _080A1C04 @ =gLevelPauseMenu
 	ldr r0, [r4]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -3563,7 +3563,7 @@ _080A1BE2:
 	ldr r2, [r3, #4]
 	cmp r2, #0
 	beq _080A1C7A
-	ldr r0, _080A1C08 @ =0x03000370
+	ldr r0, _080A1C08 @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -3576,9 +3576,9 @@ _080A1BE2:
 	bl Sprite_SetPosition
 	b _080A1C24
 _080A1C04:
-	.word 0x03001334
+	.word gLevelPauseMenu
 _080A1C08:
-	.word 0x03000370
+	.word gVBlankCount
 _080A1C0C:
 	movs r1, #0xc
 	ldrsh r0, [r3, r1]
@@ -3602,11 +3602,11 @@ _080A1C24:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A6188
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _080A1C50
 	movs r0, #4
-	bl sub_080A6030
+	bl BonusRoom_Quit
 	b _080A1C68
 _080A1C48:
 	.word gKeysNew
@@ -3616,15 +3616,15 @@ _080A1C50:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0808DE98
+	bl Room_IsFunkyChallenge
 	cmp r0, #0
 	beq _080A1C64
 	bl sub_0808D6F8
 	b _080A1C68
 _080A1C64:
-	bl sub_080A1658
+	bl Level_QuitToMap
 _080A1C68:
-	ldr r0, _080A1C80 @ =0x03000544
+	ldr r0, _080A1C80 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #0
 	strb r0, [r1, #0x18]
@@ -3638,30 +3638,30 @@ _080A1C7A:
 	pop {r0}
 	bx r0
 _080A1C80:
-	.word 0x03000544
+	.word gLevelState
 _080A1C84:
 	.word gKeysNew
 _080A1C88:
 	.word 0x0000FFFB
 
-	thumb_func_start sub_080A1C8C
-sub_080A1C8C:
+	thumb_func_start LevelPause_Close
+LevelPause_Close:
 	push {r4, lr}
-	ldr r4, _080A1CCC @ =0x03001334
+	ldr r4, _080A1CCC @ =gLevelPauseMenu
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_0800B4C8
+	bl Sprite_DestroySafe
 	ldr r0, [r4]
 	ldr r0, [r0, #4]
-	bl sub_0800B4C8
-	bl sub_08009880
+	bl Sprite_DestroySafe
+	bl LoopSfx_ResumeAll
 	ldr r0, [r4]
 	bl Free
 	movs r0, #0
 	str r0, [r4]
 	ldr r4, _080A1CD0 @ =0x0300133C
 	ldr r0, [r4]
-	bl sub_080A92B6
+	bl Sfx_Release
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x78
@@ -3673,14 +3673,14 @@ sub_080A1C8C:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA1CCA, 0x2
 _080A1CCC:
-	.word 0x03001334
+	.word gLevelPauseMenu
 _080A1CD0:
 	.word 0x0300133C
 
 	thumb_func_start sub_080A1CD4
 sub_080A1CD4:
 	push {lr}
-	bl sub_080A1B18
+	bl LevelPause_Open
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA1CDE, 0x2
@@ -3688,7 +3688,7 @@ sub_080A1CD4:
 	thumb_func_start sub_080A1CE0
 sub_080A1CE0:
 	push {lr}
-	bl sub_080A1BBC
+	bl LevelPause_Run
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA1CEA, 0x2
@@ -3696,15 +3696,15 @@ sub_080A1CE0:
 	thumb_func_start sub_080A1CEC
 sub_080A1CEC:
 	push {lr}
-	bl sub_080A1C8C
+	bl LevelPause_Close
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA1CF6, 0x2
 
-	thumb_func_start sub_080A1CF8
-sub_080A1CF8:
+	thumb_func_start CobraPause_Open
+CobraPause_Open:
 	push {r4, r5, r6, lr}
-	ldr r6, _080A1D48 @ =0x03001334
+	ldr r6, _080A1D48 @ =gLevelPauseMenu
 	movs r0, #0x14
 	movs r1, #8
 	bl AllocA
@@ -3724,7 +3724,7 @@ _080A1D18:
 	movs r1, #0x7f
 	bl PlaySfx
 	str r0, [r4]
-	bl sub_08009850
+	bl LoopSfx_PauseAll
 	ldr r1, [r6]
 	movs r0, #0
 	str r0, [r1]
@@ -3740,16 +3740,16 @@ _080A1D18:
 	pop {r0}
 	bx r0
 _080A1D48:
-	.word 0x03001334
+	.word gLevelPauseMenu
 _080A1D4C:
 	.word 0x0300133C
 _080A1D50:
 	.word 0x030010BC
 
-	thumb_func_start sub_080A1D54
-sub_080A1D54:
+	thumb_func_start CobraPause_Run
+CobraPause_Run:
 	push {r4, lr}
-	ldr r4, _080A1D9C @ =0x03001334
+	ldr r4, _080A1D9C @ =gLevelPauseMenu
 	ldr r0, [r4]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -3771,7 +3771,7 @@ _080A1D7A:
 	ldr r2, [r3, #4]
 	cmp r2, #0
 	beq _080A1DD4
-	ldr r0, _080A1DA0 @ =0x03000370
+	ldr r0, _080A1DA0 @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -3784,9 +3784,9 @@ _080A1D7A:
 	bl Sprite_SetPosition
 	b _080A1DBC
 _080A1D9C:
-	.word 0x03001334
+	.word gLevelPauseMenu
 _080A1DA0:
-	.word 0x03000370
+	.word gVBlankCount
 _080A1DA4:
 	movs r1, #0xc
 	ldrsh r0, [r3, r1]
@@ -3807,7 +3807,7 @@ _080A1DBC:
 	cmp r0, #0
 	beq _080A1DD4
 	bl sub_0808D6F8
-	ldr r0, _080A1DE0 @ =0x03000544
+	ldr r0, _080A1DE0 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #0
 	strb r0, [r1, #0x18]
@@ -3819,26 +3819,26 @@ _080A1DD4:
 _080A1DDC:
 	.word gKeysNew
 _080A1DE0:
-	.word 0x03000544
+	.word gLevelState
 
-	thumb_func_start sub_080A1DE4
-sub_080A1DE4:
+	thumb_func_start CobraPause_Close
+CobraPause_Close:
 	push {r4, lr}
-	ldr r4, _080A1E24 @ =0x03001334
+	ldr r4, _080A1E24 @ =gLevelPauseMenu
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_0800B4C8
+	bl Sprite_DestroySafe
 	ldr r0, [r4]
 	ldr r0, [r0, #4]
-	bl sub_0800B4C8
-	bl sub_08009880
+	bl Sprite_DestroySafe
+	bl LoopSfx_ResumeAll
 	ldr r0, [r4]
 	bl Free
 	movs r0, #0
 	str r0, [r4]
 	ldr r4, _080A1E28 @ =0x0300133C
 	ldr r0, [r4]
-	bl sub_080A92B6
+	bl Sfx_Release
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x78
@@ -3850,7 +3850,7 @@ sub_080A1DE4:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA1E22, 0x2
 _080A1E24:
-	.word 0x03001334
+	.word gLevelPauseMenu
 _080A1E28:
 	.word 0x0300133C
 
@@ -3860,13 +3860,13 @@ sub_080A1E2C:
 	ldr r5, _080A1E6C @ =0x03000938
 	movs r4, #0
 	strb r4, [r5]
-	bl sub_080A1444
+	bl GameMode_IsLeaving
 	cmp r0, #0
 	beq _080A1E40
 	movs r0, #1
 	strb r0, [r5]
 _080A1E40:
-	ldr r1, _080A1E70 @ =0x0300092C
+	ldr r1, _080A1E70 @ =gKongSwapFlag
 	ldrb r0, [r1]
 	ldr r2, _080A1E74 @ =gActorFreeze
 	cmp r0, #0
@@ -3894,7 +3894,7 @@ _080A1E66:
 _080A1E6C:
 	.word 0x03000938
 _080A1E70:
-	.word 0x0300092C
+	.word gKongSwapFlag
 _080A1E74:
 	.word gActorFreeze
 _080A1E78:
@@ -3914,15 +3914,15 @@ sub_080A1E80:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	adds r0, r4, #0
 	pop {r4}
 	pop {r1}
 	bx r1
 	.incbin "baserom_e3.gba", 0xA1EA4, 0x3C
 
-	thumb_func_start sub_080A1EE0
-sub_080A1EE0:
+	thumb_func_start Boss_SetDefeated
+Boss_SetDefeated:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, _080A1EF4 @ =gGameState
@@ -3942,15 +3942,15 @@ _080A1EFC:
 	str r0, [r1]
 	cmp r2, #0
 	beq _080A1F10
-	ldr r0, _080A1F0C @ =0x03000544
+	ldr r0, _080A1F0C @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #1
 	b _080A1F16
 	.incbin "baserom_e3.gba", 0xA1F0A, 0x2
 _080A1F0C:
-	.word 0x03000544
+	.word gLevelState
 _080A1F10:
-	ldr r0, _080A1F1C @ =0x03000544
+	ldr r0, _080A1F1C @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #2
 _080A1F16:
@@ -3958,11 +3958,26 @@ _080A1F16:
 	pop {r0}
 	bx r0
 _080A1F1C:
-	.word 0x03000544
-	.incbin "baserom_e3.gba", 0xA1F20, 0x18
+	.word gLevelState
 
-	thumb_func_start sub_080A1F38
-sub_080A1F38:
+	thumb_func_start Room_IsLevelCleared2
+Room_IsLevelCleared2:
+	push {lr}
+	bl Room_GetLevelStatus
+	cmp r0, #3
+	bhi _080A1F32
+	cmp r0, #2
+	blo _080A1F32
+	movs r0, #1
+	b _080A1F34
+_080A1F32:
+	movs r0, #0
+_080A1F34:
+	pop {r1}
+	bx r1
+
+	thumb_func_start Boss_InitRoom
+Boss_InitRoom:
 	push {lr}
 	ldr r1, _080A1F6C @ =0x03001340
 	movs r0, #0
@@ -4001,7 +4016,7 @@ _080A1F74:
 	movs r0, #0xe1
 	bl AnimBank_Load
 _080A1F8E:
-	ldr r0, _080A1FA4 @ =0x03000544
+	ldr r0, _080A1FA4 @ =gLevelState
 	ldr r1, [r0]
 	movs r2, #0
 	str r2, [r1, #0x68]
@@ -4013,14 +4028,14 @@ _080A1F8E:
 	pop {r0}
 	bx r0
 _080A1FA4:
-	.word 0x03000544
+	.word gLevelState
 
-	thumb_func_start sub_080A1FA8
-sub_080A1FA8:
+	thumb_func_start Boss_UpdateVictory
+Boss_UpdateVictory:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r3, #0
-	ldr r5, _080A1FD4 @ =0x03000544
+	ldr r5, _080A1FD4 @ =gLevelState
 	ldr r1, [r5]
 	ldr r0, [r1, #0x6c]
 	ldr r2, [r1, #0x68]
@@ -4041,7 +4056,7 @@ _080A1FBE:
 	beq _080A2074
 	b _080A2086
 _080A1FD4:
-	.word 0x03000544
+	.word gLevelState
 _080A1FD8:
 	cmp r3, #0
 	beq _080A2086
@@ -4056,7 +4071,7 @@ _080A1FE8:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A171C
+	bl Room_GetBonusCoinId
 	adds r4, r0, #0
 	bl sub_08035730
 	cmp r0, #0
@@ -4125,12 +4140,12 @@ _080A206C:
 _080A2074:
 	cmp r3, #0
 	beq _080A207C
-	bl sub_080A20BC
+	bl BossVictory_Alloc
 _080A207C:
 	ldr r1, _080A2090 @ =0x03000928
 	movs r0, #0
 	strb r0, [r1]
-	bl sub_080A20DC
+	bl BossVictory_Update
 _080A2086:
 	add sp, #4
 	pop {r4, r5}
@@ -4141,8 +4156,8 @@ _080A2090:
 	.word 0x03000928
 	.incbin "baserom_e3.gba", 0xA2094, 0x28
 
-	thumb_func_start sub_080A20BC
-sub_080A20BC:
+	thumb_func_start BossVictory_Alloc
+BossVictory_Alloc:
 	push {r4, lr}
 	ldr r4, _080A20D8 @ =0x03001340
 	movs r0, #0x18
@@ -4159,8 +4174,8 @@ sub_080A20BC:
 _080A20D8:
 	.word 0x03001340
 
-	thumb_func_start sub_080A20DC
-sub_080A20DC:
+	thumb_func_start BossVictory_Update
+BossVictory_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -4182,12 +4197,12 @@ _080A20FC:
 	ldr r0, [r4]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_080A1868
+	bl Room_IsBleaksHouse
 	cmp r0, #0
 	bne _080A2114
 	movs r0, #0
 	movs r1, #0
-	bl sub_08062AA8
+	bl Player_SetScriptedInput
 _080A2114:
 	movs r0, #4
 	bl Camera_SetStyle
@@ -4204,7 +4219,7 @@ _080A212A:
 	ldr r0, [r4]
 	movs r6, #6
 	ldrsh r0, [r0, r6]
-	bl sub_080A1868
+	bl Room_IsBleaksHouse
 	cmp r0, #0
 	beq _080A2148
 	bl sub_08072DE8
@@ -4321,7 +4336,7 @@ _080A21F8:
 	ldr r2, _080A2238 @ =gPlayerActor
 	ldr r2, [r2]
 	ldr r2, [r2, #4]
-	bl sub_08003758
+	bl Terrain_GetGroundY
 	asrs r5, r0, #8
 _080A2212:
 	ldr r0, _080A223C @ =gBackground
@@ -4599,7 +4614,7 @@ _080A2434:
 	b _080A2456
 _080A2438:
 	movs r0, #3
-	bl sub_0808BB78
+	bl WorldMap_IsAreaBossDone
 	movs r4, #0xb9
 	cmp r0, #0
 	beq _080A2456
@@ -4607,13 +4622,13 @@ _080A2438:
 	b _080A2456
 _080A2448:
 	movs r0, #2
-	bl sub_0808BB78
+	bl WorldMap_IsAreaBossDone
 	movs r4, #0xbb
 	cmp r0, #0
 	beq _080A2456
 	movs r4, #0xbc
 _080A2456:
-	bl sub_0800D39C
+	bl TextLayer_Init
 	adds r0, r4, #0
 	add r1, sp, #4
 	bl Text_GetWithKongName
@@ -4650,7 +4665,7 @@ _080A2490:
 	beq _080A24CE
 	movs r0, #0
 	movs r1, #0x10
-	bl sub_08062AA8
+	bl Player_SetScriptedInput
 	b _080A24CE
 _080A24AC:
 	.word gCamera
@@ -4668,7 +4683,7 @@ _080A24B8:
 	bne _080A24CE
 	movs r0, #0
 	movs r1, #0x20
-	bl sub_08062AA8
+	bl Player_SetScriptedInput
 _080A24CE:
 	ldr r0, _080A2570 @ =0x03001340
 	ldr r0, [r0]
@@ -4676,7 +4691,7 @@ _080A24CE:
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080A255E
-	bl sub_080A1670
+	bl Level_ExitToMap
 	ldr r0, _080A2574 @ =gBackground
 	ldr r0, [r0]
 	movs r2, #6
@@ -4684,11 +4699,11 @@ _080A24CE:
 	cmp r0, #0x26
 	bne _080A2500
 	movs r0, #4
-	bl sub_0808BB78
+	bl WorldMap_IsAreaBossDone
 	cmp r0, #0
 	beq _080A2500
 	movs r0, #6
-	bl sub_0808BB78
+	bl WorldMap_IsAreaBossDone
 	cmp r0, #0
 	bne _080A2540
 _080A2500:
@@ -4699,11 +4714,11 @@ _080A2500:
 	cmp r0, #0x1f
 	bne _080A2520
 	movs r0, #5
-	bl sub_0808BB78
+	bl WorldMap_IsAreaBossDone
 	cmp r0, #0
 	beq _080A2520
 	movs r0, #6
-	bl sub_0808BB78
+	bl WorldMap_IsAreaBossDone
 	cmp r0, #0
 	bne _080A2540
 _080A2520:
@@ -4714,17 +4729,17 @@ _080A2520:
 	cmp r0, #0x2c
 	bne _080A2556
 	movs r0, #5
-	bl sub_0808BB78
+	bl WorldMap_IsAreaBossDone
 	cmp r0, #0
 	beq _080A2556
 	movs r0, #4
-	bl sub_0808BB78
+	bl WorldMap_IsAreaBossDone
 	cmp r0, #0
 	beq _080A2556
 _080A2540:
 	movs r0, #5
-	bl sub_0808BC3C
-	ldr r0, _080A2578 @ =0x03000544
+	bl WorldMapEvent_Set
+	ldr r0, _080A2578 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #5
 	str r0, [r1, #0x14]
@@ -4753,7 +4768,7 @@ _080A2570:
 _080A2574:
 	.word gBackground
 _080A2578:
-	.word 0x03000544
+	.word gLevelState
 _080A257C:
 	.word gGameState
 
@@ -4787,15 +4802,15 @@ sub_080A25A0:
 
 	thumb_func_start sub_080A25A4
 sub_080A25A4:
-	ldr r0, _080A25AC @ =0x03000544
+	ldr r0, _080A25AC @ =gLevelState
 	ldr r0, [r0]
 	ldr r0, [r0, #0x60]
 	bx lr
 _080A25AC:
-	.word 0x03000544
+	.word gLevelState
 
-	thumb_func_start sub_080A25B0
-sub_080A25B0:
+	thumb_func_start Room_IsBoss
+Room_IsBoss:
 	ldr r1, _080A25C4 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -4832,7 +4847,7 @@ _080A25EC:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A171C
+	bl Room_GetBonusCoinId
 	bl sub_08035730
 _080A25FC:
 	pop {r4}
@@ -4842,18 +4857,18 @@ _080A25FC:
 _080A2604:
 	.word gBackground
 
-	thumb_func_start sub_080A2608
-sub_080A2608:
-	ldr r0, _080A2610 @ =0x03000544
+	thumb_func_start WaterLevel_Get
+WaterLevel_Get:
+	ldr r0, _080A2610 @ =gLevelState
 	ldr r0, [r0]
 	ldr r0, [r0, #0x3c]
 	bx lr
 _080A2610:
-	.word 0x03000544
+	.word gLevelState
 
-	thumb_func_start sub_080A2614
-sub_080A2614:
-	ldr r1, _080A2624 @ =0x03000544
+	thumb_func_start WaterLevel_Set
+WaterLevel_Set:
+	ldr r1, _080A2624 @ =gLevelState
 	ldr r1, [r1]
 	lsls r0, r0, #8
 	str r0, [r1, #0x3c]
@@ -4862,12 +4877,12 @@ sub_080A2614:
 	str r0, [r1, #0x44]
 	bx lr
 _080A2624:
-	.word 0x03000544
+	.word gLevelState
 
-	thumb_func_start sub_080A2628
-sub_080A2628:
+	thumb_func_start WaterLevel_Update
+WaterLevel_Update:
 	push {r4, r5, lr}
-	ldr r0, _080A264C @ =0x03000544
+	ldr r0, _080A264C @ =gLevelState
 	ldr r2, [r0]
 	ldr r3, [r2, #0x44]
 	adds r5, r0, #0
@@ -4885,7 +4900,7 @@ sub_080A2628:
 	bge _080A265E
 	b _080A2658
 _080A264C:
-	.word 0x03000544
+	.word gLevelState
 _080A2650:
 	adds r0, r0, r3
 	str r0, [r2, #0x3c]
@@ -4935,15 +4950,15 @@ _080A26A8:
 	.word gCamera
 _080A26AC:
 	ldr r0, [r2, #0x4c]
-	bl sub_080A92B6
+	bl Sfx_Release
 _080A26B2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA26B8, 0x28
 
-	thumb_func_start sub_080A26E0
-sub_080A26E0:
+	thumb_func_start Room_HasWater
+Room_HasWater:
 	ldr r1, _080A26FC @ =gLevelTable
 	ldr r0, _080A2700 @ =gBackground
 	ldr r0, [r0]
@@ -4964,15 +4979,15 @@ _080A2700:
 	.word gBackground
 	.incbin "baserom_e3.gba", 0xA2704, 0x7C
 
-	thumb_func_start sub_080A2780
-sub_080A2780:
+	thumb_func_start WaterLevel_SpawnSplash
+WaterLevel_SpawnSplash:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x47
-	bl sub_080013E8
+	bl Effect_Spawn
 	ldr r1, [r4]
 	str r1, [r0, #0x2c]
-	ldr r1, _080A27D0 @ =0x03000544
+	ldr r1, _080A27D0 @ =gLevelState
 	ldr r1, [r1]
 	ldr r1, [r1, #0x3c]
 	str r1, [r0, #0x30]
@@ -5004,17 +5019,17 @@ sub_080A2780:
 	pop {r0}
 	bx r0
 _080A27D0:
-	.word 0x03000544
+	.word gLevelState
 
 	thumb_func_start sub_080A27D4
 sub_080A27D4:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x47
-	bl sub_080013E8
+	bl Effect_Spawn
 	ldr r1, [r4]
 	str r1, [r0, #0x2c]
-	ldr r1, _080A2824 @ =0x03000544
+	ldr r1, _080A2824 @ =gLevelState
 	ldr r1, [r1]
 	ldr r1, [r1, #0x3c]
 	str r1, [r0, #0x30]
@@ -5046,31 +5061,31 @@ sub_080A27D4:
 	pop {r0}
 	bx r0
 _080A2824:
-	.word 0x03000544
+	.word gLevelState
 
-	thumb_func_start sub_080A2828
-sub_080A2828:
-	ldr r1, _080A2834 @ =0x03000544
+	thumb_func_start WaterLevel_SetTarget
+WaterLevel_SetTarget:
+	ldr r1, _080A2834 @ =gLevelState
 	ldr r1, [r1]
 	lsls r0, r0, #8
 	str r0, [r1, #0x40]
 	bx lr
 	.incbin "baserom_e3.gba", 0xA2832, 0x2
 _080A2834:
-	.word 0x03000544
+	.word gLevelState
 
-	thumb_func_start sub_080A2838
-sub_080A2838:
-	ldr r1, _080A2840 @ =0x03000544
+	thumb_func_start WaterLevel_SetSpeed
+WaterLevel_SetSpeed:
+	ldr r1, _080A2840 @ =gLevelState
 	ldr r1, [r1]
 	str r0, [r1, #0x44]
 	bx lr
 _080A2840:
-	.word 0x03000544
+	.word gLevelState
 	.incbin "baserom_e3.gba", 0xA2844, 0x20
 
-	thumb_func_start sub_080A2864
-sub_080A2864:
+	thumb_func_start Room_HasPlanes
+Room_HasPlanes:
 	ldr r1, _080A2880 @ =gLevelTable
 	ldr r0, _080A2884 @ =gBackground
 	ldr r0, [r0]
@@ -5090,13 +5105,13 @@ _080A2880:
 _080A2884:
 	.word gBackground
 
-	thumb_func_start sub_080A2888
-sub_080A2888:
+	thumb_func_start Room_IsPlaneSwappedAtX
+Room_IsPlaneSwappedAtX:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
 	movs r0, #3
-	bl sub_080060D0
+	bl MapData_GetFirst
 	b _080A28A6
 _080A2896:
 	movs r2, #2
@@ -5106,7 +5121,7 @@ _080A2896:
 	adds r4, #1
 _080A28A0:
 	adds r0, r1, #0
-	bl sub_080060E4
+	bl MapData_GetNext
 _080A28A6:
 	adds r1, r0, #0
 	cmp r1, #0
@@ -5118,8 +5133,8 @@ _080A28A6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A28B8
-sub_080A28B8:
+	thumb_func_start Actor_SetPlaneBack
+Actor_SetPlaneBack:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, [r3, #0x1c]
@@ -5144,8 +5159,8 @@ _080A28DA:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA28DE, 0x2
 
-	thumb_func_start sub_080A28E0
-sub_080A28E0:
+	thumb_func_start Actor_SetPlaneFront
+Actor_SetPlaneFront:
 	push {lr}
 	adds r2, r1, #0
 	movs r1, #1
@@ -5158,8 +5173,8 @@ _080A28F0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A28F4
-sub_080A28F4:
+	thumb_func_start Actor_SetPlaneFromTerrain
+Actor_SetPlaneFromTerrain:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -5167,7 +5182,7 @@ sub_080A28F4:
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_080038C4
+	bl Terrain_GetGroundFlags
 	movs r1, #0x80
 	lsls r1, r1, #6
 	ands r1, r0
@@ -5175,7 +5190,7 @@ sub_080A28F4:
 	beq _080A2920
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A28B8
+	bl Actor_SetPlaneBack
 	b _080A2928
 	.incbin "baserom_e3.gba", 0xA291A, 0x2
 _080A291C:
@@ -5183,24 +5198,24 @@ _080A291C:
 _080A2920:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A28E0
+	bl Actor_SetPlaneFront
 _080A2928:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA292E, 0x2
 
-	thumb_func_start sub_080A2930
-sub_080A2930:
+	thumb_func_start Actor_UpdatePlane
+Actor_UpdatePlane:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_080A2864
+	bl Room_HasPlanes
 	cmp r0, #0
 	beq _080A2A00
 	ldr r0, [r4]
 	asrs r0, r0, #8
-	bl sub_080A2888
+	bl Room_IsPlaneSwappedAtX
 	adds r6, r0, #0
 	ldr r2, [r4, #0x10]
 	ldr r0, _080A2964 @ =0xFFFFBFFF
@@ -5225,7 +5240,7 @@ _080A296C:
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_080038C4
+	bl Terrain_GetGroundFlags
 	adds r1, r0, #0
 _080A297A:
 	movs r2, #1
@@ -5257,7 +5272,7 @@ _080A2988:
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	ldrb r3, [r5, #8]
-	bl sub_08003798
+	bl Terrain_GetGroundDistanceEx
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -5314,7 +5329,7 @@ sub_080A2A0C:
 	mov r5, r8
 	push {r5, r6, r7}
 	mov sl, r0
-	bl sub_080A2864
+	bl Room_HasPlanes
 	cmp r0, #0
 	beq _080A2A90
 	mov r1, sl
@@ -5328,7 +5343,7 @@ sub_080A2A0C:
 	ldr r0, [r1]
 	asrs r0, r0, #8
 	mov r8, r0
-	bl sub_080A2888
+	bl Room_IsPlaneSwappedAtX
 	cmp r0, #0
 	bne _080A2A90
 	ldr r6, _080A2A84 @ =0x7FFFFFFF
@@ -5336,7 +5351,7 @@ sub_080A2A0C:
 	movs r5, #0
 	movs r7, #0
 	movs r0, #3
-	bl sub_080060D0
+	bl MapData_GetFirst
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _080A2A7A
@@ -5355,7 +5370,7 @@ _080A2A52:
 	ands r5, r7
 _080A2A6C:
 	adds r0, r4, #0
-	bl sub_080060E4
+	bl MapData_GetNext
 	adds r4, r0, #0
 	adds r7, #1
 	cmp r4, #0
@@ -5384,8 +5399,8 @@ _080A2A90:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA2A9E, 0x2
 
-	thumb_func_start sub_080A2AA0
-sub_080A2AA0:
+	thumb_func_start IsDojoRoom
+IsDojoRoom:
 	push {lr}
 	cmp r0, #0xc6
 	bgt _080A2AAE
@@ -5399,8 +5414,8 @@ _080A2AB0:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A2AB4
-sub_080A2AB4:
+	thumb_func_start Dojo_GetRoom
+Dojo_GetRoom:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #1
@@ -5451,8 +5466,8 @@ _080A2B0E:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA2B12, 0x2
 
-	thumb_func_start sub_080A2B14
-sub_080A2B14:
+	thumb_func_start Dojo_GetCourse
+Dojo_GetCourse:
 	push {lr}
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -5503,22 +5518,22 @@ _080A2B6E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A2B74
-sub_080A2B74:
+	thumb_func_start Dojo_GetCurrentCourse
+Dojo_GetCurrentCourse:
 	push {lr}
 	ldr r0, _080A2B88 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_080A2B90
-	bl sub_080A2B14
+	bl Dojo_GetRoomForMapLocation
+	bl Dojo_GetCourse
 	pop {r1}
 	bx r1
 _080A2B88:
 	.word gGameState
 	.incbin "baserom_e3.gba", 0xA2B8C, 0x4
 
-	thumb_func_start sub_080A2B90
-sub_080A2B90:
+	thumb_func_start Dojo_GetRoomForMapLocation
+Dojo_GetRoomForMapLocation:
 	push {lr}
 	cmp r0, #7
 	bhi _080A2BE0
@@ -5613,7 +5628,7 @@ _080A2C2C:
 sub_080A2C30:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_080A2B14
+	bl Dojo_GetCourse
 	ldr r1, _080A2C54 @ =gGameState
 	movs r2, #0xac
 	lsls r2, r2, #1
@@ -5632,12 +5647,12 @@ _080A2C4C:
 _080A2C54:
 	.word gGameState
 
-	thumb_func_start sub_080A2C58
-sub_080A2C58:
+	thumb_func_start Dojo_SetRecord
+Dojo_SetRecord:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
-	bl sub_080A2B14
+	bl Dojo_GetCourse
 	ldr r2, _080A2C88 @ =gGameState
 	movs r3, #0xac
 	lsls r3, r3, #1
@@ -5659,11 +5674,11 @@ sub_080A2C58:
 _080A2C88:
 	.word gGameState
 
-	thumb_func_start sub_080A2C8C
-sub_080A2C8C:
+	thumb_func_start Dojo_IsNewFileBest
+Dojo_IsNewFileBest:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_080A2B14
+	bl Dojo_GetCourse
 	ldr r1, _080A2CB0 @ =gGameState
 	movs r2, #0xb0
 	lsls r2, r2, #1
@@ -5682,11 +5697,11 @@ _080A2CA8:
 _080A2CB0:
 	.word gGameState
 
-	thumb_func_start sub_080A2CB4
-sub_080A2CB4:
+	thumb_func_start Dojo_SetFileBest
+Dojo_SetFileBest:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_080A2B14
+	bl Dojo_GetCourse
 	ldr r1, _080A2CD0 @ =gGameState
 	movs r2, #0xb0
 	lsls r2, r2, #1
@@ -5703,7 +5718,7 @@ _080A2CD0:
 	thumb_func_start sub_080A2CD4
 sub_080A2CD4:
 	push {lr}
-	bl sub_080A2B14
+	bl Dojo_GetCourse
 	ldr r1, _080A2CEC @ =gGameState
 	movs r2, #0xac
 	lsls r2, r2, #1
@@ -5716,10 +5731,10 @@ sub_080A2CD4:
 _080A2CEC:
 	.word gGameState
 
-	thumb_func_start sub_080A2CF0
-sub_080A2CF0:
+	thumb_func_start Dojo_GetFileBest
+Dojo_GetFileBest:
 	push {lr}
-	bl sub_080A2B14
+	bl Dojo_GetCourse
 	ldr r1, _080A2D08 @ =gGameState
 	movs r2, #0xb0
 	lsls r2, r2, #1
@@ -5732,8 +5747,8 @@ sub_080A2CF0:
 _080A2D08:
 	.word gGameState
 
-	thumb_func_start sub_080A2D0C
-sub_080A2D0C:
+	thumb_func_start IsSwankyRoom
+IsSwankyRoom:
 	push {lr}
 	cmp r0, #0xe2
 	bgt _080A2D1A
@@ -5747,8 +5762,8 @@ _080A2D1C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A2D20
-sub_080A2D20:
+	thumb_func_start Swanky_GetRoom
+Swanky_GetRoom:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #1
@@ -5799,8 +5814,8 @@ _080A2D7A:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA2D7E, 0x2
 
-	thumb_func_start sub_080A2D80
-sub_080A2D80:
+	thumb_func_start Swanky_GetWorld
+Swanky_GetWorld:
 	push {lr}
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -5852,8 +5867,8 @@ _080A2DDA:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA2DE0, 0x4
 
-	thumb_func_start sub_080A2DE4
-sub_080A2DE4:
+	thumb_func_start Swanky_GetRoomForMapLocation
+Swanky_GetRoomForMapLocation:
 	push {lr}
 	cmp r0, #7
 	bhi _080A2E34
@@ -5900,8 +5915,8 @@ _080A2E36:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA2E3A, 0x2
 
-	thumb_func_start sub_080A2E3C
-sub_080A2E3C:
+	thumb_func_start SwankyRecords_Clear
+SwankyRecords_Clear:
 	push {lr}
 	ldr r0, _080A2E58 @ =gGameState
 	movs r2, #0
@@ -5922,8 +5937,8 @@ _080A2E58:
 _080A2E5C:
 	.word 0x0000019B
 
-	thumb_func_start sub_080A2E60
-sub_080A2E60:
+	thumb_func_start SwankyFileBests_Clear
+SwankyFileBests_Clear:
 	push {lr}
 	ldr r0, _080A2E7C @ =gGameState
 	movs r2, #0
@@ -5948,7 +5963,7 @@ _080A2E80:
 sub_080A2E84:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_080A2D80
+	bl Swanky_GetWorld
 	ldr r1, _080A2EA8 @ =gGameState
 	movs r2, #0xca
 	lsls r2, r2, #1
@@ -5967,12 +5982,12 @@ _080A2EA0:
 _080A2EA8:
 	.word gGameState
 
-	thumb_func_start sub_080A2EAC
-sub_080A2EAC:
+	thumb_func_start Swanky_SetRecord
+Swanky_SetRecord:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
-	bl sub_080A2D80
+	bl Swanky_GetWorld
 	ldr r2, _080A2EDC @ =gGameState
 	movs r3, #0xca
 	lsls r3, r3, #1
@@ -5994,11 +6009,11 @@ sub_080A2EAC:
 _080A2EDC:
 	.word gGameState
 
-	thumb_func_start sub_080A2EE0
-sub_080A2EE0:
+	thumb_func_start Swanky_IsNewRecord
+Swanky_IsNewRecord:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_080A2D80
+	bl Swanky_GetWorld
 	ldr r1, _080A2F04 @ =gGameState
 	movs r2, #0xce
 	lsls r2, r2, #1
@@ -6017,11 +6032,11 @@ _080A2EFC:
 _080A2F04:
 	.word gGameState
 
-	thumb_func_start sub_080A2F08
-sub_080A2F08:
+	thumb_func_start Swanky_SetFileBest
+Swanky_SetFileBest:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_080A2D80
+	bl Swanky_GetWorld
 	ldr r1, _080A2F24 @ =gGameState
 	movs r2, #0xce
 	lsls r2, r2, #1
@@ -6038,7 +6053,7 @@ _080A2F24:
 	thumb_func_start sub_080A2F28
 sub_080A2F28:
 	push {lr}
-	bl sub_080A2D80
+	bl Swanky_GetWorld
 	ldr r1, _080A2F40 @ =gGameState
 	movs r2, #0xca
 	lsls r2, r2, #1
@@ -6051,10 +6066,10 @@ sub_080A2F28:
 _080A2F40:
 	.word gGameState
 
-	thumb_func_start sub_080A2F44
-sub_080A2F44:
+	thumb_func_start Swanky_GetRecord
+Swanky_GetRecord:
 	push {lr}
-	bl sub_080A2D80
+	bl Swanky_GetWorld
 	ldr r1, _080A2F5C @ =gGameState
 	movs r2, #0xce
 	lsls r2, r2, #1
@@ -6092,16 +6107,16 @@ _080A2F86:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A2F8C
-sub_080A2F8C:
+	thumb_func_start Hud_Init
+Hud_Init:
 	push {r4, r5, r6, lr}
-	ldr r4, _080A30E4 @ =0x03001094
+	ldr r4, _080A30E4 @ =gFlyingBananas
 	movs r0, #0x96
 	lsls r0, r0, #2
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	ldr r4, _080A30E8 @ =0x03000318
+	ldr r4, _080A30E8 @ =gExtraLifeQueue
 	movs r0, #0x30
 	movs r1, #8
 	bl AllocA
@@ -6111,12 +6126,12 @@ sub_080A2F8C:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_080A36C8
+	bl HudFly_Clear
 	ldr r0, [r4]
 	adds r0, #0x18
 	bl sub_080A3768
 	movs r0, #0
-	bl sub_080A3DA0
+	bl HudBonusCoin_Init
 	movs r0, #1
 	bl sub_080A3E20
 	ldr r4, _080A30F0 @ =0x03001348
@@ -6127,7 +6142,7 @@ sub_080A2F8C:
 	adds r0, #0x18
 	bl sub_080A3768
 	movs r0, #0
-	bl sub_080A4004
+	bl HudDkCoin_Init
 	movs r0, #0
 	bl sub_080A3E20
 	adds r6, r4, #0
@@ -6136,7 +6151,7 @@ sub_080A2F8C:
 _080A2FF0:
 	ldr r0, [r6]
 	adds r0, r0, r5
-	bl sub_080A36C8
+	bl HudFly_Clear
 	adds r5, #0x18
 	subs r4, #1
 	cmp r4, #0
@@ -6146,7 +6161,7 @@ _080A2FF0:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_080A36C8
+	bl HudFly_Clear
 	ldr r0, [r4]
 	adds r0, #0x18
 	bl sub_080A3768
@@ -6160,14 +6175,14 @@ _080A2FF0:
 	adds r0, #0x48
 	bl sub_080A3768
 	movs r0, #0
-	bl sub_080A4234
+	bl HudBearCoin_Init
 	adds r6, r4, #0
 	movs r5, #0
 	movs r4, #2
 _080A303C:
 	ldr r0, [r6]
 	adds r0, r0, r5
-	bl sub_080A36C8
+	bl HudFly_Clear
 	adds r5, #0x18
 	subs r4, #1
 	cmp r4, #0
@@ -6189,19 +6204,19 @@ _080A303C:
 	adds r0, #0x18
 	bl sub_080A3768
 	movs r0, #0
-	bl sub_080A4650
+	bl HudCog_Init
 	adds r6, r4, #0
 	movs r5, #0
 	movs r4, #0
 _080A3082:
 	ldr r0, [r6]
 	adds r0, r0, r5
-	bl sub_080A36C8
+	bl HudFly_Clear
 	adds r5, #0x18
 	subs r4, #1
 	cmp r4, #0
 	bge _080A3082
-	ldr r4, _080A3104 @ =0x0300135C
+	ldr r4, _080A3104 @ =gFlyingIcons
 	movs r0, #0xb4
 	movs r1, #8
 	bl AllocA
@@ -6225,22 +6240,22 @@ _080A3082:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A6188
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _080A3172
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A6134
+	bl Room_GetBonusType
 	cmp r0, #2
 	beq _080A3118
 	cmp r0, #4
 	beq _080A313C
 	b _080A3172
 _080A30E4:
-	.word 0x03001094
+	.word gFlyingBananas
 _080A30E8:
-	.word 0x03000318
+	.word gExtraLifeQueue
 _080A30EC:
 	.word 0x03001364
 _080A30F0:
@@ -6254,7 +6269,7 @@ _080A30FC:
 _080A3100:
 	.word 0x03001344
 _080A3104:
-	.word 0x0300135C
+	.word gFlyingIcons
 _080A3108:
 	.word 0x03000774
 _080A310C:
@@ -6274,7 +6289,7 @@ _080A3118:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A615C
+	bl Room_GetBonusTarget
 	ldr r1, [r6]
 	str r0, [r1, #0x68]
 	b _080A3172
@@ -6289,14 +6304,14 @@ _080A313C:
 	adds r0, #0x30
 	bl sub_080A3768
 	movs r0, #0
-	bl sub_080A4858
+	bl HudBonusStar_Init
 	adds r6, r5, #0
 	movs r5, #0
 	movs r4, #1
 _080A315E:
 	ldr r0, [r6]
 	adds r0, r0, r5
-	bl sub_080A36C8
+	bl HudFly_Clear
 	adds r5, #0x18
 	subs r4, #1
 	cmp r4, #0
@@ -6307,8 +6322,8 @@ _080A3172:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A3178
-sub_080A3178:
+	thumb_func_start Hud_Update
+Hud_Update:
 	push {r4, r5, lr}
 	ldr r0, _080A31C4 @ =gGamePaused
 	ldrb r0, [r0]
@@ -6361,27 +6376,27 @@ _080A31D4:
 	bl sub_080A32E4
 	bl sub_080A345C
 	bl sub_080A4C10
-	bl sub_080A3E88
-	bl sub_080A40FC
-	bl sub_080A4300
-	bl sub_080A51C0
+	bl HudBonusCoin_Update
+	bl HudDkCoin_Update
+	bl HudBearCoin_Update
+	bl FlyingIcon_Update
 	bl sub_080A4528
 	bl sub_080A3B90
-	bl sub_080A4748
+	bl HudCog_Update
 	bl sub_080A5428
-	bl sub_080A4904
+	bl HudBonusStar_Update
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA320E, 0x2
 
-	thumb_func_start sub_080A3210
-sub_080A3210:
+	thumb_func_start Hud_CountActive
+Hud_CountActive:
 	push {r4, r5, r6, lr}
 	movs r3, #0
 	ldr r4, _080A32A8 @ =0x03001364
 	ldr r5, _080A32AC @ =0x03001350
-	ldr r0, _080A32B0 @ =0x03001094
+	ldr r0, _080A32B0 @ =gFlyingBananas
 	ldr r2, [r0]
 	movs r1, #0x18
 _080A321E:
@@ -6395,7 +6410,7 @@ _080A3228:
 	subs r1, #1
 	cmp r1, #0
 	bge _080A321E
-	ldr r0, _080A32B4 @ =0x03000318
+	ldr r0, _080A32B4 @ =gExtraLifeQueue
 	ldr r2, [r0]
 	movs r1, #5
 _080A3236:
@@ -6447,7 +6462,7 @@ _080A3280:
 	subs r1, #1
 	cmp r1, #0
 	bge _080A3278
-	ldr r0, _080A32C0 @ =0x0300135C
+	ldr r0, _080A32C0 @ =gFlyingIcons
 	ldr r2, [r0]
 	movs r1, #4
 _080A328E:
@@ -6470,22 +6485,22 @@ _080A32A8:
 _080A32AC:
 	.word 0x03001350
 _080A32B0:
-	.word 0x03001094
+	.word gFlyingBananas
 _080A32B4:
-	.word 0x03000318
+	.word gExtraLifeQueue
 _080A32B8:
 	.word 0x03001348
 _080A32BC:
 	.word 0x03001354
 _080A32C0:
-	.word 0x0300135C
+	.word gFlyingIcons
 
 	thumb_func_start sub_080A32C4
 sub_080A32C4:
 	push {r4, lr}
 	ldr r4, _080A32E0 @ =gGameState
 	ldr r0, [r4, #0x58]
-	bl sub_0800B4C8
+	bl Sprite_DestroySafe
 	adds r1, r4, #0
 	adds r1, #0x52
 	movs r0, #0
@@ -6505,7 +6520,7 @@ sub_080A32E4:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A1868
+	bl Room_IsBleaksHouse
 	cmp r0, #0
 	beq _080A3308
 	ldr r0, _080A3304 @ =gGameState
@@ -6645,7 +6660,7 @@ _080A33F2:
 	cmp r0, #0
 	beq _080A340C
 	ldr r0, [r4, #0x58]
-	bl sub_0800B4C8
+	bl Sprite_DestroySafe
 _080A3404:
 	adds r1, r4, #0
 	adds r1, #0x6c
@@ -6701,7 +6716,7 @@ sub_080A345C:
 	mov r6, r8
 	push {r6, r7}
 	sub sp, #8
-	ldr r0, _080A3490 @ =0x03000318
+	ldr r0, _080A3490 @ =gExtraLifeQueue
 	ldr r4, [r0]
 	movs r5, #5
 _080A346C:
@@ -6724,14 +6739,14 @@ _080A346C:
 	beq _080A34A6
 	b _080A34B6
 _080A3490:
-	.word 0x03000318
+	.word gExtraLifeQueue
 _080A3494:
 	movs r0, #0x24
 	movs r1, #0x7f
 	movs r2, #0x80
 	lsls r2, r2, #9
 	bl PlaySfx
-	bl sub_080A5004
+	bl Lives_Add1
 	b _080A34B6
 _080A34A6:
 	movs r0, #8
@@ -6739,7 +6754,7 @@ _080A34A6:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	bl PlaySfx
-	bl sub_080A5020
+	bl Lives_Sub1
 _080A34B6:
 	adds r4, #8
 	subs r5, #1
@@ -6748,7 +6763,7 @@ _080A34B6:
 	movs r4, #0
 	movs r6, #0
 	movs r5, #0
-	ldr r0, _080A35A8 @ =0x03000318
+	ldr r0, _080A35A8 @ =gExtraLifeQueue
 	ldr r1, [r0]
 	movs r3, #0
 	ldrsh r1, [r1, r3]
@@ -6868,7 +6883,7 @@ _080A3592:
 	b _080A35E8
 	.incbin "baserom_e3.gba", 0xA35A6, 0x2
 _080A35A8:
-	.word 0x03000318
+	.word gExtraLifeQueue
 _080A35AC:
 	.word 0x03000774
 _080A35B0:
@@ -6914,7 +6929,7 @@ _080A35E8:
 	bl Sprite_SetPosition
 	ldr r0, [r7, #0x24]
 	movs r1, #0x40
-	bl sub_0800C440
+	bl Sprite_AdvanceFramePingPong
 	movs r7, #0
 	ldr r4, _080A36C0 @ =0x03000774
 	ldr r0, [r4]
@@ -6931,7 +6946,7 @@ _080A35E8:
 	str r7, [sp]
 	str r7, [sp, #4]
 	movs r3, #0xa
-	bl sub_080019F4
+	bl SPrintf_PutInt
 	strb r7, [r0]
 	mov r0, r8
 	movs r2, #0x18
@@ -6973,7 +6988,7 @@ _080A364E:
 	subs r2, #0x30
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	adds r6, #9
 	adds r5, #1
 	mov r3, r8
@@ -7014,15 +7029,15 @@ _080A36C0:
 _080A36C4:
 	.word gGameState
 
-	thumb_func_start sub_080A36C8
-sub_080A36C8:
+	thumb_func_start HudFly_Clear
+HudFly_Clear:
 	movs r1, #0
 	str r1, [r0]
 	str r1, [r0, #0x14]
 	bx lr
 
-	thumb_func_start sub_080A36D0
-sub_080A36D0:
+	thumb_func_start HudFly_Start
+HudFly_Start:
 	push {r4, r5, lr}
 	ldr r5, [sp, #0xc]
 	movs r4, #1
@@ -7061,8 +7076,8 @@ sub_080A36F0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A3714
-sub_080A3714:
+	thumb_func_start HudFly_Step
+HudFly_Step:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r4, #0
@@ -7346,20 +7361,20 @@ _080A3918:
 	adds r4, #4
 	movs r1, #0xb0
 	lsls r1, r1, #4
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 	b _080A3948
 _080A3930:
 	cmp r1, #0x3a
 	bne _080A393E
 	movs r1, #0xa0
 	lsls r1, r1, #4
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 	b _080A3948
 _080A393E:
 	ldrb r1, [r5]
 	subs r1, #0x30
 	lsls r1, r1, #8
-	bl sub_0800C1DC
+	bl Sprite_SetFrame
 _080A3948:
 	ldr r0, [r6]
 	adds r1, r4, #0
@@ -7592,7 +7607,7 @@ sub_080A3AA4:
 	adds r0, r2, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080A36D0
+	bl HudFly_Start
 	mov r1, r8
 	ldr r0, [r1]
 	adds r0, #0x80
@@ -7701,7 +7716,7 @@ _080A3BA8:
 _080A3BAC:
 	adds r0, r1, #0
 	movs r1, #8
-	bl sub_080A3714
+	bl HudFly_Step
 	cmp r0, #0
 	beq _080A3BE6
 	ldr r0, [r4]
@@ -7725,7 +7740,7 @@ _080A3BC4:
 _080A3BDE:
 	ldr r0, [r4]
 	movs r1, #8
-	bl sub_080A3714
+	bl HudFly_Step
 _080A3BE6:
 	ldr r4, _080A3C2C @ =0x03001350
 	ldr r0, [r4]
@@ -7957,8 +7972,8 @@ sub_080A3D80:
 _080A3D9C:
 	.word 0x03001364
 
-	thumb_func_start sub_080A3DA0
-sub_080A3DA0:
+	thumb_func_start HudBonusCoin_Init
+HudBonusCoin_Init:
 	push {lr}
 	cmp r0, #7
 	bhi _080A3E16
@@ -8034,8 +8049,8 @@ sub_080A3E20:
 _080A3E2C:
 	.word 0x03001364
 
-	thumb_func_start sub_080A3E30
-sub_080A3E30:
+	thumb_func_start HudBonusCoin_Collect
+HudBonusCoin_Collect:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -8043,7 +8058,7 @@ sub_080A3E30:
 	mov r8, r0
 	adds r4, r1, #0
 	adds r5, r2, #0
-	bl sub_080A6090
+	bl BonusRoom_StopTimer
 	ldr r6, _080A3E80 @ =0x03001364
 	ldr r0, [r6]
 	movs r1, #1
@@ -8063,7 +8078,7 @@ sub_080A3E30:
 	str r1, [sp]
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080A36D0
+	bl HudFly_Start
 	ldr r0, [r6]
 	adds r0, #0x80
 	mov r1, r8
@@ -8079,8 +8094,8 @@ _080A3E80:
 _080A3E84:
 	.word gCamera
 
-	thumb_func_start sub_080A3E88
-sub_080A3E88:
+	thumb_func_start HudBonusCoin_Update
+HudBonusCoin_Update:
 	push {r4, r5, lr}
 	ldr r4, _080A3EDC @ =0x03001364
 	ldr r1, [r4]
@@ -8089,7 +8104,7 @@ sub_080A3E88:
 	beq _080A3EB4
 	adds r0, r1, #0
 	movs r1, #8
-	bl sub_080A3714
+	bl HudFly_Step
 	cmp r0, #0
 	beq _080A3EB4
 	ldr r1, [r4]
@@ -8128,7 +8143,7 @@ _080A3EE0:
 	ldr r0, [r5]
 	adds r0, #0x74
 	adds r1, r4, #0
-	bl sub_0800EB40
+	bl IntToStr
 	cmp r4, #9
 	ble _080A3F02
 	ldr r0, [r5]
@@ -8147,7 +8162,7 @@ _080A3F02:
 	adds r0, #0x76
 _080A3F0E:
 	movs r1, #0x62
-	bl sub_0800EB40
+	bl IntToStr
 	b _080A3F3C
 _080A3F16:
 	bl sub_0803576C
@@ -8157,14 +8172,14 @@ _080A3F16:
 	ldr r0, [r5]
 	adds r0, #0x74
 	adds r1, r4, #0
-	bl sub_0800EB40
+	bl IntToStr
 	b _080A3F3C
 _080A3F2E:
 	bl sub_0803576C
 	adds r1, r0, #0
 	ldr r0, [r5]
 	adds r0, #0x74
-	bl sub_0800EB40
+	bl IntToStr
 _080A3F3C:
 	ldr r4, _080A3F74 @ =0x03001364
 	ldr r1, [r4]
@@ -8204,7 +8219,7 @@ sub_080A3F78:
 	cmp r0, #0
 	beq _080A3F8A
 	movs r1, #0x40
-	bl sub_0800C338
+	bl Sprite_AdvanceFrameLooped
 	b _080A3FA8
 _080A3F8A:
 	movs r0, #0x73
@@ -8214,7 +8229,7 @@ _080A3F8A:
 	beq _080A3FA8
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	movs r1, #3
 	movs r2, #0
@@ -8257,7 +8272,7 @@ sub_080A3FC0:
 	adds r0, r1, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	ldr r0, [r0, #0x50]
 	movs r1, #3
@@ -8271,8 +8286,8 @@ _080A3FF8:
 _080A4000:
 	.word 0x03001348
 
-	thumb_func_start sub_080A4004
-sub_080A4004:
+	thumb_func_start HudDkCoin_Init
+HudDkCoin_Init:
 	push {lr}
 	cmp r0, #7
 	bhi _080A406E
@@ -8330,8 +8345,8 @@ _080A406E:
 _080A4074:
 	.word 0x03001348
 
-	thumb_func_start sub_080A4078
-sub_080A4078:
+	thumb_func_start HudDkCoin_Collect
+HudDkCoin_Collect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8372,7 +8387,7 @@ _080A40A8:
 	adds r0, #4
 	str r0, [sp]
 	adds r0, r4, #0
-	bl sub_080A36D0
+	bl HudFly_Start
 	ldr r0, [r6]
 	lsls r1, r5, #2
 	adds r0, #0x80
@@ -8400,8 +8415,8 @@ _080A40EC:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA40FA, 0x2
 
-	thumb_func_start sub_080A40FC
-sub_080A40FC:
+	thumb_func_start HudDkCoin_Update
+HudDkCoin_Update:
 	push {r4, r5, r6, lr}
 	ldr r0, _080A417C @ =0x03001348
 	ldr r4, [r0]
@@ -8413,7 +8428,7 @@ _080A4106:
 	beq _080A4130
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_080A3714
+	bl HudFly_Step
 	cmp r0, #0
 	beq _080A4130
 	ldr r0, [r6]
@@ -8444,7 +8459,7 @@ _080A4130:
 	ldr r0, [r5]
 	adds r0, #0x74
 	adds r1, r4, #0
-	bl sub_0800EB40
+	bl IntToStr
 	ldr r1, [r5]
 	adds r0, r1, #0
 	adds r0, #0x84
@@ -8459,7 +8474,7 @@ _080A4130:
 	ldr r0, [r5]
 	adds r0, #0x77
 	movs r1, #0x2e
-	bl sub_0800EB40
+	bl IntToStr
 	b _080A4190
 _080A417C:
 	.word 0x03001348
@@ -8470,7 +8485,7 @@ _080A4180:
 	ldr r0, [r5]
 	adds r0, #0x76
 	movs r1, #0x2e
-	bl sub_0800EB40
+	bl IntToStr
 _080A4190:
 	ldr r4, _080A41C4 @ =0x03001348
 	ldr r0, [r4]
@@ -8478,7 +8493,7 @@ _080A4190:
 	cmp r0, #0
 	beq _080A41A0
 	movs r1, #0x40
-	bl sub_0800C338
+	bl Sprite_AdvanceFrameLooped
 _080A41A0:
 	ldr r0, [r4]
 	adds r0, #0x18
@@ -8495,7 +8510,7 @@ _080A41AE:
 	cmp r0, #0
 	beq _080A41C8
 	movs r1, #0x40
-	bl sub_0800C440
+	bl Sprite_AdvanceFramePingPong
 	b _080A41E6
 	.incbin "baserom_e3.gba", 0xA41C2, 0x2
 _080A41C4:
@@ -8508,7 +8523,7 @@ _080A41C8:
 	beq _080A41E6
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4, #0x14]
 	movs r1, #3
 	movs r2, #0
@@ -8547,8 +8562,8 @@ _080A421C:
 	.word 0x03001354
 	.incbin "baserom_e3.gba", 0xA4220, 0x14
 
-	thumb_func_start sub_080A4234
-sub_080A4234:
+	thumb_func_start HudBearCoin_Init
+HudBearCoin_Init:
 	push {lr}
 	cmp r0, #7
 	bhi _080A429E
@@ -8638,7 +8653,7 @@ _080A42C4:
 	adds r0, #2
 	str r0, [sp]
 	adds r0, r4, #0
-	bl sub_080A36D0
+	bl HudFly_Start
 	b _080A42F8
 _080A42E8:
 	.word 0x03001354
@@ -8655,8 +8670,8 @@ _080A42F8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A4300
-sub_080A4300:
+	thumb_func_start HudBearCoin_Update
+HudBearCoin_Update:
 	push {r4, r5, lr}
 	ldr r0, _080A4394 @ =0x03001354
 	ldr r4, [r0]
@@ -8667,7 +8682,7 @@ _080A4308:
 	beq _080A432A
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_080A3714
+	bl HudFly_Step
 	cmp r0, #0
 	beq _080A432A
 	ldr r0, _080A4394 @ =0x03001354
@@ -8675,7 +8690,7 @@ _080A4308:
 	adds r0, #0x48
 	adds r1, r4, #0
 	bl sub_080A3864
-	bl sub_080A4FE0
+	bl BearCoins_Add1
 _080A432A:
 	adds r4, #0x18
 	subs r5, #1
@@ -8703,7 +8718,7 @@ _080A4346:
 	ldr r1, _080A4398 @ =gGameState
 	adds r1, #0xa4
 	ldrb r1, [r1]
-	bl sub_0800EB40
+	bl IntToStr
 	ldr r0, [r4]
 	adds r0, #0x48
 	bl sub_080A3884
@@ -8741,7 +8756,7 @@ sub_080A439C:
 	cmp r0, #0
 	beq _080A43AE
 	movs r1, #0x40
-	bl sub_0800C338
+	bl Sprite_AdvanceFrameLooped
 	b _080A43CC
 _080A43AE:
 	movs r0, #0x74
@@ -8751,7 +8766,7 @@ _080A43AE:
 	beq _080A43CC
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	movs r1, #3
 	movs r2, #0
@@ -8904,7 +8919,7 @@ _080A44D4:
 	adds r0, #4
 	str r0, [sp]
 	adds r0, r4, #0
-	bl sub_080A36D0
+	bl HudFly_Start
 	ldr r0, [r6]
 	lsls r1, r5, #2
 	adds r0, #0x80
@@ -8945,7 +8960,7 @@ _080A4532:
 	beq _080A4562
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_080A3714
+	bl HudFly_Step
 	cmp r0, #0
 	beq _080A4562
 	ldr r0, [r6]
@@ -8986,7 +9001,7 @@ _080A457C:
 	bl sub_0801C46C
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl sub_0800EB40
+	bl IntToStr
 	ldr r0, [r5]
 	adds r0, #0x18
 	bl sub_080A3884
@@ -9021,7 +9036,7 @@ sub_080A45CC:
 	cmp r0, #0
 	beq _080A45DE
 	movs r1, #0x30
-	bl sub_0800C338
+	bl Sprite_AdvanceFrameLooped
 	b _080A45FC
 _080A45DE:
 	ldr r0, _080A4604 @ =0x0000018F
@@ -9031,7 +9046,7 @@ _080A45DE:
 	beq _080A45FC
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	movs r1, #3
 	movs r2, #0
@@ -9088,8 +9103,8 @@ sub_080A4630:
 _080A464C:
 	.word 0x03001344
 
-	thumb_func_start sub_080A4650
-sub_080A4650:
+	thumb_func_start HudCog_Init
+HudCog_Init:
 	push {lr}
 	cmp r0, #7
 	bhi _080A46BA
@@ -9147,8 +9162,8 @@ _080A46BA:
 _080A46C0:
 	.word 0x03001344
 
-	thumb_func_start sub_080A46C4
-sub_080A46C4:
+	thumb_func_start HudCog_Collect
+HudCog_Collect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -9189,7 +9204,7 @@ _080A46F4:
 	adds r0, #4
 	str r0, [sp]
 	adds r0, r4, #0
-	bl sub_080A36D0
+	bl HudFly_Start
 	ldr r0, [r6]
 	lsls r1, r5, #2
 	adds r0, #0x80
@@ -9217,8 +9232,8 @@ _080A4738:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA4746, 0x2
 
-	thumb_func_start sub_080A4748
-sub_080A4748:
+	thumb_func_start HudCog_Update
+HudCog_Update:
 	push {r4, r5, r6, lr}
 	ldr r0, _080A47EC @ =0x03001344
 	ldr r4, [r0]
@@ -9230,7 +9245,7 @@ _080A4752:
 	beq _080A477C
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_080A3714
+	bl HudFly_Step
 	cmp r0, #0
 	beq _080A477C
 	ldr r0, [r6]
@@ -9271,7 +9286,7 @@ _080A4796:
 	subs r4, r4, r0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0800EB40
+	bl IntToStr
 	ldr r0, [r6]
 	adds r0, #0x18
 	bl sub_080A3884
@@ -9307,7 +9322,7 @@ sub_080A47F0:
 	cmp r0, #0
 	beq _080A4802
 	movs r1, #0x40
-	bl sub_0800C338
+	bl Sprite_AdvanceFrameLooped
 	b _080A4820
 _080A4802:
 	movs r0, #0x14
@@ -9317,7 +9332,7 @@ _080A4802:
 	beq _080A4820
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	movs r1, #3
 	movs r2, #0
@@ -9352,8 +9367,8 @@ sub_080A4828:
 _080A4854:
 	.word 0x03001358
 
-	thumb_func_start sub_080A4858
-sub_080A4858:
+	thumb_func_start HudBonusStar_Init
+HudBonusStar_Init:
 	push {lr}
 	cmp r0, #4
 	bhi _080A4874
@@ -9374,8 +9389,8 @@ _080A4874:
 _080A4878:
 	.word 0x03001358
 
-	thumb_func_start sub_080A487C
-sub_080A487C:
+	thumb_func_start HudBonusStar_Collect
+HudBonusStar_Collect:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -9411,7 +9426,7 @@ _080A489E:
 	subs r0, #2
 	str r0, [sp]
 	adds r0, r4, #0
-	bl sub_080A36D0
+	bl HudFly_Start
 	b _080A48D4
 _080A48C4:
 	.word 0x03001358
@@ -9454,8 +9469,8 @@ _080A48FE:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA4902, 0x2
 
-	thumb_func_start sub_080A4904
-sub_080A4904:
+	thumb_func_start HudBonusStar_Update
+HudBonusStar_Update:
 	push {r4, r5, lr}
 	ldr r0, _080A4994 @ =0x03001358
 	ldr r0, [r0]
@@ -9469,7 +9484,7 @@ _080A4912:
 	beq _080A493A
 	adds r0, r4, #0
 	movs r1, #8
-	bl sub_080A3714
+	bl HudFly_Step
 	cmp r0, #0
 	beq _080A493A
 	ldr r0, _080A4998 @ =gGameState
@@ -9502,13 +9517,13 @@ _080A493A:
 	adds r1, #0x70
 	movs r2, #0
 	ldrsh r1, [r1, r2]
-	bl sub_0800EB40
+	bl IntToStr
 	ldr r0, [r4]
 	ldr r0, [r0, #0x68]
 	cmp r0, #0
 	beq _080A4972
 	movs r1, #0x30
-	bl sub_0800C338
+	bl Sprite_AdvanceFrameLooped
 _080A4972:
 	ldr r0, [r4]
 	adds r0, #0x30
@@ -9525,7 +9540,7 @@ _080A4980:
 	cmp r0, #0
 	beq _080A499C
 	movs r1, #0x30
-	bl sub_0800C338
+	bl Sprite_AdvanceFrameLooped
 	b _080A49B8
 _080A4994:
 	.word 0x03001358
@@ -9571,7 +9586,7 @@ sub_080A49DC:
 	cmp r0, #0
 	beq _080A49EE
 	movs r1, #0x20
-	bl sub_0800C338
+	bl Sprite_AdvanceFrameLooped
 	b _080A4A04
 _080A49EE:
 	movs r0, #0x1a
@@ -9603,7 +9618,7 @@ sub_080A4A0C:
 	ldrsh r7, [r0, r1]
 	movs r6, #0
 	movs r5, #0
-	ldr r1, _080A4A34 @ =0x03001094
+	ldr r1, _080A4A34 @ =gFlyingBananas
 	ldr r0, [r1]
 	movs r2, #0
 	ldrsh r0, [r0, r2]
@@ -9612,7 +9627,7 @@ sub_080A4A0C:
 _080A4A30:
 	.word gGameState
 _080A4A34:
-	.word 0x03001094
+	.word gFlyingBananas
 _080A4A38:
 	adds r5, #1
 	cmp r5, #0x18
@@ -9629,7 +9644,7 @@ _080A4A4C:
 	beq _080A4A38
 	movs r6, #1
 _080A4A52:
-	bl sub_080A6EBC
+	bl Banana_GetAnim
 	cmp r0, #0x75
 	bne _080A4A64
 	movs r6, #1
@@ -9664,7 +9679,7 @@ _080A4A88:
 _080A4A8E:
 	cmp r0, #0
 	bne _080A4AC2
-	bl sub_080A6EBC
+	bl Banana_GetAnim
 	bl Sprite_CreateDefault
 	mov r2, r8
 	str r0, [r2, #0x38]
@@ -9750,7 +9765,7 @@ _080A4B34:
 	movs r2, #0
 	mov sb, r2
 	movs r4, #0
-	bl sub_080A6EBC
+	bl Banana_GetAnim
 	cmp r0, #0x75
 	bne _080A4B4C
 	subs r4, #6
@@ -9766,7 +9781,7 @@ _080A4B4C:
 	mov r1, r8
 	ldr r0, [r1, #0x38]
 	movs r1, #0x40
-	bl sub_0800C338
+	bl Sprite_AdvanceFrameLooped
 	ldr r4, _080A4C08 @ =0x03000774
 	ldr r0, [r4]
 	ldr r0, [r0, #4]
@@ -9782,7 +9797,7 @@ _080A4B4C:
 	str r3, [sp, #4]
 	adds r2, r7, #0
 	movs r3, #0xa
-	bl sub_080019F4
+	bl SPrintf_PutInt
 	mov r1, sb
 	strb r1, [r0]
 	movs r5, #0
@@ -9814,7 +9829,7 @@ _080A4B9E:
 	subs r2, #0x30
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	adds r6, #9
 	adds r5, #1
 	ldr r0, [r7]
@@ -9949,19 +9964,19 @@ _080A4C8A:
 	ldr r0, [r5, #0x34]
 	movs r1, #0
 	adds r2, r4, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5, #0x38]
 	movs r1, #1
 	adds r2, r4, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5, #0x3c]
 	movs r1, #2
 	adds r2, r4, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5, #0x40]
 	movs r1, #3
 	adds r2, r4, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 _080A4CFE:
 	ldr r3, _080A4D44 @ =0x030004D0
 	movs r2, #0x80
@@ -10315,16 +10330,16 @@ _080A4F6E:
 _080A4F7C:
 	.word 0x030004D0
 
-	thumb_func_start sub_080A4F80
-sub_080A4F80:
+	thumb_func_start ExtraLife_Queue
+ExtraLife_Queue:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, _080A4F8C @ =0x03000318
+	ldr r0, _080A4F8C @ =gExtraLifeQueue
 	ldr r2, [r0]
 	movs r3, #0
 	b _080A4F98
 _080A4F8C:
-	.word 0x03000318
+	.word gExtraLifeQueue
 _080A4F90:
 	adds r2, #8
 	adds r3, #1
@@ -10343,10 +10358,10 @@ _080A4FA4:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA4FAA, 0x2
 
-	thumb_func_start sub_080A4FAC
-sub_080A4FAC:
+	thumb_func_start ExtraLife_FlushQueue
+ExtraLife_FlushQueue:
 	push {r4, r5, lr}
-	ldr r0, _080A4FDC @ =0x03000318
+	ldr r0, _080A4FDC @ =gExtraLifeQueue
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080A4FD4
@@ -10360,7 +10375,7 @@ _080A4FBA:
 	ldr r0, [r4, #4]
 	cmp r0, #1
 	bne _080A4FCC
-	bl sub_080A5004
+	bl Lives_Add1
 _080A4FCC:
 	adds r4, #8
 	subs r5, #1
@@ -10372,10 +10387,10 @@ _080A4FD4:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA4FDA, 0x2
 _080A4FDC:
-	.word 0x03000318
+	.word gExtraLifeQueue
 
-	thumb_func_start sub_080A4FE0
-sub_080A4FE0:
+	thumb_func_start BearCoins_Add1
+BearCoins_Add1:
 	push {lr}
 	ldr r0, _080A5000 @ =gGameState
 	adds r1, r0, #0
@@ -10396,8 +10411,8 @@ _080A4FFA:
 _080A5000:
 	.word gGameState
 
-	thumb_func_start sub_080A5004
-sub_080A5004:
+	thumb_func_start Lives_Add1
+Lives_Add1:
 	push {lr}
 	ldr r1, _080A501C @ =gGameState
 	ldrh r2, [r1, #0x18]
@@ -10414,8 +10429,8 @@ _080A5016:
 _080A501C:
 	.word gGameState
 
-	thumb_func_start sub_080A5020
-sub_080A5020:
+	thumb_func_start Lives_Sub1
+Lives_Sub1:
 	ldr r1, _080A502C @ =gGameState
 	ldrh r0, [r1, #0x18]
 	subs r0, #1
@@ -10425,8 +10440,8 @@ sub_080A5020:
 _080A502C:
 	.word gGameState
 
-	thumb_func_start sub_080A5030
-sub_080A5030:
+	thumb_func_start FlyingIcon_Start
+FlyingIcon_Start:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10435,7 +10450,7 @@ sub_080A5030:
 	mov sb, r1
 	mov ip, r3
 	movs r3, #0
-	ldr r0, _080A5090 @ =0x0300135C
+	ldr r0, _080A5090 @ =gFlyingIcons
 	mov r8, r0
 	ldr r6, _080A5094 @ =gCamera
 	movs r1, #0
@@ -10477,7 +10492,7 @@ _080A5048:
 	b _080A50A0
 	.incbin "baserom_e3.gba", 0xA508E, 0x2
 _080A5090:
-	.word 0x0300135C
+	.word gFlyingIcons
 _080A5094:
 	.word gCamera
 _080A5098:
@@ -10574,7 +10589,7 @@ _080A5148:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #0
-	bl sub_080A7634
+	bl FlyingBanana_Add
 	b _080A5190
 _080A5160:
 	adds r0, r5, #0
@@ -10609,10 +10624,10 @@ _080A5190:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA5196, 0x2
 
-	thumb_func_start sub_080A5198
-sub_080A5198:
+	thumb_func_start FlyingIcon_AllDone
+FlyingIcon_AllDone:
 	push {lr}
-	ldr r0, _080A51AC @ =0x0300135C
+	ldr r0, _080A51AC @ =gFlyingIcons
 	ldr r1, [r0]
 	movs r2, #0
 _080A51A0:
@@ -10623,7 +10638,7 @@ _080A51A0:
 	b _080A51BA
 	.incbin "baserom_e3.gba", 0xA51AA, 0x2
 _080A51AC:
-	.word 0x0300135C
+	.word gFlyingIcons
 _080A51B0:
 	adds r1, #0x24
 	adds r2, #1
@@ -10635,13 +10650,13 @@ _080A51BA:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA51BE, 0x2
 
-	thumb_func_start sub_080A51C0
-sub_080A51C0:
+	thumb_func_start FlyingIcon_Update
+FlyingIcon_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
 	push {r6, r7}
-	ldr r0, _080A5268 @ =0x0300135C
+	ldr r0, _080A5268 @ =gFlyingIcons
 	ldr r6, [r0]
 	movs r0, #4
 	mov r8, r0
@@ -10705,7 +10720,7 @@ _080A5232:
 	mov r3, r8
 	cmp r3, #0
 	bge _080A51D2
-	ldr r0, _080A5268 @ =0x0300135C
+	ldr r0, _080A5268 @ =gFlyingIcons
 	ldr r6, [r0]
 	movs r7, #0
 	mov r8, r7
@@ -10727,7 +10742,7 @@ _080A5252:
 	ldr r0, [r0]
 	mov pc, r0
 _080A5268:
-	.word 0x0300135C
+	.word gFlyingIcons
 _080A526C:
 	.word 0x000007FF
 _080A5270:
@@ -10822,7 +10837,7 @@ _080A5332:
 	beq _080A5364
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 _080A5346:
 	ldr r0, [r6, #0x18]
 	cmp r0, #0
@@ -10855,8 +10870,8 @@ _080A5372:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA537E, 0x2
 
-	thumb_func_start sub_080A5380
-sub_080A5380:
+	thumb_func_start FlyingIconSeq_Init
+FlyingIconSeq_Init:
 	str r1, [r0]
 	str r2, [r0, #8]
 	movs r1, #0
@@ -10864,8 +10879,8 @@ sub_080A5380:
 	str r1, [r0, #0xc]
 	bx lr
 
-	thumb_func_start sub_080A538C
-sub_080A538C:
+	thumb_func_start FlyingIconSeq_Step
+FlyingIconSeq_Step:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -10891,7 +10906,7 @@ sub_080A538C:
 	adds r0, r2, #0
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl sub_080A5030
+	bl FlyingIcon_Start
 	ldr r0, [r4, #0xc]
 	adds r0, #1
 	str r0, [r4, #0xc]
@@ -10988,7 +11003,7 @@ _080A5456:
 _080A5466:
 	adds r0, r2, #0
 	adds r0, #0x5c
-	bl sub_0800EB40
+	bl IntToStr
 	ldr r0, [r4]
 	bl sub_080A3884
 	b _080A547E
@@ -11019,23 +11034,23 @@ EnterGameMode3:
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #8
-	bl sub_080A5EBC
-	bl sub_08004F9C
-	bl sub_0809FC7C
+	bl BonusIntro_Run
+	bl Heap_ReleaseAllUnkept
+	bl GameMode_ResetGlobals
 	bl sub_0807D164
-	bl sub_080A0B08
-	ldr r7, _080A5618 @ =0x030004C8
+	bl Level_AllocState
+	ldr r7, _080A5618 @ =gGameMode3Room
 	movs r1, #0
 	ldrsh r0, [r7, r1]
 	bl LoadBackground
 	movs r2, #0
 	ldrsh r0, [r7, r2]
 	bl Room_LoadObjectList
-	bl sub_08009524
+	bl LoopSfx_Init
 	bl ObjPalette_ResetAll
 	movs r0, #0x30
-	bl sub_08009A04
-	bl sub_08000FBC
+	bl SpriteSystem_Init
+	bl Effects_Init
 	ldr r2, _080A561C @ =0x03000428
 	ldr r3, _080A5620 @ =gLevelTable
 	mov sl, r3
@@ -11085,7 +11100,7 @@ EnterGameMode3:
 	bl Room_LoadType6
 	movs r1, #0
 	ldrsh r0, [r7, r1]
-	bl sub_0809F87C
+	bl Room_LoadActorAnimBanks
 	movs r0, #0
 	bl Placement_FindClass3ById
 	movs r2, #4
@@ -11107,11 +11122,11 @@ EnterGameMode3:
 	ldr r0, [r1]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_080A61B4
-	bl sub_080A2F8C
+	bl Bananas_InitForRoom
+	bl Hud_Init
 	ldr r0, _080A5634 @ =gPlayerActor
 	ldr r0, [r0]
-	bl sub_080005F8
+	bl Camera_SetTargetObject
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #3
@@ -11135,18 +11150,18 @@ EnterGameMode3:
 _080A55AA:
 	movs r3, #0
 	ldrsh r0, [r7, r3]
-	bl sub_080A6170
+	bl Room_TestFlag20
 	cmp r0, #0
 	beq _080A55BA
-	bl sub_080616D4
+	bl Player_RemountSavedAnimal
 _080A55BA:
 	ldr r1, _080A5638 @ =0x030003B4
 	ldrh r0, [r7]
 	strh r0, [r1]
-	bl sub_080A57C0
+	bl BonusRoom_Init
 	bl Actors_UpdateStreaming
 	bl sub_08017738
-	bl sub_0808270C
+	bl RoomFx_Init
 	ldr r0, _080A563C @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r4
@@ -11155,9 +11170,9 @@ _080A55D8:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
 	bl AdvanceFrame
-	bl sub_080A5784
+	bl BonusRoom_FlushFrame
 	bl UpdateKeys
-	bl sub_080A19D4
+	bl LevelPause_Update
 	bl sub_080A1E2C
 	bl Actors_UpdateStreaming
 	bl UpdateAllActors
@@ -11165,14 +11180,14 @@ _080A55D8:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A5644
-	bl sub_080A1320
-	bl sub_08082EA0
+	bl ScreenShake_Update
+	bl RoomFx_Update
 	bl Camera_Update
 	bl sub_08017760
 	b _080A564C
 	.incbin "baserom_e3.gba", 0xA5616, 0x2
 _080A5618:
-	.word 0x030004C8
+	.word gGameMode3Room
 _080A561C:
 	.word 0x03000428
 _080A5620:
@@ -11197,32 +11212,32 @@ _080A5644:
 	bl sub_080830F8
 	bl sub_08017778
 _080A564C:
-	bl sub_080A3178
-	bl sub_080A587C
+	bl Hud_Update
+	bl BonusRoom_Update
 	bl DrawAllActors
-	bl sub_0800103C
-	ldr r0, _080A56FC @ =0x03000544
+	bl Effects_UpdateAll
+	ldr r0, _080A56FC @ =gLevelState
 	ldr r0, [r0]
 	adds r0, #0x2b
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A566C
-	bl sub_080A70B4
+	bl Bananas_CreateDrawSprite
 _080A566C:
-	bl sub_08014448
+	bl HDma_Nullsub
 	bl Sprite_Draw
-	bl sub_0800B578
-	bl sub_08009578
-	bl sub_080A154C
-	ldr r0, _080A5700 @ =0x0300136C
+	bl Oam_FinishFrame
+	bl LoopSfx_UpdateAll
+	bl PlayTime_Tick
+	ldr r0, _080A5700 @ =gBonusRoom
 	ldr r0, [r0]
 	adds r0, #0x24
-	bl sub_080088F8
+	bl PaletteFade_Apply
 	ldr r0, _080A5704 @ =0x030002F8
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A56A6
-	bl sub_080A5FB8
+	bl BonusRoom_IsLeaving
 	cmp r0, #0
 	bne _080A56A6
 	bl sub_080A5F9C
@@ -11239,28 +11254,28 @@ _080A56A6:
 _080A56B2:
 	movs r0, #0
 	movs r1, #0
-	bl sub_0800856C
-	bl sub_080083AC
+	bl BgPalettes_SetBrightness
+	bl ObjPalettes_MarkFollowFade
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_080A5784
+	bl BonusRoom_FlushFrame
 	ldr r0, _080A5708 @ =gNextGameMode
 	ldr r1, [r0]
 	cmp r1, #4
 	beq _080A56E2
 	cmp r1, #0
 	beq _080A56E2
-	ldr r0, _080A5700 @ =0x0300136C
+	ldr r0, _080A5700 @ =gBonusRoom
 	ldr r0, [r0]
 	ldr r4, [r0, #8]
 	cmp r4, #0
 	beq _080A5710
 _080A56E2:
-	bl sub_08006690
+	bl PlacementList_HasSaved
 	cmp r0, #0
 	beq _080A56EE
-	bl sub_08006644
+	bl PlacementList_ReleaseSaved
 _080A56EE:
 	ldr r0, _080A570C @ =gGameState
 	movs r2, #0
@@ -11270,9 +11285,9 @@ _080A56EE:
 	strb r2, [r0]
 	b _080A5740
 _080A56FC:
-	.word 0x03000544
+	.word gLevelState
 _080A5700:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5704:
 	.word 0x030002F8
 _080A5708:
@@ -11282,10 +11297,10 @@ _080A570C:
 _080A5710:
 	cmp r1, #1
 	bne _080A5740
-	ldr r0, _080A576C @ =0x030004C8
+	ldr r0, _080A576C @ =gGameMode3Room
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A6170
+	bl Room_TestFlag20
 	cmp r0, #0
 	beq _080A5726
 	bl sub_080A11B8
@@ -11327,7 +11342,7 @@ _080A574C:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA576A, 0x2
 _080A576C:
-	.word 0x030004C8
+	.word gGameMode3Room
 _080A5770:
 	.word 0x0300074C
 _080A5774:
@@ -11339,23 +11354,23 @@ _080A577C:
 _080A5780:
 	.word gGamePaused
 
-	thumb_func_start sub_080A5784
-sub_080A5784:
+	thumb_func_start BonusRoom_FlushFrame
+BonusRoom_FlushFrame:
 	push {lr}
-	bl sub_080A0A58
+	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_08010550
+	bl Background_Update
 	ldr r0, _080A57A4 @ =0x03000394
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A57A8
-	bl sub_0800B730
+	bl SpriteGfx_FlushCpu
 	b _080A57AC
 _080A57A4:
 	.word 0x03000394
 _080A57A8:
-	bl sub_0800B654
+	bl SpriteGfx_FlushDma
 _080A57AC:
 	ldr r0, _080A57BC @ =gGamePaused
 	ldrb r0, [r0]
@@ -11368,10 +11383,10 @@ _080A57B8:
 _080A57BC:
 	.word gGamePaused
 
-	thumb_func_start sub_080A57C0
-sub_080A57C0:
+	thumb_func_start BonusRoom_Init
+BonusRoom_Init:
 	push {r4, r5, lr}
-	ldr r4, _080A57F0 @ =0x0300136C
+	ldr r4, _080A57F0 @ =gBonusRoom
 	movs r0, #0x38
 	movs r1, #8
 	bl AllocA
@@ -11383,7 +11398,7 @@ sub_080A57C0:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A6134
+	bl Room_GetBonusType
 	cmp r0, #5
 	bhi _080A5860
 	lsls r0, r0, #2
@@ -11393,7 +11408,7 @@ sub_080A57C0:
 	mov pc, r0
 	.incbin "baserom_e3.gba", 0xA57EE, 0x2
 _080A57F0:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A57F4:
 	.word gBackground
 _080A57F8:
@@ -11409,11 +11424,11 @@ _080A5814:
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A615C
+	bl Room_GetBonusTarget
 	ldr r1, _080A5838 @ =gGameState
 	adds r1, #0x70
 	strh r0, [r1]
-	ldr r4, _080A583C @ =0x0300136C
+	ldr r4, _080A583C @ =gBonusRoom
 	ldr r1, [r4]
 	movs r0, #1
 	strh r0, [r1, #0x14]
@@ -11425,11 +11440,11 @@ _080A5834:
 _080A5838:
 	.word gGameState
 _080A583C:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5840:
 	bl sub_080A540C
 _080A5844:
-	ldr r4, _080A5874 @ =0x0300136C
+	ldr r4, _080A5874 @ =gBonusRoom
 	ldr r1, [r4]
 	movs r0, #1
 	strh r0, [r1, #0x14]
@@ -11438,13 +11453,13 @@ _080A5844:
 _080A5850:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A6148
+	bl Room_GetBonusTime
 	ldr r1, [r4]
 	strh r0, [r1, #0x16]
 	movs r0, #0x3c
 	strh r0, [r1, #0x18]
 _080A5860:
-	ldr r0, _080A5874 @ =0x0300136C
+	ldr r0, _080A5874 @ =gBonusRoom
 	ldr r1, [r0]
 	movs r0, #0
 	str r0, [r1]
@@ -11455,15 +11470,15 @@ _080A5860:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA5872, 0x2
 _080A5874:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5878:
 	.word gBackground
 
-	thumb_func_start sub_080A587C
-sub_080A587C:
+	thumb_func_start BonusRoom_Update
+BonusRoom_Update:
 	push {r4, r5, lr}
 	movs r4, #0
-	ldr r0, _080A58A8 @ =0x0300136C
+	ldr r0, _080A58A8 @ =gBonusRoom
 	ldr r2, [r0]
 	ldr r1, [r2, #4]
 	ldr r3, [r2]
@@ -11486,7 +11501,7 @@ _080A589C:
 	mov pc, r0
 	.incbin "baserom_e3.gba", 0xA58A6, 0x2
 _080A58A8:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A58AC:
 	.word 0x080A58B0
 	.word _080A58C8
@@ -11500,22 +11515,22 @@ _080A58C8:
 	beq _080A58DE
 	movs r0, #0
 	movs r1, #1
-	bl sub_080A0644
-	ldr r0, _080A5900 @ =0x0300136C
+	bl IrisWipe_Start
+	ldr r0, _080A5900 @ =gBonusRoom
 	ldr r1, [r0]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r1, #0x28]
 _080A58DE:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A59AA
-	ldr r0, _080A5900 @ =0x0300136C
+	ldr r0, _080A5900 @ =gBonusRoom
 	ldr r2, [r0]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r2, #0x28]
-	ldr r0, _080A5904 @ =0x03000544
+	ldr r0, _080A5904 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #4
 	str r0, [r1, #0x1c]
@@ -11524,23 +11539,23 @@ _080A58DE:
 	b _080A59AA
 	.incbin "baserom_e3.gba", 0xA58FE, 0x2
 _080A5900:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5904:
-	.word 0x03000544
+	.word gLevelState
 _080A5908:
 	ldr r0, [r5]
 	movs r1, #0x14
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080A591A
-	bl sub_080A5A14
-	bl sub_080A5A88
+	bl BonusRoom_UpdateTimer
+	bl BonusRoom_DrawTimer
 _080A591A:
 	ldr r0, _080A5930 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A6134
+	bl Room_GetBonusType
 	cmp r0, #4
 	bne _080A5A06
 	bl sub_080A5B9C
@@ -11556,12 +11571,12 @@ _080A593A:
 	beq _080A5946
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A0644
+	bl IrisWipe_Start
 _080A5946:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A59AA
-	ldr r0, _080A5964 @ =0x0300136C
+	ldr r0, _080A5964 @ =gBonusRoom
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x28]
@@ -11573,7 +11588,7 @@ _080A5946:
 	str r1, [r0]
 	b _080A59AA
 _080A5964:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5968:
 	.word gGameState
 _080A596C:
@@ -11587,7 +11602,7 @@ _080A5970:
 	bne _080A598C
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A0644
+	bl IrisWipe_Start
 	b _080A5994
 	.incbin "baserom_e3.gba", 0xA5986, 0x2
 _080A5988:
@@ -11595,12 +11610,12 @@ _080A5988:
 _080A598C:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A0644
+	bl IrisWipe_Start
 _080A5994:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A59AA
-	ldr r0, _080A59BC @ =0x0300136C
+	ldr r0, _080A59BC @ =gBonusRoom
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x28]
@@ -11608,16 +11623,16 @@ _080A5994:
 	movs r0, #1
 	str r0, [r1]
 _080A59AA:
-	ldr r0, _080A59BC @ =0x0300136C
+	ldr r0, _080A59BC @ =gBonusRoom
 	ldr r0, [r0]
 	movs r1, #0x14
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080A5A06
-	bl sub_080A5A88
+	bl BonusRoom_DrawTimer
 	b _080A5A06
 _080A59BC:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A59C0:
 	.word gNextGameMode
 _080A59C4:
@@ -11625,12 +11640,12 @@ _080A59C4:
 	beq _080A59D0
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A0644
+	bl IrisWipe_Start
 _080A59D0:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A59F6
-	ldr r0, _080A5A0C @ =0x0300136C
+	ldr r0, _080A5A0C @ =gBonusRoom
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x28]
@@ -11647,24 +11662,24 @@ _080A59F2:
 	ldr r0, [r1, #0x10]
 	str r0, [r2]
 _080A59F6:
-	ldr r0, _080A5A0C @ =0x0300136C
+	ldr r0, _080A5A0C @ =gBonusRoom
 	ldr r0, [r0]
 	movs r1, #0x14
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080A5A06
-	bl sub_080A5A88
+	bl BonusRoom_DrawTimer
 _080A5A06:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _080A5A0C:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5A10:
 	.word gNextGameMode
 
-	thumb_func_start sub_080A5A14
-sub_080A5A14:
+	thumb_func_start BonusRoom_UpdateTimer
+BonusRoom_UpdateTimer:
 	push {r4, lr}
 	ldr r0, _080A5A64 @ =gGamePaused
 	ldrb r0, [r0]
@@ -11674,7 +11689,7 @@ sub_080A5A14:
 	ldrb r2, [r0]
 	cmp r2, #0
 	bne _080A5A82
-	ldr r0, _080A5A6C @ =0x0300136C
+	ldr r0, _080A5A6C @ =gBonusRoom
 	ldr r1, [r0]
 	ldrh r3, [r1, #0x18]
 	movs r4, #0x18
@@ -11710,20 +11725,20 @@ _080A5A64:
 _080A5A68:
 	.word gActorFreeze
 _080A5A6C:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5A70:
 	movs r0, #7
 	bl Snd_RequestSong
-	bl sub_08083180
-	bl sub_080A9268
-	bl sub_080A6054
+	bl Music_GetVolume
+	bl Snd_SetMusicVolume
+	bl BonusRoom_Fail
 _080A5A82:
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A5A88
-sub_080A5A88:
+	thumb_func_start BonusRoom_DrawTimer
+BonusRoom_DrawTimer:
 	push {r4, lr}
 	ldr r0, _080A5B60 @ =gGamePaused
 	ldrb r0, [r0]
@@ -11735,7 +11750,7 @@ _080A5A94:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A5B94
-	ldr r4, _080A5B68 @ =0x0300136C
+	ldr r4, _080A5B68 @ =gBonusRoom
 	ldr r0, [r4]
 	ldr r0, [r0, #0x1c]
 	cmp r0, #0
@@ -11757,19 +11772,19 @@ _080A5ABE:
 	cmp r0, #9
 	bgt _080A5ABE
 _080A5AC6:
-	ldr r4, _080A5B68 @ =0x0300136C
+	ldr r4, _080A5B68 @ =gBonusRoom
 	ldr r0, [r4]
 	ldr r0, [r0, #0x1c]
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	ldr r0, [r0, #0x1c]
 	movs r1, #3
 	movs r2, #0
 	bl Sprite_SetOrder
 _080A5AE0:
-	ldr r4, _080A5B68 @ =0x0300136C
+	ldr r4, _080A5B68 @ =gBonusRoom
 	ldr r0, [r4]
 	ldr r0, [r0, #0x20]
 	cmp r0, #0
@@ -11789,19 +11804,19 @@ _080A5B00:
 	cmp r2, #9
 	bgt _080A5B00
 _080A5B06:
-	ldr r4, _080A5B68 @ =0x0300136C
+	ldr r4, _080A5B68 @ =gBonusRoom
 	ldr r0, [r4]
 	ldr r0, [r0, #0x20]
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800C1B0
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	ldr r0, [r0, #0x20]
 	movs r1, #3
 	movs r2, #0
 	bl Sprite_SetOrder
 _080A5B20:
-	ldr r0, _080A5B68 @ =0x0300136C
+	ldr r0, _080A5B68 @ =gBonusRoom
 	ldr r2, [r0]
 	movs r3, #0x16
 	ldrsh r1, [r2, r3]
@@ -11837,7 +11852,7 @@ _080A5B60:
 _080A5B64:
 	.word gActorFreeze
 _080A5B68:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5B6C:
 	.word gFrameCount
 _080A5B70:
@@ -11908,7 +11923,7 @@ _080A5BEC:
 	ldrsh r0, [r4, r2]
 	movs r2, #6
 	ldrsh r1, [r4, r2]
-	bl sub_0809E794
+	bl View_PointVisible
 	cmp r0, #0
 	beq _080A5BFE
 	adds r5, #1
@@ -11941,7 +11956,7 @@ _080A5C30:
 	ldrsh r0, [r4, r1]
 	movs r2, #6
 	ldrsh r1, [r4, r2]
-	bl sub_0809E794
+	bl View_PointVisible
 	cmp r0, #0
 	beq _080A5C26
 	b _080A5C62
@@ -11950,7 +11965,7 @@ _080A5C42:
 	ldrsh r0, [r4, r1]
 	movs r2, #6
 	ldrsh r1, [r4, r2]
-	bl sub_0809E794
+	bl View_PointVisible
 	cmp r0, #0
 	beq _080A5C54
 	subs r5, #1
@@ -11974,8 +11989,8 @@ _080A5C70:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA5C76, 0x2
 
-	thumb_func_start sub_080A5C78
-sub_080A5C78:
+	thumb_func_start BonusIntro_Init
+BonusIntro_Init:
 	push {r4, r5, lr}
 	sub sp, #0x20
 	movs r5, #1
@@ -11985,10 +12000,10 @@ sub_080A5C78:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	ldr r0, _080A5CAC @ =0x030004C8
+	ldr r0, _080A5CAC @ =gGameMode3Room
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A6134
+	bl Room_GetBonusType
 	cmp r0, #5
 	bls _080A5C9C
 	b _080A5DDE
@@ -12002,7 +12017,7 @@ _080A5C9C:
 _080A5CA8:
 	.word 0x03001368
 _080A5CAC:
-	.word 0x030004C8
+	.word gGameMode3Room
 _080A5CB0:
 	.word 0x080A5CB4
 	.word _080A5DDE
@@ -12018,7 +12033,7 @@ _080A5CCC:
 	bl AllocA
 	adds r4, r0, #0
 	ldr r1, _080A5D18 @ =gLevelTable
-	ldr r0, _080A5D1C @ =0x030004C8
+	ldr r0, _080A5D1C @ =gGameMode3Room
 	movs r3, #0
 	ldrsh r2, [r0, r3]
 	movs r0, #0x9c
@@ -12027,11 +12042,11 @@ _080A5CCC:
 	adds r0, r0, r1
 	ldr r1, [r0]
 	mov r0, sp
-	bl sub_0800EB40
+	bl IntToStr
 	adds r0, r4, #0
 	movs r1, #7
 	movs r2, #4
-	bl sub_0800EA20
+	bl Text_CopyLine
 	ldr r1, _080A5D20 @ =0x080E1A40
 	adds r0, r4, #0
 	mov r2, sp
@@ -12048,7 +12063,7 @@ _080A5CCC:
 _080A5D18:
 	.word gLevelTable
 _080A5D1C:
-	.word 0x030004C8
+	.word gGameMode3Room
 _080A5D20:
 	.word 0x080E1A40
 _080A5D24:
@@ -12063,7 +12078,7 @@ _080A5D2C:
 	adds r4, r0, #0
 	add r5, sp, #0x10
 	ldr r1, _080A5D80 @ =gLevelTable
-	ldr r0, _080A5D84 @ =0x030004C8
+	ldr r0, _080A5D84 @ =gGameMode3Room
 	movs r3, #0
 	ldrsh r2, [r0, r3]
 	movs r0, #0x9c
@@ -12072,11 +12087,11 @@ _080A5D2C:
 	adds r0, r0, r1
 	ldr r1, [r0]
 	adds r0, r5, #0
-	bl sub_0800EB40
+	bl IntToStr
 	adds r0, r4, #0
 	movs r1, #7
 	movs r2, #2
-	bl sub_0800EA20
+	bl Text_CopyLine
 	ldr r1, _080A5D88 @ =0x080E1A40
 	adds r0, r4, #0
 	adds r2, r5, #0
@@ -12096,7 +12111,7 @@ _080A5D76:
 _080A5D80:
 	.word gLevelTable
 _080A5D84:
-	.word 0x030004C8
+	.word gGameMode3Room
 _080A5D88:
 	.word 0x080E1A40
 _080A5D8C:
@@ -12107,7 +12122,7 @@ _080A5D94:
 	ldr r2, _080A5DA8 @ =0x00001001
 	movs r0, #7
 	movs r1, #0
-	bl sub_0800EFA4
+	bl TextSprite_CreateFromLine
 	ldr r1, _080A5DAC @ =0x03001368
 	ldr r1, [r1]
 	str r0, [r1, #8]
@@ -12121,7 +12136,7 @@ _080A5DB0:
 	ldr r2, _080A5DC4 @ =0x00001001
 	movs r0, #7
 	movs r1, #1
-	bl sub_0800EFA4
+	bl TextSprite_CreateFromLine
 	ldr r1, _080A5DC8 @ =0x03001368
 	ldr r1, [r1]
 	str r0, [r1, #8]
@@ -12135,13 +12150,13 @@ _080A5DCC:
 	ldr r2, _080A5DFC @ =0x00001001
 	movs r0, #7
 	movs r1, #3
-	bl sub_0800EFA4
+	bl TextSprite_CreateFromLine
 	ldr r1, _080A5E00 @ =0x03001368
 	ldr r1, [r1]
 	str r0, [r1, #8]
 	movs r5, #0xa8
 _080A5DDE:
-	bl sub_080A0B08
+	bl Level_AllocState
 	adds r0, r5, #0
 	bl LoadBackground
 	ldr r0, _080A5E00 @ =0x03001368
@@ -12159,8 +12174,8 @@ _080A5DFC:
 _080A5E00:
 	.word 0x03001368
 
-	thumb_func_start sub_080A5E04
-sub_080A5E04:
+	thumb_func_start BonusIntro_Update
+BonusIntro_Update:
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r3, #0
@@ -12189,13 +12204,13 @@ _080A5E30:
 	beq _080A5E44
 	movs r0, #0
 	movs r1, #1
-	bl sub_080A0644
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r1, #0x14]
 _080A5E44:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A5E86
 	ldr r1, [r4]
@@ -12220,9 +12235,9 @@ _080A5E6C:
 	beq _080A5E78
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A0644
+	bl IrisWipe_Start
 _080A5E78:
-	bl sub_080A08C8
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080A5E86
 	ldr r0, [r4]
@@ -12245,7 +12260,7 @@ _080A5E86:
 	bl Sprite_SetPosition
 	ldr r0, [r4]
 	ldr r0, [r0, #8]
-	bl sub_0800EC4C
+	bl TextSprite_Wave
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
@@ -12255,25 +12270,25 @@ _080A5EB4:
 _080A5EB8:
 	.word 0x030010BC
 
-	thumb_func_start sub_080A5EBC
-sub_080A5EBC:
+	thumb_func_start BonusIntro_Run
+BonusIntro_Run:
 	push {r4, r5, lr}
-	ldr r4, _080A5F3C @ =0x030004C8
+	ldr r4, _080A5F3C @ =gGameMode3Room
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_080A6134
+	bl Room_GetBonusType
 	cmp r0, #0
 	beq _080A5F92
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_08083154
-	bl sub_08083180
-	bl sub_080A9268
+	bl Room_PlayMusic
+	bl Music_GetVolume
+	bl Snd_SetMusicVolume
 	bl ObjPalette_ResetAll
 	movs r0, #0x30
-	bl sub_08009A04
-	bl sub_08000FBC
-	bl sub_080A5C78
+	bl SpriteSystem_Init
+	bl Effects_Init
+	bl BonusIntro_Init
 	movs r0, #0x40
 	bl ActorSystem_Reset
 	ldr r1, _080A5F40 @ =0x04000050
@@ -12281,7 +12296,7 @@ sub_080A5EBC:
 	strh r0, [r1]
 	movs r0, #0
 	movs r1, #0
-	bl sub_080005EC
+	bl Camera_SetTarget
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #1
@@ -12291,28 +12306,28 @@ _080A5F10:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
 	bl AdvanceFrame
-	bl sub_080A0A58
+	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_08010550
+	bl Background_Update
 	ldr r0, _080A5F44 @ =0x03000394
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A5F48
-	bl sub_0800B730
+	bl SpriteGfx_FlushCpu
 	b _080A5F4C
 	.incbin "baserom_e3.gba", 0xA5F3A, 0x2
 _080A5F3C:
-	.word 0x030004C8
+	.word gGameMode3Room
 _080A5F40:
 	.word 0x04000050
 _080A5F44:
 	.word 0x03000394
 _080A5F48:
-	bl sub_0800B654
+	bl SpriteGfx_FlushDma
 _080A5F4C:
 	bl UpdateKeys
-	bl sub_080A5E04
+	bl BonusIntro_Update
 	cmp r0, #0
 	beq _080A5F5A
 	movs r5, #0
@@ -12320,13 +12335,13 @@ _080A5F5A:
 	bl UpdateAllActors
 	bl Camera_Update
 	bl DrawAllActors
-	bl sub_0800103C
+	bl Effects_UpdateAll
 	bl Sprite_Draw
-	bl sub_0800B578
+	bl Oam_FinishFrame
 	ldr r4, _080A5F98 @ =0x03001368
 	ldr r0, [r4]
 	adds r0, #0x10
-	bl sub_080088F8
+	bl PaletteFade_Apply
 	cmp r5, #0
 	bne _080A5F10
 	bl AdvanceFrame
@@ -12344,7 +12359,7 @@ _080A5F98:
 	thumb_func_start sub_080A5F9C
 sub_080A5F9C:
 	push {lr}
-	ldr r0, _080A5FAC @ =0x0300136C
+	ldr r0, _080A5FAC @ =gBonusRoom
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -12352,7 +12367,7 @@ sub_080A5F9C:
 	movs r0, #0
 	b _080A5FB2
 _080A5FAC:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5FB0:
 	movs r0, #1
 _080A5FB2:
@@ -12360,10 +12375,10 @@ _080A5FB2:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA5FB6, 0x2
 
-	thumb_func_start sub_080A5FB8
-sub_080A5FB8:
+	thumb_func_start BonusRoom_IsLeaving
+BonusRoom_IsLeaving:
 	push {lr}
-	ldr r0, _080A5FCC @ =0x0300136C
+	ldr r0, _080A5FCC @ =gBonusRoom
 	ldr r0, [r0]
 	ldr r0, [r0]
 	subs r0, #2
@@ -12373,7 +12388,7 @@ sub_080A5FB8:
 	b _080A5FD2
 	.incbin "baserom_e3.gba", 0xA5FCA, 0x2
 _080A5FCC:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A5FD0:
 	movs r0, #1
 _080A5FD2:
@@ -12381,8 +12396,8 @@ _080A5FD2:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA5FD6, 0x2
 
-	thumb_func_start sub_080A5FD8
-sub_080A5FD8:
+	thumb_func_start BonusRoom_IsFailed
+BonusRoom_IsFailed:
 	push {lr}
 	ldr r0, _080A6008 @ =gBackground
 	ldr r0, [r0]
@@ -12398,7 +12413,7 @@ sub_080A5FD8:
 	ands r0, r1
 	cmp r0, #0
 	beq _080A6014
-	ldr r0, _080A6010 @ =0x0300136C
+	ldr r0, _080A6010 @ =gBonusRoom
 	ldr r0, [r0]
 	ldr r0, [r0]
 	subs r0, #4
@@ -12412,7 +12427,7 @@ _080A6008:
 _080A600C:
 	.word gLevelTable
 _080A6010:
-	.word 0x0300136C
+	.word gBonusRoom
 _080A6014:
 	movs r0, #0
 _080A6016:
@@ -12420,9 +12435,9 @@ _080A6016:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA601A, 0x16
 
-	thumb_func_start sub_080A6030
-sub_080A6030:
-	ldr r1, _080A6040 @ =0x0300136C
+	thumb_func_start BonusRoom_Quit
+BonusRoom_Quit:
+	ldr r1, _080A6040 @ =gBonusRoom
 	ldr r1, [r1]
 	str r0, [r1, #0x10]
 	movs r0, #5
@@ -12431,41 +12446,41 @@ sub_080A6030:
 	str r0, [r1, #0xc]
 	bx lr
 _080A6040:
-	.word 0x0300136C
+	.word gBonusRoom
 
-	thumb_func_start sub_080A6044
-sub_080A6044:
-	ldr r0, _080A6050 @ =0x0300136C
+	thumb_func_start BonusRoom_Win
+BonusRoom_Win:
+	ldr r0, _080A6050 @ =gBonusRoom
 	ldr r1, [r0]
 	movs r0, #2
 	str r0, [r1]
 	bx lr
 	.incbin "baserom_e3.gba", 0xA604E, 0x2
 _080A6050:
-	.word 0x0300136C
+	.word gBonusRoom
 
-	thumb_func_start sub_080A6054
-sub_080A6054:
-	ldr r0, _080A6060 @ =0x0300136C
+	thumb_func_start BonusRoom_Fail
+BonusRoom_Fail:
+	ldr r0, _080A6060 @ =gBonusRoom
 	ldr r1, [r0]
 	movs r0, #4
 	str r0, [r1]
 	bx lr
 	.incbin "baserom_e3.gba", 0xA605E, 0x2
 _080A6060:
-	.word 0x0300136C
+	.word gBonusRoom
 	.incbin "baserom_e3.gba", 0xA6064, 0x2C
 
-	thumb_func_start sub_080A6090
-sub_080A6090:
-	ldr r0, _080A609C @ =0x0300136C
+	thumb_func_start BonusRoom_StopTimer
+BonusRoom_StopTimer:
+	ldr r0, _080A609C @ =gBonusRoom
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x14]
 	bx lr
 	.incbin "baserom_e3.gba", 0xA609A, 0x2
 _080A609C:
-	.word 0x0300136C
+	.word gBonusRoom
 
 	thumb_func_start sub_080A60A0
 sub_080A60A0:
@@ -12474,7 +12489,7 @@ sub_080A60A0:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A25B0
+	bl Room_IsBoss
 	cmp r0, #0
 	beq _080A60BC
 	bl sub_080A25A4
@@ -12542,8 +12557,8 @@ _080A612E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A6134
-sub_080A6134:
+	thumb_func_start Room_GetBonusType
+Room_GetBonusType:
 	ldr r1, _080A6144 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -12555,8 +12570,8 @@ sub_080A6134:
 _080A6144:
 	.word gLevelTable
 
-	thumb_func_start sub_080A6148
-sub_080A6148:
+	thumb_func_start Room_GetBonusTime
+Room_GetBonusTime:
 	ldr r1, _080A6158 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -12568,8 +12583,8 @@ sub_080A6148:
 _080A6158:
 	.word gLevelTable
 
-	thumb_func_start sub_080A615C
-sub_080A615C:
+	thumb_func_start Room_GetBonusTarget
+Room_GetBonusTarget:
 	ldr r1, _080A616C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -12581,8 +12596,8 @@ sub_080A615C:
 _080A616C:
 	.word gLevelTable
 
-	thumb_func_start sub_080A6170
-sub_080A6170:
+	thumb_func_start Room_TestFlag20
+Room_TestFlag20:
 	ldr r1, _080A6184 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -12596,8 +12611,8 @@ sub_080A6170:
 _080A6184:
 	.word gLevelTable
 
-	thumb_func_start sub_080A6188
-sub_080A6188:
+	thumb_func_start Room_IsBonusRoom
+Room_IsBonusRoom:
 	ldr r1, _080A619C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -12631,8 +12646,8 @@ sub_080A61B0:
 	bx lr
 	.incbin "baserom_e3.gba", 0xA61B2, 0x2
 
-	thumb_func_start sub_080A61B4
-sub_080A61B4:
+	thumb_func_start Bananas_InitForRoom
+Bananas_InitForRoom:
 	push {r4, lr}
 	subs r0, #1
 	cmp r0, #0xe8
@@ -12883,7 +12898,7 @@ _080A61CC:
 _080A6574:
 	ldr r1, _080A657C @ =0x030010A0
 	ldr r0, _080A6580 @ =0x080CC2E0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A657C:
 	.word 0x030010A0
 _080A6580:
@@ -12891,7 +12906,7 @@ _080A6580:
 _080A6584:
 	ldr r1, _080A658C @ =0x030010A0
 	ldr r0, _080A6590 @ =0x080CC2F0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A658C:
 	.word 0x030010A0
 _080A6590:
@@ -12899,7 +12914,7 @@ _080A6590:
 _080A6594:
 	ldr r1, _080A659C @ =0x030010A0
 	ldr r0, _080A65A0 @ =0x080CC4D0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A659C:
 	.word 0x030010A0
 _080A65A0:
@@ -12907,7 +12922,7 @@ _080A65A0:
 _080A65A4:
 	ldr r1, _080A65AC @ =0x030010A0
 	ldr r0, _080A65B0 @ =0x080CC7A0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A65AC:
 	.word 0x030010A0
 _080A65B0:
@@ -12915,7 +12930,7 @@ _080A65B0:
 _080A65B4:
 	ldr r1, _080A65BC @ =0x030010A0
 	ldr r0, _080A65C0 @ =0x080CC9B0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A65BC:
 	.word 0x030010A0
 _080A65C0:
@@ -12923,7 +12938,7 @@ _080A65C0:
 _080A65C4:
 	ldr r1, _080A65CC @ =0x030010A0
 	ldr r0, _080A65D0 @ =0x080CCAA0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A65CC:
 	.word 0x030010A0
 _080A65D0:
@@ -12931,7 +12946,7 @@ _080A65D0:
 _080A65D4:
 	ldr r1, _080A65DC @ =0x030010A0
 	ldr r0, _080A65E0 @ =0x080CCAB0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A65DC:
 	.word 0x030010A0
 _080A65E0:
@@ -12939,7 +12954,7 @@ _080A65E0:
 _080A65E4:
 	ldr r1, _080A65EC @ =0x030010A0
 	ldr r0, _080A65F0 @ =0x080CCB50
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A65EC:
 	.word 0x030010A0
 _080A65F0:
@@ -12947,7 +12962,7 @@ _080A65F0:
 _080A65F4:
 	ldr r1, _080A65FC @ =0x030010A0
 	ldr r0, _080A6600 @ =0x080CCB80
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A65FC:
 	.word 0x030010A0
 _080A6600:
@@ -12955,7 +12970,7 @@ _080A6600:
 _080A6604:
 	ldr r1, _080A660C @ =0x030010A0
 	ldr r0, _080A6610 @ =0x080CCB90
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A660C:
 	.word 0x030010A0
 _080A6610:
@@ -12963,7 +12978,7 @@ _080A6610:
 _080A6614:
 	ldr r1, _080A661C @ =0x030010A0
 	ldr r0, _080A6620 @ =0x080CCBA0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A661C:
 	.word 0x030010A0
 _080A6620:
@@ -12971,7 +12986,7 @@ _080A6620:
 _080A6624:
 	ldr r1, _080A662C @ =0x030010A0
 	ldr r0, _080A6630 @ =0x080CCE60
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A662C:
 	.word 0x030010A0
 _080A6630:
@@ -12979,7 +12994,7 @@ _080A6630:
 _080A6634:
 	ldr r1, _080A663C @ =0x030010A0
 	ldr r0, _080A6640 @ =0x080CD3D0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A663C:
 	.word 0x030010A0
 _080A6640:
@@ -12987,7 +13002,7 @@ _080A6640:
 _080A6644:
 	ldr r1, _080A664C @ =0x030010A0
 	ldr r0, _080A6650 @ =0x080CD6C0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A664C:
 	.word 0x030010A0
 _080A6650:
@@ -12995,7 +13010,7 @@ _080A6650:
 _080A6654:
 	ldr r1, _080A665C @ =0x030010A0
 	ldr r0, _080A6660 @ =0x080CDA40
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A665C:
 	.word 0x030010A0
 _080A6660:
@@ -13003,7 +13018,7 @@ _080A6660:
 _080A6664:
 	ldr r1, _080A666C @ =0x030010A0
 	ldr r0, _080A6670 @ =0x080CDCE0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A666C:
 	.word 0x030010A0
 _080A6670:
@@ -13011,7 +13026,7 @@ _080A6670:
 _080A6674:
 	ldr r1, _080A667C @ =0x030010A0
 	ldr r0, _080A6680 @ =0x080CDCF0
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A667C:
 	.word 0x030010A0
 _080A6680:
@@ -13019,7 +13034,7 @@ _080A6680:
 _080A6684:
 	ldr r1, _080A668C @ =0x030010A0
 	ldr r0, _080A6690 @ =0x080CDD60
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A668C:
 	.word 0x030010A0
 _080A6690:
@@ -13027,7 +13042,7 @@ _080A6690:
 _080A6694:
 	ldr r1, _080A669C @ =0x030010A0
 	ldr r0, _080A66A0 @ =0x080CDD70
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A669C:
 	.word 0x030010A0
 _080A66A0:
@@ -13035,7 +13050,7 @@ _080A66A0:
 _080A66A4:
 	ldr r1, _080A66AC @ =0x030010A0
 	ldr r0, _080A66B0 @ =0x080CDE30
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A66AC:
 	.word 0x030010A0
 _080A66B0:
@@ -13043,7 +13058,7 @@ _080A66B0:
 _080A66B4:
 	ldr r1, _080A66BC @ =0x030010A0
 	ldr r0, _080A66C0 @ =0x080CDE40
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A66BC:
 	.word 0x030010A0
 _080A66C0:
@@ -13051,7 +13066,7 @@ _080A66C0:
 _080A66C4:
 	ldr r1, _080A66CC @ =0x030010A0
 	ldr r0, _080A66D0 @ =0x080CDF00
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A66CC:
 	.word 0x030010A0
 _080A66D0:
@@ -13059,7 +13074,7 @@ _080A66D0:
 _080A66D4:
 	ldr r1, _080A66DC @ =0x030010A0
 	ldr r0, _080A66E0 @ =0x080CDF50
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A66DC:
 	.word 0x030010A0
 _080A66E0:
@@ -13067,7 +13082,7 @@ _080A66E0:
 _080A66E4:
 	ldr r1, _080A66EC @ =0x030010A0
 	ldr r0, _080A66F0 @ =0x080CDF60
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A66EC:
 	.word 0x030010A0
 _080A66F0:
@@ -13075,7 +13090,7 @@ _080A66F0:
 _080A66F4:
 	ldr r1, _080A66FC @ =0x030010A0
 	ldr r0, _080A6700 @ =0x080CE050
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A66FC:
 	.word 0x030010A0
 _080A6700:
@@ -13083,7 +13098,7 @@ _080A6700:
 _080A6704:
 	ldr r1, _080A670C @ =0x030010A0
 	ldr r0, _080A6710 @ =0x080CE060
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A670C:
 	.word 0x030010A0
 _080A6710:
@@ -13091,7 +13106,7 @@ _080A6710:
 _080A6714:
 	ldr r1, _080A671C @ =0x030010A0
 	ldr r0, _080A6720 @ =0x080CE070
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A671C:
 	.word 0x030010A0
 _080A6720:
@@ -13099,7 +13114,7 @@ _080A6720:
 _080A6724:
 	ldr r1, _080A672C @ =0x030010A0
 	ldr r0, _080A6730 @ =0x080CE080
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A672C:
 	.word 0x030010A0
 _080A6730:
@@ -13107,7 +13122,7 @@ _080A6730:
 _080A6734:
 	ldr r1, _080A673C @ =0x030010A0
 	ldr r0, _080A6740 @ =0x080CE440
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A673C:
 	.word 0x030010A0
 _080A6740:
@@ -13115,7 +13130,7 @@ _080A6740:
 _080A6744:
 	ldr r1, _080A674C @ =0x030010A0
 	ldr r0, _080A6750 @ =0x080CE710
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A674C:
 	.word 0x030010A0
 _080A6750:
@@ -13123,7 +13138,7 @@ _080A6750:
 _080A6754:
 	ldr r1, _080A675C @ =0x030010A0
 	ldr r0, _080A6760 @ =0x080CEB30
-	bl sub_080A6E78
+	bl Bananas_Init
 _080A675C:
 	.word 0x030010A0
 _080A6760:
@@ -13131,7 +13146,7 @@ _080A6760:
 _080A6764:
 	ldr r1, _080A676C @ =0x030010A0
 	ldr r0, _080A6770 @ =0x080CED60
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA676A, 0x2
 _080A676C:
 	.word 0x030010A0
@@ -13140,7 +13155,7 @@ _080A6770:
 _080A6774:
 	ldr r1, _080A677C @ =0x030010A0
 	ldr r0, _080A6780 @ =0x080CF150
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA677A, 0x2
 _080A677C:
 	.word 0x030010A0
@@ -13149,7 +13164,7 @@ _080A6780:
 _080A6784:
 	ldr r1, _080A678C @ =0x030010A0
 	ldr r0, _080A6790 @ =0x080CF1F0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA678A, 0x2
 _080A678C:
 	.word 0x030010A0
@@ -13158,7 +13173,7 @@ _080A6790:
 _080A6794:
 	ldr r1, _080A679C @ =0x030010A0
 	ldr r0, _080A67A0 @ =0x080CF240
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA679A, 0x2
 _080A679C:
 	.word 0x030010A0
@@ -13167,7 +13182,7 @@ _080A67A0:
 _080A67A4:
 	ldr r1, _080A67AC @ =0x030010A0
 	ldr r0, _080A67B0 @ =0x080CF280
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA67AA, 0x2
 _080A67AC:
 	.word 0x030010A0
@@ -13176,7 +13191,7 @@ _080A67B0:
 _080A67B4:
 	ldr r1, _080A67BC @ =0x030010A0
 	ldr r0, _080A67C0 @ =0x080CF290
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA67BA, 0x2
 _080A67BC:
 	.word 0x030010A0
@@ -13185,7 +13200,7 @@ _080A67C0:
 _080A67C4:
 	ldr r1, _080A67CC @ =0x030010A0
 	ldr r0, _080A67D0 @ =0x080CF2A0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA67CA, 0x2
 _080A67CC:
 	.word 0x030010A0
@@ -13194,7 +13209,7 @@ _080A67D0:
 _080A67D4:
 	ldr r1, _080A67DC @ =0x030010A0
 	ldr r0, _080A67E0 @ =0x080CF2B0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA67DA, 0x2
 _080A67DC:
 	.word 0x030010A0
@@ -13203,7 +13218,7 @@ _080A67E0:
 _080A67E4:
 	ldr r1, _080A67EC @ =0x030010A0
 	ldr r0, _080A67F0 @ =0x080CF2C0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA67EA, 0x2
 _080A67EC:
 	.word 0x030010A0
@@ -13212,7 +13227,7 @@ _080A67F0:
 _080A67F4:
 	ldr r1, _080A67FC @ =0x030010A0
 	ldr r0, _080A6800 @ =0x080CF600
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA67FA, 0x2
 _080A67FC:
 	.word 0x030010A0
@@ -13221,7 +13236,7 @@ _080A6800:
 _080A6804:
 	ldr r1, _080A680C @ =0x030010A0
 	ldr r0, _080A6810 @ =0x080CF680
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA680A, 0x2
 _080A680C:
 	.word 0x030010A0
@@ -13230,7 +13245,7 @@ _080A6810:
 _080A6814:
 	ldr r1, _080A681C @ =0x030010A0
 	ldr r0, _080A6820 @ =0x080CF8B0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA681A, 0x2
 _080A681C:
 	.word 0x030010A0
@@ -13239,7 +13254,7 @@ _080A6820:
 _080A6824:
 	ldr r1, _080A682C @ =0x030010A0
 	ldr r0, _080A6830 @ =0x080CFC70
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA682A, 0x2
 _080A682C:
 	.word 0x030010A0
@@ -13248,7 +13263,7 @@ _080A6830:
 _080A6834:
 	ldr r1, _080A683C @ =0x030010A0
 	ldr r0, _080A6840 @ =0x080D00D0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA683A, 0x2
 _080A683C:
 	.word 0x030010A0
@@ -13257,7 +13272,7 @@ _080A6840:
 _080A6844:
 	ldr r1, _080A684C @ =0x030010A0
 	ldr r0, _080A6850 @ =0x080D00E0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA684A, 0x2
 _080A684C:
 	.word 0x030010A0
@@ -13266,7 +13281,7 @@ _080A6850:
 _080A6854:
 	ldr r1, _080A685C @ =0x030010A0
 	ldr r0, _080A6860 @ =0x080D00F0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA685A, 0x2
 _080A685C:
 	.word 0x030010A0
@@ -13275,7 +13290,7 @@ _080A6860:
 _080A6864:
 	ldr r1, _080A686C @ =0x030010A0
 	ldr r0, _080A6870 @ =0x080D0100
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA686A, 0x2
 _080A686C:
 	.word 0x030010A0
@@ -13284,7 +13299,7 @@ _080A6870:
 _080A6874:
 	ldr r1, _080A687C @ =0x030010A0
 	ldr r0, _080A6880 @ =0x080D0110
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA687A, 0x2
 _080A687C:
 	.word 0x030010A0
@@ -13293,7 +13308,7 @@ _080A6880:
 _080A6884:
 	ldr r1, _080A688C @ =0x030010A0
 	ldr r0, _080A6890 @ =0x080D0120
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA688A, 0x2
 _080A688C:
 	.word 0x030010A0
@@ -13302,7 +13317,7 @@ _080A6890:
 _080A6894:
 	ldr r1, _080A689C @ =0x030010A0
 	ldr r0, _080A68A0 @ =0x080D02E0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA689A, 0x2
 _080A689C:
 	.word 0x030010A0
@@ -13311,7 +13326,7 @@ _080A68A0:
 _080A68A4:
 	ldr r1, _080A68AC @ =0x030010A0
 	ldr r0, _080A68B0 @ =0x080D03D0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA68AA, 0x2
 _080A68AC:
 	.word 0x030010A0
@@ -13320,7 +13335,7 @@ _080A68B0:
 _080A68B4:
 	ldr r1, _080A68BC @ =0x030010A0
 	ldr r0, _080A68C0 @ =0x080D0670
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA68BA, 0x2
 _080A68BC:
 	.word 0x030010A0
@@ -13329,7 +13344,7 @@ _080A68C0:
 _080A68C4:
 	ldr r1, _080A68CC @ =0x030010A0
 	ldr r0, _080A68D0 @ =0x080D0710
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA68CA, 0x2
 _080A68CC:
 	.word 0x030010A0
@@ -13338,7 +13353,7 @@ _080A68D0:
 _080A68D4:
 	ldr r1, _080A68DC @ =0x030010A0
 	ldr r0, _080A68E0 @ =0x080D0760
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA68DA, 0x2
 _080A68DC:
 	.word 0x030010A0
@@ -13347,7 +13362,7 @@ _080A68E0:
 _080A68E4:
 	ldr r1, _080A68EC @ =0x030010A0
 	ldr r0, _080A68F0 @ =0x080D0B00
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA68EA, 0x2
 _080A68EC:
 	.word 0x030010A0
@@ -13356,7 +13371,7 @@ _080A68F0:
 _080A68F4:
 	ldr r1, _080A68FC @ =0x030010A0
 	ldr r0, _080A6900 @ =0x080D0DE0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA68FA, 0x2
 _080A68FC:
 	.word 0x030010A0
@@ -13365,7 +13380,7 @@ _080A6900:
 _080A6904:
 	ldr r1, _080A690C @ =0x030010A0
 	ldr r0, _080A6910 @ =0x080D1170
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA690A, 0x2
 _080A690C:
 	.word 0x030010A0
@@ -13374,7 +13389,7 @@ _080A6910:
 _080A6914:
 	ldr r1, _080A691C @ =0x030010A0
 	ldr r0, _080A6920 @ =0x080D1180
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA691A, 0x2
 _080A691C:
 	.word 0x030010A0
@@ -13383,7 +13398,7 @@ _080A6920:
 _080A6924:
 	ldr r1, _080A692C @ =0x030010A0
 	ldr r0, _080A6930 @ =0x080D1190
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA692A, 0x2
 _080A692C:
 	.word 0x030010A0
@@ -13392,7 +13407,7 @@ _080A6930:
 _080A6934:
 	ldr r1, _080A693C @ =0x030010A0
 	ldr r0, _080A6940 @ =0x080D11A0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA693A, 0x2
 _080A693C:
 	.word 0x030010A0
@@ -13401,7 +13416,7 @@ _080A6940:
 _080A6944:
 	ldr r1, _080A694C @ =0x030010A0
 	ldr r0, _080A6950 @ =0x080D11E0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA694A, 0x2
 _080A694C:
 	.word 0x030010A0
@@ -13410,7 +13425,7 @@ _080A6950:
 _080A6954:
 	ldr r1, _080A695C @ =0x030010A0
 	ldr r0, _080A6960 @ =0x080D11F0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA695A, 0x2
 _080A695C:
 	.word 0x030010A0
@@ -13419,7 +13434,7 @@ _080A6960:
 _080A6964:
 	ldr r1, _080A696C @ =0x030010A0
 	ldr r0, _080A6970 @ =0x080D1200
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA696A, 0x2
 _080A696C:
 	.word 0x030010A0
@@ -13428,7 +13443,7 @@ _080A6970:
 _080A6974:
 	ldr r1, _080A697C @ =0x030010A0
 	ldr r0, _080A6980 @ =0x080D1480
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA697A, 0x2
 _080A697C:
 	.word 0x030010A0
@@ -13437,7 +13452,7 @@ _080A6980:
 _080A6984:
 	ldr r1, _080A698C @ =0x030010A0
 	ldr r0, _080A6990 @ =0x080D1650
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA698A, 0x2
 _080A698C:
 	.word 0x030010A0
@@ -13446,7 +13461,7 @@ _080A6990:
 _080A6994:
 	ldr r1, _080A699C @ =0x030010A0
 	ldr r0, _080A69A0 @ =0x080D17F0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA699A, 0x2
 _080A699C:
 	.word 0x030010A0
@@ -13455,7 +13470,7 @@ _080A69A0:
 _080A69A4:
 	ldr r1, _080A69AC @ =0x030010A0
 	ldr r0, _080A69B0 @ =0x080D1800
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA69AA, 0x2
 _080A69AC:
 	.word 0x030010A0
@@ -13464,7 +13479,7 @@ _080A69B0:
 _080A69B4:
 	ldr r1, _080A69BC @ =0x030010A0
 	ldr r0, _080A69C0 @ =0x080D1810
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA69BA, 0x2
 _080A69BC:
 	.word 0x030010A0
@@ -13473,7 +13488,7 @@ _080A69C0:
 _080A69C4:
 	ldr r1, _080A69CC @ =0x030010A0
 	ldr r0, _080A69D0 @ =0x080D18B0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA69CA, 0x2
 _080A69CC:
 	.word 0x030010A0
@@ -13482,7 +13497,7 @@ _080A69D0:
 _080A69D4:
 	ldr r1, _080A69DC @ =0x030010A0
 	ldr r0, _080A69E0 @ =0x080D18C0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA69DA, 0x2
 _080A69DC:
 	.word 0x030010A0
@@ -13491,7 +13506,7 @@ _080A69E0:
 _080A69E4:
 	ldr r1, _080A69EC @ =0x030010A0
 	ldr r0, _080A69F0 @ =0x080D1950
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA69EA, 0x2
 _080A69EC:
 	.word 0x030010A0
@@ -13500,7 +13515,7 @@ _080A69F0:
 _080A69F4:
 	ldr r1, _080A69FC @ =0x030010A0
 	ldr r0, _080A6A00 @ =0x080D1960
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA69FA, 0x2
 _080A69FC:
 	.word 0x030010A0
@@ -13509,7 +13524,7 @@ _080A6A00:
 _080A6A04:
 	ldr r1, _080A6A0C @ =0x030010A0
 	ldr r0, _080A6A10 @ =0x080D1970
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A0A, 0x2
 _080A6A0C:
 	.word 0x030010A0
@@ -13518,7 +13533,7 @@ _080A6A10:
 _080A6A14:
 	ldr r1, _080A6A1C @ =0x030010A0
 	ldr r0, _080A6A20 @ =0x080D1CA0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A1A, 0x2
 _080A6A1C:
 	.word 0x030010A0
@@ -13527,7 +13542,7 @@ _080A6A20:
 _080A6A24:
 	ldr r1, _080A6A2C @ =0x030010A0
 	ldr r0, _080A6A30 @ =0x080D2030
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A2A, 0x2
 _080A6A2C:
 	.word 0x030010A0
@@ -13536,7 +13551,7 @@ _080A6A30:
 _080A6A34:
 	ldr r1, _080A6A3C @ =0x030010A0
 	ldr r0, _080A6A40 @ =0x080D24F0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A3A, 0x2
 _080A6A3C:
 	.word 0x030010A0
@@ -13545,7 +13560,7 @@ _080A6A40:
 _080A6A44:
 	ldr r1, _080A6A4C @ =0x030010A0
 	ldr r0, _080A6A50 @ =0x080D2520
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A4A, 0x2
 _080A6A4C:
 	.word 0x030010A0
@@ -13554,7 +13569,7 @@ _080A6A50:
 _080A6A54:
 	ldr r1, _080A6A5C @ =0x030010A0
 	ldr r0, _080A6A60 @ =0x080D2630
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A5A, 0x2
 _080A6A5C:
 	.word 0x030010A0
@@ -13563,7 +13578,7 @@ _080A6A60:
 _080A6A64:
 	ldr r1, _080A6A6C @ =0x030010A0
 	ldr r0, _080A6A70 @ =0x080D2640
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A6A, 0x2
 _080A6A6C:
 	.word 0x030010A0
@@ -13572,7 +13587,7 @@ _080A6A70:
 _080A6A74:
 	ldr r1, _080A6A7C @ =0x030010A0
 	ldr r0, _080A6A80 @ =0x080D2650
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A7A, 0x2
 _080A6A7C:
 	.word 0x030010A0
@@ -13581,7 +13596,7 @@ _080A6A80:
 _080A6A84:
 	ldr r1, _080A6A8C @ =0x030010A0
 	ldr r0, _080A6A90 @ =0x080D2660
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A8A, 0x2
 _080A6A8C:
 	.word 0x030010A0
@@ -13590,7 +13605,7 @@ _080A6A90:
 _080A6A94:
 	ldr r1, _080A6A9C @ =0x030010A0
 	ldr r0, _080A6AA0 @ =0x080D26D0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6A9A, 0x2
 _080A6A9C:
 	.word 0x030010A0
@@ -13599,7 +13614,7 @@ _080A6AA0:
 _080A6AA4:
 	ldr r1, _080A6AAC @ =0x030010A0
 	ldr r0, _080A6AB0 @ =0x080D26E0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6AAA, 0x2
 _080A6AAC:
 	.word 0x030010A0
@@ -13608,7 +13623,7 @@ _080A6AB0:
 _080A6AB4:
 	ldr r1, _080A6ABC @ =0x030010A0
 	ldr r0, _080A6AC0 @ =0x080D29C0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6ABA, 0x2
 _080A6ABC:
 	.word 0x030010A0
@@ -13617,7 +13632,7 @@ _080A6AC0:
 _080A6AC4:
 	ldr r1, _080A6ACC @ =0x030010A0
 	ldr r0, _080A6AD0 @ =0x080D2BC0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6ACA, 0x2
 _080A6ACC:
 	.word 0x030010A0
@@ -13626,7 +13641,7 @@ _080A6AD0:
 _080A6AD4:
 	ldr r1, _080A6ADC @ =0x030010A0
 	ldr r0, _080A6AE0 @ =0x080D2C90
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6ADA, 0x2
 _080A6ADC:
 	.word 0x030010A0
@@ -13635,7 +13650,7 @@ _080A6AE0:
 _080A6AE4:
 	ldr r1, _080A6AEC @ =0x030010A0
 	ldr r0, _080A6AF0 @ =0x080D2CA0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6AEA, 0x2
 _080A6AEC:
 	.word 0x030010A0
@@ -13644,7 +13659,7 @@ _080A6AF0:
 _080A6AF4:
 	ldr r1, _080A6AFC @ =0x030010A0
 	ldr r0, _080A6B00 @ =0x080D2CB0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6AFA, 0x2
 _080A6AFC:
 	.word 0x030010A0
@@ -13653,7 +13668,7 @@ _080A6B00:
 _080A6B04:
 	ldr r1, _080A6B0C @ =0x030010A0
 	ldr r0, _080A6B10 @ =0x080D2CC0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B0A, 0x2
 _080A6B0C:
 	.word 0x030010A0
@@ -13662,7 +13677,7 @@ _080A6B10:
 _080A6B14:
 	ldr r1, _080A6B1C @ =0x030010A0
 	ldr r0, _080A6B20 @ =0x080D2CD0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B1A, 0x2
 _080A6B1C:
 	.word 0x030010A0
@@ -13671,7 +13686,7 @@ _080A6B20:
 _080A6B24:
 	ldr r1, _080A6B2C @ =0x030010A0
 	ldr r0, _080A6B30 @ =0x080D2CE0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B2A, 0x2
 _080A6B2C:
 	.word 0x030010A0
@@ -13680,7 +13695,7 @@ _080A6B30:
 _080A6B34:
 	ldr r1, _080A6B3C @ =0x030010A0
 	ldr r0, _080A6B40 @ =0x080D2D30
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B3A, 0x2
 _080A6B3C:
 	.word 0x030010A0
@@ -13689,7 +13704,7 @@ _080A6B40:
 _080A6B44:
 	ldr r1, _080A6B4C @ =0x030010A0
 	ldr r0, _080A6B50 @ =0x080D2EC0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B4A, 0x2
 _080A6B4C:
 	.word 0x030010A0
@@ -13698,7 +13713,7 @@ _080A6B50:
 _080A6B54:
 	ldr r1, _080A6B5C @ =0x030010A0
 	ldr r0, _080A6B60 @ =0x080D31D0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B5A, 0x2
 _080A6B5C:
 	.word 0x030010A0
@@ -13707,7 +13722,7 @@ _080A6B60:
 _080A6B64:
 	ldr r1, _080A6B6C @ =0x030010A0
 	ldr r0, _080A6B70 @ =0x080D32A0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B6A, 0x2
 _080A6B6C:
 	.word 0x030010A0
@@ -13716,7 +13731,7 @@ _080A6B70:
 _080A6B74:
 	ldr r1, _080A6B7C @ =0x030010A0
 	ldr r0, _080A6B80 @ =0x080D32B0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B7A, 0x2
 _080A6B7C:
 	.word 0x030010A0
@@ -13725,7 +13740,7 @@ _080A6B80:
 _080A6B84:
 	ldr r1, _080A6B8C @ =0x030010A0
 	ldr r0, _080A6B90 @ =0x080D32C0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B8A, 0x2
 _080A6B8C:
 	.word 0x030010A0
@@ -13734,7 +13749,7 @@ _080A6B90:
 _080A6B94:
 	ldr r1, _080A6B9C @ =0x030010A0
 	ldr r0, _080A6BA0 @ =0x080D32D0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6B9A, 0x2
 _080A6B9C:
 	.word 0x030010A0
@@ -13743,7 +13758,7 @@ _080A6BA0:
 _080A6BA4:
 	ldr r1, _080A6BAC @ =0x030010A0
 	ldr r0, _080A6BB0 @ =0x080D3390
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6BAA, 0x2
 _080A6BAC:
 	.word 0x030010A0
@@ -13752,7 +13767,7 @@ _080A6BB0:
 _080A6BB4:
 	ldr r1, _080A6BBC @ =0x030010A0
 	ldr r0, _080A6BC0 @ =0x080D33A0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6BBA, 0x2
 _080A6BBC:
 	.word 0x030010A0
@@ -13761,7 +13776,7 @@ _080A6BC0:
 _080A6BC4:
 	ldr r1, _080A6BCC @ =0x030010A0
 	ldr r0, _080A6BD0 @ =0x080D3510
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6BCA, 0x2
 _080A6BCC:
 	.word 0x030010A0
@@ -13770,7 +13785,7 @@ _080A6BD0:
 _080A6BD4:
 	ldr r1, _080A6BDC @ =0x030010A0
 	ldr r0, _080A6BE0 @ =0x080D3790
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6BDA, 0x2
 _080A6BDC:
 	.word 0x030010A0
@@ -13779,7 +13794,7 @@ _080A6BE0:
 _080A6BE4:
 	ldr r1, _080A6BEC @ =0x030010A0
 	ldr r0, _080A6BF0 @ =0x080D3B70
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6BEA, 0x2
 _080A6BEC:
 	.word 0x030010A0
@@ -13788,7 +13803,7 @@ _080A6BF0:
 _080A6BF4:
 	ldr r1, _080A6BFC @ =0x030010A0
 	ldr r0, _080A6C00 @ =0x080D3FD0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6BFA, 0x2
 _080A6BFC:
 	.word 0x030010A0
@@ -13797,7 +13812,7 @@ _080A6C00:
 _080A6C04:
 	ldr r1, _080A6C0C @ =0x030010A0
 	ldr r0, _080A6C10 @ =0x080D42C0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C0A, 0x2
 _080A6C0C:
 	.word 0x030010A0
@@ -13806,7 +13821,7 @@ _080A6C10:
 _080A6C14:
 	ldr r1, _080A6C1C @ =0x030010A0
 	ldr r0, _080A6C20 @ =0x080D42D0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C1A, 0x2
 _080A6C1C:
 	.word 0x030010A0
@@ -13815,7 +13830,7 @@ _080A6C20:
 _080A6C24:
 	ldr r1, _080A6C2C @ =0x030010A0
 	ldr r0, _080A6C30 @ =0x080D4390
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C2A, 0x2
 _080A6C2C:
 	.word 0x030010A0
@@ -13824,7 +13839,7 @@ _080A6C30:
 _080A6C34:
 	ldr r1, _080A6C3C @ =0x030010A0
 	ldr r0, _080A6C40 @ =0x080D43C0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C3A, 0x2
 _080A6C3C:
 	.word 0x030010A0
@@ -13833,7 +13848,7 @@ _080A6C40:
 _080A6C44:
 	ldr r1, _080A6C4C @ =0x030010A0
 	ldr r0, _080A6C50 @ =0x080D43D0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C4A, 0x2
 _080A6C4C:
 	.word 0x030010A0
@@ -13842,7 +13857,7 @@ _080A6C50:
 _080A6C54:
 	ldr r1, _080A6C5C @ =0x030010A0
 	ldr r0, _080A6C60 @ =0x080D43E0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C5A, 0x2
 _080A6C5C:
 	.word 0x030010A0
@@ -13851,7 +13866,7 @@ _080A6C60:
 _080A6C64:
 	ldr r1, _080A6C6C @ =0x030010A0
 	ldr r0, _080A6C70 @ =0x080D43F0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C6A, 0x2
 _080A6C6C:
 	.word 0x030010A0
@@ -13860,7 +13875,7 @@ _080A6C70:
 _080A6C74:
 	ldr r1, _080A6C7C @ =0x030010A0
 	ldr r0, _080A6C80 @ =0x080D4460
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C7A, 0x2
 _080A6C7C:
 	.word 0x030010A0
@@ -13869,7 +13884,7 @@ _080A6C80:
 _080A6C84:
 	ldr r1, _080A6C8C @ =0x030010A0
 	ldr r0, _080A6C90 @ =0x080D4470
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C8A, 0x2
 _080A6C8C:
 	.word 0x030010A0
@@ -13878,7 +13893,7 @@ _080A6C90:
 _080A6C94:
 	ldr r1, _080A6C9C @ =0x030010A0
 	ldr r0, _080A6CA0 @ =0x080D4480
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6C9A, 0x2
 _080A6C9C:
 	.word 0x030010A0
@@ -13887,7 +13902,7 @@ _080A6CA0:
 _080A6CA4:
 	ldr r1, _080A6CAC @ =0x030010A0
 	ldr r0, _080A6CB0 @ =0x080D44F0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6CAA, 0x2
 _080A6CAC:
 	.word 0x030010A0
@@ -13896,7 +13911,7 @@ _080A6CB0:
 _080A6CB4:
 	ldr r1, _080A6CBC @ =0x030010A0
 	ldr r0, _080A6CC0 @ =0x080D4850
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6CBA, 0x2
 _080A6CBC:
 	.word 0x030010A0
@@ -13905,7 +13920,7 @@ _080A6CC0:
 _080A6CC4:
 	ldr r1, _080A6CCC @ =0x030010A0
 	ldr r0, _080A6CD0 @ =0x080D49B0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6CCA, 0x2
 _080A6CCC:
 	.word 0x030010A0
@@ -13914,7 +13929,7 @@ _080A6CD0:
 _080A6CD4:
 	ldr r1, _080A6CDC @ =0x030010A0
 	ldr r0, _080A6CE0 @ =0x080D49E0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6CDA, 0x2
 _080A6CDC:
 	.word 0x030010A0
@@ -13923,7 +13938,7 @@ _080A6CE0:
 _080A6CE4:
 	ldr r1, _080A6CEC @ =0x030010A0
 	ldr r0, _080A6CF0 @ =0x080D4DC0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6CEA, 0x2
 _080A6CEC:
 	.word 0x030010A0
@@ -13932,7 +13947,7 @@ _080A6CF0:
 _080A6CF4:
 	ldr r1, _080A6CFC @ =0x030010A0
 	ldr r0, _080A6D00 @ =0x080D5290
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6CFA, 0x2
 _080A6CFC:
 	.word 0x030010A0
@@ -13941,7 +13956,7 @@ _080A6D00:
 _080A6D04:
 	ldr r1, _080A6D0C @ =0x030010A0
 	ldr r0, _080A6D10 @ =0x080D5610
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D0A, 0x2
 _080A6D0C:
 	.word 0x030010A0
@@ -13950,7 +13965,7 @@ _080A6D10:
 _080A6D14:
 	ldr r1, _080A6D1C @ =0x030010A0
 	ldr r0, _080A6D20 @ =0x080D5790
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D1A, 0x2
 _080A6D1C:
 	.word 0x030010A0
@@ -13959,7 +13974,7 @@ _080A6D20:
 _080A6D24:
 	ldr r1, _080A6D2C @ =0x030010A0
 	ldr r0, _080A6D30 @ =0x080D57A0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D2A, 0x2
 _080A6D2C:
 	.word 0x030010A0
@@ -13968,7 +13983,7 @@ _080A6D30:
 _080A6D34:
 	ldr r1, _080A6D3C @ =0x030010A0
 	ldr r0, _080A6D40 @ =0x080D5860
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D3A, 0x2
 _080A6D3C:
 	.word 0x030010A0
@@ -13977,7 +13992,7 @@ _080A6D40:
 _080A6D44:
 	ldr r1, _080A6D4C @ =0x030010A0
 	ldr r0, _080A6D50 @ =0x080D5870
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D4A, 0x2
 _080A6D4C:
 	.word 0x030010A0
@@ -13986,7 +14001,7 @@ _080A6D50:
 _080A6D54:
 	ldr r1, _080A6D5C @ =0x030010A0
 	ldr r0, _080A6D60 @ =0x080D5880
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D5A, 0x2
 _080A6D5C:
 	.word 0x030010A0
@@ -13995,7 +14010,7 @@ _080A6D60:
 _080A6D64:
 	ldr r1, _080A6D6C @ =0x030010A0
 	ldr r0, _080A6D70 @ =0x080D5920
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D6A, 0x2
 _080A6D6C:
 	.word 0x030010A0
@@ -14004,7 +14019,7 @@ _080A6D70:
 _080A6D74:
 	ldr r1, _080A6D7C @ =0x030010A0
 	ldr r0, _080A6D80 @ =0x080D5D70
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D7A, 0x2
 _080A6D7C:
 	.word 0x030010A0
@@ -14013,7 +14028,7 @@ _080A6D80:
 _080A6D84:
 	ldr r1, _080A6D8C @ =0x030010A0
 	ldr r0, _080A6D90 @ =0x080D61B0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D8A, 0x2
 _080A6D8C:
 	.word 0x030010A0
@@ -14022,7 +14037,7 @@ _080A6D90:
 _080A6D94:
 	ldr r1, _080A6D9C @ =0x030010A0
 	ldr r0, _080A6DA0 @ =0x080D6290
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6D9A, 0x2
 _080A6D9C:
 	.word 0x030010A0
@@ -14031,7 +14046,7 @@ _080A6DA0:
 _080A6DA4:
 	ldr r1, _080A6DAC @ =0x030010A0
 	ldr r0, _080A6DB0 @ =0x080D63B0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6DAA, 0x2
 _080A6DAC:
 	.word 0x030010A0
@@ -14040,7 +14055,7 @@ _080A6DB0:
 _080A6DB4:
 	ldr r1, _080A6DBC @ =0x030010A0
 	ldr r0, _080A6DC0 @ =0x080D64A0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6DBA, 0x2
 _080A6DBC:
 	.word 0x030010A0
@@ -14049,7 +14064,7 @@ _080A6DC0:
 _080A6DC4:
 	ldr r1, _080A6DCC @ =0x030010A0
 	ldr r0, _080A6DD0 @ =0x080D6580
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6DCA, 0x2
 _080A6DCC:
 	.word 0x030010A0
@@ -14058,7 +14073,7 @@ _080A6DD0:
 _080A6DD4:
 	ldr r1, _080A6DDC @ =0x030010A0
 	ldr r0, _080A6DE0 @ =0x080D6660
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6DDA, 0x2
 _080A6DDC:
 	.word 0x030010A0
@@ -14067,7 +14082,7 @@ _080A6DE0:
 _080A6DE4:
 	ldr r1, _080A6DEC @ =0x030010A0
 	ldr r0, _080A6DF0 @ =0x080D6820
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6DEA, 0x2
 _080A6DEC:
 	.word 0x030010A0
@@ -14076,7 +14091,7 @@ _080A6DF0:
 _080A6DF4:
 	ldr r1, _080A6DFC @ =0x030010A0
 	ldr r0, _080A6E00 @ =0x080D6830
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6DFA, 0x2
 _080A6DFC:
 	.word 0x030010A0
@@ -14085,7 +14100,7 @@ _080A6E00:
 _080A6E04:
 	ldr r1, _080A6E0C @ =0x030010A0
 	ldr r0, _080A6E10 @ =0x080D68B0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6E0A, 0x2
 _080A6E0C:
 	.word 0x030010A0
@@ -14094,7 +14109,7 @@ _080A6E10:
 _080A6E14:
 	ldr r1, _080A6E1C @ =0x030010A0
 	ldr r0, _080A6E20 @ =0x080D69E0
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6E1A, 0x2
 _080A6E1C:
 	.word 0x030010A0
@@ -14103,7 +14118,7 @@ _080A6E20:
 _080A6E24:
 	ldr r1, _080A6E2C @ =0x030010A0
 	ldr r0, _080A6E30 @ =0x080D6B20
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6E2A, 0x2
 _080A6E2C:
 	.word 0x030010A0
@@ -14112,7 +14127,7 @@ _080A6E30:
 _080A6E34:
 	ldr r1, _080A6E3C @ =0x030010A0
 	ldr r0, _080A6E40 @ =0x080D6B30
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6E3A, 0x2
 _080A6E3C:
 	.word 0x030010A0
@@ -14121,7 +14136,7 @@ _080A6E40:
 _080A6E44:
 	ldr r1, _080A6E4C @ =0x030010A0
 	ldr r0, _080A6E50 @ =0x080D6B40
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6E4A, 0x2
 _080A6E4C:
 	.word 0x030010A0
@@ -14130,7 +14145,7 @@ _080A6E50:
 _080A6E54:
 	ldr r1, _080A6E5C @ =0x030010A0
 	ldr r0, _080A6E60 @ =0x080D6B50
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6E5A, 0x2
 _080A6E5C:
 	.word 0x030010A0
@@ -14139,7 +14154,7 @@ _080A6E60:
 _080A6E64:
 	ldr r1, _080A6E6C @ =0x030010A0
 	ldr r0, _080A6E70 @ =0x080D6B60
-	b sub_080A6E78
+	b Bananas_Init
 	.incbin "baserom_e3.gba", 0xA6E6A, 0x2
 _080A6E6C:
 	.word 0x030010A0
@@ -14152,8 +14167,8 @@ _080A6E74:
 	ldr r1, _080A6E94 @ =0x030010A0
 	movs r0, #0
 
-	thumb_func_start sub_080A6E78
-sub_080A6E78:
+	thumb_func_start Bananas_Init
+Bananas_Init:
 _080A6E78:
 	str r0, [r1]
 	ldr r0, _080A6E94 @ =0x030010A0
@@ -14176,9 +14191,9 @@ _080A6E9C:
 	ldr r0, _080A6EB8 @ =0x030010A8
 	str r1, [r0]
 _080A6EA0:
-	bl sub_080A6EBC
-	bl sub_0800B880
-	bl sub_080A6EBC
+	bl Banana_GetAnim
+	bl AnimBank_SetShared
+	bl Banana_GetAnim
 	bl SharedTiles_Acquire
 	pop {r4}
 	pop {r0}
@@ -14187,21 +14202,21 @@ _080A6EA0:
 _080A6EB8:
 	.word 0x030010A8
 
-	thumb_func_start sub_080A6EBC
-sub_080A6EBC:
+	thumb_func_start Banana_GetAnim
+Banana_GetAnim:
 	push {r4, r5, lr}
 	movs r5, #0x1a
 	ldr r4, _080A6EE8 @ =gBackground
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A6188
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _080A6EE0
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A6134
+	bl Room_GetBonusType
 	cmp r0, #1
 	bne _080A6EE0
 	movs r5, #0x75
@@ -14241,7 +14256,7 @@ _080A7084:
 	bne _080A70A2
 	ldr r0, [r4]
 	movs r1, #0x20
-	bl sub_0800C440
+	bl Sprite_AdvanceFramePingPong
 _080A70A2:
 	pop {r4}
 	pop {r0}
@@ -14253,15 +14268,15 @@ _080A70AC:
 _080A70B0:
 	.word gGamePaused
 
-	thumb_func_start sub_080A70B4
-sub_080A70B4:
+	thumb_func_start Bananas_CreateDrawSprite
+Bananas_CreateDrawSprite:
 	push {r4, lr}
 	ldr r4, _080A70E8 @ =0x03001098
 	ldr r0, [r4]
 	cmp r0, #0
 	bne _080A70D0
 	ldr r0, _080A70EC @ =0x080A70F5
-	bl sub_08009E40
+	bl Sprite_CreateRaw
 	str r0, [r4]
 	ldr r1, _080A70F0 @ =0x03000428
 	ldr r2, [r1]
@@ -14345,19 +14360,19 @@ _080A7114:
 	adds r0, r7, #0
 	str r0, [sp, #0x40]
 	str r0, [sp, #0x3c]
-	ldr r5, _080A73AC @ =0x0300090C
+	ldr r5, _080A73AC @ =gPartnerActor
 	ldr r0, [r5]
 	cmp r0, #0
 	beq _080A71B2
 	adds r4, r0, #0
 	adds r4, #0x74
 	adds r0, #0x8c
-	bl sub_08007B90
+	bl CollisionNode_IsRegistered
 	cmp r0, #0
 	bne _080A7186
 	ldr r0, [r5]
 	adds r0, #0xa4
-	bl sub_08007BA4
+	bl Sensor_IsRegistered
 	cmp r0, #0
 	beq _080A71B2
 _080A7186:
@@ -14401,7 +14416,7 @@ _080A71B2:
 	adds r4, r0, #0
 	adds r4, #0x70
 	adds r0, #0x88
-	bl sub_08007BA4
+	bl Sensor_IsRegistered
 	cmp r0, #0
 	beq _080A720C
 	ldr r3, [r4, #8]
@@ -14454,8 +14469,8 @@ _080A720C:
 	asrs r0, r0, #0x18
 	lsls r0, r0, #0xc
 	str r0, [sp, #0x18]
-	bl sub_080A6EBC
-	bl sub_0800BA80
+	bl Banana_GetAnim
+	bl SharedTiles_GetFirstTile
 	lsls r0, r0, #1
 	str r0, [sp, #0x1c]
 	ldr r0, [r4]
@@ -14635,7 +14650,7 @@ _080A738C:
 	movs r4, #1
 	adds r0, r5, #0
 	adds r1, r3, #0
-	bl sub_080A7634
+	bl FlyingBanana_Add
 	ldr r0, _080A73C4 @ =0x030010A8
 	ldr r0, [r0]
 	adds r0, r0, r7
@@ -14648,7 +14663,7 @@ _080A73A4:
 _080A73A8:
 	.word gPlayerActor
 _080A73AC:
-	.word 0x0300090C
+	.word gPartnerActor
 _080A73B0:
 	.word gPlayerData
 _080A73B4:
@@ -14686,7 +14701,7 @@ _080A73CC:
 	orrs r2, r0
 	adds r0, r3, #0
 	adds r1, r5, #0
-	bl sub_0800C54C
+	bl Oam_AddEntry
 	b _080A749A
 	.incbin "baserom_e3.gba", 0xA73FE, 0x2
 _080A7400:
@@ -14768,7 +14783,7 @@ _080A7474:
 	ldr r3, [r3]
 	lsls r3, r3, #0xa
 	orrs r2, r3
-	bl sub_0800C54C
+	bl Oam_AddEntry
 _080A749A:
 	movs r7, #4
 	add r8, r7
@@ -14854,8 +14869,8 @@ sub_080A7528:
 	mov r7, sb
 	mov r6, r8
 	push {r6, r7}
-	bl sub_080A6EBC
-	bl sub_0800BA80
+	bl Banana_GetAnim
+	bl SharedTiles_GetFirstTile
 	lsls r0, r0, #1
 	mov sb, r0
 	ldr r0, _080A75D8 @ =gFrameCount
@@ -14868,7 +14883,7 @@ sub_080A7528:
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	lsls r7, r0, #0xc
-	ldr r0, _080A75E0 @ =0x03001094
+	ldr r0, _080A75E0 @ =gFlyingBananas
 	ldr r4, [r0]
 	movs r6, #0x18
 _080A7556:
@@ -14915,7 +14930,7 @@ _080A7556:
 	orrs r2, r0
 	adds r0, r5, #0
 	adds r1, r3, #0
-	bl sub_0800C54C
+	bl Oam_AddEntry
 _080A75B0:
 	ldrh r0, [r4, #2]
 	subs r0, #1
@@ -14925,7 +14940,7 @@ _080A75B0:
 	cmp r0, #0
 	bne _080A75C4
 	strh r0, [r4]
-	bl sub_080A75E8
+	bl Banana_Collect
 _080A75C4:
 	adds r4, #0x18
 	subs r6, #1
@@ -14942,14 +14957,14 @@ _080A75D8:
 _080A75DC:
 	.word 0x0300109C
 _080A75E0:
-	.word 0x03001094
+	.word gFlyingBananas
 _080A75E4:
 	.word 0x000001FF
 
-	thumb_func_start sub_080A75E8
-sub_080A75E8:
+	thumb_func_start Banana_Collect
+Banana_Collect:
 	push {lr}
-	bl sub_080A6EBC
+	bl Banana_GetAnim
 	cmp r0, #0x75
 	bne _080A760C
 	ldr r0, _080A7608 @ =gGameState
@@ -14980,21 +14995,21 @@ _080A760C:
 	strh r0, [r1]
 	movs r0, #0x3c
 	movs r1, #1
-	bl sub_080A4F80
+	bl ExtraLife_Queue
 _080A762C:
 	pop {r0}
 	bx r0
 _080A7630:
 	.word gGameState
 
-	thumb_func_start sub_080A7634
-sub_080A7634:
+	thumb_func_start FlyingBanana_Add
+FlyingBanana_Add:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	adds r3, r0, #0
 	mov r8, r2
-	ldr r0, _080A767C @ =0x03001094
+	ldr r0, _080A767C @ =gFlyingBananas
 	ldr r4, [r0]
 	movs r2, #0
 	movs r0, #0x14
@@ -15025,7 +15040,7 @@ _080A764A:
 	str r0, [r4, #0x14]
 	b _080A7688
 _080A767C:
-	.word 0x03001094
+	.word gFlyingBananas
 _080A7680:
 	adds r4, #0x18
 	adds r2, #1
@@ -15055,10 +15070,10 @@ sub_080A7694:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A76B0
-sub_080A76B0:
+	thumb_func_start FlyingBanana_FlushAll
+FlyingBanana_FlushAll:
 	push {r4, r5, lr}
-	ldr r0, _080A76D8 @ =0x03001094
+	ldr r0, _080A76D8 @ =gFlyingBananas
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080A76D2
@@ -15069,7 +15084,7 @@ _080A76BE:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	beq _080A76CA
-	bl sub_080A75E8
+	bl Banana_Collect
 _080A76CA:
 	adds r4, #0x18
 	subs r5, #1
@@ -15080,7 +15095,7 @@ _080A76D2:
 	pop {r0}
 	bx r0
 _080A76D8:
-	.word 0x03001094
+	.word gFlyingBananas
 
 	thumb_func_start sub_080A76DC
 sub_080A76DC:
@@ -15098,16 +15113,16 @@ sub_080A76E8:
 	bx r0
 	.incbin "baserom_e3.gba", 0xA76F2, 0x2
 
-	thumb_func_start sub_080A76F4
-sub_080A76F4:
+	thumb_func_start SoundVCount
+SoundVCount:
 	push {lr}
-	bl sub_080A8DBC
+	bl Snd_ProcessSongRequest
 	pop {r0}
 	bx r0
 	.incbin "baserom_e3.gba", 0xA76FE, 0x2
 
-	thumb_func_start sub_080A7700
-sub_080A7700:
+	thumb_func_start PlaySong
+PlaySong:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Snd_GetCurrentSong
@@ -15166,7 +15181,7 @@ Snd_RequestSong:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA8C50, 0x8
 _080A8C58:
-	ldr r1, _080A8F40 @ =0x03001534
+	ldr r1, _080A8F40 @ =gSongRequest
 	str r0, [r1]
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -15260,7 +15275,7 @@ sub_080A8C96:
 	str r1, [r0]
 	movs r1, #0
 	mvns r1, r1
-	ldr r0, _080A8F88 @ =0x03001534
+	ldr r0, _080A8F88 @ =gSongRequest
 	str r1, [r0]
 	ldr r0, _080A8F8C @ =gCurrentSong
 	str r1, [r0]
@@ -15293,9 +15308,9 @@ sub_080A8C96:
 	bl sub_080A952C
 	bl Snd_ResetSfxChannels
 	movs r0, #0x80
-	bl sub_080A9268
+	bl Snd_SetMusicVolume
 	movs r0, #0x80
-	bl sub_080A926E
+	bl Snd_SetSfxVolume
 	bl Snd_ResetTrackVolumes
 	bl sub_080A957A
 	ldr r1, _080A8FA4 @ =0x080A771C
@@ -15341,8 +15356,8 @@ _080A8D82:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A8DBC
-sub_080A8DBC:
+	thumb_func_start Snd_ProcessSongRequest
+Snd_ProcessSongRequest:
 	movs r0, #0
 	ldr r1, _080A8FD8 @ =0x03001464
 	str r0, [r1]
@@ -15368,7 +15383,7 @@ sub_080A8DBC:
 	bx r1
 	.incbin "baserom_e3.gba", 0xA8DEA, 0x8
 _080A8DF2:
-	ldr r0, _080A8FF0 @ =0x03001534
+	ldr r0, _080A8FF0 @ =gSongRequest
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _080A8E9A
@@ -15438,7 +15453,7 @@ _080A8E46:
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _080A8E8A
-	bl sub_080A96C0
+	bl Snd_SeekToSection
 	ldr r0, _080A9030 @ =0x03002790
 	movs r1, #0
 	mvns r1, r1
@@ -15481,7 +15496,7 @@ _080A8F38:
 _080A8F3C:
 	.word sub_080A9474+1
 _080A8F40:
-	.word 0x03001534
+	.word gSongRequest
 _080A8F44:
 	.word 0x03004408
 _080A8F48:
@@ -15517,7 +15532,7 @@ _080A8F80:
 _080A8F84:
 	.word 0x03004408
 _080A8F88:
-	.word 0x03001534
+	.word gSongRequest
 _080A8F8C:
 	.word gCurrentSong
 _080A8F90:
@@ -15569,7 +15584,7 @@ _080A8FE8:
 _080A8FEC:
 	.word sub_080A9474+1
 _080A8FF0:
-	.word 0x03001534
+	.word gSongRequest
 _080A8FF4:
 	.word gCurrentSong
 _080A8FF8:
@@ -15878,21 +15893,21 @@ Snd_StopSong:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A9268
-sub_080A9268:
-	ldr r1, _080A9340 @ =0x03002794
+	thumb_func_start Snd_SetMusicVolume
+Snd_SetMusicVolume:
+	ldr r1, _080A9340 @ =gMusicVolume
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start sub_080A926E
-sub_080A926E:
-	ldr r1, _080A9344 @ =0x030014B4
+	thumb_func_start Snd_SetSfxVolume
+Snd_SetSfxVolume:
+	ldr r1, _080A9344 @ =gSfxVolume
 	str r0, [r1]
 	bx lr
 	.incbin "baserom_e3.gba", 0xA9274, 0x42
 
-	thumb_func_start sub_080A92B6
-sub_080A92B6:
+	thumb_func_start Sfx_Release
+Sfx_Release:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -15958,9 +15973,9 @@ _080A9338:
 _080A933C:
 	.word gCurrentSong
 _080A9340:
-	.word 0x03002794
+	.word gMusicVolume
 _080A9344:
-	.word 0x030014B4
+	.word gSfxVolume
 	.incbin "baserom_e3.gba", 0xA9348, 0x10
 _080A9358:
 	.word gSfxChannels
@@ -16393,8 +16408,8 @@ _080A96AC:
 	.word 0x03001580
 	.incbin "baserom_e3.gba", 0xA96B0, 0x10
 
-	thumb_func_start sub_080A96C0
-sub_080A96C0:
+	thumb_func_start Snd_SeekToSection
+Snd_SeekToSection:
 	ldr r0, _080A9734 @ =0x03002790
 	ldr r1, [r0]
 	ldr r0, _080A9738 @ =0x03001474

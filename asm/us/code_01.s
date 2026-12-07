@@ -4,8 +4,8 @@ _08010000:
 _08010004:
 	.word 0x04000008
 
-	thumb_func_start sub_08010008
-sub_08010008:
+	thumb_func_start Background_Free
+Background_Free:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -31,7 +31,7 @@ _08010022:
 	mov sl, r4
 	cmp r0, #0
 	beq _08010078
-	bl sub_08004FF0
+	bl FreeIfHeapPtr
 	movs r3, #0
 	ldr r7, _08010100 @ =gBackground
 	movs r0, #0x54
@@ -81,7 +81,7 @@ _08010078:
 	adds r0, #0x1c
 	adds r0, r0, r3
 	ldr r0, [r0]
-	bl sub_08004FF0
+	bl FreeIfHeapPtr
 	movs r3, #0
 	ldr r7, _08010100 @ =gBackground
 	movs r0, #0x54
@@ -121,7 +121,7 @@ _080100D8:
 	ldr r4, _08010100 @ =gBackground
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_08004FF0
+	bl FreeIfHeapPtr
 	ldr r0, [r4]
 	bl Free
 	movs r0, #0
@@ -137,8 +137,8 @@ _080100F2:
 _08010100:
 	.word gBackground
 
-	thumb_func_start sub_08010104
-sub_08010104:
+	thumb_func_start Background_LoadLayer
+Background_LoadLayer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -286,7 +286,7 @@ _080101DC:
 _0801021C:
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl sub_08010244
+	bl Background_LoadLayerMap
 _08010224:
 	ldr r0, [sp, #4]
 	cmp r0, #0
@@ -306,8 +306,8 @@ _0801022C:
 _08010240:
 	.word gBackground
 
-	thumb_func_start sub_08010244
-sub_08010244:
+	thumb_func_start Background_LoadLayerMap
+Background_LoadLayerMap:
 	push {r4, lr}
 	sub sp, #4
 	adds r3, r0, #0
@@ -659,8 +659,8 @@ _080105FC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801060C
-sub_0801060C:
+	thumb_func_start Background_Update
+Background_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -694,7 +694,7 @@ _08010632:
 	cmp r0, #0
 	beq _0801064E
 	adds r0, r4, #0
-	bl sub_0800FEC8
+	bl BgLayer_RedrawAll
 _0801064E:
 	ldrh r1, [r4, #0x2a]
 	movs r0, #8
@@ -709,9 +709,9 @@ _0801064E:
 	cmp r0, #0
 	bne _08010680
 	adds r0, r4, #0
-	bl sub_080106E8
+	bl BgLayer_StreamRows
 	adds r0, r4, #0
-	bl sub_08011140
+	bl BgLayer_StreamColumns
 	b _080106A6
 _08010674:
 	.word 0x04000010
@@ -727,15 +727,15 @@ _08010680:
 	cmp r5, r8
 	bge _0801069A
 	adds r0, r4, #0
-	bl sub_080119C0
+	bl BgLayer_StreamRowsTiles
 	adds r0, r4, #0
-	bl sub_08012FF8
+	bl BgLayer_StreamColumnsTiles
 	b _080106A6
 _0801069A:
 	adds r0, r4, #0
-	bl sub_080106E8
+	bl BgLayer_StreamRows
 	adds r0, r4, #0
-	bl sub_08011140
+	bl BgLayer_StreamColumns
 _080106A6:
 	ldrh r1, [r4, #0x2a]
 	movs r0, #0x40
@@ -773,8 +773,8 @@ _080106CE:
 _080106E4:
 	.word 0x0000FFDF
 
-	thumb_func_start sub_080106E8
-sub_080106E8:
+	thumb_func_start BgLayer_StreamRows
+BgLayer_StreamRows:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2157,8 +2157,8 @@ _08011130:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08011140
-sub_08011140:
+	thumb_func_start BgLayer_StreamColumns
+BgLayer_StreamColumns:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3302,8 +3302,8 @@ _080119B0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080119C0
-sub_080119C0:
+	thumb_func_start BgLayer_StreamRowsTiles
+BgLayer_StreamRowsTiles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6213,8 +6213,8 @@ _08012FE6:
 	bx r0
 	.incbin "baserom_us.gba", 0x12FF6, 0x2
 
-	thumb_func_start sub_08012FF8
-sub_08012FF8:
+	thumb_func_start BgLayer_StreamColumnsTiles
+BgLayer_StreamColumnsTiles:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8777,13 +8777,13 @@ _080144FE:
 	bx r1
 	.incbin "baserom_us.gba", 0x14502, 0x2
 
-	thumb_func_start sub_08014504
-sub_08014504:
+	thumb_func_start HDma_Nullsub
+HDma_Nullsub:
 	bx lr
 	.incbin "baserom_us.gba", 0x14506, 0x22
 
-	thumb_func_start sub_08014528
-sub_08014528:
+	thumb_func_start HDma_Init
+HDma_Init:
 	push {lr}
 	ldr r1, _08014544 @ =0x03001110
 	ldr r0, _08014548 @ =0x040000B0
@@ -8794,7 +8794,7 @@ sub_08014528:
 	strb r0, [r1, #0x1d]
 	adds r1, #0x3d
 	strb r0, [r1]
-	bl sub_0801454C
+	bl HDma_ResetAll
 	pop {r0}
 	bx r0
 _08014544:
@@ -8802,8 +8802,8 @@ _08014544:
 _08014548:
 	.word 0x040000B0
 
-	thumb_func_start sub_0801454C
-sub_0801454C:
+	thumb_func_start HDma_ResetAll
+HDma_ResetAll:
 	push {r4, r5, r6, r7, lr}
 	movs r6, #0
 	ldr r5, _08014594 @ =0x03001110
@@ -8811,7 +8811,7 @@ sub_0801454C:
 	adds r4, r5, #0
 _08014556:
 	adds r0, r6, #0
-	bl sub_080146BC
+	bl HDma_Stop
 	lsls r1, r6, #5
 	adds r0, r5, #0
 	adds r0, #0xc
@@ -8847,8 +8847,8 @@ _08014598:
 _0801459C:
 	.word 0x030001F8
 
-	thumb_func_start sub_080145A0
-sub_080145A0:
+	thumb_func_start HDma_Setup
+HDma_Setup:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8904,7 +8904,7 @@ _080145FE:
 	movs r0, #0
 	strb r0, [r4, #0x1d]
 	mov r0, r8
-	bl sub_08014710
+	bl HDma_Enable
 	pop {r3, r4}
 	mov r8, r3
 	mov sb, r4
@@ -8913,8 +8913,8 @@ _080145FE:
 	bx r0
 	.incbin "baserom_us.gba", 0x1461A, 0x36
 
-	thumb_func_start sub_08014650
-sub_08014650:
+	thumb_func_start HDma_SwapBuffers
+HDma_SwapBuffers:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, [r1, #0xc]
@@ -8934,8 +8934,8 @@ _0801466A:
 	bx r0
 	.incbin "baserom_us.gba", 0x1466E, 0x2
 
-	thumb_func_start sub_08014670
-sub_08014670:
+	thumb_func_start HDma_FrameUpdate
+HDma_FrameUpdate:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	ldr r0, _080146B0 @ =gFrameCount
@@ -8958,10 +8958,10 @@ _08014686:
 	cmp r6, #0
 	beq _0801469C
 	adds r0, r4, #0
-	bl sub_08014650
+	bl HDma_SwapBuffers
 _0801469C:
 	adds r0, r4, #0
-	bl sub_08015BB0
+	bl HDma_Start
 _080146A2:
 	adds r5, #1
 	cmp r5, #1
@@ -8977,8 +8977,8 @@ _080146B4:
 _080146B8:
 	.word 0x03001110
 
-	thumb_func_start sub_080146BC
-sub_080146BC:
+	thumb_func_start HDma_Stop
+HDma_Stop:
 	push {r4, lr}
 	lsls r0, r0, #5
 	ldr r1, _080146DC @ =0x03001110
@@ -8987,7 +8987,7 @@ sub_080146BC:
 	cmp r0, #0
 	bne _080146D0
 	ldr r0, [r4, #0x18]
-	bl sub_08015B80
+	bl Dma_Stop
 _080146D0:
 	movs r0, #1
 	strb r0, [r4, #0x1d]
@@ -8998,8 +8998,8 @@ _080146D0:
 _080146DC:
 	.word 0x03001110
 
-	thumb_func_start sub_080146E0
-sub_080146E0:
+	thumb_func_start HDma_IsActive
+HDma_IsActive:
 	push {lr}
 	lsls r0, r0, #5
 	ldr r1, _080146F4 @ =0x03001110
@@ -9019,8 +9019,8 @@ _080146FA:
 	bx r1
 	.incbin "baserom_us.gba", 0x146FE, 0x2
 
-	thumb_func_start sub_08014700
-sub_08014700:
+	thumb_func_start HDma_Disable
+HDma_Disable:
 	lsls r0, r0, #5
 	ldr r1, _0801470C @ =0x03001110
 	adds r0, r0, r1
@@ -9030,8 +9030,8 @@ sub_08014700:
 _0801470C:
 	.word 0x03001110
 
-	thumb_func_start sub_08014710
-sub_08014710:
+	thumb_func_start HDma_Enable
+HDma_Enable:
 	lsls r0, r0, #5
 	ldr r1, _0801471C @ =0x03001110
 	adds r0, r0, r1
@@ -9042,8 +9042,8 @@ _0801471C:
 	.word 0x03001110
 	.incbin "baserom_us.gba", 0x14720, 0x38
 
-	thumb_func_start sub_08014758
-sub_08014758:
+	thumb_func_start HDma_GetLineTarget
+HDma_GetLineTarget:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -9128,7 +9128,7 @@ sub_080148C4:
 	lsls r4, r4, #0x10
 	asrs r5, r4, #0x10
 	adds r0, r5, #0
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	adds r0, r5, #0
 	bl SharedTiles_Acquire
 	adds r0, r5, #0
@@ -9138,7 +9138,7 @@ sub_080148C4:
 	adds r0, r5, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800A144
+	bl AnimBank_GetFrameTile
 	strh r0, [r6, #0x18]
 	adds r0, r6, #0
 	adds r0, #0x4c
@@ -9576,7 +9576,7 @@ _08014C38:
 sub_08014C4C:
 	push {r4, r5, r6, lr}
 	sub sp, #4
-	bl sub_0800B6B0
+	bl Oam_GetFreeCount
 	str r0, [sp]
 	ldr r0, _08014C8C @ =0x0300115C
 	ldr r0, [r0]
@@ -9602,7 +9602,7 @@ _08014C74:
 	mov r1, sp
 	movs r2, #0
 	movs r3, #0
-	bl sub_08015C00
+	bl Particles_BuildOam_Thumb
 	b _08014CA4
 	.incbin "baserom_us.gba", 0x14C8A, 0x2
 _08014C8C:
@@ -9616,7 +9616,7 @@ _08014C94:
 	ldr r3, [r0, #0x5c]
 	adds r0, r4, #0
 	mov r1, sp
-	bl sub_08015C00
+	bl Particles_BuildOam_Thumb
 _08014CA4:
 	movs r1, #0x40
 	ands r1, r5
@@ -9783,8 +9783,8 @@ ResetBlendRegs:
 _08014E04:
 	.word 0x04000050
 
-	thumb_func_start sub_08014E08
-sub_08014E08:
+	thumb_func_start Blend_SetEffect
+Blend_SetEffect:
 	push {lr}
 	adds r2, r0, #0
 	ldr r3, _08014E28 @ =0x04000050
@@ -9823,8 +9823,8 @@ _08014E44:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08014E48
-sub_08014E48:
+	thumb_func_start Blend_SetFirstTarget
+Blend_SetFirstTarget:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08014ECC @ =0x04000050
@@ -9906,8 +9906,8 @@ _08014ED4:
 _08014ED8:
 	.word 0x0000FFE0
 
-	thumb_func_start sub_08014EDC
-sub_08014EDC:
+	thumb_func_start Blend_SetEva
+Blend_SetEva:
 	ldr r2, _08014EF0 @ =0x04000052
 	ldrh r3, [r2]
 	ldr r1, _08014EF4 @ =0x0000FFE0
@@ -9923,8 +9923,8 @@ _08014EF0:
 _08014EF4:
 	.word 0x0000FFE0
 
-	thumb_func_start sub_08014EF8
-sub_08014EF8:
+	thumb_func_start Blend_SetSecondTarget
+Blend_SetSecondTarget:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, _08014F98 @ =0x04000050
@@ -10020,8 +10020,8 @@ _08014FA0:
 _08014FA4:
 	.word 0x0000E0FF
 
-	thumb_func_start sub_08014FA8
-sub_08014FA8:
+	thumb_func_start Blend_SetEvb
+Blend_SetEvb:
 	ldr r2, _08014FBC @ =0x04000052
 	ldrh r3, [r2]
 	ldr r1, _08014FC0 @ =0x0000E0FF
@@ -10036,7 +10036,15 @@ _08014FBC:
 	.word 0x04000052
 _08014FC0:
 	.word 0x0000E0FF
-	.incbin "baserom_us.gba", 0x14FC4, 0xC
+
+	thumb_func_start Blend_SetBrightness
+Blend_SetBrightness:
+	ldr r1, _08014FCC @ =0x04000054
+	strh r0, [r1]
+	bx lr
+	.incbin "baserom_us.gba", 0x14FCA, 0x2
+_08014FCC:
+	.word 0x04000054
 
 	thumb_func_start sub_08014FD0
 sub_08014FD0:
@@ -10055,10 +10063,10 @@ sub_08014FD0:
 	asrs r2, r2, #0x10
 	asrs r4, r4, #0x10
 	adds r0, r0, r2
-	bl sub_08014EDC
+	bl Blend_SetEva
 	adds r5, r5, r4
 	adds r0, r5, #0
-	bl sub_08014FA8
+	bl Blend_SetEvb
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -11271,16 +11279,16 @@ _08015AF4:
 	bx lr
 	.incbin "baserom_us.gba", 0x15B14, 0xC
 
-	thumb_func_start sub_08015B20
-sub_08015B20:
+	thumb_func_start FixedMul16_Thumb
+FixedMul16_Thumb:
 	bx pc
 	.incbin "baserom_us.gba", 0x15B22, 0x2
 
 FixedMul16:
 	.incbin "baserom_us.gba", 0x15B24, 0x5C
 
-	thumb_func_start sub_08015B80
-sub_08015B80:
+	thumb_func_start Dma_Stop
+Dma_Stop:
 	push {r1, r2}
 	ldr r1, _08015B9C @ =0x03001150
 	str r1, [r0, #4]
@@ -11301,13 +11309,13 @@ _08015BA0:
 	.word 0x00008060
 	.incbin "baserom_us.gba", 0x15BA4, 0xC
 
-	thumb_func_start sub_08015BB0
-sub_08015BB0:
+	thumb_func_start HDma_Start
+HDma_Start:
 	push {lr}
 	push {r4, r5}
 	adds r1, r0, #0
 	ldr r0, [r0, #0x18]
-	bl sub_08015B80
+	bl Dma_Stop
 	ldrb r2, [r1, #0x1c]
 	cmp r2, #1
 	beq _08015BEC
@@ -11342,8 +11350,8 @@ _08015BF4:
 	.word 0x0000A260
 	.incbin "baserom_us.gba", 0x15BF8, 0x8
 
-	thumb_func_start sub_08015C00
-sub_08015C00:
+	thumb_func_start Particles_BuildOam_Thumb
+Particles_BuildOam_Thumb:
 	bx pc
 	.incbin "baserom_us.gba", 0x15C02, 0x2
 
@@ -11429,7 +11437,7 @@ _08015C6A:
 	lsls r2, r2, #4
 	adds r2, r2, r7
 	push {r3}
-	bl sub_0800C600
+	bl Oam_AddEntry
 	pop {r3}
 _08015CAC:
 	adds r3, #0x14
@@ -11612,8 +11620,8 @@ _08015DE6:
 	bx r0
 	.incbin "baserom_us.gba", 0x15DEC, 0x2C
 
-	thumb_func_start sub_08015E18
-sub_08015E18:
+	thumb_func_start Grid_CellX
+Grid_CellX:
 	push {lr}
 	ldr r2, [r0]
 	cmp r1, r2
@@ -11633,8 +11641,8 @@ _08015E2A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08015E38
-sub_08015E38:
+	thumb_func_start Grid_CellY
+Grid_CellY:
 	push {lr}
 	ldr r2, [r0, #4]
 	cmp r1, r2
@@ -11654,8 +11662,8 @@ _08015E4A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08015E58
-sub_08015E58:
+	thumb_func_start Grid_GetCell
+Grid_GetCell:
 	push {r4, lr}
 	movs r4, #0x14
 	ldrsh r3, [r0, r4]
@@ -11669,8 +11677,8 @@ sub_08015E58:
 	bx r1
 	.incbin "baserom_us.gba", 0x15E6E, 0x2
 
-	thumb_func_start sub_08015E70
-sub_08015E70:
+	thumb_func_start Grid_CollectCellsInRect
+Grid_CollectCellsInRect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11684,20 +11692,20 @@ sub_08015E70:
 	ldr r7, [sp, #0x24]
 	ldr r6, [sp, #0x28]
 	adds r1, r4, #0
-	bl sub_08015E18
+	bl Grid_CellX
 	adds r4, r0, #0
 	mov r0, sl
 	adds r1, r7, #0
-	bl sub_08015E18
+	bl Grid_CellX
 	adds r7, r0, #0
 	adds r5, r7, #0
 	mov r0, sl
 	mov r1, r8
-	bl sub_08015E38
+	bl Grid_CellY
 	mov r8, r0
 	mov r0, sl
 	adds r1, r6, #0
-	bl sub_08015E38
+	bl Grid_CellY
 	adds r6, r0, #0
 	cmp r4, r7
 	ble _08015EB8
@@ -11725,7 +11733,7 @@ _08015ED6:
 	mov r0, sl
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_08015E58
+	bl Grid_GetCell
 	mov r2, sb
 	ldm r2!, {r3}
 	lsls r1, r3, #2
@@ -11942,7 +11950,7 @@ _08016028:
 	beq _08016050
 	lsls r1, r1, #2
 	movs r2, #8
-	bl sub_08004B20
+	bl Realloc
 	b _08016058
 _08016048:
 	.word 0x03001190
@@ -12243,7 +12251,7 @@ _080164D0:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A7828
+	bl Room_TestFlag20000
 	cmp r0, #0
 	beq _0801653C
 	adds r0, r7, #0
@@ -12256,7 +12264,7 @@ _0801653C:
 	ldr r0, [r4]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_080A7828
+	bl Room_TestFlag20000
 	cmp r0, #0
 	beq _080165B0
 	movs r1, #0xbe
@@ -12314,7 +12322,7 @@ _080165B0:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A7840
+	bl Room_TestFlag10000
 	cmp r0, #0
 	beq _08016634
 	movs r2, #0xbe
@@ -12413,7 +12421,7 @@ _08016634:
 	ldr r2, [r4]
 	str r2, [sp]
 	movs r2, #3
-	bl sub_08003D94
+	bl Zones_FindAt
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _080166B0
@@ -12440,7 +12448,7 @@ _080166B0:
 	ldr r0, [r0]
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
-	bl sub_08003788
+	bl Terrain_GetGroundY
 	str r0, [r7, #4]
 	ldr r0, _08016718 @ =0x08016A55
 	str r0, [r7, #0x5c]
@@ -12560,7 +12568,7 @@ _0801678C:
 	adds r2, r2, r5
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_08007C08
+	bl Hitbox_Set
 	mov r1, sb
 	ldr r0, [r1]
 	add r0, r8
@@ -12591,7 +12599,7 @@ _080167D2:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r2, #0x6c
-	bl sub_08007C08
+	bl Hitbox_Set
 	ldr r0, [r4]
 	adds r0, #0xa4
 	bl Sensor_Register
@@ -12657,7 +12665,7 @@ _08016824:
 	ldr r0, [r6, #0x1c]
 	ldrb r0, [r0, #3]
 	strb r0, [r1, #3]
-	bl sub_0805C910
+	bl Partner_IsRejoining
 	cmp r0, #0
 	beq _08016884
 	ldr r0, _080168E8 @ =gGameState
@@ -12665,14 +12673,14 @@ _08016824:
 	cmp r0, #0
 	bne _08016894
 _08016884:
-	bl sub_0805C88C
+	bl Partner_IsFrozen
 	cmp r0, #0
 	beq _080168C2
 	bl sub_08062E18
 	cmp r0, #0
 	beq _080168C2
 _08016894:
-	ldr r0, _080168EC @ =0x0300087C
+	ldr r0, _080168EC @ =gPartnerActor
 	ldr r2, [r0]
 	lsls r0, r4, #2
 	adds r0, r0, r4
@@ -12718,7 +12726,7 @@ _080168E4:
 _080168E8:
 	.word gGameState
 _080168EC:
-	.word 0x0300087C
+	.word gPartnerActor
 
 	thumb_func_start sub_080168F0
 sub_080168F0:
@@ -12811,7 +12819,7 @@ _08016978:
 	bl sub_080631F4
 	cmp r0, #0
 	beq _080169D8
-	bl sub_080631B4
+	bl Player_IsLosingLife
 	cmp r0, #0
 	bne _080169D8
 	ldr r0, _080169E8 @ =gPlayerData
@@ -12875,7 +12883,7 @@ sub_080169F4:
 	ldr r1, [r2, #4]
 	ldr r2, _08016A20 @ =0xFFFFF400
 	adds r1, r1, r2
-	bl sub_08062654
+	bl HitEffect_SpawnDefault
 	pop {r0}
 	bx r0
 _08016A1C:
@@ -12956,7 +12964,7 @@ sub_08016A74:
 	str r2, [sp, #4]
 	movs r2, #3
 	add r3, sp, #8
-	bl sub_08003EBC
+	bl Zones_FindAtOrBelow
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	bne _08016AD0
@@ -13013,7 +13021,7 @@ sub_08016AF4:
 	adds r1, r1, r2
 	ldr r2, [r7, #4]
 	movs r3, #0
-	bl sub_080037C8
+	bl Terrain_GetGroundDistanceEx
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -13031,7 +13039,7 @@ _08016B26:
 	adds r1, r1, r3
 	ldr r2, [r7, #4]
 	movs r3, #0
-	bl sub_080037C8
+	bl Terrain_GetGroundDistanceEx
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -13170,7 +13178,7 @@ _08016C4C:
 	ldr r0, [r0]
 	movs r4, #6
 	ldrsh r0, [r0, r4]
-	bl sub_080A7828
+	bl Room_TestFlag20000
 	cmp r0, #0
 	beq _08016CF8
 	movs r0, #0xac
@@ -13185,7 +13193,7 @@ _08016C4C:
 	ldr r0, [r0]
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
-	bl sub_08003BE0
+	bl Terrain_GetGroundAttr
 	movs r1, #0x80
 	lsls r1, r1, #7
 	adds r5, r0, r1
@@ -13296,7 +13304,7 @@ sub_08016D18:
 	str r2, [sp, #4]
 	movs r2, #3
 	add r3, sp, #8
-	bl sub_08003EBC
+	bl Zones_FindAtOrBelow
 	ldr r0, [sp, #0xc]
 	str r0, [r4]
 	movs r3, #0xb2
@@ -13360,7 +13368,7 @@ _08016DA4:
 	str r2, [sp, #4]
 	movs r2, #3
 	adds r3, r7, #0
-	bl sub_08003EBC
+	bl Zones_FindAtOrBelow
 	ldr r0, [sp, #0x14]
 	mov r8, r0
 	cmp r0, #0
@@ -13577,7 +13585,7 @@ sub_08016F5C:
 	adds r1, r2, #0
 	muls r1, r2, r1
 	adds r0, r0, r1
-	bl sub_08005248
+	bl FixedSqrt
 	adds r5, r0, #0
 	lsls r5, r5, #0xa
 	adds r0, r4, #0
@@ -13761,7 +13769,7 @@ sub_080170DC:
 	lsls r1, r1, #1
 	adds r0, r4, r1
 	ldr r0, [r0]
-	bl sub_080AF2BE
+	bl Sfx_Release
 	ldr r2, _0801710C @ =0x08017111
 	str r2, [r4, #0x5c]
 	movs r3, #0xcc
@@ -13856,7 +13864,7 @@ _0801716C:
 	adds r2, r2, r7
 	str r2, [sp]
 	movs r2, #3
-	bl sub_08003D94
+	bl Zones_FindAt
 	cmp r0, #0
 	beq _080171E4
 	ldr r0, [r6]
@@ -14051,7 +14059,7 @@ sub_08017318:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A7840
+	bl Room_TestFlag10000
 	cmp r0, #0
 	beq _0801739C
 	movs r5, #0xcc
@@ -14069,7 +14077,7 @@ _0801734A:
 	bl RandomBelow
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r5, r0, #0
 	movs r0, #0
 	strb r0, [r5, #1]
@@ -14104,13 +14112,13 @@ _0801739C:
 	ldr r0, [r4]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_080A7828
+	bl Room_TestFlag20000
 	cmp r0, #0
 	beq _080173E0
 	movs r5, #0xcb
 	lsls r5, r5, #1
 	adds r0, r5, #0
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r5, r0, #0
 	movs r0, #1
 	strb r0, [r5, #1]
@@ -14212,7 +14220,7 @@ sub_0801746C:
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	movs r3, #0
-	bl sub_080037C8
+	bl Terrain_GetGroundDistanceEx
 	adds r1, r0, #0
 	movs r2, #0xb2
 	lsls r2, r2, #1
@@ -14330,7 +14338,7 @@ _08017546:
 	ldr r0, [r4]
 	movs r3, #6
 	ldrsh r0, [r0, r3]
-	bl sub_080A7840
+	bl Room_TestFlag10000
 	cmp r0, #0
 	beq _0801756C
 	movs r2, #0xd0
@@ -14347,7 +14355,7 @@ _0801756C:
 	ldr r0, [r4]
 	movs r4, #6
 	ldrsh r0, [r0, r4]
-	bl sub_080A7828
+	bl Room_TestFlag20000
 	cmp r0, #0
 	beq _08017586
 	movs r2, #0x88
@@ -15164,7 +15172,7 @@ _08017B7C:
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	movs r3, #0
-	bl sub_080037C8
+	bl Terrain_GetGroundDistanceEx
 	adds r1, r0, #0
 	cmp r1, r6
 	beq _08017BCE
@@ -15175,7 +15183,7 @@ _08017B7C:
 	ldr r0, [r1]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_08003BE0
+	bl Terrain_GetGroundAttr
 	movs r2, #0x80
 	lsls r2, r2, #7
 	adds r0, r0, r2
@@ -15512,7 +15520,7 @@ _08017E50:
 	.word 0xFFFFF400
 _08017E54:
 	ldr r0, [r4]
-	bl sub_0800B57C
+	bl Sprite_DestroySafe
 	str r5, [r4]
 _08017E5C:
 	adds r1, r6, #0
@@ -15718,7 +15726,7 @@ _08017FCC:
 	ldr r0, [r0]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_08003788
+	bl Terrain_GetGroundY
 	str r0, [r4, #4]
 	pop {r4}
 	pop {r0}
@@ -15952,7 +15960,7 @@ _0801817E:
 _08018182:
 	movs r0, #3
 _08018184:
-	bl sub_0806A994
+	bl KongLetter_IsCollected
 	cmp r0, #0
 	beq _08018190
 	movs r0, #2
@@ -16394,7 +16402,7 @@ _080184DE:
 	movs r2, #0
 	str r2, [sp]
 	movs r3, #0
-	bl sub_080349BC
+	bl BearCoin_Spawn
 _080184EC:
 	ldr r0, _08018504 @ =gBackground
 	ldr r0, [r0]
@@ -16535,7 +16543,7 @@ _08018594:
 	ldr r0, [r0]
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
-	bl sub_08003788
+	bl Terrain_GetGroundY
 	str r0, [r6, #4]
 _08018602:
 	pop {r4, r5, r6}
@@ -16559,7 +16567,7 @@ EllieCrate_Update:
 	bne _08018636
 	ldr r0, [r4, #0x1c]
 	movs r2, #0x20
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08018636
 	adds r0, r4, #0
@@ -16886,7 +16894,7 @@ sub_0801883C:
 	ldr r0, _080188C4 @ =0x080E1BDC
 	ldr r2, [r0]
 	adds r0, r5, #0
-	bl sub_080075CC
+	bl Sensor_AddGroups
 	ldr r0, [r4, #0x10]
 	movs r1, #0x80
 	lsls r1, r1, #9
@@ -17084,7 +17092,7 @@ _08018AE6:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	b _08018B02
 _08018AF2:
 	ldr r1, [r4, #0x10]
@@ -17146,13 +17154,13 @@ sub_08018B28:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080AC538
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _08018B74
 	movs r0, #7
 	bl Snd_RequestSong
-	bl sub_08085B98
-	bl sub_080AF270
+	bl Music_GetVolume
+	bl Snd_SetMusicVolume
 _08018B74:
 	ldr r0, [r7]
 	movs r1, #0xea
@@ -17168,7 +17176,7 @@ _08018B8A:
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r4]
 	movs r2, #0x30
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	bge _08018BB4
@@ -17359,7 +17367,7 @@ _08018CE4:
 	adds r2, #0x40
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r6]
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	b _08018D2E
 _08018CFE:
 	ldr r0, _08018D1C @ =0x086EC400
@@ -17367,7 +17375,7 @@ _08018CFE:
 	bne _08018D20
 	ldr r0, [r5, #0x1c]
 	movs r2, #0x80
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08018D2E
 	str r7, [r6]
@@ -17384,7 +17392,7 @@ _08018D20:
 	bne _08018D2E
 	ldr r0, [r5, #0x1c]
 	movs r2, #0x30
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 _08018D2E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -17532,7 +17540,7 @@ _080190BE:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080AC538
+	bl Room_IsBonusRoom
 	ldr r0, _080190EC @ =gPlayerActor
 	ldr r3, [r0]
 	ldr r0, [r3, #0x10]
@@ -17593,7 +17601,7 @@ _08019130:
 	ldr r0, [r4, #0x1c]
 	adds r1, r6, #0
 	movs r2, #0x80
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	b _0801917E
 _08019144:
 	.word gPlayerActor
@@ -17618,7 +17626,7 @@ _08019150:
 	str r1, [r0, #0x20]
 	adds r1, r6, #0
 	movs r2, #0
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	ldr r0, [r4, #0x10]
 	movs r1, #1
 	eors r0, r1
@@ -17668,7 +17676,7 @@ sub_080191C4:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	ldr r1, [r1]
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	bne _080191D6
 	movs r0, #0
@@ -17851,12 +17859,12 @@ sub_080192B4:
 	ldr r0, _0801935C @ =0x080E1BDC
 	ldr r2, [r0]
 	adds r0, r5, #0
-	bl sub_080075CC
+	bl Sensor_AddGroups
 	adds r5, #0x40
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_080073BC
+	bl Mover_SetHitbox
 	ldr r2, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r6, #0
@@ -17985,7 +17993,7 @@ sub_080193F4:
 	beq _08019416
 	b _08019690
 _08019416:
-	bl sub_08063AC8
+	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _08019420
 	b _08019690
@@ -18150,7 +18158,7 @@ _080195CA:
 	bl sub_080AC55C
 	adds r0, r6, #0
 	mov r1, r8
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x2c
@@ -18222,7 +18230,7 @@ _08019666:
 	bl sub_080AC55C
 	adds r0, r6, #0
 	mov r1, r8
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x2c
@@ -18266,13 +18274,13 @@ sub_0801969C:
 	adds r4, #0xc8
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	movs r0, #0x48
 	str r0, [r5, #0x24]
 	str r7, [r5, #0x28]
@@ -18280,11 +18288,11 @@ _080196E4:
 	ldr r0, [r6, #0x1c]
 	ldr r1, [r5]
 	movs r2, #0x60
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	movs r0, #0
 	str r0, [r5, #0xc]
 	ldr r0, [r6, #4]
-	bl sub_08062830
+	bl Water_IsBelowSurface
 	cmp r0, #0
 	beq _08019732
 	ldr r1, [r5, #0x28]
@@ -18317,7 +18325,7 @@ _0801972A:
 	adds r0, r0, r1
 	str r0, [r6, #4]
 _08019732:
-	bl sub_080A8830
+	bl WaterLevel_Get
 	movs r7, #0x80
 	lsls r7, r7, #4
 	adds r0, r0, r7
@@ -18331,7 +18339,7 @@ _08019732:
 	ands r4, r0
 	cmp r4, #0
 	bne _08019760
-	bl sub_080A8830
+	bl WaterLevel_Get
 	adds r0, r0, r7
 	str r0, [r6, #4]
 	ldr r0, [r5, #8]
@@ -18355,27 +18363,27 @@ sub_08019768:
 	adds r4, #0xc8
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 _0801978E:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x28
 	strb r1, [r0]
-	bl sub_08063C88
+	bl Player_IsDying
 	cmp r0, #0
 	bne _080197BC
-	bl sub_08063AC8
+	bl Player_IsInBarrel
 	cmp r0, #0
 	bne _080197BC
 	bl sub_08063098
 	cmp r0, #0
 	bne _080197BC
-	bl sub_08062F78
+	bl Player_IsExitingRoom
 	cmp r0, #0
 	bne _080197BC
 	bl sub_08062E44
@@ -18552,14 +18560,14 @@ _080198F8:
 	rsbs r0, r0, #0
 	str r0, [r4, #8]
 _080198FE:
-	bl sub_080A8830
+	bl WaterLevel_Get
 	movs r1, #0x80
 	lsls r1, r1, #4
 	adds r0, r0, r1
 	ldr r1, [r5, #4]
 	cmp r1, r0
 	bge _08019924
-	bl sub_080A8830
+	bl WaterLevel_Get
 	movs r1, #0x80
 	lsls r1, r1, #4
 	adds r0, r0, r1
@@ -18602,7 +18610,7 @@ _08019954:
 	adds r2, r0, #0
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r4]
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -18614,7 +18622,7 @@ sub_0801996C:
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r1]
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	bne _08019980
 	movs r0, #0
@@ -18730,7 +18738,7 @@ sub_080199E4:
 	ldr r0, [r0]
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
-	bl sub_08003788
+	bl Terrain_GetGroundY
 	str r0, [r7, #4]
 	adds r4, r7, #0
 	adds r4, #0x70
@@ -18751,7 +18759,7 @@ sub_080199E4:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_080073BC
+	bl Mover_SetHitbox
 	ldr r0, _08019ADC @ =0x086EC484
 	mov r1, r8
 	str r0, [r1]
@@ -18762,16 +18770,16 @@ sub_080199E4:
 	ldr r0, _08019AE4 @ =0x080E1BDC
 	ldr r2, [r0]
 	adds r0, r6, #0
-	bl sub_080075CC
+	bl Sensor_AddGroups
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r5, #0
 	movs r1, #3
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	ldr r1, [r7, #0x14]
 	cmp r1, #0
 	beq _08019AC4
@@ -18844,13 +18852,13 @@ sub_08019AE8:
 	ldr r0, [r4, #0xc]
 	cmp r1, r0
 	bne _08019B42
-	bl sub_080A8A74
+	bl Room_HasPlanes
 	cmp r0, #0
 	beq _08019B42
 	adds r1, r4, #0
 	adds r1, #0xc8
 	adds r0, r4, #0
-	bl sub_080A8B40
+	bl Actor_UpdatePlane
 _08019B42:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -18940,7 +18948,7 @@ _08019BCE:
 	ldr r0, [r4, #0xc]
 	cmp r1, r0
 	bne _08019C02
-	bl sub_080A8A74
+	bl Room_HasPlanes
 	cmp r0, #0
 	beq _08019C02
 	adds r0, r4, #0
@@ -18984,7 +18992,7 @@ sub_08019C24:
 	adds r0, r0, r1
 	movs r2, #0x18
 	ldrsh r1, [r6, r2]
-	bl sub_08062804
+	bl Water_IsSubmergedAt
 	cmp r0, #0
 	beq _08019C4E
 	str r4, [r5]
@@ -19029,13 +19037,13 @@ _08019C7E:
 	adds r4, #0xc8
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_0800760C
+	bl Mover_AddSolidType
 _08019CAC:
 	ldr r1, [r5]
 	ldr r0, _08019CC4 @ =0x086EC484
@@ -19043,7 +19051,7 @@ _08019CAC:
 	bne _08019CC8
 	ldr r0, [r6, #0x1c]
 	movs r2, #0x30
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	b _08019CD6
 	.incbin "baserom_us.gba", 0x19CBE, 0x2
 _08019CC0:
@@ -19056,9 +19064,9 @@ _08019CC8:
 	bne _08019CD6
 	ldr r0, [r6, #0x1c]
 	movs r2, #0x20
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 _08019CD6:
-	bl sub_080A8830
+	bl WaterLevel_Get
 	movs r1, #0xc4
 	lsls r1, r1, #5
 	adds r0, r0, r1
@@ -19147,13 +19155,13 @@ sub_08019D68:
 	adds r4, #0xc8
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 _08019D8E:
 	ldr r1, [r5, #0x1c]
 	movs r4, #0
@@ -19231,7 +19239,7 @@ _08019E0A:
 	adds r0, r0, r1
 	movs r2, #0x18
 	ldrsh r1, [r5, r2]
-	bl sub_08062804
+	bl Water_IsSubmergedAt
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _08019E40
@@ -19391,7 +19399,7 @@ _08019F44:
 	adds r2, r0, #0
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r4]
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl sub_0801A000
@@ -19427,13 +19435,13 @@ _08019F8E:
 	ldr r1, [r1]
 	adds r0, r4, #0
 	adds r2, r6, #0
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	b _08019FB0
 _08019F9A:
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r1]
 	adds r2, r6, #0
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08019FB0
 	ldr r0, [r5, #0x1c]
@@ -19574,7 +19582,7 @@ sub_0801A058:
 	ldr r0, [r0]
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
-	bl sub_08003788
+	bl Terrain_GetGroundY
 	str r0, [r7, #4]
 	adds r4, r7, #0
 	adds r4, #0x70
@@ -19595,21 +19603,21 @@ sub_0801A058:
 	adds r0, r7, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl sub_080073BC
+	bl Mover_SetHitbox
 	ldr r1, _0801A128 @ =0x086EE454
 	ldr r0, _0801A12C @ =0x080E1BDC
 	ldr r2, [r0]
 	adds r0, r5, #0
-	bl sub_080075CC
+	bl Sensor_AddGroups
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r6, #0
 	movs r1, #2
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r6, #0
 	movs r1, #3
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	ldr r2, [r7, #0x10]
 	movs r0, #0x80
 	lsls r0, r0, #2
@@ -19782,18 +19790,18 @@ _0801A21A:
 	adds r4, #0xc8
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_0800760C
+	bl Mover_AddSolidType
 _0801A248:
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r6]
 	movs r2, #0x30
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	movs r0, #0
 	str r0, [r6, #0xc]
 	pop {r4, r5, r6}
@@ -19813,13 +19821,13 @@ sub_0801A260:
 	adds r4, #0xc8
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 _0801A286:
 	ldr r1, [r5, #0x1c]
 	movs r4, #0
@@ -19986,7 +19994,7 @@ _0801A3B4:
 	adds r2, r0, #0
 	ldr r0, [r5, #0x1c]
 	ldr r1, [r4]
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -20108,15 +20116,15 @@ _0801A472:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_080073BC
+	bl Mover_SetHitbox
 	ldr r1, _0801A4F8 @ =0x086EE454
 	ldr r0, _0801A4FC @ =0x080E1BDC
 	ldr r2, [r0]
 	adds r0, r6, #0
-	bl sub_080075CC
+	bl Sensor_AddGroups
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	ldr r1, [r7, #0x14]
 	cmp r1, #0
 	beq _0801A4DA
@@ -20326,7 +20334,7 @@ _0801A62E:
 	adds r0, r4, #0
 	adds r0, #0xc8
 	movs r1, #1
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	ldr r0, [r4, #0x1c]
 	strh r6, [r0, #0xc]
 	ldr r1, [r4, #0x1c]
@@ -20336,7 +20344,7 @@ _0801A654:
 	ldr r0, [r4, #0x1c]
 	ldr r1, [r5]
 	movs r2, #0xa0
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	movs r0, #0
 	str r0, [r5, #4]
 	str r0, [r5, #8]
@@ -20361,7 +20369,7 @@ sub_0801A678:
 	adds r0, r4, #0
 	adds r0, #0xc8
 	movs r1, #1
-	bl sub_08007638
+	bl Mover_RemoveSolidType
 _0801A68C:
 	ldr r0, _0801A6A4 @ =gPlayerData
 	ldr r0, [r0]
@@ -20405,7 +20413,7 @@ sub_0801A6CC:
 	cmp r6, #0
 	bne _0801A6EE
 	adds r0, #0xc8
-	bl sub_08007604
+	bl Mover_ClearSolidTypes
 	str r6, [r5, #8]
 	ldr r0, [r5]
 	ldr r1, _0801A70C @ =0x086EC5AC
@@ -20445,7 +20453,7 @@ _0801A714:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	adds r0, r3, #0
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 _0801A730:
 	adds r0, r4, #0
 	adds r0, #0xb0
@@ -20526,7 +20534,7 @@ sub_0801A7A8:
 	cmp r0, #0
 	beq _0801A812
 	movs r0, #0x1f
-	bl sub_08001444
+	bl Effect_Spawn
 	ldr r1, [r6]
 	str r1, [r0, #0x2c]
 	ldr r1, [r6, #4]
@@ -20676,7 +20684,7 @@ sub_0801A8A8:
 	muls r2, r1, r2
 	adds r1, r2, #0
 	adds r0, r0, r1
-	bl sub_08005248
+	bl FixedSqrt
 	asrs r0, r0, #4
 	pop {r1}
 	bx r1
@@ -20749,7 +20757,7 @@ _0801A946:
 sub_0801A978:
 	push {r4, r5, lr}
 	movs r5, #0
-	bl sub_08006AD4
+	bl Placement_GetFirst
 	b _0801A9A0
 _0801A982:
 	ldrh r1, [r4]
@@ -20765,7 +20773,7 @@ _0801A982:
 	adds r5, #1
 _0801A99A:
 	adds r0, r4, #0
-	bl sub_08006AE0
+	bl Placement_GetNext
 _0801A9A0:
 	adds r4, r0, #0
 	cmp r4, #0
@@ -21243,11 +21251,11 @@ _0801ADAA:
 	bl PlaySfx
 	movs r0, #0x3c
 	movs r1, #1
-	bl sub_080AB308
+	bl ExtraLife_Queue
 	movs r0, #0x46
 _0801ADC0:
 	movs r1, #1
-	bl sub_080AB308
+	bl ExtraLife_Queue
 	b _0801ADEC
 _0801ADC8:
 	movs r2, #0x80
@@ -21257,13 +21265,13 @@ _0801ADC8:
 	bl PlaySfx
 	movs r0, #0x3c
 	movs r1, #1
-	bl sub_080AB308
+	bl ExtraLife_Queue
 	movs r0, #0x46
 	movs r1, #1
-	bl sub_080AB308
+	bl ExtraLife_Queue
 	movs r0, #0x50
 	movs r1, #1
-	bl sub_080AB308
+	bl ExtraLife_Queue
 _0801ADEC:
 	adds r0, r5, #0
 	adds r0, #0x80
@@ -21341,7 +21349,7 @@ sub_0801AE68:
 	adds r6, r0, #0
 	movs r0, #0xc5
 	lsls r0, r0, #1
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	ldr r0, [r6, #0x1c]
 	ldr r2, _0801AEF8 @ =0x0000FFD8
 	strh r2, [r0, #0x16]
@@ -21386,7 +21394,7 @@ sub_0801AE68:
 	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x6a
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r0, r6, #0
 	bl sub_0801B008
 	movs r0, #2
@@ -21520,7 +21528,7 @@ sub_0801AFC0:
 	movs r0, #0xa
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 	adds r0, r4, #0
 	bl Actor_Destroy
 	add sp, #8
@@ -21713,7 +21721,7 @@ _0801B134:
 	ldr r0, [r5, #0x1c]
 	ldr r1, _0801B194 @ =0x086EC61C
 	movs r2, #0x30
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	ldr r1, [r5, #0x1c]
 	ldrh r0, [r1, #6]
 	lsls r0, r0, #0x10
@@ -21806,7 +21814,7 @@ _0801B1EE:
 	ldr r0, [r5, #0x1c]
 	ldr r1, _0801B218 @ =0x086EC5F0
 	movs r2, #0x30
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0801B234
 	adds r0, r5, #0
@@ -21829,7 +21837,7 @@ _0801B21C:
 	ldr r0, [r5, #0x1c]
 	ldr r1, _0801B23C @ =0x086EC5FC
 	movs r2, #0x30
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0801B234
 	adds r0, r5, #0
@@ -21936,7 +21944,7 @@ _0801B2EE:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _0801B31C @ =0x086EC60C
 	movs r2, #0x30
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0801B32C
 	movs r0, #3
@@ -22180,7 +22188,7 @@ _0801B4C4:
 	ldrsh r0, [r7, r1]
 	cmp r0, #0
 	beq _0801B4EC
-	bl sub_08063188
+	bl Player_IsBarrelBlasted
 	cmp r0, #0
 	beq _0801B4E8
 	ldr r4, [r6]
@@ -22381,7 +22389,7 @@ _0801B610:
 	movs r2, #0x26
 	ldrsh r1, [r4, r2]
 	lsls r1, r1, #4
-	bl sub_080051E4
+	bl Angle8_TurnDir
 	ldr r2, [r5, #0x1c]
 	lsls r1, r0, #1
 	adds r1, r1, r0
@@ -22687,7 +22695,7 @@ _0801B89A:
 	ldr r0, [r4, #0x3c]
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4, #0x3c]
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
@@ -23049,17 +23057,17 @@ Barrel20_Init:
 	ldr r0, _0801BBC0 @ =0x080E1BD0
 	ldr r2, [r0]
 	adds r0, r4, #0
-	bl sub_080075CC
+	bl Sensor_AddGroups
 	adds r4, #0x68
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080073BC
+	bl Mover_SetHitbox
 	adds r1, r7, #0
 	adds r1, #0xc8
 	adds r0, r7, #0
 	adds r2, r5, #0
-	bl sub_080073B0
+	bl Solid_Init
 	ldr r0, [r7, #0x10]
 	movs r1, #0x80
 	lsls r1, r1, #9
@@ -23079,7 +23087,7 @@ Barrel20_Init:
 	ldr r0, _0801BBC8 @ =0x080E1BD4
 	ldr r2, [r0]
 	adds r0, r4, #0
-	bl sub_08007618
+	bl Mover_AddSolidTypes
 	ldr r0, [r7, #0x14]
 	cmp r0, #0
 	bne _0801BBCC
@@ -23104,14 +23112,14 @@ _0801BBC4:
 _0801BBC8:
 	.word 0x080E1BD4
 _0801BBCC:
-	bl sub_080A8830
+	bl WaterLevel_Get
 	ldr r2, [r7, #4]
 	cmp r2, r0
 	bge _0801BBE2
 	ldr r0, _0801BBF8 @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r7]
-	bl sub_08003788
+	bl Terrain_GetGroundY
 	str r0, [r7, #4]
 _0801BBE2:
 	ldr r0, _0801BBFC @ =0x0801C2E1
@@ -23192,13 +23200,13 @@ _0801BC66:
 	ldr r0, [r0, #0x70]
 	cmp r0, r4
 	beq _0801BC8A
-	bl sub_080A8A74
+	bl Room_HasPlanes
 	cmp r0, #0
 	beq _0801BC8A
 	adds r1, r4, #0
 	adds r1, #0xf0
 	adds r0, r4, #0
-	bl sub_080A8B40
+	bl Actor_UpdatePlane
 _0801BC8A:
 	movs r0, #0x5a
 	str r0, [r5, #8]
@@ -23217,7 +23225,7 @@ _0801BC8A:
 	bne _0801BCBC
 _0801BCAA:
 	ldr r0, [r4, #4]
-	bl sub_08062830
+	bl Water_IsBelowSurface
 	cmp r0, #0
 	beq _0801BCBC
 	ldr r0, _0801BD04 @ =0x0801C185
@@ -23324,7 +23332,7 @@ _0801BD74:
 	ldr r0, [r0, #0x70]
 	cmp r0, r4
 	beq _0801BD94
-	bl sub_080A8A74
+	bl Room_HasPlanes
 	cmp r0, #0
 	beq _0801BDA4
 	adds r0, r4, #0
@@ -23365,7 +23373,7 @@ _0801BDB8:
 	mov r3, sb
 	str r3, [sp]
 	mov r3, sl
-	bl sub_0806F598
+	bl Platform_CarryRiders
 _0801BDD2:
 	ldr r0, [r4, #0x6c]
 	adds r0, #1
@@ -23393,7 +23401,7 @@ Barrel20_Destroy:
 	cmp r0, #0
 	beq _0801BE02
 	movs r0, #0x6e
-	bl sub_0800981C
+	bl LoopSfx_Release
 _0801BE02:
 	ldr r0, [r4, #0x68]
 	bl Free
@@ -23556,7 +23564,7 @@ _0801C00C:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	ldr r2, [r4, #0x10]
 	ldr r0, [r2, #0xc]
 	ldr r1, [r5, #4]
@@ -23594,7 +23602,7 @@ _0801C04E:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	b _0801C074
 _0801C060:
 	.word gPlayerData
@@ -23605,14 +23613,14 @@ _0801C064:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 _0801C074:
 	movs r6, #1
 	b _0801C0C0
 _0801C078:
 	adds r0, r5, #0
 	adds r1, r2, #0
-	bl sub_0806963C
+	bl Koin_ShieldBlocks
 	cmp r0, #0
 	beq _0801C08A
 	ldr r1, [r4, #0x10]
@@ -23624,14 +23632,14 @@ _0801C08C:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	b _0801C0C0
 _0801C098:
 	movs r6, #1
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
 	movs r2, #0
-	bl sub_08062668
+	bl HitEffect_SpawnAt
 	b _0801C0C0
 _0801C0A6:
 	ldr r0, _0801C0CC @ =gPlayerData
@@ -23645,7 +23653,7 @@ _0801C0A6:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 _0801C0C0:
 	ldr r4, [r4, #0x18]
 	cmp r4, #0
@@ -23682,7 +23690,7 @@ _0801C0E4:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 _0801C104:
 	ldr r4, [r4, #0x18]
 	cmp r4, #0
@@ -23803,7 +23811,7 @@ _0801C1BA:
 	adds r0, r5, #0
 	adds r0, #0xc8
 	movs r1, #3
-	bl sub_08007420
+	bl Solid_Register
 	adds r1, r5, #0
 	adds r1, #0xfc
 	movs r0, #0
@@ -23811,7 +23819,7 @@ _0801C1BA:
 	movs r0, #0x28
 	str r0, [r6, #0x10]
 	adds r0, r5, #0
-	bl sub_080A89A8
+	bl WaterLevel_SpawnSplash
 	adds r0, r5, #0
 	movs r1, #4
 	bl Actor_SetBoxShape
@@ -23835,7 +23843,7 @@ _0801C1FE:
 _0801C220:
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl sub_08062850
+	bl Player_IsStandingOnPlatform
 	rsbs r1, r0, #0
 	orrs r1, r0
 	lsrs r7, r1, #0x1f
@@ -23864,7 +23872,7 @@ _0801C23A:
 	bge _0801C25C
 	str r1, [r6, #4]
 _0801C25C:
-	bl sub_080A8830
+	bl WaterLevel_Get
 	adds r1, r4, #0
 	adds r1, #0x80
 	adds r0, r0, r1
@@ -23979,7 +23987,7 @@ _0801C324:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A87D4
+	bl Room_IsBoss
 	cmp r0, #0
 	bne _0801C370
 	ldrh r0, [r6]
@@ -24098,7 +24106,7 @@ _0801C3F6:
 	cmp r0, #0
 	beq _0801C41A
 	movs r0, #0x6e
-	bl sub_0800981C
+	bl LoopSfx_Release
 	strb r6, [r5, #6]
 _0801C41A:
 	movs r1, #0x80
@@ -24201,7 +24209,7 @@ _0801C4C0:
 	str r0, [r4, #0x10]
 	b _0801C4FE
 _0801C4CE:
-	bl sub_08063058
+	bl Player_IsSwimming
 	cmp r0, #0
 	bne _0801C4FE
 	ldr r0, [r4, #0x10]
@@ -24238,7 +24246,7 @@ _0801C50A:
 	strh r0, [r1]
 	adds r0, r4, #0
 	adds r0, #0xf0
-	bl sub_08007604
+	bl Mover_ClearSolidTypes
 	adds r0, r4, #0
 	adds r0, #0xb0
 	movs r1, #0x2d
@@ -24265,7 +24273,7 @@ _0801C53E:
 	asrs r0, r0, #8
 	ldr r1, [r4, #4]
 	asrs r1, r1, #8
-	bl sub_080A43F0
+	bl View_PointInRange150
 	cmp r0, #0
 	beq _0801C58A
 _0801C554:
@@ -24350,7 +24358,7 @@ _0801C5D6:
 	bne _0801C614
 	ldr r0, [r4, #0x1c]
 	movs r2, #0x80
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0801C61E
 	ldr r1, [r4, #0x1c]
@@ -24395,7 +24403,7 @@ sub_0801C624:
 	lsls r2, r2, #9
 	movs r0, #0x6e
 	movs r1, #0
-	bl sub_08009714
+	bl LoopSfx_Acquire
 	movs r0, #1
 	strb r0, [r5, #6]
 	b _0801C65C
@@ -24404,7 +24412,7 @@ _0801C64E:
 	cmp r0, #0
 	beq _0801C676
 	movs r0, #0x6e
-	bl sub_0800981C
+	bl LoopSfx_Release
 	strb r4, [r5, #6]
 _0801C65C:
 	ldrb r0, [r5, #6]
@@ -24418,7 +24426,7 @@ _0801C662:
 	bl GetPositionalVolume
 	adds r1, r0, #0
 	movs r0, #0x6e
-	bl sub_0800985C
+	bl LoopSfx_RequestVolume
 _0801C676:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -24469,7 +24477,7 @@ _0801C6C4:
 	asrs r0, r0, #8
 	ldr r1, [r4, #4]
 	asrs r1, r1, #8
-	bl sub_080A43F0
+	bl View_PointInRange150
 	cmp r0, #0
 	beq _0801C6FC
 _0801C6D4:
@@ -24559,7 +24567,7 @@ sub_0801C754:
 	adds r1, r4, #0
 	bl sub_0801C7DC
 	movs r0, #0x1f
-	bl sub_08001444
+	bl Effect_Spawn
 	str r5, [r0, #0x2c]
 	str r4, [r0, #0x30]
 	movs r1, #0
@@ -24594,7 +24602,7 @@ sub_0801C7DC:
 	mov sb, r0
 	mov sl, r1
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	mov r0, sb
 	str r0, [r7, #0x2c]
@@ -24627,7 +24635,7 @@ sub_0801C7DC:
 	movs r0, #0x46
 	strb r0, [r7]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	mov r1, sb
 	str r1, [r7, #0x2c]
@@ -24659,7 +24667,7 @@ sub_0801C7DC:
 	movs r2, #0x46
 	strb r2, [r7]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	mov r0, sb
 	str r0, [r7, #0x2c]
@@ -24686,7 +24694,7 @@ sub_0801C7DC:
 	movs r2, #0x46
 	strb r2, [r7]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	mov r0, sb
 	str r0, [r7, #0x2c]
@@ -24717,7 +24725,7 @@ sub_0801C7DC:
 	movs r2, #0x46
 	strb r2, [r7]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	mov r0, sb
 	str r0, [r7, #0x2c]
@@ -24746,7 +24754,7 @@ sub_0801C7DC:
 	movs r2, #0x46
 	strb r2, [r7]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	mov r0, sb
 	str r0, [r7, #0x2c]
@@ -24854,7 +24862,7 @@ sub_0801CA00:
 	cmp r0, #0
 	beq _0801CA16
 	ldr r0, [r4, #0x1c]
-	bl sub_0800CC30
+	bl AnimChannel_HideSprite
 _0801CA16:
 	ldr r0, [r4, #0x1c]
 	ldrh r0, [r0, #6]
@@ -24973,7 +24981,7 @@ sub_0801CAEC:
 	ldr r1, [r6, #0x1c]
 	movs r0, #0x4d
 	strb r0, [r1]
-	ldr r4, _0801CB48 @ =0x03000434
+	ldr r4, _0801CB48 @ =gLevelState
 	ldr r0, [r4]
 	adds r0, #0x2a
 	ldrb r0, [r0]
@@ -24993,7 +25001,7 @@ sub_0801CAEC:
 _0801CB44:
 	.word 0x0000FFD8
 _0801CB48:
-	.word 0x03000434
+	.word gLevelState
 _0801CB4C:
 	adds r0, r6, #0
 	adds r0, #0x1c
@@ -25208,7 +25216,7 @@ sub_0801CCD0:
 	adds r5, r1, #0
 	adds r6, r2, #0
 	movs r0, #0x1f
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r3, r0, #0
 	movs r0, #0x4b
 	strb r0, [r3]
@@ -26480,7 +26488,7 @@ sub_0801D5B0:
 	bne _0801D630
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_080A8AC8
+	bl Actor_SetPlaneBack
 	b _0801D638
 _0801D628:
 	.word 0x0000FFD8
@@ -26489,7 +26497,7 @@ _0801D62C:
 _0801D630:
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_080A8AF0
+	bl Actor_SetPlaneFront
 _0801D638:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -27211,7 +27219,7 @@ sub_0801DB18:
 	bne _0801DB98
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_080A8AC8
+	bl Actor_SetPlaneBack
 	b _0801DBA0
 _0801DB90:
 	.word 0x0000FFD8
@@ -27220,7 +27228,7 @@ _0801DB94:
 _0801DB98:
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_080A8AF0
+	bl Actor_SetPlaneFront
 _0801DBA0:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -27804,12 +27812,12 @@ _0801DFE8:
 	b _0801E080
 	.incbin "baserom_us.gba", 0x1DFEE, 0x2
 _0801DFF0:
-	.word sub_08044DE8+1
+	.word Dixie_StateSquawks+1
 _0801DFF4:
 	ldr r0, _0801DFF8 @ =0x0803C615
 	b _0801E0A8
 _0801DFF8:
-	.word sub_0803C614+1
+	.word Dixie_StateFall+1
 _0801DFFC:
 	ldr r0, [r4]
 	cmp r0, #0
@@ -27824,12 +27832,12 @@ _0801DFFC:
 	b _0801E0A8
 	.incbin "baserom_us.gba", 0x1E012, 0x2
 _0801E014:
-	.word sub_08043710+1
+	.word Dixie_StateEnguardeIdle+1
 _0801E018:
 	ldr r0, _0801E01C @ =0x0803B90D
 	b _0801E0A8
 _0801E01C:
-	.word sub_0803B90C+1
+	.word Dixie_StateSwim+1
 _0801E020:
 	cmp r0, #2
 	bne _0801E0BA
@@ -27883,7 +27891,7 @@ _0801E080:
 	str r1, [r0, #0x68]
 	b _0801E0BA
 _0801E088:
-	.word sub_08051D60+1
+	.word Kiddy_StateSquawks+1
 _0801E08C:
 	ldr r0, _0801E090 @ =0x0804A1A5
 	b _0801E0A8
@@ -27906,7 +27914,7 @@ _0801E0A8:
 	b _0801E0BA
 	.incbin "baserom_us.gba", 0x1E0AE, 0x2
 _0801E0B0:
-	.word sub_0805082C+1
+	.word Kiddy_StateEnguardeIdle+1
 _0801E0B4:
 	ldr r0, _0801E114 @ =0x080496D5
 	str r0, [r2, #0x5c]
@@ -27957,7 +27965,7 @@ _0801E108:
 	bx r0
 	.incbin "baserom_us.gba", 0x1E112, 0x2
 _0801E114:
-	.word sub_080496D4+1
+	.word Kiddy_StateSwim+1
 _0801E118:
 	.word gPlayerData
 
@@ -28006,7 +28014,7 @@ _0801E160:
 	ldrsh r0, [r0, r1]
 	cmp r0, #9
 	bne _0801E170
-	bl sub_080869F8
+	bl RiversideRace_SplitTime
 _0801E170:
 	pop {r4, r5}
 	pop {r0}
@@ -28045,7 +28053,7 @@ sub_0801E180:
 	ldr r0, [r4, #0x1c]
 	strh r5, [r0, #6]
 	ldr r0, [r4, #0x1c]
-	bl sub_0800CC30
+	bl AnimChannel_HideSprite
 	ldr r0, [r4, #4]
 	ldr r1, _0801E1DC @ =0xFFFFF600
 	adds r0, r0, r1
@@ -28058,7 +28066,7 @@ _0801E1C6:
 	movs r1, #0x40
 	movs r2, #7
 	movs r3, #0xc
-	bl sub_0800CE68
+	bl AnimChannel_AdvanceRange
 	b _0801E1F4
 	.incbin "baserom_us.gba", 0x1E1DA, 0x2
 _0801E1DC:
@@ -28090,7 +28098,7 @@ sub_0801E1FC:
 	adds r6, r0, #0
 	adds r5, r1, #0
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	str r6, [r7, #0x2c]
 	str r5, [r7, #0x30]
@@ -28115,7 +28123,7 @@ sub_0801E1FC:
 	mov sb, r0
 	str r0, [r7, #0x34]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	str r6, [r7, #0x2c]
 	str r5, [r7, #0x30]
@@ -28144,7 +28152,7 @@ sub_0801E1FC:
 	mov r0, sl
 	strb r0, [r7, #2]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	str r6, [r7, #0x2c]
 	str r5, [r7, #0x30]
@@ -28174,7 +28182,7 @@ sub_0801E1FC:
 	mov r1, r8
 	strb r1, [r7, #2]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	str r6, [r7, #0x2c]
 	str r5, [r7, #0x30]
@@ -28205,7 +28213,7 @@ sub_0801E1FC:
 	movs r0, #0
 	strb r0, [r7, #2]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	str r6, [r7, #0x2c]
 	str r5, [r7, #0x30]
@@ -28233,7 +28241,7 @@ sub_0801E1FC:
 	mov r0, sl
 	strb r0, [r7, #2]
 	movs r0, #0x25
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r7, r0, #0
 	str r6, [r7, #0x2c]
 	str r5, [r7, #0x30]
@@ -28373,12 +28381,12 @@ _0801E456:
 	bne _0801E468
 	adds r0, r7, #0
 	movs r1, #0
-	bl sub_080A8AC8
+	bl Actor_SetPlaneBack
 	b _0801E470
 _0801E468:
 	adds r0, r7, #0
 	movs r1, #0
-	bl sub_080A8AF0
+	bl Actor_SetPlaneFront
 _0801E470:
 	pop {r3}
 	mov r8, r3
@@ -28626,7 +28634,7 @@ _0801E642:
 	ldrsh r2, [r0, r3]
 	adds r0, r1, #0
 	movs r1, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
@@ -28768,12 +28776,12 @@ SteelBarrel_Init:
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl sub_080073BC
+	bl Mover_SetHitbox
 	adds r1, r7, #0
 	adds r1, #0xc8
 	adds r0, r7, #0
 	adds r2, r4, #0
-	bl sub_080073B0
+	bl Solid_Init
 	ldr r0, [r7, #0x10]
 	movs r1, #0x80
 	lsls r1, r1, #9
@@ -28802,14 +28810,14 @@ SteelBarrel_Init:
 	bl Actor_SetBoxShape
 	b _0801E7CA
 _0801E7B4:
-	bl sub_080A8830
+	bl WaterLevel_Get
 	ldr r2, [r7, #4]
 	cmp r2, r0
 	bge _0801E7CA
 	ldr r0, _0801E7FC @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r7]
-	bl sub_08003788
+	bl Terrain_GetGroundY
 	str r0, [r7, #4]
 _0801E7CA:
 	ldr r0, _0801E800 @ =0x0801F105
@@ -28823,13 +28831,13 @@ _0801E7CA:
 	ldr r1, _0801E804 @ =0x086ED388
 	ldr r2, _0801E808 @ =0x080E1BD0
 	ldr r2, [r2]
-	bl sub_080075CC
+	bl Sensor_AddGroups
 	adds r0, r7, #0
 	adds r0, #0xf0
 	ldr r1, _0801E80C @ =0x086ED3FC
 	ldr r2, _0801E810 @ =0x080E1BD4
 	ldr r2, [r2]
-	bl sub_08007618
+	bl Mover_AddSolidTypes
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -28910,13 +28918,13 @@ _0801E878:
 	ldr r0, [r0, #0x70]
 	cmp r0, r4
 	beq _0801E89C
-	bl sub_080A8A74
+	bl Room_HasPlanes
 	cmp r0, #0
 	beq _0801E89C
 	adds r1, r4, #0
 	adds r1, #0xf0
 	adds r0, r4, #0
-	bl sub_080A8B40
+	bl Actor_UpdatePlane
 _0801E89C:
 	movs r0, #0x5a
 	str r0, [r5, #8]
@@ -28944,12 +28952,12 @@ _0801E89C:
 	bne _0801E8EC
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_08004128
+	bl Zones2_FindAt
 	cmp r0, #0
 	bne _0801E8EC
 _0801E8DA:
 	ldr r0, [r4, #4]
-	bl sub_08062830
+	bl Water_IsBelowSurface
 	cmp r0, #0
 	beq _0801E8EC
 	ldr r0, _0801E93C @ =0x0801EFC9
@@ -29099,7 +29107,7 @@ _0801E9FC:
 	bl sub_0805C700
 	cmp r0, #0
 	beq _0801EA2A
-	ldr r0, _0801EA4C @ =0x0300087C
+	ldr r0, _0801EA4C @ =gPartnerActor
 	ldr r3, [r0]
 	ldr r0, [r4]
 	str r0, [r3]
@@ -29127,7 +29135,7 @@ _0801EA32:
 	ldr r0, [r0, #0x70]
 	cmp r0, r4
 	beq _0801EA58
-	bl sub_080A8A74
+	bl Room_HasPlanes
 	cmp r0, #0
 	beq _0801EA68
 	adds r0, r4, #0
@@ -29135,7 +29143,7 @@ _0801EA32:
 	b _0801EA68
 	.incbin "baserom_us.gba", 0x1EA4A, 0x2
 _0801EA4C:
-	.word 0x0300087C
+	.word gPartnerActor
 _0801EA50:
 	.word gPlayerActor
 _0801EA54:
@@ -29172,7 +29180,7 @@ _0801EA7C:
 	mov r3, sb
 	str r3, [sp]
 	mov r3, sl
-	bl sub_0806F598
+	bl Platform_CarryRiders
 _0801EA96:
 	ldr r0, [r4, #0x6c]
 	adds r0, #1
@@ -29380,7 +29388,7 @@ _0801ECD0:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 _0801ED02:
 	adds r2, r5, #0
 	adds r2, #0xfc
@@ -29410,7 +29418,7 @@ _0801ED20:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 _0801ED38:
 	adds r2, r5, #0
 	adds r2, #0xfc
@@ -29457,7 +29465,7 @@ _0801ED78:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	ldr r2, _0801EDB0 @ =gPlayerData
 	ldr r1, [r2]
 	ldr r0, [r1, #0x74]
@@ -29488,7 +29496,7 @@ _0801EDB4:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
 	movs r2, #0
-	bl sub_08062668
+	bl HitEffect_SpawnAt
 	ldr r0, _0801EDE0 @ =gPlayerData
 	ldr r1, [r0]
 	ldr r0, [r1, #0x74]
@@ -29527,7 +29535,7 @@ _0801EDFC:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	ldr r2, _0801EE2C @ =gPlayerData
 	ldr r1, [r2]
 	ldr r0, [r1, #0x74]
@@ -29562,7 +29570,7 @@ _0801EE30:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	mov r1, r8
 	ldr r0, [r1, #0x1c]
 	movs r2, #0x1c
@@ -29609,7 +29617,7 @@ _0801EEA0:
 _0801EEA4:
 	adds r0, r5, #0
 	mov r1, r8
-	bl sub_0806963C
+	bl Koin_ShieldBlocks
 	cmp r0, #0
 	beq _0801EEB6
 	ldr r1, [r4, #0x10]
@@ -29655,7 +29663,7 @@ _0801EEF4:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	b _0801EF1A
 _0801EF00:
 	.word gPlayerData
@@ -29701,7 +29709,7 @@ _0801EF46:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	b _0801EF56
 _0801EF54:
 	movs r7, #1
@@ -29813,7 +29821,7 @@ _0801EFF8:
 	adds r0, r5, #0
 	adds r0, #0xc8
 	movs r1, #3
-	bl sub_08007420
+	bl Solid_Register
 	adds r1, r5, #0
 	adds r1, #0xfc
 	movs r0, #0
@@ -29821,7 +29829,7 @@ _0801EFF8:
 	movs r0, #0x28
 	str r0, [r6, #0x10]
 	adds r0, r5, #0
-	bl sub_080A89A8
+	bl WaterLevel_SpawnSplash
 	adds r0, r5, #0
 	movs r1, #4
 	bl Actor_SetBoxShape
@@ -29832,7 +29840,7 @@ _0801F03C:
 	bl AnimChannel_Advance
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl sub_08062850
+	bl Player_IsStandingOnPlatform
 	rsbs r1, r0, #0
 	orrs r1, r0
 	lsrs r7, r1, #0x1f
@@ -29861,7 +29869,7 @@ _0801F060:
 	bge _0801F082
 	str r1, [r6, #4]
 _0801F082:
-	bl sub_080A8830
+	bl WaterLevel_Get
 	adds r1, r4, #0
 	adds r1, #0x80
 	adds r0, r0, r1
@@ -30001,7 +30009,7 @@ _0801F17A:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A87D4
+	bl Room_IsBoss
 	cmp r0, #0
 	bne _0801F1C4
 	ldrh r0, [r7]
@@ -30223,7 +30231,7 @@ _0801F318:
 	str r0, [r4, #0x10]
 	b _0801F356
 _0801F326:
-	bl sub_08063058
+	bl Player_IsSwimming
 	cmp r0, #0
 	bne _0801F356
 	ldr r0, [r4, #0x10]
@@ -30289,7 +30297,7 @@ _0801F398:
 	asrs r0, r0, #8
 	ldr r1, [r4, #4]
 	asrs r1, r1, #8
-	bl sub_080A43F0
+	bl View_PointInRange150
 	cmp r0, #0
 	bne _0801F3B6
 	adds r0, r4, #0
@@ -30422,7 +30430,7 @@ _0801F48C:
 	bne _0801F4CC
 	ldr r0, [r4, #0x1c]
 	movs r2, #0x80
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0801F4D6
 	ldr r1, [r4, #0x1c]
@@ -30580,7 +30588,7 @@ _0801F684:
 	asrs r0, r0, #8
 	ldr r1, [r4, #4]
 	asrs r1, r1, #8
-	bl sub_080A43C0
+	bl View_PointNear
 	cmp r0, #0
 	bne _0801F6B0
 	adds r0, r4, #0
@@ -30624,7 +30632,7 @@ _0801F6DE:
 	bne _0801F710
 	ldr r0, [r4, #0x1c]
 	movs r2, #0x80
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0801F722
 	ldr r1, [r4, #0x1c]
@@ -30706,17 +30714,17 @@ TntBarrel_Init:
 	ldr r0, _0801F818 @ =0x080E1BD0
 	ldr r2, [r0]
 	adds r0, r4, #0
-	bl sub_080075CC
+	bl Sensor_AddGroups
 	adds r4, #0x68
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_080073BC
+	bl Mover_SetHitbox
 	adds r1, r7, #0
 	adds r1, #0xc8
 	adds r0, r7, #0
 	adds r2, r5, #0
-	bl sub_080073B0
+	bl Solid_Init
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	adds r0, r7, #0
@@ -30731,7 +30739,7 @@ TntBarrel_Init:
 	ldr r0, _0801F820 @ =0x080E1BD4
 	ldr r2, [r0]
 	adds r0, r4, #0
-	bl sub_08007618
+	bl Mover_AddSolidTypes
 	ldr r0, [r7, #0x14]
 	cmp r0, #0
 	beq _0801F7F2
@@ -30739,7 +30747,7 @@ TntBarrel_Init:
 	ldr r0, [r0]
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
-	bl sub_08003788
+	bl Terrain_GetGroundY
 	str r0, [r7, #4]
 	ldr r0, [r7, #0x14]
 	cmp r0, #0
@@ -30841,7 +30849,7 @@ _0801F87A:
 	bne _0801F8BA
 _0801F8A8:
 	ldr r0, [r4, #4]
-	bl sub_08062830
+	bl Water_IsBelowSurface
 	cmp r0, #0
 	beq _0801F8BA
 	ldr r0, _0801F910 @ =0x0801FC45
@@ -30973,7 +30981,7 @@ _0801F996:
 	mov r3, sb
 	str r3, [sp]
 	mov r3, sl
-	bl sub_0806F598
+	bl Platform_CarryRiders
 _0801F9B0:
 	ldr r0, [r4, #0x6c]
 	adds r0, #1
@@ -31149,7 +31157,7 @@ _0801FBC8:
 _0801FBD2:
 	adds r0, r5, #0
 	adds r1, r2, #0
-	bl sub_0806963C
+	bl Koin_ShieldBlocks
 	cmp r0, #0
 	beq _0801FBE4
 	ldr r1, [r4, #0x10]
@@ -31161,7 +31169,7 @@ _0801FBE6:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 	b _0801FC0E
 _0801FBF2:
 	ldr r0, _0801FC3C @ =gPlayerData
@@ -31176,7 +31184,7 @@ _0801FBF2:
 	adds r0, r5, #0
 	adds r0, #0x70
 	adds r1, r4, #0
-	bl sub_0806262C
+	bl Collision_SpawnHitEffect
 _0801FC0E:
 	ldr r4, [r4, #0x18]
 	cmp r4, #0
@@ -31255,7 +31263,7 @@ _0801FC7A:
 	adds r0, r5, #0
 	adds r0, #0xc8
 	movs r1, #3
-	bl sub_08007420
+	bl Solid_Register
 	adds r1, r5, #0
 	adds r1, #0xfc
 	movs r0, #0
@@ -31263,7 +31271,7 @@ _0801FC7A:
 	movs r0, #0x28
 	str r0, [r6, #0x10]
 	adds r0, r5, #0
-	bl sub_080A89A8
+	bl WaterLevel_SpawnSplash
 	ldr r0, [r5, #0x10]
 	ldr r1, _0801FD58 @ =0xFFFFFDFF
 	ands r0, r1
@@ -31291,7 +31299,7 @@ _0801FCC6:
 _0801FCE8:
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl sub_08062850
+	bl Player_IsStandingOnPlatform
 	rsbs r1, r0, #0
 	orrs r1, r0
 	lsrs r7, r1, #0x1f
@@ -31320,7 +31328,7 @@ _0801FD02:
 	bge _0801FD24
 	str r1, [r6, #4]
 _0801FD24:
-	bl sub_080A8830
+	bl WaterLevel_Get
 	adds r1, r4, #0
 	adds r1, #0x80
 	adds r0, r0, r1
@@ -31531,7 +31539,7 @@ sub_0801FE74:
 _0801FEAE:
 	adds r0, r4, #0
 	adds r0, #0xf0
-	bl sub_08007604
+	bl Mover_ClearSolidTypes
 	adds r0, r4, #0
 	adds r0, #0xfc
 	strh r5, [r0]
@@ -31555,7 +31563,7 @@ _0801FED4:
 	asrs r0, r0, #8
 	ldr r1, [r4, #4]
 	asrs r1, r1, #8
-	bl sub_080A43F0
+	bl View_PointInRange150
 	cmp r0, #0
 	bne _0801FEF8
 	adds r0, r4, #0
@@ -31649,7 +31657,7 @@ _0801FF8C:
 	asrs r0, r0, #8
 	ldr r1, [r4, #4]
 	asrs r1, r1, #8
-	bl sub_080A43F0
+	bl View_PointInRange150
 	cmp r0, #0
 	bne _0801FFA8
 	adds r0, r4, #0

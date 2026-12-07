@@ -4,8 +4,10 @@
 	.set gFrameCount, 0x03000300
 	.set gSoundVBlankDisabled, 0x03000304
 	.set gVBlankFlag, 0x03000308
+	.set gExtraLifeQueue, 0x03000318
 	.set gCurrentRoom, 0x0300031C
 	.set gSoftResetDisabled, 0x03000320
+	.set gVBlankCount, 0x03000370
 	.set gObjPalRefs, 0x03000380
 	.set gBackground, 0x0300039C
 	.set gSpriteCount, 0x030003A8
@@ -19,17 +21,25 @@
 	.set gIrqTable, 0x03000460
 	.set gSharedTiles, 0x03000498
 	.set gObjPalBuffer, 0x030004A4
+	.set gGameMode, 0x030004B8
 	.set gSaveInProgress, 0x030004BC
 	.set gKeysHeld, 0x030004C0
+	.set gGameMode3Room, 0x030004C8
+	.set gLevelState, 0x03000544
 	.set gLoadedAnimBanks, 0x03000548
 	.set gGameState, 0x03000550
 	.set gPlayerName, 0x0300055C
 	.set gLoadedAnimBankCount, 0x03000754
+	.set gPlayerHistorySeq, 0x030008BC
 	.set gPlayerActor, 0x030008C4
 	.set gPlayerHistoryWrite, 0x030008CC
 	.set gPlayerData, 0x030008EC
 	.set gPlayerHistory, 0x03000900
 	.set gPlayerHistoryRead, 0x03000904
+	.set gPartnerActor, 0x0300090C
+	.set gPlayerClass47Actor, 0x03000920
+	.set gPartnerData, 0x03000924
+	.set gKongSwapFlag, 0x0300092C
 	.set gGamePaused, 0x03000930
 	.set gActorFreeze, 0x03000940
 	.set gTextCache, 0x03000E50
@@ -43,16 +53,27 @@
 	.set gSaveManager, 0x03000F50
 	.set gGlobalSave, 0x03000F6C
 	.set gCurrentSaveSlot, 0x03000FE4
+	.set gFlyingBananas, 0x03001094
 	.set gFreeSprites, 0x030010A4
 	.set gSpriteList, 0x030010AC
 	.set gLanguage, 0x030010C4
 	.set gVBlankCallback, 0x03001274
+	.set gIrisWipe, 0x030012AC
 	.set gFrontend, 0x0300131C
+	.set gLevelPauseMenu, 0x03001334
+	.set gFlyingIcons, 0x0300135C
+	.set gBonusRoom, 0x0300136C
 	.set gCurrentSong, 0x03001390
+	.set gSfxVolume, 0x030014B4
+	.set gSongRequest, 0x03001534
+	.set gMusicVolume, 0x03002794
 	.set gSfxHandles, 0x030027A0
 	.set gSfxTimers, 0x03002800
 	.set gSfxChannels, 0x03004310
 	.set gEepromType, 0x03004410
+	.set Player_SlowDownX, 0x08040E20
+	.set Dixie_EllieTryGrabBarrel, 0x08041988
+	.set Player_UpdateJumpBuffer, 0x0805B2E4
 	.set gFrontendScreens, 0x080E0324
 	.set gEepromType4K, 0x080E1AE8
 	.set gEepromType64K, 0x080E1AF4

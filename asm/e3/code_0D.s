@@ -13,8 +13,8 @@ GetFont:
 _080D73C8:
 	.word gFontTable
 
-	thumb_func_start sub_080D73CC
-sub_080D73CC:
+	thumb_func_start TextCache_LoadForGameMode
+TextCache_LoadForGameMode:
 	push {lr}
 	cmp r0, #0xd
 	bhi _080D748A
@@ -60,7 +60,7 @@ _080D7434:
 	ldr r0, _080D7450 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A25B0
+	bl Room_IsBoss
 	cmp r0, #0
 	beq _080D748A
 	movs r0, #5
@@ -1106,8 +1106,8 @@ sub_080D7D0C:
 	bx r8
 	.incbin "baserom_e3.gba", 0xD7D0E, 0x1A
 
-	thumb_func_start sub_080D7D28
-sub_080D7D28:
+	thumb_func_start __pack_d
+__pack_d:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r1, r0, #0
@@ -1287,8 +1287,8 @@ _080D7E68:
 _080D7E6C:
 	.word 0xFFFF800F
 
-	thumb_func_start sub_080D7E70
-sub_080D7E70:
+	thumb_func_start __unpack_d
+__unpack_d:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r2, r0, #0
@@ -1406,8 +1406,8 @@ _080D7F40:
 _080D7F44:
 	.word 0x10000000
 
-	thumb_func_start sub_080D7F48
-sub_080D7F48:
+	thumb_func_start _fpmul_parts
+_fpmul_parts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1749,8 +1749,8 @@ _080D81A4:
 _080D81B0:
 	.word 0x1FFFFFFF
 
-	thumb_func_start sub_080D81B4
-sub_080D81B4:
+	thumb_func_start __muldf3
+__muldf3:
 	push {r4, lr}
 	sub sp, #0x4c
 	str r0, [sp, #0x3c]
@@ -1759,16 +1759,16 @@ sub_080D81B4:
 	str r3, [sp, #0x48]
 	add r0, sp, #0x3c
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	add r0, sp, #0x44
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080D7E70
+	bl __unpack_d
 	add r2, sp, #0x28
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080D7F48
-	bl sub_080D7D28
+	bl _fpmul_parts
+	bl __pack_d
 	add sp, #0x4c
 	pop {r4, pc}
 
@@ -1782,11 +1782,11 @@ sub_080D81E4:
 	str r3, [sp, #0x48]
 	add r0, sp, #0x3c
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	add r0, sp, #0x44
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080D7E70
+	bl __unpack_d
 	ldr r0, [r4, #4]
 	movs r1, #1
 	eors r0, r1
@@ -1794,8 +1794,8 @@ sub_080D81E4:
 	add r2, sp, #0x28
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080D7F48
-	bl sub_080D7D28
+	bl _fpmul_parts
+	bl __pack_d
 	add sp, #0x4c
 	pop {r4, pc}
 
@@ -1813,11 +1813,11 @@ sub_080D821C:
 	str r3, [sp, #0x48]
 	add r0, sp, #0x3c
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	add r0, sp, #0x44
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080D7E70
+	bl __unpack_d
 	mov r8, sp
 	add r0, sp, #0x28
 	mov sl, r0
@@ -2148,7 +2148,7 @@ _080D8496:
 	str r0, [r2]
 	add r0, sp, #0x28
 _080D84A2:
-	bl sub_080D7D28
+	bl __pack_d
 	add sp, #0x74
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -2175,11 +2175,11 @@ sub_080D84C4:
 	str r3, [sp, #0x34]
 	add r0, sp, #0x28
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	add r0, sp, #0x30
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080D7E70
+	bl __unpack_d
 	mov ip, sp
 	movs r0, #0
 	ldr r3, [sp]
@@ -2374,7 +2374,7 @@ _080D8636:
 	mov r1, ip
 _080D8638:
 	adds r0, r1, #0
-	bl sub_080D7D28
+	bl __pack_d
 	add sp, #0x48
 	pop {r4, r5, r6, r7, pc}
 	.incbin "baserom_e3.gba", 0xD8642, 0x2
@@ -2550,11 +2550,11 @@ sub_080D8778:
 	str r3, [sp, #0x34]
 	add r0, sp, #0x28
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	add r0, sp, #0x30
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080D7E70
+	bl __unpack_d
 	movs r1, #0
 	ldr r0, [sp]
 	cmp r0, #1
@@ -2593,11 +2593,11 @@ sub_080D87C4:
 	str r3, [sp, #0x34]
 	add r0, sp, #0x28
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	add r0, sp, #0x30
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080D7E70
+	bl __unpack_d
 	movs r1, #0
 	ldr r0, [sp]
 	cmp r0, #1
@@ -2636,11 +2636,11 @@ sub_080D8810:
 	str r3, [sp, #0x34]
 	add r0, sp, #0x28
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	add r0, sp, #0x30
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080D7E70
+	bl __unpack_d
 	movs r1, #0
 	ldr r0, [sp]
 	cmp r0, #1
@@ -2680,11 +2680,11 @@ sub_080D88A8:
 	str r3, [sp, #0x34]
 	add r0, sp, #0x28
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	add r0, sp, #0x30
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080D7E70
+	bl __unpack_d
 	movs r1, #0
 	ldr r0, [sp]
 	cmp r0, #1
@@ -2723,11 +2723,11 @@ sub_080D88F4:
 	str r3, [sp, #0x34]
 	add r0, sp, #0x28
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	add r0, sp, #0x30
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080D7E70
+	bl __unpack_d
 	movs r1, #0
 	ldr r0, [sp]
 	cmp r0, #1
@@ -2756,8 +2756,8 @@ _080D893A:
 	pop {r4, pc}
 	.incbin "baserom_e3.gba", 0xD893E, 0x2
 
-	thumb_func_start sub_080D8940
-sub_080D8940:
+	thumb_func_start __floatsidf
+__floatsidf:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r2, r0, #0
@@ -2820,22 +2820,22 @@ _080D8992:
 	str r4, [sp, #8]
 _080D89AE:
 	mov r0, sp
-	bl sub_080D7D28
+	bl __pack_d
 _080D89B4:
 	add sp, #0x14
 	pop {r4, r5, pc}
 _080D89B8:
 	.word 0x0FFFFFFF
 
-	thumb_func_start sub_080D89BC
-sub_080D89BC:
+	thumb_func_start __fixdfsi
+__fixdfsi:
 	push {lr}
 	sub sp, #0x1c
 	str r0, [sp, #0x14]
 	str r1, [sp, #0x18]
 	add r0, sp, #0x14
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	movs r1, #0
 	ldr r0, [sp]
 	cmp r0, #2
@@ -2903,7 +2903,7 @@ sub_080D8A30:
 	str r1, [sp, #0x18]
 	add r0, sp, #0x14
 	mov r1, sp
-	bl sub_080D7E70
+	bl __unpack_d
 	movs r1, #0
 	ldr r0, [sp, #4]
 	cmp r0, #0
@@ -2912,7 +2912,7 @@ sub_080D8A30:
 _080D8A4A:
 	str r1, [sp, #4]
 	mov r0, sp
-	bl sub_080D7D28
+	bl __pack_d
 	add sp, #0x1c
 	pop {pc}
 	.incbin "baserom_e3.gba", 0xD8A56, 0x9BA
@@ -3025,8 +3025,8 @@ _080D94C2:
 	pop {r4, pc}
 	.incbin "baserom_e3.gba", 0xD94CA, 0x2
 
-	thumb_func_start sub_080D94CC
-sub_080D94CC:
+	thumb_func_start memcpy
+memcpy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -5923,12 +5923,12 @@ _080DAA38:
 	lsls r4, r0
 _080DAA42:
 	adds r0, r4, #0
-	bl sub_080D8940
+	bl __floatsidf
 	cmp r4, #0
 	bge _080DAA54
 	ldr r3, _080DAB18 @ =0x00000000
 	ldr r2, _080DAB14 @ =0x41F00000
-	bl sub_080D81B4
+	bl __muldf3
 _080DAA54:
 	str r0, [sp, #0x48]
 	str r1, [sp, #0x4c]
@@ -5951,11 +5951,11 @@ _080DAA68:
 	bl sub_080D821C
 	ldr r2, _080DAB34 @ =0x3FC68A28
 	ldr r3, _080DAB38 @ =0x8B60C8B3
-	bl sub_080D81B4
+	bl __muldf3
 	adds r5, r1, #0
 	adds r4, r0, #0
 	mov r0, r8
-	bl sub_080D8940
+	bl __floatsidf
 	ldr r2, _080DAB3C @ =0x3FD34413
 	ldr r3, _080DAB40 @ =0x509F79FB
 	bl sub_080D821C
@@ -5963,10 +5963,10 @@ _080DAA68:
 	adds r2, r0, #0
 	adds r1, r5, #0
 	adds r0, r4, #0
-	bl sub_080D81B4
+	bl __muldf3
 	str r0, [sp, #0x6c]
 	str r1, [sp, #0x70]
-	bl sub_080D89BC
+	bl __fixdfsi
 	str r0, [sp, #0x24]
 	ldr r2, _080DAB44 @ =0x00000000
 	ldr r3, _080DAB48 @ =0x00000000
@@ -5976,7 +5976,7 @@ _080DAA68:
 	cmp r0, #0
 	bge _080DAAD8
 	ldr r0, [sp, #0x24]
-	bl sub_080D8940
+	bl __floatsidf
 	adds r3, r1, #0
 	adds r2, r0, #0
 	ldr r0, [sp, #0x6c]
@@ -6330,13 +6330,13 @@ _080DAD4C:
 	adds r7, #1
 _080DAD66:
 	adds r0, r7, #0
-	bl sub_080D8940
+	bl __floatsidf
 	ldr r2, [sp, #0x40]
 	ldr r3, [sp, #0x44]
 	bl sub_080D821C
 	ldr r2, _080DADE8 @ =0x401C0000
 	ldr r3, _080DADEC @ =0x00000000
-	bl sub_080D81B4
+	bl __muldf3
 	str r0, [sp, #0x50]
 	str r1, [sp, #0x54]
 	ldr r0, _080DADF0 @ =0xFCC00000
@@ -6446,9 +6446,9 @@ _080DAE38:
 _080DAE58:
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #0x44]
-	bl sub_080D89BC
+	bl __fixdfsi
 	adds r6, r0, #0
-	bl sub_080D8940
+	bl __floatsidf
 	adds r3, r1, #0
 	adds r2, r0, #0
 	ldr r0, [sp, #0x40]
@@ -6529,9 +6529,9 @@ _080DAEF0:
 _080DAF04:
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #0x44]
-	bl sub_080D89BC
+	bl __fixdfsi
 	adds r6, r0, #0
-	bl sub_080D8940
+	bl __floatsidf
 	adds r3, r1, #0
 	adds r2, r0, #0
 	ldr r0, [sp, #0x40]
@@ -6554,7 +6554,7 @@ _080DAF04:
 	adds r0, r6, #0
 	ldr r2, [sp, #0x50]
 	ldr r3, [sp, #0x54]
-	bl sub_080D81B4
+	bl __muldf3
 	adds r3, r1, #0
 	adds r2, r0, #0
 	adds r1, r5, #0
@@ -6693,9 +6693,9 @@ _080DB044:
 	ldr r2, [sp, #0x6c]
 	ldr r3, [sp, #0x70]
 	bl sub_080D84C4
-	bl sub_080D89BC
+	bl __fixdfsi
 	adds r6, r0, #0
-	bl sub_080D8940
+	bl __floatsidf
 	ldr r2, [sp, #0x6c]
 	ldr r3, [sp, #0x70]
 	bl sub_080D821C
@@ -6717,7 +6717,7 @@ _080DB044:
 	bne _080DB026
 	adds r1, r3, #0
 	adds r0, r2, #0
-	bl sub_080D81B4
+	bl __muldf3
 	adds r5, r1, #0
 	adds r4, r0, #0
 	ldr r2, [sp, #0x6c]
@@ -7111,7 +7111,7 @@ _080DB358:
 	ldr r2, [r3, #0x10]
 	lsls r2, r2, #2
 	adds r2, #8
-	bl sub_080D94CC
+	bl memcpy
 	mov r0, sl
 	ldr r1, [sp, #0x64]
 	movs r2, #1
@@ -9505,7 +9505,7 @@ _080DC528:
 	ldr r2, [r5, #0x10]
 	lsls r2, r2, #2
 	adds r2, #8
-	bl sub_080D94CC
+	bl memcpy
 	mov r0, sb
 	adds r1, r5, #0
 	bl sub_080DC4F4
@@ -11547,8 +11547,8 @@ _080DD7AE:
 	movs r0, #0
 	pop {pc}
 
-	thumb_func_start sub_080DD7B8
-sub_080DD7B8:
+	thumb_func_start Lfsr33Step_FromThumb
+Lfsr33Step_FromThumb:
 	bx pc
 	.incbin "baserom_e3.gba", 0xDD7BA, 0x2
 

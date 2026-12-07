@@ -500,7 +500,7 @@ Side findings from running the prototype:
     | `+0x10` | flags |
     | `+0x14` | placement entry |
     | `+0x18` | s16 class |
-    | `+0x1C` | **sprite object** (animation state; `Sprite_SetAnim(sprite, script, speed)`) |
+    | `+0x1C` | **animation channel** (0x38 bytes: script, frame, scale, links; owns a hardware sprite at `+0x2C`; `AnimChannel_SetScript(channel, script, speed)`) |
     | `+0x5C` | current **state routine** (function pointer) |
     | `+0x60` / `+0x64` | list links |
     | `+0x68` | **hitbox**, initialised from the class's default box (class record `+0x08` -> `gHitboxDefs`) |

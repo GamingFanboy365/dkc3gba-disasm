@@ -48,8 +48,8 @@ _080E0652:
 	pop {r4, pc}
 	.incbin "baserom_eu.gba", 0xE065A, 0x2
 
-	thumb_func_start sub_080E065C
-sub_080E065C:
+	thumb_func_start memcpy
+memcpy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -105,8 +105,8 @@ _080E06B6:
 	pop {r4, r5, pc}
 	.incbin "baserom_eu.gba", 0xE06BA, 0x2
 
-	thumb_func_start sub_080E06BC
-sub_080E06BC:
+	thumb_func_start Lfsr33Step_FromThumb
+Lfsr33Step_FromThumb:
 	bx pc
 	.incbin "baserom_eu.gba", 0xE06BE, 0x2
 

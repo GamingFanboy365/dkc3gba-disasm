@@ -13,8 +13,8 @@ GetFont:
 _080DE9E8:
 	.word gFontTable
 
-	thumb_func_start sub_080DE9EC
-sub_080DE9EC:
+	thumb_func_start TextCache_LoadForGameMode
+TextCache_LoadForGameMode:
 	push {lr}
 	cmp r0, #0xd
 	bhi _080DEAAC
@@ -60,7 +60,7 @@ _080DEA54:
 	ldr r0, _080DEA70 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080A9988
+	bl Room_IsBoss
 	cmp r0, #0
 	beq _080DEAAC
 	movs r0, #5
@@ -707,8 +707,8 @@ CallViaR6:
 	bx r6
 	.incbin "baserom_eu.gba", 0xDEE96, 0x22
 
-	thumb_func_start sub_080DEEB8
-sub_080DEEB8:
+	thumb_func_start __pack_d
+__pack_d:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r1, r0, #0
@@ -888,8 +888,8 @@ _080DEFF8:
 _080DEFFC:
 	.word 0xFFFF800F
 
-	thumb_func_start sub_080DF000
-sub_080DF000:
+	thumb_func_start __unpack_d
+__unpack_d:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r2, r0, #0
@@ -1007,8 +1007,8 @@ _080DF0D0:
 _080DF0D4:
 	.word 0x10000000
 
-	thumb_func_start sub_080DF0D8
-sub_080DF0D8:
+	thumb_func_start _fpmul_parts
+_fpmul_parts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1350,8 +1350,8 @@ _080DF334:
 _080DF340:
 	.word 0x1FFFFFFF
 
-	thumb_func_start sub_080DF344
-sub_080DF344:
+	thumb_func_start __muldf3
+__muldf3:
 	push {r4, lr}
 	sub sp, #0x4c
 	str r0, [sp, #0x3c]
@@ -1360,22 +1360,22 @@ sub_080DF344:
 	str r3, [sp, #0x48]
 	add r0, sp, #0x3c
 	mov r1, sp
-	bl sub_080DF000
+	bl __unpack_d
 	add r0, sp, #0x44
 	add r4, sp, #0x14
 	adds r1, r4, #0
-	bl sub_080DF000
+	bl __unpack_d
 	add r2, sp, #0x28
 	mov r0, sp
 	adds r1, r4, #0
-	bl sub_080DF0D8
-	bl sub_080DEEB8
+	bl _fpmul_parts
+	bl __pack_d
 	add sp, #0x4c
 	pop {r4, pc}
 	.incbin "baserom_eu.gba", 0xDF374, 0x75C
 
-	thumb_func_start sub_080DFAD0
-sub_080DFAD0:
+	thumb_func_start __floatsidf
+__floatsidf:
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r2, r0, #0
@@ -1438,22 +1438,22 @@ _080DFB22:
 	str r4, [sp, #8]
 _080DFB3E:
 	mov r0, sp
-	bl sub_080DEEB8
+	bl __pack_d
 _080DFB44:
 	add sp, #0x14
 	pop {r4, r5, pc}
 _080DFB48:
 	.word 0x0FFFFFFF
 
-	thumb_func_start sub_080DFB4C
-sub_080DFB4C:
+	thumb_func_start __fixdfsi
+__fixdfsi:
 	push {lr}
 	sub sp, #0x1c
 	str r0, [sp, #0x14]
 	str r1, [sp, #0x18]
 	add r0, sp, #0x14
 	mov r1, sp
-	bl sub_080DF000
+	bl __unpack_d
 	movs r1, #0
 	ldr r0, [sp]
 	cmp r0, #2

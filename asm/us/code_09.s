@@ -178,7 +178,7 @@ _08090150:
 	adds r0, r6, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r1, #0xb4
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -212,7 +212,7 @@ _08090150:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r6, #0
-	bl sub_08095968
+	bl Craft_SteerToward
 _080901A8:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -232,7 +232,7 @@ sub_080901B0:
 	adds r0, r4, #0
 	adds r0, #0x80
 	movs r1, #0x73
-	bl sub_080075B4
+	bl Sensor_RemoveGroup
 _080901CA:
 	movs r0, #0x88
 	lsls r0, r0, #1
@@ -240,7 +240,7 @@ _080901CA:
 	adds r0, r7, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r1, #0xb4
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -279,7 +279,7 @@ _080901CA:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r7, #0
-	bl sub_08095968
+	bl Craft_SteerToward
 	movs r1, #0xd4
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -515,7 +515,7 @@ sub_08090314:
 	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x70
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r1, r6, #0
 	adds r1, #0xc0
 	ldr r2, [r6]
@@ -532,7 +532,7 @@ sub_08090314:
 	adds r0, r6, r2
 	movs r2, #0xa
 	ldrsh r1, [r1, r2]
-	bl sub_08095AF0
+	bl Craft_SetHeading
 	ldr r0, _0809044C @ =0x0809054D
 	str r0, [r6, #0x5c]
 	pop {r4, r5, r6}
@@ -674,7 +674,7 @@ _08090544:
 sub_0809054C:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl sub_0809369C
+	bl FunkyGame_FindPlayer
 	adds r4, r0, #0
 	movs r0, #0x88
 	lsls r0, r0, #1
@@ -682,7 +682,7 @@ sub_0809054C:
 	adds r0, r6, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r1, #0xb4
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -715,7 +715,7 @@ sub_0809054C:
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
 	adds r0, r6, #0
-	bl sub_08095968
+	bl Craft_SteerToward
 	ldr r0, _080905B8 @ =gActorList
 	ldr r1, [r0]
 	movs r0, #0xe9
@@ -755,7 +755,7 @@ sub_080905E4:
 	adds r0, r5, r1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r2, #0xb4
 	lsls r2, r2, #1
 	adds r0, r5, r2
@@ -814,7 +814,7 @@ _0809061C:
 	movs r2, #0x88
 	lsls r2, r2, #1
 	adds r0, r5, r2
-	bl sub_08095968
+	bl Craft_SteerToward
 	b _08090678
 _08090674:
 	ldr r0, _08090680 @ =0x0809054D
@@ -1057,13 +1057,13 @@ _0809078C:
 	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x71
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r0, r4, #0
 	movs r1, #0x70
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r0, r4, #0
 	movs r1, #0x75
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r1, r6, #0
 	adds r1, #0xc0
 	ldr r2, [r6]
@@ -1080,23 +1080,23 @@ _0809078C:
 	adds r0, r6, r1
 	movs r2, #0xa
 	ldrsh r1, [r4, r2]
-	bl sub_08095AF0
+	bl Craft_SetHeading
 	movs r0, #8
 	ldrsh r1, [r4, r0]
 	movs r0, #2
-	bl sub_08005A70
+	bl MapData_FindById
 	b _080908AA
 _080908A0:
 	.word 0x002000FF
 _080908A4:
 	adds r0, r4, #0
-	bl sub_08005AC8
+	bl MapData_FindNextSameId
 _080908AA:
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _080908BA
 	adds r0, r4, #0
-	bl sub_08005BA8
+	bl MapData_CountLinks
 	cmp r0, #0
 	bne _080908A4
 _080908BA:
@@ -1393,7 +1393,7 @@ _08090AD2:
 	adds r0, r4, r1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r0, #0x84
 	lsls r0, r0, #1
 	adds r1, r4, r0
@@ -1443,7 +1443,7 @@ _08090B36:
 	adds r0, r5, r1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r0, #0x84
 	lsls r0, r0, #1
 	adds r4, r5, r0
@@ -1613,7 +1613,7 @@ sub_08090C30:
 	add sl, r2
 	movs r0, #0x9b
 	lsls r0, r0, #1
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r5, r0, #0
 	mov r0, sb
 	str r0, [r5, #0x2c]
@@ -1754,7 +1754,7 @@ _08090DC2:
 	ldr r1, _08090DF4 @ =0x086F0FE4
 	adds r0, r5, #0
 	movs r2, #0x20
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	ldr r0, [r4, #0x5c]
 	cmp r0, #0
 	bne _08090DD6
@@ -1784,7 +1784,7 @@ _08090DF8:
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	adds r0, r5, #0
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _08090E7C
 	ldr r1, [r4, #0x18]
@@ -1814,7 +1814,7 @@ _08090E34:
 	ldr r1, _08090E58 @ =0x086F0FF8
 	adds r0, r5, #0
 	movs r2, #0x18
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _08090E7C
 	ldr r0, [r4, #0x5c]
@@ -1855,7 +1855,7 @@ _08090E7C:
 	ldr r1, [r4, #0x18]
 _08090E7E:
 	adds r0, r5, #0
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	b _08090EC0
 _08090E86:
 	cmp r2, #0
@@ -1864,7 +1864,7 @@ _08090E86:
 	strh r0, [r5, #6]
 	ldr r1, [r4, #0x18]
 	adds r0, r5, #0
-	bl sub_080959FC
+	bl AnimChannel_SetAnimFromAngle
 	ldrb r0, [r5, #4]
 	adds r0, #2
 	lsls r0, r0, #0x18
@@ -1955,7 +1955,7 @@ sub_08090F28:
 	push {r6, r7}
 	mov sb, r0
 	adds r4, r1, #0
-	bl sub_0809553C
+	bl Craft_GetHeading
 	mov r8, r0
 	cmp r4, #0
 	beq _08090F68
@@ -2176,7 +2176,7 @@ sub_080910C0:
 	adds r0, r4, #0
 	bl Actor_Destroy
 	movs r0, #0xb6
-	bl sub_08001444
+	bl Effect_Spawn
 	ldr r1, [r4]
 	str r1, [r0, #0x2c]
 	ldr r1, [r4, #4]
@@ -2230,11 +2230,11 @@ _0809114E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809115C
-sub_0809115C:
+	thumb_func_start FunkyGame_Init
+FunkyGame_Init:
 	push {r4, lr}
 	sub sp, #8
-	bl sub_080A6AD8
+	bl Level_AllocState
 	ldr r4, _0809137C @ =0x03001218
 	movs r0, #0xd8
 	lsls r0, r0, #1
@@ -2245,10 +2245,10 @@ sub_0809115C:
 	str r1, [r0]
 	subs r1, #1
 	str r1, [r0, #4]
-	bl sub_08093648
+	bl FunkyGame_SpawnPlayer
 	ldr r1, [r4]
 	str r0, [r1, #0xc]
-	bl sub_080004AC
+	bl Camera_SetTargetObject
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #2
@@ -2343,15 +2343,15 @@ _08091248:
 _08091262:
 	movs r0, #0x9b
 	lsls r0, r0, #1
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	movs r0, #0xb6
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	movs r0, #0xa7
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	movs r0, #0xaa
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	movs r0, #0x31
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	bl sub_08093740
 	ldr r4, _0809137C @ =0x03001218
 	ldr r1, [r4]
@@ -2368,7 +2368,7 @@ _08091262:
 	ldr r0, [r0, #0x2c]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 	movs r0, #0xb5
 	bl Sprite_CreateDefault
 	ldr r1, [r4]
@@ -2380,7 +2380,7 @@ _08091262:
 	ldr r0, [r0, #0x30]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 	movs r0, #0xb5
 	bl Sprite_CreateDefault
 	ldr r1, [r4]
@@ -2392,7 +2392,7 @@ _08091262:
 	ldr r0, [r0, #0x34]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 	movs r0, #0xb5
 	bl Sprite_CreateDefault
 	ldr r1, [r4]
@@ -2404,7 +2404,7 @@ _08091262:
 	ldr r0, [r0, #0x3c]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 	movs r0, #0xb5
 	bl Sprite_CreateDefault
 	ldr r1, [r4]
@@ -2416,7 +2416,7 @@ _08091262:
 	ldr r0, [r0, #0x40]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	adds r0, #0x44
 	movs r1, #8
@@ -2426,14 +2426,14 @@ _08091262:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #0xb7
-	bl sub_08008CE4
+	bl TimerDisplay_Init
 	ldr r2, _08091380 @ =0x04000018
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #0
 	movs r1, #4
 	movs r3, #4
-	bl sub_080145A0
+	bl HDma_Setup
 	ldr r0, [r4]
 	adds r0, #0x88
 	movs r2, #0x28
@@ -2461,7 +2461,7 @@ _0809137C:
 _08091380:
 	.word 0x04000018
 _08091384:
-	.word sub_08085B60+1
+	.word RoomFx_HdmaVBlank+1
 
 	thumb_func_start sub_08091388
 sub_08091388:
@@ -2470,7 +2470,7 @@ sub_08091388:
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08093C88
+	bl FunkyGame_ClearResult
 	ldr r1, [r4]
 	movs r0, #2
 	str r0, [r1]
@@ -2483,8 +2483,8 @@ sub_08091388:
 _080913A8:
 	.word 0x03001218
 
-	thumb_func_start sub_080913AC
-sub_080913AC:
+	thumb_func_start FunkyGame_Update
+FunkyGame_Update:
 	push {r4, r5, lr}
 	movs r3, #0
 	ldr r1, _080913D8 @ =0x03001218
@@ -2528,7 +2528,7 @@ _080913DC:
 _08091410:
 	cmp r3, #0
 	beq _08091420
-	bl sub_08093844
+	bl FunkyGame_LockInput
 	ldr r0, _08091440 @ =0x03001218
 	ldr r1, [r0]
 	movs r0, #0
@@ -2556,7 +2556,7 @@ _08091440:
 _08091444:
 	cmp r3, #0
 	beq _08091450
-	ldr r0, _08091484 @ =0x03000434
+	ldr r0, _08091484 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #4
 	str r0, [r1, #0x1c]
@@ -2569,7 +2569,7 @@ _08091450:
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08093A1C
+	bl FunkyGame_CheckEnd
 	cmp r0, #0
 	beq _08091494
 	ldr r1, [r4]
@@ -2586,7 +2586,7 @@ _08091450:
 	b _08091492
 	.incbin "baserom_us.gba", 0x91482, 0x2
 _08091484:
-	.word 0x03000434
+	.word gLevelState
 _08091488:
 	.word 0x03001218
 _0809148C:
@@ -2804,7 +2804,7 @@ _08091620:
 _08091626:
 	cmp r3, #0
 	beq _08091698
-	ldr r0, _080916B0 @ =0x03000434
+	ldr r0, _080916B0 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -2813,7 +2813,7 @@ _08091626:
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08093C64
+	bl FunkyGame_StoreResult
 	movs r0, #0x1a
 	movs r1, #1
 	bl TextSprite_CreateFromId
@@ -2842,10 +2842,10 @@ _08091626:
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08093C18
+	bl FunkyGame_GetResult
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl sub_08091E50
+	bl FunkyRecord_IsBetter
 	cmp r0, #0
 	beq _08091698
 	movs r2, #0x80
@@ -2868,7 +2868,7 @@ _080916AC:
 	b _08091858
 	.incbin "baserom_us.gba", 0x916AE, 0x2
 _080916B0:
-	.word 0x03000434
+	.word gLevelState
 _080916B4:
 	.word 0x03001218
 _080916B8:
@@ -2880,7 +2880,7 @@ _080916C0:
 _080916C4:
 	cmp r3, #0
 	beq _0809170C
-	ldr r0, _0809174C @ =0x03000434
+	ldr r0, _0809174C @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -2889,7 +2889,7 @@ _080916C4:
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08093C88
+	bl FunkyGame_ClearResult
 	movs r0, #0x1a
 	movs r1, #1
 	bl TextSprite_CreateFromId
@@ -2944,7 +2944,7 @@ _0809170C:
 	bl Sprite_SetPosition
 	b _08091788
 _0809174C:
-	.word 0x03000434
+	.word gLevelState
 _08091750:
 	.word 0x03001218
 _08091754:
@@ -2992,7 +2992,7 @@ _080917A0:
 _080917A4:
 	cmp r3, #0
 	beq _08091802
-	ldr r0, _08091844 @ =0x03000434
+	ldr r0, _08091844 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -3001,7 +3001,7 @@ _080917A4:
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08093C64
+	bl FunkyGame_StoreResult
 	ldr r0, _0809184C @ =gGameState
 	movs r1, #0xd8
 	lsls r1, r1, #1
@@ -3068,7 +3068,7 @@ _08091814:
 	b _08091884
 	.incbin "baserom_us.gba", 0x91842, 0x2
 _08091844:
-	.word 0x03000434
+	.word gLevelState
 _08091848:
 	.word 0x03001218
 _0809184C:
@@ -3119,7 +3119,7 @@ _080918A0:
 _080918A4:
 	cmp r3, #0
 	beq _080918EC
-	ldr r0, _0809192C @ =0x03000434
+	ldr r0, _0809192C @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -3128,7 +3128,7 @@ _080918A4:
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08093C88
+	bl FunkyGame_ClearResult
 	movs r0, #0x19
 	movs r1, #1
 	bl TextSprite_CreateFromId
@@ -3183,7 +3183,7 @@ _080918EC:
 	bl Sprite_SetPosition
 	b _08091968
 _0809192C:
-	.word 0x03000434
+	.word gLevelState
 _08091930:
 	.word 0x03001218
 _08091934:
@@ -3249,14 +3249,14 @@ _0809198E:
 	ldr r0, [r5]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08093C18
+	bl FunkyGame_GetResult
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl sub_08091E50
+	bl FunkyRecord_IsBetter
 	cmp r0, #0
 	beq _080919E2
 	movs r0, #0x2d
-	bl sub_080A5D44
+	bl GameMode_EnterFrontendScreen
 	b _080919F6
 	.incbin "baserom_us.gba", 0x919C2, 0x2
 _080919C4:
@@ -3265,7 +3265,7 @@ _080919C8:
 	.word gBackground
 _080919CC:
 	movs r0, #0xbb
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 	b _080919F6
 _080919D4:
 	ldr r0, _080919EC @ =gGameState
@@ -3277,14 +3277,14 @@ _080919D4:
 	beq _080919F0
 _080919E2:
 	movs r0, #0x2c
-	bl sub_080A5D44
+	bl GameMode_EnterFrontendScreen
 	b _080919F6
 	.incbin "baserom_us.gba", 0x919EA, 0x2
 _080919EC:
 	.word gGameState
 _080919F0:
 	movs r0, #0xbb
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 _080919F6:
 	bl sub_08091AF0
 	ldr r0, _08091A14 @ =0x03001218
@@ -3417,7 +3417,7 @@ sub_08091AF0:
 	subs r1, r1, r6
 	muls r1, r0, r1
 	adds r0, r4, #0
-	bl sub_0800C290
+	bl Sprite_SetFrame
 	ldr r0, [r5]
 	ldr r0, [r0, #0x34]
 	movs r1, #0x28
@@ -3458,7 +3458,7 @@ _08091B2A:
 	str r2, [sp]
 	movs r2, #0xac
 	movs r3, #0x10
-	bl sub_08008D7C
+	bl TimerDisplay_Draw
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -3487,7 +3487,7 @@ EnterGameMode6:
 	ldr r4, _08091CF4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_08085B6C
+	bl Room_PlayMusic
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	bl LoadBackground
@@ -3498,8 +3498,8 @@ EnterGameMode6:
 	bl Room_LoadObjectList
 	bl ObjPalette_ResetAll
 	movs r0, #0x80
-	bl sub_08009AB0
-	bl sub_08000EDC
+	bl SpriteSystem_Init
+	bl Effects_Init
 	movs r0, #0x40
 	bl ActorSystem_Reset
 	ldr r7, _08091CFC @ =gLevelTable
@@ -3531,19 +3531,19 @@ _08091C08:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A5714
-	bl sub_0809115C
+	bl Room_LoadActorAnimBanks
+	bl FunkyGame_Init
 	bl Actors_UpdateStreaming
-	bl sub_08009604
+	bl LoopSfx_Init
 	bl ResetBlendRegs
 	movs r0, #1
-	bl sub_08014E08
+	bl Blend_SetEffect
 	movs r0, #8
 	movs r1, #8
-	bl sub_08014E48
+	bl Blend_SetFirstTarget
 	movs r0, #0x1e
 	movs r1, #8
-	bl sub_08014EF8
+	bl Blend_SetSecondTarget
 	ldr r0, _08091D00 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r5
@@ -3552,9 +3552,9 @@ _08091C40:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
 	bl AdvanceFrame
-	bl sub_08091D0C
+	bl FunkyGame_FlushVideo
 	bl UpdateKeys
-	bl sub_080A7A60
+	bl LevelPause_Update
 	bl Actors_UpdateStreaming
 	bl UpdateAllActors
 	ldr r0, _08091D04 @ =gGamePaused
@@ -3564,7 +3564,7 @@ _08091C40:
 	ldr r0, _08091D08 @ =0x03001218
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
-	bl sub_0809553C
+	bl Craft_GetHeading
 	adds r4, r0, #0
 	lsls r4, r4, #0x10
 	lsrs r4, r4, #0x10
@@ -3583,18 +3583,18 @@ _08091C40:
 	adds r0, r5, #0
 	bl Camera_SetOffset
 	bl Camera_Update
-	bl sub_080913AC
+	bl FunkyGame_Update
 _08091CA2:
-	bl sub_08009658
+	bl LoopSfx_UpdateAll
 	bl DrawAllActors
-	bl sub_08014504
-	bl sub_08000F5C
+	bl HDma_Nullsub
+	bl Effects_UpdateAll
 	bl Sprite_Draw
-	bl sub_0800B62C
+	bl Oam_FinishFrame
 	ldr r0, _08091D08 @ =0x03001218
 	ldr r0, [r0]
 	adds r0, #0x10
-	bl sub_08008934
+	bl PaletteFade_Apply
 	ldr r0, _08091D00 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -3604,12 +3604,12 @@ _08091CA2:
 _08091CD0:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080085A8
-	bl sub_080083E8
+	bl BgPalettes_SetBrightness
+	bl ObjPalettes_MarkFollowFade
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_08091D0C
+	bl FunkyGame_FlushVideo
 	bl DestroyAllActors
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -3627,28 +3627,28 @@ _08091D04:
 _08091D08:
 	.word 0x03001218
 
-	thumb_func_start sub_08091D0C
-sub_08091D0C:
+	thumb_func_start FunkyGame_FlushVideo
+FunkyGame_FlushVideo:
 	push {lr}
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_0801060C
+	bl Background_Update
 	ldr r0, _08091D28 @ =0x030002D4
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08091D2C
-	bl sub_0800B7E4
+	bl SpriteGfx_FlushCpu
 	b _08091D30
 _08091D28:
 	.word 0x030002D4
 _08091D2C:
-	bl sub_0800B708
+	bl SpriteGfx_FlushDma
 _08091D30:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08091D34
-sub_08091D34:
+	thumb_func_start Room_IsFunkyChallenge
+Room_IsFunkyChallenge:
 	push {lr}
 	cmp r0, #0xb9
 	beq _08091D50
@@ -3674,8 +3674,8 @@ _08091D56:
 	bx r1
 	.incbin "baserom_us.gba", 0x91D5A, 0x2
 
-	thumb_func_start sub_08091D5C
-sub_08091D5C:
+	thumb_func_start FunkyGame_SetTimer
+FunkyGame_SetTimer:
 	ldr r1, _08091D64 @ =0x03001218
 	ldr r1, [r1]
 	str r0, [r1, #0x38]
@@ -3683,8 +3683,8 @@ sub_08091D5C:
 _08091D64:
 	.word 0x03001218
 
-	thumb_func_start sub_08091D68
-sub_08091D68:
+	thumb_func_start FunkyGame_GetTimer
+FunkyGame_GetTimer:
 	ldr r0, _08091D70 @ =0x03001218
 	ldr r0, [r0]
 	ldr r0, [r0, #0x38]
@@ -3692,8 +3692,8 @@ sub_08091D68:
 _08091D70:
 	.word 0x03001218
 
-	thumb_func_start sub_08091D74
-sub_08091D74:
+	thumb_func_start FunkyGame_CountUp
+FunkyGame_CountUp:
 	push {lr}
 	ldr r0, _08091D8C @ =0x03001218
 	ldr r2, [r0]
@@ -3712,8 +3712,8 @@ _08091D8C:
 _08091D90:
 	.word 0x00008C63
 
-	thumb_func_start sub_08091D94
-sub_08091D94:
+	thumb_func_start FunkyGame_CountDown
+FunkyGame_CountDown:
 	push {lr}
 	ldr r0, _08091DA8 @ =0x03001218
 	ldr r1, [r0]
@@ -3798,8 +3798,8 @@ _08091E0C:
 	bx r1
 	.incbin "baserom_us.gba", 0x91E12, 0x2
 
-	thumb_func_start sub_08091E14
-sub_08091E14:
+	thumb_func_start FunkyRecords_Reset
+FunkyRecords_Reset:
 	push {lr}
 	ldr r0, _08091E48 @ =gGameState
 	movs r2, #1
@@ -3833,8 +3833,8 @@ _08091E48:
 _08091E4C:
 	.word 0x000001C9
 
-	thumb_func_start sub_08091E50
-sub_08091E50:
+	thumb_func_start FunkyRecord_IsBetter
+FunkyRecord_IsBetter:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl FunkyRoom_GetChallenge
@@ -3882,8 +3882,8 @@ _08091E9C:
 	bx r1
 	.incbin "baserom_us.gba", 0x91EA2, 0x2
 
-	thumb_func_start sub_08091EA4
-sub_08091EA4:
+	thumb_func_start FunkyRecord_Set
+FunkyRecord_Set:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -3923,8 +3923,8 @@ _08091EE8:
 _08091EEC:
 	.word 0x03000600
 
-	thumb_func_start sub_08091EF0
-sub_08091EF0:
+	thumb_func_start FunkyRecord_Get
+FunkyRecord_Get:
 	push {lr}
 	bl FunkyRoom_GetChallenge
 	ldr r1, _08091F08 @ =gGameState
@@ -3992,15 +3992,15 @@ _08091F4A:
 	adds r0, r4, r1
 	movs r2, #0xa
 	ldrsh r1, [r5, r2]
-	bl sub_08095AF0
+	bl Craft_SetHeading
 	adds r0, r4, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 	.incbin "baserom_us.gba", 0x91F7A, 0x2
 
-	thumb_func_start sub_08091F7C
-sub_08091F7C:
+	thumb_func_start FunkyBoat_Init
+FunkyBoat_Init:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -4144,10 +4144,10 @@ _08092056:
 	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x71
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r0, r4, #0
 	movs r1, #0x72
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r1, r6, #0
 	adds r1, #0xc0
 	ldr r2, [r6]
@@ -4173,7 +4173,7 @@ _08092056:
 	movs r1, #0xc8
 	str r1, [sp, #4]
 	movs r1, #0xad
-	bl sub_08095094
+	bl Craft_InitEngineSound
 	ldr r0, _080920FC @ =0x080922F5
 	str r0, [r6, #0x5c]
 	add sp, #8
@@ -4183,18 +4183,18 @@ _08092056:
 _080920F8:
 	.word 0x002000FF
 _080920FC:
-	.word sub_080922F4+1
+	.word FunkyBoat_StateDrive+1
 
-	thumb_func_start sub_08092100
-sub_08092100:
+	thumb_func_start FunkyBoat_Update
+FunkyBoat_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9210A, 0x2
 
-	thumb_func_start sub_0809210C
-sub_0809210C:
+	thumb_func_start FunkyBoat_Destroy
+FunkyBoat_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -4216,14 +4216,14 @@ sub_0809210C:
 	cmp r0, #0
 	beq _08092142
 	movs r0, #0xc3
-	bl sub_0800981C
+	bl LoopSfx_Release
 	movs r0, #0
 	strb r0, [r4]
 _08092142:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	bl sub_080950B8
+	bl Craft_StopEngineSound
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -4232,7 +4232,7 @@ _08092142:
 	thumb_func_start sub_08092154
 sub_08092154:
 	push {lr}
-	bl sub_08092170
+	bl FunkyBoat_Find
 	movs r2, #0
 	ldr r1, [r0, #0x5c]
 	ldr r0, _0809216C @ =0x08092481
@@ -4244,10 +4244,10 @@ _08092166:
 	pop {r1}
 	bx r1
 _0809216C:
-	.word sub_08092480+1
+	.word FunkyBoat_StateWrecked+1
 
-	thumb_func_start sub_08092170
-sub_08092170:
+	thumb_func_start FunkyBoat_Find
+FunkyBoat_Find:
 	push {lr}
 	ldr r0, _08092180 @ =gActorList
 	ldr r1, [r0]
@@ -4261,7 +4261,7 @@ _08092180:
 	thumb_func_start sub_08092184
 sub_08092184:
 	push {lr}
-	bl sub_08092170
+	bl FunkyBoat_Find
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -4284,7 +4284,7 @@ sub_08092198:
 	bl sub_080944A8
 	adds r1, r0, #0
 	movs r0, #2
-	bl sub_08005A70
+	bl MapData_FindById
 	movs r2, #0x8a
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -4455,15 +4455,15 @@ _080922EA:
 	bx r0
 	.incbin "baserom_us.gba", 0x922F2, 0x2
 
-	thumb_func_start sub_080922F4
-sub_080922F4:
+	thumb_func_start FunkyBoat_StateDrive
+FunkyBoat_StateDrive:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x88
 	lsls r0, r0, #1
 	adds r4, r5, r0
 	adds r0, r4, #0
-	bl sub_080950DC
+	bl Craft_UpdateEngineSound
 	adds r0, r5, #0
 	bl sub_08092230
 	ldr r0, _08092364 @ =gKeysNew
@@ -4471,7 +4471,7 @@ sub_080922F4:
 	ldr r0, _08092368 @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	bl sub_08093C9C
 	cmp r0, #0
 	beq _08092384
@@ -4493,7 +4493,7 @@ sub_080922F4:
 	lsls r2, r2, #9
 	movs r0, #0xc3
 	movs r1, #0x7f
-	bl sub_08009714
+	bl LoopSfx_Acquire
 	movs r0, #1
 	strb r0, [r4]
 _0809234C:
@@ -4522,7 +4522,7 @@ _08092370:
 	cmp r0, #0
 	beq _08092384
 	movs r0, #0xc3
-	bl sub_0800981C
+	bl LoopSfx_Release
 	strb r4, [r6]
 _08092384:
 	movs r1, #0x84
@@ -4540,7 +4540,7 @@ _08092384:
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	ldr r1, [r1]
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	adds r0, r4, #0
@@ -4599,21 +4599,21 @@ _0809240E:
 	cmp r0, #0
 	beq _08092424
 	movs r0, #0xc3
-	bl sub_0800981C
+	bl LoopSfx_Release
 	movs r0, #0
 	strb r0, [r4]
 _08092424:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	bl sub_080950B8
+	bl Craft_StopEngineSound
 _0809242E:
 	movs r2, #0x88
 	lsls r2, r2, #1
 	adds r0, r5, r2
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r0, #0x84
 	lsls r0, r0, #1
 	adds r4, r5, r0
@@ -4629,7 +4629,7 @@ _0809242E:
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	ldr r1, [r1]
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	adds r0, r4, #0
@@ -4645,10 +4645,10 @@ _08092474:
 	bx r0
 	.incbin "baserom_us.gba", 0x9247A, 0x2
 _0809247C:
-	.word sub_08092480+1
+	.word FunkyBoat_StateWrecked+1
 
-	thumb_func_start sub_08092480
-sub_08092480:
+	thumb_func_start FunkyBoat_StateWrecked
+FunkyBoat_StateWrecked:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -4715,15 +4715,15 @@ _080924DE:
 	adds r0, r4, r1
 	movs r2, #0xa
 	ldrsh r1, [r5, r2]
-	bl sub_08095AF0
+	bl Craft_SetHeading
 	adds r0, r4, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 	.incbin "baserom_us.gba", 0x9250E, 0x2
 
-	thumb_func_start sub_08092510
-sub_08092510:
+	thumb_func_start FunkySlalom_Init
+FunkySlalom_Init:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r7, r0, #0
@@ -4871,7 +4871,7 @@ sub_08092510:
 	movs r1, #0x7f
 	str r1, [sp, #4]
 	movs r1, #0x9e
-	bl sub_08095094
+	bl Craft_InitEngineSound
 	adds r0, r7, #0
 	movs r1, #1
 	bl Actor_SetBoxShape
@@ -4880,15 +4880,15 @@ sub_08092510:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809265C
-sub_0809265C:
+	thumb_func_start FunkySlalom_Update
+FunkySlalom_Update:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x88
 	lsls r0, r0, #1
 	adds r4, r5, r0
 	adds r0, r4, #0
-	bl sub_080950DC
+	bl Craft_UpdateEngineSound
 	adds r0, r5, #0
 	bl sub_08092700
 	ldr r0, _080926A8 @ =gKeysNew
@@ -4896,7 +4896,7 @@ sub_0809265C:
 	ldr r0, _080926AC @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r2, #0x84
 	lsls r2, r2, #1
 	adds r1, r5, r2
@@ -4911,7 +4911,7 @@ sub_0809265C:
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	ldr r1, [r1]
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -4920,8 +4920,8 @@ _080926A8:
 _080926AC:
 	.word gKeysHeld
 
-	thumb_func_start sub_080926B0
-sub_080926B0:
+	thumb_func_start FunkySlalom_Destroy
+FunkySlalom_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -4944,13 +4944,13 @@ sub_080926B0:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	bl sub_080950B8
+	bl Craft_StopEngineSound
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080926EC
-sub_080926EC:
+	thumb_func_start FunkySlalom_Find
+FunkySlalom_Find:
 	push {lr}
 	ldr r0, _080926FC @ =gActorList
 	ldr r1, [r0]
@@ -5018,15 +5018,15 @@ _08092742:
 	adds r0, r4, r1
 	movs r2, #0xa
 	ldrsh r1, [r5, r2]
-	bl sub_08095AF0
+	bl Craft_SetHeading
 	adds r0, r4, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 	.incbin "baserom_us.gba", 0x92772, 0x2
 
-	thumb_func_start sub_08092774
-sub_08092774:
+	thumb_func_start FunkyHovercraft_Init
+FunkyHovercraft_Init:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -5162,10 +5162,10 @@ _0809284E:
 	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x71
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r0, r4, #0
 	movs r1, #0x73
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r1, r6, #0
 	adds r1, #0xc0
 	ldr r2, [r6]
@@ -5188,7 +5188,7 @@ _0809284E:
 	movs r1, #0x7f
 	str r1, [sp, #4]
 	movs r1, #0xaf
-	bl sub_08095094
+	bl Craft_InitEngineSound
 	adds r0, r6, #0
 	movs r1, #1
 	bl Actor_SetBoxShape
@@ -5204,16 +5204,16 @@ _080928E4:
 _080928E8:
 	.word sub_08092A58+1
 
-	thumb_func_start sub_080928EC
-sub_080928EC:
+	thumb_func_start FunkyHovercraft_Update
+FunkyHovercraft_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x928F6, 0x2
 
-	thumb_func_start sub_080928F8
-sub_080928F8:
+	thumb_func_start FunkyHovercraft_Destroy
+FunkyHovercraft_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -5240,14 +5240,14 @@ sub_080928F8:
 	cmp r0, #0
 	beq _0809293A
 	movs r0, #0xc3
-	bl sub_0800981C
+	bl LoopSfx_Release
 	movs r0, #0
 	strb r0, [r4]
 _0809293A:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	bl sub_080950B8
+	bl Craft_StopEngineSound
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -5256,7 +5256,7 @@ _0809293A:
 	thumb_func_start sub_0809294C
 sub_0809294C:
 	push {lr}
-	bl sub_08092968
+	bl FunkyHovercraft_Find
 	movs r2, #0
 	ldr r1, [r0, #0x5c]
 	ldr r0, _08092964 @ =0x08092BA9
@@ -5270,8 +5270,8 @@ _0809295E:
 _08092964:
 	.word sub_08092BA8+1
 
-	thumb_func_start sub_08092968
-sub_08092968:
+	thumb_func_start FunkyHovercraft_Find
+FunkyHovercraft_Find:
 	push {lr}
 	ldr r0, _08092978 @ =gActorList
 	ldr r1, [r0]
@@ -5406,7 +5406,7 @@ sub_08092A58:
 	lsls r0, r0, #1
 	adds r4, r5, r0
 	adds r0, r4, #0
-	bl sub_080950DC
+	bl Craft_UpdateEngineSound
 	adds r0, r5, #0
 	bl sub_080929B4
 	ldr r0, _08092AC8 @ =gKeysNew
@@ -5414,7 +5414,7 @@ sub_08092A58:
 	ldr r0, _08092ACC @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	bl sub_08093C9C
 	cmp r0, #0
 	beq _08092AE8
@@ -5436,7 +5436,7 @@ sub_08092A58:
 	lsls r2, r2, #9
 	movs r0, #0xc3
 	movs r1, #0x7f
-	bl sub_08009714
+	bl LoopSfx_Acquire
 	movs r0, #1
 	strb r0, [r4]
 _08092AB0:
@@ -5465,7 +5465,7 @@ _08092AD4:
 	cmp r0, #0
 	beq _08092AE8
 	movs r0, #0xc3
-	bl sub_0800981C
+	bl LoopSfx_Release
 	strb r4, [r6]
 _08092AE8:
 	movs r2, #0x84
@@ -5482,7 +5482,7 @@ _08092AE8:
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	ldr r1, [r1]
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	movs r1, #0xd2
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -5526,14 +5526,14 @@ _08092B56:
 	movs r2, #0x88
 	lsls r2, r2, #1
 	adds r0, r5, r2
-	bl sub_080950B8
+	bl Craft_StopEngineSound
 _08092B60:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r2, #0x84
 	lsls r2, r2, #1
 	adds r4, r5, r2
@@ -5549,7 +5549,7 @@ _08092B60:
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	ldr r1, [r1]
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	ldr r0, [r4]
 	cmp r0, #2
 	bne _08092B9C
@@ -5631,15 +5631,15 @@ _08092C06:
 	adds r0, r4, r1
 	movs r2, #0xa
 	ldrsh r1, [r5, r2]
-	bl sub_08095AF0
+	bl Craft_SetHeading
 	adds r0, r4, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 	.incbin "baserom_us.gba", 0x92C36, 0x2
 
-	thumb_func_start sub_08092C38
-sub_08092C38:
+	thumb_func_start FunkyTurboSki_Init
+FunkyTurboSki_Init:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -5789,7 +5789,7 @@ _08092D22:
 	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x71
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r1, r6, #0
 	adds r1, #0xc0
 	ldr r2, [r6]
@@ -5813,7 +5813,7 @@ _08092D22:
 	movs r1, #0x7f
 	str r1, [sp, #4]
 	movs r1, #0xae
-	bl sub_08095094
+	bl Craft_InitEngineSound
 	adds r0, r6, #0
 	movs r1, #1
 	bl Actor_SetBoxShape
@@ -5829,16 +5829,16 @@ _08092DC0:
 _08092DC4:
 	.word sub_08093054+1
 
-	thumb_func_start sub_08092DC8
-sub_08092DC8:
+	thumb_func_start FunkyTurboSki_Update
+FunkyTurboSki_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x92DD2, 0x2
 
-	thumb_func_start sub_08092DD4
-sub_08092DD4:
+	thumb_func_start FunkyTurboSki_Destroy
+FunkyTurboSki_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -5856,7 +5856,7 @@ sub_08092DD4:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	bl sub_080950B8
+	bl Craft_StopEngineSound
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -5878,7 +5878,7 @@ sub_08092E04:
 	adds r7, r0, #0
 	movs r0, #2
 	adds r1, r7, #0
-	bl sub_08005A70
+	bl MapData_FindById
 	str r0, [sp, #8]
 	movs r0, #0x89
 	lsls r0, r0, #2
@@ -5888,7 +5888,7 @@ sub_08092E04:
 	bl sub_0809447C
 	adds r1, r0, #0
 	movs r0, #2
-	bl sub_08005A70
+	bl MapData_FindById
 	mov sl, r0
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -6045,7 +6045,7 @@ _08092F74:
 	thumb_func_start sub_08092F78
 sub_08092F78:
 	push {lr}
-	bl sub_08092FBC
+	bl FunkyTurboSki_Find
 	movs r2, #0
 	ldr r1, [r0, #0x5c]
 	ldr r0, _08092F90 @ =0x08093131
@@ -6062,7 +6062,7 @@ _08092F90:
 	thumb_func_start sub_08092F94
 sub_08092F94:
 	push {lr}
-	bl sub_08092FBC
+	bl FunkyTurboSki_Find
 	movs r1, #0xb0
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -6074,7 +6074,7 @@ sub_08092F94:
 	thumb_func_start sub_08092FA8
 sub_08092FA8:
 	push {lr}
-	bl sub_08092FBC
+	bl FunkyTurboSki_Find
 	movs r1, #0x88
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -6083,8 +6083,8 @@ sub_08092FA8:
 	bx r1
 	.incbin "baserom_us.gba", 0x92FBA, 0x2
 
-	thumb_func_start sub_08092FBC
-sub_08092FBC:
+	thumb_func_start FunkyTurboSki_Find
+FunkyTurboSki_Find:
 	push {lr}
 	ldr r0, _08092FCC @ =gActorList
 	ldr r1, [r0]
@@ -6098,7 +6098,7 @@ _08092FCC:
 	thumb_func_start sub_08092FD0
 sub_08092FD0:
 	push {lr}
-	bl sub_08092FBC
+	bl FunkyTurboSki_Find
 	movs r1, #0
 	movs r2, #0xb0
 	lsls r2, r2, #1
@@ -6176,7 +6176,7 @@ sub_08093054:
 	lsls r0, r0, #1
 	adds r4, r5, r0
 	adds r0, r4, #0
-	bl sub_080950DC
+	bl Craft_UpdateEngineSound
 	adds r0, r5, #0
 	bl sub_08092FEC
 	ldr r0, _080930B8 @ =gKeysNew
@@ -6184,7 +6184,7 @@ sub_08093054:
 	ldr r0, _080930BC @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r2, #0x84
 	lsls r2, r2, #1
 	adds r1, r5, r2
@@ -6199,7 +6199,7 @@ sub_08093054:
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	ldr r1, [r1]
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	adds r0, r5, #0
 	bl sub_08092E04
 	movs r1, #0xd2
@@ -6240,14 +6240,14 @@ sub_080930C4:
 	movs r2, #0x88
 	lsls r2, r2, #1
 	adds r0, r5, r2
-	bl sub_080950B8
+	bl Craft_StopEngineSound
 _080930E8:
 	movs r1, #0x88
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	movs r2, #0x84
 	lsls r2, r2, #1
 	adds r4, r5, r2
@@ -6263,7 +6263,7 @@ _080930E8:
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	ldr r1, [r1]
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	ldr r0, [r4]
 	cmp r0, #3
 	bne _08093124
@@ -6360,11 +6360,11 @@ sub_080931A8:
 	ldr r2, [r4, #4]
 	str r2, [sp]
 	movs r2, #0x12
-	bl sub_08003D94
+	bl Zones_FindAt
 	str r0, [r5]
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x20
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	adds r0, r4, #0
 	bl Actor_CommitState
 	add sp, #4
@@ -6500,7 +6500,7 @@ sub_080932E0:
 	mov r8, r2
 	adds r5, #0xd0
 	ldr r0, [r5]
-	bl sub_0809553C
+	bl Craft_GetHeading
 	adds r4, r0, #0
 	ldr r0, _08093334 @ =0xFFFF8000
 	adds r4, r4, r0
@@ -6695,7 +6695,7 @@ _0809344A:
 	adds r2, r4, #0
 	adds r2, #0xdc
 	adds r0, r3, #0
-	bl sub_08003D48
+	bl Polygon_GetCentroid
 	ldr r0, _08093478 @ =0x08093499
 	b _0809348C
 	.incbin "baserom_us.gba", 0x93476, 0x2
@@ -6899,8 +6899,8 @@ _080935FA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08093604
-sub_08093604:
+	thumb_func_start FunkyGame_IsPlayerWrecked
+FunkyGame_IsPlayerWrecked:
 	push {lr}
 	ldr r0, _08093624 @ =gGameState
 	movs r1, #0xda
@@ -6939,8 +6939,8 @@ _08093642:
 	bx r1
 	.incbin "baserom_us.gba", 0x93646, 0x2
 
-	thumb_func_start sub_08093648
-sub_08093648:
+	thumb_func_start FunkyGame_SpawnPlayer
+FunkyGame_SpawnPlayer:
 	push {lr}
 	ldr r0, _08093668 @ =gGameState
 	movs r1, #0xda
@@ -6987,8 +6987,8 @@ _08093698:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809369C
-sub_0809369C:
+	thumb_func_start FunkyGame_FindPlayer
+FunkyGame_FindPlayer:
 	push {lr}
 	ldr r0, _080936BC @ =gGameState
 	movs r1, #0xda
@@ -7014,16 +7014,16 @@ _080936C0:
 	beq _080936DC
 	b _080936E2
 _080936CA:
-	bl sub_08092170
+	bl FunkyBoat_Find
 	b _080936E4
 _080936D0:
-	bl sub_08092968
+	bl FunkyHovercraft_Find
 	b _080936E4
 _080936D6:
-	bl sub_08092FBC
+	bl FunkyTurboSki_Find
 	b _080936E4
 _080936DC:
-	bl sub_080926EC
+	bl FunkySlalom_Find
 	b _080936E4
 _080936E2:
 	movs r0, #0
@@ -7058,18 +7058,18 @@ _0809370C:
 	beq _0809372C
 	b _0809373A
 _08093716:
-	bl sub_08092170
+	bl FunkyBoat_Find
 	movs r1, #0xd4
 	lsls r1, r1, #1
 	b _08093734
 _08093720:
-	bl sub_08092968
+	bl FunkyHovercraft_Find
 	b _08093730
 _08093726:
-	bl sub_08092FBC
+	bl FunkyTurboSki_Find
 	b _08093730
 _0809372C:
-	bl sub_080926EC
+	bl FunkySlalom_Find
 _08093730:
 	movs r1, #0xd2
 	lsls r1, r1, #1
@@ -7229,8 +7229,8 @@ _08093840:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08093844
-sub_08093844:
+	thumb_func_start FunkyGame_LockInput
+FunkyGame_LockInput:
 	push {r4, lr}
 	ldr r4, _0809392C @ =gActorList
 	ldr r1, [r4]
@@ -7471,8 +7471,8 @@ _08093A12:
 _08093A18:
 	.word gActorList
 
-	thumb_func_start sub_08093A1C
-sub_08093A1C:
+	thumb_func_start FunkyGame_CheckEnd
+FunkyGame_CheckEnd:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08093A3C @ =gBackground
@@ -7505,13 +7505,13 @@ _08093A4A:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08093A64
-	bl sub_08093604
+	bl FunkyGame_IsPlayerWrecked
 	b _08093B0E
 	.incbin "baserom_us.gba", 0x93A5E, 0x2
 _08093A60:
 	.word gGameState
 _08093A64:
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 	cmp r0, #0
 	beq _08093A74
 	bl sub_08092184
@@ -7522,7 +7522,7 @@ _08093A74:
 	cmp r0, #9
 	ble _08093B12
 _08093A7A:
-	bl sub_08093604
+	bl FunkyGame_IsPlayerWrecked
 	b _08093B0E
 _08093A80:
 	ldr r0, _08093A94 @ =gGameState
@@ -7532,7 +7532,7 @@ _08093A80:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08093A98
-	bl sub_08093604
+	bl FunkyGame_IsPlayerWrecked
 	b _08093B0E
 _08093A94:
 	.word gGameState
@@ -7540,14 +7540,14 @@ _08093A98:
 	bl sub_08093E1C
 	cmp r0, #0
 	beq _08093B12
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 	cmp r0, #0
 	bne _08093AAE
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	ble _08093B12
 _08093AAE:
-	bl sub_08093604
+	bl FunkyGame_IsPlayerWrecked
 	b _08093B0E
 _08093AB4:
 	ldr r0, _08093AC8 @ =gGameState
@@ -7557,15 +7557,15 @@ _08093AB4:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08093ACC
-	bl sub_08093604
+	bl FunkyGame_IsPlayerWrecked
 	b _08093B0E
 _08093AC8:
 	.word gGameState
 _08093ACC:
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 	cmp r0, #0
 	beq _08093B12
-	bl sub_08093604
+	bl FunkyGame_IsPlayerWrecked
 	b _08093B0E
 _08093ADA:
 	ldr r0, _08093AF0 @ =gGameState
@@ -7575,7 +7575,7 @@ _08093ADA:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08093AF4
-	bl sub_08093604
+	bl FunkyGame_IsPlayerWrecked
 	b _08093B0E
 	.incbin "baserom_us.gba", 0x93AEE, 0x2
 _08093AF0:
@@ -7588,15 +7588,15 @@ _08093AF4:
 	cmp r0, #0
 	bgt _08093B12
 _08093B04:
-	bl sub_08093604
+	bl FunkyGame_IsPlayerWrecked
 	b _08093B0E
 _08093B0A:
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 _08093B0E:
 	cmp r0, #0
 	beq _08093B1A
 _08093B12:
-	bl sub_08093844
+	bl FunkyGame_LockInput
 	movs r0, #1
 	b _08093B1C
 _08093B1A:
@@ -7644,13 +7644,13 @@ _08093B52:
 	bl sub_08092184
 	cmp r0, #0
 	bne _08093C06
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 	b _08093C02
 	.incbin "baserom_us.gba", 0x93B6E, 0x2
 _08093B70:
 	.word gGameState
 _08093B74:
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 	cmp r0, #0
 	beq _08093B84
 	bl sub_08092184
@@ -7669,12 +7669,12 @@ _08093B8C:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08093BA4
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 	b _08093C02
 _08093BA0:
 	.word gGameState
 _08093BA4:
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 	cmp r0, #0
 	bne _08093C0E
 	ldr r0, [r4, #0x18]
@@ -7689,7 +7689,7 @@ _08093BB4:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08093BCC
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 	b _08093C02
 _08093BC8:
 	.word gGameState
@@ -7723,7 +7723,7 @@ _08093C02:
 	cmp r0, #0
 	bne _08093C0E
 _08093C06:
-	bl sub_08093844
+	bl FunkyGame_LockInput
 	movs r0, #1
 	b _08093C10
 _08093C0E:
@@ -7734,8 +7734,8 @@ _08093C10:
 	bx r1
 	.incbin "baserom_us.gba", 0x93C16, 0x2
 
-	thumb_func_start sub_08093C18
-sub_08093C18:
+	thumb_func_start FunkyGame_GetResult
+FunkyGame_GetResult:
 	push {lr}
 	adds r2, r0, #0
 	movs r1, #1
@@ -7772,7 +7772,7 @@ _08093C54:
 	ldr r1, [r2, #0x14]
 	b _08093C5E
 _08093C58:
-	bl sub_08091D68
+	bl FunkyGame_GetTimer
 _08093C5C:
 	adds r1, r0, #0
 _08093C5E:
@@ -7780,8 +7780,8 @@ _08093C5E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08093C64
-sub_08093C64:
+	thumb_func_start FunkyGame_StoreResult
+FunkyGame_StoreResult:
 	push {r4, lr}
 	ldr r4, _08093C84 @ =gGameState
 	movs r1, #0xd8
@@ -7789,7 +7789,7 @@ sub_08093C64:
 	adds r2, r4, r1
 	movs r1, #1
 	str r1, [r2]
-	bl sub_08093C18
+	bl FunkyGame_GetResult
 	movs r2, #0xd6
 	lsls r2, r2, #1
 	adds r1, r4, r2
@@ -7800,8 +7800,8 @@ sub_08093C64:
 _08093C84:
 	.word gGameState
 
-	thumb_func_start sub_08093C88
-sub_08093C88:
+	thumb_func_start FunkyGame_ClearResult
+FunkyGame_ClearResult:
 	ldr r0, _08093C98 @ =gGameState
 	movs r1, #0xd8
 	lsls r1, r1, #1
@@ -7855,7 +7855,7 @@ sub_08093CD0:
 	adds r4, r0, #0
 	movs r0, #0xe1
 	lsls r0, r0, #4
-	bl sub_08091D5C
+	bl FunkyGame_SetTimer
 	movs r0, #0
 	str r0, [r4]
 	str r0, [r4, #4]
@@ -7870,7 +7870,7 @@ sub_08093CD0:
 	thumb_func_start sub_08093CF8
 sub_08093CF8:
 	push {lr}
-	bl sub_08091D94
+	bl FunkyGame_CountDown
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x93D02, 0x2
@@ -7902,7 +7902,7 @@ _08093D18:
 	ldr r0, [r4]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 _08093D3C:
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -7918,14 +7918,14 @@ _08093D3C:
 	ldr r0, [r4, #4]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 _08093D60:
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	bne _08093D84
 	ldr r1, [r4, #0x10]
 	mov r0, sp
-	bl sub_0800EBA8
+	bl IntToStr
 	mov r0, sp
 	movs r1, #0
 	bl TextSprite_Create
@@ -7946,7 +7946,7 @@ _08093D84:
 	beq _08093DA8
 	movs r1, #0x80
 	lsls r1, r1, #4
-	bl sub_0800C290
+	bl Sprite_SetFrame
 	ldr r0, [r4, #8]
 	movs r1, #1
 	movs r2, #0
@@ -8053,7 +8053,7 @@ _08093E58:
 _08093E5C:
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl sub_08007BCC
+	bl CollisionNode_IsRegistered
 	cmp r0, #0
 	beq _08093E74
 	adds r0, r4, #0
@@ -8089,7 +8089,7 @@ sub_08093E8C:
 	str r0, [r4]
 	movs r0, #0xe1
 	lsls r0, r0, #5
-	bl sub_08091D5C
+	bl FunkyGame_SetTimer
 	movs r0, #0xab
 	bl AnimBank_NeedsLoading
 	cmp r0, #0
@@ -8206,7 +8206,7 @@ sub_08093FA8:
 	adds r5, r0, #0
 	bl sub_08093DF0
 	adds r4, r0, #0
-	bl sub_08091D94
+	bl FunkyGame_CountDown
 	cmp r4, #1
 	bgt _08093FD2
 	ldr r0, [r5]
@@ -8252,7 +8252,7 @@ _08093FF0:
 	ldr r0, [r4, #8]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 _08094014:
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
@@ -8268,14 +8268,14 @@ _08094014:
 	ldr r0, [r4, #0xc]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 _08094038:
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
 	bne _0809405C
 	mov r0, sp
 	adds r1, r5, #0
-	bl sub_0800EBA8
+	bl IntToStr
 	mov r0, sp
 	movs r1, #0
 	bl TextSprite_Create
@@ -8326,7 +8326,7 @@ _080940A6:
 	cmp r0, #0
 	beq _080940BE
 	movs r1, #0x30
-	bl sub_0800C4F4
+	bl Sprite_AdvanceFramePingPong
 	ldr r0, [r4, #0x10]
 	movs r1, #0x6a
 	movs r2, #0x17
@@ -8383,7 +8383,7 @@ sub_08094104:
 	adds r4, r0, #0
 	movs r0, #0xe1
 	lsls r0, r0, #5
-	bl sub_08091D5C
+	bl FunkyGame_SetTimer
 	movs r0, #0xa9
 	bl AnimBank_NeedsLoading
 	cmp r0, #0
@@ -8408,7 +8408,7 @@ _08094132:
 	thumb_func_start sub_08094144
 sub_08094144:
 	push {lr}
-	bl sub_08091D94
+	bl FunkyGame_CountDown
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9414E, 0x2
@@ -8458,7 +8458,7 @@ _08094188:
 	ldr r0, [r4]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 _080941AC:
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -8474,14 +8474,14 @@ _080941AC:
 	ldr r0, [r4, #4]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 _080941D0:
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	bne _080941F4
 	mov r0, sp
 	adds r1, r6, #0
-	bl sub_0800EBA8
+	bl IntToStr
 	mov r0, sp
 	movs r1, #0
 	bl TextSprite_Create
@@ -8532,7 +8532,7 @@ _0809423E:
 	cmp r0, #0
 	beq _08094256
 	movs r1, #0x20
-	bl sub_0800C4F4
+	bl Sprite_AdvanceFramePingPong
 	ldr r0, [r4, #8]
 	movs r1, #0x6a
 	movs r2, #0x14
@@ -8553,7 +8553,7 @@ sub_08094260:
 	bl AllocA
 	adds r4, r0, #0
 	movs r0, #0
-	bl sub_08091D5C
+	bl FunkyGame_SetTimer
 	adds r0, r4, #0
 	pop {r4}
 	pop {r1}
@@ -8563,7 +8563,7 @@ sub_08094260:
 	thumb_func_start sub_0809427C
 sub_0809427C:
 	push {lr}
-	bl sub_08091D74
+	bl FunkyGame_CountUp
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x94286, 0x2
@@ -8609,7 +8609,7 @@ _080942BE:
 	ldr r0, [r6]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 _080942E2:
 	ldr r0, [r6, #4]
 	cmp r0, #0
@@ -8625,7 +8625,7 @@ _080942E2:
 	ldr r0, [r6, #4]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 _08094306:
 	ldr r0, [r6, #8]
 	cmp r0, #0
@@ -8650,7 +8650,7 @@ _0809432C:
 	movs r1, #3
 _08094332:
 	mov r0, sp
-	bl sub_0800EBA8
+	bl IntToStr
 	adds r0, r7, #0
 	movs r1, #0x1b
 	bl Text_CopyToBuffer
@@ -8658,23 +8658,23 @@ _08094332:
 	ldr r2, [r6, #0x10]
 	mov r0, r8
 	movs r1, #0x1c
-	bl sub_0800EA88
+	bl Text_CopyLine
 	adds r5, r0, #0
 	adds r0, r7, #0
 	adds r1, r4, #0
 	mov r2, sp
 	adds r3, r4, #0
-	bl sub_08001588
+	bl StrCat
 	ldr r2, _080943EC @ =0x080E1FF4
 	adds r0, r7, #0
 	movs r1, #0
 	movs r3, #0
-	bl sub_08001588
+	bl StrCat
 	adds r0, r7, #0
 	adds r1, r4, #0
 	mov r2, r8
 	adds r3, r5, #0
-	bl sub_08001588
+	bl StrCat
 	adds r0, r7, #0
 	adds r1, r4, #0
 	bl TextSprite_Create
@@ -8748,7 +8748,7 @@ sub_080943F4:
 	adds r4, r0, #0
 	movs r0, #0xe1
 	lsls r0, r0, #6
-	bl sub_08091D5C
+	bl FunkyGame_SetTimer
 	adds r0, r4, #0
 	pop {r4}
 	pop {r1}
@@ -8757,7 +8757,7 @@ sub_080943F4:
 	thumb_func_start sub_08094410
 sub_08094410:
 	push {lr}
-	bl sub_08091D94
+	bl FunkyGame_CountDown
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9441A, 0x2
@@ -9184,7 +9184,7 @@ sub_080946F8:
 	str r0, [sp]
 	adds r0, r2, #0
 	movs r2, #0x12
-	bl sub_08003D94
+	bl Zones_FindAt
 	cmp r0, #0
 	bne _08094724
 	movs r0, #0
@@ -9230,7 +9230,7 @@ _0809475C:
 	adds r1, r4, #0
 	adds r1, #0xe0
 	ldr r1, [r1]
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -9325,7 +9325,7 @@ _0809481C:
 	adds r1, r5, #0
 	adds r1, #0xe0
 	ldr r1, [r1]
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
@@ -9370,7 +9370,7 @@ _0809486C:
 _08094874:
 	.word sub_0809472C+1
 _08094878:
-	bl sub_0809369C
+	bl FunkyGame_FindPlayer
 	ldr r1, [r5]
 	cmp r1, r0
 	bne _08094890
@@ -9390,7 +9390,7 @@ _0809489A:
 	adds r1, r4, #0
 	adds r1, #0xe0
 	ldr r1, [r1]
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -9554,7 +9554,7 @@ _080949E2:
 	strb r0, [r4, #4]
 	ldr r1, [r3, #0x18]
 	adds r0, r4, #0
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 _080949F2:
 	ldrb r0, [r4, #4]
 	strb r0, [r5, #4]
@@ -9696,7 +9696,7 @@ sub_08094AD0:
 	add sl, r2
 	movs r0, #0x9b
 	lsls r0, r0, #1
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r5, r0, #0
 	mov r0, sb
 	str r0, [r5, #0x2c]
@@ -9781,7 +9781,7 @@ _08094BEE:
 	strb r7, [r4, #4]
 	ldr r1, [r6, #0x18]
 	adds r0, r4, #0
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	ldrb r0, [r4, #4]
 	adds r0, #8
 	strb r0, [r5, #4]
@@ -9824,7 +9824,7 @@ _08094C3C:
 	strh r0, [r4, #6]
 	ldr r1, [r6, #0x18]
 	adds r0, r4, #0
-	bl sub_080959FC
+	bl AnimChannel_SetAnimFromAngle
 	ldrb r0, [r4, #4]
 	adds r0, #2
 	lsls r0, r0, #0x18
@@ -10027,7 +10027,7 @@ sub_08094DA0:
 	add sl, r0
 	movs r0, #0x9b
 	lsls r0, r0, #1
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r5, r0, #0
 	mov r0, sb
 	str r0, [r5, #0x2c]
@@ -10114,10 +10114,10 @@ _08094EA4:
 	ldr r1, _08094EC8 @ =0x086F10A4
 	adds r0, r4, #0
 	movs r2, #0x20
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	ldr r1, [r5, #0x18]
 	adds r0, r4, #0
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	ldr r0, _08094ECC @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #2
@@ -10136,10 +10136,10 @@ _08094ED0:
 	movs r2, #0x10
 	rsbs r2, r2, #0
 	adds r0, r4, #0
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	ldr r1, [r5, #0x18]
 	adds r0, r4, #0
-	bl sub_080959C8
+	bl AnimChannel_SetFrameFromAngle
 	ldr r0, _08094EFC @ =gKeysHeld
 	ldrh r1, [r0]
 	movs r0, #2
@@ -10161,7 +10161,7 @@ _08094F00:
 	strh r0, [r4, #6]
 	ldr r1, [r5, #0x18]
 	adds r0, r4, #0
-	bl sub_080959FC
+	bl AnimChannel_SetAnimFromAngle
 	ldrb r0, [r4, #4]
 	adds r0, #2
 	lsls r0, r0, #0x18
@@ -10362,15 +10362,15 @@ _0809507C:
 _08095084:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08095968
+	bl Craft_SteerToward
 	str r5, [r4, #0x18]
 _0809508E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08095094
-sub_08095094:
+	thumb_func_start Craft_InitEngineSound
+Craft_InitEngineSound:
 	push {r4, r5, lr}
 	mov ip, r0
 	ldr r4, [sp, #0xc]
@@ -10390,15 +10390,15 @@ sub_08095094:
 	bx r0
 	.incbin "baserom_us.gba", 0x950B6, 0x2
 
-	thumb_func_start sub_080950B8
-sub_080950B8:
+	thumb_func_start Craft_StopEngineSound
+Craft_StopEngineSound:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x74]
 	cmp r0, #0
 	beq _080950CC
 	ldr r0, [r4, #0x70]
-	bl sub_0800981C
+	bl LoopSfx_Release
 	movs r0, #0
 	str r0, [r4, #0x74]
 _080950CC:
@@ -10407,8 +10407,8 @@ _080950CC:
 	bx r0
 	.incbin "baserom_us.gba", 0x950D2, 0xA
 
-	thumb_func_start sub_080950DC
-sub_080950DC:
+	thumb_func_start Craft_UpdateEngineSound
+Craft_UpdateEngineSound:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, [r5, #0x78]
@@ -10426,7 +10426,7 @@ _080950EA:
 	cmp r2, r1
 	bne _08095102
 	adds r0, r5, #0
-	bl sub_080950B8
+	bl Craft_StopEngineSound
 	b _08095118
 _08095102:
 	ldr r0, [r5, #0x74]
@@ -10438,7 +10438,7 @@ _08095102:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r1, #0x7f
-	bl sub_08009714
+	bl LoopSfx_Acquire
 _08095118:
 	ldr r0, [r5, #0x74]
 	cmp r0, #0
@@ -10464,7 +10464,7 @@ _0809513A:
 _0809513C:
 	ldr r0, [r5, #0x70]
 	ldr r1, [r4]
-	bl sub_08009880
+	bl LoopSfx_RequestPitch
 	ldr r4, [r5, #0x70]
 	ldr r0, [r5, #4]
 	ldr r1, [r5, #8]
@@ -10475,7 +10475,7 @@ _0809513C:
 	bl GetPositionalVolume
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl sub_0800985C
+	bl LoopSfx_RequestVolume
 _0809515E:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -10962,8 +10962,8 @@ _080954CE:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080954D8
-sub_080954D8:
+	thumb_func_start Craft_GetControl
+Craft_GetControl:
 	push {lr}
 	adds r1, r0, #0
 	movs r2, #0x18
@@ -11023,10 +11023,10 @@ _08095538:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809553C
-sub_0809553C:
+	thumb_func_start Craft_GetHeading
+Craft_GetHeading:
 	push {lr}
-	bl sub_080954D8
+	bl Craft_GetControl
 	ldr r0, [r0, #0x14]
 	pop {r1}
 	bx r1
@@ -11042,10 +11042,10 @@ sub_08095548:
 	mov sb, r1
 	mov sl, r2
 	adds r4, r3, #0
-	bl sub_080954D8
+	bl Craft_GetControl
 	adds r6, r0, #0
 	adds r0, r4, #0
-	bl sub_080954D8
+	bl Craft_GetControl
 	adds r7, r0, #0
 	ldr r0, [r7, #0x1c]
 	ldr r1, [r6, #0x1c]
@@ -11279,23 +11279,23 @@ sub_08095724:
 	movs r2, #6
 	ldrsh r1, [r0, r2]
 	movs r0, #2
-	bl sub_08005A70
+	bl MapData_FindById
 	b _08095748
 _08095742:
 	adds r0, r4, #0
-	bl sub_08005AC8
+	bl MapData_FindNextSameId
 _08095748:
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08095758
 	adds r0, r4, #0
-	bl sub_08005BA8
+	bl MapData_CountLinks
 	cmp r0, #0
 	beq _08095742
 _08095758:
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_08005B58
+	bl MapData_GetLink
 	movs r3, #4
 	ldrsh r2, [r4, r3]
 	movs r3, #4
@@ -11385,23 +11385,23 @@ sub_080957FC:
 	adds r6, r2, #0
 	movs r0, #2
 	adds r1, r3, #0
-	bl sub_08005A70
+	bl MapData_FindById
 	b _08095814
 _0809580E:
 	adds r0, r4, #0
-	bl sub_08005AC8
+	bl MapData_FindNextSameId
 _08095814:
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08095824
 	adds r0, r4, #0
-	bl sub_08005BA8
+	bl MapData_CountLinks
 	cmp r0, #0
 	beq _0809580E
 _08095824:
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_08005B58
+	bl MapData_GetLink
 	movs r2, #4
 	ldrsh r1, [r4, r2]
 	movs r3, #4
@@ -11438,7 +11438,7 @@ sub_08095858:
 	adds r6, r3, #0
 	movs r1, #0
 	movs r2, #0
-	bl sub_08095AF8
+	bl Craft_SetInput
 	ldr r0, [r5, #0x58]
 	cmp r0, #0
 	bne _08095956
@@ -11475,11 +11475,11 @@ sub_08095858:
 _080958BC:
 	movs r0, #2
 	mov r1, sl
-	bl sub_08005A70
+	bl MapData_FindById
 	b _08095910
 _080958C6:
 	adds r0, r4, #0
-	bl sub_08005BA8
+	bl MapData_CountLinks
 	cmp r0, #0
 	bne _0809590A
 	movs r0, #1
@@ -11513,7 +11513,7 @@ _08095906:
 	str r4, [sp, #4]
 _0809590A:
 	adds r0, r4, #0
-	bl sub_08005AC8
+	bl MapData_FindNextSameId
 _08095910:
 	adds r4, r0, #0
 	cmp r4, #0
@@ -11539,7 +11539,7 @@ _0809591A:
 	strh r0, [r7]
 	ldrh r1, [r7]
 	adds r0, r5, #0
-	bl sub_08095968
+	bl Craft_SteerToward
 	cmp r0, #0
 	bne _08095956
 	ldrh r0, [r5, #2]
@@ -11560,8 +11560,8 @@ _08095956:
 	bx r0
 	.incbin "baserom_us.gba", 0x95966, 0x2
 
-	thumb_func_start sub_08095968
-sub_08095968:
+	thumb_func_start Craft_SteerToward
+Craft_SteerToward:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	lsls r4, r1, #0x10
@@ -11617,8 +11617,8 @@ _080959BE:
 	bx r1
 	.incbin "baserom_us.gba", 0x959C6, 0x2
 
-	thumb_func_start sub_080959C8
-sub_080959C8:
+	thumb_func_start AnimChannel_SetFrameFromAngle
+AnimChannel_SetFrameFromAngle:
 	push {lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x10
@@ -11647,8 +11647,8 @@ _080959F2:
 	bx r0
 	.incbin "baserom_us.gba", 0x959FA, 0x2
 
-	thumb_func_start sub_080959FC
-sub_080959FC:
+	thumb_func_start AnimChannel_SetAnimFromAngle
+AnimChannel_SetAnimFromAngle:
 	push {lr}
 	adds r3, r0, #0
 	lsls r1, r1, #0x10
@@ -11786,15 +11786,15 @@ _08095AEA:
 	bx r1
 	.incbin "baserom_us.gba", 0x95AEE, 0x2
 
-	thumb_func_start sub_08095AF0
-sub_08095AF0:
+	thumb_func_start Craft_SetHeading
+Craft_SetHeading:
 	lsls r1, r1, #0xb
 	str r1, [r0, #0x14]
 	str r1, [r0, #0x10]
 	bx lr
 
-	thumb_func_start sub_08095AF8
-sub_08095AF8:
+	thumb_func_start Craft_SetInput
+Craft_SetInput:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x58]
@@ -11822,7 +11822,7 @@ sub_08095B1C:
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #0x31
-	bl sub_08001444
+	bl Effect_Spawn
 	movs r1, #0xa
 	strb r1, [r0]
 	str r4, [r0, #0x2c]
@@ -11846,7 +11846,7 @@ sub_08095B48:
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #0xb4
-	bl sub_08001444
+	bl Effect_Spawn
 	str r4, [r0, #0x2c]
 	str r5, [r0, #0x30]
 	movs r1, #0x40
@@ -11875,7 +11875,7 @@ sub_08095B78:
 	adds r4, r0, #0
 	adds r6, r1, #0
 	movs r0, #0xaa
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r5, r0, #0
 	movs r0, #0xc0
 	lsls r0, r0, #4
@@ -11923,22 +11923,22 @@ EnterSwankysDash:
 	ldr r4, _08095CF4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_08085B6C
+	bl Room_PlayMusic
 	movs r2, #0
 	ldrsh r0, [r4, r2]
-	bl sub_08095E74
+	bl SwankyDash_LoadGraphics
 	bl ObjPalette_ResetAll
 	movs r0, #0x48
-	bl sub_08009AB0
+	bl SpriteSystem_Init
 	ldr r0, _08095CF8 @ =0x03000320
 	movs r4, #0
 	str r4, [r0]
-	bl sub_0800BDDC
-	bl sub_08000EDC
+	bl ObjVram_ReserveFirst
+	bl Effects_Init
 	bl sub_080817C0
 	movs r0, #0x40
 	bl ActorSystem_Reset
-	bl sub_08095D38
+	bl SwankyDash_Init
 	ldr r0, _08095CFC @ =gFrameCount
 	str r4, [r0]
 	ldr r1, _08095D00 @ =0x08095D29
@@ -11965,7 +11965,7 @@ _08095C34:
 	eors r1, r2
 	strh r1, [r0]
 _08095C52:
-	bl sub_08095D14
+	bl SwankyDash_FlushVideo
 	ldrb r0, [r6]
 	cmp r0, #0
 	bne _08095C82
@@ -11993,20 +11993,20 @@ _08095C82:
 	cmp r0, #0
 	bne _08095C92
 	ldr r0, [r5]
-	bl sub_08096930
+	bl SwankyDash_SpawnTrackObjects
 _08095C92:
 	bl UpdateAllActors
-	bl sub_08095FB8
+	bl SwankyDash_Update
 	bl DrawAllActors
-	bl sub_08014504
-	bl sub_08000F5C
+	bl HDma_Nullsub
+	bl Effects_UpdateAll
 	bl Sprite_Draw
-	bl sub_0800B62C
+	bl Oam_FinishFrame
 	bl sub_0808180C
 	ldr r0, [r5]
 	ldr r1, _08095D0C @ =0x0000FFFF
 	strh r1, [r0, #6]
-	bl sub_08008934
+	bl PaletteFade_Apply
 	ldr r0, _08095D04 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -12016,12 +12016,12 @@ _08095C92:
 _08095CC8:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080085A8
-	bl sub_080083E8
+	bl BgPalettes_SetBrightness
+	bl ObjPalettes_MarkFollowFade
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_08095D14
+	bl SwankyDash_FlushVideo
 	ldr r1, _08095D10 @ =0x08000359
 	movs r0, #0
 	bl SetIrqHandler
@@ -12037,7 +12037,7 @@ _08095CF8:
 _08095CFC:
 	.word gFrameCount
 _08095D00:
-	.word sub_08095D28+1
+	.word SwankyDash_VBlankIrq+1
 _08095D04:
 	.word gNextGameMode
 _08095D08:
@@ -12047,27 +12047,27 @@ _08095D0C:
 _08095D10:
 	.word IrqVBlank+1
 
-	thumb_func_start sub_08095D14
-sub_08095D14:
+	thumb_func_start SwankyDash_FlushVideo
+SwankyDash_FlushVideo:
 	push {lr}
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_0800B708
+	bl SpriteGfx_FlushDma
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x95D26, 0x2
 
-	thumb_func_start sub_08095D28
-sub_08095D28:
+	thumb_func_start SwankyDash_VBlankIrq
+SwankyDash_VBlankIrq:
 	push {lr}
 	bl IrqVBlank
-	bl sub_08014670
+	bl HDma_FrameUpdate
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x95D36, 0x2
 
-	thumb_func_start sub_08095D38
-sub_08095D38:
+	thumb_func_start SwankyDash_Init
+SwankyDash_Init:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -12141,10 +12141,10 @@ _08095DBC:
 	bl AnimBank_Load
 _08095DD6:
 	ldr r0, _08095E08 @ =0x000001A3
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	movs r0, #0xd2
 	lsls r0, r0, #1
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	movs r0, #0x6e
 	bl Palette_SetFadeExempt
 	movs r0, #8
@@ -12194,11 +12194,11 @@ _08095E20:
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	adds r1, r3, #0
-	bl sub_080A9168
+	bl Swanky_IsNewRecord
 	cmp r0, #0
 	beq _08095E60
 	movs r0, #0x30
-	bl sub_080A5D44
+	bl GameMode_EnterFrontendScreen
 	b _08095E6E
 	.incbin "baserom_us.gba", 0x95E52, 0x2
 _08095E54:
@@ -12209,18 +12209,18 @@ _08095E5C:
 	.word gCurrentRoom
 _08095E60:
 	movs r0, #0x2f
-	bl sub_080A5D44
+	bl GameMode_EnterFrontendScreen
 	b _08095E6E
 _08095E68:
 	movs r0, #0xc9
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 _08095E6E:
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x95E72, 0x2
 
-	thumb_func_start sub_08095E74
-sub_08095E74:
+	thumb_func_start SwankyDash_LoadGraphics
+SwankyDash_LoadGraphics:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	bl ClearAllVram
@@ -12320,7 +12320,7 @@ _08095F30:
 	adds r0, r7, #0
 	bl Bios_CpuSet
 	adds r0, r6, #0
-	bl sub_080086F0
+	bl BgPalette_Load
 	ldr r1, _08095F8C @ =0x00001404
 	adds r0, r1, #0
 	strh r0, [r4]
@@ -12380,8 +12380,8 @@ sub_08095F98:
 _08095FB4:
 	.word 0x0300121C
 
-	thumb_func_start sub_08095FB8
-sub_08095FB8:
+	thumb_func_start SwankyDash_Update
+SwankyDash_Update:
 	push {r4, r5, r6, lr}
 	ldr r0, _08095FF0 @ =0x0300121C
 	ldr r4, [r0]
@@ -12566,8 +12566,8 @@ _08096110:
 _0809612A:
 	bl sub_080963C0
 	movs r0, #1
-	bl sub_0809645C
-	bl sub_0809647C
+	bl SwankyDash_SubtractTime
+	bl SwankyDash_GetTime
 	cmp r0, #0
 	beq _0809613E
 	b _080962AC
@@ -12740,7 +12740,7 @@ _0809628C:
 _08096290:
 	cmp r5, #0
 	beq _08096298
-	bl sub_08007D00
+	bl Palette_ClearFadeExempt
 _08096298:
 	ldrh r0, [r4, #4]
 	subs r0, #0xc
@@ -12757,8 +12757,8 @@ _080962AC:
 	bx r0
 	.incbin "baserom_us.gba", 0x962B2, 0x2
 
-	thumb_func_start sub_080962B4
-sub_080962B4:
+	thumb_func_start SwankyDash_GetRotation
+SwankyDash_GetRotation:
 	ldr r0, _080962BC @ =0x0300121C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
@@ -12766,8 +12766,8 @@ sub_080962B4:
 _080962BC:
 	.word 0x0300121C
 
-	thumb_func_start sub_080962C0
-sub_080962C0:
+	thumb_func_start SwankyDash_GetDistance
+SwankyDash_GetDistance:
 	ldr r0, _080962C8 @ =0x0300121C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
@@ -12775,8 +12775,8 @@ sub_080962C0:
 _080962C8:
 	.word 0x0300121C
 
-	thumb_func_start sub_080962CC
-sub_080962CC:
+	thumb_func_start SwankyDash_AddDistance
+SwankyDash_AddDistance:
 	ldr r1, _080962D8 @ =0x0300121C
 	ldr r2, [r1]
 	ldr r1, [r2, #0x1c]
@@ -12786,8 +12786,8 @@ sub_080962CC:
 _080962D8:
 	.word 0x0300121C
 
-	thumb_func_start sub_080962DC
-sub_080962DC:
+	thumb_func_start SwankyDash_AddRotation
+SwankyDash_AddRotation:
 	push {r4, r5, lr}
 	ldr r3, _08096320 @ =0x0300121C
 	ldr r2, [r3]
@@ -12847,7 +12847,7 @@ sub_0809632C:
 	movs r1, #1
 	movs r2, #0
 	movs r3, #0xb7
-	bl sub_08008CE4
+	bl TimerDisplay_Init
 	movs r0, #0x6e
 	bl Sprite_CreateDefault
 	ldr r1, [r4]
@@ -12867,7 +12867,7 @@ sub_0809632C:
 	movs r1, #0xb7
 	movs r2, #9
 	movs r3, #1
-	bl sub_08008BC8
+	bl DigitCounter_Init
 	ldr r2, [r4]
 	adds r1, r2, #0
 	adds r1, #0x98
@@ -12881,7 +12881,7 @@ sub_0809632C:
 	str r2, [sp]
 	movs r2, #0x5a
 	movs r3, #0xa
-	bl sub_08008D7C
+	bl TimerDisplay_Draw
 	ldr r0, [r4]
 	adds r0, #0x94
 	ldr r0, [r0]
@@ -12894,7 +12894,7 @@ sub_0809632C:
 	movs r1, #0x18
 	movs r2, #0xa
 	movs r3, #0x40
-	bl sub_08008C14
+	bl DigitCounter_Draw
 	add sp, #0xc
 	pop {r4}
 	pop {r0}
@@ -12932,7 +12932,7 @@ _080963E4:
 	str r3, [sp]
 	movs r2, #0x5a
 	movs r3, #0xa
-	bl sub_08008D7C
+	bl TimerDisplay_Draw
 	ldr r0, [r4]
 	adds r3, r0, #0
 	adds r3, #0x98
@@ -12942,7 +12942,7 @@ _080963E4:
 	beq _0809640E
 	adds r0, r3, #0
 	adds r1, r2, #0
-	bl sub_08008B40
+	bl DigitCounter_SetValue
 _0809640E:
 	ldr r0, [r5]
 	adds r0, #0x94
@@ -12956,7 +12956,7 @@ _0809640E:
 	movs r1, #0x18
 	movs r2, #0xa
 	movs r3, #0
-	bl sub_08008C14
+	bl DigitCounter_Draw
 	add sp, #4
 	pop {r4, r5}
 	pop {r0}
@@ -12966,8 +12966,8 @@ _08096434:
 _08096438:
 	.word gFrameCount
 
-	thumb_func_start sub_0809643C
-sub_0809643C:
+	thumb_func_start SwankyDash_IncPickups
+SwankyDash_IncPickups:
 	ldr r0, _08096448 @ =0x0300121C
 	ldr r1, [r0]
 	ldr r0, [r1, #0x2c]
@@ -12977,8 +12977,8 @@ sub_0809643C:
 _08096448:
 	.word 0x0300121C
 
-	thumb_func_start sub_0809644C
-sub_0809644C:
+	thumb_func_start SwankyDash_ResetPickups
+SwankyDash_ResetPickups:
 	ldr r0, _08096458 @ =0x0300121C
 	ldr r1, [r0]
 	movs r0, #0
@@ -12988,8 +12988,8 @@ sub_0809644C:
 _08096458:
 	.word 0x0300121C
 
-	thumb_func_start sub_0809645C
-sub_0809645C:
+	thumb_func_start SwankyDash_SubtractTime
+SwankyDash_SubtractTime:
 	push {lr}
 	ldr r1, _08096478 @ =0x0300121C
 	ldr r2, [r1]
@@ -13008,8 +13008,8 @@ _08096474:
 _08096478:
 	.word 0x0300121C
 
-	thumb_func_start sub_0809647C
-sub_0809647C:
+	thumb_func_start SwankyDash_GetTime
+SwankyDash_GetTime:
 	ldr r0, _08096484 @ =0x0300121C
 	ldr r0, [r0]
 	ldr r0, [r0, #0x28]
@@ -13060,7 +13060,7 @@ sub_080964D4:
 	sub sp, #0x14
 	adds r5, r0, #0
 	bl sub_080965A8
-	bl sub_080962C0
+	bl SwankyDash_GetDistance
 	ldr r1, [r5, #0x6c]
 	subs r6, r1, r0
 	ldr r0, _080964F4 @ =0x000086FF
@@ -13106,7 +13106,7 @@ _08096524:
 _08096534:
 	.word 0x000043FF
 _08096538:
-	bl sub_080962B4
+	bl SwankyDash_GetRotation
 	adds r4, r0, #0
 	ldr r1, [r5, #0x68]
 	subs r1, r1, r4
@@ -13171,7 +13171,7 @@ sub_080965A8:
 	cmp r0, #1
 	bne _080965DC
 	movs r0, #0x95
-	bl sub_08001444
+	bl Effect_Spawn
 	movs r1, #0xd0
 	lsls r1, r1, #4
 	str r1, [r0, #0x14]
@@ -13239,7 +13239,7 @@ _080965FC:
 	mov r0, ip
 	adds r0, #0x74
 	adds r1, r4, #0
-	bl sub_08007C08
+	bl Hitbox_Set
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -13296,7 +13296,7 @@ sub_08096678:
 	ldr r2, _080966CC @ =0x086F10B8
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08007C08
+	bl Hitbox_Set
 	adds r5, r4, #0
 	adds r5, #0x90
 	adds r0, r4, #0
@@ -13361,7 +13361,7 @@ sub_0809671C:
 	push {r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
-	bl sub_080962C0
+	bl SwankyDash_GetDistance
 	ldr r1, [r5, #0x6c]
 	subs r6, r1, r0
 	ldr r0, _08096738 @ =0x000086FF
@@ -13407,7 +13407,7 @@ _08096768:
 _08096778:
 	.word 0x000043FF
 _0809677C:
-	bl sub_080962B4
+	bl SwankyDash_GetRotation
 	adds r4, r0, #0
 	ldr r1, [r5, #0x68]
 	subs r1, r1, r4
@@ -13499,7 +13499,7 @@ _08096824:
 	lsls r0, r0, #1
 	cmp r1, r0
 	bls _0809683C
-	bl sub_0809643C
+	bl SwankyDash_IncPickups
 	adds r0, r4, #0
 	bl Actor_Destroy
 _0809683C:
@@ -13574,10 +13574,10 @@ _080968B6:
 _080968C0:
 	.word 0x00000149
 
-	thumb_func_start sub_080968C4
-sub_080968C4:
+	thumb_func_start SwankyDash_GetTrackObjects
+SwankyDash_GetTrackObjects:
 	push {lr}
-	bl sub_080A9064
+	bl Swanky_GetWorld
 	ldr r1, _080968D8 @ =0x086F10C0
 	lsls r0, r0, #3
 	adds r1, #4
@@ -13591,7 +13591,7 @@ _080968D8:
 	thumb_func_start sub_080968DC
 sub_080968DC:
 	push {lr}
-	bl sub_080A9064
+	bl Swanky_GetWorld
 	ldr r1, _080968F0 @ =0x086F10C0
 	lsls r0, r0, #3
 	adds r0, r0, r1
@@ -13605,7 +13605,7 @@ _080968F0:
 	thumb_func_start sub_080968F4
 sub_080968F4:
 	push {r4, r5, lr}
-	bl sub_080968C4
+	bl SwankyDash_GetTrackObjects
 	adds r2, r0, #0
 	movs r3, #0
 	movs r1, #0
@@ -13637,8 +13637,8 @@ _08096924:
 _0809692C:
 	.word 0x00000149
 
-	thumb_func_start sub_08096930
-sub_08096930:
+	thumb_func_start SwankyDash_SpawnTrackObjects
+SwankyDash_SpawnTrackObjects:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -13647,7 +13647,7 @@ sub_08096930:
 	ldr r0, _08096988 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080968C4
+	bl SwankyDash_GetTrackObjects
 	ldr r7, [r6, #0x20]
 	ldr r1, [r6, #0x1c]
 	asrs r1, r1, #8
@@ -13824,7 +13824,7 @@ sub_08096A7C:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r6, r0, #0
-	bl sub_080962C0
+	bl SwankyDash_GetDistance
 	ldr r1, [r6, #0x70]
 	subs r7, r1, r0
 	ldr r0, _08096A98 @ =0x000043FF
@@ -13836,7 +13836,7 @@ sub_08096A7C:
 _08096A98:
 	.word 0x000043FF
 _08096A9C:
-	bl sub_080962B4
+	bl SwankyDash_GetRotation
 	ldr r4, [r6, #0x6c]
 	subs r4, r4, r0
 	ldr r0, [r6]
@@ -13934,7 +13934,7 @@ sub_08096B20:
 	adds r6, #0x80
 	ldr r2, _08096B98 @ =0x086F2E2C
 	adds r0, r6, #0
-	bl sub_08007C08
+	bl Hitbox_Set
 	adds r4, r5, #0
 	adds r4, #0x98
 	adds r0, r5, #0
@@ -13943,10 +13943,10 @@ sub_08096B20:
 	bl Sensor_Init
 	adds r0, r4, #0
 	movs r1, #0x7a
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r0, r4, #0
 	movs r1, #0x7b
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	adds r0, r4, #0
 	bl Sensor_Register
 	ldr r1, _08096B9C @ =0x08096C05
@@ -13967,7 +13967,7 @@ _08096B9C:
 sub_08096BA0:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0809647C
+	bl SwankyDash_GetTime
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _08096BBA
@@ -14092,7 +14092,7 @@ sub_08096C78:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	ldr r2, _08096CB8 @ =0x086F2E2C
-	bl sub_08007C08
+	bl Hitbox_Set
 _08096C9C:
 	adds r1, r6, #0
 	adds r1, #0x6a
@@ -14119,7 +14119,7 @@ _08096CBC:
 	adds r0, r6, #0
 	bl sub_08097170
 _08096CCE:
-	bl sub_0809647C
+	bl SwankyDash_GetTime
 	cmp r0, #0
 	ble _08096CDE
 	adds r0, r6, #0
@@ -14135,7 +14135,7 @@ _08096CDE:
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	ldrh r1, [r7]
 	movs r0, #0x82
 	ands r0, r1
@@ -14210,7 +14210,7 @@ _08096D7C:
 	ldr r1, _08096D9C @ =0x086F2DAC
 	movs r2, #0x9c
 	lsls r2, r2, #1
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08096D94
 	ldr r1, _08096DA0 @ =0x08096DA5
@@ -14249,7 +14249,7 @@ sub_08096DA4:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	ldr r2, _08096E14 @ =0x086F2E34
-	bl sub_08007C08
+	bl Hitbox_Set
 _08096DD4:
 	ldr r4, [r6, #0x1c]
 	ldr r5, _08096E18 @ =0x086F2DC4
@@ -14260,7 +14260,7 @@ _08096DD4:
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	adds r0, r6, #0
 	adds r0, #0x6a
 	ldrh r1, [r0]
@@ -14345,7 +14345,7 @@ _08096E88:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08096EA4 @ =0x086F2DAC
 	ldr r2, _08096EA8 @ =0xFFFFFEC8
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08096E9E
 	ldr r1, _08096EAC @ =0x08096C79
@@ -14393,7 +14393,7 @@ _08096EDE:
 	ldr r1, _08096F1C @ =0x086F2E14
 	movs r2, #0x90
 	lsls r2, r2, #1
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	adds r5, r0, #0
 	ldr r1, [r4, #4]
 	ldr r0, _08096F20 @ =0x000095FF
@@ -14478,7 +14478,7 @@ _08096F7A:
 	ldr r1, _08096F98 @ =0x086F2E24
 	movs r2, #0x90
 	lsls r2, r2, #1
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08096F92
 	ldr r1, _08096F9C @ =0x08096C79
@@ -14519,7 +14519,7 @@ sub_08096FA0:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	ldr r2, _08096FF0 @ =0x086F2E3C
-	bl sub_08007C08
+	bl Hitbox_Set
 _08096FD6:
 	adds r1, r4, #0
 	adds r1, #0x6a
@@ -14549,7 +14549,7 @@ _08097006:
 	ldr r1, _0809702C @ =0x086F2DEC
 	movs r2, #0x90
 	lsls r2, r2, #1
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	ldr r0, [r4, #4]
 	ldr r2, [r4, #0x74]
 	subs r0, r0, r2
@@ -14636,7 +14636,7 @@ _080970A8:
 	ldr r1, _080970D8 @ =0x086F2DF8
 	movs r2, #0x90
 	lsls r2, r2, #1
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	ldr r1, [r4, #4]
 	movs r0, #0x96
 	lsls r0, r0, #8
@@ -14712,7 +14712,7 @@ _08097138:
 	ldr r1, _08097164 @ =0x086F2E08
 	movs r2, #0x90
 	lsls r2, r2, #1
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	ldr r1, [r4, #4]
 	ldr r0, _08097168 @ =0x000095FF
 	cmp r1, r0
@@ -14781,9 +14781,9 @@ _080971A8:
 	str r0, [r4, #0x70]
 _080971B0:
 	ldr r0, [r4, #0x70]
-	bl sub_080962CC
+	bl SwankyDash_AddDistance
 	ldr r0, [r4, #0x6c]
-	bl sub_080962DC
+	bl SwankyDash_AddRotation
 	ldr r0, [r4, #0x6c]
 	cmp r0, #0
 	ble _080971CC
@@ -14851,7 +14851,7 @@ _08097212:
 	bl PlaySfx
 	ldr r0, [r4, #0x10]
 	str r6, [r0, #0x14]
-	bl sub_0809644C
+	bl SwankyDash_ResetPickups
 	adds r0, r5, #0
 	ldr r1, _08097240 @ =0x08096EB1
 	bl sub_08096BF4
@@ -14909,7 +14909,7 @@ EnterCrankysDojo:
 	ldr r4, _08097380 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_08085B6C
+	bl Room_PlayMusic
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	bl LoadBackground
@@ -14920,8 +14920,8 @@ EnterCrankysDojo:
 	bl Room_LoadObjectList
 	bl ObjPalette_ResetAll
 	movs r0, #0x48
-	bl sub_08009AB0
-	bl sub_08000EDC
+	bl SpriteSystem_Init
+	bl Effects_Init
 	movs r0, #0x40
 	bl ActorSystem_Reset
 	ldr r7, _08097388 @ =gLevelTable
@@ -14953,8 +14953,8 @@ _080972F8:
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A5714
-	bl sub_080973C0
+	bl Room_LoadActorAnimBanks
+	bl Dojo_Init
 	bl Actors_UpdateStreaming
 	ldr r0, _0809738C @ =gNextGameMode
 	ldr r0, [r0]
@@ -14964,20 +14964,20 @@ _08097312:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
 	bl AdvanceFrame
-	bl sub_08097394
+	bl Dojo_FlushVideo
 	bl UpdateKeys
 	bl Camera_Update
 	bl Actors_UpdateStreaming
 	bl UpdateAllActors
-	bl sub_080974C0
+	bl Dojo_Update
 	bl DrawAllActors
-	bl sub_08014504
-	bl sub_08000F5C
+	bl HDma_Nullsub
+	bl Effects_UpdateAll
 	bl Sprite_Draw
-	bl sub_0800B62C
+	bl Oam_FinishFrame
 	ldr r0, _08097390 @ =0x03001220
 	ldr r0, [r0]
-	bl sub_08008934
+	bl PaletteFade_Apply
 	ldr r0, _0809738C @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -14987,12 +14987,12 @@ _08097312:
 _0809735E:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080085A8
-	bl sub_080083E8
+	bl BgPalettes_SetBrightness
+	bl ObjPalettes_MarkFollowFade
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_08097394
+	bl Dojo_FlushVideo
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -15008,29 +15008,29 @@ _0809738C:
 _08097390:
 	.word 0x03001220
 
-	thumb_func_start sub_08097394
-sub_08097394:
+	thumb_func_start Dojo_FlushVideo
+Dojo_FlushVideo:
 	push {lr}
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_080A6A28
-	bl sub_0801060C
+	bl IrisWipe_ApplyWindow
+	bl Background_Update
 	ldr r0, _080973B4 @ =0x030002D4
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080973B8
-	bl sub_0800B7E4
+	bl SpriteGfx_FlushCpu
 	b _080973BC
 _080973B4:
 	.word 0x030002D4
 _080973B8:
-	bl sub_0800B708
+	bl SpriteGfx_FlushDma
 _080973BC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080973C0
-sub_080973C0:
+	thumb_func_start Dojo_Init
+Dojo_Init:
 	push {r4, r5, lr}
 	movs r0, #0x7a
 	bl AnimBank_Load
@@ -15044,7 +15044,7 @@ sub_080973C0:
 	str r4, [r0, #0x18]
 	movs r0, #0
 	movs r1, #0
-	bl sub_080004A0
+	bl Camera_SetTarget
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #1
@@ -15130,11 +15130,11 @@ _08097478:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	ldr r1, [r5]
-	bl sub_080A8EF8
+	bl Dojo_IsNewRecord
 	cmp r0, #0
 	beq _080974AC
 	movs r0, #0x2a
-	bl sub_080A5D44
+	bl GameMode_EnterFrontendScreen
 	b _080974BA
 	.incbin "baserom_us.gba", 0x9749E, 0x2
 _080974A0:
@@ -15145,18 +15145,18 @@ _080974A8:
 	.word gBackground
 _080974AC:
 	movs r0, #0x29
-	bl sub_080A5D44
+	bl GameMode_EnterFrontendScreen
 	b _080974BA
 _080974B4:
 	movs r0, #0xc7
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 _080974BA:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080974C0
-sub_080974C0:
+	thumb_func_start Dojo_Update
+Dojo_Update:
 	push {r4, r5, r6, lr}
 	ldr r1, _080974DC @ =0x03001220
 	ldr r0, [r1]
@@ -15191,7 +15191,7 @@ _08097504:
 	bne _08097520
 	movs r0, #0
 	movs r1, #1
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r0, [r6]
 	movs r1, #0x80
 	lsls r1, r1, #1
@@ -15199,7 +15199,7 @@ _08097504:
 	movs r1, #1
 	str r1, [r0, #0x18]
 _08097520:
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _0809752A
 	b _0809784E
@@ -15320,7 +15320,7 @@ _080975F8:
 _08097608:
 	ldr r0, [r6]
 	adds r0, #0x4c
-	bl sub_08097DB4
+	bl Dojo_UpdateSpawner
 	ldr r0, _08097630 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #8
@@ -15594,12 +15594,12 @@ _08097824:
 	bne _0809783C
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	movs r0, #1
 	str r0, [r1, #0x18]
 _0809783C:
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _0809784E
 	ldr r1, [r6]
@@ -15620,7 +15620,7 @@ sub_08097858:
 	ldr r0, [r4]
 	adds r0, #0x70
 	movs r1, #0x7a
-	bl sub_0800C9BC
+	bl AnimChannel_Init
 	ldr r0, [r4]
 	adds r0, #0x70
 	movs r1, #0
@@ -15648,7 +15648,7 @@ sub_08097858:
 	movs r1, #0x1c
 	movs r2, #8
 	movs r3, #1
-	bl sub_08008BC8
+	bl DigitCounter_Init
 	ldr r0, [r4]
 	adds r0, #0xa8
 	movs r1, #1
@@ -15681,13 +15681,13 @@ _080978D6:
 	adds r0, #0x70
 	ldr r1, _08097924 @ =0x086F2E5C
 	movs r2, #0x30
-	bl sub_0800D0E0
+	bl AnimChannel_PlayScriptLooped
 	ldr r0, [r5]
 	adds r0, #0x70
 	movs r1, #0xbe
 	movs r2, #0x1c
 	movs r3, #0
-	bl sub_0800CB04
+	bl AnimChannel_Draw
 	ldr r1, [r5]
 	adds r0, r1, #0
 	adds r0, #0xa8
@@ -15697,7 +15697,7 @@ _080978D6:
 	adds r0, r1, #0
 	adds r0, #0xac
 	adds r1, r4, #0
-	bl sub_08008B40
+	bl DigitCounter_SetValue
 	ldr r0, [r5]
 	adds r0, #0xa8
 	str r4, [r0]
@@ -15707,7 +15707,7 @@ _0809790C:
 	movs r1, #0xd4
 	movs r2, #0x1c
 	movs r3, #0
-	bl sub_08008C14
+	bl DigitCounter_Draw
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -15747,8 +15747,8 @@ sub_08097950:
 	bx r1
 	.incbin "baserom_us.gba", 0x9795A, 0x2
 
-	thumb_func_start sub_0809795C
-sub_0809795C:
+	thumb_func_start DojoCritter_Init
+DojoCritter_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -15774,7 +15774,7 @@ sub_0809795C:
 	lsls r1, r1, #1
 	ldr r2, _08097A10 @ =0x086F2E68
 	adds r0, r6, #0
-	bl sub_08007C08
+	bl Hitbox_Set
 	adds r5, r4, #0
 	adds r5, #0x80
 	adds r0, r4, #0
@@ -15796,7 +15796,7 @@ sub_0809795C:
 	str r0, [r1]
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_0800760C
+	bl Mover_AddSolidType
 	adds r5, #0x18
 	adds r0, r5, #0
 	bl Motion_Reset
@@ -15829,8 +15829,8 @@ sub_0809795C:
 _08097A10:
 	.word 0x086F2E68
 
-	thumb_func_start sub_08097A14
-sub_08097A14:
+	thumb_func_start DojoCritter_Update
+DojoCritter_Update:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl sub_08097B0C
@@ -15898,7 +15898,7 @@ _08097A50:
 	movs r2, #0x90
 	lsls r2, r2, #1
 	adds r0, r6, r2
-	bl sub_0800826C
+	bl ObjPaletteFade_Apply
 	ldr r0, [r4]
 	movs r1, #0xa0
 	lsls r1, r1, #1
@@ -15910,7 +15910,11 @@ _08097AB2:
 	bx r0
 _08097AB8:
 	.word 0x00007FFF
-	.incbin "baserom_us.gba", 0x97ABC, 0x4
+
+	thumb_func_start DojoCritter_Destroy
+DojoCritter_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x97ABE, 0x2
 
 	thumb_func_start sub_08097AC0
 sub_08097AC0:
@@ -15929,7 +15933,7 @@ sub_08097AC0:
 	bl PlaySfx
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_08062654
+	bl HitEffect_SpawnDefault
 	adds r0, r4, #0
 	adds r0, #0x98
 	adds r1, r4, #0
@@ -16017,7 +16021,7 @@ _08097B78:
 	asrs r2, r0, #8
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08097B98 @ =0x086F2E5C
-	bl sub_0800D0E0
+	bl AnimChannel_PlayScriptLooped
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -16025,8 +16029,8 @@ _08097B78:
 _08097B98:
 	.word 0x086F2E5C
 
-	thumb_func_start sub_08097B9C
-sub_08097B9C:
+	thumb_func_start Dojo_SpawnCritter
+Dojo_SpawnCritter:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -16094,7 +16098,7 @@ _08097BE0:
 	adds r0, r5, r1
 	movs r1, #0xa2
 	movs r2, #0xa3
-	bl sub_080081C0
+	bl ObjPaletteFade_Init
 _08097C24:
 	adds r0, r5, #0
 	pop {r4, r5, r6, r7}
@@ -16267,8 +16271,8 @@ _08097DAA:
 _08097DB0:
 	.word 0x086F31D0
 
-	thumb_func_start sub_08097DB4
-sub_08097DB4:
+	thumb_func_start Dojo_UpdateSpawner
+Dojo_UpdateSpawner:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -16382,14 +16386,14 @@ _08097E6A:
 	adds r1, r6, #0
 	adds r2, r4, #0
 	movs r3, #1
-	bl sub_08097B9C
+	bl Dojo_SpawnCritter
 	b _08097EA0
 _08097E94:
 	mov r0, r8
 	adds r1, r6, #0
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_08097B9C
+	bl Dojo_SpawnCritter
 _08097EA0:
 	ldr r0, [r5, #0xc]
 	adds r0, #1
@@ -16474,8 +16478,8 @@ sub_08097F14:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08097F2C
-sub_08097F2C:
+	thumb_func_start DojoKong_Init
+DojoKong_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -16514,7 +16518,7 @@ sub_08097F2C:
 	adds r0, r4, #0
 	adds r1, r6, #0
 	mov r2, r8
-	bl sub_08007C08
+	bl Hitbox_Set
 	adds r5, r7, #0
 	adds r5, #0x8c
 	adds r0, r7, #0
@@ -16522,14 +16526,14 @@ sub_08097F2C:
 	adds r2, r4, #0
 	bl Sensor_Init
 	adds r0, r5, #0
-	bl sub_08007584
+	bl Sensor_ClearGroups
 	adds r0, r5, #0
 	bl Sensor_Register
 	adds r4, #0x48
 	adds r0, r4, #0
 	adds r1, r6, #0
 	mov r2, r8
-	bl sub_08007C08
+	bl Hitbox_Set
 	adds r1, r7, #0
 	adds r1, #0xd4
 	adds r0, r7, #0
@@ -16542,7 +16546,7 @@ sub_08097F2C:
 	bl Sensor_Init
 	adds r0, r5, #0
 	movs r1, #0x79
-	bl sub_0800759C
+	bl Sensor_AddGroup
 	movs r0, #0x20
 	str r0, [r7, #0x68]
 	movs r0, #0x10
@@ -16559,8 +16563,8 @@ _08097FDC:
 _08097FE0:
 	.word sub_08098280+1
 
-	thumb_func_start sub_08097FE4
-sub_08097FE4:
+	thumb_func_start DojoKong_Update
+DojoKong_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_080980B0
@@ -16573,10 +16577,14 @@ sub_08097FE4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x98004, 0x4
 
-	thumb_func_start sub_08098008
-sub_08098008:
+	thumb_func_start DojoKong_Destroy
+DojoKong_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x98006, 0x2
+
+	thumb_func_start DojoKong_SetState
+DojoKong_SetState:
 	push {lr}
 	str r1, [r0, #0x5c]
 	bl Actor_CommitState
@@ -16905,7 +16913,7 @@ _0809822C:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r5, #0
-	bl sub_08007C08
+	bl Hitbox_Set
 	adds r4, r6, #0
 	adds r4, #0xd4
 	adds r0, r6, #0
@@ -16920,7 +16928,7 @@ _0809822C:
 	bl Sensor_Register
 	adds r0, r4, #0
 	movs r1, #0x79
-	bl sub_0800759C
+	bl Sensor_AddGroup
 _08098278:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -16944,7 +16952,7 @@ _08098296:
 	ldr r0, [r2, #0x1c]
 	ldr r1, _080982A4 @ =0x086F3248
 	movs r2, #0x30
-	bl sub_0800D0E0
+	bl AnimChannel_PlayScriptLooped
 	pop {r0}
 	bx r0
 _080982A4:
@@ -16967,7 +16975,7 @@ _080982BE:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _080982F0 @ =0x086F3248
 	movs r2, #0x30
-	bl sub_0800D0E0
+	bl AnimChannel_PlayScriptLooped
 	ldr r3, _080982F4 @ =gKeysHeld
 	ldrh r1, [r3]
 	movs r2, #0x30
@@ -17054,7 +17062,7 @@ _08098358:
 	ldr r1, _08098370 @ =0x08098395
 _08098364:
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _08098386
 _0809836C:
 	.word 0x086F328C
@@ -17067,7 +17075,7 @@ _08098374:
 	bl sub_08098018
 	ldr r1, _08098390 @ =0x080986DD
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _08098386:
 	pop {r4}
 	pop {r0}
@@ -17095,7 +17103,7 @@ sub_08098394:
 _080983AE:
 	ldr r1, _080983BC @ =0x08098465
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _080983D8
 _080983B8:
 	.word gKeysHeld
@@ -17106,12 +17114,12 @@ _080983C0:
 	ldr r1, _080983E0 @ =0x086F328C
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _080983D8
 	ldr r1, _080983E4 @ =0x080983E9
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _080983D8:
 	pop {r4}
 	pop {r0}
@@ -17140,7 +17148,7 @@ _080983FE:
 	ldr r1, _08098438 @ =0x086F3258
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0800D0E0
+	bl AnimChannel_PlayScriptLooped
 	ldr r2, _0809843C @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x40
@@ -17162,7 +17170,7 @@ _08098420:
 	beq _08098444
 	ldr r1, _08098440 @ =0x080984B9
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _08098456
 _08098438:
 	.word 0x086F3258
@@ -17177,7 +17185,7 @@ _08098444:
 	bl sub_08098018
 	ldr r1, _08098460 @ =0x08098465
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _08098456:
 	pop {r4}
 	pop {r0}
@@ -17204,7 +17212,7 @@ sub_08098464:
 	bne _08098490
 	ldr r1, _0809848C @ =0x08098395
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _080984A6
 _08098488:
 	.word gKeysHeld
@@ -17214,12 +17222,12 @@ _08098490:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _080984AC @ =0x086F328C
 	ldr r2, _080984B0 @ =0xFFFFFF00
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _080984A6
 	ldr r1, _080984B4 @ =0x080982A9
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _080984A6:
 	pop {r4}
 	pop {r0}
@@ -17252,12 +17260,12 @@ _080984D6:
 	ldr r0, [r4, #0x1c]
 	ldr r2, _080984F8 @ =0xFFFFFF00
 	adds r1, r3, #0
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _080984EC
 	ldr r1, _080984FC @ =0x08098589
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _080984EC:
 	pop {r4}
 	pop {r0}
@@ -17288,12 +17296,12 @@ _08098516:
 	ldr r1, _08098534 @ =0x086F32C8
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _0809852E
 	ldr r1, _08098538 @ =0x080983E9
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _0809852E:
 	pop {r4}
 	pop {r0}
@@ -17315,7 +17323,7 @@ sub_0809853C:
 	bne _08098560
 	ldr r1, _0809855C @ =0x0809860D
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _08098578
 	.incbin "baserom_us.gba", 0x98556, 0x2
 _08098558:
@@ -17327,12 +17335,12 @@ _08098560:
 	ldr r1, _08098580 @ =0x086F32A0
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _08098578
 	ldr r1, _08098584 @ =0x08098589
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _08098578:
 	pop {r4}
 	pop {r0}
@@ -17361,7 +17369,7 @@ _0809859E:
 	ldr r1, _080985BC @ =0x086F3268
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0800D0E0
+	bl AnimChannel_PlayScriptLooped
 	ldr r2, _080985C0 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x40
@@ -17386,7 +17394,7 @@ _080985C8:
 	ldr r1, _080985DC @ =0x08098659
 _080985D4:
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _080985FC
 _080985DC:
 	.word sub_08098658+1
@@ -17402,7 +17410,7 @@ _080985E0:
 	bl sub_08098018
 	ldr r1, _08098608 @ =0x0809860D
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _080985FC:
 	pop {r4}
 	pop {r0}
@@ -17425,7 +17433,7 @@ sub_0809860C:
 	beq _08098630
 	ldr r1, _0809862C @ =0x0809853D
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _08098646
 	.incbin "baserom_us.gba", 0x98626, 0x2
 _08098628:
@@ -17436,12 +17444,12 @@ _08098630:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _0809864C @ =0x086F32A0
 	ldr r2, _08098650 @ =0xFFFFFF00
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _08098646
 	ldr r1, _08098654 @ =0x080982A9
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _08098646:
 	pop {r4}
 	pop {r0}
@@ -17471,12 +17479,12 @@ _0809866E:
 	ldr r1, _0809868C @ =0x086F32DC
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _08098686
 	ldr r1, _08098690 @ =0x08098731
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _08098686:
 	pop {r4}
 	pop {r0}
@@ -17507,12 +17515,12 @@ _080986B2:
 	ldr r0, [r4, #0x1c]
 	ldr r2, _080986D4 @ =0xFFFFFF00
 	adds r1, r3, #0
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _080986C8
 	ldr r1, _080986D8 @ =0x08098589
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _080986C8:
 	pop {r4}
 	pop {r0}
@@ -17543,7 +17551,7 @@ sub_080986DC:
 _080986F6:
 	ldr r1, _08098704 @ =0x080987AD
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _08098720
 _08098700:
 	.word gKeysHeld
@@ -17554,12 +17562,12 @@ _08098708:
 	ldr r1, _08098728 @ =0x086F32B4
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _08098720
 	ldr r1, _0809872C @ =0x08098731
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _08098720:
 	pop {r4}
 	pop {r0}
@@ -17588,7 +17596,7 @@ _08098746:
 	ldr r1, _08098780 @ =0x086F3278
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0800D0E0
+	bl AnimChannel_PlayScriptLooped
 	ldr r2, _08098784 @ =gKeysHeld
 	ldrh r1, [r2]
 	movs r0, #0x80
@@ -17610,7 +17618,7 @@ _08098768:
 	beq _0809878C
 	ldr r1, _08098788 @ =0x08098695
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _0809879E
 _08098780:
 	.word 0x086F3278
@@ -17625,7 +17633,7 @@ _0809878C:
 	bl sub_08098018
 	ldr r1, _080987A8 @ =0x080987AD
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _0809879E:
 	pop {r4}
 	pop {r0}
@@ -17652,7 +17660,7 @@ sub_080987AC:
 	bne _080987D8
 	ldr r1, _080987D4 @ =0x080986DD
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 	b _080987EE
 _080987D0:
 	.word gKeysHeld
@@ -17662,12 +17670,12 @@ _080987D8:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _080987F4 @ =0x086F32B4
 	ldr r2, _080987F8 @ =0xFFFFFF00
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	cmp r0, #0
 	beq _080987EE
 	ldr r1, _080987FC @ =0x080982A9
 	adds r0, r4, #0
-	bl sub_08098008
+	bl DojoKong_SetState
 _080987EE:
 	pop {r4}
 	pop {r0}
@@ -17699,7 +17707,7 @@ _0809881E:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _08098830 @ =0x086F32F0
 	movs r2, #0x20
-	bl sub_0800D150
+	bl AnimChannel_PlayScript
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -17725,8 +17733,8 @@ _0809884C:
 _08098850:
 	.word sub_080982A8+1
 
-	thumb_func_start sub_08098854
-sub_08098854:
+	thumb_func_start DojoKong_Find
+DojoKong_Find:
 	push {lr}
 	ldr r0, _08098864 @ =0x0000014B
 	ldr r1, _08098868 @ =gActorList
@@ -17742,7 +17750,7 @@ _08098868:
 	thumb_func_start sub_0809886C
 sub_0809886C:
 	push {lr}
-	bl sub_08098854
+	bl DojoKong_Find
 	movs r1, #0x8a
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -17754,7 +17762,7 @@ sub_0809886C:
 	thumb_func_start sub_08098880
 sub_08098880:
 	push {lr}
-	bl sub_08098854
+	bl DojoKong_Find
 	movs r2, #0
 	ldr r1, [r0, #0x5c]
 	ldr r0, _08098898 @ =0x08098801
@@ -17768,8 +17776,8 @@ _08098892:
 _08098898:
 	.word sub_08098800+1
 
-	thumb_func_start sub_0809889C
-sub_0809889C:
+	thumb_func_start Room_IsBananaBirdCave
+Room_IsBananaBirdCave:
 	ldr r1, _080988B0 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -17792,7 +17800,7 @@ EnterBananaBirdCave:
 	ldr r7, _080989CC @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r7, r1]
-	bl sub_08085B6C
+	bl Room_PlayMusic
 	movs r2, #0
 	ldrsh r0, [r7, r2]
 	bl LoadBackground
@@ -17803,9 +17811,9 @@ EnterBananaBirdCave:
 	bl Room_LoadObjectList
 	bl ObjPalette_ResetAll
 	movs r0, #0x48
-	bl sub_08009AB0
-	bl sub_08000EDC
-	bl sub_080A9288
+	bl SpriteSystem_Init
+	bl Effects_Init
+	bl Hud_Init
 	movs r0, #0x40
 	bl ActorSystem_Reset
 	ldr r2, _080989D4 @ =gLevelTable
@@ -17824,7 +17832,7 @@ EnterBananaBirdCave:
 	beq _08098914
 	bl Room_LoadType6
 _08098914:
-	bl sub_080A6AD8
+	bl Level_AllocState
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -17840,10 +17848,10 @@ _08098930:
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A5714
-	bl sub_08098BBC
+	bl Room_LoadActorAnimBanks
+	bl BirdCave_Init
 	bl Actors_UpdateStreaming
-	bl sub_08098A10
+	bl BirdCave_FindActors
 	ldr r1, _080989D8 @ =0x03000234
 	ldrh r0, [r7]
 	strh r0, [r1]
@@ -17855,22 +17863,22 @@ _08098954:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
 	bl AdvanceFrame
-	bl sub_080989E4
+	bl BirdCave_FlushVideo
 	bl UpdateKeys
 	bl Camera_Update
 	bl Actors_UpdateStreaming
 	bl UpdateAllActors
-	bl sub_080A9470
-	bl sub_08098C5C
+	bl Hud_Update
+	bl BirdCave_Update
 	bl DrawAllActors
-	bl sub_08014504
-	bl sub_08000F5C
+	bl HDma_Nullsub
+	bl Effects_UpdateAll
 	bl Sprite_Draw
-	bl sub_0800B62C
+	bl Oam_FinishFrame
 	ldr r0, _080989E0 @ =0x03001224
 	ldr r0, [r0]
 	adds r0, #0x34
-	bl sub_08008934
+	bl PaletteFade_Apply
 	ldr r0, _080989DC @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -17880,12 +17888,12 @@ _08098954:
 _080989A6:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080085A8
-	bl sub_080083E8
+	bl BgPalettes_SetBrightness
+	bl ObjPalettes_MarkFollowFade
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_080989E4
+	bl BirdCave_FlushVideo
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -17905,29 +17913,29 @@ _080989DC:
 _080989E0:
 	.word 0x03001224
 
-	thumb_func_start sub_080989E4
-sub_080989E4:
+	thumb_func_start BirdCave_FlushVideo
+BirdCave_FlushVideo:
 	push {lr}
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_080A6A28
-	bl sub_0801060C
+	bl IrisWipe_ApplyWindow
+	bl Background_Update
 	ldr r0, _08098A04 @ =0x030002D4
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08098A08
-	bl sub_0800B7E4
+	bl SpriteGfx_FlushCpu
 	b _08098A0C
 _08098A04:
 	.word 0x030002D4
 _08098A08:
-	bl sub_0800B708
+	bl SpriteGfx_FlushDma
 _08098A0C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08098A10
-sub_08098A10:
+	thumb_func_start BirdCave_FindActors
+BirdCave_FindActors:
 	push {r4, r5, lr}
 	movs r0, #0x8a
 	lsls r0, r0, #1
@@ -17959,7 +17967,7 @@ sub_08098A10:
 	ldr r1, [r5]
 	str r0, [r1, #0x24]
 	ldr r0, [r1]
-	bl sub_08098BA4
+	bl BirdCave_IsCleared
 	cmp r0, #0
 	beq _08098A6A
 	ldr r0, [r5]
@@ -18059,8 +18067,8 @@ _08098B06:
 _08098B0C:
 	.word 0x03001224
 
-	thumb_func_start sub_08098B10
-sub_08098B10:
+	thumb_func_start BirdCave_GetIndex
+BirdCave_GetIndex:
 	push {lr}
 	subs r0, #0xcc
 	cmp r0, #0xe
@@ -18137,8 +18145,8 @@ _08098BA0:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08098BA4
-sub_08098BA4:
+	thumb_func_start BirdCave_IsCleared
+BirdCave_IsCleared:
 	push {lr}
 	ldr r1, _08098BB8 @ =0x080E2040
 	lsls r0, r0, #2
@@ -18151,18 +18159,18 @@ sub_08098BA4:
 _08098BB8:
 	.word 0x080E2040
 
-	thumb_func_start sub_08098BBC
-sub_08098BBC:
+	thumb_func_start BirdCave_Init
+BirdCave_Init:
 	push {r4, r5, lr}
 	ldr r4, _08098C50 @ =0x03001224
 	movs r0, #0xa4
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_0800D450
+	bl TextLayer_Init
 	movs r0, #0
 	movs r1, #0
-	bl sub_080004A0
+	bl Camera_SetTarget
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #1
@@ -18175,7 +18183,7 @@ sub_08098BBC:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08098B10
+	bl BirdCave_GetIndex
 	ldr r2, [r4]
 	str r0, [r2]
 	ldr r1, _08098C58 @ =0x080E1FF8
@@ -18207,7 +18215,7 @@ _08098C10:
 _08098C2E:
 	movs r0, #0
 	movs r1, #1
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r0, _08098C50 @ =0x03001224
 	ldr r1, [r0]
 	movs r0, #0
@@ -18227,8 +18235,8 @@ _08098C54:
 _08098C58:
 	.word 0x080E1FF8
 
-	thumb_func_start sub_08098C5C
-sub_08098C5C:
+	thumb_func_start BirdCave_Update
+BirdCave_Update:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r1, _08098C74 @ =0x03001224
@@ -18273,7 +18281,7 @@ _08098C90:
 	.word _08098EC0
 	.word _08098EE2
 _08098CC4:
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _08098CCE
 	b _08098EFC
@@ -18312,7 +18320,7 @@ _08098D14:
 	ldr r4, _08098D28 @ =0x03001224
 	ldr r0, [r4]
 	ldr r0, [r0]
-	bl sub_08098BA4
+	bl BirdCave_IsCleared
 	cmp r0, #0
 	beq _08098D2C
 	ldr r1, [r4]
@@ -18344,7 +18352,7 @@ _08098D30:
 	str r0, [sp]
 	movs r0, #0x26
 	movs r3, #0
-	bl sub_0800E518
+	bl DialogBox_CreateFromId
 	ldr r2, [r5]
 	adds r1, r2, #0
 	adds r1, #0x98
@@ -18398,15 +18406,15 @@ _08098DB8:
 	cmp r0, #0
 	beq _08098DD6
 	movs r0, #2
-	bl sub_08014E08
+	bl Blend_SetEffect
 	movs r0, #0
 	movs r1, #0x10
-	bl sub_08014E48
+	bl Blend_SetFirstTarget
 	movs r0, #0x3f
 	movs r1, #0x10
-	bl sub_08014EF8
+	bl Blend_SetSecondTarget
 _08098DD6:
-	bl sub_08098F68
+	bl BirdCave_PlaySequence
 	cmp r0, #0
 	bne _08098DE0
 	b _08098EFC
@@ -18434,7 +18442,7 @@ _08098DFC:
 	cmp r0, #0
 	bne _08098E1E
 	ldr r0, [r1]
-	bl sub_08098BA4
+	bl BirdCave_IsCleared
 	cmp r0, #0
 	beq _08098E16
 	ldr r1, [r5]
@@ -18449,7 +18457,7 @@ _08098E1E:
 	str r0, [r2]
 	b _08098EFC
 _08098E24:
-	bl sub_08099064
+	bl BirdCave_ReadInput
 	cmp r0, #0
 	beq _08098EFC
 	ldr r0, _08098E40 @ =0x03001224
@@ -18494,7 +18502,7 @@ _08098E60:
 	ldr r1, [r1]
 	bl sub_0801AFE8
 _08098E7C:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _08098EFC
 	bl sub_080AA964
@@ -18537,7 +18545,7 @@ _08098EC0:
 _08098ECC:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #0xb
 	str r0, [r1, #4]
@@ -18547,7 +18555,7 @@ _08098EDC:
 	str r0, [r1]
 	b _08098EFC
 _08098EE2:
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08098EFC
 	ldr r1, _08098F04 @ =0x080E2008
@@ -18557,7 +18565,7 @@ _08098EE2:
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 _08098EFC:
 	add sp, #4
 	pop {r4, r5}
@@ -18568,8 +18576,8 @@ _08098F04:
 _08098F08:
 	.word 0x03001224
 
-	thumb_func_start sub_08098F0C
-sub_08098F0C:
+	thumb_func_start BirdCave_LightCrystal
+BirdCave_LightCrystal:
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r1, #0
@@ -18618,8 +18626,8 @@ _08098F5A:
 _08098F64:
 	.word 0x03001224
 
-	thumb_func_start sub_08098F68
-sub_08098F68:
+	thumb_func_start BirdCave_PlaySequence
+BirdCave_PlaySequence:
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _08098F9C @ =0x03001224
@@ -18679,7 +18687,7 @@ _08098FBC:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_08098F0C
+	bl BirdCave_LightCrystal
 	ldr r2, [r4]
 	adds r0, r2, #0
 	adds r0, #0x8c
@@ -18738,7 +18746,7 @@ _0809903E:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	movs r1, #1
-	bl sub_08098F0C
+	bl BirdCave_LightCrystal
 	ldr r2, [r4]
 	adds r1, r2, #0
 	adds r1, #0x90
@@ -18756,8 +18764,8 @@ _0809905C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08099064
-sub_08099064:
+	thumb_func_start BirdCave_ReadInput
+BirdCave_ReadInput:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	ldr r4, _0809909C @ =0x03001224
@@ -18866,7 +18874,7 @@ _08099122:
 	adds r0, #0x88
 	ldr r0, [r0]
 	movs r1, #1
-	bl sub_08098F0C
+	bl BirdCave_LightCrystal
 	ldr r2, [r6]
 	adds r1, r2, #0
 	adds r1, #0x90
@@ -18885,7 +18893,7 @@ _0809913E:
 	adds r0, #0x88
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_08098F0C
+	bl BirdCave_LightCrystal
 	ldr r2, [r4]
 	adds r1, r2, #0
 	adds r1, #0x88
@@ -18945,7 +18953,7 @@ sub_0809919C:
 	adds r1, #0x9c
 	str r0, [r1]
 	movs r0, #0x20
-	bl sub_080A744C
+	bl ScreenShake_Start
 	ldr r2, [r5]
 	adds r1, r2, #0
 	adds r1, #0x90
@@ -18965,14 +18973,14 @@ _080991DE:
 _080991E0:
 	.word 0x03001224
 _080991E4:
-	bl sub_080A735C
+	bl ScreenShake_Update
 	ldr r2, [r5]
 	adds r0, r2, #0
 	adds r0, #0x90
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080992B0
-	ldr r0, _080992AC @ =0x03000434
+	ldr r0, _080992AC @ =gLevelState
 	ldr r1, [r0]
 	ldr r0, [r1, #0x5c]
 	cmp r0, #0
@@ -19053,9 +19061,9 @@ _0809929A:
 	b _080992E8
 	.incbin "baserom_us.gba", 0x992AA, 0x2
 _080992AC:
-	.word 0x03000434
+	.word gLevelState
 _080992B0:
-	ldr r0, _080992D0 @ =0x03000434
+	ldr r0, _080992D0 @ =gLevelState
 	ldr r1, [r0]
 	ldr r0, [r1, #0x5c]
 	cmp r0, #0
@@ -19064,7 +19072,7 @@ _080992B0:
 	cmp r0, #0
 	bne _080992C6
 	movs r0, #0x20
-	bl sub_080A744C
+	bl ScreenShake_Start
 _080992C6:
 	ldr r0, _080992D4 @ =0x03001224
 	ldr r1, [r0]
@@ -19072,7 +19080,7 @@ _080992C6:
 	ldr r0, [r1]
 	b _080992E4
 _080992D0:
-	.word 0x03000434
+	.word gLevelState
 _080992D4:
 	.word 0x03001224
 _080992D8:
@@ -19093,8 +19101,8 @@ _080992E8:
 	bx r1
 	.incbin "baserom_us.gba", 0x992F2, 0x2
 
-	thumb_func_start sub_080992F4
-sub_080992F4:
+	thumb_func_start BirdCaveBird_Init
+BirdCaveBird_Init:
 	push {lr}
 	ldr r1, [r0, #0x1c]
 	ldr r3, _08099324 @ =0x0000FFD8
@@ -19120,7 +19128,16 @@ sub_080992F4:
 	bx r0
 _08099324:
 	.word 0x0000FFD8
-	.incbin "baserom_us.gba", 0x99328, 0x8
+
+	thumb_func_start BirdCaveBird_Update
+BirdCaveBird_Update:
+	bx lr
+	.incbin "baserom_us.gba", 0x9932A, 0x2
+
+	thumb_func_start BirdCaveBird_Destroy
+BirdCaveBird_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9932E, 0x2
 
 	thumb_func_start sub_08099330
 sub_08099330:
@@ -19129,8 +19146,8 @@ sub_08099330:
 	bx lr
 	.incbin "baserom_us.gba", 0x99336, 0x2
 
-	thumb_func_start sub_08099338
-sub_08099338:
+	thumb_func_start BirdCaveCrystal_Init
+BirdCaveCrystal_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -19162,7 +19179,16 @@ sub_08099338:
 	.incbin "baserom_us.gba", 0x99372, 0x2
 _08099374:
 	.word 0x0000FFD8
-	.incbin "baserom_us.gba", 0x99378, 0x8
+
+	thumb_func_start BirdCaveCrystal_Update
+BirdCaveCrystal_Update:
+	bx lr
+	.incbin "baserom_us.gba", 0x9937A, 0x2
+
+	thumb_func_start BirdCaveCrystal_Destroy
+BirdCaveCrystal_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9937E, 0x2
 
 	thumb_func_start sub_08099380
 sub_08099380:
@@ -19404,7 +19430,7 @@ sub_08099540:
 _08099556:
 	ldr r0, [r2, #0x1c]
 	movs r1, #0x20
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x99562, 0x2
@@ -19425,7 +19451,7 @@ sub_08099564:
 _0809957A:
 	ldr r0, [r2, #0x1c]
 	movs r1, #0x48
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x99586, 0x2
@@ -19494,8 +19520,8 @@ _08099602:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08099608
-sub_08099608:
+	thumb_func_start Room_IsCredits
+Room_IsCredits:
 	ldr r1, _0809961C @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -19509,8 +19535,8 @@ sub_08099608:
 _0809961C:
 	.word gLevelTable
 
-	thumb_func_start sub_08099620
-sub_08099620:
+	thumb_func_start Credits_Init
+Credits_Init:
 	push {r4, r5, lr}
 	ldr r5, _08099688 @ =0x03001228
 	movs r0, #0x86
@@ -19520,7 +19546,7 @@ sub_08099620:
 	str r0, [r5]
 	movs r0, #0
 	movs r1, #0
-	bl sub_080004A0
+	bl Camera_SetTarget
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #1
@@ -19533,7 +19559,7 @@ sub_08099620:
 	strh r1, [r0]
 	movs r0, #0
 	movs r1, #1
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r0, [r5]
 	str r4, [r0]
 	movs r1, #1
@@ -19545,13 +19571,13 @@ sub_08099620:
 	adds r0, #0xec
 	str r4, [r0]
 	ldr r0, _0809968C @ =0x00002710
-	bl sub_0800EB80
+	bl Text_CountLines
 	ldr r1, [r5]
 	adds r1, #0xf0
 	str r0, [r1]
-	bl sub_080998A8
+	bl Credits_LoadPictureBanks
 	movs r0, #1
-	bl sub_08099900
+	bl Credits_BuildRows
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -19569,7 +19595,7 @@ EnterCredits:
 	ldr r7, _080997A4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r7, r1]
-	bl sub_08085B6C
+	bl Room_PlayMusic
 	movs r2, #0
 	ldrsh r0, [r7, r2]
 	bl LoadBackground
@@ -19580,9 +19606,9 @@ EnterCredits:
 	bl Room_LoadObjectList
 	bl ObjPalette_ResetAll
 	movs r0, #0x48
-	bl sub_08009AB0
-	bl sub_08000EDC
-	bl sub_080A9288
+	bl SpriteSystem_Init
+	bl Effects_Init
+	bl Hud_Init
 	movs r0, #0x40
 	bl ActorSystem_Reset
 	ldr r2, _080997AC @ =gLevelTable
@@ -19601,7 +19627,7 @@ EnterCredits:
 	beq _080996F0
 	bl Room_LoadType6
 _080996F0:
-	bl sub_080A6AD8
+	bl Level_AllocState
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -19617,8 +19643,8 @@ _0809970C:
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A5714
-	bl sub_08099620
+	bl Room_LoadActorAnimBanks
+	bl Credits_Init
 	bl Actors_UpdateStreaming
 	ldr r1, _080997B0 @ =0x03000234
 	ldrh r0, [r7]
@@ -19631,22 +19657,22 @@ _0809972C:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
 	bl AdvanceFrame
-	bl sub_080997BC
+	bl Credits_FlushVideo
 	bl UpdateKeys
 	bl Camera_Update
 	bl Actors_UpdateStreaming
 	bl UpdateAllActors
-	bl sub_080A9470
-	bl sub_080997E8
+	bl Hud_Update
+	bl Credits_Update
 	bl DrawAllActors
-	bl sub_08014504
-	bl sub_08000F5C
+	bl HDma_Nullsub
+	bl Effects_UpdateAll
 	bl Sprite_Draw
-	bl sub_0800B62C
+	bl Oam_FinishFrame
 	ldr r0, _080997B8 @ =0x03001228
 	ldr r0, [r0]
 	adds r0, #0xf4
-	bl sub_08008934
+	bl PaletteFade_Apply
 	ldr r0, _080997B4 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -19656,12 +19682,12 @@ _0809972C:
 _0809977E:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080085A8
-	bl sub_080083E8
+	bl BgPalettes_SetBrightness
+	bl ObjPalettes_MarkFollowFade
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_080997BC
+	bl Credits_FlushVideo
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -19681,29 +19707,29 @@ _080997B4:
 _080997B8:
 	.word 0x03001228
 
-	thumb_func_start sub_080997BC
-sub_080997BC:
+	thumb_func_start Credits_FlushVideo
+Credits_FlushVideo:
 	push {lr}
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_080A6A28
-	bl sub_0801060C
+	bl IrisWipe_ApplyWindow
+	bl Background_Update
 	ldr r0, _080997DC @ =0x030002D4
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080997E0
-	bl sub_0800B7E4
+	bl SpriteGfx_FlushCpu
 	b _080997E4
 _080997DC:
 	.word 0x030002D4
 _080997E0:
-	bl sub_0800B708
+	bl SpriteGfx_FlushDma
 _080997E4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080997E8
-sub_080997E8:
+	thumb_func_start Credits_Update
+Credits_Update:
 	push {r4, r5, lr}
 	ldr r1, _08099800 @ =0x03001228
 	ldr r2, [r1]
@@ -19733,7 +19759,7 @@ _08099806:
 	beq _08099844
 	b _08099898
 _0809981C:
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08099898
 	ldr r1, [r4]
@@ -19741,18 +19767,18 @@ _0809981C:
 	str r0, [r1]
 	b _08099898
 _0809982C:
-	bl sub_08099A28
+	bl Credits_Scroll
 	cmp r0, #0
 	beq _08099898
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #2
 	str r0, [r1]
 	b _08099898
 _08099844:
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08099898
 	ldr r2, _0809986C @ =gGameState
@@ -19786,7 +19812,7 @@ _08099874:
 	movs r0, #9
 	str r0, [r1]
 	movs r0, #0xec
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 _0809988C:
 	ldr r0, _080998A4 @ =gGameState
 	movs r1, #0x85
@@ -19795,7 +19821,7 @@ _0809988C:
 	movs r1, #0
 	strb r1, [r0]
 _08099898:
-	bl sub_080999C8
+	bl Credits_PositionRows
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -19803,8 +19829,8 @@ _08099898:
 _080998A4:
 	.word gGameState
 
-	thumb_func_start sub_080998A8
-sub_080998A8:
+	thumb_func_start Credits_LoadPictureBanks
+Credits_LoadPictureBanks:
 	push {r4, r5, lr}
 	movs r5, #0
 	ldr r4, _080998D8 @ =0x086F3314
@@ -19831,8 +19857,8 @@ _080998C8:
 _080998D8:
 	.word 0x086F3314
 
-	thumb_func_start sub_080998DC
-sub_080998DC:
+	thumb_func_start Credits_FindPicture
+Credits_FindPicture:
 	push {lr}
 	adds r2, r0, #0
 	movs r3, #0
@@ -19855,8 +19881,8 @@ _080998F8:
 _080998FC:
 	.word 0x086F3314
 
-	thumb_func_start sub_08099900
-sub_08099900:
+	thumb_func_start Credits_BuildRows
+Credits_BuildRows:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -19880,7 +19906,7 @@ _08099924:
 	adds r0, #0xe8
 	ldr r0, [r0]
 	adds r0, r0, r5
-	bl sub_080998DC
+	bl Credits_FindPicture
 	str r0, [r4, #8]
 	cmp r0, #0
 	beq _0809995C
@@ -19894,7 +19920,7 @@ _08099924:
 	ldr r1, [r4, #8]
 	ldrh r1, [r1, #6]
 	movs r2, #0
-	bl sub_0800C264
+	bl Sprite_SetAnimFrame
 	movs r0, #0x78
 	str r0, [r4, #4]
 	b _080999B2
@@ -19915,7 +19941,7 @@ _0809995C:
 	ldr r0, _0809997C @ =0x00002710
 	adds r1, r2, #0
 	movs r2, #0
-	bl sub_0800F018
+	bl TextSprite_CreateFromLine
 	b _08099988
 _0809997C:
 	.word 0x00002710
@@ -19959,8 +19985,8 @@ _080999B2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080999C8
-sub_080999C8:
+	thumb_func_start Credits_PositionRows
+Credits_PositionRows:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -19989,7 +20015,7 @@ _080999D8:
 	beq _08099A0C
 	ldr r0, [r4]
 	ldrh r1, [r1, #8]
-	bl sub_0800C3EC
+	bl Sprite_AdvanceFrameLooped
 	b _08099A14
 	.incbin "baserom_us.gba", 0x99A06, 0x2
 _08099A08:
@@ -19997,7 +20023,7 @@ _08099A08:
 _08099A0C:
 	ldr r0, [r4]
 	ldrh r1, [r1, #8]
-	bl sub_0800C4F4
+	bl Sprite_AdvanceFramePingPong
 _08099A14:
 	adds r7, #0xc
 	adds r6, #0xc
@@ -20010,8 +20036,8 @@ _08099A14:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08099A28
-sub_08099A28:
+	thumb_func_start Credits_Scroll
+Credits_Scroll:
 	push {r4, lr}
 	ldr r0, _08099A44 @ =gKeysHeld
 	ldrh r1, [r0]
@@ -20060,7 +20086,7 @@ _08099A5A:
 	adds r0, r0, r1
 	str r0, [r2]
 	movs r0, #0
-	bl sub_08099900
+	bl Credits_BuildRows
 _08099A88:
 	movs r2, #0
 	ldr r0, [r4]
@@ -20084,8 +20110,8 @@ _08099AA8:
 _08099AAC:
 	.word 0xFFFFF400
 
-	thumb_func_start sub_08099AB0
-sub_08099AB0:
+	thumb_func_start Room_IsHeroPage
+Room_IsHeroPage:
 	ldr r1, _08099AC4 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -20100,8 +20126,8 @@ _08099AC4:
 	.word gLevelTable
 	.incbin "baserom_us.gba", 0x99AC8, 0x4
 
-	thumb_func_start sub_08099ACC
-sub_08099ACC:
+	thumb_func_start AllTimeGreats_SetDefaults
+AllTimeGreats_SetDefaults:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20182,18 +20208,18 @@ _08099B60:
 _08099B64:
 	.word 0x080E20C6
 
-	thumb_func_start sub_08099B68
-sub_08099B68:
+	thumb_func_start AllTimeGreats_Init
+AllTimeGreats_Init:
 	push {r4, r5, lr}
 	ldr r4, _08099BBC @ =0x0300122C
 	movs r0, #0x78
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_0800D450
+	bl TextLayer_Init
 	movs r0, #0
 	movs r1, #0
-	bl sub_080004A0
+	bl Camera_SetTarget
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #1
@@ -20206,14 +20232,14 @@ sub_08099B68:
 	strh r1, [r0]
 	movs r0, #0
 	movs r1, #1
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	str r5, [r1]
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r1, #4]
-	bl sub_08099DC0
-	bl sub_08099EB4
+	bl AllTimeGreats_InsertCurrent
+	bl AllTimeGreats_CreateSprites
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -20230,7 +20256,7 @@ EnterAllTimeGreats:
 	ldr r7, _08099CD4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r7, r1]
-	bl sub_08085B6C
+	bl Room_PlayMusic
 	movs r2, #0
 	ldrsh r0, [r7, r2]
 	bl LoadBackground
@@ -20241,9 +20267,9 @@ EnterAllTimeGreats:
 	bl Room_LoadObjectList
 	bl ObjPalette_ResetAll
 	movs r0, #0x48
-	bl sub_08009AB0
-	bl sub_08000EDC
-	bl sub_080A9288
+	bl SpriteSystem_Init
+	bl Effects_Init
+	bl Hud_Init
 	movs r0, #0x40
 	bl ActorSystem_Reset
 	ldr r2, _08099CDC @ =gLevelTable
@@ -20262,7 +20288,7 @@ EnterAllTimeGreats:
 	beq _08099C20
 	bl Room_LoadType6
 _08099C20:
-	bl sub_080A6AD8
+	bl Level_AllocState
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -20278,8 +20304,8 @@ _08099C3C:
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A5714
-	bl sub_08099B68
+	bl Room_LoadActorAnimBanks
+	bl AllTimeGreats_Init
 	bl Actors_UpdateStreaming
 	ldr r1, _08099CE0 @ =0x03000234
 	ldrh r0, [r7]
@@ -20292,22 +20318,22 @@ _08099C5C:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
 	bl AdvanceFrame
-	bl sub_08099CEC
+	bl AllTimeGreats_FlushVideo
 	bl UpdateKeys
 	bl Camera_Update
 	bl Actors_UpdateStreaming
 	bl UpdateAllActors
-	bl sub_080A9470
-	bl sub_08099D18
+	bl Hud_Update
+	bl AllTimeGreats_Update
 	bl DrawAllActors
-	bl sub_08014504
-	bl sub_08000F5C
+	bl HDma_Nullsub
+	bl Effects_UpdateAll
 	bl Sprite_Draw
-	bl sub_0800B62C
+	bl Oam_FinishFrame
 	ldr r0, _08099CE8 @ =0x0300122C
 	ldr r0, [r0]
 	adds r0, #0x54
-	bl sub_08008934
+	bl PaletteFade_Apply
 	ldr r0, _08099CE4 @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -20317,12 +20343,12 @@ _08099C5C:
 _08099CAE:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080085A8
-	bl sub_080083E8
+	bl BgPalettes_SetBrightness
+	bl ObjPalettes_MarkFollowFade
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_08099CEC
+	bl AllTimeGreats_FlushVideo
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -20342,29 +20368,29 @@ _08099CE4:
 _08099CE8:
 	.word 0x0300122C
 
-	thumb_func_start sub_08099CEC
-sub_08099CEC:
+	thumb_func_start AllTimeGreats_FlushVideo
+AllTimeGreats_FlushVideo:
 	push {lr}
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_080A6A28
-	bl sub_0801060C
+	bl IrisWipe_ApplyWindow
+	bl Background_Update
 	ldr r0, _08099D0C @ =0x030002D4
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08099D10
-	bl sub_0800B7E4
+	bl SpriteGfx_FlushCpu
 	b _08099D14
 _08099D0C:
 	.word 0x030002D4
 _08099D10:
-	bl sub_0800B708
+	bl SpriteGfx_FlushDma
 _08099D14:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08099D18
-sub_08099D18:
+	thumb_func_start AllTimeGreats_Update
+AllTimeGreats_Update:
 	push {r4, r5, lr}
 	ldr r1, _08099D30 @ =0x0300122C
 	ldr r2, [r1]
@@ -20394,7 +20420,7 @@ _08099D36:
 	beq _08099D84
 	b _08099DAE
 _08099D4C:
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08099DAE
 	ldr r1, [r4]
@@ -20415,7 +20441,7 @@ _08099D5C:
 _08099D70:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #2
 	str r0, [r1]
@@ -20423,7 +20449,7 @@ _08099D70:
 _08099D80:
 	.word gKeysNew
 _08099D84:
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08099DAE
 	ldr r0, _08099DB8 @ =gNextGameMode
@@ -20453,13 +20479,13 @@ _08099DB8:
 _08099DBC:
 	.word gGameState
 
-	thumb_func_start sub_08099DC0
-sub_08099DC0:
+	thumb_func_start AllTimeGreats_InsertCurrent
+AllTimeGreats_InsertCurrent:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
 	push {r6, r7}
-	bl sub_080A3D3C
+	bl GetCompletionQuarters
 	asrs r0, r0, #2
 	mov r8, r0
 	movs r7, #0
@@ -20581,8 +20607,8 @@ _08099EAC:
 _08099EB0:
 	.word 0x0300122C
 
-	thumb_func_start sub_08099EB4
-sub_08099EB4:
+	thumb_func_start AllTimeGreats_CreateSprites
+AllTimeGreats_CreateSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20600,7 +20626,7 @@ sub_08099EB4:
 	lsls r0, r0, #1
 	movs r1, #0
 	movs r2, #1
-	bl sub_0800F018
+	bl TextSprite_CreateFromLine
 	ldr r4, _0809A048 @ =0x0300122C
 	ldr r1, [r4]
 	str r0, [r1, #0x10]
@@ -20659,12 +20685,12 @@ _08099F06:
 	adds r0, r1, r6
 	ldrb r1, [r0]
 	adds r0, r7, #0
-	bl sub_0800EBA8
+	bl IntToStr
 	adds r0, r7, #0
 	movs r1, #0
 	ldr r2, _0809A05C @ =0x080E20D4
 	movs r3, #0
-	bl sub_08001588
+	bl StrCat
 	adds r0, r7, #0
 	movs r1, #1
 	bl TextSprite_Create
@@ -20683,7 +20709,7 @@ _08099F06:
 	lsls r1, r1, #1
 	adds r0, r7, #0
 	movs r2, #1
-	bl sub_0800EA88
+	bl Text_CopyLine
 	adds r4, r0, #0
 	ldr r1, _0809A060 @ =gGameState
 	ldr r0, _0809A048 @ =0x0300122C
@@ -20732,12 +20758,12 @@ _08099FEE:
 	movs r1, #0xd3
 	lsls r1, r1, #1
 	mov r0, sl
-	bl sub_0800EA88
+	bl Text_CopyLine
 	adds r3, r0, #0
 	adds r0, r7, #0
 	adds r1, r4, #0
 	mov r2, sl
-	bl sub_08001588
+	bl StrCat
 	movs r1, #1
 	orrs r1, r4
 	adds r0, r7, #0
@@ -20854,8 +20880,8 @@ _0809A0EC:
 _0809A0F0:
 	.word 0x080E20CE
 
-	thumb_func_start sub_0809A0F4
-sub_0809A0F4:
+	thumb_func_start Room_IsEndSequence
+Room_IsEndSequence:
 	ldr r1, _0809A108 @ =gLevelTable
 	movs r2, #0x9c
 	muls r0, r2, r0
@@ -20887,8 +20913,8 @@ EnterGameMode11:
 	bl Room_LoadObjectList
 	bl ObjPalette_ResetAll
 	movs r0, #0x48
-	bl sub_08009AB0
-	bl sub_08000EDC
+	bl SpriteSystem_Init
+	bl Effects_Init
 	movs r0, #0x40
 	bl ActorSystem_Reset
 	ldr r7, _0809A250 @ =gLevelTable
@@ -20906,7 +20932,7 @@ EnterGameMode11:
 	beq _0809A160
 	bl Room_LoadType6
 _0809A160:
-	bl sub_080A6AD8
+	bl Level_AllocState
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
@@ -20921,9 +20947,9 @@ _0809A17A:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080A5714
-	bl sub_0809A294
-	bl sub_080A6AD8
+	bl Room_LoadActorAnimBanks
+	bl EndSequence_Init
+	bl Level_AllocState
 	bl Actors_UpdateStreaming
 	ldr r1, _0809A254 @ =0x03000234
 	mov r2, r8
@@ -20931,8 +20957,8 @@ _0809A17A:
 	strh r0, [r1]
 	movs r0, #0xaa
 	lsls r0, r0, #1
-	bl sub_080A8A38
-	ldr r0, _0809A258 @ =0x03000434
+	bl WaterLevel_SetTarget
+	ldr r0, _0809A258 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #0xaa
 	lsls r0, r0, #9
@@ -20940,12 +20966,12 @@ _0809A17A:
 	movs r1, #0x88
 	lsls r1, r1, #9
 	movs r0, #0
-	bl sub_080004A0
+	bl Camera_SetTarget
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
-	bl sub_08085070
+	bl RoomFx_Init
 	ldr r0, _0809A25C @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r5
@@ -20954,23 +20980,23 @@ _0809A1CC:
 	bl nullsub_08004B1C
 	bl nullsub_080020F0
 	bl AdvanceFrame
-	bl sub_0809A264
+	bl EndSequence_FlushVideo
 	bl UpdateKeys
 	bl Camera_Update
 	bl Actors_UpdateStreaming
 	bl UpdateAllActors
-	bl sub_08085884
+	bl RoomFx_Update
 	bl sub_08015F60
-	bl sub_0809A31C
+	bl EndSequence_Update
 	bl DrawAllActors
-	bl sub_08014504
-	bl sub_08000F5C
+	bl HDma_Nullsub
+	bl Effects_UpdateAll
 	bl Sprite_Draw
-	bl sub_0800B62C
+	bl Oam_FinishFrame
 	ldr r0, _0809A260 @ =0x03001230
 	ldr r0, [r0]
 	adds r0, #0x10
-	bl sub_08008934
+	bl PaletteFade_Apply
 	ldr r0, _0809A25C @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
@@ -20980,12 +21006,12 @@ _0809A1CC:
 _0809A222:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080085A8
-	bl sub_080083E8
+	bl BgPalettes_SetBrightness
+	bl ObjPalettes_MarkFollowFade
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0809A264
+	bl EndSequence_FlushVideo
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -21001,36 +21027,36 @@ _0809A250:
 _0809A254:
 	.word 0x03000234
 _0809A258:
-	.word 0x03000434
+	.word gLevelState
 _0809A25C:
 	.word gNextGameMode
 _0809A260:
 	.word 0x03001230
 
-	thumb_func_start sub_0809A264
-sub_0809A264:
+	thumb_func_start EndSequence_FlushVideo
+EndSequence_FlushVideo:
 	push {lr}
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl sub_080A6A28
-	bl sub_0801060C
+	bl IrisWipe_ApplyWindow
+	bl Background_Update
 	ldr r0, _0809A284 @ =0x030002D4
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0809A288
-	bl sub_0800B7E4
+	bl SpriteGfx_FlushCpu
 	b _0809A28C
 _0809A284:
 	.word 0x030002D4
 _0809A288:
-	bl sub_0800B708
+	bl SpriteGfx_FlushDma
 _0809A28C:
 	bl sub_08015F90
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809A294
-sub_0809A294:
+	thumb_func_start EndSequence_Init
+EndSequence_Init:
 	push {r4, r5, lr}
 	ldr r4, _0809A314 @ =0x00000157
 	adds r0, r4, #0
@@ -21064,7 +21090,7 @@ _0809A2D0:
 	str r0, [r4]
 	movs r0, #0
 	movs r1, #0
-	bl sub_080004A0
+	bl Camera_SetTarget
 	movs r0, #1
 	bl Camera_SetStyle
 	movs r0, #1
@@ -21076,7 +21102,7 @@ _0809A2D0:
 	strh r0, [r1, #0x14]
 	movs r0, #0
 	movs r1, #1
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	str r5, [r1]
 	movs r0, #1
@@ -21091,8 +21117,8 @@ _0809A314:
 _0809A318:
 	.word 0x03001230
 
-	thumb_func_start sub_0809A31C
-sub_0809A31C:
+	thumb_func_start EndSequence_Update
+EndSequence_Update:
 	push {r4, r5, lr}
 	ldr r1, _0809A334 @ =0x03001230
 	ldr r2, [r1]
@@ -21122,7 +21148,7 @@ _0809A33A:
 	beq _0809A388
 	b _0809A3AE
 _0809A350:
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _0809A3AE
 	ldr r1, [r4]
@@ -21143,7 +21169,7 @@ _0809A360:
 _0809A374:
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #2
 	str r0, [r1]
@@ -21153,7 +21179,7 @@ _0809A384:
 _0809A388:
 	movs r0, #0x4f
 	bl SetGameFlag
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _0809A3AE
 	movs r0, #2
@@ -21161,11 +21187,11 @@ _0809A388:
 	cmp r0, #0
 	bne _0809A3A8
 	movs r0, #0xed
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 	b _0809A3AE
 _0809A3A8:
 	movs r0, #0xee
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 _0809A3AE:
 	pop {r4, r5}
 	pop {r0}
@@ -21291,7 +21317,7 @@ _0809A47C:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _0809A49C @ =0x086F33C4
 	movs r2, #0x48
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809A4B8
 	ldr r0, _0809A4A0 @ =0x0809A4C1
@@ -21365,7 +21391,7 @@ _0809A4FC:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _0809A52C @ =0x086F33D0
 	movs r2, #0x60
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -21480,7 +21506,7 @@ sub_0809A5F4:
 	bne _0809A670
 	movs r0, #0x9b
 	lsls r0, r0, #1
-	bl sub_08001444
+	bl Effect_Spawn
 	adds r4, r0, #0
 	movs r0, #2
 	bl RandomBelow
@@ -21612,11 +21638,11 @@ _0809A6F8:
 _0809A6FC:
 	ldr r0, [r5, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	adds r0, r5, #0
 	adds r0, #0xa0
 	movs r1, #0x10
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	adds r1, r5, #0
 	adds r1, #0xe0
 	movs r2, #0x80
@@ -22041,7 +22067,7 @@ _0809AA18:
 	ldr r0, _0809AA58 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08085B6C
+	bl Room_PlayMusic
 	ldr r0, _0809AA5C @ =0x0809AA8D
 	str r0, [r5, #0x5c]
 	b _0809AA86
@@ -22182,7 +22208,7 @@ _0809AB52:
 	adds r0, #0xa0
 	ldr r1, _0809AB80 @ =0x086F33E0
 	movs r2, #0x60
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809AB88
 	adds r0, r5, #0
@@ -22415,7 +22441,7 @@ _0809AD04:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _0809AD28 @ =0x086F3420
 	movs r2, #0x20
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	b _0809AD36
 _0809AD28:
 	.word 0x086F3420
@@ -22423,7 +22449,7 @@ _0809AD2C:
 	ldr r0, [r4, #0x1c]
 	ldr r1, _0809AD4C @ =0x086F33FC
 	movs r2, #0x30
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 _0809AD36:
 	cmp r0, #0
 	beq _0809AD50
@@ -22548,7 +22574,7 @@ sub_0809ADB4:
 	adds r0, #0xd8
 	movs r1, #5
 	movs r2, #0
-	bl sub_08005D78
+	bl PathFollower_Init
 	adds r1, r5, #0
 	adds r1, #0xf8
 	movs r2, #4
@@ -22744,12 +22770,12 @@ _0809AF5E:
 	movs r3, #0x80
 	lsls r3, r3, #2
 	adds r1, r4, #0
-	bl sub_08005DC0
+	bl PathFollower_Step
 	cmp r0, #0
 	beq _0809AFA2
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r0, _0809AFB0 @ =0x0809AFB5
 	str r0, [r4, #0x5c]
 _0809AFA2:
@@ -22770,16 +22796,16 @@ sub_0809AFB4:
 	adds r2, r1, #4
 	movs r3, #0x80
 	lsls r3, r3, #2
-	bl sub_08005DC0
-	bl sub_080A6880
+	bl PathFollower_Step
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _0809AFDC
 	ldr r1, _0809AFE0 @ =gNextGameMode
 	movs r0, #0xb
 	str r0, [r1]
-	bl sub_0808F840
+	bl WorldMapEvent_Clear
 	movs r0, #0xe3
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 _0809AFDC:
 	pop {r0}
 	bx r0
@@ -22837,7 +22863,7 @@ _0809B006:
 	adds r0, #0xa0
 	movs r1, #5
 	movs r2, #0
-	bl sub_08005D78
+	bl PathFollower_Init
 	adds r4, #0x80
 	adds r2, r5, #0
 	adds r2, #0xc4
@@ -22988,12 +23014,12 @@ _0809B14C:
 	adds r0, r7, #0
 	adds r1, r4, #0
 	mov r2, ip
-	bl sub_08005DC0
+	bl PathFollower_Step
 	adds r0, r4, #0
 	bl sub_0809B084
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x40
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -23121,7 +23147,7 @@ sub_0809B248:
 	str r1, [r4, #4]
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -23141,7 +23167,7 @@ sub_0809B284:
 	str r0, [r4, #4]
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x60
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	ldr r0, [r4, #0x1c]
 	ldr r0, [r0, #0x28]
 	movs r1, #0x80
@@ -23169,7 +23195,7 @@ _0809B2C2:
 	bgt _0809B2D8
 	movs r0, #0
 	movs r1, #0
-	bl sub_080A65FC
+	bl IrisWipe_Start
 	ldr r0, _0809B2E4 @ =0x0809B2E9
 	str r0, [r4, #0x5c]
 _0809B2D8:
@@ -23185,12 +23211,12 @@ _0809B2E4:
 	thumb_func_start sub_0809B2E8
 sub_0809B2E8:
 	push {lr}
-	bl sub_080A6880
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _0809B2FC
-	bl sub_0808F840
+	bl WorldMapEvent_Clear
 	movs r0, #0xcb
-	bl sub_080A5D60
+	bl GameMode_GoToRoom
 _0809B2FC:
 	pop {r0}
 	bx r0
@@ -23259,7 +23285,7 @@ NpcBaffle_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9B36A, 0x2
@@ -23483,7 +23509,7 @@ NpcBananaQueen290_Update:
 	bl Actor_CommitState
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -23793,7 +23819,7 @@ _0809B74C:
 	cmp r3, #0
 	beq _0809B82A
 	movs r0, #0x38
-	bl sub_080A8064
+	bl Room_IsLevelCleared2
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _0809B762
@@ -23829,7 +23855,7 @@ _0809B794:
 	ldr r1, [r4]
 	asrs r1, r1, #8
 	movs r0, #4
-	bl sub_08014E48
+	bl Blend_SetFirstTarget
 	b _0809B82A
 _0809B7A0:
 	.word 0x00000FFF
@@ -23854,13 +23880,13 @@ _0809B7B8:
 	str r0, [r1]
 _0809B7CA:
 	movs r0, #1
-	bl sub_08014E08
+	bl Blend_SetEffect
 	movs r0, #4
 	movs r1, #0
-	bl sub_08014E48
+	bl Blend_SetFirstTarget
 	movs r0, #0x3b
 	movs r1, #0x10
-	bl sub_08014EF8
+	bl Blend_SetSecondTarget
 	movs r2, #0x80
 	lsls r2, r2, #0x13
 	ldrh r0, [r2]
@@ -23887,17 +23913,17 @@ _0809B7F8:
 	mov r3, r8
 	str r0, [r3]
 	movs r0, #0x38
-	bl sub_080A8064
+	bl Room_IsLevelCleared2
 	cmp r0, #0
 	beq _0809B824
 	movs r0, #6
-	bl sub_080A17B0
+	bl Hut_ExitToMap
 	b _0809B82A
 _0809B820:
 	.word gGameState
 _0809B824:
 	movs r0, #0x99
-	bl sub_080A1780
+	bl Hut_ExitToRoom
 _0809B82A:
 	pop {r3, r4}
 	mov r8, r3
@@ -23986,7 +24012,7 @@ NpcBarnacle_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9B8C6, 0x2
@@ -24033,8 +24059,8 @@ NpcBarter_Destroy:
 	bx lr
 	.incbin "baserom_us.gba", 0x9B902, 0x2
 
-	thumb_func_start sub_0809B904
-sub_0809B904:
+	thumb_func_start NpcBazaarBazooka_Init
+NpcBazaarBazooka_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -24055,18 +24081,23 @@ _0809B91C:
 	bx r0
 	.incbin "baserom_us.gba", 0x9B926, 0x2
 
-	thumb_func_start sub_0809B928
-sub_0809B928:
+	thumb_func_start NpcBazaarBazooka_Update
+NpcBazaarBazooka_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
 	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9B936, 0x3E
+	.incbin "baserom_us.gba", 0x9B936, 0x2
 
-	thumb_func_start sub_0809B974
-sub_0809B974:
+	thumb_func_start NpcBazaarBazooka_Destroy
+NpcBazaarBazooka_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B93A, 0x3A
+
+	thumb_func_start NpcBenny_Init
+NpcBenny_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -24087,15 +24118,20 @@ _0809B98C:
 	bx r0
 	.incbin "baserom_us.gba", 0x9B996, 0x2
 
-	thumb_func_start sub_0809B998
-sub_0809B998:
+	thumb_func_start NpcBenny_Update
+NpcBenny_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x9B9A6, 0x6
+	.incbin "baserom_us.gba", 0x9B9A6, 0x2
+
+	thumb_func_start NpcBenny_Destroy
+NpcBenny_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x9B9AA, 0x2
 
 	thumb_func_start NpcBjorn_Init
 NpcBjorn_Init:
@@ -24171,7 +24207,7 @@ NpcBlizzard_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9BA22, 0x2
@@ -24208,7 +24244,7 @@ NpcBlue205_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9BA5A, 0x2
@@ -24245,7 +24281,7 @@ NpcBlunder_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9BA92, 0x2
@@ -24319,7 +24355,7 @@ NpcBramble_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9BB02, 0x2
@@ -24389,7 +24425,7 @@ sub_0809BB60:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x30
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9BB6E, 0x2
@@ -24411,7 +24447,7 @@ _0809BB86:
 	ldr r0, [r2, #0x1c]
 	ldr r1, _0809BB94 @ =0x086F3440
 	movs r2, #0x40
-	bl Sprite_SetAnimKeepTime
+	bl AnimChannel_SetScriptKeepTime
 	pop {r0}
 	bx r0
 _0809BB94:
@@ -24612,7 +24648,7 @@ _0809BCEC:
 	ldr r1, _0809BD0C @ =0x086F345C
 	ldr r2, [r5]
 _0809BCF2:
-	bl Sprite_SetAnim
+	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809BD80
 	movs r0, #2
@@ -24897,7 +24933,7 @@ NpcBlue228_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x40
-	bl sub_0800CDFC
+	bl AnimChannel_AdvancePingPong
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9BEEA, 0x2
@@ -24907,8 +24943,8 @@ NpcBlue228_Destroy:
 	bx lr
 	.incbin "baserom_us.gba", 0x9BEEE, 0x2
 
-	thumb_func_start sub_0809BEF0
-sub_0809BEF0:
+	thumb_func_start HutBachelor_Init
+HutBachelor_Init:
 	push {r4, lr}
 	sub sp, #4
 	movs r0, #0x40
@@ -25001,8 +25037,8 @@ _0809BFA4:
 _0809BFB4:
 	.word gBackground
 
-	thumb_func_start sub_0809BFB8
-sub_0809BFB8:
+	thumb_func_start HutBachelor_Update
+HutBachelor_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -25075,9 +25111,9 @@ _0809C040:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #0xc
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 _0809C062:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	b _0809C1CC
 _0809C068:
 	.word gPlayerActor
@@ -25135,17 +25171,17 @@ _0809C0C8:
 	cmp r4, #0
 	beq _0809C0D2
 	adds r0, r5, #0
-	bl sub_0809C26C
+	bl HutBachelor_OpenMenu
 _0809C0D2:
 	adds r0, r5, #0
-	bl sub_0809C2A4
+	bl HutBachelor_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809C0E0
 	b _0809C258
 _0809C0E0:
 	adds r0, r5, #0
-	bl sub_0809C2C0
+	bl HutBachelor_CloseMenu
 	cmp r4, #1
 	beq _0809C0FE
 	cmp r4, #1
@@ -25250,7 +25286,7 @@ _0809C186:
 _0809C1A8:
 	.word gPlayerActor
 _0809C1AC:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	b _0809C1CC
 _0809C1B2:
 	cmp r4, #0
@@ -25259,7 +25295,7 @@ _0809C1B2:
 	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809C1BE:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809C258
 _0809C1C6:
@@ -25283,7 +25319,7 @@ _0809C1DC:
 	str r0, [r5, #0x10]
 _0809C1EA:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -25291,8 +25327,8 @@ _0809C1EA:
 	ldr r0, _0809C20C @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809C258
 	.incbin "baserom_us.gba", 0x9C20A, 0x2
 _0809C20C:
@@ -25320,7 +25356,7 @@ _0809C22E:
 	str r0, [r5, #0x10]
 _0809C23A:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -25328,8 +25364,8 @@ _0809C23A:
 	ldr r0, _0809C264 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809C258:
 	add sp, #8
 	pop {r4, r5, r6}
@@ -25341,23 +25377,23 @@ _0809C264:
 	.word gGameState
 	.incbin "baserom_us.gba", 0x9C268, 0x4
 
-	thumb_func_start sub_0809C26C
-sub_0809C26C:
+	thumb_func_start HutBachelor_OpenMenu
+HutBachelor_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809C298 @ =0x086F3464
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809C29C @ =0x086F3474
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809C2A0 @ =0x086F3488
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -25368,31 +25404,31 @@ _0809C29C:
 _0809C2A0:
 	.word 0x086F3488
 
-	thumb_func_start sub_0809C2A4
-sub_0809C2A4:
+	thumb_func_start HutBachelor_UpdateMenu
+HutBachelor_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809C2C0
-sub_0809C2C0:
+	thumb_func_start HutBachelor_CloseMenu
+HutBachelor_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809C2CC
-sub_0809C2CC:
+	thumb_func_start HutBaffle_Init
+HutBaffle_Init:
 	push {r4, lr}
 	movs r0, #0x38
 	movs r1, #8
@@ -25433,8 +25469,8 @@ _0809C312:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809C320
-sub_0809C320:
+	thumb_func_start HutBaffle_Update
+HutBaffle_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -25539,15 +25575,15 @@ _0809C3F4:
 	cmp r2, #0
 	beq _0809C3FE
 	adds r0, r5, #0
-	bl sub_0809C504
+	bl HutBaffle_OpenMenu
 _0809C3FE:
 	adds r0, r5, #0
-	bl sub_0809C53C
+	bl HutBaffle_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _0809C4E0
 	adds r0, r5, #0
-	bl sub_0809C558
+	bl HutBaffle_CloseMenu
 	cmp r4, #1
 	beq _0809C428
 	cmp r4, #1
@@ -25610,13 +25646,13 @@ _0809C46C:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #7
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 _0809C48E:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809C4E0
 	movs r0, #0x15
-	bl sub_0800D240
+	bl ClearGameFlag
 	movs r0, #0x16
 	bl SetGameFlag
 	movs r0, #8
@@ -25633,18 +25669,18 @@ _0809C4AC:
 	str r0, [r5, #0x10]
 _0809C4BA:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _0809C4E0
 	b _0809C4E4
 _0809C4CC:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809C4E0
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809C4E0
 	movs r6, #1
@@ -25655,8 +25691,8 @@ _0809C4E4:
 	ldr r0, _0809C4FC @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809C4F2:
 	add sp, #8
 	pop {r4, r5, r6}
@@ -25667,23 +25703,23 @@ _0809C4FC:
 	.word gGameState
 	.incbin "baserom_us.gba", 0x9C500, 0x4
 
-	thumb_func_start sub_0809C504
-sub_0809C504:
+	thumb_func_start HutBaffle_OpenMenu
+HutBaffle_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809C530 @ =0x086F34AC
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809C534 @ =0x086F34BC
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809C538 @ =0x086F34D0
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -25694,31 +25730,31 @@ _0809C534:
 _0809C538:
 	.word 0x086F34D0
 
-	thumb_func_start sub_0809C53C
-sub_0809C53C:
+	thumb_func_start HutBaffle_UpdateMenu
+HutBaffle_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809C558
-sub_0809C558:
+	thumb_func_start HutBaffle_CloseMenu
+HutBaffle_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809C564
-sub_0809C564:
+	thumb_func_start HutBananaQueen_Init
+HutBananaQueen_Init:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	movs r0, #0x14
@@ -25783,7 +25819,7 @@ _0809C5EC:
 	cmp r5, #9
 	ble _0809C5A4
 	movs r0, #0x38
-	bl sub_080A8064
+	bl Room_IsLevelCleared2
 	cmp r0, #0
 	beq _0809C608
 	movs r0, #5
@@ -25931,7 +25967,7 @@ _0809C70C:
 _0809C728:
 	movs r0, #0x94
 	lsls r0, r0, #1
-	bl sub_0800B934
+	bl AnimBank_SetShared
 	adds r0, r6, #0
 	add sp, #4
 	pop {r4, r5, r6}
@@ -25945,8 +25981,8 @@ _0809C740:
 _0809C744:
 	.word 0x0000012B
 
-	thumb_func_start sub_0809C748
-sub_0809C748:
+	thumb_func_start HutBananaQueen_Update
+HutBananaQueen_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -26011,7 +26047,7 @@ _0809C798:
 	subs r2, r2, r0
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080018D4
+	bl SPrintf
 	adds r0, r4, #0
 	movs r1, #0x5a
 	bl Text_CopyToBuffer
@@ -26058,7 +26094,7 @@ _0809C838:
 	str r0, [r7, #0x10]
 _0809C846:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r7, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -26066,8 +26102,8 @@ _0809C846:
 	ldr r0, _0809C868 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809C904
 	.incbin "baserom_us.gba", 0x9C866, 0x2
 _0809C868:
@@ -26099,7 +26135,7 @@ _0809C892:
 	cmp r0, #0
 	beq _0809C904
 	movs r0, #0x38
-	bl sub_080A8064
+	bl Room_IsLevelCleared2
 	cmp r0, #0
 	beq _0809C8C0
 	ldr r1, _0809C8BC @ =gGameState
@@ -26138,7 +26174,7 @@ _0809C8E4:
 	cmp r2, #0
 	beq _0809C904
 	movs r0, #6
-	bl sub_080A17B0
+	bl Hut_ExitToMap
 	b _0809C904
 _0809C8F0:
 	cmp r2, #0
@@ -26160,8 +26196,8 @@ _0809C910:
 	.word gActorList
 	.incbin "baserom_us.gba", 0x9C914, 0x4
 
-	thumb_func_start sub_0809C918
-sub_0809C918:
+	thumb_func_start HutBarnacle_Init
+HutBarnacle_Init:
 	push {r4, lr}
 	sub sp, #4
 	movs r0, #0x3c
@@ -26227,8 +26263,8 @@ _0809C992:
 _0809C9A4:
 	.word gBackground
 
-	thumb_func_start sub_0809C9A8
-sub_0809C9A8:
+	thumb_func_start HutBarnacle_Update
+HutBarnacle_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r2, #0
@@ -26318,15 +26354,15 @@ _0809CA58:
 	cmp r2, #0
 	beq _0809CA62
 	adds r0, r4, #0
-	bl sub_0809CB68
+	bl HutBarnacle_OpenMenu
 _0809CA62:
 	adds r0, r4, #0
-	bl sub_0809CBA0
+	bl HutBarnacle_UpdateMenu
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0809CB58
 	adds r0, r4, #0
-	bl sub_0809CBBC
+	bl HutBarnacle_CloseMenu
 	cmp r5, #1
 	beq _0809CA8C
 	cmp r5, #1
@@ -26357,7 +26393,7 @@ _0809CA9E:
 	str r0, [r4, #0x10]
 _0809CAA4:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r4, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -26365,8 +26401,8 @@ _0809CAA4:
 	ldr r0, _0809CAC8 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809CB58
 _0809CAC4:
 	.word 0x00000125
@@ -26388,7 +26424,7 @@ _0809CACC:
 	bl Hut_SayText
 	str r0, [r4, #0x10]
 _0809CAEE:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809CB58
 	ldr r0, [r4, #0x10]
@@ -26414,7 +26450,7 @@ _0809CB1E:
 	bl sub_080AA964
 	cmp r0, #0
 	bne _0809CB58
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809CB58
 	movs r0, #7
@@ -26423,18 +26459,18 @@ _0809CB1E:
 _0809CB34:
 	.word gPlayerActor
 _0809CB38:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809CB58
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809CB58
 	ldr r0, _0809CB60 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809CB58:
 	pop {r4, r5}
 	pop {r0}
@@ -26444,23 +26480,23 @@ _0809CB60:
 	.word gGameState
 	.incbin "baserom_us.gba", 0x9CB64, 0x4
 
-	thumb_func_start sub_0809CB68
-sub_0809CB68:
+	thumb_func_start HutBarnacle_OpenMenu
+HutBarnacle_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809CB94 @ =0x086F34E4
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809CB98 @ =0x086F34F4
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809CB9C @ =0x086F3508
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -26471,31 +26507,31 @@ _0809CB98:
 _0809CB9C:
 	.word 0x086F3508
 
-	thumb_func_start sub_0809CBA0
-sub_0809CBA0:
+	thumb_func_start HutBarnacle_UpdateMenu
+HutBarnacle_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809CBBC
-sub_0809CBBC:
+	thumb_func_start HutBarnacle_CloseMenu
+HutBarnacle_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809CBC8
-sub_0809CBC8:
+	thumb_func_start HutBarter_Init
+HutBarter_Init:
 	push {r4, lr}
 	sub sp, #8
 	movs r0, #0x40
@@ -26530,7 +26566,7 @@ _0809CC06:
 	movs r0, #9
 	str r0, [r4]
 	movs r0, #6
-	bl sub_080AA588
+	bl HudBearCoin_Init
 	bl sub_080AA550
 	b _0809CC24
 _0809CC20:
@@ -26582,8 +26618,8 @@ _0809CC6E:
 	bx r1
 	.incbin "baserom_us.gba", 0x9CC7E, 0x2
 
-	thumb_func_start sub_0809CC80
-sub_0809CC80:
+	thumb_func_start HutBarter_Update
+HutBarter_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -26700,17 +26736,17 @@ _0809CD7C:
 	cmp r2, #0
 	beq _0809CD86
 	adds r0, r5, #0
-	bl sub_0809CFC0
+	bl HutBarter_OpenMirrorMenu
 _0809CD86:
 	adds r0, r5, #0
-	bl sub_0809D068
+	bl HutBarter_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809CD94
 	b _0809CF9E
 _0809CD94:
 	adds r0, r5, #0
-	bl sub_0809D084
+	bl HutBarter_CloseMenu
 	cmp r4, #1
 	beq _0809CDB2
 	cmp r4, #1
@@ -26749,7 +26785,7 @@ _0809CDBE:
 	movs r0, #6
 	str r0, [r5, #8]
 _0809CDE2:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	bne _0809CDEC
 	b _0809CF9E
@@ -26774,13 +26810,13 @@ _0809CDF4:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #0xb
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 	ldr r0, [r5, #0x38]
 	bl Actor_Destroy
 	movs r0, #0x12
 	str r0, [r5, #8]
 _0809CE20:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	b _0809CF80
 	.incbin "baserom_us.gba", 0x9CE26, 0x2
 _0809CE28:
@@ -26805,17 +26841,17 @@ _0809CE46:
 	cmp r2, #0
 	beq _0809CE50
 	adds r0, r5, #0
-	bl sub_0809CFF8
+	bl HutBarter_OpenWrenchMenu
 _0809CE50:
 	adds r0, r5, #0
-	bl sub_0809D068
+	bl HutBarter_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809CE5E
 	b _0809CF9E
 _0809CE5E:
 	adds r0, r5, #0
-	bl sub_0809D084
+	bl HutBarter_CloseMenu
 	cmp r4, #1
 	beq _0809CE7C
 	cmp r4, #1
@@ -26857,15 +26893,15 @@ _0809CEA4:
 	cmp r2, #0
 	beq _0809CEAE
 	adds r0, r5, #0
-	bl sub_0809D030
+	bl HutBarter_OpenSwapMenu
 _0809CEAE:
 	adds r0, r5, #0
-	bl sub_0809D068
+	bl HutBarter_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _0809CF9E
 	adds r0, r5, #0
-	bl sub_0809D084
+	bl HutBarter_CloseMenu
 	cmp r4, #1
 	beq _0809CED8
 	cmp r4, #1
@@ -26917,7 +26953,7 @@ _0809CF10:
 	str r0, [r5, #0x10]
 _0809CF16:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -26943,7 +26979,7 @@ _0809CF32:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #7
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 	ldr r0, [r5, #0x3c]
 	bl Actor_Destroy
 	movs r0, #0x12
@@ -26974,11 +27010,11 @@ _0809CF80:
 	str r0, [r5]
 	b _0809CF9E
 _0809CF8A:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809CF9E
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809CF9E
 	movs r6, #1
@@ -26989,8 +27025,8 @@ _0809CFA2:
 	ldr r0, _0809CFB8 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809CFB0:
 	add sp, #8
 	pop {r4, r5, r6}
@@ -27000,23 +27036,23 @@ _0809CFB8:
 	.word gGameState
 	.incbin "baserom_us.gba", 0x9CFBC, 0x4
 
-	thumb_func_start sub_0809CFC0
-sub_0809CFC0:
+	thumb_func_start HutBarter_OpenMirrorMenu
+HutBarter_OpenMirrorMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809CFEC @ =0x086F3524
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809CFF0 @ =0x086F3534
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809CFF4 @ =0x086F3548
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -27027,23 +27063,23 @@ _0809CFF0:
 _0809CFF4:
 	.word 0x086F3548
 
-	thumb_func_start sub_0809CFF8
-sub_0809CFF8:
+	thumb_func_start HutBarter_OpenWrenchMenu
+HutBarter_OpenWrenchMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809D024 @ =0x086F355C
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809D028 @ =0x086F356C
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809D02C @ =0x086F3580
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -27054,23 +27090,23 @@ _0809D028:
 _0809D02C:
 	.word 0x086F3580
 
-	thumb_func_start sub_0809D030
-sub_0809D030:
+	thumb_func_start HutBarter_OpenSwapMenu
+HutBarter_OpenSwapMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809D05C @ =0x086F3594
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809D060 @ =0x086F35A4
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809D064 @ =0x086F35B8
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -27081,31 +27117,31 @@ _0809D060:
 _0809D064:
 	.word 0x086F35B8
 
-	thumb_func_start sub_0809D068
-sub_0809D068:
+	thumb_func_start HutBarter_UpdateMenu
+HutBarter_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809D084
-sub_0809D084:
+	thumb_func_start HutBarter_CloseMenu
+HutBarter_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809D090
-sub_0809D090:
+	thumb_func_start HutBazaar_Init
+HutBazaar_Init:
 	push {r4, r5, lr}
 	sub sp, #8
 	movs r0, #0x44
@@ -27118,7 +27154,7 @@ sub_0809D090:
 	subs r0, #1
 	str r0, [r4, #4]
 	movs r0, #6
-	bl sub_080AA588
+	bl HudBearCoin_Init
 	bl sub_080AA550
 	movs r0, #4
 	bl sub_080A9CE4
@@ -27183,8 +27219,8 @@ _0809D12E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809D138
-sub_0809D138:
+	thumb_func_start HutBazaar_Update
+HutBazaar_Update:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -27273,17 +27309,17 @@ _0809D20C:
 	cmp r2, #0
 	beq _0809D216
 	adds r0, r5, #0
-	bl sub_0809D5DC
+	bl HutBazaar_OpenTopicMenu
 _0809D216:
 	adds r0, r5, #0
-	bl sub_0809D664
+	bl HutBazaar_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809D224
 	b _0809D5CA
 _0809D224:
 	adds r0, r5, #0
-	bl sub_0809D680
+	bl HutBazaar_CloseMenu
 	adds r0, r4, #1
 	cmp r0, #7
 	bls _0809D232
@@ -27336,7 +27372,7 @@ _0809D278:
 	str r0, [r5, #0x10]
 _0809D292:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -27346,8 +27382,8 @@ _0809D2A4:
 	ldr r0, _0809D2B8 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809D5CA
 _0809D2B4:
 	.word 0x086F35D4
@@ -27372,7 +27408,7 @@ _0809D2D8:
 	cmp r2, #0
 	beq _0809D2E2
 	adds r0, r5, #0
-	bl sub_0809D74C
+	bl HutBazaar_OpenBuyShellMenu
 _0809D2E2:
 	adds r0, r5, #0
 	bl sub_0809D784
@@ -27437,12 +27473,12 @@ _0809D330:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #6
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 	ldr r0, [r5, #0x3c]
 _0809D35C:
 	bl Actor_Destroy
 _0809D360:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	bne _0809D36A
 	b _0809D5CA
@@ -27476,7 +27512,7 @@ _0809D396:
 	cmp r2, #0
 	beq _0809D3A0
 	adds r0, r5, #0
-	bl sub_0809D80C
+	bl HutBazaar_OpenBuyMirrorMenu
 _0809D3A0:
 	adds r0, r5, #0
 	bl sub_0809D844
@@ -27531,7 +27567,7 @@ _0809D3E0:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #7
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 	ldr r0, [r5, #0x38]
 	b _0809D35C
 	.incbin "baserom_us.gba", 0x9D40E, 0x2
@@ -27563,7 +27599,7 @@ _0809D43A:
 	cmp r2, #0
 	beq _0809D444
 	adds r0, r5, #0
-	bl sub_0809D7AC
+	bl HutBazaar_OpenBuyChocolateMenu
 _0809D444:
 	adds r0, r5, #0
 	bl sub_0809D7E4
@@ -27611,7 +27647,7 @@ _0809D482:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #0xd
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 	ldr r0, [r5, #0x40]
 	bl Actor_Destroy
 	movs r0, #0xd6
@@ -27644,7 +27680,7 @@ _0809D4D8:
 	cmp r2, #0
 	beq _0809D4E2
 	adds r0, r5, #0
-	bl sub_0809D68C
+	bl HutBazaar_OpenCastleMenu
 _0809D4E2:
 	adds r0, r5, #0
 	bl sub_0809D6C4
@@ -27702,7 +27738,7 @@ _0809D548:
 	cmp r2, #0
 	beq _0809D552
 	adds r0, r5, #0
-	bl sub_0809D6EC
+	bl HutBazaar_OpenCavesMenu
 _0809D552:
 	adds r0, r5, #0
 	bl sub_0809D724
@@ -27777,21 +27813,21 @@ _0809D5D4:
 	.word 0x086F35DC
 	.incbin "baserom_us.gba", 0x9D5D8, 0x4
 
-	thumb_func_start sub_0809D5DC
-sub_0809D5DC:
+	thumb_func_start HutBazaar_OpenTopicMenu
+HutBazaar_OpenTopicMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809D648 @ =0x086F35E4
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	movs r0, #0x33
 	bl GetGameFlag
 	cmp r0, #0
 	bne _0809D5FC
 	ldr r1, _0809D64C @ =0x086F35F4
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 _0809D5FC:
 	movs r0, #0x34
 	bl GetGameFlag
@@ -27799,7 +27835,7 @@ _0809D5FC:
 	bne _0809D60E
 	ldr r1, _0809D650 @ =0x086F3608
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 _0809D60E:
 	movs r0, #0x36
 	bl GetGameFlag
@@ -27807,20 +27843,20 @@ _0809D60E:
 	bne _0809D620
 	ldr r1, _0809D654 @ =0x086F361C
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 _0809D620:
 	ldr r1, _0809D658 @ =0x086F3630
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809D65C @ =0x086F3644
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809D660 @ =0x086F3658
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -27840,46 +27876,46 @@ _0809D65C:
 _0809D660:
 	.word 0x086F3658
 
-	thumb_func_start sub_0809D664
-sub_0809D664:
+	thumb_func_start HutBazaar_UpdateMenu
+HutBazaar_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809D680
-sub_0809D680:
+	thumb_func_start HutBazaar_CloseMenu
+HutBazaar_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809D68C
-sub_0809D68C:
+	thumb_func_start HutBazaar_OpenCastleMenu
+HutBazaar_OpenCastleMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809D6B8 @ =0x086F35E4
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809D6BC @ =0x086F366C
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809D6C0 @ =0x086F3680
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -27896,10 +27932,10 @@ sub_0809D6C4:
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
@@ -27909,27 +27945,27 @@ sub_0809D6C4:
 sub_0809D6E0:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809D6EC
-sub_0809D6EC:
+	thumb_func_start HutBazaar_OpenCavesMenu
+HutBazaar_OpenCavesMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809D718 @ =0x086F35E4
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809D71C @ =0x086F3694
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809D720 @ =0x086F36A8
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -27946,10 +27982,10 @@ sub_0809D724:
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
@@ -27959,27 +27995,27 @@ sub_0809D724:
 sub_0809D740:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809D74C
-sub_0809D74C:
+	thumb_func_start HutBazaar_OpenBuyShellMenu
+HutBazaar_OpenBuyShellMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809D778 @ =0x086F35E4
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809D77C @ =0x086F36E4
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809D780 @ =0x086F36F8
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -27996,10 +28032,10 @@ sub_0809D784:
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
@@ -28009,27 +28045,27 @@ sub_0809D784:
 sub_0809D7A0:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809D7AC
-sub_0809D7AC:
+	thumb_func_start HutBazaar_OpenBuyChocolateMenu
+HutBazaar_OpenBuyChocolateMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809D7D8 @ =0x086F35E4
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809D7DC @ =0x086F370C
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809D7E0 @ =0x086F3720
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -28046,10 +28082,10 @@ sub_0809D7E4:
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
@@ -28059,27 +28095,27 @@ sub_0809D7E4:
 sub_0809D800:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809D80C
-sub_0809D80C:
+	thumb_func_start HutBazaar_OpenBuyMirrorMenu
+HutBazaar_OpenBuyMirrorMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809D838 @ =0x086F35E4
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809D83C @ =0x086F36BC
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809D840 @ =0x086F36D0
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -28096,10 +28132,10 @@ sub_0809D844:
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
@@ -28109,12 +28145,12 @@ sub_0809D844:
 sub_0809D860:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809D86C
-sub_0809D86C:
+	thumb_func_start HutBazooka_Init
+HutBazooka_Init:
 	push {r4, lr}
 	movs r0, #0x38
 	movs r1, #8
@@ -28153,8 +28189,8 @@ _0809D8AA:
 	bx r1
 	.incbin "baserom_us.gba", 0x9D8BA, 0x2
 
-	thumb_func_start sub_0809D8BC
-sub_0809D8BC:
+	thumb_func_start HutBazooka_Update
+HutBazooka_Update:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r2, #0
@@ -28288,7 +28324,7 @@ _0809D9CA:
 	str r0, [r5, #0x10]
 _0809D9D0:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -28298,8 +28334,8 @@ _0809D9E2:
 	ldr r0, _0809D9F8 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809DAFE
 	.incbin "baserom_us.gba", 0x9D9F2, 0x2
 _0809D9F4:
@@ -28310,15 +28346,15 @@ _0809D9FC:
 	cmp r2, #0
 	beq _0809DA06
 	adds r0, r5, #0
-	bl sub_0809DB0C
+	bl HutBazooka_OpenMenu
 _0809DA06:
 	adds r0, r5, #0
-	bl sub_0809DB44
+	bl HutBazooka_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _0809DAFE
 	adds r0, r5, #0
-	bl sub_0809DB60
+	bl HutBazooka_CloseMenu
 	cmp r4, #1
 	beq _0809DA30
 	cmp r4, #1
@@ -28342,15 +28378,15 @@ _0809DA38:
 	cmp r2, #0
 	beq _0809DA42
 	adds r0, r5, #0
-	bl sub_0809DB0C
+	bl HutBazooka_OpenMenu
 _0809DA42:
 	adds r0, r5, #0
-	bl sub_0809DB44
+	bl HutBazooka_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _0809DAFE
 	adds r0, r5, #0
-	bl sub_0809DB60
+	bl HutBazooka_CloseMenu
 	cmp r4, #1
 	beq _0809DA6C
 	cmp r4, #1
@@ -28382,7 +28418,7 @@ _0809DA74:
 	movs r1, #0x1a
 	bl sub_080A9E40
 _0809DA8C:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809DAFE
 	movs r0, #0xa
@@ -28420,7 +28456,7 @@ _0809DAC6:
 	movs r1, #3
 	str r1, [r0]
 	movs r0, #7
-	bl sub_080A17B0
+	bl Hut_ExitToMap
 	b _0809DAFE
 _0809DAE0:
 	.word gGameState
@@ -28446,23 +28482,23 @@ _0809DB04:
 	.word 0x00000147
 	.incbin "baserom_us.gba", 0x9DB08, 0x4
 
-	thumb_func_start sub_0809DB0C
-sub_0809DB0C:
+	thumb_func_start HutBazooka_OpenMenu
+HutBazooka_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809DB38 @ =0x086F373C
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809DB3C @ =0x086F374C
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809DB40 @ =0x086F3760
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -28473,31 +28509,31 @@ _0809DB3C:
 _0809DB40:
 	.word 0x086F3760
 
-	thumb_func_start sub_0809DB44
-sub_0809DB44:
+	thumb_func_start HutBazooka_UpdateMenu
+HutBazooka_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809DB60
-sub_0809DB60:
+	thumb_func_start HutBazooka_CloseMenu
+HutBazooka_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809DB6C
-sub_0809DB6C:
+	thumb_func_start HutBenny_Init
+HutBenny_Init:
 	push {r4, lr}
 	movs r0, #0x38
 	movs r1, #8
@@ -28516,8 +28552,8 @@ sub_0809DB6C:
 	bx r1
 	.incbin "baserom_us.gba", 0x9DB92, 0x2
 
-	thumb_func_start sub_0809DB94
-sub_0809DB94:
+	thumb_func_start HutBenny_Update
+HutBenny_Update:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #0
@@ -28598,15 +28634,15 @@ _0809DC32:
 	cmp r2, #0
 	beq _0809DC3C
 	adds r0, r5, #0
-	bl sub_0809DCF0
+	bl HutBenny_OpenMenu
 _0809DC3C:
 	adds r0, r5, #0
-	bl sub_0809DD28
+	bl HutBenny_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _0809DCD0
 	adds r0, r5, #0
-	bl sub_0809DD44
+	bl HutBenny_CloseMenu
 	cmp r4, #1
 	beq _0809DC66
 	cmp r4, #1
@@ -28637,7 +28673,7 @@ _0809DC72:
 	str r0, [r5, #0x10]
 _0809DC80:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -28658,7 +28694,7 @@ _0809DCA0:
 	str r0, [r5, #0x10]
 _0809DCAC:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -28669,7 +28705,7 @@ _0809DCC0:
 	.word 0x0000015B
 _0809DCC4:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809DCD0
 	movs r6, #1
@@ -28680,8 +28716,8 @@ _0809DCD4:
 	ldr r0, _0809DCE8 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809DCE2:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -28690,23 +28726,23 @@ _0809DCE8:
 	.word gGameState
 	.incbin "baserom_us.gba", 0x9DCEC, 0x4
 
-	thumb_func_start sub_0809DCF0
-sub_0809DCF0:
+	thumb_func_start HutBenny_OpenMenu
+HutBenny_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809DD1C @ =0x086F377C
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809DD20 @ =0x086F378C
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809DD24 @ =0x086F37A0
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -28717,31 +28753,31 @@ _0809DD20:
 _0809DD24:
 	.word 0x086F37A0
 
-	thumb_func_start sub_0809DD28
-sub_0809DD28:
+	thumb_func_start HutBenny_UpdateMenu
+HutBenny_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809DD44
-sub_0809DD44:
+	thumb_func_start HutBenny_CloseMenu
+HutBenny_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809DD50
-sub_0809DD50:
+	thumb_func_start HutBjorn_Init
+HutBjorn_Init:
 	push {r4, lr}
 	movs r0, #0x44
 	movs r1, #8
@@ -28760,7 +28796,7 @@ sub_0809DD50:
 	bne _0809DD84
 	movs r0, #0xa
 	str r0, [r4]
-	bl sub_0808F840
+	bl WorldMapEvent_Clear
 	b _0809DDA0
 _0809DD80:
 	.word gGameState
@@ -28800,8 +28836,8 @@ _0809DDBC:
 	bx r1
 	.incbin "baserom_us.gba", 0x9DDCA, 0x2
 
-	thumb_func_start sub_0809DDCC
-sub_0809DDCC:
+	thumb_func_start HutBjorn_Update
+HutBjorn_Update:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r2, #0
@@ -28923,17 +28959,17 @@ _0809DED0:
 	cmp r2, #0
 	beq _0809DEDA
 	adds r0, r5, #0
-	bl sub_0809E178
+	bl HutBjorn_OpenWrenchMenu
 _0809DEDA:
 	adds r0, r5, #0
-	bl sub_0809E1B0
+	bl HutBjorn_UpdateWrenchMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809DEE8
 	b _0809E128
 _0809DEE8:
 	adds r0, r5, #0
-	bl sub_0809E1CC
+	bl HutBjorn_CloseWrenchMenu
 	cmp r4, #1
 	beq _0809DF06
 	cmp r4, #1
@@ -29061,7 +29097,7 @@ _0809DFCC:
 	movs r1, #6
 	str r1, [r0]
 	movs r0, #2
-	bl sub_080A17B0
+	bl Hut_ExitToMap
 	b _0809E128
 _0809DFE4:
 	.word gGameState
@@ -29094,17 +29130,17 @@ _0809E018:
 	cmp r2, #0
 	beq _0809E022
 	adds r0, r5, #0
-	bl sub_0809E1D8
+	bl HutBjorn_OpenRideMenu
 _0809E022:
 	adds r0, r5, #0
-	bl sub_0809E210
+	bl HutBjorn_UpdateRideMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809E030
 	b _0809E128
 _0809E030:
 	adds r0, r5, #0
-	bl sub_0809E22C
+	bl HutBjorn_CloseRideMenu
 	cmp r4, #1
 	beq _0809E088
 	cmp r4, #1
@@ -29116,15 +29152,15 @@ _0809E044:
 	cmp r2, #0
 	beq _0809E04E
 	adds r0, r5, #0
-	bl sub_0809E1D8
+	bl HutBjorn_OpenRideMenu
 _0809E04E:
 	adds r0, r5, #0
-	bl sub_0809E210
+	bl HutBjorn_UpdateRideMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _0809E128
 	adds r0, r5, #0
-	bl sub_0809E22C
+	bl HutBjorn_CloseRideMenu
 	cmp r4, #1
 	beq _0809E078
 	cmp r4, #1
@@ -29172,7 +29208,7 @@ _0809E0A0:
 	str r0, [r5, #0x10]
 _0809E0AE:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -29203,7 +29239,7 @@ _0809E0E4:
 	str r0, [r5, #0x10]
 _0809E0EA:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -29212,22 +29248,22 @@ _0809E0EA:
 _0809E0FC:
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809E128
 	.incbin "baserom_us.gba", 0x9E10A, 0x2
 _0809E10C:
 	.word gGameState
 _0809E110:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809E128
 	ldr r0, _0809E130 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809E128:
 	pop {r4, r5}
 	pop {r0}
@@ -29279,23 +29315,23 @@ _0809E172:
 	bx r1
 	.incbin "baserom_us.gba", 0x9E176, 0x2
 
-	thumb_func_start sub_0809E178
-sub_0809E178:
+	thumb_func_start HutBjorn_OpenWrenchMenu
+HutBjorn_OpenWrenchMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809E1A4 @ =0x086F37B8
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809E1A8 @ =0x086F37C8
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809E1AC @ =0x086F37DC
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -29306,46 +29342,46 @@ _0809E1A8:
 _0809E1AC:
 	.word 0x086F37DC
 
-	thumb_func_start sub_0809E1B0
-sub_0809E1B0:
+	thumb_func_start HutBjorn_UpdateWrenchMenu
+HutBjorn_UpdateWrenchMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809E1CC
-sub_0809E1CC:
+	thumb_func_start HutBjorn_CloseWrenchMenu
+HutBjorn_CloseWrenchMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809E1D8
-sub_0809E1D8:
+	thumb_func_start HutBjorn_OpenRideMenu
+HutBjorn_OpenRideMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809E204 @ =0x086F37B8
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809E208 @ =0x086F37F0
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809E20C @ =0x086F3804
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -29356,31 +29392,31 @@ _0809E208:
 _0809E20C:
 	.word 0x086F3804
 
-	thumb_func_start sub_0809E210
-sub_0809E210:
+	thumb_func_start HutBjorn_UpdateRideMenu
+HutBjorn_UpdateRideMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809E22C
-sub_0809E22C:
+	thumb_func_start HutBjorn_CloseRideMenu
+HutBjorn_CloseRideMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809E238
-sub_0809E238:
+	thumb_func_start HutBlizzard_Init
+HutBlizzard_Init:
 	push {r4, lr}
 	movs r0, #0x38
 	movs r1, #8
@@ -29411,8 +29447,8 @@ _0809E268:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809E278
-sub_0809E278:
+	thumb_func_start HutBlizzard_Update
+HutBlizzard_Update:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -29473,17 +29509,17 @@ _0809E2F0:
 	cmp r2, #0
 	beq _0809E2FA
 	adds r0, r5, #0
-	bl sub_0809E434
+	bl HutBlizzard_OpenMenu
 _0809E2FA:
 	adds r0, r5, #0
-	bl sub_0809E46C
+	bl HutBlizzard_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809E308
 	b _0809E424
 _0809E308:
 	adds r0, r5, #0
-	bl sub_0809E488
+	bl HutBlizzard_CloseMenu
 	cmp r4, #1
 	beq _0809E326
 	cmp r4, #1
@@ -29530,18 +29566,18 @@ _0809E342:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #9
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 	b _0809E3EE
 _0809E36C:
 	.word 0x0000014D
 _0809E370:
 	.word gPlayerActor
 _0809E374:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809E424
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	b _0809E3BA
 _0809E384:
 	cmp r2, #0
@@ -29569,7 +29605,7 @@ _0809E3A8:
 	str r0, [r5, #0x10]
 _0809E3AE:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 _0809E3BA:
@@ -29578,8 +29614,8 @@ _0809E3BA:
 	ldr r0, _0809E3D0 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809E424
 	.incbin "baserom_us.gba", 0x9E3CE, 0x2
 _0809E3D0:
@@ -29613,7 +29649,7 @@ _0809E3F8:
 	str r0, [r5, #0x10]
 _0809E406:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -29621,8 +29657,8 @@ _0809E406:
 	ldr r0, _0809E42C @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809E424:
 	add sp, #8
 	pop {r4, r5}
@@ -29632,23 +29668,23 @@ _0809E42C:
 	.word gGameState
 	.incbin "baserom_us.gba", 0x9E430, 0x4
 
-	thumb_func_start sub_0809E434
-sub_0809E434:
+	thumb_func_start HutBlizzard_OpenMenu
+HutBlizzard_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809E460 @ =0x086F3818
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809E464 @ =0x086F3828
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809E468 @ =0x086F383C
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -29659,31 +29695,31 @@ _0809E464:
 _0809E468:
 	.word 0x086F383C
 
-	thumb_func_start sub_0809E46C
-sub_0809E46C:
+	thumb_func_start HutBlizzard_UpdateMenu
+HutBlizzard_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809E488
-sub_0809E488:
+	thumb_func_start HutBlizzard_CloseMenu
+HutBlizzard_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809E494
-sub_0809E494:
+	thumb_func_start HutBlue_Init
+HutBlue_Init:
 	push {r4, lr}
 	movs r0, #0x14
 	movs r1, #8
@@ -29722,8 +29758,8 @@ _0809E4D2:
 	bx r1
 	.incbin "baserom_us.gba", 0x9E4E2, 0x2
 
-	thumb_func_start sub_0809E4E4
-sub_0809E4E4:
+	thumb_func_start HutBlue_Update
+HutBlue_Update:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -29804,7 +29840,7 @@ _0809E574:
 	str r0, [r5, #0x10]
 _0809E58E:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -29814,8 +29850,8 @@ _0809E5A0:
 	ldr r0, _0809E5B4 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809E6B8
 _0809E5B0:
 	.word 0x086F3854
@@ -29887,9 +29923,9 @@ _0809E622:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #8
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 _0809E644:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	b _0809E670
 	.incbin "baserom_us.gba", 0x9E64A, 0x2
 _0809E64C:
@@ -29932,7 +29968,7 @@ _0809E680:
 	str r0, [r5, #0x10]
 _0809E69A:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -29940,8 +29976,8 @@ _0809E69A:
 	ldr r0, _0809E6C4 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809E6B8:
 	add sp, #8
 	pop {r4, r5}
@@ -29953,8 +29989,8 @@ _0809E6C4:
 	.word gGameState
 	.incbin "baserom_us.gba", 0x9E6C8, 0x4
 
-	thumb_func_start sub_0809E6CC
-sub_0809E6CC:
+	thumb_func_start HutBlunder_Init
+HutBlunder_Init:
 	push {r4, lr}
 	movs r0, #0x1c
 	movs r1, #8
@@ -29975,8 +30011,8 @@ sub_0809E6CC:
 	bx r1
 	.incbin "baserom_us.gba", 0x9E6F6, 0x2
 
-	thumb_func_start sub_0809E6F8
-sub_0809E6F8:
+	thumb_func_start HutBlunder_Update
+HutBlunder_Update:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r2, #0
@@ -30108,7 +30144,7 @@ _0809E7FA:
 	str r0, [r5, #0x10]
 _0809E800:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -30116,8 +30152,8 @@ _0809E800:
 	ldr r0, _0809E820 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809E86E
 _0809E820:
 	.word gGameState
@@ -30146,7 +30182,7 @@ _0809E844:
 	str r0, [r5, #0x10]
 _0809E850:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -30154,8 +30190,8 @@ _0809E850:
 	ldr r0, _0809E874 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809E86E:
 	pop {r4, r5}
 	pop {r0}
@@ -30164,8 +30200,8 @@ _0809E874:
 	.word gGameState
 	.incbin "baserom_us.gba", 0x9E878, 0x4
 
-	thumb_func_start sub_0809E87C
-sub_0809E87C:
+	thumb_func_start HutBoomer_Init
+HutBoomer_Init:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0x44
 	movs r1, #8
@@ -30238,17 +30274,17 @@ _0809E8FC:
 _0809E908:
 	movs r6, #1
 _0809E90A:
-	bl sub_0808F840
+	bl WorldMapEvent_Clear
 	cmp r7, #0
 	beq _0809E91C
 	movs r0, #5
-	bl sub_080AA9AC
+	bl HudCog_Init
 	bl sub_080AA98C
 _0809E91C:
 	cmp r6, #0
 	beq _0809E930
 	movs r0, #4
-	bl sub_080AA0E0
+	bl HudBonusCoin_Init
 	bl sub_080AA0C0
 	movs r0, #1
 	bl sub_080AA160
@@ -30262,8 +30298,8 @@ _0809E930:
 	bx r1
 	.incbin "baserom_us.gba", 0x9E93E, 0x2
 
-	thumb_func_start sub_0809E940
-sub_0809E940:
+	thumb_func_start HutBoomer_Update
+HutBoomer_Update:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r2, #0
@@ -30343,17 +30379,17 @@ _0809E9F0:
 	cmp r2, #0
 	beq _0809E9FA
 	adds r0, r6, #0
-	bl sub_0809ED14
+	bl HutBoomer_OpenMenu
 _0809E9FA:
 	adds r0, r6, #0
-	bl sub_0809ED4C
+	bl HutBoomer_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809EA08
 	b _0809ECA2
 _0809EA08:
 	adds r0, r6, #0
-	bl sub_0809ED68
+	bl HutBoomer_CloseMenu
 	cmp r4, #1
 	beq _0809EA26
 	cmp r4, #1
@@ -30407,7 +30443,7 @@ _0809EA6C:
 	movs r1, #8
 	str r1, [r0]
 	movs r0, #3
-	bl sub_080A17B0
+	bl Hut_ExitToMap
 	b _0809ECA2
 _0809EA7C:
 	.word gGameState
@@ -30433,7 +30469,7 @@ _0809EA92:
 	str r0, [r6, #0x10]
 _0809EAA6:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r6, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -30443,8 +30479,8 @@ _0809EAB8:
 	ldr r0, _0809EACC @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809ECA2
 _0809EAC8:
 	.word 0x086F3878
@@ -30649,7 +30685,7 @@ _0809EC3C:
 	movs r1, #8
 	str r1, [r0]
 	movs r0, #4
-	bl sub_080A17B0
+	bl Hut_ExitToMap
 	b _0809ECA2
 _0809EC5C:
 	.word 0x00000187
@@ -30673,18 +30709,18 @@ _0809EC7C:
 	str r0, [r6]
 	b _0809ECA2
 _0809EC82:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809ECA2
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809ECA2
 	ldr r0, _0809ECA8 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809ECA2:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -30692,10 +30728,10 @@ _0809ECA2:
 _0809ECA8:
 	.word gGameState
 
-	thumb_func_start sub_0809ECAC
-sub_0809ECAC:
+	thumb_func_start HutBoomer_Draw
+HutBoomer_Draw:
 	push {lr}
-	bl sub_080A735C
+	bl ScreenShake_Update
 	pop {r0}
 	bx r0
 	.incbin "baserom_us.gba", 0x9ECB6, 0x2
@@ -30758,23 +30794,23 @@ _0809ED10:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809ED14
-sub_0809ED14:
+	thumb_func_start HutBoomer_OpenMenu
+HutBoomer_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809ED40 @ =0x086F3880
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809ED44 @ =0x086F3890
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809ED48 @ =0x086F38A4
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -30785,26 +30821,26 @@ _0809ED44:
 _0809ED48:
 	.word 0x086F38A4
 
-	thumb_func_start sub_0809ED4C
-sub_0809ED4C:
+	thumb_func_start HutBoomer_UpdateMenu
+HutBoomer_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809ED68
-sub_0809ED68:
+	thumb_func_start HutBoomer_CloseMenu
+HutBoomer_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
@@ -30819,7 +30855,7 @@ sub_0809ED74:
 	b _0809ED90
 _0809ED82:
 	movs r0, #0x20
-	bl sub_080A744C
+	bl ScreenShake_Start
 	movs r0, #0xf
 	movs r1, #0x1e
 	bl RandomRange
@@ -30829,8 +30865,8 @@ _0809ED90:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0809ED98
-sub_0809ED98:
+	thumb_func_start HutBramble_Init
+HutBramble_Init:
 	push {r4, lr}
 	sub sp, #8
 	movs r0, #0x40
@@ -30851,7 +30887,7 @@ sub_0809ED98:
 	b _0809EDE2
 _0809EDC8:
 	movs r0, #3
-	bl sub_0808F76C
+	bl WorldMap_IsAreaBossDone
 	cmp r0, #0
 	beq _0809EDE0
 	movs r0, #0x41
@@ -30917,8 +30953,8 @@ _0809EE40:
 _0809EE50:
 	.word gBackground
 
-	thumb_func_start sub_0809EE54
-sub_0809EE54:
+	thumb_func_start HutBramble_Update
+HutBramble_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -30975,17 +31011,17 @@ _0809EEC4:
 	cmp r2, #0
 	beq _0809EECE
 	adds r0, r5, #0
-	bl sub_0809F040
+	bl HutBramble_OpenMenu
 _0809EECE:
 	adds r0, r5, #0
-	bl sub_0809F078
+	bl HutBramble_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809EEDC
 	b _0809F018
 _0809EEDC:
 	adds r0, r5, #0
-	bl sub_0809F094
+	bl HutBramble_CloseMenu
 	cmp r4, #1
 	beq _0809EEFA
 	cmp r4, #1
@@ -31021,7 +31057,7 @@ _0809EF1A:
 	bl sub_080AA964
 	cmp r0, #0
 	bne _0809F018
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809F018
 	adds r0, r5, #0
@@ -31051,7 +31087,7 @@ _0809EF40:
 	bl Hut_SayText
 	str r0, [r5, #0x10]
 _0809EF64:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809F018
 	b _0809EFF4
@@ -31071,11 +31107,11 @@ _0809EF6E:
 	ldr r0, [r4, #4]
 	str r0, [sp, #4]
 	movs r0, #0xe
-	bl sub_080AB3B8
+	bl FlyingIcon_Start
 	ldr r0, [r5, #0x3c]
 	bl Actor_Destroy
 _0809EF96:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809F018
 _0809EF9E:
@@ -31094,7 +31130,7 @@ _0809EFA8:
 	str r0, [r5, #0x10]
 _0809EFB8:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -31132,11 +31168,11 @@ _0809EFF4:
 	str r0, [r5]
 	b _0809F018
 _0809F004:
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809F018
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809F018
 	movs r6, #1
@@ -31149,8 +31185,8 @@ _0809F01C:
 	ldr r0, _0809F038 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809F030:
 	add sp, #8
 	pop {r4, r5, r6}
@@ -31160,23 +31196,23 @@ _0809F038:
 	.word gGameState
 	.incbin "baserom_us.gba", 0x9F03C, 0x4
 
-	thumb_func_start sub_0809F040
-sub_0809F040:
+	thumb_func_start HutBramble_OpenMenu
+HutBramble_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809F06C @ =0x086F38B8
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809F070 @ =0x086F38C8
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809F074 @ =0x086F38DC
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -31187,26 +31223,26 @@ _0809F070:
 _0809F074:
 	.word 0x086F38DC
 
-	thumb_func_start sub_0809F078
-sub_0809F078:
+	thumb_func_start HutBramble_UpdateMenu
+HutBramble_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809F094
-sub_0809F094:
+	thumb_func_start HutBramble_CloseMenu
+HutBramble_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
@@ -31230,8 +31266,8 @@ _0809F0BA:
 	bx r1
 	.incbin "baserom_us.gba", 0x9F0C2, 0x2
 
-	thumb_func_start sub_0809F0C4
-sub_0809F0C4:
+	thumb_func_start HutBrash_Init
+HutBrash_Init:
 	push {r4, lr}
 	sub sp, #8
 	movs r0, #0x4c
@@ -31247,7 +31283,7 @@ sub_0809F0C4:
 	bne _0809F0F0
 	movs r0, #7
 	str r0, [r4]
-	bl sub_0808F840
+	bl WorldMapEvent_Clear
 	b _0809F128
 	.incbin "baserom_us.gba", 0x9F0EA, 0x2
 _0809F0EC:
@@ -31294,7 +31330,7 @@ _0809F128:
 	movs r1, #3
 	movs r2, #0
 	movs r3, #0xb7
-	bl sub_08008CE4
+	bl TimerDisplay_Init
 	movs r0, #0x14
 	movs r1, #0
 	bl TextSprite_CreateFromId
@@ -31311,8 +31347,8 @@ _0809F128:
 _0809F160:
 	.word 0x03001014
 
-	thumb_func_start sub_0809F164
-sub_0809F164:
+	thumb_func_start HutBrash_Update
+HutBrash_Update:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r2, #0
@@ -31391,7 +31427,7 @@ _0809F1F8:
 	movs r1, #1
 	str r1, [r0]
 	movs r0, #1
-	bl sub_080A17B0
+	bl Hut_ExitToMap
 	b _0809F2B4
 	.incbin "baserom_us.gba", 0x9F212, 0x2
 _0809F214:
@@ -31444,7 +31480,7 @@ _0809F26E:
 	str r0, [r5, #0x10]
 _0809F274:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -31452,8 +31488,8 @@ _0809F274:
 	ldr r0, _0809F298 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809F2B4
 _0809F294:
 	.word 0x00000133
@@ -31461,14 +31497,14 @@ _0809F298:
 	.word gGameState
 _0809F29C:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809F2B4
 	ldr r0, _0809F2BC @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809F2B4:
 	pop {r4, r5}
 	pop {r0}
@@ -31477,8 +31513,8 @@ _0809F2B4:
 _0809F2BC:
 	.word gGameState
 
-	thumb_func_start sub_0809F2C0
-sub_0809F2C0:
+	thumb_func_start HutBrash_Draw
+HutBrash_Draw:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -31506,7 +31542,7 @@ _0809F2DC:
 	str r2, [sp]
 	movs r2, #0xaa
 	movs r3, #0x9a
-	bl sub_08008D7C
+	bl TimerDisplay_Draw
 	b _0809F31A
 _0809F2FC:
 	.word gGameState
@@ -31522,7 +31558,7 @@ _0809F308:
 	adds r1, r2, #0
 	movs r2, #0xaa
 	movs r3, #0x9a
-	bl sub_08008D7C
+	bl TimerDisplay_Draw
 _0809F31A:
 	add sp, #4
 	pop {r4}
@@ -31530,8 +31566,8 @@ _0809F31A:
 	bx r0
 	.incbin "baserom_us.gba", 0x9F322, 0x2
 
-	thumb_func_start sub_0809F324
-sub_0809F324:
+	thumb_func_start HutCranky_Init
+HutCranky_Init:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	movs r0, #0x98
@@ -31551,7 +31587,7 @@ sub_0809F324:
 	adds r0, r4, #0
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_080A8E54
+	bl Dojo_GetRoomForMapLocation
 	adds r7, r0, #0
 	movs r3, #0x98
 	lsls r3, r3, #1
@@ -31587,15 +31623,15 @@ _0809F37A:
 	adds r5, r0, r3
 	ldr r1, [r5]
 	adds r0, r7, #0
-	bl sub_080A8F70
+	bl Dojo_IsNewFileBest
 	cmp r0, #0
 	beq _0809F3B2
 	movs r0, #1
 	strb r0, [r4]
 	ldr r1, [r5]
 	adds r0, r7, #0
-	bl sub_080A8F98
-	bl sub_080A5F28
+	bl Dojo_SetFileBest
+	bl SaveGlobalData
 	b _0809F3B2
 	.incbin "baserom_us.gba", 0x9F3AA, 0x2
 _0809F3AC:
@@ -31617,7 +31653,7 @@ _0809F3C8:
 	.word gGameState
 _0809F3CC:
 	movs r0, #6
-	bl sub_080AA588
+	bl HudBearCoin_Init
 	bl sub_080AA550
 _0809F3D6:
 	ldr r0, _0809F4D8 @ =gGameState
@@ -31670,7 +31706,7 @@ _0809F43C:
 	adds r4, #0x4c
 	adds r0, r4, #0
 	movs r1, #0x7a
-	bl sub_0800C9BC
+	bl AnimChannel_Init
 	movs r1, #0
 	movs r0, #3
 	strb r0, [r4]
@@ -31692,12 +31728,12 @@ _0809F43C:
 	ldr r0, _0809F4D8 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_080A8E54
-	bl sub_080A8FD4
+	bl Dojo_GetRoomForMapLocation
+	bl Dojo_GetFileBest
 	adds r2, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080018D4
+	bl SPrintf
 	adds r0, r5, #0
 	movs r1, #3
 	bl TextSprite_Create
@@ -31743,8 +31779,8 @@ _0809F4E0:
 _0809F4E4:
 	.word 0x03001014
 
-	thumb_func_start sub_0809F4E8
-sub_0809F4E8:
+	thumb_func_start HutCranky_Update
+HutCranky_Update:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -31805,7 +31841,7 @@ _0809F568:
 	bne _0809F574
 	b _0809F7D4
 _0809F574:
-	bl sub_080A8E38
+	bl Dojo_GetCurrentCourse
 	adds r0, #0x5c
 	bl GetGameFlag
 	cmp r0, #0
@@ -31843,17 +31879,17 @@ _0809F5B4:
 	cmp r4, #0
 	beq _0809F5BE
 	adds r0, r5, #0
-	bl sub_0809F858
+	bl HutCranky_OpenMenu
 _0809F5BE:
 	adds r0, r5, #0
-	bl sub_0809F890
+	bl HutCranky_UpdateMenu
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0809F5CC
 	b _0809F7D4
 _0809F5CC:
 	adds r0, r5, #0
-	bl sub_0809F8AC
+	bl HutCranky_CloseMenu
 	cmp r4, #1
 	beq _0809F5EA
 	cmp r4, #1
@@ -31868,7 +31904,7 @@ _0809F5E4:
 	beq _0809F62E
 	b _0809F7D4
 _0809F5EA:
-	bl sub_080A8E38
+	bl Dojo_GetCurrentCourse
 	adds r4, r0, #0
 	adds r7, r4, #0
 	adds r7, #0x5c
@@ -31937,8 +31973,8 @@ _0809F660:
 	str r1, [r2]
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_080A8E54
-	bl sub_080A1780
+	bl Dojo_GetRoomForMapLocation
+	bl Hut_ExitToRoom
 	b _0809F7D4
 	.incbin "baserom_us.gba", 0x9F67A, 0x2
 _0809F67C:
@@ -31951,7 +31987,7 @@ _0809F680:
 	str r0, [r5, #0x10]
 _0809F68C:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -31967,7 +32003,7 @@ _0809F6A0:
 	str r0, [r5, #0x10]
 _0809F6AC:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, [r5, #0x10]
 	bl DialogBox_Update
 	cmp r0, #0
@@ -32023,7 +32059,7 @@ _0809F71A:
 	bl sub_080AA964
 	cmp r0, #0
 	bne _0809F7D4
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	b _0809F752
 _0809F728:
 	.word gPlayerActor
@@ -32077,14 +32113,14 @@ _0809F776:
 	ldr r3, [r4]
 	ldr r4, [r4, #4]
 	str r4, [sp]
-	bl sub_080AB700
+	bl FlyingIconSeq_Step
 	cmp r0, #0
 	beq _0809F7D4
-	bl sub_080AB510
+	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0809F7D4
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809F7D4
 	ldr r0, [r5, #0x38]
@@ -32093,8 +32129,8 @@ _0809F7A8:
 	ldr r0, _0809F7B8 @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 	b _0809F7D4
 _0809F7B8:
 	.word gGameState
@@ -32102,12 +32138,12 @@ _0809F7BC:
 	.word gPlayerActor
 _0809F7C0:
 	movs r0, #0
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	ldr r0, _0809F7DC @ =gGameState
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl sub_0808FBB8
-	bl sub_080A1780
+	bl WorldMap_GetRoom
+	bl Hut_ExitToRoom
 _0809F7D4:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -32116,14 +32152,14 @@ _0809F7D4:
 _0809F7DC:
 	.word gGameState
 
-	thumb_func_start sub_0809F7E0
-sub_0809F7E0:
+	thumb_func_start HutCranky_Draw
+HutCranky_Draw:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r0, #0x4c
 	ldr r1, _0809F850 @ =0x086F2E5C
 	movs r2, #0x30
-	bl sub_0800D0E0
+	bl AnimChannel_PlayScriptLooped
 	movs r5, #0xa
 	movs r7, #0x88
 	movs r6, #0
@@ -32159,7 +32195,7 @@ _0809F80C:
 	adds r2, #0x14
 	adds r1, r5, #0
 	adds r3, r6, #0
-	bl sub_0800CB04
+	bl AnimChannel_Draw
 	adds r5, #0x10
 	adds r0, r4, #0
 	adds r0, #0x8c
@@ -32176,23 +32212,23 @@ _0809F850:
 _0809F854:
 	.word gVBlankCount
 
-	thumb_func_start sub_0809F858
-sub_0809F858:
+	thumb_func_start HutCranky_OpenMenu
+HutCranky_OpenMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	ldr r1, _0809F884 @ =0x086F3934
 	adds r0, r4, #0
-	bl sub_080A1EE4
+	bl ChoiceMenu_Init
 	ldr r1, _0809F888 @ =0x086F3944
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	ldr r1, _0809F88C @ =0x086F3958
 	adds r0, r4, #0
-	bl sub_080A21D4
+	bl ChoiceMenu_AddItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080A2210
+	bl ChoiceMenu_SetCursor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -32203,26 +32239,26 @@ _0809F888:
 _0809F88C:
 	.word 0x086F3958
 
-	thumb_func_start sub_0809F890
-sub_0809F890:
+	thumb_func_start HutCranky_UpdateMenu
+HutCranky_UpdateMenu:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
 	adds r0, r4, #0
-	bl sub_080A1F60
+	bl ChoiceMenu_Update
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080A2074
+	bl ChoiceMenu_Layout
 	adds r0, r5, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0809F8AC
-sub_0809F8AC:
+	thumb_func_start HutCranky_CloseMenu
+HutCranky_CloseMenu:
 	push {lr}
 	adds r0, #0x14
-	bl sub_080A219C
+	bl ChoiceMenu_CloseWindow
 	pop {r0}
 	bx r0
 
@@ -32259,7 +32295,7 @@ _0809F8DC:
 	adds r0, #0x38
 	adds r1, r4, #0
 	movs r2, #0x2d
-	bl sub_080AB6F4
+	bl FlyingIconSeq_Init
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -32267,8 +32303,8 @@ _0809F8DC:
 _0809F900:
 	.word 0x086F3904
 
-	thumb_func_start sub_0809F904
-sub_0809F904:
+	thumb_func_start HutFunky_Init
+HutFunky_Init:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0x8c
@@ -32515,8 +32551,8 @@ _0809FB18:
 _0809FB1C:
 	.word gGameState
 
-	thumb_func_start sub_0809FB20
-sub_0809FB20:
+	thumb_func_start HutFunky_Update
+HutFunky_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -32593,7 +32629,7 @@ _0809FBCE:
 	movs r2, #6
 	ldrsh r1, [r1, r2]
 	lsls r1, r1, #8
-	bl sub_08064E78
+	bl Player_RestorePartner
 _0809FBF2:
 	ldr r0, [r6, #0x38]
 	bl DialogBox_Update
@@ -32610,7 +32646,7 @@ _0809FBFE:
 	movs r2, #6
 	ldrsh r1, [r1, r2]
 	lsls r1, r1, #8
-	bl sub_08064E78
+	bl Player_RestorePartner
 	ldr r0, [r6, #8]
 	b _080A0324
 _0809FC1A:
@@ -32954,7 +32990,7 @@ _0809FECE:
 	b _080A0324
 _0809FED2:
 	ldr r0, [r6, #0x78]
-	bl sub_080A1714
+	bl Hut_WalkKongToMarker
 	cmp r0, #0
 	beq _0809FF38
 	movs r0, #0xa
@@ -33009,7 +33045,7 @@ _0809FF36:
 _0809FF38:
 	ldr r0, _0809FF50 @ =gPlayerActor
 	ldr r0, [r0]
-	bl sub_080004AC
+	bl Camera_SetTargetObject
 	movs r0, #2
 	bl Camera_SetMode
 	movs r0, #1
@@ -33043,7 +33079,7 @@ _0809FF7A:
 	ldr r1, [r1, #4]
 	ldr r2, _0809FF88 @ =0xFFFFF000
 	adds r1, r1, r2
-	bl sub_080644C8
+	bl Player_StartLaunchJump
 	b _0809FF98
 _0809FF88:
 	.word 0xFFFFF000
@@ -33052,11 +33088,11 @@ _0809FF8C:
 	ldr r1, [r1, #4]
 	ldr r2, _0809FFF8 @ =0xFFFFE000
 	adds r1, r1, r2
-	bl sub_080644C8
+	bl Player_StartLaunchJump
 _0809FF98:
 	ldr r0, _0809FFFC @ =gPlayerActor
 	ldr r0, [r0]
-	bl sub_080004AC
+	bl Camera_SetTargetObject
 	movs r0, #2
 	bl Camera_SetMode
 	movs r0, #1

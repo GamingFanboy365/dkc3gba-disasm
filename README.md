@@ -51,15 +51,15 @@ python3 tools/rominfo.py
 * **Progress (named)**: functions with a real name in `symbols/<ver>.sym`, out of every function the generator
   found. This is the headline completion figure.
 
-Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in [`docs/notes.md`](docs/notes.md).
+Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in [`docs/notes.md`](docs/notes.md). Per-subsystem notes (structs, state machines, game modes) are in [`docs/subsystems.md`](docs/subsystems.md).
 
 <!-- progress:start -->
 | Version | Builds byte-identical | Code area decoded | Functions named | Progress (named) |
 |---------|-----------------------|-------------------|-----------------|------------------|
-| USA (BDQE) | yes | 74.3% | 779 / 5053 | 15.42% |
-| Europe (BDQP) | yes | 68.8% | 779 / 5070 | 15.36% |
-| Japan (BDQJ) | yes | 74.5% | 777 / 5077 | 15.30% |
-| Prototype 2005-05-06 (A5NE) | yes | 73.5% | 710 / 5026 | 14.13% |
+| USA (BDQE) | yes | 74.4% | 2030 / 5089 | 39.89% |
+| Europe (BDQP) | yes | 68.8% | 2020 / 5106 | 39.56% |
+| Japan (BDQJ) | yes | 74.6% | 2020 / 5114 | 39.50% |
+| Prototype 2005-05-06 (A5NE) | yes | 73.6% | 1883 / 5065 | 37.18% |
 <!-- progress:end -->
 
 ## Tools

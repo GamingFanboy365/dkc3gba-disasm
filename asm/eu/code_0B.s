@@ -86,12 +86,12 @@ _080B0060:
 	ldr r0, _080B01FC @ =0x03003D2C
 	movs r1, #0
 	str r1, [r0]
-	ldr r0, _080B0200 @ =0x030023C0
+	ldr r0, _080B0200 @ =gSongSection
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _080B00BE
-	bl sub_080B07D4
-	ldr r0, _080B0204 @ =0x030023C0
+	bl Snd_SeekToSection
+	ldr r0, _080B0204 @ =gSongSection
 	movs r1, #0
 	mvns r1, r1
 	str r1, [r0]
@@ -166,7 +166,7 @@ _080B018C:
 _080B0190:
 	.word gCurrentSong
 _080B0194:
-	.word 0x030023C0
+	.word gSongSection
 _080B0198:
 	.word 0x04000082
 _080B019C:
@@ -220,9 +220,9 @@ _080B01F8:
 _080B01FC:
 	.word 0x03003D2C
 _080B0200:
-	.word 0x030023C0
+	.word gSongSection
 _080B0204:
-	.word 0x030023C0
+	.word gSongSection
 _080B0208:
 	.word 0x030013E8
 _080B020C:
@@ -499,21 +499,21 @@ Snd_StopSong:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B0428
-sub_080B0428:
-	ldr r1, _080B0500 @ =0x030023C4
+	thumb_func_start Snd_SetMusicVolume
+Snd_SetMusicVolume:
+	ldr r1, _080B0500 @ =gMusicVolume
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start sub_080B042E
-sub_080B042E:
-	ldr r1, _080B0504 @ =0x030013E4
+	thumb_func_start Snd_SetSfxVolume
+Snd_SetSfxVolume:
+	ldr r1, _080B0504 @ =gSfxVolume
 	str r0, [r1]
 	bx lr
 	.incbin "baserom_eu.gba", 0xB0434, 0x42
 
-	thumb_func_start sub_080B0476
-sub_080B0476:
+	thumb_func_start Sfx_Release
+Sfx_Release:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -583,9 +583,9 @@ _080B04F8:
 _080B04FC:
 	.word gCurrentSong
 _080B0500:
-	.word 0x030023C4
+	.word gMusicVolume
 _080B0504:
-	.word 0x030013E4
+	.word gSfxVolume
 	.incbin "baserom_eu.gba", 0xB0508, 0x10
 _080B0518:
 	.word gSfxChannels
@@ -1001,9 +1001,9 @@ _080B07CC:
 _080B07D0:
 	.word 0x030014B0
 
-	thumb_func_start sub_080B07D4
-sub_080B07D4:
-	ldr r0, _080B0844 @ =0x030023C0
+	thumb_func_start Snd_SeekToSection
+Snd_SeekToSection:
+	ldr r0, _080B0844 @ =gSongSection
 	ldr r1, [r0]
 	ldr r0, _080B0848 @ =0x030013A4
 	ldr r2, _080B084C @ =0x03001290
@@ -1058,7 +1058,7 @@ _080B082A:
 	b _080B07F6
 	.incbin "baserom_eu.gba", 0xB0834, 0x10
 _080B0844:
-	.word 0x030023C0
+	.word gSongSection
 _080B0848:
 	.word 0x030013A4
 _080B084C:

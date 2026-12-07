@@ -4,6 +4,7 @@
 	.set gFrameCount, 0x03000240
 	.set gSoundVBlankDisabled, 0x03000244
 	.set gVBlankFlag, 0x03000248
+	.set gExtraLifeQueue, 0x03000258
 	.set gCurrentRoom, 0x0300025C
 	.set gSoftResetDisabled, 0x03000260
 	.set gVBlankCount, 0x030002B0
@@ -23,16 +24,23 @@
 	.set gSaveInProgress, 0x030003AC
 	.set gKeysHeld, 0x030003B4
 	.set gGameMode3Room, 0x030003BC
+	.set gLevelState, 0x03000434
 	.set gLoadedAnimBanks, 0x03000438
 	.set gGameState, 0x03000440
 	.set gPlayerName, 0x0300044C
+	.set gBonusCoinBits, 0x030004E5
 	.set gLoadedAnimBankCount, 0x0300066C
 	.set gCamera, 0x030006A0
+	.set gPlayerHistorySeq, 0x0300082C
 	.set gPlayerActor, 0x03000834
 	.set gPlayerHistoryWrite, 0x0300083C
 	.set gPlayerData, 0x0300085C
 	.set gPlayerHistory, 0x03000870
 	.set gPlayerHistoryRead, 0x03000874
+	.set gPartnerActor, 0x0300087C
+	.set gPlayerClass47Actor, 0x03000890
+	.set gPartnerData, 0x03000894
+	.set gKongSwapFlag, 0x0300089C
 	.set gGamePaused, 0x030008A0
 	.set gActorFreeze, 0x030008B0
 	.set gTextCache, 0x03000DC0
@@ -46,17 +54,28 @@
 	.set gSaveManager, 0x03000EC0
 	.set gGlobalSave, 0x03000EDC
 	.set gCurrentSaveSlot, 0x03000F64
+	.set gFlyingBananas, 0x03000FEC
 	.set gFreeSprites, 0x03000FFC
 	.set gSpriteList, 0x03001004
 	.set gLanguage, 0x0300101C
 	.set gVBlankCallback, 0x03001184
+	.set gIrisWipe, 0x030011BC
 	.set gFrontend, 0x03001234
+	.set gLevelPauseMenu, 0x0300124C
+	.set gFlyingIcons, 0x03001274
+	.set gBonusRoom, 0x03001284
 	.set gCurrentSong, 0x030012A0
+	.set gSfxVolume, 0x030013E4
 	.set gSongRequest, 0x03001464
+	.set gSongSection, 0x030023C0
+	.set gMusicVolume, 0x030023C4
 	.set gSfxHandles, 0x030023D0
 	.set gSfxTimers, 0x03002430
 	.set gSfxChannels, 0x03003C60
 	.set gEepromType, 0x03003D38
+	.set Player_SlowDownX, 0x080413B4
+	.set Dixie_EllieTryGrabBarrel, 0x08041F24
+	.set Player_UpdateJumpBuffer, 0x0805C9AC
 	.set gFrontendScreens, 0x080E3304
 	.set gEepromType4K, 0x080E4AA4
 	.set gEepromType64K, 0x080E4AB0

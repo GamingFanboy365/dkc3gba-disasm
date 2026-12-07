@@ -131,9 +131,9 @@ arm_080B01C4:
 	ldr r7, _080B0348 @ =0x028F5C29
 	.incbin "baserom_jp.gba", 0xB01D0, 0x15C
 _080B032C:
-	.word 0x030013E4
+	.word gSfxVolume
 _080B0330:
-	.word 0x030023C4
+	.word gMusicVolume
 _080B0334:
 	.word 0x03001380
 _080B0338:
@@ -245,7 +245,7 @@ Snd_Init:
 	str r1, [r0]
 	ldr r0, _080B0610 @ =gCurrentSong
 	str r1, [r0]
-	ldr r0, _080B0614 @ =0x030023C0
+	ldr r0, _080B0614 @ =gSongSection
 	str r1, [r0]
 	ldr r0, _080B0618 @ =0x04000082
 	movs r1, #0
@@ -274,9 +274,9 @@ Snd_Init:
 	bl sub_080B0B30
 	bl Snd_ResetSfxChannels
 	movs r0, #0x80
-	bl sub_080B08A8
+	bl Snd_SetMusicVolume
 	movs r0, #0x80
-	bl sub_080B08AE
+	bl Snd_SetSfxVolume
 	bl Snd_ResetTrackVolumes
 	bl Snd_ResetTrackPans
 	bl sub_080B0B8C
@@ -375,12 +375,12 @@ _080B04E0:
 	ldr r0, _080B067C @ =0x03003D2C
 	movs r1, #0
 	str r1, [r0]
-	ldr r0, _080B0680 @ =0x030023C0
+	ldr r0, _080B0680 @ =gSongSection
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _080B053E
-	bl sub_080B0C54
-	ldr r0, _080B0684 @ =0x030023C0
+	bl Snd_SeekToSection
+	ldr r0, _080B0684 @ =gSongSection
 	movs r1, #0
 	mvns r1, r1
 	str r1, [r0]
@@ -455,7 +455,7 @@ _080B060C:
 _080B0610:
 	.word gCurrentSong
 _080B0614:
-	.word 0x030023C0
+	.word gSongSection
 _080B0618:
 	.word 0x04000082
 _080B061C:
@@ -509,9 +509,9 @@ _080B0678:
 _080B067C:
 	.word 0x03003D2C
 _080B0680:
-	.word 0x030023C0
+	.word gSongSection
 _080B0684:
-	.word 0x030023C0
+	.word gSongSection
 _080B0688:
 	.word 0x030013E8
 _080B068C:
@@ -788,21 +788,21 @@ Snd_StopSong:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B08A8
-sub_080B08A8:
-	ldr r1, _080B0980 @ =0x030023C4
+	thumb_func_start Snd_SetMusicVolume
+Snd_SetMusicVolume:
+	ldr r1, _080B0980 @ =gMusicVolume
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start sub_080B08AE
-sub_080B08AE:
-	ldr r1, _080B0984 @ =0x030013E4
+	thumb_func_start Snd_SetSfxVolume
+Snd_SetSfxVolume:
+	ldr r1, _080B0984 @ =gSfxVolume
 	str r0, [r1]
 	bx lr
 	.incbin "baserom_jp.gba", 0xB08B4, 0x42
 
-	thumb_func_start sub_080B08F6
-sub_080B08F6:
+	thumb_func_start Sfx_Release
+Sfx_Release:
 	push {r4, r5, r6, r7, lr}
 	mov r3, r8
 	mov r4, sb
@@ -872,9 +872,9 @@ _080B0978:
 _080B097C:
 	.word gCurrentSong
 _080B0980:
-	.word 0x030023C4
+	.word gMusicVolume
 _080B0984:
-	.word 0x030013E4
+	.word gSfxVolume
 	.incbin "baserom_jp.gba", 0xB0988, 0x10
 _080B0998:
 	.word gSfxChannels
@@ -1290,9 +1290,9 @@ _080B0C4C:
 _080B0C50:
 	.word 0x030014B0
 
-	thumb_func_start sub_080B0C54
-sub_080B0C54:
-	ldr r0, _080B0CC4 @ =0x030023C0
+	thumb_func_start Snd_SeekToSection
+Snd_SeekToSection:
+	ldr r0, _080B0CC4 @ =gSongSection
 	ldr r1, [r0]
 	ldr r0, _080B0CC8 @ =0x030013A4
 	ldr r2, _080B0CCC @ =0x03001290
@@ -1347,7 +1347,7 @@ _080B0CAA:
 	b _080B0C76
 	.incbin "baserom_jp.gba", 0xB0CB4, 0x10
 _080B0CC4:
-	.word 0x030023C0
+	.word gSongSection
 _080B0CC8:
 	.word 0x030013A4
 _080B0CCC:
