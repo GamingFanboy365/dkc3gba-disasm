@@ -1,0 +1,69 @@
+{{Infobox level
+| name = Skidda's Row
+| image = Skidda's_Row.png
+| world = [[Lake Orangatanga]]
+| number = 4 of 6
+| type = snow
+| music = Frosty Frolics (song 5)
+| animal = none
+| bonus = 2 (bash the baddies; find the coin)
+| previous = [[Tidal Trouble]]
+| next = [[Murky Mill]]
+| internal = Skidda's Row
+| record = 5
+}}
+'''Skidda's Row''' is the fourth level of [[Lake Orangatanga]]. It is a snow level with slippery ground, played to ''Frosty Frolics'' (shared with Lemguin Lunge), and the first level with [[Skidda]]s and [[Krimp]]s.
+
+== Overview ==
+The record carries two flags that only the snow levels and their bonus rooms have: icy ground (0x40, tested by <code>Room_IsIcy</code> <code>0x080A7810</code>) and snow (0x20000). The snow effect (<code>RoomFxSnow_Init</code> <code>0x08080A4C</code>, shared with Tearaway Toboggan and Lemguin Lunge) is driven by six invisible trigger placements (class 191, <code>RoomFxTrigger</code>). Each one sends a command (1-6) to the effect as the Kongs pass, changing its palette and background states; when the level restarts from a checkpoint, <code>RoomFxSnow_InitFromCheckpoint</code> applies the last command to the left of the Kongs.
+
+Fourteen Skiddas slide about on the ice. The level is a long horizontal run from (58, 155) to the flagpole at (6733, 148), with five pit zones (zone type 4) under its gaps. It has no animal friend.
+
+== Enemies and objects ==
+* '''Enemies''': 14 [[Skidda|Skiddas]] (class 86), 3 [[Krimp|Krimps]] (class 73), 1 [[Knik-Knak]] (class 137).
+* '''Barrels and objects''': 1 [[Barrel|barrel]], 1 [[Star Barrel]], 2 DK Barrels, 1 barrel dispenser (Steel Barrels).
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': none is placed in this level.
+* '''[[DK Coin]]''' (coin bit 3): carried by a [[Koin]] at (3950, 204); a Steel Barrel dispenser (class 187) is placed 53 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 52 single [[Banana|bananas]].
+* '''Other items''': 1 [[Bear Coin]]; [[Extra Life Balloon]]s: 1 red.
+* '''[[Star Barrel]]''' (checkpoint) at (3321, 103).
+* '''Warp barrel''' (class 28, hidden) at (465, 49): it sends the Kongs to entry marker 9 at (6594, 36), near the flagpole at (6733, 148).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 63 <code>BR1 Skidda's Row</code> || (2497, 102) || bash the baddies || 10 s || 4 enemies || 4 [[Skidda|Skiddas]] (class 86) || Bonus Coin bit 6; room flags: icy
+|-
+| 2 || 64 <code>BR2 Skidda's Row</code> || (5129, 18) || find the coin || 15 s || — || 3 [[Knik-Knak|Knik-Knaks]] (class 137); 3 [[Skidda|Skiddas]] (class 86) || Bonus Coin bit 7; room flags: icy
+|}
+
+== Version differences ==
+* '''EU and JP''': the placements are identical to the US. In the object list, solid polygons are added above the top edge of the room (at negative y), sealing the area above the visible level: 30 extra solid polygons, most of them a row of blocks about 232 px wide along the top of the level, and a taller wall at the left end. Each bonus room gains three such blocks. EU and JP are identical.
+* '''Prototype (2005-05-06)''': the 47 placements have the same classes at the same positions as in the US release; four terrain polygons are replaced by three.
+
+== Technical details ==
+* Level-table record 5 at <code>0x086F71B0</code> (US); developer name <code>Skidda's Row</code> (see [[Level table]]).
+* Record flags <code>0x20044</code>: level (0x4), icy ground (0x40), snow (0x20000).
+* Level-status slot 3, DK Coin bit 3; room name: text 1, line 3.
+* Object list (type 5, entry 98): 67 entries: 17 terrain polygons; zones: 5 pit, 44 camera; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 99): 47 placements.
+* Banana layout at <code>0x080D91A0</code>: 13 cells, 52 bananas (see [[Banana layouts]]).
+* World map: node 4 of area 0 (map room 154).
+* Functions: <code>Skidda_Init</code> <code>0x08072598</code>, <code>RoomFxTrigger_Init</code> <code>0x08081110</code>, <code>RoomFxSnow_Init</code> <code>0x08080A4C</code>.
+
+== See also ==
+* [[Lake Orangatanga]]
+* [[Tidal Trouble]]
+* [[Murky Mill]]
+* [[Skidda]]
+* [[Krimp]]
+
+[[Category:Lake Orangatanga]] [[Category:Regional differences]]

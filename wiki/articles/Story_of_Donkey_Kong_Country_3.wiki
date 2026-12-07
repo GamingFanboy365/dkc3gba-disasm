@@ -1,0 +1,48 @@
+The '''story of ''Donkey Kong Country 3''''' follows [[Dixie Kong]] and her cousin [[Kiddy Kong]] as they search the [[Northern Kremisphere]] for [[Donkey Kong]] and [[Diddy Kong]]. The Game Boy Advance remake tells very little of it on screen. It has no story intro, and most of the plot comes from what the Kongs and bears say in their huts and from the boss scenes. The printed manual tells more of the story than the game does.
+
+== Background ==
+Some time after the events of the second game, Donkey Kong and Diddy leave a note saying they have gone exploring, and do not come back. On the third day Dixie swims across to the Northern Kremisphere to look for them. [[Wrinkly Kong]] asks her to keep an eye out for the strange [[Banana Bird]]s. At [[Funky's Rentals]] she finds her toddler cousin Kiddy chewing on a spare tyre, and he comes along.
+
+== Opening ==
+Instead of an intro, the remake boots into a short logo scene (room "Diddymask Frontend"). It is seen through a diving mask: the [[Knautilus]] charges at the Nintendo and Rare logos. The music is "Intro Tune 1", followed on the [[Title screen and menus|title screen]] by "Intro Tune 2".
+
+== Journey ==
+The Kongs work their way through the worlds of the Northern Kremisphere, meeting the [[Brothers Bear]] and trading items between them, and beating the bosses [[Belcha]], [[Arich]] and [[Squirt]]. After each boss, [[Cranky Kong]] tells them where to go next.
+
+In [[Mekanos]] they first face [[KAOS]], a robot that declares the Kongs enemies to be destroyed and, when beaten in [[Kaos Karnage]], promises to win next time. After [[K3]], [[Pacifica]] and [[Razor Ridge]], the Kongs reach [[Kaos Kore]] and its castle, [[Kastle Kaos]].
+
+== Kastle Kaos ==
+In Kastle Kaos KAOS fights again and loses. Its maker, [[Baron K. Roolenstein]] (K. Rool in a new disguise), then appears. He moans that he built the robot from his wife's best cookware, says KAOS was his ticket to ruling the world, and fights the Kongs himself.
+
+When he is beaten, a capsule from KAOS falls and breaks, and Donkey Kong and Diddy come out: they had been used as KAOS's power source. A dazed Donkey Kong says he had been dreaming of a huge pile of bananas before turning into a power-crazed madman, and he is told that, thanks to Dixie, it is all over. An old ape with glasses, Cranky by his look, walks in, and the credits start (see [[Credits]]).
+
+== The Banana Queen ==
+The [[Banana Queen]] has been sealed behind a barrier by K. Rool with a powerful spell. Her children, the Banana Birds, were hidden by his Kremlings, and only all of them together can split the "Crystal Key" that holds her. She asks the Kongs to find them and promises to deal with K. Rool once she is free. When all the birds have been found she sends the Kongs to Wrinkly; the birds then sing with their mother, the barrier shatters and the family is reunited.
+
+== Krematoa and the Knautilus ==
+The hidden world [[Krematoa]] rises from the water as a volcano once a secret on the main map has been solved. [[Boomer Bear]] blasts open the way to its levels in exchange for [[Bonus Coin]]s. At its end lies the [[Knautilus]], the Baron's secret submarine, where he fights the Kongs a second time.
+
+After the Knautilus the Baron escapes on a hovercraft across the world map. In the closing scene (room "End Sequence"), the Banana Queen drops a huge eggshell on him, and Dixie and Kiddy sit on it as boats with water-skiers pass by, before a sign reading "The End" rises. Which scene follows the Knautilus depends on the player's progress: the retail game goes to the Banana Queen, to [[Wrinkly's Retreat]], or to one of the "hero pages" (records "HEROPAGE 2" and "HEROPAGE 3").
+
+== Differences from the SNES game ==
+* The remake has no story intro, only the diving-mask logo scene.
+* The SNES ending's cast roll (Dixie's Photo Album) is gone, so most enemies are never named in the game.
+* Beating the Baron on the Knautilus gives a [[Bear Coin]] instead of a [[DK Coin]], so every DK Coin and Banana Bird can be collected before the Knautilus is cleared. The Banana Birds only fly the Kongs to the Banana Queen after the Knautilus is won.
+See [[Changes from the SNES version]].
+
+== Prototype ==
+In [[Prototype (2005-05-06)|the prototype (2005-05-06)]] the ending is simpler. After the Knautilus the game always goes to the Banana Queen. The Baron's escape cuts straight to the End Sequence, which has no ski boats, no "The End" sign and no way out with A or START. The Banana Queen's dialogue does not count the birds still missing, and there is no world-map flight with a Banana Bird. Lines that later use the player's name say "my friends" or "hombres" instead.
+
+== Technical details ==
+* KAOS's lines are text ids 395-397; the Baron's scenes 398-405; the rescue scene 406-411; the Banana Queen 412-421 (US English bank).
+* The rescue scene uses actor classes 284 (capsule), 285 (rescued Kongs) and 286 (the old ape, who starts the iris wipe to room 232, the credits).
+* The End Sequence is room 227 (game mode 11); its actors are classes 297-302. The escape is world-map event 8 (<code>WorldMapEvent_StartKRoolEscape</code>, class 306).
+* The Banana Queen room is 203; the reunion is driven by class 290, with the glyphs (291) and the barrier (292).
+
+== See also ==
+* [[Donkey Kong Country 3 (Game Boy Advance)]]
+* [[Northern Kremisphere]]
+* [[Banana Queen]]
+* [[Baron K. Roolenstein]]
+
+[[Category:Prototype]]

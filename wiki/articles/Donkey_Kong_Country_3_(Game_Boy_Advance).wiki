@@ -1,0 +1,122 @@
+{| class="infobox" style="float:right; width:22em; border:1px solid #aaa; background:#f9f9f9; margin:0 0 1em 1em; font-size:90%;"
+|+ '''Donkey Kong Country 3 (Game Boy Advance)'''
+|-
+| colspan="2" style="text-align:center;" | [[File:DKC3_GBA_title_screen.png|250px]]
+|-
+! Developer
+| Rare
+|-
+! Publisher
+| Nintendo
+|-
+! Platform
+| Game Boy Advance
+|-
+! Release
+| 3 Nov 2005 (North America), 4 Nov 2005 (Europe), 7 Nov 2005 (Australia), 1 Dec 2005 (Japan)
+|-
+! Game codes
+| BDQE (US), BDQP (EU), BDQJ (JP), BDQU (AU)
+|-
+! Players
+| 1-2
+|-
+! Cartridge
+| 16 MiB ROM, 4 Kbit EEPROM
+|-
+! Music
+| David Wise
+|}
+'''''Donkey Kong Country 3''''' for the Game Boy Advance is Rare's 2005 remake of the 1996 Super Nintendo game ''Dixie Kong's Double Trouble!''. It was published by Nintendo and came out in November 2005 in North America, Europe and Australia, and in December 2005 in Japan, where it is called ''Super Donkey Kong 3'' (スーパードンキーコング3). It is the last of Rare's three Game Boy Advance remakes of the ''Donkey Kong Country'' series.
+
+The player controls [[Dixie Kong]] and her toddler cousin [[Kiddy Kong]], who travel through the [[Northern Kremisphere]] to find [[Donkey Kong]] and [[Diddy Kong]]. The remake keeps the SNES game's levels and adds a new world, [[Pacifica]], a new boss, new minigames and a new soundtrack by David Wise.
+
+== Release ==
+* '''Developer''' Rare; '''publisher''' Nintendo.
+* '''Dates''': 3 November 2005 (North America), 4 November 2005 (Europe), 7 November 2005 (Australia), 1 December 2005 (Japan).
+* '''Serial numbers''': AGB-BDQE-USA, AGB-BDQP-EUR, AGB-BDQJ-JPN and AGB-BDQU-AUS. All cartridges carry the internal title <code>RAREDKC3</code>.
+* '''Languages''': English in North America; English, French, German, Spanish and Italian in Europe; Japanese in Japan.
+* '''Ratings''': ESRB E, PEGI 3+, CERO all ages, USK all ages, ACB G.
+* '''Reception''': review scores included 7.5/10 (IGN), 7/10 (Eurogamer) and 7.8/10 (GameSpot), with a Metacritic score of 77.
+* '''Promotion''': Nintendo of America ran a "Where's DK?" web search event from 31 October to 21 November 2005, giving a dollar to a primate sanctuary for each find, up to $10,000. A Flash game, "Barrel-Blastapalooza", was also offered on the official site.
+
+== Gameplay ==
+''Donkey Kong Country 3'' is a side-scrolling platform game. The two Kongs travel as a team: one leads and the other follows, and the player can switch between them or pick up the partner and throw them. [[Dixie Kong]] can glide by spinning her hair; [[Kiddy Kong]] is heavier and stronger, and can throw Dixie upward. If the leading Kong is hit, the partner takes over; a DK Barrel brings the lost Kong back. See [[Kong moves]].
+
+The levels are reached from [[World map|world maps]]. Each has a mid-level Star Barrel checkpoint, hidden [[Bonus Room|bonus rooms]] and collectibles:
+* [[Banana]]s (100 give an extra life) and [[Banana Bunch]]es, [[Extra Life Balloon]]s and the [[KONG letters]];
+* a [[DK Coin]] in every normal level (46 in all), guarded by a [[Koin]];
+* [[Bonus Coin]]s (98) from bonus rooms and some bosses, spent at [[Boomer Bear|Boomer's]] to open [[Krematoa]];
+* [[Bear Coin]]s, the currency of the [[Brothers Bear]];
+* [[Banana Bird]]s (20), from secret caves and from characters, which free the [[Banana Queen]];
+* five [[Cog]]s in Krematoa, and the [[Trade items]] passed between the bears.
+
+Animal friends help in some levels: the elephant [[Ellie]], the swordfish [[Enguarde]], the parrots [[Squawks]] and [[Quawks]], the spider [[Squitter]], the bird [[Parry]], and a friendly [[Nibbla]]. The game has many kinds of barrels; see [[Barrel]], [[Star Barrel]], [[Bonus Barrel]] and the related pages.
+
+The game can be played by one player or by two players as a team (see [[Multiplayer]]). Progress is saved to one of three save slots, and the game can be saved almost anywhere (see [[Save system]]).
+
+== Worlds ==
+The adventure takes place in the [[Northern Kremisphere]]. Its nine worlds, in the order of the game's own lists, are:
+# [[Lake Orangatanga]] (boss: [[Belcha]])
+# [[Kremwood Forest]] (boss: [[Arich]])
+# [[Cotton-Top Cove]] (boss: [[Squirt]])
+# [[Mekanos]] (boss: [[KAOS]])
+# [[K3]] (boss: [[Bleak]])
+# [[Pacifica]] (new; boss: [[Barbos]])
+# [[Razor Ridge]] (boss: [[Kroctopus]], new)
+# [[Kaos Kore]] (bosses: KAOS and [[Baron K. Roolenstein]])
+# [[Krematoa]], the hidden lost world (boss: Baron K. Roolenstein aboard the [[Knautilus]])
+
+There are 46 normal levels and nine boss levels. K3, Pacifica and Razor Ridge can be played in any order. The plot is told in [[Story of Donkey Kong Country 3]].
+
+== Characters ==
+* '''Playable''': [[Dixie Kong]] and [[Kiddy Kong]].
+* '''Captured''': [[Donkey Kong]] and [[Diddy Kong]], used as the power source of KAOS.
+* '''Other Kongs''': [[Funky Kong]] runs [[Funky's Rentals]], with four vehicles ([[Motor Boat]], [[Hover Craft]], [[Turbo Ski]], [[Gyrocopter]]) and [[Funky's challenges]]; [[Cranky Kong]] runs [[Cranky's Dojo]]; [[Wrinkly Kong]] keeps the rescued Banana Birds in [[Wrinkly's Retreat]]; [[Swanky Kong]] hosts [[Swanky's Dash]]. Other Kongs make cameos in one of Funky's challenges (see [[Kong cameos]]).
+* '''[[Brothers Bear]]''': fourteen bears who run shops, huts and chairlifts, and pass trade items along a quest chain.
+* '''[[Banana Queen]]''': the mother of the Banana Birds, sealed away by K. Rool.
+* '''Bosses''': [[Belcha]], [[Arich]], [[Squirt]], [[KAOS]], [[Bleak]], [[Kroctopus]], [[Barbos]] and [[Baron K. Roolenstein]].
+* '''Enemies''': the Kremlings and other creatures such as [[Kobble]], [[Krimp]], [[Knocka]], [[Buzz]], [[Sneek]], [[Lemguin]] and [[Kracka]], which is new in the remake.
+
+== Modes and extras ==
+* [[Swanky's Dash]], [[Cranky's Dojo]] and [[Funky's challenges]] are minigames that are new in the remake; they can also be played from the [[Extras menu]].
+* The [[Cheat codes|cheat codes]], entered in the Options menu, include a [[Music Player]] for the game's [[Soundtrack]] and a way to view the [[Credits]].
+* The menus are described in [[Title screen and menus]].
+
+== Versions ==
+{| class="wikitable"
+! Version !! Code !! Languages !! Level table !! Songs !! Notes
+|-
+| US || BDQE || English || 240 records || 31 || built from an earlier build than EU/JP
+|-
+| EU || BDQP || English, French, German, Spanish, Italian || 244 records || 31 || 4 extra "Warning Page" records, one per language; the ROM is completely full
+|-
+| JP || BDQJ || Japanese || 240 records || 31 || 16-bit kana text; two extra background tile sets
+|-
+| Prototype || A5NE || English || 239 records || 32 || dated 2005-05-06; see below
+|}
+
+The three retail versions share the same music data byte for byte. The US version appears to come from an earlier build than EU and JP: the object lists of 44 rooms differ between US and EU, while EU and JP match in every room, and the EU/JP code has a number of small fixes. Some US-only bugs are known, such as the missing KONG letters in [[Surf's Up]]. See [[Game versions]] and [[Regional differences]].
+
+== Prototype ==
+A prototype cartridge labelled v0.6 and dated 6 May 2005 has been released publicly; its build date fits the time of E3 2005. It uses the game code A5NE. Among its differences:
+* no health and safety screen and no cheat codes;
+* the SNES level order in [[Kremwood Forest]];
+* one more song (32), with several earlier arrangements;
+* a fifth Funky challenge, "Slalom", listed but without content;
+* [[Poisonous Pipeline]] crashes on load because of a stack buffer overflow;
+* an unused link-cable library and team-select screen;
+* different names in the credits.
+See [[Prototype (2005-05-06)]].
+
+== Technical overview ==
+The game is a 16 MiB ROM with mostly Thumb code in the first 0xE0000 bytes. Its data sits in a [[Resource archive|resource archive]] with its own [[Compression|compression]] methods. Rooms are described by the 0x9C-byte records of the [[Level table|level table]], and objects are driven by an [[Actor system|actor system]] with 373 classes. Music is played by Rare's own MIDI-based [[Sound driver|sound driver]]. Saves use a 4 Kbit EEPROM: three slots of 120 bytes plus 136 bytes of shared data ([[Save data format]]). The [[Disassembly project]] has rebuilt all four versions byte for byte; see also [[ROM map]], [[Memory map]] and [[Asset extraction]].
+
+== See also ==
+* [[Changes from the SNES version]]
+* [[Story of Donkey Kong Country 3]]
+* [[Northern Kremisphere]]
+* [[Soundtrack]]
+* [[Unused content]]
+* [[Debug features]]
+

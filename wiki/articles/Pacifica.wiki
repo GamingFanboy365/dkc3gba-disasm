@@ -1,0 +1,67 @@
+{{Infobox world
+|name=Pacifica
+|image=Pacifica_map.png
+|number=6
+|levels=[[Dingy Drain-Pipe]], [[Stormy Seas]], [[Sunken Spruce]], [[Cliffside Blast]], [[Ripcurl Reef]], [[Surf's Up]]
+|boss=[[Barbos]] ([[Barbos's Barrier]])
+|huts=[[Barnacle Bear|Barnacle's Island]], [[Cranky's Dojo]], [[Swanky's Dash]]
+|music=Northern Kremisphere (song 2)
+|previous=[[K3]]
+|next=[[Razor Ridge]]
+}}
+'''Pacifica''' is the world added in the Game Boy Advance version of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]''. It has six normal levels, more than any other world, and its boss [[Barbos]] ([[Barbos's Barrier]]) was moved here from [[Razor Ridge]]. The bear [[Barnacle Bear]] also moved here. Pacifica opens after [[Mekanos]], together with [[K3]] and [[Razor Ridge]]. In the retail game's world lists it comes sixth, before Razor Ridge; the prototype lists it after Razor Ridge.
+
+== Levels ==
+{| class="wikitable"
+! # !! Level !! Music !! Bonus rooms !! Notes
+|-
+| 1 || [[Dingy Drain-Pipe]] || Pokey Pipes (19) || 2 ||
+|-
+| 2 || [[Stormy Seas]] || Stilt Village (0) || 2 || the only level with [[Kracka]]
+|-
+| 3 || [[Sunken Spruce]] || Treetop Tumble (11) || 2 ||
+|-
+| 4 || [[Cliffside Blast]] || Rockface Rumble (22) || 2 ||
+|-
+| 5 || [[Ripcurl Reef]] || Water World (13) || 2 || underwater; has an exit room
+|-
+| 6 || [[Surf's Up]] || Jangle Bells (21) || 2 || toboggan slides
+|-
+| Boss || [[Barbos's Barrier]] || Boss Boogie (8) || none || boss: [[Barbos]]
+|}
+
+* Ripcurl Reef ends in "Exit Ripcurl Reef" (record 228), which plays Cavern Caprice (song 20).
+* Stormy Seas and its two bonus rooms are the only rooms with a default sprite priority of 3.
+* Surf's Up and its second bonus room contain toboggan zones, like [[Demolition Drain-Pipe]].
+* The Barbos fight uses [[Lurchin]]s, homing spiral shells and fans of five spines. Its barrier is a stack of invisible solid blocks that the boss script (<code>0x080DF9BC</code>) removes one at a time. Defeating it gives a [[Bonus Coin]] (id 62), or a [[Bear Coin]] if that coin is already collected.
+
+== Huts and other locations ==
+* '''Barnacle's Island''', home of [[Barnacle Bear]], who trades a shell for a [[Banana Bird]];
+* [[Cranky's Dojo]] and [[Swanky's Dash]];
+* '''Whirlpool Wreck''', a [[Banana Bird]] cave (record name <code>WHIRLPOOL WRECK</code>, unlike the other caves, whose records start with "Cave");
+* the exit to the [[Northern Kremisphere]].
+
+== Numbering ==
+Pacifica's levels sit in the middle of the level table (records 32-38, level numbers 30-36), but its collectibles are numbered last:
+* its six [[DK Coin]] ids are 36-41, after [[Krematoa]]'s [[Stampede Sprint]] (35);
+* its twelve bonus rooms have the [[Bonus Coin]] ids 86-97, the highest in the game, after [[Kroctopus Krush]] (85).
+
+== Version differences ==
+* '''Surf's Up (US vs EU/JP)''': in US the level places only the "N" of the [[KONG letters]]. EU and JP place all four letters and one more auto-fire barrel. The prototype matches US. A reported US exploit (throwing Dixie past the first toboggan section) fits the missing barrel.
+* '''EU and JP vs US''': the object or actor lists of Dingy Drain-Pipe, Stormy Seas, Sunken Spruce and Ripcurl Reef also differ. See [[Regional differences]].
+* '''Names''': French ''Pacifica'', Spanish ''Pacífica'', German and Italian ''Pacifica'', Japanese パシフィカのたきつぼ.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** the boss level is named "Barbos' Barrier" (retail "Barbos's Barrier");
+** Cranky's Dojo and Swanky's Dash list Razor Ridge before Pacifica;
+** it has been reported that Barbos's Barrier is marked with banana peels on its map.
+
+== Technical details ==
+* World-map room: 159, area 5. Level records 32-38; bonus-room records 107-118; exit room 228.
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[Changes from the SNES version]]
+* [[K3]]
+* [[Razor Ridge]]
+
+[[Category:Pacifica]]

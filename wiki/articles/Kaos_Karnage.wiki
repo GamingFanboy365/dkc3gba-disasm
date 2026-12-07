@@ -1,0 +1,43 @@
+{{Infobox level
+| name = Kaos Karnage
+| image = Kaos_Karnage.png
+| world = [[Mekanos]]
+| number = 6 of 6
+| type = boss (factory)
+| music = Boss Boogie (song 8)
+| animal = none
+| bonus = none
+| previous = [[Low-G Labyrinth]]
+| next = —
+| internal = Kaos Karnage
+| record = 25
+}}
+'''Kaos Karnage''' is the boss level of [[Mekanos]], where Dixie and Kiddy fight the robot [[KAOS]] for the first time. It is played to ''Boss Boogie''.
+
+== The fight ==
+The room has three placements: the entry marker, a DK Barrel and KAOS (class 249). The object list has four terrain polygons and one camera zone; there are no bananas.
+
+KAOS runs a script of 12-byte steps, each naming a state routine and two arguments (<code>Kaos_GotoStep</code> <code>0x0802A9B4</code>). This room uses the table at <code>0x080E0274</code>; Kastle Kaos uses another one at <code>0x080E07FC</code>. KAOS first uses flames, then spinning blades that serve as platforms up to its head; it punches with a boxing glove on a spring (class 254) and lobs green missiles (class 256). Its head (class 251) comes off and bombards the floor with fire bursts (class 255); during that attack the room effect uses the window registers (<code>RoomFxKaos_Init</code> <code>0x0807FCD0</code>). White puffs (class 253) act as short-lived platforms.
+
+KAOS speaks twice, in text 395 ("You must be... DESTROYED!!!") and text 396, after its defeat ("DOES NOT COMPUTE... Next time we meet... KAOS will win!!!").
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': the same three placements at the same positions (KAOS is class 250 in the prototype's numbering). In the prototype's code, the defeated head sets no game flag (retail sets flag 0x68), and KAOS's hit bounce is weaker (target speed -0x400 instead of -0x600).
+
+== Technical details ==
+* Level-table record 25 at <code>0x086F7DE0</code> (US); developer name <code>Kaos Karnage</code> (see [[Level table]]).
+* Record flags <code>0x2006</code>: boss (0x2), level (0x4), rope height on a 24-px grid (0x2000).
+* Level-status slot 23; room name: text 1, line 23.
+* Object list (type 5, entry 67): 5 entries: 4 terrain polygons; zones: 1 camera. See [[Room object lists]].
+* Actor list (type 6, entry 68): 3 placements.
+* Banana layout at <code>0x080D7660</code>: 0 cells, 0 bananas (see [[Banana layouts]]).
+* World map: node 7 of area 3 (map room 157).
+* Functions: <code>Kaos_Init</code> <code>0x0802A404</code>, <code>Kaos_Update</code> <code>0x0802A780</code>, <code>Kaos_GotoStep</code> <code>0x0802A9B4</code>, <code>KaosHead_Init</code> <code>0x080296E4</code>, <code>RoomFxKaos_Init</code> <code>0x0807FCD0</code>.
+
+== See also ==
+* [[Mekanos]]
+* [[Low-G Labyrinth]]
+* [[KAOS]]
+
+[[Category:Mekanos]] [[Category:Bosses]] [[Category:Prototype]]

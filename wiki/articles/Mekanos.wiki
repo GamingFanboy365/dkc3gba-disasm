@@ -1,0 +1,65 @@
+{{Infobox world
+|name=Mekanos
+|image=Mekanos_map.png
+|number=4
+|levels=[[Fire-Ball Frenzy]], [[Demolition Drain-Pipe]], [[Ripsaw Rage]], [[Blazing Bazukas]], [[Low-G Labyrinth]]
+|boss=[[KAOS]] ([[Kaos Karnage]])
+|huts=[[Bazooka Bear|Brigadier Bazooka Bear]], [[Cranky's Dojo]], [[Swanky's Dash]]
+|music=Northern Kremisphere (song 2)
+|previous=[[Cotton-Top Cove]]
+|next=[[K3]]
+}}
+'''Mekanos''' is the fourth world of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'', an industrial island of factories, pipes and sawmills. Its boss is the robot [[KAOS]], first met in [[Kaos Karnage]]. After Mekanos, the worlds [[K3]], [[Pacifica]] and [[Razor Ridge]] can be played in any order, and all three are needed to go on to [[Kaos Kore]].
+
+== Levels ==
+{| class="wikitable"
+! # !! Level !! Music !! Bonus rooms !! Notes
+|-
+| 1 || [[Fire-Ball Frenzy]] || Nuts and Bolts (18) || 2 || Squitter's first level; hazard vats
+|-
+| 2 || [[Demolition Drain-Pipe]] || Jangle Bells (21) || 2 || toboggan slides
+|-
+| 3 || [[Ripsaw Rage]] || Treetop Tumble (11) || 2 ||
+|-
+| 4 || [[Blazing Bazukas]] || Nuts and Bolts (18) || 2 || hazard vats
+|-
+| 5 || [[Low-G Labyrinth]] || Pokey Pipes (19) || 2 || Quawks' first level
+|-
+| Boss || [[Kaos Karnage]] || Boss Boogie (8) || none || boss: [[KAOS]]
+|}
+
+* The tops of the molten-metal vats in Fire-Ball Frenzy and Blazing Bazukas (and its first bonus room) are hazard surfaces (terrain flag <code>0x400</code>).
+* Fire-Ball Frenzy, Blazing Bazukas and Kaos Karnage, with their bonus rooms, use the 24-pixel rope grid of level flag <code>0x2000</code>.
+* Demolition Drain-Pipe and its two bonus rooms contain toboggan zones that the sled rides along; the only other rooms with them are [[Surf's Up]] and its second bonus room.
+* KAOS follows a step script (<code>0x080E0274</code> for Kaos Karnage); its lines in this fight are text ids 395 and 396. KAOS returns at [[Kastle Kaos]] with a script of its own (<code>0x080E07FC</code>).
+
+== Huts and other locations ==
+* '''Brigadier Bazooka Bear''', the bunker of [[Bazooka Bear]], a war veteran whose cannon Big Bessie needs a bowling ball;
+* [[Cranky's Dojo]] and [[Swanky's Dash]];
+* '''Sky-High Secret''', a [[Banana Bird]] cave;
+* the exit to the [[Northern Kremisphere]].
+
+Once loaded with the bowling ball, Big Bessie fires the Kongs to a secret cave. In the code this is world-map event 7: the Mekanos cannon (actor class 371) raises its barrel and the map Kongs (classes 57 and 58) are spawned at its muzzle.
+
+== Music ==
+The world map plays "Northern Kremisphere" (song 2). See [[Soundtrack]].
+
+== Unused content ==
+The background of Brigadier Bazooka Bear's hut (record 175) is larger than the screen. Its layer 2 is a 192 x 168 pixel picture of the Mekanos map in an earlier form, with a simpler entrance to Cranky's Dojo. See [[Unused content]].
+
+== Version differences ==
+* '''EU and JP vs US''': the object or actor lists of Demolition Drain-Pipe, Low-G Labyrinth and the first bonus room of Ripsaw Rage differ from US. See [[Regional differences]].
+* '''Names''': French ''Mékanos'', other EU languages ''Mekanos'', Japanese メカノスこうじょうのしま.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** the Mekanos node table has no node for the Sky-High Secret cave;
+** it has been reported that the Karbines in Fire-Ball Frenzy lag behind their platform.
+
+== Technical details ==
+* World-map room: 157, area 3. Level records 20-25; bonus-room records 87-96.
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[Cotton-Top Cove]]
+* [[K3]]
+
+[[Category:Mekanos]]

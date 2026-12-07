@@ -1,0 +1,65 @@
+{{Infobox level
+| name = Ripsaw Rage
+| image = Ripsaw_Rage.png
+| world = [[Mekanos]]
+| number = 3 of 6
+| type = tree
+| music = Treetop Tumble (song 11)
+| animal = none
+| bonus = 2 (find the coin; collect the green bananas)
+| previous = [[Demolition Drain-Pipe]]
+| next = [[Blazing Bazukas]]
+| internal = Ripsaw Rage
+| record = 22
+}}
+'''Ripsaw Rage''' is the third level of [[Mekanos]]. It is a tree level played to ''Treetop Tumble'': the Kongs climb a hollow tree while a huge saw blade, the Ripsaw, cuts its way up behind them.
+
+== Overview ==
+The level climbs from the bottom, (97, 4721), to the flagpole at the top, (438, 209). The Ripsaw (class 193) rises at a steady speed, makes saw sounds and wood-chip effects, and carries anything standing on it (<code>Ripsaw_Init</code> <code>0x0807057C</code>). Four Ripsaw placements are spread along the climb, but only one saw is active at a time; an invisible stop object (class 194) halts the saw once it reaches it. The room effect keeps the camera on the saw (<code>RoomFxRipsawRage_Update</code> <code>0x080865E0</code>). The tree's terrain is very detailed: 310 polygons. There is no animal friend.
+
+== Enemies and objects ==
+* '''Enemies''': 12 [[Sneek|Sneeks]] (classes 87, 88), 3 [[Buzz|Buzzes]] (class 77).
+* '''Barrels and objects''': 1 [[Barrel|barrel]], 2 [[Barrel Cannon|auto-fire barrel cannons]], 1 [[Star Barrel]], 3 DK Barrels, 1 [[Steel Barrel]], 1 invincibility barrel, 1 barrel dispenser (Steel Barrels), 4 Ripsaw placements.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': none is placed in this level.
+* '''[[DK Coin]]''' (coin bit 17): carried by a [[Koin]] at (293, 149); a Steel Barrel dispenser (class 187) is placed 185 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 155 single [[Banana|bananas]].
+* '''Other items''': 1 [[Bear Coin]].
+* '''[[Star Barrel]]''' (checkpoint) at (439, 2833).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 91 <code>BR1 Ripsaw Rage</code> || (125, 3311) || find the coin || 15 s || — || 1 Ripsaw || Bonus Coin bit 35
+|-
+| 2 || 92 <code>BR2 Ripsaw Rage</code> || (288, 1054) || collect the green bananas || 30 s || 15 green bananas || 1 invincibility barrel; 1 Ripsaw; 19 green-banana spawn points (class 122) || Bonus Coin bit 36
+|}
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': the same classes, but the first Ripsaw placement, the Ripsaw stop and one Sneek are at different positions (the stop at x = 467 instead of 130). The terrain has two polygons fewer, and the banana layout holds 153 bananas instead of 155. The prototype's saw code differs a lot (no background check, different wood-chip speeds). The second bonus room places its 19 green-banana spawn points differently.
+
+== Technical details ==
+* Level-table record 22 at <code>0x086F7C0C</code> (US); developer name <code>Ripsaw Rage</code> (see [[Level table]]).
+* Record flags <code>0x4</code>: level (0x4).
+* Level-status slot 20, DK Coin bit 17; room name: text 1, line 20.
+* Object list (type 5, entry 109): 313 entries: 310 terrain polygons; zones: 3 camera. See [[Room object lists]].
+* Actor list (type 6, entry 110): 44 placements.
+* Banana layout at <code>0x080D9FE0</code>: 35 cells, 155 bananas (see [[Banana layouts]]).
+* World map: node 3 of area 3 (map room 157).
+* Functions: <code>Ripsaw_Init</code> <code>0x0807057C</code>, <code>Ripsaw_Update</code> <code>0x080706E8</code>, <code>Ripsaw_Resume</code> <code>0x080708EC</code>, <code>RipsawStop_Init</code> <code>0x08070870</code>, <code>RoomFxRipsawRage_Init</code> <code>0x080865D4</code>.
+
+== See also ==
+* [[Mekanos]]
+* [[Demolition Drain-Pipe]]
+* [[Blazing Bazukas]]
+* [[Sneek]]
+
+[[Category:Mekanos]] [[Category:Prototype]]

@@ -1,0 +1,69 @@
+{{Infobox level
+| name = Doorstop Dash
+| image = Doorstop_Dash.png
+| world = [[Lake Orangatanga]]
+| number = 2 of 6
+| type = mill
+| music = Mill Fever (song 1)
+| animal = none
+| bonus = 2 (collect the stars; find the coin)
+| previous = [[Lakeside Limbo]]
+| next = [[Tidal Trouble]]
+| internal = Doorstop Dash
+| record = 3
+}}
+'''Doorstop Dash''' is the second level of [[Lake Orangatanga]]. It is a mill level, played to ''Mill Fever'' (the song shared by the three mill levels), built around metal doors that the Kongs open by pulling handles.
+
+== Overview ==
+The Kongs start at the bottom left, at (29, 1425), and the flagpole stands at (1865, 1451): the route climbs through the mill and comes back down. Fourteen doors (class 136) and fifteen handles (class 135) make up the level's main mechanic. A Kong grabs a handle; a handle linked to a door (placement +0xA = the door id) raises that door by 48 px while it is held and moves with it, and the door closes again at a speed set in its placement (<code>Door_Init</code> <code>0x08065844</code>, <code>DoorHandle_Init</code> <code>0x08065BA0</code>). Holding a handle also pans the camera to a point stored in the handle's placement, so the player can see which door opens. Handles with the id -2 are not linked to any door and simply sink while held.
+
+Four vertical climbing ropes (zone type 5) and three trapdoors (class 190) complete the mill. Fourteen [[Buzz|Buzzes]] and eleven [[Sneek]]s are the enemies.
+
+== Enemies and objects ==
+* '''Enemies''': 14 [[Buzz|Buzzes]] (classes 78, 79), 11 [[Sneek|Sneeks]] (classes 87, 88).
+* '''Barrels and objects''': 3 [[Barrel Cannon|manual barrel cannons]], 1 [[Barrel Cannon|auto-fire barrel cannon]], 1 [[Star Barrel]], 2 DK Barrels, 1 barrel dispenser (Steel Barrels), 3 platforms, 3 trapdoors, 15 door handles, 14 doors.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': none is placed in this level.
+* '''[[DK Coin]]''' (coin bit 1): carried by a [[Koin]] at (1355, 586); a Steel Barrel dispenser (class 187) is placed 108 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 91 single [[Banana|bananas]].
+* '''Other items''': 4 [[Bear Coin]]s; [[Extra Life Balloon]]s: 2 red, 2 green.
+* '''[[Star Barrel]]''' (checkpoint) at (1329, 951).
+* '''Warp barrel''' (class 28, hidden) at (1441, 1166): it sends the Kongs to entry marker 9 at (1734, 853), near the flagpole at (1865, 1451).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 59 <code>BR1 Doorstop Dash</code> || (85, 1095) || collect the stars || 30 s || 60 stars || 2 door handles; 1 door; 60 stars in the banana layout || Bonus Coin bit 2
+|-
+| 2 || 60 <code>BR2 Doorstop Dash</code> || (873, 467) || find the coin || 20 s || — || 2 [[Buzz|Buzzes]] (classes 78, 79); 6 door handles || Bonus Coin bit 3
+|}
+
+== Version differences ==
+* '''EU and JP''': the placements are identical to the US. The object list has 75 entries instead of 91: the US release has 16 thin ceiling-only strips (edge mask 0x56), most of them under small solid blocks about 35 px wide, and the EU/JP lists drop all of them and reshape 13 of those solid blocks. EU and JP are identical.
+* '''Prototype (2005-05-06)''': the 92 placements have the same classes at the same positions as in the US release. One terrain polygon and one camera polygon differ.
+
+== Technical details ==
+* Level-table record 3 at <code>0x086F7078</code> (US); developer name <code>Doorstop Dash</code> (see [[Level table]]).
+* Record flags <code>0x104</code>: level (0x4), rope grabbing (0x100).
+* Level-status slot 1, DK Coin bit 1; room name: text 1, line 1.
+* Object list (type 5, entry 79): 91 entries: 68 terrain polygons; zones: 4 vertical rope, 18 camera; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 80): 92 placements.
+* Banana layout at <code>0x080D7DE0</code>: 31 cells, 91 bananas (see [[Banana layouts]]).
+* World map: node 2 of area 0 (map room 154).
+* Functions: <code>Door_Init</code> <code>0x08065844</code>, <code>Door_Update</code> <code>0x0806592C</code>, <code>DoorHandle_Init</code> <code>0x08065BA0</code>, <code>DoorHandle_Update</code> <code>0x08065C00</code>, <code>Trapdoor_Init</code> <code>0x08075BF8</code>.
+
+== See also ==
+* [[Lake Orangatanga]]
+* [[Lakeside Limbo]]
+* [[Tidal Trouble]]
+* [[Murky Mill]]
+* [[Squeals on Wheels]]
+
+[[Category:Lake Orangatanga]] [[Category:Regional differences]]

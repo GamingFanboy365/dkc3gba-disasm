@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Murky Mill
+| image = Murky_Mill.png
+| world = [[Lake Orangatanga]]
+| number = 5 of 6
+| type = mill
+| music = Mill Fever (song 1)
+| animal = [[Ellie]]
+| bonus = 2 (bash the baddies; find the coin)
+| previous = [[Skidda's Row]]
+| next = [[Belcha's Barn]]
+| internal = Murky Mill
+| record = 6
+}}
+'''Murky Mill''' is the fifth level of [[Lake Orangatanga]], a dark mill played to ''Mill Fever''. The Kongs ride [[Ellie]] for much of it, and the level is built around her fear of [[Sneek]]s.
+
+== Overview ==
+The Kongs start at the bottom left, at (31, 1497), and Ellie's [[Animal Barrel]] is high up near the start, at (418, 138). The flagpole stands at (1815, 1522). The level's room effect (<code>RoomFxMurkyMill_Init</code> <code>0x080863E8</code>) draws a wobbling shape on background layer 2, line by line, around one of ten invisible anchor objects (class 172, <code>MurkyMillFxAnchor</code>), which pass their position to it every frame (<code>RoomFxMurkyMill_DrawShape</code> <code>0x08080230</code>). The player code links the anchors to the Sneeks of their group, and Ellie is scared by a Sneek only in this room (record 6) and only when the anchor is within 49 px. The visual meaning of the shape has not been checked; it fits a lit area in the dark mill.
+
+Two terrain polygons carry the hazard bit 0x400: they are the tops of molten-metal vats, which hurt a Kong who touches them; a thrown partner who lands on them is lost. Barrel dispensers keep supplying barrels and Steel Barrels.
+
+== Enemies and objects ==
+* '''Enemies''': 14 [[Sneek|Sneeks]] (classes 87, 88), 8 [[Buzz|Buzzes]] (classes 77, 79), 8 [[Re-Koil|Re-Koils]] (classes 112, 113).
+* '''Barrels and objects''': 1 [[Barrel Cannon|fixed-direction barrel cannon]], 1 [[Star Barrel]], 2 DK Barrels, 5 barrel dispensers (barrels), 3 barrel dispensers (Steel Barrels), 9 platforms, 1 trapdoor.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': an [[Animal Barrel]] (class 45, parameter 0) at (418, 138) turns the Kongs into [[Ellie]]; a No Animal sign for Ellie (class 43) stands at (1686, 1512); bringing Ellie to it makes the animal vanish and leaves a [[Bear Coin]].
+* '''[[DK Coin]]''' (coin bit 4): carried by a [[Koin]] at (1585, 894); a Steel Barrel dispenser (class 187) is placed 226 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 117 single [[Banana|bananas]].
+* '''Other items''': 3 [[Bear Coin]]s; [[Extra Life Balloon]]s: 1 red, 1 green.
+* '''[[Star Barrel]]''' (checkpoint) at (708, 705).
+* '''Warp barrel''' (class 28, hidden) at (186, 57): it sends the Kongs to entry marker 9 at (1707, 1447), near the flagpole at (1815, 1522).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 65 <code>BR1 Murky Mill</code> || (815, 824) || bash the baddies || 25 s || 4 enemies || 4 [[Buzz|Buzzes]] (class 81); 1 barrel dispenser (barrels) || Bonus Coin bit 8; keeps the animal friend (flag 0x20)
+|-
+| 2 || 66 <code>BR2 Murky Mill</code> || (432, 1295) || find the coin || 15 s || — || 4 [[Buzz|Buzzes]] (class 81) || Bonus Coin bit 9; keeps the animal friend (flag 0x20)
+|}
+
+== Version differences ==
+* '''EU and JP''': identical to the US release (object list, placements and banana layout).
+* '''Prototype (2005-05-06)''': the 85 placements have the same classes, and only one platform is at a different position (25 px lower). The object list differs: the prototype's terrain has no polygon with the hazard bit, so the vat tops are not marked as hazards there, and it has one camera zone fewer. The banana layout has the same number of bananas (117) at different positions.
+
+== Technical details ==
+* Level-table record 6 at <code>0x086F724C</code> (US); developer name <code>Murky Mill</code> (see [[Level table]]).
+* Record flags <code>0x4</code>: level (0x4).
+* Level-status slot 4, DK Coin bit 4; room name: text 1, line 4.
+* Object list (type 5, entry 80): 63 entries: 38 terrain polygons (2 with the hazard bit 0x400); zones: 24 camera; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 81): 85 placements.
+* Banana layout at <code>0x080D8110</code>: 31 cells, 117 bananas (see [[Banana layouts]]).
+* World map: node 5 of area 0 (map room 154).
+* Functions: <code>RoomFxMurkyMill_Init</code> <code>0x080863E8</code>, <code>RoomFxMurkyMill_DrawShape</code> <code>0x08080230</code>, <code>MurkyMillFxAnchor_Init</code> <code>0x0806D158</code>, <code>MurkyMillFxAnchor_Update</code> <code>0x0806D19C</code>. The anchor that scares Ellie is kept in player data +0x3A4.
+
+== See also ==
+* [[Lake Orangatanga]]
+* [[Skidda's Row]]
+* [[Belcha's Barn]]
+* [[Ellie]]
+* [[Sneek]]
+* [[Doorstop Dash]]
+
+[[Category:Lake Orangatanga]] [[Category:Prototype]]

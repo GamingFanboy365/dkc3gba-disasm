@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Bazza's Blockade
+| image = Bazza's_Blockade.png
+| world = [[Cotton-Top Cove]]
+| number = 1 of 6
+| type = coral / cave
+| music = Water World (song 13)
+| animal = [[Enguarde]]
+| bonus = 2 (find the coin; bash the baddies)
+| previous = —
+| next = [[Rocket Barrel Ride]]
+| internal = Bazza's Blockade
+| record = 14
+}}
+'''Bazza's Blockade''' is the first level of [[Cotton-Top Cove]]. It is an underwater coral and cave level played to ''Water World'', named after the [[Bazza]] barracudas that swim across it in endless lines. The Kongs swim it with [[Enguarde]]'s help, and it ends in a separate exit room.
+
+== Overview ==
+The level has no flagpole of its own. The Kongs start at (55, 1207); at (1711, 1208) an invisible trigger (class 48, <code>ExitRoomWarp</code>) sends them to the room "Exit Bazza's Blockade" (record 150), where the [[Koin]] and the flagpole are. The exit room plays ''Cavern Caprice'' and shares the level's DK Coin bit and level-status slot.
+
+The level is completely under water: its four water-level placements put the surface at y = -10, above the top of the room. The 35 Bazza placements (class 105) are invisible spawners that each keep sending out rows of the barracudas (class 106). 16 small decorative fish (classes 241 and 243) swim in the background and have no hitbox. One red [[Koco]] (class 142) drops a [[Bear Coin]] when beaten. Enguarde's [[Animal Barrel]] is near the start.
+
+== Enemies and objects ==
+* '''Enemies''': 35 [[Bazza]] spawners (class 105), 12 [[Koco|Kocos]] (classes 133, 134, 142).
+* '''Barrels and objects''': 1 [[Star Barrel]], 3 DK Barrels.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': an [[Animal Barrel]] (class 45, parameter 1) at (1135, 408) turns the Kongs into [[Enguarde]]; a No Animal sign for Enguarde (class 43) stands at (1515, 1182); bringing Enguarde to it makes the animal vanish and leaves the letter G.
+* '''[[DK Coin]]''' (coin bit 10): in the exit room "Exit Bazza's Blockade" (record 150): a [[Koin]] there carries it, with a Steel Barrel dispenser placed 59 px away.
+* '''[[KONG letters]]''': K/O/N placed as items; G is the No Animal sign's prize.
+* '''Bananas''': the room's banana layout holds 61 single [[Banana|bananas]].
+* '''Other items''': 4 [[Bear Coin]]s.
+* '''[[Star Barrel]]''' (checkpoint) at (228, 1028).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 77 <code>BR1 Bazza's Blockade</code> || (1156, 1317) || find the coin || 15 s || — || 2 [[Bazza]] spawners (class 105); 2 [[Lurchin|Lurchins]] (class 146) || Bonus Coin bit 21; keeps the animal friend (flag 0x20); room flags: water
+|-
+| 2 || 78 <code>BR2 Bazza's Blockade</code> || (541, 153) || bash the baddies || 30 s || 12 enemies || 12 [[Koco|Kocos]] (class 133); an [[Animal Barrel]] for [[Enguarde]] || Bonus Coin bit 22; keeps the animal friend (flag 0x20); room flags: water
+|}
+
+== Version differences ==
+* '''EU and JP''': the only placement difference is the No Animal sign, 4 px lower in EU/JP. One solid polygon is reshaped. EU and JP are identical.
+* '''Prototype (2005-05-06)''': the 88 placements have the same classes at the same positions as in the US release, and the object list is identical. The music index is 14 instead of 13 because of the prototype's extra song.
+
+== Technical details ==
+* Level-table record 14 at <code>0x086F772C</code> (US); developer name <code>Bazza's Blockade</code> (see [[Level table]]).
+* Record flags <code>0xC</code>: level (0x4), water (0x8).
+* Level-status slot 12, DK Coin bit 10; room name: text 1, line 12.
+* Object list (type 5, entry 46): 37 entries: 19 terrain polygons; zones: 17 camera; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 47): 88 placements.
+* Banana layout at <code>0x080D5AF0</code>: 22 cells, 61 bananas (see [[Banana layouts]]).
+* World map: node 1 of area 2 (map room 156).
+* Functions: <code>BazzaSpawner_Init</code> <code>0x08022188</code>, <code>ExitRoomWarp_HandleMessage</code> <code>0x080558D0</code>, <code>AmbientFish_Init</code> <code>0x08022EE8</code>.
+* Record +0x24 is 1 here; that unread field is set only on the four underwater levels and two Exit rooms.
+* Exit room: record 150 <code>Exit Bazza's Blockade</code>, five placements (entry marker, Koin, Steel Barrel dispenser, water-level placement at y = 200, flagpole), music 20 (Cavern Caprice).
+
+== See also ==
+* [[Cotton-Top Cove]]
+* [[Rocket Barrel Ride]]
+* [[Bazza]]
+* [[Enguarde]]
+* [[Fish Food Frenzy]]
+
+[[Category:Cotton-Top Cove]] [[Category:Regional differences]]

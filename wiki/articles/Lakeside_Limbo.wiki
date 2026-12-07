@@ -1,0 +1,68 @@
+{{Infobox level
+| name = Lakeside Limbo
+| image = Lakeside_Limbo.png
+| world = [[Lake Orangatanga]]
+| number = 1 of 6
+| type = stilt
+| music = Stilt Village (song 0)
+| animal = [[Ellie]]
+| bonus = 2 (collect the stars; collect the green bananas)
+| previous = —
+| next = [[Doorstop Dash]]
+| internal = Lakeside Limbo
+| record = 2
+}}
+'''Lakeside Limbo''' is the first level of [[Lake Orangatanga]] and so the first level of the game. It is a stilt level by a lake, played to ''Stilt Village''. [[Ellie]] makes her first appearance here, and it is also the first level with a [[Koin]], a [[Booty Bird]] and [[Sneek]]s.
+
+== Overview ==
+Dixie and Kiddy start at the left end and finish at the flagpole near x = 4590, so the level is a long horizontal stretch. Its record carries the water flag, and five water-level placements (class 36) all fix the lake surface at the same height, y = 303 px, in mode 4, which sets the level directly when the Kongs enter near them (<code>WaterLevelTrigger_Update</code> <code>0x08075EB8</code>); the water does not rise or fall here. Three horizontal rope zones (zone type 7) give hand-over-hand ropes, enabled by the record's rope flag. A lakeside wave effect runs on the background (<code>RoomFxLakeside_Init</code> <code>0x08081174</code>, shared with [[Tidal Trouble]] and [[Kreeping Klasps]]).
+
+Ellie is met in an animal crate about three quarters of the way through. The level also has five Sneeks, which Ellie is afraid of. Floating [[Barrel|barrels]] become platforms on water (<code>Barrel20_StateFloat</code>).
+
+== Enemies and objects ==
+* '''Enemies''': 6 [[Kobble|Kobbles]] (classes 83, 84), 5 [[Sneek|Sneeks]] (class 87), 1 [[Booty Bird]] (class 125).
+* '''Barrels and objects''': 3 [[Barrel|barrels]], 3 [[Barrel Cannon|auto-fire barrel cannons]], 1 [[Star Barrel]], 2 DK Barrels, 1 barrel dispenser (Steel Barrels), 1 breakable plank.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': [[Ellie]] waits in an animal crate (class 37, parameter 0) at (3464, 274) that breaks open when hit; a No Animal sign for Ellie (class 43) stands at (4381, 221); bringing Ellie to it makes the animal vanish and leaves a [[Bear Coin]].
+* '''[[DK Coin]]''' (coin bit 0): carried by a [[Koin]] at (1525, 263); a Steel Barrel dispenser (class 187) is placed 75 px away.
+* '''[[KONG letters]]''': K/O/N placed as items; G is dropped by the [[Booty Bird]] at (3696, 173).
+* '''Bananas''': the room's banana layout holds 59 single [[Banana|bananas]]; 2 [[Banana Bunch|Banana Bunches]].
+* '''Other items''': 10 [[Bear Coin]]s; [[Extra Life Balloon]]s: 3 red, 1 green, 1 blue.
+* '''[[Star Barrel]]''' (checkpoint) at (2301, 186).
+* '''Warp barrel''' (class 28, hidden) at (825, 123): it sends the Kongs to entry marker 99 at (4514, 182), near the flagpole at (4590, 250).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 57 <code>BR1 Lakeside Limbo</code> || (1261, 245) || collect the stars || 20 s || 50 stars || 50 stars in the banana layout || Bonus Coin bit 0
+|-
+| 2 || 58 <code>BR2 Lakeside Limbo</code> || (3228, 260) || collect the green bananas || 30 s || 15 green bananas || 8 green-banana spawn points (class 121) || Bonus Coin bit 1; keeps the animal friend (flag 0x20)
+|}
+
+== Version differences ==
+* '''EU and JP''': the placements are identical to the US. In the object list, solid polygons are added above the top edge of the room (at negative y), sealing the area above the visible level: three long blocks span about x = -126 to 910, 1646 to 2682 and 3972 to 5008, and the wall at the right end is extended upward (it reaches y = -26 instead of starting at y = 52). Both bonus rooms gain one such block each. EU and JP are identical.
+* '''Prototype (2005-05-06)''': all 62 placements have the same classes at the same positions as in the US release. The object list is different: the prototype has none of the US release's 14 camera zones, and 10 of the US terrain polygons are replaced by 14 differently shaped ones. The bonus rooms' rope zones differ slightly.
+
+== Technical details ==
+* Level-table record 2 at <code>0x086F6FDC</code> (US); developer name <code>Lakeside Limbo</code> (see [[Level table]]).
+* Record flags <code>0x10C</code>: level (0x4), water (0x8), rope grabbing (0x100).
+* Level-status slot 0, DK Coin bit 0; room name: text 1, line 0.
+* Object list (type 5, entry 0): 49 entries: 28 terrain polygons; zones: 3 horizontal rope, 14 camera; 4 camera polygons. See [[Room object lists]].
+* Actor list (type 6, entry 1): 62 placements.
+* Banana layout at <code>0x080D2710</code>: 17 cells, 59 bananas (see [[Banana layouts]]).
+* World map: node 1 of area 0 (map room 154).
+* Functions: <code>EllieCrate_HandleMessage</code> <code>0x080186D8</code> (breaks the crate and spawns the animal from <code>EllieCrate_GetAnimalClass</code>), <code>Koin_Init</code> <code>0x08069504</code>, <code>WarpBarrel_HandleMessage</code> <code>0x0801E6B8</code>.
+
+== See also ==
+* [[Lake Orangatanga]]
+* [[Doorstop Dash]]
+* [[Ellie]]
+* [[Bonus Room]]
+
+[[Category:Lake Orangatanga]] [[Category:Regional differences]] [[Category:Prototype]]

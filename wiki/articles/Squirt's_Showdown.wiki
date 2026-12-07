@@ -1,0 +1,44 @@
+{{Infobox level
+| name = Squirt's Showdown
+| image = Squirt's_Showdown.png
+| world = [[Cotton-Top Cove]]
+| number = 6 of 6
+| type = boss (falls)
+| music = Boss Boogie (song 8)
+| animal = [[Ellie]]
+| bonus = none
+| previous = [[Fish Food Frenzy]]
+| next = —
+| internal = Squirt's Showdown
+| record = 19
+}}
+'''Squirt's Showdown''' is the boss level of [[Cotton-Top Cove]], where the Kongs, as [[Ellie]], fight [[Squirt]], a face in the waterfall that sprays water. It is played to ''Boss Boogie''. The remake makes Squirt harder than on the SNES, with more attacks.
+
+== The fight ==
+The room has three placements: the entry marker, which starts the Kongs as Ellie, an [[Animal Barrel]] for Ellie, and Squirt (class 323), the only boss class here. The record has the Ellie water flag (Ellie refills from the waterfall and sprays Squirt's eyes) and the barrel-plane flag 0x400; the map data holds two plane-swap markers, and the room uses the barrel-ride background effect.
+
+Squirt is drawn with four parts (mouth ring, eyes, face and water). His state order is Attack, EyesCycle and Vulnerable, then either NextRound (back to Attack) or Beaten and Defeated. Each eye takes up to two hits, and Squirt can only be hit while his "vulnerable" flag is set. The number of rounds comes from a table of 0x1C-byte pattern records at <code>0x086ED1AC</code> (<code>Squirt_CountRounds</code> <code>0x080310D4</code>). His water comes from three spray emitters (classes 324-326) that share one pool of 27 drops: one sweeps, one fires in a fixed direction and one aims at the player.
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': the same three placements at the same positions (Squirt is class 315 in the prototype's numbering, and his animation banks are 0xF0-0xF3 instead of 0xE6-0xE9). In the prototype's code, a knocked-away Squirt falls more slowly. It has been reported that the level has memory problems in the prototype.
+
+== Technical details ==
+* Level-table record 19 at <code>0x086F7A38</code> (US); developer name <code>Squirt's Showdown</code> (see [[Level table]]).
+* Record flags <code>0x40406</code>: boss (0x2), level (0x4), barrel-plane actors (0x400), Ellie can draw water (0x40000).
+* Level-status slot 17; room name: text 1, line 17.
+* Object list (type 5, entry 143): 10 entries: 8 terrain polygons; zones: 1 pit, 1 camera. See [[Room object lists]].
+* Actor list (type 6, entry 144): 3 placements.
+* Map data (type 7, entry 3): 2 plane-swap markers.
+* Banana layout at <code>0x080DCC90</code>: 0 cells, 0 bananas (see [[Banana layouts]]).
+* World map: node 7 of area 2 (map room 156).
+* Functions: <code>Squirt_Init</code> <code>0x08030DE0</code>, <code>Squirt_Update</code> <code>0x08030E64</code>, <code>Squirt_CountRounds</code> <code>0x080310D4</code>, <code>SquirtSpray_CheckPlayerHit</code> <code>0x08032370</code>.
+* The victory scene in this room spawns the goggled Cranky actor (class 215) instead of the usual class 214.
+
+== See also ==
+* [[Cotton-Top Cove]]
+* [[Fish Food Frenzy]]
+* [[Squirt]]
+* [[Ellie]]
+
+[[Category:Cotton-Top Cove]] [[Category:Bosses]] [[Category:Prototype]]

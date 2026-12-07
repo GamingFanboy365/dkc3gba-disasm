@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Low-G Labyrinth
+| image = Low-G_Labyrinth.png
+| world = [[Mekanos]]
+| number = 5 of 6
+| type = pipe
+| music = Pokey Pipes (song 19)
+| animal = [[Quawks]]
+| bonus = 2 (collect the stars; bash the baddies)
+| previous = [[Blazing Bazukas]]
+| next = [[Kaos Karnage]]
+| internal = Low-G Labyrinth
+| record = 24
+}}
+'''Low-G Labyrinth''' is the fifth level of [[Mekanos]], a pipe level played to ''Pokey Pipes''. Gravity is low there, and [[Quawks]] makes his first appearance.
+
+== Overview ==
+The Kongs climb from (38, 2029) to the flagpole at (1879, 187). Low gravity is switched on by room number: <code>Player_SetLowGravityRoom</code> (<code>0x08064F68</code>) sets a player flag in rooms 24, 95 and 96, which are this level and its two bonus rooms; the movement code then scales the Kongs' speeds. A background effect wobbles background 3 with a sine wave (<code>RoomFxLowG_Init</code> <code>0x08086470</code>, shared with Poisonous Pipeline).
+
+[[Buzz|Buzzes]] fill the level: 79 of its placements are Buzzes, of four classes. Quawks, the purple parrot who carries the Kongs but has no eggs, comes from an [[Animal Barrel]] (parameter 3) and is also the starting animal at the return point of the second bonus room. Two No Animal signs for Quawks are placed. In the second bonus room an animal barrel for [[Squawks]] (parameter 2) is placed among nine Buzzes.
+
+== Enemies and objects ==
+* '''Enemies''': 79 [[Buzz|Buzzes]] (classes 77, 78, 79, 81), 1 [[Krimp]] (class 73).
+* '''Barrels and objects''': 4 [[Barrel|barrels]], 2 [[Barrel Cannon|auto-fire barrel cannons]], 1 [[Star Barrel]], 3 DK Barrels, 1 [[Steel Barrel]], 1 invincibility barrel, 1 barrel dispenser (barrels), 1 barrel dispenser (Steel Barrels).
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': an [[Animal Barrel]] (class 45, parameter 3) at (1283, 2014) turns the Kongs into [[Quawks]]; a No Animal sign for Quawks (class 43) stands at (730, 425); bringing Quawks to it makes the animal vanish and leaves a [[Steel Barrel]]; a No Animal sign for Quawks (class 43) stands at (1127, 593); bringing Quawks to it makes the animal vanish and leaves a [[Bear Coin]].
+* '''[[DK Coin]]''' (coin bit 19): carried by a [[Koin]] at (887, 420); a Steel Barrel dispenser (class 187) is placed 268 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 171 single [[Banana|bananas]].
+* '''Other items''': 6 [[Bear Coin]]s; [[Extra Life Balloon]]s: 1 red.
+* '''[[Star Barrel]]''' (checkpoint) at (1164, 1951).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 95 <code>BR1 Low G Labyrinth</code> || (995, 1863) || collect the stars || 25 s || 80 stars || 80 stars in the banana layout || Bonus Coin bit 39; keeps the animal friend (flag 0x20); the Kongs start as [[Quawks]]
+|-
+| 2 || 96 <code>BR2 Low G Labyrinth</code> || (1474, 1383) || bash the baddies || 40 s || 10 enemies || 10 [[Buzz|Buzzes]] (classes 77, 79); an [[Animal Barrel]] for [[Squawks]] || Bonus Coin bit 40; keeps the animal friend (flag 0x20)
+|}
+
+== Version differences ==
+* '''EU and JP''': one placement differs: a barrel dispenser (class 186) at (1018, 761) in the US release is a single plain [[Barrel]] (class 20) at (1016, 761) in EU/JP. Twenty terrain polygons are reshaped by a few pixels. EU and JP are identical.
+* '''Prototype (2005-05-06)''': a single [[Steel Barrel]] stands where the retail versions have a Steel Barrel dispenser, at about (670, 260). Sixteen US terrain polygons are seven different ones in the prototype. The music index is 20 (the same song, with the prototype's numbering).
+
+== Technical details ==
+* Level-table record 24 at <code>0x086F7D44</code> (US); developer name <code>Low-G Labyrinth</code> (see [[Level table]]).
+* Record flags <code>0x10004</code>: level (0x4), pipe level (0x10000).
+* Level-status slot 22, DK Coin bit 19; room name: text 1, line 22.
+* Object list (type 5, entry 125): 86 entries: 35 terrain polygons; zones: 51 camera. See [[Room object lists]].
+* Actor list (type 6, entry 126): 117 placements.
+* Banana layout at <code>0x080DB230</code>: 38 cells, 171 bananas (see [[Banana layouts]]).
+* World map: node 5 of area 3 (map room 157).
+* Functions: <code>Player_SetLowGravityRoom</code> <code>0x08064F68</code>, <code>RoomFxLowG_Init</code> <code>0x08086470</code>, <code>Buzz77_Init</code> <code>0x08076678</code>.
+* Quawks is actor class 25, which shares every callback with Squawks (class 24) and uses another palette.
+
+== See also ==
+* [[Mekanos]]
+* [[Blazing Bazukas]]
+* [[Kaos Karnage]]
+* [[Quawks]]
+* [[Buzz]]
+* [[Demolition Drain-Pipe]]
+
+[[Category:Mekanos]] [[Category:Regional differences]] [[Category:Prototype]]

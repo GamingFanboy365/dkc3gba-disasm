@@ -1,0 +1,65 @@
+{{Infobox world
+|name=Razor Ridge
+|image=Razor_Ridge_map.png
+|number=7
+|levels=[[Buzzer Barrage]], [[Kong-Fused Cliffs]], [[Floodlit Fish]], [[Pot Hole Panic]], [[Ropey Rumpus]]
+|boss=[[Kroctopus]] ([[Kroctopus Krush]])
+|huts=[[Benny Bear|Benny's Chairlift]], [[Björn Bear|Björn's Chairlift]], [[Cranky's Dojo]], [[Swanky's Dash]]
+|music=Northern Kremisphere (song 2)
+|previous=[[Pacifica]]
+|next=[[Kaos Kore]]
+}}
+'''Razor Ridge''' is a world of rocky cliffs and caves in ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]''. Its paths are linked by two chairlifts run by [[Benny Bear]] and [[Björn Bear]]. In the remake its boss is the new [[Kroctopus]] ([[Kroctopus Krush]]); the SNES boss of this world, [[Barbos]], was moved to [[Pacifica]]. It opens after [[Mekanos]], together with [[K3]] and Pacifica.
+
+== Levels ==
+{| class="wikitable"
+! # !! Level !! Music !! Bonus rooms !! Notes
+|-
+| 1 || [[Buzzer Barrage]] || Cavern Caprice (20) || 2 || Quawks' last level
+|-
+| 2 || [[Kong-Fused Cliffs]] || Rockface Rumble (22) || 2 ||
+|-
+| 3 || [[Floodlit Fish]] || Water World (13) || 2 || underwater, dark; has an exit room
+|-
+| 4 || [[Pot Hole Panic]] || Cavern Caprice (20) || 2 ||
+|-
+| 5 || [[Ropey Rumpus]] || Rockface Rumble (22) || 2 || one bonus barrel is a Parry prize
+|-
+| Boss || [[Kroctopus Krush]] || Arich Boss (14) || none || boss: [[Kroctopus]]
+|}
+
+* '''Ropey Rumpus''' places only one bonus barrel (to record 127). The second bonus room, "BR2 Ropey Rumpus" (record 128), is reached through the No Animal Sign: bringing [[Parry]] to it gives a [[Bonus Barrel]] as the prize (sign prize type 10). A bonus barrel with no placement data takes a room-specific default target, and in Ropey Rumpus that default is room 128 (<code>BonusBarrel_Init</code>).
+* Floodlit Fish ends in "Exit Floodlit Fish" (record 152), which plays Cavern Caprice. The level is darkened, and hitting a [[Gleamin' Bream]] makes it light the way.
+* The [[Kopter]]s of Buzzer Barrage and Pot Hole Panic fly along paths stored in the level's map data.
+* Kroctopus Krush shares the song "Arich Boss" with [[Arich's Ambush]]. Defeating Kroctopus gives a Bonus Coin (id 85) or a [[Bear Coin]].
+
+== Huts and other locations ==
+* '''Benny's Chairlift''' and '''Björn's Chairlift''', the two ends of the chairlift (map actor class MapCableCar). The No.6 wrench (see [[Trade items]]) repairs Björn's lift, which then leads to a cave;
+* [[Cranky's Dojo]] and [[Swanky's Dash]];
+* '''Clifftop Cache''', a [[Banana Bird]] cave;
+* the exit to the [[Northern Kremisphere]].
+
+== Music ==
+The world map plays "Northern Kremisphere" (song 2). See [[Soundtrack]].
+
+== Unused content ==
+The background of Benny's Chairlift (record 173) has a layer 288 pixels wide that holds the left half of the Razor Ridge map in an earlier form, with grey paths.
+
+== Version differences ==
+* '''EU and JP vs US''': the object lists of Ropey Rumpus and of both Kong-Fused Cliffs bonus rooms differ from US. In the EU/JP code Kroctopus also checks whether the player is between its tentacles. See [[Regional differences]].
+* '''Names''': French ''Crête tranchante'', German ''Gipfelgrat'', Spanish ''Cumbre afilada'', Italian ''Cresta del Rasoio'', Japanese カミソりけいこく (the font has no katakana リ, so the hiragana り is used).
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** the chairlift nodes are wired differently in the node table: the unlock lists that retail keeps on the two chairlift nodes sit on separate in-between nodes;
+** Floodlit Fish is never darkened and hitting a Gleamin' Bream does not light it;
+** Kroctopus's bombs appear in place with a blinking fuse instead of falling, and its tentacles are not removed when it is defeated;
+** it has been reported that the prototype marks Kroctopus Krush with banana peels on the map.
+
+== Technical details ==
+* World-map room: 160, area 6. Level records 39-44; bonus-room records 119-128; exit room 152.
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[Pacifica]]
+* [[Kaos Kore]]
+
+[[Category:Razor Ridge]]

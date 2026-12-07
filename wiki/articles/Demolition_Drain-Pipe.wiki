@@ -1,0 +1,67 @@
+{{Infobox level
+| name = Demolition Drain-Pipe
+| image = Demolition_Drain-Pipe.png
+| world = [[Mekanos]]
+| number = 2 of 6
+| type = pipe
+| music = Jangle Bells (song 21)
+| animal = none
+| bonus = 2 (bash the baddies; collect the stars)
+| previous = [[Fire-Ball Frenzy]]
+| next = [[Ripsaw Rage]]
+| internal = Demolition Drainpipe
+| record = 21
+}}
+'''Demolition Drain-Pipe''' is the second level of [[Mekanos]], a pipe level played to ''Jangle Bells''. Much of it is ridden on sleds that slide down the drain-pipes.
+
+== Overview ==
+The level is long and horizontal, from (282, 155) to the flagpole at (12843, 160). Four sleds (class 55, <code>Toboggan</code>) are placed along it. A sled rides along the top edge of a slide zone (zone type 3, nine in the level), can leave it and land again; the level's record has the toboggan flag 0x80 and the pipe-level flag 0x10000. Only this level, Tearaway Toboggan and Surf's Up have sleds. 33 [[Buzz|Buzzes]] and seven [[Knik-Knak]]s are the enemies; 13 static pipe sprites (class 192) decorate the pipes. There is no animal friend.
+
+The barrel to the first bonus room starts hidden.
+
+== Enemies and objects ==
+* '''Enemies''': 33 [[Buzz|Buzzes]] (class 77), 7 [[Knik-Knak|Knik-Knaks]] (class 137).
+* '''Barrels and objects''': 2 [[Barrel Cannon|auto-fire barrel cannons]], 1 [[Barrel Cannon|fixed-direction barrel cannon]], 1 [[Star Barrel]], 4 DK Barrels, 1 barrel dispenser (Steel Barrels), 4 sleds.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': none is placed in this level.
+* '''[[DK Coin]]''' (coin bit 16): carried by a [[Koin]] at (12500, 161); a Steel Barrel dispenser (class 187) is placed 239 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 118 single [[Banana|bananas]]; 2 [[Banana Bunch|Banana Bunches]].
+* '''Other items''': 3 [[Bear Coin]]s.
+* '''[[Star Barrel]]''' (checkpoint) at (5816, 249).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 89 <code>BR1 Demolition Drainpipe</code> || (3395, 138) || bash the baddies || 10 s || 6 enemies || 6 [[Knik-Knak|Knik-Knaks]] (class 137); 1 sled || Bonus Coin bit 33; the barrel starts hidden
+|-
+| 2 || 90 <code>BR2 Demolition Drainpipe</code> || (10261, 349) || collect the stars || 10 s || 20 stars || 2 [[Buzz|Buzzes]] (class 77); 1 [[Barrel Cannon|fixed-direction barrel cannon]]; 1 sled; 20 stars in the banana layout || Bonus Coin bit 34
+|}
+
+== Version differences ==
+* '''EU and JP''': two placements moved: the letter O is 10 px higher and an auto-fire barrel cannon near the start is at (96, 215) instead of (101, 206). One terrain polygon is reshaped. The banana layout has the same number of bananas at different positions. EU and JP are identical.
+* '''Prototype (2005-05-06)''': near the end, the prototype places a single [[Steel Barrel]] where the retail versions have a Steel Barrel dispenser (class 187), which brings a new barrel back when one is used. Twelve floor polygons differ. In the prototype's code the sled uses one ground probe instead of three and has no landing/crash sound. The music index is 22 (the same song, with the prototype's numbering).
+
+== Technical details ==
+* Level-table record 21 at <code>0x086F7B70</code> (US); developer name <code>Demolition Drainpipe</code> (see [[Level table]]).
+* Record flags <code>0x10084</code>: level (0x4), sled (toboggan) room (0x80), pipe level (0x10000).
+* Level-status slot 19, DK Coin bit 16; room name: text 1, line 19.
+* Object list (type 5, entry 124): 141 entries: 70 terrain polygons; zones: 9 sled slide, 62 camera. See [[Room object lists]].
+* Actor list (type 6, entry 125): 84 placements.
+* Banana layout at <code>0x080DAE50</code>: 36 cells, 118 bananas (see [[Banana layouts]]).
+* World map: node 2 of area 3 (map room 157).
+* Functions: <code>Toboggan_Init</code> <code>0x0801649C</code>, <code>Toboggan_Update</code> <code>0x0801671C</code>, <code>Toboggan_HandleMessage</code> <code>0x0801691C</code>, <code>DrainpipeDecor_Init</code> <code>0x0801A920</code>.
+
+== See also ==
+* [[Mekanos]]
+* [[Fire-Ball Frenzy]]
+* [[Ripsaw Rage]]
+* [[Low-G Labyrinth]]
+
+[[Category:Mekanos]] [[Category:Regional differences]] [[Category:Prototype]]

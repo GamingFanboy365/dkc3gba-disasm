@@ -1,0 +1,77 @@
+[[File:DKC3_GBA_credits_background.png|thumb|The background of the credits room (record 232); the names scroll over it as sprites.]]
+The '''credits''' of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'' scroll past after [[Kastle Kaos]], when [[Donkey Kong]] and [[Diddy Kong]] have been freed. They can also be played at any time with the [[Cheat codes|cheat code]] <code>KREDITS</code>. The whole text is a single string in the game's secondary text bank (string id 10000), shared by all languages of a version. The song is "Credits" (song 30); see [[Soundtrack]].
+
+== Contents ==
+The credits are headed "DONKEY KONG 3 / TEAM GBA". The roles, in order (US text):
+
+{| class="wikitable"
+! Section !! Roles !! Names
+|-
+| Software || Lead programmer; game programmers || Trevor Attwood leads; three game programmers
+|-
+| Graphics || Level graphics; sprites; world maps || one artist each (sprites: Keri Gunn)
+|-
+| Game design || || Gary Richards
+|-
+| Music score & sound || || David Wise
+|-
+| Team Q.A. || || one tester on the team
+|-
+| Original DKC3 team || the SNES game's staff || six people, given by initials only (among them T. Attwood and E. Novakovic)
+|-
+| Quality assurance || head of Rare Q.A.; two lead testers; eight Rare Q.A. testers ||
+|-
+| Nintendo (NCL) || testing by Super Mario Club; project management; screen-text translation; thanks || four names besides Super Mario Club
+|-
+| Nintendo of America || thanks || twelve names
+|-
+| Special thanks || || four names, including Chris and Tim Stamper
+|-
+| Producer || || Kensuke Tanabe
+|-
+| Executive producer || || Satoru Iwata
+|}
+
+The list ends with Nintendo's copyright notice for the game, scenario, music and program, the line "© 1996-2005 Nintendo" and "Game By Rare".
+
+Trevor Attwood, the lead programmer, is also the only person from the original SNES team named again in the GBA team; the unused test room "Trev's Test Level" is presumably named after him (see [[Unused content]]).
+
+== Pictures ==
+Fourteen animated sprites are scattered through the credits, in blank rows between the sections. They come from the animation banks of [[Dixie Kong]] (first), [[Sneek]], [[Bristles]], [[Nid]], [[Bazuka]], [[Re-Koil]], [[Krumple]], [[Swoopy]], [[Kobble]] and [[Skidda]] (one shared bank), [[Bazza]], [[Kopter]], [[Koin]] and [[Koindozer]] (one shared bank), [[Karbine]] and [[Kiddy Kong]] (last). The table is at <code>0x086F3314</code> (US): 14 records of 12 bytes, each with an animation bank, the credits line it replaces, an animation number and a draw setting.
+
+== How it is shown ==
+* The credits are game mode 12 in room 232 ("CREDITS"). <code>Credits_BuildRows</code> lays out 18 rows, 12 pixels apart, taking each row either from the text or from the picture table (<code>Credits_FindPicture</code>).
+* <code>Credits_Scroll</code> moves them up one pixel per frame, or three while A is held.
+* After the Kastle Kaos rescue scene, an old ape (actor class 286) speaks his last line and starts an iris wipe into room 232. The KREDITS cheat goes to the same room directly.
+
+== Version differences ==
+{| class="wikitable"
+! !! Prototype (2005-05-06) !! US and JP !! EU
+|-
+| Sprites || Keri Wood || Keri Gunn || Keri Gunn
+|-
+| Design heading || DESIGN || GAME DESIGN || GAME DESIGN
+|-
+| Music heading || MUSIC SCORE & SOUND, with a second line "Music & SFX" || MUSIC SCORE & SOUND || MUSIC SCORE & SE
+|-
+| Manual || Leigh Loveday || not credited || not credited
+|-
+| Original DKC3 team || initials || initials || full names, plus Mark Wilson
+|-
+| Nintendo staff || initials, partly different people (translation: K. Nakamichi) || full names (translation: Norihide Sasaki) || as US
+|-
+| Localisation || none || none || "European Localization" block: coordination and German, French, Spanish and Italian translators, and a validation and testing team
+|-
+| Producer || S. Miyamoto || Kensuke Tanabe || Kensuke Tanabe
+|-
+| Copyright || (c) 1996, 2005 || (c) 1996-2005 || (c) 1996-2005
+|}
+
+In the prototype the credits are split into two strings (10000 and 10001).
+
+== See also ==
+* [[Story of Donkey Kong Country 3]]
+* [[Cheat codes]]
+* [[Text format]]
+
+[[Category:Regional differences]] [[Category:Prototype]]

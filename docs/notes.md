@@ -213,7 +213,7 @@ green bananas, 5 level warp** (has an intro but no gameplay, and no room uses it
 - Layer block +0xA/+0xC/+0x10: copied to layer +0x30/+0x34/+0x38, but those layer fields' consumers were not traced [tentative: scroll factors].
 - Why 0x2000 and 0x4000 both exist: every reader tests them together with identical effect. They may have differed in an earlier build.
 - Class 3 placement +0x14: no reader found in EnterLevel or PlayerKongs_Spawn.
-- BR2 Ropey Rumpus (128) and BR2 Stampede Sprint (140) have records, but no bonus barrel targets them in any version. Ropey Rumpus has only a barrel to 127; Stampede Sprint has barrels to 139 and 233. These are probably cut rooms, with 233 replacing 140 [tentative].
+- BR2 Ropey Rumpus (128) and BR2 Stampede Sprint (140) have no placed bonus barrel. They are reached through Parry's No Animal Sign prize instead. `NoAnimalSignPrize_SpawnItem` turns prize type 10 into class 16 (Bonus Barrel) with no placement data, and `BonusBarrel_Init` then picks the target from the current room: room 0x2B (Ropey Rumpus) → 0x80, room 0x33 (Stampede Sprint) → 0x8C.
 - Bonus type 5 (level warp) has intro text and a background but no gameplay handler, and no record uses it.
 
 ### Names
@@ -1618,5 +1618,4 @@ asset extraction (`tools/extract.py`), Swanky's Dash courses, BG layer scroll fi
 * Level record `+0x18` / `+0x24` (no reader), flags 0x2000 vs 0x4000 (same effect), class 3 placement `+0x14`.
 * Zone types 0xC / 0xD / 0x18 and wall type 0x11 (no reader, no data); the type-0x19 map trigger's visible effect.
 * Sound controllers 0x18 / 0x64 (no effect / write-only); text codes 0x0F-0x12 (icons without a sprite).
-* Why BR2 Ropey Rumpus (128) and BR2 Stampede Sprint (140) have records that no barrel leads to [tentative: cut rooms].
 * Review the names still marked [tentative] in the symbol files.

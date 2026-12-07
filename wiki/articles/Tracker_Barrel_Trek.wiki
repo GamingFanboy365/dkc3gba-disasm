@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Tracker Barrel Trek
+| image = Tracker_Barrel_Trek.png
+| world = [[Cotton-Top Cove]]
+| number = 4 of 6
+| type = falls (barrel ride)
+| music = Waterfall (song 17)
+| animal = [[Ellie]]
+| bonus = 2 (collect the stars; bash the baddies)
+| previous = [[Kreeping Klasps]]
+| next = [[Fish Food Frenzy]]
+| internal = Tracker Barrel Trek
+| record = 17
+}}
+'''Tracker Barrel Trek''' is the fourth level of [[Cotton-Top Cove]], a waterfall barrel-ride level played to ''Waterfall''. The Kongs climb a waterfall in [[Tracker Barrel]]s, which follow them sideways, and ride [[Ellie]] part of the way.
+
+== Overview ==
+The level climbs from (28, 1487) to the flagpole at (1842, 147). A Tracker Barrel (class 173) holds the Kong for 30 frames, blasts upward, and then follows the player's x position within its range (<code>TrackerBarrel_Init</code> <code>0x080759E8</code>). Like [[Rocket Barrel Ride]], the level uses two planes: 16 floor polygons are on the back plane, eight plane-swap markers are in the map data, and both bonus barrels sit on the back plane.
+
+The record has the Ellie water flag, so Ellie can draw and spray water here. Her [[Animal Barrel]] is in the lower part of the level. Unusually, the level has no Steel Barrel dispenser near its [[Koin]]; Ellie's No Animal sign gives a [[Steel Barrel]] as its prize. 81 bananas are placed as actors (class 346).
+
+== Enemies and objects ==
+* '''Enemies''': 14 [[Buzz|Buzzes]] (classes 77, 78, 79, 81), 10 [[Krumple|Krumples]] (classes 94, 95), 6 [[Bristles]] (class 74), 2 [[Re-Koil|Re-Koils]] (class 112).
+* '''Barrels and objects''': 2 [[Barrel Cannon|auto-fire barrel cannons]], 3 [[Barrel Cannon|fixed-direction barrel cannons]], 1 [[Star Barrel]], 3 DK Barrels, 10 [[Tracker Barrel|Tracker Barrels]].
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': an [[Animal Barrel]] (class 45, parameter 0) at (502, 909) turns the Kongs into [[Ellie]]; a No Animal sign for Ellie (class 43) stands at (1333, 200); bringing Ellie to it makes the animal vanish and leaves a [[Steel Barrel]].
+* '''[[DK Coin]]''' (coin bit 13): carried by a [[Koin]] at (1146, 256).
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 20 single [[Banana|bananas]], and 81 more bananas are placed as actors (classes 346); 1 [[Banana Bunch|Banana Bunches]].
+* '''Other items''': 3 [[Bear Coin]]s.
+* '''[[Star Barrel]]''' (checkpoint) at (474, 1157).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 83 <code>BR1 Tracker Barrel Trek</code> || (1672, 1194) || collect the stars || 25 s || 70 stars || 2 [[Tracker Barrel|Tracker Barrels]]; 70 stars in the banana layout || Bonus Coin bit 27; the barrel is on the back plane; room flags: barrel-plane code
+|-
+| 2 || 84 <code>BR2 Tracker Barrel Trek</code> || (644, 792) || bash the baddies || 25 s || 7 enemies || 7 [[Knik-Knak|Knik-Knaks]] (class 137); 2 [[Tracker Barrel|Tracker Barrels]] || Bonus Coin bit 28; keeps the animal friend (flag 0x20); the Kongs start as [[Ellie]]; the barrel is on the back plane; room flags: Ellie water, barrel-plane code
+|}
+
+== Version differences ==
+* '''EU and JP''': one placement differs. Where the US release has a [[Krumple]] of class 94 at (409, 525), EU and JP have one of class 95 at (414, 507), with different placement data. (Classes 94 and 95 share their code and art.) The object list is identical. EU and JP are identical.
+* '''Prototype (2005-05-06)''': the same classes; the first Tracker Barrel is 23 px lower. Three terrain polygons differ. It has been reported that the waterfall graphics are misaligned in the prototype.
+
+== Technical details ==
+* Level-table record 17 at <code>0x086F7900</code> (US); developer name <code>Tracker Barrel Trek</code> (see [[Level table]]).
+* Record flags <code>0x40404</code>: level (0x4), barrel-plane actors (0x400), Ellie can draw water (0x40000).
+* Level-status slot 15, DK Coin bit 13; room name: text 1, line 15.
+* Object list (type 5, entry 141): 65 entries: 31 terrain polygons (16 on the back plane, bit 0x2000); zones: 1 pit, 32 camera; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 142): 151 placements.
+* Map data (type 7, entry 1): 8 plane-swap markers.
+* Banana layout at <code>0x080DC9F0</code>: 9 cells, 20 bananas (see [[Banana layouts]]).
+* World map: node 24 of area 2 (map room 156).
+* Functions: <code>TrackerBarrel_Init</code> <code>0x080759E8</code>, <code>TrackerBarrel_HandleMessage</code> <code>0x08075A6C</code>, <code>RoomFxBarrelRide_Init</code> <code>0x08083354</code>.
+
+== See also ==
+* [[Cotton-Top Cove]]
+* [[Kreeping Klasps]]
+* [[Fish Food Frenzy]]
+* [[Tracker Barrel]]
+* [[Ellie]]
+* [[Rocket Barrel Ride]]
+
+[[Category:Cotton-Top Cove]] [[Category:Regional differences]] [[Category:Prototype]]

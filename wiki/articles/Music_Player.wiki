@@ -1,0 +1,66 @@
+[[File:Music_Player_arrows.gif|thumb|The arrow sprite of the Music Player's rings (animation bank 191).]]
+The '''Music Player''' is the sound test of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]''. It plays any of the game's 31 songs and shows each one's official name. It is opened by entering the [[Cheat codes|cheat code]] <code>MUSIC</code>; no menu entry leads to it.
+
+== Use ==
+* The screen shows the heading "Music Player" and the name of the current song over the menu background. Three rings of arrow sprites turn around the centre of the screen, and the sprites grow while the song plays new notes on their sound channels and shrink again otherwise.
+* '''Up''' and '''Down''' step to the previous or next song, with a click sound, and start it at once. The list wraps around at both ends.
+* '''B''' leaves the screen. It returns to the title screen, or to the main menu once the Extras have been unlocked.
+* It opens on song 0, "Stilt Village".
+
+== Song list ==
+The list is text string 19. The numbers are the song ids; see [[Soundtrack]] for where each song is used.
+
+{| class="wikitable"
+! # !! Name !! # !! Name
+|-
+| 0 || Stilt Village || 16 || Win Bonus
+|-
+| 1 || Mill Fever || 17 || Waterfall
+|-
+| 2 || Northern Kremisphere || 18 || Nuts and Bolts
+|-
+| 3 || Intro Tune 1 || 19 || Pokey Pipes
+|-
+| 4 || Intro Tune 2 || 20 || Cavern Caprice
+|-
+| 5 || Frosty Frolics || 21 || Jangle Bells
+|-
+| 6 || Bonus Time || 22 || Rockface Rumble
+|-
+| 7 || Bonus Lose || 23 || Jungle Jitter
+|-
+| 8 || Boss Boogie || 24 || Crystal Chasm
+|-
+| 9 || Brothers Bear || 25 || Cranky's Dojo
+|-
+| 10 || Banana Queen (EU, JP: Jungle Ambience) || 26 || Chase
+|-
+| 11 || Treetop Tumble || 27 || Cranky's Dojo 2
+|-
+| 12 || Enchanted River || 28 || Funky's Game
+|-
+| 13 || Water World || 29 || Game Over
+|-
+| 14 || Arich Boss || 30 || Credits
+|-
+| 15 || Win Level || ||
+|}
+
+== Version differences ==
+* '''Song 10''' is called "Banana Queen" in US and "Jungle Ambience" in EU English and JP. The French, German, Spanish and Italian lists translate "Banana Queen".
+* '''Enchanted River''' (song 12): in EU and JP, <code>MusicPlayer_Update</code> switches the song to its underwater mix, so only the underwater version is heard. In US the swim-mix code does not run on this screen, and the land and underwater parts play together.
+* '''Heading''': "Music Player" in English, "Musiques" in French, "Musik-Maschine" in German, "Reproductor" in Spanish, "Jukebox" in Italian and "MUSIC PLAYER" in Japanese. The Japanese version keeps the song names in English.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the screen already exists (prototype frontend screen 16), but the text bank has no Music Player strings and the cheat check always fails, so nothing leads to it and its songs have no official names.
+
+== Technical details ==
+* Frontend screen 18 (room 189, FRONTEND background), with callbacks <code>MusicPlayer_Init</code> (US <code>0x080788AC</code>), <code>MusicPlayer_Update</code> (<code>0x08078A08</code>), <code>MusicPlayer_Draw</code> (<code>0x08078AC4</code>), <code>MusicPlayer_VBlank</code> and <code>MusicPlayer_Exit</code>. See [[Title screen and menus]].
+* The song list is a table of 31 pairs {song id, text line} at <code>0x086EF23C</code> (US); in the retail game each song's id and line are equal. The ring sprites use animation bank 191 (0xBF) and the ring layout table at <code>0x086EF2B8</code>.
+* <code>MusicPlayer_UpdateRing</code> scales the sprites using <code>MusicPlayer_TrackHasNewNotes</code>, which counts sound channels of a track that have just started a note.
+* The only call that opens screen 18 is in <code>TextEntry_Submit</code>, after the MUSIC code has been entered.
+
+== See also ==
+* [[Soundtrack]]
+* [[Cheat codes]]
+* [[Sound driver]]
+
+[[Category:Regional differences]] [[Category:Prototype]]

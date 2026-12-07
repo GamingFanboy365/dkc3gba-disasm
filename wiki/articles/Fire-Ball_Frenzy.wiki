@@ -1,0 +1,68 @@
+{{Infobox level
+| name = Fire-Ball Frenzy
+| image = Fire-Ball_Frenzy.png
+| world = [[Mekanos]]
+| number = 1 of 6
+| type = factory
+| music = Nuts and Bolts (song 18)
+| animal = [[Squitter]]
+| bonus = 2 (bash the baddies; collect the green bananas)
+| previous = —
+| next = [[Demolition Drain-Pipe]]
+| internal = Fire-Ball Frenzy
+| record = 20
+}}
+'''Fire-Ball Frenzy''' is the first level of [[Mekanos]], a factory level played to ''Nuts and Bolts''. [[Karbine]]s, owls with fireball cannons, fire at the Kongs from the background, and [[Squitter]] makes his first appearance.
+
+== Overview ==
+The Kongs climb from (20, 2078) to the flagpole at (1838, 306). The 36 Karbines (classes 163 and 164; class 164 follows the player's height) lob fireballs at the spot where the Kongs were; the fireballs burst into flames on landing. Karbines cannot be beaten. Eight terrain polygons carry the hazard bit 0x400: these are the tops of the molten-metal vats. Ten horizontal rope zones give hanging ropes; this level is one of the rooms with the 0x2000 flag, which snaps the rope grab height to a 24-px grid. 26 flame bursts (class 197) and a looping metal roller (class 357) are background decoration.
+
+The only Squitter [[Animal Barrel]] for this level is inside its first bonus room, whose record has the flag for keeping the animal friend on return. Squitter's No Animal sign is in the main level, at (1215, 1480).
+
+== Enemies and objects ==
+* '''Enemies''': 36 [[Karbine|Karbines]] (classes 163, 164), 5 [[Bristles]] (classes 74, 75), 3 [[Buzz|Buzzes]] (class 77), 1 [[Knik-Knak]] (class 137).
+* '''Barrels and objects''': 1 [[Star Barrel]], 4 DK Barrels, 1 barrel dispenser (Steel Barrels), 13 platforms.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': a No Animal sign for Squitter (class 43) stands at (1215, 1480); bringing Squitter to it makes the animal vanish and leaves a [[Bear Coin]].
+* '''[[DK Coin]]''' (coin bit 15): carried by a [[Koin]] at (1255, 494); a Steel Barrel dispenser (class 187) is placed 100 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 116 single [[Banana|bananas]]; 1 [[Banana Bunch|Banana Bunches]].
+* '''Other items''': 3 [[Bear Coin]]s.
+* '''[[Star Barrel]]''' (checkpoint) at (620, 852).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 87 <code>BR1 Fireball Frenzy</code> || (466, 1447) || bash the baddies || 20 s || 10 enemies || 10 [[Buzz|Buzzes]] (classes 77, 78, 79); an [[Animal Barrel]] for [[Squitter]] || Bonus Coin bit 31; keeps the animal friend (flag 0x20)
+|-
+| 2 || 88 <code>BR2 Fireball Frenzy</code> || (1796, 544) || collect the green bananas || 40 s || 15 green bananas || 2 [[Karbine|Karbines]] (class 163); 8 green-banana spawn points (class 121) || Bonus Coin bit 32
+|}
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': the 109 placements have the same classes at the same positions. Ten rope zones, seven terrain polygons and two camera zones differ in shape. The prototype has a single Karbine fireball class (retail has two, 165 and 166). It has been reported that the Karbines lag behind their platform in the prototype.
+
+== Technical details ==
+* Level-table record 20 at <code>0x086F7AD4</code> (US); developer name <code>Fire-Ball Frenzy</code> (see [[Level table]]).
+* Record flags <code>0x2104</code>: level (0x4), rope grabbing (0x100), rope height on a 24-px grid (0x2000).
+* Level-status slot 18, DK Coin bit 15; room name: text 1, line 18.
+* Object list (type 5, entry 59): 114 entries: 69 terrain polygons (8 with the hazard bit 0x400); zones: 10 horizontal rope, 35 camera. See [[Room object lists]].
+* Actor list (type 6, entry 60): 109 placements.
+* Banana layout at <code>0x080D6BD0</code>: 32 cells, 116 bananas (see [[Banana layouts]]).
+* World map: node 1 of area 3 (map room 157).
+* Functions: <code>Karbine_Init</code> <code>0x08065E18</code>, <code>Karbine_Update</code> <code>0x08065E6C</code>, <code>FlameBurst_Init</code> <code>0x08055904</code>, <code>FactoryRoller_Init</code> <code>0x0801A8E0</code>.
+
+== See also ==
+* [[Mekanos]]
+* [[Demolition Drain-Pipe]]
+* [[Karbine]]
+* [[Squitter]]
+* [[Blazing Bazukas]]
+
+[[Category:Mekanos]] [[Category:Prototype]]

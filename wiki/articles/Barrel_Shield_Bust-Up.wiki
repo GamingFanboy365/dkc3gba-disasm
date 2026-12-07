@@ -1,0 +1,69 @@
+{{Infobox level
+| name = Barrel Shield Bust-Up
+| image = Barrel_Shield_Bust-Up.png
+| world = [[Kremwood Forest]]
+| number = 4 of 6
+| type = tree
+| music = Treetop Tumble (song 11)
+| animal = none
+| bonus = 2 (find the coin; collect the green bananas)
+| previous = [[Squeals on Wheels]]
+| next = [[Bobbing Barrel Brawl]]
+| internal = Barrel Shield Bust-Up
+| record = 8
+}}
+'''Barrel Shield Bust-Up''' is the fourth level of [[Kremwood Forest]], a treetop level played to ''Treetop Tumble''. [[Minkey]]s throw acorns from holes in the trees, and barrel shields block them.
+
+== Overview ==
+The level is a climb from the bottom, (109, 6093), to the flagpole near the top, (457, 332). It is built around 61 Minkeys (class 107). A Minkey has no hitbox at all, so it cannot be hurt; it waits a delay from its placement and then throws an acorn sideways at regular intervals (<code>Minkey_Init</code> <code>0x0806DC8C</code>, <code>Minkey_ThrowAcorn</code> <code>0x0806DD78</code>). The ten barrel shields (classes 109 and 110) carry a sensor that breaks the acorns that hit them. Eight vertical climbing ropes (zone type 5), three breakable walls and three [[TNT Barrel]]s are also placed.
+
+This level was the first of Kremwood Forest on the SNES. The remake moves it to fourth place on the map, but the level table keeps the old order, so this record (8) comes before [[Springin' Spiders]] (11).
+
+== Enemies and objects ==
+* '''Enemies''': 61 [[Minkey|Minkeys]] (class 107), 8 [[Sneek|Sneeks]] (classes 87, 88), 3 [[Buzz|Buzzes]] (classes 77, 81), 1 [[Nid]] (class 123).
+* '''Barrels and objects''': 1 [[Barrel Cannon|auto-fire barrel cannon]], 1 [[Star Barrel]], 4 DK Barrels, 3 [[TNT Barrel|TNT Barrels]], 1 barrel dispenser (Steel Barrels), 3 breakable walls, 10 barrel shields.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': none is placed in this level.
+* '''[[DK Coin]]''' (coin bit 5): carried by a [[Koin]] at (150, 1629); a Steel Barrel dispenser (class 187) is placed 62 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 82 single [[Banana|bananas]].
+* '''Other items''': 2 [[Bear Coin]]s.
+* '''[[Star Barrel]]''' (checkpoint) at (281, 3261).
+* '''Warp barrel''' (class 28, hidden) at (392, 4343): it sends the Kongs to entry marker 2 at (390, 278), near the flagpole at (457, 332).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 67 <code>BR1 Barrel Shield Bustup</code> || (294, 3720) || find the coin || 15 s || — || 6 [[Minkey|Minkeys]] (class 107) || Bonus Coin bit 11
+|-
+| 2 || 68 <code>BR2 Barrel Shield Bust Up</code> || (527, 184) || collect the green bananas || 30 s || 10 green bananas || 3 [[Minkey|Minkeys]] (class 107); 4 green-banana spawn points (class 121) || Bonus Coin bit 12
+|}
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': on the prototype's world map this level is node 1 of Kremwood Forest, the SNES order. The 113 placements have the same classes, with three Minkeys 3 px lower. The terrain was rebuilt: the prototype's object list has 177 entries (US 119), with 110 terrain polygons, many of them ceiling-only, where the US release has 52 others. The second bonus room asks for '''15''' green bananas in the prototype and 10 in the retail versions, and has one camera zone more in the US release.
+
+== Technical details ==
+* Level-table record 8 at <code>0x086F7384</code> (US); developer name <code>Barrel Shield Bust-Up</code> (see [[Level table]]).
+* Record flags <code>0x104</code>: level (0x4), rope grabbing (0x100).
+* Level-status slot 6, DK Coin bit 5; room name: text 1, line 6.
+* Object list (type 5, entry 107): 119 entries: 95 terrain polygons; zones: 8 vertical rope, 15 camera; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 108): 113 placements.
+* Banana layout at <code>0x080D9980</code>: 22 cells, 82 bananas (see [[Banana layouts]]).
+* World map: node 4 of area 1 (map room 155).
+* Functions: <code>Minkey_Init</code> <code>0x0806DC8C</code>, <code>Minkey_ThrowAcorn</code> <code>0x0806DD78</code>, <code>MinkeyAcorn_HandleMessage</code> <code>0x0806DDD0</code> (message 0x19 from a barrel shield breaks the acorn), <code>BarrelShield_Update</code> <code>0x080723C8</code>, <code>BreakableWall_Init</code> <code>0x08055C8C</code>.
+
+== See also ==
+* [[Kremwood Forest]]
+* [[Squeals on Wheels]]
+* [[Bobbing Barrel Brawl]]
+* [[Minkey]]
+* [[Springin' Spiders]]
+
+[[Category:Kremwood Forest]] [[Category:Prototype]]

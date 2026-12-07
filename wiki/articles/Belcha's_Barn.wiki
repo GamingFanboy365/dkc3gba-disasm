@@ -1,0 +1,46 @@
+{{Infobox level
+| name = Belcha's Barn
+| image = Belcha's_Barn.png
+| world = [[Lake Orangatanga]]
+| number = 6 of 6
+| type = boss (mill)
+| music = Boss Boogie (song 8)
+| animal = none
+| bonus = none
+| previous = [[Murky Mill]]
+| next = —
+| internal = Belchas' Barn - Boss
+| record = 7
+}}
+'''Belcha's Barn''' is the boss level of [[Lake Orangatanga]], where Dixie and Kiddy fight [[Belcha]], a giant barrel. It is played to ''Boss Boogie'', the theme shared by most bosses. In the remake the barn has a mill background; the SNES original used a factory.
+
+== The fight ==
+The room holds only six placements: the entry marker, a DK Barrel, Belcha (class 244), a spiked drum (class 247), a trapdoor and a floor plank (class 248). The object list has seven terrain polygons, two pit zones and two camera zones, and the banana layout holds four bananas.
+
+Belcha's attack cycle is Idle, BeginAttack, Attack and Hop. In the Attack state he spits a barrel (class 245), and the barrel releases a Knik-Knak (class 246). The Kongs throw these Knik-Knaks into his mouth: when Belcha finds a Knik in sensor slot 2 or 4 he goes to his Hurt state, and each hit pushes him back towards the pit. The spiked drum on its axle hurts on contact and plays a looping grinding sound whose volume follows the distance to the Kongs (<code>SpikedRoller_Init</code> <code>0x08028044</code>).
+
+After the last hit, <code>Belcha_StateDefeated</code> (<code>0x08027360</code>) sinks him with a few bounces, drops the floor plank (it gets gravity and falls away), spawns the reward and calls <code>Boss_SetDefeated</code>. The reward is a [[Bonus Coin]] (the record's Bonus Coin bit is 10), or a [[Bear Coin]] if that coin is already collected.
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': the same six placements at the same positions (with the prototype's class numbers, Belcha is class 245). One pit zone differs. It has been reported that the level has no flag on the prototype's world map. In the prototype's code, knocked-away Knik-Knaks from Belcha fall more slowly (maximum fall speed 0x400 instead of 0x600), and the floor plank uses animation bank 0x125 (US 0x11E).
+
+== Technical details ==
+* Level-table record 7 at <code>0x086F72E8</code> (US); developer name <code>Belchas' Barn - Boss</code> (see [[Level table]]).
+* Record flags <code>0x6</code>: boss (0x2), level (0x4).
+* Level-status slot 5, Bonus Coin bit 10; room name: text 1, line 5.
+* Object list (type 5, entry 82): 11 entries: 7 terrain polygons; zones: 2 pit, 2 camera. See [[Room object lists]].
+* Actor list (type 6, entry 83): 6 placements.
+* Banana layout at <code>0x080D8960</code>: 1 cells, 4 bananas (see [[Banana layouts]]).
+* World map: node 7 of area 0 (map room 154).
+* Functions: <code>Belcha_Init</code> <code>0x08026768</code>, <code>Belcha_Update</code> <code>0x08026A30</code>, <code>Belcha_StateDefeated</code> <code>0x08027360</code>, <code>BelchaBarrel_Init</code> <code>0x08027568</code>, <code>BelchaKnik_Init</code> <code>0x0802777C</code>, <code>SpikedRoller_Init</code> <code>0x08028044</code>, <code>BelchaFloorPlank_Init</code> <code>0x080280F0</code>.
+* Bonus Coin bit 10 makes Belcha one of the bosses with their own coin (with Barbos, Kroctopus and Kastle Kaos).
+
+== See also ==
+* [[Lake Orangatanga]]
+* [[Murky Mill]]
+* [[Belcha]]
+* [[Knik-Knak]]
+* [[Changes from the SNES version]]
+
+[[Category:Lake Orangatanga]] [[Category:Bosses]] [[Category:Prototype]]

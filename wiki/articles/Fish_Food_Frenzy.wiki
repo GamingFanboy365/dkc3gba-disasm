@@ -1,0 +1,71 @@
+{{Infobox level
+| name = Fish Food Frenzy
+| image = Fish_Food_Frenzy.png
+| world = [[Cotton-Top Cove]]
+| number = 5 of 6
+| type = coral / cave
+| music = Water World (song 13)
+| animal = [[Nibbla (friendly)]]
+| bonus = 2 (collect the green bananas; bash the baddies)
+| previous = [[Tracker Barrel Trek]]
+| next = [[Squirt's Showdown]]
+| internal = Fish Food Frenzy
+| record = 18
+}}
+'''Fish Food Frenzy''' is the fifth level of [[Cotton-Top Cove]], an underwater coral and cave level played to ''Water World''. The Kongs swim with a [[Nibbla (friendly)|friendly Nibbla]], which must be kept fed with fish, and the level ends in a separate exit room.
+
+== Overview ==
+The level is completely under water (surface at y = -10) and has no flagpole: an invisible trigger at (1858, 1283) sends the Kongs to "Exit Fish Food Frenzy" (record 151), where the [[Koin]] and the flagpole are.
+
+The friendly Nibbla is class 181, and only one exists at a time (<code>Nibbla181_Init</code> <code>0x0806DF8C</code>). It hunts [[Koco]]s and [[Lurchin]]s within 29 px and eats them (it sends them message 0x1F, "eaten"). Its colour shows its mood and is selected from four palettes (<code>Nibbla_SetColour</code>); left hungry, it turns red and bites. A No Nibbla sign (class 184), found only in this level, ends the Nibbla's part near the exit trigger. 24 Kocos and 27 Lurchins are placed as food and obstacles, plus 16 decorative fish.
+
+== Enemies and objects ==
+* '''Enemies''': 27 [[Lurchin|Lurchins]] (classes 146, 147), 24 [[Koco|Kocos]] (classes 132, 133).
+* '''Barrels and objects''': 1 [[Star Barrel]], 3 DK Barrels.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': a No Nibbla sign (class 184) stands at (1833, 1320).
+* '''[[DK Coin]]''' (coin bit 14): in the exit room "Exit Fish Food Frenzy" (record 151): a [[Koin]] there carries it, with a Steel Barrel dispenser placed 70 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 116 single [[Banana|bananas]].
+* '''Other items''': 2 [[Bear Coin]]s.
+* '''[[Star Barrel]]''' (checkpoint) at (991, 784).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 85 <code>BR1 Fish Food Frenzy</code> || (1557, 422) || collect the green bananas || 35 s || 15 green bananas || 24 green-banana spawn points (class 121) || Bonus Coin bit 29; room flags: water
+|-
+| 2 || 86 <code>BR2 Fish Food Frenzy</code> || (1482, 1133) || bash the baddies || 40 s || 10 enemies || 10 [[Koco|Kocos]] (class 132); 1 [[Nibbla (friendly)|friendly Nibbla]] (class 181) || Bonus Coin bit 30; room flags: water
+|}
+
+== Version differences ==
+* '''EU and JP''': the placements are identical to the US. Fifteen terrain polygons are reshaped by a few pixels. EU and JP are identical.
+* '''Prototype (2005-05-06)''': the prototype has no No Nibbla sign; the other 93 placements have the same classes at the same positions. The object list is identical to the US release.
+
+== Technical details ==
+* Level-table record 18 at <code>0x086F799C</code> (US); developer name <code>Fish Food Frenzy</code> (see [[Level table]]).
+* Record flags <code>0xC</code>: level (0x4), water (0x8).
+* Level-status slot 16, DK Coin bit 14; room name: text 1, line 16.
+* Object list (type 5, entry 47): 29 entries: 16 terrain polygons; zones: 13 camera. See [[Room object lists]].
+* Actor list (type 6, entry 48): 94 placements.
+* Banana layout at <code>0x080D5D20</code>: 35 cells, 116 bananas (see [[Banana layouts]]).
+* World map: node 25 of area 2 (map room 156).
+* Functions: <code>Nibbla181_Init</code> <code>0x0806DF8C</code>, <code>NoNibblaSign_Init</code> <code>0x0806E2CC</code>, <code>ExitRoomWarp_HandleMessage</code> <code>0x080558D0</code>.
+* Exit room: record 151 <code>Exit Fish Food Frenzy</code>, six placements (entry marker, Koin, Steel Barrel dispenser, DK Barrel, water-level placement at y = 270, flagpole), music 20 (Cavern Caprice). Its parent field (+0x20) is 1, Trev's Test Level, instead of this level: a data error in all versions.
+* Record +0x24 is 1 (set only on the underwater levels and two Exit rooms; no code reads it).
+
+== See also ==
+* [[Cotton-Top Cove]]
+* [[Tracker Barrel Trek]]
+* [[Squirt's Showdown]]
+* [[Nibbla (friendly)]]
+* [[Koco]]
+* [[Bazza's Blockade]]
+
+[[Category:Cotton-Top Cove]] [[Category:Regional differences]] [[Category:Prototype]]

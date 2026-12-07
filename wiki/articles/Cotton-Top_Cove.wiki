@@ -1,0 +1,61 @@
+{{Infobox world
+|name=Cotton-Top Cove
+|image=Cotton-Top_Cove_map.png
+|number=3
+|levels=[[Bazza's Blockade]], [[Rocket Barrel Ride]], [[Kreeping Klasps]], [[Tracker Barrel Trek]], [[Fish Food Frenzy]]
+|boss=[[Squirt]] ([[Squirt's Showdown]])
+|huts=[[Blue Bear|Blue's Beach Hut]], [[Cranky's Dojo]], [[Swanky's Dash]]
+|music=Northern Kremisphere (song 2)
+|previous=[[Kremwood Forest]]
+|next=[[Mekanos]]
+}}
+'''Cotton-Top Cove''' is the third world of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'', a cove of waterfalls and underwater caves. Its boss is [[Squirt]], fought as Ellie in [[Squirt's Showdown]]. The in-game name has no hyphen ("Cotton Top Cove" in the text bank); the developer's record name for the map room is <code>Cotton-Top Cove</code>.
+
+== Levels ==
+{| class="wikitable"
+! # !! Level !! Music !! Bonus rooms !! Notes
+|-
+| 1 || [[Bazza's Blockade]] || Water World (13) || 2 || underwater; has an exit room
+|-
+| 2 || [[Rocket Barrel Ride]] || Waterfall (17) || 2 || front and back planes
+|-
+| 3 || [[Kreeping Klasps]] || Stilt Village (0) || 2 ||
+|-
+| 4 || [[Tracker Barrel Trek]] || Waterfall (17) || 2 || front and back planes
+|-
+| 5 || [[Fish Food Frenzy]] || Water World (13) || 2 || underwater, with the friendly [[Nibbla]]; has an exit room
+|-
+| Boss || [[Squirt's Showdown]] || Boss Boogie (8) || none || boss: [[Squirt]]
+|}
+
+* '''Exit rooms''': Bazza's Blockade and Fish Food Frenzy each end in a separate "Exit" room (records 150 and 151) that plays Cavern Caprice (song 20). The level's exit warp (actor class 48) sends the Kongs there. The record for "Exit Fish Food Frenzy" names Trev's Test Level (record 1) as its parent instead of Fish Food Frenzy, a data slip with no visible effect.
+* '''Two planes''': Rocket Barrel Ride, Tracker Barrel Trek and Squirt's Showdown have plane-swap markers in their map data, and the first two have floors on a back plane. [[K3]]'s [[Barrel Drop Bounce]] is the only other level built this way.
+* Tracker Barrel Trek and Squirt's Showdown are among the few rooms whose level record lets [[Ellie]] draw and squirt water (flag <code>0x40000</code>).
+* The friendly Nibbla only appears in Fish Food Frenzy.
+* Squirt is harder in the remake than in the SNES game.
+* The banana layout of the second bonus room of Rocket Barrel Ride states 61 bananas but lists 60, the only such mismatch in the retail games.
+
+== Huts and other locations ==
+* '''Blue's Beach Hut''', home of [[Blue Bear]], who is upset that nobody came to his birthday and swaps a present for the bowling ball;
+* [[Cranky's Dojo]] and [[Swanky's Dash]];
+* '''Bounty Bay''', a [[Banana Bird]] cave;
+* the exit to the [[Northern Kremisphere]].
+
+== Music ==
+The world map plays "Northern Kremisphere" (song 2). See [[Soundtrack]].
+
+== Version differences ==
+* '''EU and JP vs US''': the object or actor lists of Bazza's Blockade, Kreeping Klasps, Tracker Barrel Trek and Fish Food Frenzy, and of both Kreeping Klasps bonus rooms, differ from US. See [[Regional differences]].
+* '''Names''': French ''Baie des babouins'', German ''Baboon-Bucht'', Spanish ''Valle de algodón'', Italian ''Valle di Cotone'', Japanese コットントップのいりえ.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': same levels, order and songs. Misaligned waterfalls in Rocket Barrel Ride and Tracker Barrel Trek, and memory problems in Squirt's Showdown, have been reported for it.
+
+== Technical details ==
+* World-map room: 156, area 2. Level records 14-19; bonus-room records 77-86; exit rooms 150 and 151.
+* Records 14 and 18 have the value 1 in the unread field <code>+0x24</code>, which is set only on the underwater levels and their exit rooms.
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[Kremwood Forest]]
+* [[Mekanos]]
+
+[[Category:Cotton-Top Cove]]

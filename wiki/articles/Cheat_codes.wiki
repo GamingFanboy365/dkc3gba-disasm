@@ -1,0 +1,45 @@
+The retail versions of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'' have seven '''cheat codes'''. They are typed on the "ENTER CHEAT" keyboard, reached through Options > Cheats from the save-slot screen (see [[Title screen and menus]]). The codes are the same in the US, EU and JP versions. [[Prototype (2005-05-06)|The prototype (2005-05-06)]] has none.
+
+== Codes ==
+{| class="wikitable"
+! Code !! Bit !! Effect
+|-
+| <code>KREDITS</code> || <code>0x1</code> || Plays the [[Credits]] at once.
+|-
+| <code>MONKEY</code> || <code>0x4</code> || Adds 50 extra lives.
+|-
+| <code>MUSIC</code> || <code>0x100</code> || Opens the [[Music Player]] at once.
+|-
+| <code>AQUA</code> || <code>0x200</code> || A new file starts with all 98 [[Bonus Coin]]s.
+|-
+| <code>HARDER</code> || <code>0x80</code> || No [[Star Barrel]]s.
+|-
+| <code>TUFFER</code> || <code>0xC0</code> || No DK Barrels and no Star Barrels; new games only.
+|-
+| <code>EXTRAS</code> || <code>0x400</code> || Unlocks the [[Extras menu]], so all the minigames can be played from the main menu.
+|}
+
+A wrong code is cleared with an error sound. A correct one is stored, and three of them act at once: KREDITS starts the credits, MUSIC opens the Music Player, and EXTRAS unlocks the Extras and goes to the "Save successful." screen.
+
+== How the codes work ==
+* The codes are kept in the table <code>gCheatCodes</code> (US <code>0x086EF33C</code>, EU <code>0x0870CF7C</code>, JP <code>0x086F56F0</code>): seven 12-byte records, each an 8-character name and a 32-bit value.
+* <code>Cheat_IsValid</code> (US <code>0x08078E64</code>) compares the typed text with the table; <code>Cheat_Enter</code> (<code>0x08078E94</code>) ORs the code's bit into <code>gGameState+4</code>. <code>TextEntry_Submit</code> (<code>0x08078F18</code>) then carries out the immediate effects: room <code>0xE8</code> (232, credits) in game mode 12, [[Title screen and menus|frontend screen]] 18 for the Music Player, or <code>gGameState+0xC9</code> bit 0 (Extras unlocked) and screen 16.
+* When a new game is started (<code>Game_NewInSlot</code>), all entered bits are copied to the file's active cheats at <code>gGameState+6</code>. When a saved game is loaded (<code>Game_LoadFromSlot</code>), the entered bits are added without <code>0x40</code> and <code>0x80</code>, so HARDER and TUFFER only apply to games started after they were entered.
+* <code>Cheats_Apply</code> (<code>0x080A3BFC</code>) then grants the one-time rewards: 50 lives for bit <code>0x4</code> and all Bonus Coins for bit <code>0x200</code>.
+* TUFFER's value <code>0xC0</code> is HARDER's bit <code>0x80</code> plus <code>0x40</code>, so <code>0x40</code> presumably stands for "no DK Barrels".
+
+== Unused cheat bits ==
+<code>Cheats_Apply</code> also handles bits that no code sets [tentative meanings, from the code]: <code>0x2</code> (10 lives), <code>0x10</code> and <code>0x20</code> (10 or 50 [[Bear Coin]]s, capped at 99), <code>0x8</code> (every level cleared and all Bonus Coins) and <code>0x800</code> (game flags 1-6). These may be left over from codes that were cut or used during development. See [[Unused content]].
+
+== Ranking ==
+The rank titles of the "All-Time Greats" screen end with "CHEATIN' CHUMP", and the completion counter (<code>GetCompletionQuarters</code>) also reads the cheat bits.
+
+== Prototype ==
+In [[Prototype (2005-05-06)|the prototype]] the code entry screen exists, but <code>Cheat_IsValid</code> always returns 0 and <code>Cheat_Enter</code> is empty, and the ROM has no code strings. It has also been reported that its Main Game and Extras entries are unlocked from the start.
+
+== See also ==
+* [[Debug features]]
+* [[Music Player]]
+* [[Credits]]
+
+[[Category:Unused content]] [[Category:Prototype]]

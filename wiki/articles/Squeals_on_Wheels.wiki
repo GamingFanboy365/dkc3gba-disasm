@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Squeals on Wheels
+| image = Squeals_on_Wheels.png
+| world = [[Kremwood Forest]]
+| number = 3 of 6
+| type = mill
+| music = Mill Fever (song 1)
+| animal = [[Parry]]
+| bonus = 2 (collect the stars; collect the green bananas)
+| previous = [[Riverside Race]]
+| next = [[Barrel Shield Bust-Up]]
+| internal = Squeals on Wheels
+| record = 10
+}}
+'''Squeals on Wheels''' is the third level of [[Kremwood Forest]]. It is a mill level played to ''Mill Fever''. [[Sneek]]s run inside wheels that power gates, and the Kongs must stop the wheels to open the way. [[Parry]] makes his first appearance.
+
+== Overview ==
+The level starts at the bottom left, (57, 1978), and ends at the flagpole at (1795, 1997). Its 17 Sneek wheels (class 117) are split into groups by placement +0xA. Knocking the Sneek out of a wheel stops it. Each of the four gates (class 118) belongs to a group and opens, rising 48 px and switching its solid off, once every wheel of its group has stopped (<code>SneekWheelGate_Init</code> <code>0x08072F38</code>). Sixteen counters (class 119) show how many wheels of their group are still running and blink when the number changes. When all the wheels of group 3 are stopped, the gate also unlocks all five trapdoors (class 190) and makes the six banana objects of class 348 collectable (<code>SneekWheelGate_UnlockTrapdoors</code> <code>0x08086A7C</code>).
+
+Parry comes out of a crate at the bottom of the level and flies above the Kongs, collecting items he touches.
+
+== Enemies and objects ==
+* '''Enemies''': 17 [[Buzz|Buzzes]] (classes 77, 79, 81), 7 [[Re-Koil|Re-Koils]] (classes 112, 113), 5 [[Sneek|Sneeks]] (class 87), 1 [[Booty Bird]] (class 125).
+* '''Barrels and objects''': 1 [[Barrel Cannon|auto-fire barrel cannon]], 1 [[Star Barrel]], 2 DK Barrels, 17 barrel dispensers (Steel Barrels), 5 platforms, 5 trapdoors, 17 Sneek wheels, 4 wheel gates, 16 wheel counters.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': a Parry crate (class 38) at (943, 1923) releases [[Parry]], who then flies above the Kongs; a No Animal sign for Parry (class 43) stands at (1673, 1994); bringing Parry to it makes the animal vanish and leaves a blue [[Extra Life Balloon]].
+* '''[[DK Coin]]''' (coin bit 7): carried by a [[Koin]] at (1759, 699); a Steel Barrel dispenser (class 187) is placed 66 px away.
+* '''[[KONG letters]]''': K/O/N placed as items; G is dropped by the [[Booty Bird]] at (1226, 1944).
+* '''Bananas''': the room's banana layout holds 153 single [[Banana|bananas]], and 6 more bananas are placed as actors (classes 348); 4 [[Banana Bunch|Banana Bunches]].
+* '''Other items''': 4 [[Bear Coin]]s.
+* '''[[Star Barrel]]''' (checkpoint) at (1004, 1101).
+* '''Warp barrel''' (class 28, hidden) at (466, 1913): it sends the Kongs to entry marker 9 at (1673, 1928), near the flagpole at (1795, 1997).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 71 <code>BR1 Squeals On Wheels</code> || (74, 1260) || collect the stars || 20 s || 20 stars || 2 Sneek wheels; 20 stars in the banana layout || Bonus Coin bit 15
+|-
+| 2 || 72 <code>BR2 Squeals On Wheels</code> || (1452, 959) || collect the green bananas || 30 s || 15 green bananas || 2 Sneek wheels; 5 green-banana spawn points (class 121) || Bonus Coin bit 16
+|}
+
+== Version differences ==
+* '''EU and JP''': the placements are identical to the US. The object list has 109 entries instead of 112: three thin ceiling-only strips under narrow solid blocks are dropped and four solid blocks are slightly reshaped. EU and JP are identical.
+* '''Prototype (2005-05-06)''': the 129 placements have the same classes; two Buzzes sit 5 px lower. One terrain polygon differs.
+
+== Technical details ==
+* Level-table record 10 at <code>0x086F74BC</code> (US); developer name <code>Squeals on Wheels</code> (see [[Level table]]).
+* Record flags <code>0x104</code>: level (0x4), rope grabbing (0x100).
+* Level-status slot 8, DK Coin bit 7; room name: text 1, line 8.
+* Object list (type 5, entry 81): 112 entries: 62 terrain polygons; zones: 3 vertical rope, 46 camera; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 82): 129 placements.
+* Banana layout at <code>0x080D84A0</code>: 42 cells, 153 bananas (see [[Banana layouts]]).
+* World map: node 3 of area 1 (map room 155).
+* Functions: <code>SneekWheel_Init</code> <code>0x08072D0C</code>, <code>SneekWheelGate_Init</code> <code>0x08072F38</code>, <code>SneekWheelMeter_Init</code> <code>0x080731C0</code>, <code>SneekWheelGate_UnlockTrapdoors</code> <code>0x08086A7C</code>, <code>ParryCrate_HandleMessage</code> <code>0x080187E8</code>.
+
+== See also ==
+* [[Kremwood Forest]]
+* [[Riverside Race]]
+* [[Barrel Shield Bust-Up]]
+* [[Parry]]
+* [[Sneek]]
+* [[Doorstop Dash]]
+
+[[Category:Kremwood Forest]] [[Category:Regional differences]]

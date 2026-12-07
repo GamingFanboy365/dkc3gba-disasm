@@ -1,0 +1,71 @@
+{{Infobox level
+| name = Rocket Barrel Ride
+| image = Rocket_Barrel_Ride.png
+| world = [[Cotton-Top Cove]]
+| number = 2 of 6
+| type = falls (barrel ride)
+| music = Waterfall (song 17)
+| animal = [[Parry]]
+| bonus = 2 (collect the stars; collect the stars)
+| previous = [[Bazza's Blockade]]
+| next = [[Kreeping Klasps]]
+| internal = Rocket Barrel Ride
+| record = 15
+}}
+'''Rocket Barrel Ride''' is the second level of [[Cotton-Top Cove]]. It is a waterfall level played to ''Waterfall'' (the theme of the three barrel-ride levels), in which the Kongs climb a cliff by riding rocket barrels from ledge to ledge.
+
+== Overview ==
+The level climbs from the bottom, (23, 6027), to the flagpole at the top, (643, 173). Its 20 rocket barrels (class 185) launch when a Kong enters them: each rises from its rest height to a top height set by its placement, with a blast speed taken from the placement (<code>RocketBarrel_Init</code> <code>0x08074F50</code>).
+
+Like the other barrel-ride rooms, the level has two planes. Its record has the flag 0x400 for the actor plane code, 25 of its floor polygons are marked as back plane (bit 0x2000), and four plane-swap markers in its map data switch actors from one plane to the other. A barrel-ride background effect scrolls background 3 line by line (<code>RoomFxBarrelRide_Init</code> <code>0x08083354</code>). The level places 110 bananas as actors (class 346) in addition to its banana layout. Parry's crate is about a quarter of the way up.
+
+== Enemies and objects ==
+* '''Enemies''': 22 [[Buzz|Buzzes]] (classes 77, 79, 81), 8 [[Krimp|Krimps]] (classes 72, 73), 4 [[Krumple|Krumples]] (class 95), 3 [[Knik-Knak|Knik-Knaks]] (class 137).
+* '''Barrels and objects''': 1 [[Barrel Cannon|manual barrel cannon]], 7 [[Barrel Cannon|auto-fire barrel cannons]], 2 [[Barrel Cannon|fixed-direction barrel cannons]], 1 [[Star Barrel]], 3 DK Barrels, 20 rocket barrels, 1 barrel dispenser (Steel Barrels).
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': a Parry crate (class 38) at (631, 1556) releases [[Parry]], who then flies above the Kongs; a No Animal sign for Parry (class 43) stands at (341, 794); bringing Parry to it makes the animal vanish and leaves a blue [[Extra Life Balloon]].
+* '''[[DK Coin]]''' (coin bit 11): carried by a [[Koin]] at (87, 175); a Steel Barrel dispenser (class 187) is placed 264 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 26 single [[Banana|bananas]], and 110 more bananas are placed as actors (classes 346); 5 [[Banana Bunch|Banana Bunches]].
+* '''Other items''': 6 [[Bear Coin]]s; [[Extra Life Balloon]]s: 1 red.
+* '''[[Star Barrel]]''' (checkpoint) at (654, 2901).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 79 <code>BR1 Rocket Barrel Ride</code> || (180, 3128) || collect the stars || 15 s || 20 stars || 3 rocket barrels; 20 stars in the banana layout || Bonus Coin bit 23; room flags: barrel-plane code
+|-
+| 2 || 80 <code>BR2 Rocket Barrel Ride</code> || (498, 896) || collect the stars || 35 s || 60 stars || 4 rocket barrels; 60 stars in the banana layout || Bonus Coin bit 24; room flags: barrel-plane code
+|}
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': the 209 placements have the same classes; one barrel dispenser is 8 px further left. Five floor polygons are reshaped. The prototype's [[Krimp]]s have no plane switching in their code. It has been reported that the waterfall graphics are misaligned in the prototype.
+
+== Technical details ==
+* Level-table record 15 at <code>0x086F77C8</code> (US); developer name <code>Rocket Barrel Ride</code> (see [[Level table]]).
+* Record flags <code>0x404</code>: level (0x4), barrel-plane actors (0x400).
+* Level-status slot 13, DK Coin bit 11; room name: text 1, line 13.
+* Object list (type 5, entry 140): 82 entries: 60 terrain polygons (25 on the back plane, bit 0x2000); zones: 1 pit, 21 camera. See [[Room object lists]].
+* Actor list (type 6, entry 141): 209 placements.
+* Map data (type 7, entry 0): 4 plane-swap markers.
+* Banana layout at <code>0x080DC910</code>: 8 cells, 26 bananas (see [[Banana layouts]]).
+* World map: node 2 of area 2 (map room 156).
+* Functions: <code>RocketBarrel_Init</code> <code>0x08074F50</code>, <code>RocketBarrel_HandleMessage</code> <code>0x08075098</code>, <code>RoomFxBarrelRide_Init</code> <code>0x08083354</code>.
+* The No Animal sign and its prize get special sprite-layer handling in this room and in Tracker Barrel Trek.
+* The banana layout of the second bonus room (record 80) has a header total of 61 but lists 60 bananas, the only such mismatch in the retail versions.
+
+== See also ==
+* [[Cotton-Top Cove]]
+* [[Bazza's Blockade]]
+* [[Kreeping Klasps]]
+* [[Parry]]
+* [[Tracker Barrel Trek]]
+
+[[Category:Cotton-Top Cove]] [[Category:Prototype]]

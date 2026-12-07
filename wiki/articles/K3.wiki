@@ -1,0 +1,60 @@
+{{Infobox world
+|name=K3
+|image=K3_map.png
+|number=5
+|levels=[[Krevice Kreepers]], [[Tearaway Toboggan]], [[Barrel Drop Bounce]], [[Krack Shot Kroc]], [[Lemguin Lunge]]
+|boss=[[Bleak]] ([[Bleak's House]])
+|huts=[[Blizzard Bear|Blizzard's Basecamp]], [[Cranky's Dojo]], [[Swanky's Dash]]
+|music=Northern Kremisphere (song 2)
+|previous=[[Mekanos]]
+|next=[[Pacifica]]
+}}
+'''K3''' is the snow-covered mountain world of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]''. Its boss is the snowman [[Bleak]], fought in a snowball fight in [[Bleak's House]]. In the game's own world lists it is the fifth world. It opens after [[Mekanos]], together with [[Pacifica]] and [[Razor Ridge]]; the three can be played in any order.
+
+== Levels ==
+{| class="wikitable"
+! # !! Level !! Music !! Bonus rooms !! Notes
+|-
+| 1 || [[Krevice Kreepers]] || Rockface Rumble (22) || 2 ||
+|-
+| 2 || [[Tearaway Toboggan]] || Jangle Bells (21) || 2 || snow level
+|-
+| 3 || [[Barrel Drop Bounce]] || Waterfall (17) || 2 || front and back planes
+|-
+| 4 || [[Krack Shot Kroc]] || Nuts and Bolts (18) || 2 || hazard vats, water pools
+|-
+| 5 || [[Lemguin Lunge]] || Frosty Frolics (5) || 2 || snow level
+|-
+| Boss || [[Bleak's House]] || Boss Boogie (8) || none || boss: [[Bleak]]
+|}
+
+* Tearaway Toboggan and Lemguin Lunge, with their bonus rooms, carry the snow flags <code>0x40</code> and <code>0x20000</code> in their level records. The only other level with them is [[Skidda's Row]] in [[Lake Orangatanga]].
+* Barrel Drop Bounce has floors on a back plane and plane-swap markers, like [[Rocket Barrel Ride]] and [[Tracker Barrel Trek]].
+* Krack Shot Kroc has molten-metal hazard surfaces and ten water-pool zones (zone type <code>0x13</code>, also in its second bonus room), where the crosshair shot splashes. The level also uses the 24-pixel rope grid (level flag <code>0x2000</code>).
+* Bleak's House is the only room with level-record flag bit 11 (<code>0x800</code>), and one of the few rooms whose default sprite priority is 0.
+
+== Huts and other locations ==
+* '''Blizzard's Basecamp''', home of [[Blizzard Bear]] (a grizzly in the remake);
+* [[Cranky's Dojo]] and [[Swanky's Dash]];
+* '''Glacial Grotto''', a [[Banana Bird]] cave;
+* the exit to the [[Northern Kremisphere]].
+
+== Music ==
+The world map plays "Northern Kremisphere" (song 2). See [[Soundtrack]].
+
+== Name ==
+"K3" is both the in-game name and the developer's record name of the map room. The European versions keep "K3" in every language; the Japanese name is ゆきやまK3 ("snowy mountain K3").
+
+== Version differences ==
+* '''EU and JP vs US''': the object or actor lists of Tearaway Toboggan and of the second bonus rooms of Tearaway Toboggan, Krack Shot Kroc and Lemguin Lunge differ from US. See [[Regional differences]].
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': same levels, order, songs and node table as retail.
+
+== Technical details ==
+* World-map room: 158, area 4. Level records 26-31; bonus-room records 97-106.
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[Pacifica]]
+* [[Razor Ridge]]
+
+[[Category:K3]]

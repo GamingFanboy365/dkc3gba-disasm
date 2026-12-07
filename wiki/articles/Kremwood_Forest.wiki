@@ -1,0 +1,64 @@
+{{Infobox world
+|name=Kremwood Forest
+|image=Kremwood_Forest_map.png
+|number=2
+|levels=[[Springin' Spiders]], [[Riverside Race]], [[Squeals on Wheels]], [[Barrel Shield Bust-Up]], [[Bobbing Barrel Brawl]]
+|boss=[[Arich]] ([[Arich's Ambush]])
+|huts=[[Brash Bear|Brash's Stadium]], [[Cranky's Dojo]], [[Swanky's Dash]]
+|music=Northern Kremisphere (song 2)
+|previous=[[Lake Orangatanga]]
+|next=[[Cotton-Top Cove]]
+}}
+'''Kremwood Forest''' is the second world of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]''. It is a forest crossed by a river, and its boss is the giant spider [[Arich]] in [[Arich's Ambush]]. Its world map is room 155.
+
+== Levels ==
+{| class="wikitable"
+! # !! Level !! Music !! Bonus rooms !! Notes
+|-
+| 1 || [[Springin' Spiders]] || Treetop Tumble (11) || 2 || Squawks' first level
+|-
+| 2 || [[Riverside Race]] || Enchanted River (12) || 2 || timed race against Brash's record
+|-
+| 3 || [[Squeals on Wheels]] || Mill Fever (1) || 2 || Parry's first level
+|-
+| 4 || [[Barrel Shield Bust-Up]] || Treetop Tumble (11) || 2 ||
+|-
+| 5 || [[Bobbing Barrel Brawl]] || Enchanted River (12) || 2 ||
+|-
+| Boss || [[Arich's Ambush]] || Arich Boss (14) || none || boss: [[Arich]]
+|}
+
+=== Level order ===
+The remake swaps [[Springin' Spiders]] and [[Barrel Shield Bust-Up]] compared with the SNES game, so Springin' Spiders is now the first level. The swap was done only on the world map: in the [[Level table|level table]] the records keep the SNES order (Barrel Shield Bust-Up is record 8 with level number 6, Springin' Spiders record 11 with level number 9), but the retail map node 1 enters room 11 and node 4 enters room 8. The [[Prototype (2005-05-06)|prototype (2005-05-06)]] still has the SNES order on its map (node 1 enters Barrel Shield Bust-Up).
+
+=== Notes ===
+* [[Riverside Race]] keeps a race timer. Brash's time is 4500 frames (1:15.00), and the record counts as beaten at 4499 frames or less. The killer bees of this level are listed under [[Killer bee]].
+* The boss song "Arich Boss" is shared with [[Kroctopus Krush]] in [[Razor Ridge]].
+* Arich hands over the patch that lets [[Funky's Rentals|Funky]] fit out the [[Hover Craft]] (see [[Trade items]]).
+
+== Huts and other locations ==
+* '''Brash's Stadium''', home of [[Brash Bear]], who holds the Riverside Race record. Beating it makes him stamp in anger, which knocks a log down to bridge the way to a cave;
+* [[Cranky's Dojo]] and [[Swanky's Dash]];
+* '''Arich's Hoard''', a [[Banana Bird]] cave;
+* the exit to the [[Northern Kremisphere]].
+
+== Music ==
+The world map plays "Northern Kremisphere" (song 2), like all maps. See [[Soundtrack]].
+
+== Version differences ==
+* '''EU and JP vs US''': the object lists of Riverside Race, Squeals on Wheels and Bobbing Barrel Brawl, and of both Riverside Race bonus rooms, differ from US. See [[Regional differences]].
+* '''Names''': French ''Forêt de Kremwood'', German ''Kremwood Forest'', Spanish ''Bosque Kremwood'', Italian ''Foresta Kremwood'', Japanese クレムウッドのもり.
+* '''The prototype (2005-05-06)''':
+** SNES level order on the map, as above. Arich's Ambush is map node 6 instead of 7.
+** Brash's hut is called "Brash's Cabin" (retail "Brash's Stadium").
+** It has been reported that Arich's map flag never changes.
+
+== Technical details ==
+* World-map room: 155, area 1. Level records 8-13; bonus-room records 67-76.
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[Lake Orangatanga]]
+* [[Cotton-Top Cove]]
+
+[[Category:Kremwood Forest]]

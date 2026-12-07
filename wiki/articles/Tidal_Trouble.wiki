@@ -1,0 +1,69 @@
+{{Infobox level
+| name = Tidal Trouble
+| image = Tidal_Trouble.png
+| world = [[Lake Orangatanga]]
+| number = 3 of 6
+| type = stilt
+| music = Stilt Village (song 0)
+| animal = [[Enguarde]]
+| bonus = 2 (collect the stars; bash the baddies)
+| previous = [[Doorstop Dash]]
+| next = [[Skidda's Row]]
+| internal = Tidal Trouble
+| record = 4
+}}
+'''Tidal Trouble''' is the third level of [[Lake Orangatanga]], a stilt level played to ''Stilt Village''. It introduces [[Enguarde]], [[Knocka]]s, [[Koco]]s and [[Knik-Knak]]s.
+
+== Overview ==
+The level runs left to right, from (16, 144) to the flagpole at (5934, 127). Its record has the water flag. Five water-level placements all fix the surface at y = 184 px (mode 4, set when the Kongs enter). The lakeside wave effect is the same one as in [[Lakeside Limbo]], but <code>RoomFxLakeside_Init</code> (<code>0x08081174</code>) gives it strength 0x200 here instead of the usual 0x80.
+
+Five Knockas hide in barrels until the Kongs come close (<code>Knocka_Init</code> <code>0x0806829C</code>); 16 of the 20 Kocos are the stationary kind that turn to face the player, the other four patrol. Enguarde's [[Animal Barrel]] is in the first half of the level; one of the level's entry markers (the return point of the first bonus room) also starts the Kongs as Enguarde. A breakable plank (class 51) sits near the end, at (5891, 130).
+
+== Enemies and objects ==
+* '''Enemies''': 20 [[Koco|Kocos]] (classes 132, 133), 8 [[Buzz|Buzzes]] (classes 77, 78, 79), 5 [[Knocka|Knockas]] (class 161), 2 [[Knik-Knak|Knik-Knaks]] (class 137), 1 [[Booty Bird]] (class 125).
+* '''Barrels and objects''': 1 [[Barrel Cannon|fixed-direction barrel cannon]], 1 [[Star Barrel]], 3 DK Barrels, 1 barrel dispenser (Steel Barrels), 1 breakable plank.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': an [[Animal Barrel]] (class 45, parameter 1) at (1611, 240) turns the Kongs into [[Enguarde]]; a No Animal sign for Enguarde (class 43) stands at (2583, 255); bringing Enguarde to it makes the animal vanish and leaves a [[Banana Bunch]].
+* '''[[DK Coin]]''' (coin bit 2): carried by a [[Koin]] at (240, 146); a Steel Barrel dispenser (class 187) is placed 226 px away.
+* '''[[KONG letters]]''': K/O/G placed as items; N is dropped by the [[Booty Bird]] at (4280, 63).
+* '''Bananas''': the room's banana layout holds 99 single [[Banana|bananas]].
+* '''Other items''': 5 [[Bear Coin]]s; [[Extra Life Balloon]]s: 1 red.
+* '''[[Star Barrel]]''' (checkpoint) at (3002, 132).
+* '''Warp barrel''' (class 28, hidden) at (1160, 90): it sends the Kongs to entry marker 9 at (5764, 66), near the flagpole at (5934, 127).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 61 <code>BR1 Tidal Trouble</code> || (2483, 231) || collect the stars || 20 s || 30 stars || 1 [[Lurchin]] (class 146); 30 stars in the banana layout || Bonus Coin bit 4; keeps the animal friend (flag 0x20); the Kongs start as [[Enguarde]]; room flags: water
+|-
+| 2 || 62 <code>BR2 Tidal Trouble</code> || (4598, 58) || bash the baddies || 20 s || 4 enemies || 4 [[Knik-Knak|Knik-Knaks]] (class 137) || Bonus Coin bit 5; room flags: water
+|}
+
+== Version differences ==
+* '''EU and JP''': the placements are identical to the US. In the object list, solid polygons are added above the top edge of the room (at negative y), sealing the area above the visible level (one block over x = -50 to 986), and the terrain at the very end is changed: of four solid polygons between x = 5658 and 6054, one is removed and another reaches further down (to y = 266 instead of 202). This is the area of the breakable plank and the last Knocka (at x = 5767). A US-only bug has been reported there: a Knocka can be led to the breakable floor near the end and then floats in mid-air. The changed terrain fits that report, but the link has not been tested. Both bonus rooms gain one block above the screen. EU and JP are identical.
+* '''Prototype (2005-05-06)''': the 71 placements have the same classes at the same positions as in the US release; one terrain polygon is replaced by two. In the prototype's code the Knocka has no fall-away state and drops more slowly (speed 0x80 instead of 0xC0). In the second bonus room the [[Bonus Coin]] sits 69 px lower.
+
+== Technical details ==
+* Level-table record 4 at <code>0x086F7114</code> (US); developer name <code>Tidal Trouble</code> (see [[Level table]]).
+* Record flags <code>0xC</code>: level (0x4), water (0x8).
+* Level-status slot 2, DK Coin bit 2; room name: text 1, line 2.
+* Object list (type 5, entry 1): 59 entries: 57 terrain polygons; 2 camera polygons. See [[Room object lists]].
+* Actor list (type 6, entry 2): 71 placements.
+* Banana layout at <code>0x080D28F0</code>: 22 cells, 99 bananas (see [[Banana layouts]]).
+* World map: node 3 of area 0 (map room 154).
+* Functions: <code>Knocka_Init</code> <code>0x0806829C</code>, <code>KocoGreen132_Init</code> <code>0x0806A1C0</code>, <code>EnguardeBarrel_Init</code> <code>0x08017D38</code> (class 45, the animal barrel), <code>BreakablePlank_Init</code> <code>0x08056088</code>.
+
+== See also ==
+* [[Lake Orangatanga]]
+* [[Doorstop Dash]]
+* [[Skidda's Row]]
+* [[Enguarde]]
+* [[Knocka]]
+
+[[Category:Lake Orangatanga]] [[Category:Regional differences]] [[Category:Prototype]]

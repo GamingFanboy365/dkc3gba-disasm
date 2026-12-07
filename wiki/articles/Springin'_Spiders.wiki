@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Springin' Spiders
+| image = Springin'_Spiders.png
+| world = [[Kremwood Forest]]
+| number = 1 of 6
+| type = tree
+| music = Treetop Tumble (song 11)
+| animal = [[Squawks]]
+| bonus = 2 (collect the green bananas; collect the stars)
+| previous = —
+| next = [[Riverside Race]]
+| internal = Springin' Spiders
+| record = 11
+}}
+'''Springin' Spiders''' is the first level of [[Kremwood Forest]]. It is a treetop level played to ''Treetop Tumble''. [[Squawks]] makes his first appearance, and the level is named after its many [[Nid]]s, harmless spiders with a plank on their backs; the yellow ones hop all the time, the purple ones only when stood on.
+
+== Overview ==
+The level is a climb: the Kongs start at the bottom, at (108, 6093), and the flagpole is at the top, at (433, 138). Squawks' [[Animal Barrel]] is placed just above the start, and the No Animal sign is about two thirds of the way up. The level also has one perched [[Swoopy]] (class 158), which waits until the Kongs come close and then dives into the tree, where it sticks and becomes a platform. The terrain is unusually detailed: 170 polygons.
+
+On the SNES this level came fourth in Kremwood Forest and [[Barrel Shield Bust-Up]] first; the remake swaps the two on the world map. The level table still has the SNES order (record 8 is Barrel Shield Bust-Up, record 11 is this level), and so does the order of the level names in the text bank.
+
+== Enemies and objects ==
+* '''Enemies''': 31 [[Nid|Nids]] (classes 123, 124), 30 [[Buzz|Buzzes]] (classes 77, 78, 79), 3 [[Bristles]] (class 75), 1 [[Knik-Knak]] (class 137), 1 [[Swoopy]] (class 158), 1 [[Sneek]] (class 87).
+* '''Barrels and objects''': 4 [[Barrel|barrels]], 2 [[Barrel Cannon|auto-fire barrel cannons]], 1 [[Star Barrel]], 3 DK Barrels, 2 [[TNT Barrel|TNT Barrels]], 1 barrel dispenser (Steel Barrels), 1 breakable wall.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': an [[Animal Barrel]] (class 45, parameter 2) at (243, 5166) turns the Kongs into [[Squawks]]; a No Animal sign for Squawks (class 43) stands at (425, 4024); bringing Squawks to it makes the animal vanish and leaves a [[Bear Coin]].
+* '''[[DK Coin]]''' (coin bit 8): carried by a [[Koin]] at (311, 2460); a Steel Barrel dispenser (class 187) is placed 98 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 138 single [[Banana|bananas]]; 3 [[Banana Bunch|Banana Bunches]].
+* '''Other items''': 8 [[Bear Coin]]s; [[Extra Life Balloon]]s: 1 red, 1 green.
+* '''[[Star Barrel]]''' (checkpoint) at (178, 3236).
+* '''Warp barrel''' (class 28, hidden) at (398, 5949): it sends the Kongs to entry marker 9 at (290, 63), near the flagpole at (433, 138).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 73 <code>BR1 Springin Spiders</code> || (329, 4442) || collect the green bananas || 45 s || 15 green bananas || 2 [[Buzz|Buzzes]] (classes 77, 78); 4 green-banana spawn points (class 121) || Bonus Coin bit 17; keeps the animal friend (flag 0x20); the Kongs start as [[Squawks]]
+|-
+| 2 || 74 <code>BR2 Springin Spiders</code> || (467, 893) || collect the stars || 15 s || 30 stars || 1 [[Nid]] (class 123); 30 stars in the banana layout || Bonus Coin bit 18
+|}
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': the world-map node table puts this level at node 4 of Kremwood Forest and [[Barrel Shield Bust-Up]] at node 1, the SNES order (in retail it is the other way round). The 112 placements have the same classes at the same positions as in the US release, but the terrain was rebuilt: the prototype's object list has 272 entries (US 181), with 183 terrain polygons, many of them ceiling-only, where the US release has 92 others.
+
+== Technical details ==
+* Level-table record 11 at <code>0x086F7558</code> (US); developer name <code>Springin' Spiders</code> (see [[Level table]]).
+* Record flags <code>0x4</code>: level (0x4).
+* Level-status slot 9, DK Coin bit 8; room name: text 1, line 9.
+* Object list (type 5, entry 108): 181 entries: 170 terrain polygons; zones: 10 camera; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 109): 112 placements.
+* Banana layout at <code>0x080D9C00</code>: 31 cells, 138 bananas (see [[Banana layouts]]).
+* World map: node 1 of area 1 (map room 155).
+* Functions: <code>Nid123_Init</code> <code>0x0806ED50</code>, <code>Nid124_Init</code> <code>0x0806EDAC</code>, <code>Swoopy158_Init</code> <code>0x080737AC</code>.
+* The US release keeps the record order of the SNES: level-status slot 9 and DK Coin bit 8 come after Barrel Shield Bust-Up's 6 and 5, although this level is played first.
+
+== See also ==
+* [[Kremwood Forest]]
+* [[Riverside Race]]
+* [[Squawks]]
+* [[Nid]]
+* [[Barrel Shield Bust-Up]]
+
+[[Category:Kremwood Forest]] [[Category:Prototype]]

@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Blazing Bazukas
+| image = Blazing_Bazukas.png
+| world = [[Mekanos]]
+| number = 4 of 6
+| type = factory
+| music = Nuts and Bolts (song 18)
+| animal = [[Squitter]]
+| bonus = 2 (find the coin; find the coin)
+| previous = [[Ripsaw Rage]]
+| next = [[Low-G Labyrinth]]
+| internal = Blazing Bazukas
+| record = 23
+}}
+'''Blazing Bazukas''' is the fourth level of [[Mekanos]], a factory level played to ''Nuts and Bolts''. [[Bazuka]]s fire barrels across the factory, and switch barrels change what they fire.
+
+== Overview ==
+The Kongs climb from (20, 2109) to the flagpole at (1864, 209). The fifteen Bazukas (class 98) shoot barrels. Two switch barrels (class 103) belong to groups; touching one flips the whole group, and the Bazuka code asks the switch state to choose what to fire (<code>SwitchBarrel_HandleMessage</code> <code>0x08073654</code>). A switched barrel can revert after a delay from its placement. This is the first level with switch barrels. Six terrain polygons carry the hazard bit (molten-metal vat tops), and six horizontal rope zones give hanging ropes.
+
+[[Squitter]]'s [[Animal Barrel]] is about halfway up, and one entry marker (the return point of the first bonus room) starts the Kongs as Squitter. The level has two No Animal signs for Squitter.
+
+== Enemies and objects ==
+* '''Enemies''': 15 [[Bazuka|Bazukas]] (class 98), 10 [[Krimp|Krimps]] (class 72), 1 [[Buzz]] (class 81).
+* '''Barrels and objects''': 1 [[Barrel|barrel]], 8 [[Barrel Cannon|manual barrel cannons]], 9 [[Barrel Cannon|auto-fire barrel cannons]], 1 [[Star Barrel]], 3 DK Barrels, 2 switch barrels, 1 barrel dispenser (TNT Barrels).
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': an [[Animal Barrel]] (class 45, parameter 4) at (812, 1714) turns the Kongs into [[Squitter]]; a No Animal sign for Squitter (class 43) stands at (1109, 1263); bringing Squitter to it makes the animal vanish and leaves a [[Bear Coin]]; a No Animal sign for Squitter (class 43) stands at (1559, 1669); bringing Squitter to it makes the animal vanish and leaves a [[Banana Bunch]].
+* '''[[DK Coin]]''' (coin bit 18): carried by a [[Koin]] at (307, 1529).
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 90 single [[Banana|bananas]].
+* '''Other items''': 2 [[Bear Coin]]s; [[Extra Life Balloon]]s: 1 blue.
+* '''[[Star Barrel]]''' (checkpoint) at (414, 1216).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 93 <code>BR1 Blazing Bazukas</code> || (1462, 1399) || find the coin || 20 s || — || 5 [[Buzz|Buzzes]] (classes 77, 79) || Bonus Coin bit 37; keeps the animal friend (flag 0x20); the Kongs start as [[Squitter]]
+|-
+| 2 || 94 <code>BR1 Blazing Bazukas</code> || (82, 377) || find the coin || 25 s || — || 1 [[Bazuka]] (class 98); 1 [[Barrel Cannon|manual barrel cannon]] || Bonus Coin bit 38
+|}
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': the 83 placements have the same classes at the same positions. Three rope zones and one terrain polygon differ. In the prototype's code, knocked-away Bazukas fall more slowly.
+
+== Technical details ==
+* Level-table record 23 at <code>0x086F7CA8</code> (US); developer name <code>Blazing Bazukas</code> (see [[Level table]]).
+* Record flags <code>0x2104</code>: level (0x4), rope grabbing (0x100), rope height on a 24-px grid (0x2000).
+* Level-status slot 21, DK Coin bit 18; room name: text 1, line 21.
+* Object list (type 5, entry 60): 104 entries: 80 terrain polygons (6 with the hazard bit 0x400); zones: 6 horizontal rope, 18 camera. See [[Room object lists]].
+* Actor list (type 6, entry 61): 83 placements.
+* Banana layout at <code>0x080D6F70</code>: 26 cells, 90 bananas (see [[Banana layouts]]).
+* World map: node 4 of area 3 (map room 157).
+* Functions: <code>Bazuka_Init</code> <code>0x080212D0</code>, <code>SwitchBarrel_Init</code> <code>0x08073568</code>, <code>SwitchBarrel_HandleMessage</code> <code>0x08073654</code>.
+* Both bonus-room records are named <code>BR1 Blazing Bazukas</code> (records 93 and 94), a developer slip.
+
+== See also ==
+* [[Mekanos]]
+* [[Ripsaw Rage]]
+* [[Low-G Labyrinth]]
+* [[Bazuka]]
+* [[Squitter]]
+* [[Fire-Ball Frenzy]]
+
+[[Category:Mekanos]] [[Category:Prototype]]

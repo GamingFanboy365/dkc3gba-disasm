@@ -1,0 +1,150 @@
+{
+ "Arich's_Ambush.png": {
+  "path": "backgrounds/rooms/013_Arichs_s_Ambush___Boss.png",
+  "ver": "us"
+ },
+ "Barrel_Shield_Bust-Up.png": {
+  "path": "backgrounds/rooms/008_Barrel_Shield_Bust_Up.png",
+  "ver": "us"
+ },
+ "Bazza's_Blockade.png": {
+  "path": "backgrounds/rooms/014_Bazza_s_Blockade.png",
+  "ver": "us"
+ },
+ "Belcha's_Barn.png": {
+  "path": "backgrounds/rooms/007_Belchas__Barn___Boss.png",
+  "ver": "us"
+ },
+ "Blazing_Bazukas.png": {
+  "path": "backgrounds/rooms/023_Blazing_Bazukas.png",
+  "ver": "us"
+ },
+ "Bobbing_Barrel_Brawl.png": {
+  "path": "backgrounds/rooms/012_Bobbing_Barrel_Brawl.png",
+  "ver": "us"
+ },
+ "Cotton-Top_Cove_map.png": {
+  "path": "backgrounds/rooms/156_Cotton_Top_Cove.png",
+  "ver": "us"
+ },
+ "DKC3_GBA_credits_background.png": {
+  "path": "backgrounds/rooms/232_CREDITS.png",
+  "ver": "us"
+ },
+ "DKC3_GBA_title_screen.png": {
+  "path": "backgrounds/rooms/167_Title_Screen.png",
+  "ver": "us"
+ },
+ "Demolition_Drain-Pipe.png": {
+  "path": "backgrounds/rooms/021_Demolition_Drainpipe.png",
+  "ver": "us"
+ },
+ "Doorstop_Dash.png": {
+  "path": "backgrounds/rooms/003_Doorstop_Dash.png",
+  "ver": "us"
+ },
+ "Fire-Ball_Frenzy.png": {
+  "path": "backgrounds/rooms/020_Fire_Ball_Frenzy.png",
+  "ver": "us"
+ },
+ "Fish_Food_Frenzy.png": {
+  "path": "backgrounds/rooms/018_Fish_Food_Frenzy.png",
+  "ver": "us"
+ },
+ "K3_map.png": {
+  "path": "backgrounds/rooms/158_K3.png",
+  "ver": "us"
+ },
+ "Kaos_Karnage.png": {
+  "path": "backgrounds/rooms/025_Kaos_Karnage.png",
+  "ver": "us"
+ },
+ "Kaos_Kore_map.png": {
+  "path": "backgrounds/rooms/161_Kaos_Kore.png",
+  "ver": "us"
+ },
+ "Kreeping_Klasps.png": {
+  "path": "backgrounds/rooms/016_Kreeping_Klasps.png",
+  "ver": "us"
+ },
+ "Krematoa_map.png": {
+  "path": "backgrounds/rooms/162_Krematoa.png",
+  "ver": "us"
+ },
+ "Kremwood_Forest_map.png": {
+  "path": "backgrounds/rooms/155_Kremwood_Forest.png",
+  "ver": "us"
+ },
+ "Lake_Orangatanga_map.png": {
+  "path": "backgrounds/rooms/154_Lake_Orangatanga.png",
+  "ver": "us"
+ },
+ "Lakeside_Limbo.png": {
+  "path": "backgrounds/rooms/002_Lakeside_Limbo.png",
+  "ver": "us"
+ },
+ "Low-G_Labyrinth.png": {
+  "path": "backgrounds/rooms/024_Low_G_Labyrinth.png",
+  "ver": "us"
+ },
+ "Mekanos_map.png": {
+  "path": "backgrounds/rooms/157_Mekanos.png",
+  "ver": "us"
+ },
+ "Murky_Mill.png": {
+  "path": "backgrounds/rooms/006_Murky_Mill.png",
+  "ver": "us"
+ },
+ "Music_Player_arrows.gif": {
+  "path": "sprites/bank_191_MusicPlayer/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Northern_Kremisphere_map.png": {
+  "path": "backgrounds/rooms/153_Main_World_Map.png",
+  "ver": "us"
+ },
+ "Pacifica_map.png": {
+  "path": "backgrounds/rooms/159_Pacifica.png",
+  "ver": "us"
+ },
+ "Razor_Ridge_map.png": {
+  "path": "backgrounds/rooms/160_Razor_Ridge.png",
+  "ver": "us"
+ },
+ "Ripsaw_Rage.png": {
+  "path": "backgrounds/rooms/022_Ripsaw_Rage.png",
+  "ver": "us"
+ },
+ "Riverside_Race.png": {
+  "path": "backgrounds/rooms/009_Riverside_Race.png",
+  "ver": "us"
+ },
+ "Rocket_Barrel_Ride.png": {
+  "path": "backgrounds/rooms/015_Rocket_Barrel_Ride.png",
+  "ver": "us"
+ },
+ "Skidda's_Row.png": {
+  "path": "backgrounds/rooms/005_Skidda_s_Row.png",
+  "ver": "us"
+ },
+ "Springin'_Spiders.png": {
+  "path": "backgrounds/rooms/011_Springin__Spiders.png",
+  "ver": "us"
+ },
+ "Squeals_on_Wheels.png": {
+  "path": "backgrounds/rooms/010_Squeals_on_Wheels.png",
+  "ver": "us"
+ },
+ "Squirt's_Showdown.png": {
+  "path": "backgrounds/rooms/019_Squirt_s_Showdown.png",
+  "ver": "us"
+ },
+ "Tidal_Trouble.png": {
+  "path": "backgrounds/rooms/004_Tidal_Trouble.png",
+  "ver": "us"
+ },
+ "Tracker_Barrel_Trek.png": {
+  "path": "backgrounds/rooms/017_Tracker_Barrel_Trek.png",
+  "ver": "us"
+ }
+}

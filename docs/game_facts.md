@@ -325,7 +325,7 @@ After Mekanos and Cotton-Top Cove, K3, Razor Ridge and Pacifica can be played in
 * Bonus Barrels only warp the Kongs, with the shrinking "B"; none launch them upward.
 * Green bananas appear silently. Enemy sounds are largely shared with the previous two GBA remakes.
 * New intro and title screen. The game was coded from scratch.
-* The US release came out after the European one but appears to be built from an earlier, buggier build.
+* The US release reportedly comes from an earlier, buggier build than the European one.
 * The world maps are redrawn and more zoomed in, with banana-peel markers.
 * Belcha's Barn has a mill background (the SNES had a factory). Kastle Kaos is redesigned.
 * The Brothers Bear and their houses are redesigned; Blizzard is a grizzly.

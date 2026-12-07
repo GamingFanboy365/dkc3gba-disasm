@@ -1,0 +1,69 @@
+{{Infobox world
+|name=Krematoa
+|image=Krematoa_map.png
+|number=9
+|levels=[[Stampede Sprint]], [[Criss Kross Cliffs]], [[Tyrant Twin Tussle]], [[Swoopy Salvo]], [[Rocket Rush]]
+|boss=[[Baron K. Roolenstein]] ([[Knautilus]])
+|huts=[[Boomer Bear|Boomer's Bomb Shelter]], [[Cranky's Dojo]]
+|music=Northern Kremisphere (song 2)
+|previous=[[Kaos Kore]]
+|next=none
+}}
+'''Krematoa''' is the hidden "lost world" of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'', a volcanic island that rises out of the water on the [[Northern Kremisphere]] map. Its levels are opened one at a time by [[Boomer Bear]] in exchange for [[Bonus Coin]]s, and its last level, the [[Knautilus]], is the final fight with [[Baron K. Roolenstein]].
+
+== Reaching Krematoa ==
+* '''The volcano.''' On the main map, a map object (actor class 353) watches the Kongs while they ride one of [[Funky's Rentals|Funky's]] water vehicles. It counts how often they cross, in turn, the lines between two pairs of rocks while staying 20 to 90 pixels from it. After 13 crossings the rocks vanish, the volcano (class 354) rises and game flag <code>0x65</code> is set.
+* '''Boomer's gates.''' Boomer lights a fuse whose sparks run along a map path and blow up the boulders (class 350) that block the way to each level. The first four gates cost 18 Bonus Coins each and the fifth costs 26, which adds up to all 98 Bonus Coins in the game.
+* '''Cogs.''' The five [[Cog]]s belong to the five Krematoa levels (the cog counter works on rooms 51-55). Boomer's machine needs all five; handing them over sets game flags <code>0x57</code>-<code>0x5B</code>.
+
+== Levels ==
+{| class="wikitable"
+! # !! Level !! Music !! Bonus rooms !! Notes
+|-
+| 1 || [[Stampede Sprint]] || Banana Queen (10), then Chase (26) || 3 || Ellie and Parry's last level
+|-
+| 2 || [[Criss Kross Cliffs]] || Rockface Rumble (22) || 2 ||
+|-
+| 3 || [[Tyrant Twin Tussle]] || Cavern Caprice (20) || 3 || Squitter's last level
+|-
+| 4 || [[Swoopy Salvo]] || Treetop Tumble (11) || 3 || Squawks' last level
+|-
+| 5 || [[Rocket Rush]] || Jangle Bells (21) || none ||
+|-
+| Boss || [[Knautilus]] || Boss Boogie (8) || none || boss: [[Baron K. Roolenstein]]
+|}
+
+* '''Stampede Sprint''' starts with song 10 (named "Banana Queen" in the US Music Player and "Jungle Ambience" in EU English and JP). When Ellie rears up at the start, her start state plays her trumpet and switches to "Chase" (song 26). The level has three bonus rooms. Two are reached through placed barrels ("BR1", record 139, and "BR3", record 233). The third, "BR2" (record 140), is the prize for bringing [[Parry]] to the last No Animal Sign: the prize is a [[Bonus Barrel]] whose default target in this room is 140. The BR3 record lists itself instead of Stampede Sprint as its parent, so the game's per-level room counters do not count it.
+* Stampede Sprint, Tyrant Twin Tussle and Swoopy Salvo are the only levels with three bonus rooms. Rocket Rush has none.
+* Rocket Rush is harder than on the SNES (green and red [[Buzz]]es, no Star Barrel, a different crash rule).
+* Beating K. Roolenstein on the Knautilus gives a [[Bear Coin]] instead of the SNES [[DK Coin]]. Afterwards the retail game sets game flag <code>0x69</code> and, depending on progress, goes to the [[Banana Queen]], [[Wrinkly's Retreat]] or a "hero page".
+
+== Huts and other locations ==
+* '''Boomer's Bomb Shelter''', home of [[Boomer Bear]];
+* [[Cranky's Dojo]] (Krematoa is the ninth Dojo course). [[Swanky's Dash]] has no Krematoa course and no node here;
+* the exit to the [[Northern Kremisphere]].
+On the main map, the Krematoa node also unlocks the nodes of three [[Banana Bird]] caves (K's Kache, Hill-Top Hoard and Belcha's Burrow).
+
+== Music ==
+The world map plays "Northern Kremisphere" (song 2). See [[Soundtrack]].
+
+== Version differences ==
+* '''EU and JP vs US''': the object or actor lists of Criss Kross Cliffs and Swoopy Salvo differ from US. In EU/JP the main-map circle secret does not count while the Kongs ride the [[Hover Craft]]. In the US text, [[Blunder Bear]] jokes that the player must have used the ''Nintendo Power'' guide to find the lost world; the EU English text names the ''Nintendo Official Magazine UK'' instead.
+* '''Names''': French ''Krémata'', Spanish, Italian and German ''Krematoa'', Japanese クレマトアとう.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** Stampede Sprint's level record uses the Chase song from the start (prototype song 27), and Ellie's start state does not change the music.
+** After the Knautilus, the prototype always goes to the Banana Queen room.
+** Cranky's Dojo and Swanky's Dash list only eight worlds, without Krematoa; "Cranky's Dojo 9" does not exist.
+** The main-map Krematoa node has no unlock list.
+** It has been reported that the three Sneeks of Stampede Sprint are missing, that the Ellie barrel can be bypassed, and that Krematoa's map flag is hidden by the volcano.
+
+== Technical details ==
+* World-map room: 162, area 8. Level records 51-56; bonus-room records 139-149 and 233.
+* Boomer's gate prices come from <code>HutBoomer_GetGatePrice</code>; the boulders use game flags <code>0x51</code>-<code>0x55</code>.
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[Kaos Kore]]
+* [[Story of Donkey Kong Country 3]]
+
+[[Category:Krematoa]]

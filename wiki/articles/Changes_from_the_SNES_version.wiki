@@ -1,0 +1,46 @@
+The Game Boy Advance version of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'' is a remake of the 1996 Super Nintendo game ''Dixie Kong's Double Trouble!''. It keeps the SNES levels but was coded from scratch, and it '''changes''' the world map, the side activities, some bosses and levels, and the whole soundtrack. This page lists the '''changes from the SNES version'''.
+
+== New content ==
+* '''[[Pacifica]]''', a new world with six levels ([[Dingy Drain-Pipe]], [[Stormy Seas]], [[Sunken Spruce]], [[Cliffside Blast]], [[Ripcurl Reef]], [[Surf's Up]]) and the boss [[Barbos]], who was moved here from [[Razor Ridge]].
+* '''[[Kroctopus]]''', a new boss for Razor Ridge ([[Kroctopus Krush]]).
+* '''[[Bachelor Bear]]''', a new member of the [[Brothers Bear]], and a new trade item, the box of chocolates. [[Barnacle Bear]] moved to Pacifica.
+* '''[[Kracka]]''', a new enemy (a Knocka inside a TNT barrel), found only in Stormy Seas.
+* '''New huts and minigames''': [[Cranky's Dojo]], [[Wrinkly's Retreat]] (where the rescued Banana Birds are kept) and [[Swanky's Dash]] replace the SNES save caves and Swanky's Sideshow, and [[Funky Kong]] runs four [[Funky's challenges]] ("Destroy", "Disarm", "Protect" and "Race").
+* '''More collectibles''': 46 [[DK Coin]]s (SNES 41) and 20 [[Banana Bird]]s (SNES 15).
+* '''New intro and title screen''': the boot sequence shows the [[Knautilus]] charging the Nintendo and Rare logos, seen through a diving mask. There is no story intro.
+* '''[[Cheat codes]]''', a [[Music Player]] and an [[Extras menu]].
+
+== Saving and progress ==
+* The game can be saved anywhere, and checkpoints are saved (see [[Save system]]).
+* [[Bramble Bear]] gives his Banana Bird any time after [[Mekanos]].
+* The DK Coins of [[Koin]]s are collected automatically.
+* Beating [[Baron K. Roolenstein]] on the Knautilus gives a [[Bear Coin]] instead of a DK Coin, so every DK Coin and Banana Bird can be collected before the Knautilus is cleared. The Banana Birds only fly the Kongs to the [[Banana Queen]] after the Knautilus has been won.
+* The one-way return trip after a boss remains only in [[Cotton-Top Cove]].
+
+== Levels and bosses ==
+* In [[Kremwood Forest]], [[Springin' Spiders]] and [[Barrel Shield Bust-Up]] swap places on the map. The prototype still has the SNES order.
+* [[Squirt]] has more attacks and is harder.
+* [[Rocket Rush]] is harder: there is no Star Barrel, touching green or red [[Buzz]]es damages the rocket, and the exhaust no longer beats red ones. The rocket no longer explodes from falling too fast; instead, running out of fuel while touching a wall costs a life.
+* [[Belcha's Barn]] has a mill background (the SNES used a factory), and [[Kastle Kaos]] is redesigned.
+* [[Krematoa]]'s backgrounds no longer turn red once the Knautilus has been opened.
+* [[Bonus Barrel]]s only warp the Kongs, with the shrinking "B"; none launch them upward.
+* Green bananas in bonus rooms appear silently.
+
+== Characters and presentation ==
+* The world maps are redrawn and more zoomed in, with banana-peel markers.
+* The Brothers Bear and their houses are redesigned; [[Blizzard Bear]] is now a grizzly.
+* [[Kiddy Kong]] somersaults while Dixie does her helicopter spin, and the Kongs stand still after a bonus room.
+* Squawks' hurt sprite, which the SNES game did not use, is used here.
+* Dixie's Photo Album (the SNES cast roll) is gone, so most enemies are never named in the game. The level table still has an "End Sequence" room and a credits room from that era.
+
+== Sound ==
+* A new, lighter soundtrack by David Wise (the SNES score was mostly by Eveline Novakovic). The track titles are kept from the SNES game, but every composition is new, and several levels use a different track than on the SNES. "Jangle Bells", "Chase" and the Arich boss theme have no SNES counterpart. An option to also include the original SNES score was reportedly dropped for lack of time and space. See [[Soundtrack]].
+* [[Arich]] and [[Kroctopus]] share one boss theme.
+* One theme ("Brothers Bear") plays in all the bear huts and in Funky's, Wrinkly's and Swanky's huts and the Banana Queen's room.
+* There is no death jingle.
+* The Kong voices are largely reused from ''Donkey Kong 64'', and many enemy sounds are shared with the two earlier Game Boy Advance remakes.
+
+== See also ==
+* [[Donkey Kong Country 3 (Game Boy Advance)]]
+* [[Regional differences]]
+* [[Prototype (2005-05-06)]]

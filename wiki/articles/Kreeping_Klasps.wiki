@@ -1,0 +1,66 @@
+{{Infobox level
+| name = Kreeping Klasps
+| image = Kreeping_Klasps.png
+| world = [[Cotton-Top Cove]]
+| number = 3 of 6
+| type = stilt
+| music = Stilt Village (song 0)
+| animal = none
+| bonus = 2 (collect the green bananas; find the coin)
+| previous = [[Rocket Barrel Ride]]
+| next = [[Tracker Barrel Trek]]
+| internal = Kreeping Klasps
+| record = 16
+}}
+'''Kreeping Klasps''' is the third level of [[Cotton-Top Cove]], a stilt level by the water played to ''Stilt Village''. It is named after the [[Klasp]]s, which ride along the horizontal ropes the Kongs hang from.
+
+== Overview ==
+The level runs from (52, 169) to the flagpole at (7242, 120). It has 21 horizontal rope zones (zone type 7), the ropes the Kongs cross hand over hand, and the record's rope flag. The Klasps ride along the ropes (sixteen are class 97, one is class 96). The water surface is fixed at y = 210 px, and the lakeside wave effect of [[Lakeside Limbo]] is used again. Four enemy [[Nibbla]]s (class 183) follow the Kongs under water. There is no animal friend.
+
+== Enemies and objects ==
+* '''Enemies''': 17 [[Klasp|Klasps]] (classes 96, 97), 6 [[Buzz|Buzzes]] (classes 77, 81), 5 [[Re-Koil|Re-Koils]] (classes 111, 113), 4 [[Nibbla|Nibblas]] (class 183), 4 [[Kobble|Kobbles]] (class 84).
+* '''Barrels and objects''': 1 [[Barrel Cannon|auto-fire barrel cannon]], 1 [[Barrel Cannon|fixed-direction barrel cannon]], 1 [[Star Barrel]], 2 DK Barrels, 1 barrel dispenser (Steel Barrels), 1 breakable plank.
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': none is placed in this level.
+* '''[[DK Coin]]''' (coin bit 12): carried by a [[Koin]] at (7018, 171); a Steel Barrel dispenser (class 187) is placed 383 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 67 single [[Banana|bananas]].
+* '''Other items''': 4 [[Bear Coin]]s; [[Extra Life Balloon]]s: 2 red.
+* '''[[Star Barrel]]''' (checkpoint) at (3336, 121).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 81 <code>BR1 Kreeping Klasps</code> || (1825, 33) || collect the green bananas || 25 s || 15 green bananas || 1 [[Nibbla]] (class 183); 8 green-banana spawn points (class 121) || Bonus Coin bit 25; room flags: water
+|-
+| 2 || 82 <code>BR2 Kreeping Klasps</code> || (4386, 199) || find the coin || 15 s || — || 4 [[Klasp|Klasps]] (class 97); 1 [[Nibbla]] (class 183) || Bonus Coin bit 26; room flags: water
+|}
+
+== Version differences ==
+* '''EU and JP''': the placements are identical to the US. In the object list, solid polygons are added above the top edge of the room (at negative y), sealing the area above the visible level: two blocks, over x = -152 to 884 and 6688 to 7724. Both bonus rooms gain one block each. EU and JP are identical.
+* '''Prototype (2005-05-06)''': the same classes; two [[Re-Koil]]s sit a few pixels lower. Fifteen rope zones and two terrain polygons differ. In the second bonus room every placement (Klasps, Nibbla, coin, entry and water level) is 24 px higher than in the US release.
+
+== Technical details ==
+* Level-table record 16 at <code>0x086F7864</code> (US); developer name <code>Kreeping Klasps</code> (see [[Level table]]).
+* Record flags <code>0x10C</code>: level (0x4), water (0x8), rope grabbing (0x100).
+* Level-status slot 14, DK Coin bit 12; room name: text 1, line 14.
+* Object list (type 5, entry 2): 72 entries: 50 terrain polygons; zones: 21 horizontal rope; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 3): 66 placements.
+* Banana layout at <code>0x080D2BC0</code>: 18 cells, 67 bananas (see [[Banana layouts]]).
+* World map: node 5 of area 2 (map room 156).
+* Functions: <code>Klasp96_Init</code> <code>0x08066C94</code>, <code>Klasp97_Init</code> <code>0x08066CD0</code>, <code>Klasp_Update</code> <code>0x08066CF4</code>, <code>RoomFxLakeside_Init</code> <code>0x08081174</code>.
+
+== See also ==
+* [[Cotton-Top Cove]]
+* [[Rocket Barrel Ride]]
+* [[Tracker Barrel Trek]]
+* [[Klasp]]
+* [[Lakeside Limbo]]
+
+[[Category:Cotton-Top Cove]] [[Category:Regional differences]] [[Category:Prototype]]

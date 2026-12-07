@@ -1,0 +1,43 @@
+{{Infobox level
+| name = Arich's Ambush
+| image = Arich's_Ambush.png
+| world = [[Kremwood Forest]]
+| number = 6 of 6
+| type = boss (tree)
+| music = Arich Boss (song 14)
+| animal = none
+| bonus = none
+| previous = [[Bobbing Barrel Brawl]]
+| next = —
+| internal = Arichs's Ambush - Boss
+| record = 13
+}}
+'''Arich's Ambush''' is the boss level of [[Kremwood Forest]], where Dixie and Kiddy fight [[Arich]], a giant spider. It is played to ''Arich Boss'', a theme written for the remake and also used for Kroctopus Krush.
+
+== The fight ==
+The room has only three placements: the entry marker, a DK Barrel and Arich (class 202). Its object list has seven terrain polygons, one camera zone and one camera polygon; there are no bananas.
+
+Arich is driven by a script: a pointer at actor +0x1AC walks an array of state pointers (table <code>0x086ECD28</code>), and a marker value separates the phases (<code>Arich_RewindToMarker</code> <code>0x08023C14</code>, <code>Arich_SkipToNextMarker</code>). A barrel hit (message 0xD) skips to the next phase. He spits shots (class 203) at the Kongs. Four barrel hits to his face defeat him, and he leaves the patch that [[Funky's Rentals|Funky]] needs for the [[Hover Craft]].
+
+== Version differences ==
+* '''EU and JP''': identical to the US release.
+* '''Prototype (2005-05-06)''': the same three placements. The prototype's record uses song 15, which is the same ''Arich Boss'' theme: the prototype has one more song (its song 13 was cut), so its songs from 14 up are numbered one higher. Arich is node 6 of the prototype's Kremwood Forest map (retail node 7), and the object list has one terrain polygon fewer. In the prototype's code, Arich's shots bounce off ceilings as well as walls and floors, and they start 8 px higher. It has also been reported that Arich's flag on the prototype's map never changes.
+
+== Technical details ==
+* Level-table record 13 at <code>0x086F7690</code> (US); developer name <code>Arichs's Ambush - Boss</code> (see [[Level table]]).
+* Record flags <code>0x6</code>: boss (0x2), level (0x4).
+* Level-status slot 11; room name: text 1, line 11.
+* Object list (type 5, entry 111): 9 entries: 7 terrain polygons; zones: 1 camera; 1 camera polygon. See [[Room object lists]].
+* Actor list (type 6, entry 112): 3 placements.
+* Banana layout at <code>0x080DA730</code>: 0 cells, 0 bananas (see [[Banana layouts]]).
+* World map: node 7 of area 1 (map room 155).
+* Functions: <code>Arich_Init</code> <code>0x0802357C</code>, <code>Arich_Update</code> <code>0x08023890</code>, <code>Arich_RewindToMarker</code> <code>0x08023C14</code>, <code>ArichShot_Init</code> <code>0x08024D44</code>.
+* The record has no Bonus Coin bit and no DK Coin bit.
+
+== See also ==
+* [[Kremwood Forest]]
+* [[Bobbing Barrel Brawl]]
+* [[Arich]]
+* [[Hover Craft]]
+
+[[Category:Kremwood Forest]] [[Category:Bosses]] [[Category:Prototype]]

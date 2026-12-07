@@ -1,0 +1,62 @@
+{{Infobox world
+|name=Lake Orangatanga
+|image=Lake_Orangatanga_map.png
+|number=1
+|levels=[[Lakeside Limbo]], [[Doorstop Dash]], [[Tidal Trouble]], [[Skidda's Row]], [[Murky Mill]]
+|boss=[[Belcha]] ([[Belcha's Barn]])
+|huts=[[Bachelor Bear|Bachelor Pad]], [[Cranky's Dojo]], [[Swanky's Dash]]
+|music=Northern Kremisphere (song 2)
+|previous=[[Northern Kremisphere]]
+|next=[[Kremwood Forest]]
+}}
+'''Lake Orangatanga''' is the first world of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'' on the Game Boy Advance. It is a lakeside area of stilt villages and water mills, and it ends with the boss [[Belcha]] in [[Belcha's Barn]]. Its world map is room 154 of the [[Level table|level table]].
+
+== Levels ==
+The levels are listed in map order. All five normal levels have two [[Bonus Room|bonus rooms]], each reached through a bonus barrel placed in the level.
+
+{| class="wikitable"
+! # !! Level !! Music !! Bonus rooms !! Notes
+|-
+| 1 || [[Lakeside Limbo]] || Stilt Village (0) || 2 || Ellie's first level
+|-
+| 2 || [[Doorstop Dash]] || Mill Fever (1) || 2 || mill level
+|-
+| 3 || [[Tidal Trouble]] || Stilt Village (0) || 2 || Enguarde's first level
+|-
+| 4 || [[Skidda's Row]] || Frosty Frolics (5) || 2 || flagged as a snow level
+|-
+| 5 || [[Murky Mill]] || Mill Fever (1) || 2 || mill level with hazard vats
+|-
+| Boss || [[Belcha's Barn]] || Boss Boogie (8) || none || boss: [[Belcha]]
+|}
+
+* Doorstop Dash, Murky Mill and Kremwood Forest's [[Squeals on Wheels]] are the three mill levels and share the song Mill Fever.
+* Skidda's Row carries the same two snow flags in its level record (<code>0x40</code> and <code>0x20000</code>) as the [[K3]] levels [[Tearaway Toboggan]] and [[Lemguin Lunge]], and also uses their snow song, Frosty Frolics.
+* In Murky Mill the tops of the molten-metal vats are terrain marked as a hazard surface (terrain flag <code>0x400</code>); a Kong touching one is hurt.
+* Belcha's Barn uses a mill background in the remake; the SNES version used a factory. Defeating Belcha gives a [[Bonus Coin]] (Bonus Coin id 10), or a [[Bear Coin]] if that coin has already been collected.
+
+== Huts and other locations ==
+The world-map node table for this world (area 0) lists:
+* '''Bachelor Pad''', on the island in the middle of the lake, home of [[Bachelor Bear]], a bear who is new in the remake. He wants a rose and a box of chocolates;
+* [[Cranky's Dojo]] and [[Swanky's Dash]], which appear in almost every world;
+* '''Smuggler's Cove''', one of the [[Banana Bird]] caves;
+* the exit back to the [[Northern Kremisphere]] main map.
+
+== Music ==
+Like every world map, Lake Orangatanga plays "Northern Kremisphere" (song 2). The game gives this song a lower base volume than the level songs (<code>Music_GetVolume</code>). See [[Soundtrack]].
+
+== Version differences ==
+* '''EU and JP vs US''': the object lists (terrain, zones) of Lakeside Limbo, Doorstop Dash, Tidal Trouble and Skidda's Row, and of the bonus rooms of Lakeside Limbo, Tidal Trouble and Skidda's Row, differ between US and EU; EU and JP are identical. A US-only bug has been reported in Tidal Trouble: a Knocka can be led to the breakable floor near the end and then floats in mid-air. See [[Regional differences]].
+* '''Names''': French ''Lac Orangatanga'', German ''Orangatanga-See'', Spanish and Italian ''Lago Orangatanga'', Japanese オランガタンガこ.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the level order, level songs and node table are the same as retail. It has been reported that Belcha's Barn has no flag on the prototype's map.
+
+== Technical details ==
+* World-map room: 154 (record name <code>Lake Orangatanga</code>), area 0 in <code>WorldMapNode_Find</code>; node table at <code>0x086EF65C</code> (US).
+* Level records 2-7; bonus-room records 57-66.
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[World map]]
+* [[Kremwood Forest]]
+
+[[Category:Lake Orangatanga]]

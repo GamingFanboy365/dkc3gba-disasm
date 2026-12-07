@@ -1,0 +1,70 @@
+{{Infobox level
+| name = Bobbing Barrel Brawl
+| image = Bobbing_Barrel_Brawl.png
+| world = [[Kremwood Forest]]
+| number = 5 of 6
+| type = riverbank
+| music = Enchanted River (song 12)
+| animal = [[Ellie]]
+| bonus = 2 (find the coin; collect the stars)
+| previous = [[Barrel Shield Bust-Up]]
+| next = [[Arich's Ambush]]
+| internal = Bobbing Barrel Brawl
+| record = 12
+}}
+'''Bobbing Barrel Brawl''' is the fifth level of [[Kremwood Forest]], a riverbank level played to ''Enchanted River''. The Kongs ride [[Ellie]] along a river full of floating barrels, while enemy [[Nibbla]]s lurk in the water.
+
+== Overview ==
+The level runs from (19, 90) to the flagpole at (8827, 116). Ellie's [[Animal Barrel]] is right at the start, and her No Animal sign near the end. The record has the flag that lets Ellie draw water and spray it (0x40000); only five rooms have it, and this is the first. The water surface is fixed at y = 210 px. Ten plain barrels and five Steel Barrels are placed, and barrels in water float as solid platforms (<code>Barrel20_StateFloat</code> <code>0x0801C184</code>).
+
+The eleven Nibblas (class 182) follow the Kongs under water and cannot be beaten. Five [[Booty Bird]]s drop barrels when beaten: two drop TNT Barrels and three drop Steel Barrels. The river uses the same scanline effect as [[Riverside Race]].
+
+== Enemies and objects ==
+* '''Enemies''': 18 [[Buzz|Buzzes]] (classes 77, 78, 79, 81), 11 [[Nibbla|Nibblas]] (class 182), 5 [[Booty Bird|Booty Birds]] (class 125), 5 [[Krimp|Krimps]] (classes 72, 73), 3 [[Knik-Knak|Knik-Knaks]] (classes 138, 139).
+* '''Barrels and objects''': 10 [[Barrel|barrels]], 2 [[Barrel Cannon|auto-fire barrel cannons]], 1 [[Star Barrel]], 3 DK Barrels, 5 [[Steel Barrel|Steel Barrels]], 2 barrel dispensers (barrels), 3 barrel dispensers (Steel Barrels), 1 barrel dispenser (TNT Barrels).
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': an [[Animal Barrel]] (class 45, parameter 0) at (601, 53) turns the Kongs into [[Ellie]]; a No Animal sign for Ellie (class 43) stands at (8552, 163); bringing Ellie to it makes the animal vanish and leaves a [[Banana Bunch]].
+* '''[[DK Coin]]''' (coin bit 9): carried by a [[Koin]] at (4049, 169); a Steel Barrel dispenser (class 187) is placed 277 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 72 single [[Banana|bananas]].
+* '''Other items''': 1 [[Bear Coin]].
+* '''[[Star Barrel]]''' (checkpoint) at (4308, 68).
+* '''Warp barrel''' (class 28, hidden) at (419, 45): it sends the Kongs to entry marker 9 at (8663, 32), near the flagpole at (8827, 116).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 75 <code>BR1 Bobbing Barrel Brawl</code> || (1975, 174) || find the coin || 25 s || — || 1 [[Nibbla]] (class 182); 1 barrel dispenser (barrels) || Bonus Coin bit 19; keeps the animal friend (flag 0x20); room flags: water
+|-
+| 2 || 76 <code>BR2 Bobbing Barrel Brawl</code> || (5788, 294) || collect the stars || 15 s || 10 stars || 1 [[Nibbla]] (class 182); 3 [[Steel Barrel|Steel Barrels]]; 10 stars in the banana layout || Bonus Coin bit 20; keeps the animal friend (flag 0x20); room flags: water
+|}
+
+== Version differences ==
+* '''EU and JP''': the placements are identical to the US. In the object list the walls at both ends reach higher (up to y = -168 and -154). EU and JP are identical.
+* '''Prototype (2005-05-06)''': the same classes, but 13 placements are at different positions: the eleven Nibblas sit 2-12 px lower, the animal barrel is at (619, 56) instead of (601, 53), and one Booty Bird is 14 px lower. The prototype has nine more camera zones, and its banana layout holds 73 bananas (US 72).
+
+== Technical details ==
+* Level-table record 12 at <code>0x086F75F4</code> (US); developer name <code>Bobbing Barrel Brawl</code> (see [[Level table]]).
+* Record flags <code>0x4000C</code>: level (0x4), water (0x8), Ellie can draw water (0x40000).
+* Level-status slot 10, DK Coin bit 9; room name: text 1, line 10.
+* Object list (type 5, entry 90): 62 entries: 30 terrain polygons; zones: 32 camera. See [[Room object lists]].
+* Actor list (type 6, entry 91): 93 placements.
+* Banana layout at <code>0x080D8E30</code>: 15 cells, 72 bananas (see [[Banana layouts]]).
+* World map: node 5 of area 1 (map room 155).
+* Functions: <code>EllieWaterSquirt_Init</code> <code>0x08060970</code> (Ellie's water shot), <code>Barrel20_StateFloat</code> <code>0x0801C184</code>, <code>RoomFxRiversideRace_Init</code> <code>0x080803F4</code>.
+
+== See also ==
+* [[Kremwood Forest]]
+* [[Barrel Shield Bust-Up]]
+* [[Arich's Ambush]]
+* [[Ellie]]
+* [[Nibbla]]
+* [[Riverside Race]]
+
+[[Category:Kremwood Forest]] [[Category:Regional differences]] [[Category:Prototype]]

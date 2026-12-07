@@ -1,0 +1,106 @@
+The '''soundtrack''' of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'' on the Game Boy Advance is a new score by David Wise, who is credited for "Music score & sound". It replaces the SNES score, most of which was by Eveline Novakovic. The track titles are kept from the SNES game, but every piece is newly composed, several levels use a different track than on the SNES, and three pieces ("Jangle Bells", "Chase" and the Arich boss theme) have no SNES counterpart. An option to include the original SNES score as well was reportedly dropped for lack of time and space.
+
+The retail game has '''31 songs'''. Their official names come from the [[Music Player]] list in the game's text. The song data is the same, byte for byte, in the US, EU and JP versions.
+
+== Song list ==
+The id is the song number stored in each room's [[Level table|level record]] (<code>+0x38</code>) and used by the Music Player. "Used by" lists the rooms that name the song, plus the code that starts the songs no room names.
+
+{| class="wikitable"
+! Id !! Name !! Tracks !! Tempo !! Used by
+|-
+| 0 || Stilt Village || 9 || 116 || [[Lakeside Limbo]], [[Tidal Trouble]], [[Kreeping Klasps]], [[Stormy Seas]]; the main menus (FRONTEND), the world-map pause screen and the End Sequence; the unused SPRITE GRID and Trev's Test Level rooms
+|-
+| 1 || Mill Fever || 9 || 110 || [[Doorstop Dash]], [[Murky Mill]], [[Squeals on Wheels]]
+|-
+| 2 || Northern Kremisphere || 9 || 120 || all ten world maps ([[Northern Kremisphere]] and the nine worlds)
+|-
+| 3 || Intro Tune 1 || 8 || 130 || the diving-mask logo intro ("Diddymask Frontend")
+|-
+| 4 || Intro Tune 2 || 8 || 130 || the [[Title screen and menus|title screen]]
+|-
+| 5 || Frosty Frolics || 9 || 128 || [[Skidda's Row]], [[Lemguin Lunge]]
+|-
+| 6 || Bonus Time || 9 || 124 || every [[Bonus Room|bonus room]]
+|-
+| 7 || Bonus Lose || 6 || 124 || code: a bonus room's timer runs out, or the bonus is lost
+|-
+| 8 || Boss Boogie || 7 || 90 || [[Belcha's Barn]], [[Squirt's Showdown]], [[Kaos Karnage]], [[Bleak's House]], [[Barbos's Barrier]], [[Kastle Kaos]], [[Knautilus]]
+|-
+| 9 || Brothers Bear || 5 || 92 || every [[Brothers Bear]] hut, [[Funky's Rentals]], [[Wrinkly's Retreat]], [[Swanky's Dash|Swanky's hut]], the [[Banana Queen]]'s room and the minigame menu backdrops
+|-
+| 10 || Banana Queen (US) / Jungle Ambience (EU, JP) || 5 || 108 || [[Stampede Sprint]] (until the chase starts)
+|-
+| 11 || Treetop Tumble || 8 || 94 || [[Springin' Spiders]], [[Barrel Shield Bust-Up]], [[Ripsaw Rage]], [[Sunken Spruce]], [[Swoopy Salvo]]
+|-
+| 12 || Enchanted River || 10 || 100 || [[Riverside Race]], [[Bobbing Barrel Brawl]], [[Lightning Lookout]]
+|-
+| 13 || Water World || 9 || 124 || [[Bazza's Blockade]], [[Fish Food Frenzy]], [[Ripcurl Reef]], [[Floodlit Fish]]
+|-
+| 14 || Arich Boss || 8 || 106 || [[Arich's Ambush]], [[Kroctopus Krush]]
+|-
+| 15 || Win Level || 7 || 90 || code: touching the flag at the end of a level
+|-
+| 16 || Win Bonus || 10 || 128 || code: collecting a bonus room's [[Bonus Coin]]
+|-
+| 17 || Waterfall || 7 || 120 || [[Rocket Barrel Ride]], [[Tracker Barrel Trek]], [[Barrel Drop Bounce]]
+|-
+| 18 || Nuts and Bolts || 7 || 104 || [[Fire-Ball Frenzy]], [[Blazing Bazukas]], [[Krack Shot Kroc]]
+|-
+| 19 || Pokey Pipes || 7 || 100 || [[Low-G Labyrinth]], [[Dingy Drain-Pipe]], [[Poisonous Pipeline]]
+|-
+| 20 || Cavern Caprice || 9 || 80 || [[Buzzer Barrage]], [[Pot Hole Panic]], [[Creepy Caverns]], [[Tyrant Twin Tussle]], and the four "Exit" rooms of Bazza's Blockade, Fish Food Frenzy, Floodlit Fish and Ripcurl Reef
+|-
+| 21 || Jangle Bells || 8 || 116 || [[Demolition Drain-Pipe]], [[Tearaway Toboggan]], [[Surf's Up]], [[Rocket Rush]], and the eight [[Swanky's Dash]] courses
+|-
+| 22 || Rockface Rumble || 9 || 106 || [[Krevice Kreepers]], [[Cliffside Blast]], [[Kong-Fused Cliffs]], [[Ropey Rumpus]], [[Criss Kross Cliffs]]
+|-
+| 23 || Jungle Jitter || 8 || 108 || [[Konveyor Rope Klash]], [[Koindozer Klamber]]
+|-
+| 24 || Crystal Chasm || 4 || 108 || the fourteen [[Banana Bird]] caves
+|-
+| 25 || Cranky's Dojo || 7 || 120 || Cranky's hut ([[Cranky's Dojo]])
+|-
+| 26 || Chase || 9 || 112 || code: started in [[Stampede Sprint]] when Ellie rears up at the start
+|-
+| 27 || Cranky's Dojo 2 || 8 || 126 || the nine Cranky's Dojo courses
+|-
+| 28 || Funky's Game || 7 || 120 || the Funky challenge courses ("Cobra Track" rooms, see [[Funky's challenges]]) and the "DK Hut for intro" room
+|-
+| 29 || Game Over || 3 || 111 || the game-over screen
+|-
+| 30 || Credits || 9 || 120 || the [[Credits]] and the three "hero page" ending rooms
+|}
+
+Tempo is in beats per minute; every song keeps one tempo throughout. Songs 7, 15 and 16 are short jingles that play once. Songs 7, 15, 16 and 26 are not named by any room; the code requests them directly (<code>BonusRoom_UpdateTimer</code>, <code>LevelFlagpole_Update</code>, <code>BonusCoin_StopBonusTimer</code> and <code>Dixie_StateEllieStampedeStart</code>).
+
+== Notes ==
+* '''Shared themes''': Arich and Kroctopus share "Arich Boss"; all other bosses use "Boss Boogie". One theme, "Brothers Bear", covers all the huts and the Banana Queen. Unlike the SNES game, there is no death jingle.
+* '''Enchanted River''' has a land part and an underwater part. While it plays, the game fades between the two by changing the volume of two groups of channels (0-3 and 4-8), depending on whether the Kong is swimming (<code>LevelMusic_UpdateSwimMix</code>).
+* '''Sections''': many level songs contain three or four section markers. When a song starts, its tracks can skip ahead to the marker chosen by the variable <code>gSongSection</code>. The bonus-room code moves this value on (0, 1, 2, 0...) every time a bonus room starts, so that the bonus music does not always start the same way. Songs 10 and 12 always start from the beginning.
+* '''Volume''': the game sets a base volume per song: lower for "Northern Kremisphere" (<code>0x28</code>), a little higher for the two intro tunes (<code>0x50</code>), and <code>0x46</code> for the rest, all scaled by the music volume in Options.
+* '''References''' (reported): "Intro Tune 2" and the underwater music arrange "Aquatic Ambience" from the first ''Donkey Kong Country''; "Game Over" arranges the opening tune of the arcade ''Donkey Kong''; "Cavern Caprice" briefly quotes "Stickerbush Symphony".
+
+== Names in other languages ==
+The Music Player shows the names in the language of the game. US English calls song 10 "Banana Queen"; EU English and the Japanese version (whose list is in English) call it "Jungle Ambience", while the French, German, Spanish and Italian lists still translate "Banana Queen" ("Reine des bananes", "Bananen-Queen", "Reina plátano", "Regina Banana"). Examples of other translated names: French "Village flottant" (Stilt Village), German "Wunderfluss" (Enchanted River), Italian "Valzer del Cattivone" (Boss Boogie).
+
+== Prototype ==
+[[Prototype (2005-05-06)|The prototype (2005-05-06)]] has '''32 songs''' with 250 tracks (retail 31 songs, 238 tracks). Matching its track data against the US ROM gives:
+* '''Identical''' to retail: prototype songs 0-5, 7, 9-11, 14-20, 23-26 and 28-30. From song 14 onward the retail number is one lower.
+* '''Different arrangements''': prototype songs 6 (Bonus Time), 12 (Enchanted River, 12 tracks instead of 10), 21 (Cavern Caprice), 22 (Jangle Bells), 27 (Chase) and 31 (Credits, 7 tracks instead of 9). Song 8 (Boss Boogie) differs by a single note velocity in one track.
+* '''Cut song''': prototype song 13 (12 tracks) has no retail counterpart, and no room uses it.
+* [[Stampede Sprint]]'s record uses the Chase song from the start; retail starts with song 10 and switches to Chase in code.
+* The Funky challenge courses and the End Sequence have no music; it has been reported that the Brothers Bear theme simply continues in Funky's minigames.
+* There is no Music Player list, so the prototype songs have no official names.
+* It has been reported that the prototype's boss theme has a stuck instrument and that its Enchanted River plays the land and water halves one after the other.
+
+== Technical details ==
+* 31 song headers of 0x14 bytes (US <code>0x08701B3C</code>, EU <code>0x0871F9EC</code>, JP <code>0x08707EF0</code>): track count, 480 ticks per quarter note, and pointers to the track list, channel map and instrument table. All songs share one pool of 1627 instruments (prototype 1618).
+* 238 tracks in total, at most 16 per song. Rooms start their song with <code>Room_PlayMusic</code> (US <code>0x08085B6C</code>); requests go through <code>Snd_RequestSong</code>.
+* See [[Sound driver]] and [[Instrument format]]. <code>tools/extract_audio.py</code> writes every song as a standard MIDI file with a matching sound font (see [[Asset extraction]]).
+
+== See also ==
+* [[Music Player]]
+* [[Credits]]
+* [[Changes from the SNES version]]
+
+[[Category:Prototype]] [[Category:Regional differences]]

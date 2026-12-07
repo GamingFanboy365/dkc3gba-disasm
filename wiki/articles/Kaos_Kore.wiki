@@ -1,0 +1,64 @@
+{{Infobox world
+|name=Kaos Kore
+|image=Kaos_Kore_map.png
+|number=8
+|levels=[[Konveyor Rope Klash]], [[Creepy Caverns]], [[Lightning Lookout]], [[Koindozer Klamber]], [[Poisonous Pipeline]]
+|boss=[[KAOS]] and [[Baron K. Roolenstein]] ([[Kastle Kaos]])
+|huts=[[Baffle Bear|Baffle's Code Room]], [[Cranky's Dojo]], [[Swanky's Dash]]
+|music=Northern Kremisphere (song 2)
+|previous=[[Razor Ridge]]
+|next=[[Krematoa]]
+}}
+'''Kaos Kore''' is the eighth world of ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'' and the home of KAOS. It opens once [[K3]], [[Pacifica]] and [[Razor Ridge]] are done. At its end, in [[Kastle Kaos]], the Kongs fight [[KAOS]] again and meet the robot's maker, [[Baron K. Roolenstein]]. Beating him frees [[Donkey Kong]] and [[Diddy Kong]] and leads to the credits (see [[Story of Donkey Kong Country 3]]).
+
+== Levels ==
+{| class="wikitable"
+! # !! Level !! Music !! Bonus rooms !! Notes
+|-
+| 1 || [[Konveyor Rope Klash]] || Jungle Jitter (23) || 2 || conveyor ropes
+|-
+| 2 || [[Creepy Caverns]] || Cavern Caprice (20) || 2 ||
+|-
+| 3 || [[Lightning Lookout]] || Enchanted River (12) || 2 ||
+|-
+| 4 || [[Koindozer Klamber]] || Jungle Jitter (23) || 2 ||
+|-
+| 5 || [[Poisonous Pipeline]] || Pokey Pipes (19) || 2 || Enguarde's last level
+|-
+| Boss || [[Kastle Kaos]] || Boss Boogie (8) || none || bosses: [[KAOS]], then [[Baron K. Roolenstein]]
+|}
+
+* Konveyor Rope Klash and Koindozer Klamber, with their bonus rooms, use the 24-pixel rope grid of level flag <code>0x4000</code>, as [[Stampede Sprint]] does.
+* Kastle Kaos is redesigned in the remake. KAOS returns with its own step script, and K. Roolenstein's script starts when it ends. Defeating him gives a [[Bonus Coin]] (id 73) or a [[Bear Coin]]. After the fight a capsule falls and breaks, and DK and Diddy step out.
+
+== Huts and other locations ==
+* '''Baffle's Code Room''', home of [[Baffle Bear]]. His scrambled code can be read with the mirror and tells where a secret cave is;
+* [[Cranky's Dojo]] and [[Swanky's Dash]];
+* '''Sewer Stockpile''', a [[Banana Bird]] cave;
+* the exit to the [[Northern Kremisphere]].
+
+=== Map secret ===
+The Kaos Kore map has a secret that is solved on foot. Walking around two rocks (map actor class 355) 17 times opens the path to node 35, the Sewer Stockpile cave, sets game flag <code>0x50</code> and removes a map object (class 358). A similar secret on the main map raises the volcano of [[Krematoa]]; see [[Northern Kremisphere]].
+
+== Music ==
+The world map plays "Northern Kremisphere" (song 2). See [[Soundtrack]].
+
+== Version differences ==
+* '''EU and JP vs US''': the object lists of Lightning Lookout and Koindozer Klamber, and the data of Baffle's Code Room, differ from US. See [[Regional differences]].
+* '''Names''': French ''Antre de Kaos'', German ''Kaos'', Spanish ''Núkleo Kaos'', Italian ''Kuor di Kaos'', Japanese カオスのかくれが.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
+** '''Poisonous Pipeline crashes on load.''' Seven entries in its region list each cover 72 grid cells, but the cell-list buffer on the stack holds only 64, so the list overwrites the return address. Retail fixed both the buffer (72 entries) and the seven entries. A patch is in the repository (<code>patches/proto_poisonous_pipeline_fix.ips</code>).
+** In Konveyor Rope Klash, a defeated [[Koin]] keeps its solid platform box, the likely cause of a reported crash when it touches the Kongs.
+** The Kaos Kore map has 27 path points instead of 29, and its node table lacks node 13.
+** It has been reported that the Kongs cannot swim down the Kaos Kore waterfall, and that the second bonus room of Lightning Lookout shows a static lightning sprite on a red background.
+
+== Technical details ==
+* World-map room: 161, area 7. Level records 45-50; bonus-room records 129-138.
+* KAOS's Kastle Kaos script is at <code>0x080E07FC</code>; K. Roolenstein's Kastle Kaos script at <code>0x080E0A18</code> (US).
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[Razor Ridge]]
+* [[Krematoa]]
+
+[[Category:Kaos Kore]]

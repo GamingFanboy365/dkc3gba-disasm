@@ -1,0 +1,71 @@
+{{Infobox world
+|name=Northern Kremisphere
+|image=Northern_Kremisphere_map.png
+|number=main map
+|levels=the nine worlds: [[Lake Orangatanga]], [[Kremwood Forest]], [[Cotton-Top Cove]], [[Mekanos]], [[K3]], [[Pacifica]], [[Razor Ridge]], [[Kaos Kore]], [[Krematoa]]
+|boss=none
+|huts=[[Funky's Rentals]], [[Wrinkly's Retreat]], [[Bazaar Bear|Bazaar's General Store]], [[Blunder Bear|Blunder's Booth]], [[Bramble Bear|Bramble's Bungalow]], [[Barter Bear|Barter's Swap Shop]], [[Banana Queen]]
+|music=Northern Kremisphere (song 2)
+|previous=none
+|next=[[Lake Orangatanga]]
+}}
+'''The Northern Kremisphere''' is the region where ''[[Donkey Kong Country 3 (Game Boy Advance)|Donkey Kong Country 3]]'' takes place, and the name of its main world map. The main map links the nine worlds and holds the huts that are not tied to one world. The Kongs cross its water by boat, hovercraft, turbo ski and gyrocopter, rented from [[Funky's Rentals]]. The name is shown as "The Northern Kremisphere" in the English text.
+
+== The worlds ==
+Each world has a map of its own (rooms 154-162), entered from a node on the main map (room 153). In the order of the game's own world lists:
+
+{| class="wikitable"
+! # !! World !! Map room !! Levels !! Boss
+|-
+| 1 || [[Lake Orangatanga]] || 154 || 5 || [[Belcha]]
+|-
+| 2 || [[Kremwood Forest]] || 155 || 5 || [[Arich]]
+|-
+| 3 || [[Cotton-Top Cove]] || 156 || 5 || [[Squirt]]
+|-
+| 4 || [[Mekanos]] || 157 || 5 || [[KAOS]]
+|-
+| 5 || [[K3]] || 158 || 5 || [[Bleak]]
+|-
+| 6 || [[Pacifica]] || 159 || 6 || [[Barbos]]
+|-
+| 7 || [[Razor Ridge]] || 160 || 5 || [[Kroctopus]]
+|-
+| 8 || [[Kaos Kore]] || 161 || 5 || [[KAOS]] and [[Baron K. Roolenstein]]
+|-
+| 9 || [[Krematoa]] || 162 || 5 || [[Baron K. Roolenstein]]
+|}
+
+That makes 46 normal levels, one per [[DK Coin]] (ids 0-45), and nine boss levels. After Mekanos, K3, Pacifica and Razor Ridge can be played in any order; all three are needed to reach Kaos Kore. Krematoa is hidden until the volcano rises (see below).
+
+== Locations on the main map ==
+The main map's node table (area 9) has these locations besides the nine worlds:
+* '''[[Funky's Rentals]]''' (two nodes, both entering room 187), where the vehicles and [[Funky's challenges]] are;
+* '''[[Wrinkly's Retreat]]''', where rescued [[Banana Bird]]s are kept;
+* the Brothers Bear huts '''Bazaar's General Store''' ([[Bazaar Bear]]), '''Blunder's Booth''' ([[Blunder Bear]]), '''Bramble's Bungalow''' ([[Bramble Bear]]) and '''Barter's Swap Shop''' ([[Barter Bear]]);
+* the '''[[Banana Queen]]''';
+* six [[Banana Bird]] caves: Bounty Beach, Kong Cave, Undercover Cove, Belcha's Burrow, Hill-Top Hoard and K's Kache. The last three are listed as unlocks of the Krematoa node.
+
+The other huts are on the world maps: one Brothers Bear hut per world (two chairlifts in [[Razor Ridge]]), [[Cranky's Dojo]] in all nine worlds and [[Swanky's Dash]] in all but Krematoa. Every world map except Krematoa's also has one Banana Bird cave, so there are 14 caves in all (records 204-218, without 206). In a cave, four crystals light up in a sequence that must be repeated to free a Banana Bird.
+
+== Secrets ==
+* '''The volcano''': while riding one of Funky's water vehicles, the Kongs must circle between two pairs of rocks. A map object (class 353) counts the crossings; after 13 the rocks vanish, the volcano rises (class 354), game flag <code>0x65</code> is set and the path to [[Krematoa]] can open. In EU and JP the crossings do not count on the [[Hover Craft]].
+* '''Map covers''': several map objects (classes 359, 360, 366 and 367 on the main map) hide parts of the map until a game flag (<code>0x6A</code>-<code>0x71</code>) is set or the Kong heads for a particular node.
+* After the [[Banana Queen]] is freed, world-map events show a Banana Bird carrying the lead Kong to her and the Banana Queen carrying the Kongs; a later event shows K. Rool escaping on a hovercraft along a map path, which leads into the closing "End Sequence" room (see [[Story of Donkey Kong Country 3]]).
+
+== Music ==
+All ten map rooms play "Northern Kremisphere" (song 2). The game gives it a lower base volume than other songs (0x28 against the usual 0x46, in <code>Music_GetVolume</code>). See [[Soundtrack]].
+
+== Version differences ==
+* '''EU and JP vs US''': the object list (terrain, zones) of the main map differs from US. The EU level records of all ten map rooms point to different background graphics, probably because the maps carry text such as the "Funky's Rentals" sign. In EU/JP a cleared level's marker, and a world's marker on the main map, use another palette when [[Kiddy Kong]] cleared it (or most of its levels); US markers do not depend on the lead Kong. See [[Regional differences]].
+* '''Names''': French ''La Krémisphère nord'', German ''Nördliche Kremisphäre'', Spanish ''Kremisferio norte'', Italian ''Kremisfero Nord'', Japanese クレミスとう.
+* '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the main-map Krematoa node has no unlocks; the K. Rool escape goes straight to the End Sequence without an iris wipe; there is no Banana Bird flight event. Reported differences include a smaller Bounty Bay opening, level flags that are always pink (Dixie's colour), and banana-peel markers on Barbos's Barrier and Kroctopus Krush.
+
+== Technical details ==
+* Main map: room 153 (record name <code>Main World Map</code>), area 9 of <code>WorldMapNode_Find</code>. The node records are 0x20 bytes: id, four neighbours, the room entered with A, an auto-walk node and up to four unlock ids. See [[World map]] and [[Map data]].
+* Game state: <code>gGameState+0xE4</code> is the current area (0-8 worlds, 9 main map), <code>+0xE8</code> the node, <code>+0xCC</code> the vehicle.
+
+== See also ==
+* [[World map]]
+* [[Donkey Kong Country 3 (Game Boy Advance)]]
+

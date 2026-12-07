@@ -1,0 +1,72 @@
+{{Infobox level
+| name = Riverside Race
+| image = Riverside_Race.png
+| world = [[Kremwood Forest]]
+| number = 2 of 6
+| type = riverbank
+| music = Enchanted River (song 12)
+| animal = none
+| bonus = 2 (collect the green bananas; bash the baddies)
+| previous = [[Springin' Spiders]]
+| next = [[Squeals on Wheels]]
+| internal = Riverside Race
+| record = 9
+}}
+'''Riverside Race''' is the second level of [[Kremwood Forest]], a riverbank level played to ''Enchanted River''. It is a race against the clock: the Kongs try to beat the record held by [[Brash Bear]], and [[Killer bee|killer bee]] swarms chase them along the river.
+
+== Overview ==
+The level runs left to right, from (19, 163) to the flagpole at (8177, 166). While it is played, a timer is shown (<code>RiversideRace_Update</code> <code>0x0808668C</code>) with the texts "Current record", "Brash's record", "Split time" and "New record!". Brash's time is 4500 frames, which is 1:15.00 at 60 frames per second; a time of 4499 frames or less beats it, and the clock stops counting at 35940 frames. Beating Brash makes him stamp in anger, which knocks down a log in Kremwood Forest that serves as a bridge to a secret cave.
+
+The four killer bee swarms (class 169) occur only in this level and cannot be beaten. In their waiting state the code compares the player's y position with a value computed from x positions, which looks like an original bug. The water surface is fixed at y = 210 px by five mode-4 water-level placements, and the river is drawn with a scanline effect on background 2 and the colour blending registers (<code>RoomFxRiversideRace_Init</code> <code>0x080803F4</code>, shared with [[Bobbing Barrel Brawl]]). An invincibility barrel (class 46) is placed in the level.
+
+== Enemies and objects ==
+* '''Enemies''': 8 [[Koco|Kocos]] (classes 132, 133), 7 [[Re-Koil|Re-Koils]] (classes 111, 112, 113), 6 [[Sneek|Sneeks]] (classes 87, 88), 4 [[Killer bee|killer bee swarms]] (class 169), 3 [[Buzz|Buzzes]] (class 77), 2 [[Knik-Knak|Knik-Knaks]] (class 137).
+* '''Barrels and objects''': 1 [[Star Barrel]], 3 DK Barrels, 1 invincibility barrel, 1 barrel dispenser (Steel Barrels).
+
+The counts are actor placements in the US room data; a spawner or dispenser counts once however many objects it produces. Class numbers are the US actor classes (see [[Actor system]]).
+
+== Animal friends, coins and collectibles ==
+* '''Animal friend''': none is placed in this level.
+* '''[[DK Coin]]''' (coin bit 6): carried by a [[Koin]] at (7239, 99); a Steel Barrel dispenser (class 187) is placed 67 px away.
+* '''[[KONG letters]]''': all four are placed as items.
+* '''Bananas''': the room's banana layout holds 94 single [[Banana|bananas]]; 3 [[Banana Bunch|Banana Bunches]].
+* '''Other items''': 2 [[Bear Coin]]s; [[Extra Life Balloon]]s: 1 red.
+* '''[[Star Barrel]]''' (checkpoint) at (4005, 246).
+* '''Warp barrel''' (class 28, hidden) at (1077, 86): it sends the Kongs to entry marker 9 at (8032, 90), near the flagpole at (8177, 166).
+
+== Bonus rooms ==
+The level has 2 [[Bonus Room|bonus rooms]], each entered through a [[Bonus Barrel]]. Winning one reveals its [[Bonus Coin]].
+
+{| class="wikitable"
+! # !! Record !! Barrel at !! Challenge !! Time !! Target !! Room contents !! Notes
+|-
+| 1 || 69 <code>BR1 Riverside Race</code> || (2421, 48) || collect the green bananas || 30 s || 15 green bananas || 1 [[Koco]] (class 132); 5 green-banana spawn points (class 121) || Bonus Coin bit 13; room flags: water
+|-
+| 2 || 70 <code>BR2 Riverside Race</code> || (5976, 30) || bash the baddies || 15 s || 4 enemies || 4 [[Re-Koil|Re-Koils]] (classes 112, 113) || Bonus Coin bit 14; room flags: water
+|}
+
+== Version differences ==
+* '''EU and JP''': the placements are identical to the US. In the object list, the walls at both ends of the level reach higher (to y = -160 and y = -110 instead of about 0), and both bonus rooms get the same change. EU and JP are identical.
+* '''Prototype (2005-05-06)''': the same classes; a barrel dispenser and the last killer bee swarm sit at slightly different positions (the swarm at x = 7383 instead of 7450). One terrain polygon and one camera polygon differ. The prototype's version of song 12 (''Enchanted River'') has different sequence data; it has been reported that it plays the land and water halves one after the other.
+
+== Technical details ==
+* Level-table record 9 at <code>0x086F7420</code> (US); developer name <code>Riverside Race</code> (see [[Level table]]).
+* Record flags <code>0xC</code>: level (0x4), water (0x8).
+* Level-status slot 7, DK Coin bit 6; room name: text 1, line 7.
+* Object list (type 5, entry 89): 28 entries: 21 terrain polygons; zones: 5 camera; 2 camera polygons. See [[Room object lists]].
+* Actor list (type 6, entry 90): 63 placements.
+* Banana layout at <code>0x080D8B50</code>: 25 cells, 94 bananas (see [[Banana layouts]]).
+* World map: node 2 of area 1 (map room 155).
+* Functions: <code>RiversideRace_Init</code> <code>0x0808663C</code>, <code>RiversideRace_Update</code> <code>0x0808668C</code>, <code>KillerBees_Init</code> <code>0x08073304</code>, <code>RoomFxRiversideRace_Init</code> <code>0x080803F4</code>.
+* Timer state: game state +0x9C current time, +0x98 best time, +0xA0 split time (frames).
+* While song 12 plays, <code>LevelMusic_UpdateSwimMix</code> ramps per-channel volumes with the swimming state [tentative].
+
+== See also ==
+* [[Kremwood Forest]]
+* [[Springin' Spiders]]
+* [[Squeals on Wheels]]
+* [[Brash Bear]]
+* [[Killer bee]]
+* [[Bobbing Barrel Brawl]]
+
+[[Category:Kremwood Forest]] [[Category:Regional differences]] [[Category:Prototype]]
