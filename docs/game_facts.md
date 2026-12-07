@@ -185,7 +185,7 @@ Projectiles: acorns, bombs, eggs, fireballs, snowballs, Barbos's stingers, venom
 
 ## Other Kongs' roles
 
-* Cranky's Dojo (2 Bear Coins): deflect curled-up Bristles to win a Banana Bird. Cranky also explains the cave
+* Cranky's Dojo (1 Bear Coin for the first course, 2 for the rest [ROM]): deflect curled-up Bristles to win a Banana Bird. Cranky also explains the cave
   minigame and says where to go after each boss.
 * Swanky won't let Kiddy race because he is too young.
 * Funky gives a Banana Bird when all of his minigames are cleared. The minigames on offer depend on the vehicles rented.

@@ -1,0 +1,40 @@
+{{Infobox item
+| name   = Gyrocopter
+| image  = Gyrocopter.gif
+| type   = Vehicle
+| effect = Flies over the world map
+| total  = 1
+| class  = 62 (world map), 232 (unused challenge)
+}}
+'''Gyrocopter''' is the last vehicle [[Funky Kong]] builds at [[Funky's Rentals]], which he calls the "Funky-Copter". It is the reward for collecting all 46 [[DK Coin]]s. Unlike the water vehicles, it flies, so the Kongs can reach places on the map that cannot be reached by water.
+
+== On the world map ==
+The Gyrocopter has these states:
+* parked;
+* waiting for the partner Kong to climb in;
+* taking off to its flying height;
+* flying;
+* landing.
+When it lands on a map location, the Kongs go straight into that location's room. Having the Gyrocopter also unlocks the fourth of [[Funky's challenges]], ''Race''.
+
+== Unused challenge ==
+The prototype (2005-05-06) has a fifth challenge, ''Slalom'', in which the player flies the Gyrocopter through red and blue targets. Its room, Cobra Track 4, survives in the retail games but is empty. The retail code for this challenge still uses the Gyrocopter craft (class 232). Its win check always returns 0 and its display routine is empty. See [[Funky's challenges]].
+
+== Version differences ==
+* {{Version note|US|Funky only builds the Gyrocopter after his speech asking for the DK Coins has been heard. EU and JP give it as soon as all the coins are found.}}
+* In the prototype (2005-05-06), the world-map Gyrocopter is class 61, and the routines for placing it in flight and testing whether it is flying are missing.
+
+== Technical details ==
+* World-map actor <code>MapGyrocopter</code> (class 62), spawned by <code>MapGyrocopter_Spawn</code> (<code>0x08089790</code>).
+* Sprite bank 161 (<code>0xA1</code>), with the rotor in bank <code>0xA2</code>.
+* Built when game flag 3 is set. <code>gGameState+0xCC</code> = 4.
+
+== See also ==
+* [[Funky's Rentals]]
+* [[Motor Boat]], [[Hover Craft]], [[Turbo Ski]]
+* [[DK Coin]]
+
+[[Category:Vehicles]]
+[[Category:Unused content]]
+[[Category:Prototype]]
+[[Category:Regional differences]]

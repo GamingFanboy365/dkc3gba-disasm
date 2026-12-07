@@ -1,0 +1,64 @@
+{{Infobox format
+| name      = Save system
+| kind      = Subsystem (EEPROM saves)
+| location  = 4 Kbit EEPROM; RAM copies <code>gCurrentSaveSlot</code> <code>0x03000F64</code>, <code>gGlobalSave</code> <code>0x03000EDC</code>
+| reader    = <code>LoadSaveSlots</code> <code>0x08008FF8</code>, <code>SaveGame</code> <code>0x080A5EEC</code>
+| extractor = none (save files are not part of the ROM)
+}}
+The '''save system''' of the Game Boy Advance version lets the player save at any time from the pause screen. The SNES game only saved at Wrinkly's save caves. The cartridge holds three save files and one block of shared data, such as options and records, in a 4 Kbit EEPROM. Checkpoints reached in a level are saved too.
+
+== Saving and loading ==
+[[File:Pause_screen_background.png|thumb|Background of the pause screen, from which the game is saved (room "SAVE PAGE").]]
+* '''Pause screen:''' pressing START on the map or in a level opens the pause screen. Its menu offers ''Save game'', ''Return to game'' and ''Quit game''. Quitting asks for a yes/no confirmation first. [[Wrinkly Kong]] explains this on the Kongs' first visit to [[Wrinkly's Retreat]].
+* '''Game over:''' a save screen also follows the game-over screen.
+* '''File select:''' the Select Save Slot screen lists the three files. Each one shows the lead Kong, play time, completion percentage and name. Picking an empty file starts a new game: the player chooses one or two players (see [[Multiplayer]]) and enters a name. Picking a used file loads it and goes straight to the [[World map]].
+* '''Erase and Copy''' are greyed out when they cannot be used. Erase needs at least one used file. Copy needs one used and one empty file.
+* '''Shared data''' is written when a new record is set in the [[Extras menu]], and in EU/JP also when certain options change (see below).
+
+== What is saved ==
+Each file (120 bytes) holds:
+* the lead Kong, the player's name, lives and play time;
+* the map location and where the Kongs and their vehicle were left;
+* the [[Bear Coin]] count;
+* one bit per [[Bonus Coin]] (98) and per [[DK Coin]] (46);
+* 120 progress flags (vehicles, items, events, Banana Birds);
+* a 2-bit status for each of the 55 levels;
+* the player mode;
+* the file's own best scores in [[Cranky's Dojo]] (9) and [[Swanky's Dash]] (8).
+
+The shared block (136 bytes) holds:
+* the language (EU) and the sound volumes;
+* the global record tables for the Dojo, Swanky's Dash and [[Funky's challenges]], with three-letter initials;
+* the five-entry "All-Time Greats" table shown after the [[Credits]].
+
+== Integrity ==
+Each file starts with the signature "D315" and the shared block with "G315". Both carry a 16-bit checksum. At boot the game reads all four areas, checks the shared block and erases any file that fails its check. Erased space is filled with the byte <code>0xEE</code>. While a write is in progress, interrupts and the sound mixer are stopped, followed by a short wait.
+
+== Version differences ==
+* {{Version note|EU|leaving Options after the language has changed goes through the save screen, and the text is reloaded.}}
+* {{Version note|JP|leaving Options goes through the save screen after the music volume has changed.}}
+* The prototype (2005-05-06) has a shorter save message and no separate "save result" screen for the Extras records.
+
+== Unused content ==
+* An unused save message routine remains at <code>0x08079784</code>.
+
+== Technical details ==
+* The layout is 3 × 120 bytes for the files (bytes 0-359) plus 136 bytes of shared data (bytes 360-495), in 8-byte EEPROM blocks. A debug log in the ROM prints "EEPROM SAVE SIZE: 120 *3". Field-by-field tables are in [[Save data format]].
+* Load: <code>LoadSaveSlots</code> <code>0x08008FF8</code>.
+* Checks: <code>GlobalSave_Validate</code> <code>0x08009220</code>, <code>EraseCorruptSaveSlots</code> <code>0x08009348</code>, <code>SaveSlot_Checksum</code> <code>0x08009454</code>.
+* Write: <code>WriteCurrentSaveSlot</code> <code>0x08009408</code>, <code>WriteGlobalSave</code> <code>0x080093D8</code>.
+* High-level calls: <code>SaveGame</code> <code>0x080A5EEC</code>, <code>SaveGlobalData</code> <code>0x080A5F28</code>.
+* Packing: <code>SaveSlot_Pack</code> <code>0x080A6434</code>, <code>SaveSlot_Unpack</code> <code>0x080A62B8</code>, <code>GlobalSave_Pack</code> <code>0x080A5F74</code>.
+* New file: <code>GameState_InitNewFile</code> <code>0x080A3A00</code>. Load a file: <code>Game_LoadFromSlot</code> <code>0x080A3CC0</code>, which also re-applies the file's cheat bits.
+* Pause menu: <code>PauseScreen_CreateMenu</code> <code>0x0808B40C</code>. Save prompt: <code>SavePrompt_Init</code> <code>0x080A23E8</code>.
+* The EEPROM is driven by Nintendo's <code>EEPROM_V124</code> library.
+
+== See also ==
+* [[Save data format]]
+* [[Title screen and menus]]
+* [[Memory map]]
+
+[[Category:Subsystems]]
+[[Category:Regional differences]]
+[[Category:Prototype]]
+[[Category:Unused content]]

@@ -1,0 +1,52 @@
+{{Infobox format
+| name      = Extras menu
+| kind      = Frontend screens 4 and 41-49
+| location  = <code>ExtrasMenu_Init</code> <code>0x08077958</code>
+| reader    = <code>ExtrasMenu_OnItemEvent</code> <code>0x08077A9C</code>
+| extractor = none
+}}
+The '''Extras menu''' lets the player play the three minigames straight from the main menu, without a save file and without paying [[Bear Coin]]s. It offers [[Funky's challenges]] (labelled "Funky's Rentals"), [[Swanky's Dash]] and [[Cranky's Dojo]]. Runs started here count for a separate set of global high scores with three-letter initials, shared by all save files.
+
+== Unlocking ==
+In the retail games, the Extras menu is opened by the EXTRAS cheat (see [[Cheat codes]]). Entering it sets a flag in the shared save data, and from then on the title screen leads to a main menu with ''Main Game'' and ''Extras''. Without the cheat, the title goes straight to the save files and the main menu never appears. Nothing in normal play sets the flag. All three entries are always selectable once the menu is reached.
+
+== Screens ==
+[[File:Swanky_Backdrop.png|thumb|Backdrop of the Swanky's Dash record screens (room 231).]]
+{| class="wikitable"
+! Minigame !! Select !! Record name entry !! Save result !! Background
+|-
+| [[Funky's challenges]] || 44: Challenge 1-4 || 45 || 46 || "funky backdrop" (room 230)
+|-
+| [[Swanky's Dash]] || 47: worlds 1-8 || 48 || 49 || "Swanky Backdrop" (room 231)
+|-
+| [[Cranky's Dojo]] || 41: nine courses by world || 42 || 43 || "Cranky menu background" (room 229)
+|}
+Each select screen shows the current record and its holder for the chosen entry. When a run beats the record, the name entry opens, and then the records are saved and the save-result screen follows.
+In Funky's challenges the run ends with "MISSION END" instead of the usual complete or failed message.
+
+There are 4 Funky records, 8 Swanky records and 9 Dojo records. For Funky's Race the best time is the lowest; for everything else the highest score wins.
+
+== Version differences ==
+* {{Version note|US|the Swanky save-result screen uses Swanky's hut (room 201) as its background. EU and JP use the Swanky backdrop like the other two Swanky screens.}}
+* The prototype (2005-05-06):
+** The menu names the first entry "Funky's Challenge".
+** Main Game and Extras are open from the start.
+** It has 5 Funky records, 8 Dojo records and no separate save-result screens. Its save messages reuse the game-over save prompt.
+** Its Swanky save message uses the background of Cranky's hut (room 199).
+
+== Technical details ==
+* <code>ExtrasMenu_OnItemEvent</code> <code>0x08077A9C</code>: A on entries 0/1/2 goes to screens 44/47/41, and B returns to the main menu (screen 3).
+* The unlock flag is <code>gGameState+0xC9</code> bit 0, set by <code>TextEntry_Submit</code> (<code>0x08078F18</code>) for cheat bit <code>0x400</code>. It is saved in the shared block.
+* The Funky challenge select is <code>FunkyChallengeSelect_Init</code> <code>0x08076E64</code>, the Dojo course select is <code>DojoCourseSelect_Init</code> <code>0x08077484</code>, and the Swanky world select is <code>SwankyWorldSelect_Init</code> <code>0x0807E280</code>.
+* The record mode is marked at <code>gGameState+0x1BC</code> (Funky), <code>+0x13C</code> (Dojo) and <code>+0x180</code> (Swanky).
+* The record holders' initials are kept at <code>0x03000600</code> (Funky), <code>0x03000580</code> (Dojo) and <code>0x030005C4</code> (Swanky).
+
+== See also ==
+* [[Title screen and menus]]
+* [[Cheat codes]]
+* [[Save system]]
+
+[[Category:Minigames]]
+[[Category:Subsystems]]
+[[Category:Regional differences]]
+[[Category:Prototype]]

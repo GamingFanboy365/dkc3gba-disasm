@@ -1,0 +1,43 @@
+{{Infobox format
+| name      = Multiplayer
+| kind      = Player mode (<code>gGameState+0</code>)
+| location  = frontend screen 12; saved at slot +<code>0x10</code>
+| reader    = <code>PlayerModeMenu_OnItemEvent</code> <code>0x08077F50</code>
+| extractor = none
+}}
+'''Multiplayer''' in the Game Boy Advance version is limited to a '''Two-Player Team''' mode. It is played on one Game Boy Advance with one game in progress. The code does not split the controls between the two Kongs, [[Dixie Kong]] and [[Kiddy Kong]]. Instead it pauses at the moments when the active Kong changes, which suggests that the two players pass the system to each other. The retail games have no link-cable play. This article only describes what the code shows.
+
+== Choosing the mode ==
+When a new game is started on an empty save file, the game asks for ''Single Player'' or ''Two-Player Team''. The choice is stored with the file, and the [[Save system|file-select screen]] shows team files with their own icon. The title screen resets the mode, and loading a file restores it.
+
+== What changes in team mode ==
+The code tests the mode in only a few places:
+* '''Losing a Kong''': when the lead Kong is hit and the partner takes over, the game shows a blinking "Press START to continue." and waits. This gives the players time to hand over. The prompt is called from about 14 places in the Kong code, covering the different ways a Kong can be lost.
+* '''After a level''': for one kind of level result, used both when a level is left after losing and by a normal finish, the lead Kong is swapped on the return to the map if both Kongs are present. The exact situations this covers have not been fully worked out.
+* '''World map''': two counters are shown, one with the number of levels finished with Dixie in the lead and one with Kiddy. The game records which Kong finished each level.
+* '''Pause''': the in-level pause uses a separate "team" pause type, but its handlers simply call the normal pause routines.
+
+Everything else, including levels, enemies, minigames and saving, works the same as in single-player mode.
+
+== Version differences ==
+* {{Version note|EU|a level flag on the map uses a separate palette when Kiddy cleared the level. JP matches EU.}}
+* The prototype (2005-05-06) contains an unused four-player link-cable library, driven from the VBlank interrupt and marked with the value <code>0xC0DEF00D</code>. It also has a link lobby screen and a "team select" routine that balances players into teams. Nothing found sets the library's enable flag, so it is probably unreachable. Retail has no serial code at all. See [[Prototype (2005-05-06)]].
+
+== Technical details ==
+* Mode menu: frontend screen 12, <code>PlayerModeMenu_Init</code> <code>0x08077E48</code>, texts 429/430. It sets <code>gGameState+0</code> to 0 (single) or 1 (team) and goes to the name entry.
+* Prompt: <code>Player_PromptStartToContinue</code> <code>0x080628E4</code> (text 5). Callers include <code>Dixie_StateLoseKongPrompt</code> <code>0x0803AC94</code> and <code>Kiddy_StateHurtHandOver</code> <code>0x080491A0</code>.
+* Lead swap: <code>WorldMap_GetLevelResultKind</code> <code>0x0808F6C4</code> toggles the lead Kong at <code>gGameState+0x14</code>.
+* Clear tracking: <code>Level_SetClearedByLeadKong</code> <code>0x080A7FC8</code> stores level status 2 (Dixie) or 3 (Kiddy).
+* Pause type: <code>LevelPause_SelectType</code> <code>0x080A7A28</code> returns 1 in team mode.
+* File icon: <code>SaveSlotSummary_Create</code> <code>0x0807C0B8</code> uses sprite <code>0x1B9</code> for team files instead of <code>0x1B8</code>.
+* Prototype link code: <code>0x08015B38</code>-<code>0x080173F7</code>, enable flag <code>gLinkEnabled</code> (<code>0x030002F8</code>). Team select: <code>TeamSelect_*</code> at <code>0x0807BB6C</code>, with the player count at <code>gGameState+0x1F0</code>.
+
+== See also ==
+* [[Kong moves]]
+* [[Title screen and menus]]
+* [[Prototype (2005-05-06)]]
+
+[[Category:Subsystems]]
+[[Category:Prototype]]
+[[Category:Unused content]]
+[[Category:Regional differences]]

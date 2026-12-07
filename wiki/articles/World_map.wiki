@@ -1,0 +1,142 @@
+{{Infobox format
+| name      = World map
+| kind      = Game mode 4/5 (subsystem); node tables and type-7 map data
+| location  = rooms 153-162; node tables from <code>0x086EF65C</code>
+| reader    = <code>WorldMap_Init</code> <code>0x0808DF34</code>, <code>WorldMap_Update</code> <code>0x0808E244</code>
+| extractor = tools/extract_levels.py
+}}
+The '''world map''' is the overworld of the [[Northern Kremisphere]]. It connects the levels, huts and secret caves. It has two layers: the large '''main map''', where the Kongs roam freely on foot or in one of [[Funky's Rentals]]' vehicles, and nine smaller '''world maps''', one per lettered world. On those, the Kongs walk from point to point along fixed paths. All map rooms share the "Northern Kremisphere" theme (song 2). Compared with the SNES game, the maps are redrawn and more zoomed in, and they use banana-peel markers.
+
+[[File:Main_World_Map.png|thumb|The main map of the Northern Kremisphere (room 153).]]
+
+== Map rooms ==
+{| class="wikitable"
+! Room !! Map !! Nodes
+|-
+| 153 || Main map ("The Northern Kremisphere") || 39
+|-
+| 154 || [[Lake Orangatanga]] || 15
+|-
+| 155 || [[Kremwood Forest]] || 12
+|-
+| 156 || [[Cotton-Top Cove]] || 17
+|-
+| 157 || [[Mekanos]] || 11
+|-
+| 158 || [[K3]] || 11
+|-
+| 159 || [[Pacifica]] || 18
+|-
+| 160 || [[Razor Ridge]] || 21
+|-
+| 161 || [[Kaos Kore]] || 16
+|-
+| 162 || [[Krematoa]] || 11
+|}
+
+== World maps ==
+On a world map, the Kong stands on a node. The +Control Pad moves to the neighbour in that direction, and A enters the node's room. Each node record lists its four neighbours, the room it leads to, an optional "auto-walk" node and up to four nodes it unlocks once cleared. Auto-walk carries the Kong past a bend to the next stop, and is used mostly in Lake Orangatanga.
+
+The node numbers follow a common pattern:
+{| class="wikitable"
+! Node !! Meaning
+|-
+| 1-6 || the levels
+|-
+| 7 || the boss
+|-
+| 8 || the world's Brothers Bear hut
+|-
+| 9 || [[Cranky's Dojo]]
+|-
+| 10 || exit to the main map
+|-
+| 15 || [[Swanky's Dash]]
+|-
+| 35 || the [[Banana Bird]] cave, where one exists
+|}
+
+Each cleared level gets a flag. Its colour shows which Kong finished it and whether all of its secrets were found.
+
+== Main map ==
+On the main map, the Kongs move freely. Holding B makes them run, and a name panel shows the place they are standing at. Water routes need a vehicle:
+* the [[Motor Boat]] and [[Hover Craft]] each have their own set of walls;
+* the [[Turbo Ski]] climbs waterfalls;
+* the [[Gyrocopter]] flies and lands straight on a location.
+On foot, the Kongs hop between spots marked by hop zones, and further zones switch the sprite layer and fire triggers.
+
+The main map's nodes include:
+* the entries to the lettered worlds;
+* [[Wrinkly's Retreat]] (14) and [[Funky's Rentals]] (13/15, with the vehicle dock at 13);
+* Bazaar's store (16), Blunder (8), Bramble (33), Barter (29) and the [[Banana Queen]] (27);
+* the bird caves (35-40).
+Clearing Krematoa's entry node unlocks caves 40, 39 and 38.
+
+The map remembers where the Kongs and their vehicle were left when they enter a room.
+
+== Scripted events ==
+Some story moments play as scenes on the map. They are queued as an event when the Kongs come back to it:
+{| class="wikitable"
+! Event !! What happens
+|-
+| 1 || A log moves into place on the Kremwood Forest map, then the Kongs return to Brash's hut (room 176)
+|-
+| 2 || The chairlift is unlocked in Razor Ridge, then the Kongs return to Björn's hut (room 174)
+|-
+| 3 || Boomer's fuses burn to a boulder, which explodes; then the Kongs return to Boomer's shelter (room 172)
+|-
+| 4 || The [[Knautilus]] surfaces in Krematoa, then the Kongs return to Boomer's shelter
+|-
+| 5 || A terrain cover is cleared away, then the main map is entered
+|-
+| 6 || K. Rool flees in his hovercraft while the Banana Queen carries the Kongs
+|-
+| 7 || Big Bessie fires the Kongs across Mekanos to the Sky-High Secret cave
+|-
+| 8 || 20 Banana Birds carry the lead Kong to the Banana Queen
+|}
+
+== Secrets ==
+* '''Volcano:''' driving a water vehicle around the rocks of the main map, crossing alternate lines 13 times without stopping too long, makes the rocks vanish and the volcano rise. This opens [[Krematoa]].
+* '''Figure eight:''' in [[Kaos Kore]], walking a figure eight around two rocks (17 correct crossings) opens a secret cave node.
+* Several terrain covers hide map spots. Each is removed once its flag is set, or when the Kong heads for the node it hides.
+
+== Version differences ==
+* {{Version note|EU|a cleared level's flag, and a world's marker on the main map, use a different palette when Kiddy cleared it. The main-map graphics are localised. The volcano secret does not count laps in the Hover Craft. JP matches EU.}}
+* {{Version note|US|the main map's object list differs from EU/JP.}}
+* The prototype (2005-05-06) differs in several ways:
+** '''Kremwood Forest''' uses the SNES node order: node 1 leads to room 8, node 4 to room 11, and the boss is node 6.
+** '''Mekanos''' has no node 35, so there is no Sky-High Secret cave.
+** '''Kaos Kore''' has no node 13 and two fewer path points (27 instead of 29).
+** '''Razor Ridge''' links its chairlift nodes differently.
+** The main-map Krematoa node unlocks nothing.
+** The vehicle "is driving" checks are missing.
+** The volcano walls also open node <code>0x2E</code>.
+** There is no Banana Bird flight event.
+
+== Technical details ==
+* Modes: <code>EnterWorldMap</code> <code>0x0808DA84</code> (mode 4), <code>ReturnToWorldMap</code> <code>0x0808DC50</code> (mode 5, runs a pending event from <code>gGameState+0x108</code>).
+* Node tables: <code>WorldMapNode_Find</code> <code>0x08088484</code> picks one of 10 area tables of <code>0x20</code>-byte records {id, up, right, down, left, room, auto-walk, unlocks}. Area 9 is the main map.
+* Map Kong: class 57. <code>WorldMapKong_StateAtNode</code> <code>0x0808C5E0</code> handles the d-pad on world maps, <code>WorldMapKong_StateRoamMove</code> <code>0x0808C968</code> free roaming. The partner (class 58) follows.
+* Saved positions: <code>WorldMap_SavePositions</code> <code>0x0808F5AC</code>.
+* Map data type 0 holds the path graph, type 5 actor paths and spots, and type 2 the race checkpoint lines (see [[Map data]]).
+* Zones: <code>0xE</code> hop, <code>0x17</code> sprite layer, <code>0x19</code> trigger.
+* Walls: <code>0x10</code> shores (always on), <code>0x14</code> boat, <code>0x15</code> hovercraft, <code>0x16</code> on foot, <code>0x1A</code> after the volcano rises, <code>0x1B</code> covers.
+* Events: <code>WorldMapEvent_Init</code> <code>0x08087ED8</code>.
+* Secrets:
+** volcano: <code>MapCircleSecret</code> (class 353), sets flag <code>0x65</code>;
+** figure eight: <code>MapEightSecret</code> (class 355), flag <code>0x50</code>;
+** covers: <code>MapCover</code>, flags <code>0x6A</code>-<code>0x71</code>.
+* Marker sprites use bank <code>0x137</code>.
+
+== See also ==
+* [[Northern Kremisphere]]
+* [[Map data]]
+* [[Funky's Rentals]]
+* [[Save system]]
+
+[[Category:Subsystems]]
+[[Category:Data formats]]
+[[Category:Prototype]]
+[[Category:Regional differences]]
+[[Category:Northern Kremisphere]]

@@ -1,0 +1,43 @@
+{{Infobox item
+| name   = Motor Boat
+| image  = Motor_Boat.gif
+| type   = Vehicle
+| effect = Crosses open water on the world map
+| total  = 1
+| class  = 59 (world map), 229 (Funky's challenges)
+}}
+'''Motor Boat''' is the first vehicle that [[Funky Kong]] rents out at [[Funky's Rentals]]. It is available from the start of the game. The Kongs use it to cross the water of the [[Northern Kremisphere]] and reach the lettered worlds. It is also the player's vehicle in two of [[Funky's challenges]].
+
+== On the world map ==
+The player boards the boat at Funky's hut. It then drives freely across the main map. The boat cannot go everywhere, because the map has several wall layers:
+* shore walls that are always active;
+* a layer that only blocks the boat;
+* a layer that only blocks the [[Hover Craft]].
+Rocky waters that the Hover Craft crosses are therefore closed to the boat. The Kongs leave the boat to walk into a world or a hut. The boat stays where it was left, and Funky asks for it back before he hands out another vehicle.
+
+Driving a water vehicle in circles at one spot of the main map raises the volcano that hides [[Krematoa]]. The boat counts as a water vehicle for this secret (see [[World map]]).
+
+== In Funky's challenges ==
+The boat is used in ''Destroy'' and ''Disarm''. Its controls are the same in both:
+* the +Control Pad steers;
+* B accelerates;
+* A fires a gun, in Destroy only.
+Every bump against a wall costs it 16 hit points. If they run out, the boat is wrecked and the challenge is failed.
+
+== Version differences ==
+* In the prototype (2005-05-06), the world-map boat is class 58 instead of 59, and it is placed at whole-pixel positions when respawned.
+
+== Technical details ==
+* World-map actor <code>MapBoat</code> (class 59), spawned by <code>MapBoat_Spawn</code> (<code>0x08087130</code>). Its own wall layer is type <code>0x14</code>.
+* Challenge actor <code>FunkyBoat</code> (class 229). The enemy boats in the challenges use the same craft code.
+* Sprite bank 158 (<code>0x9E</code>). The riding Kongs use banks <code>0xA3</code>/<code>0xA4</code>, drawn in 16 directions.
+* Hit points are at craft +<code>0xA0</code>. The engine sound is effect <code>0xAD</code>.
+* The selected vehicle is stored at <code>gGameState+0xCC</code> (1 = boat).
+
+== See also ==
+* [[Funky's Rentals]]
+* [[Hover Craft]], [[Turbo Ski]], [[Gyrocopter]]
+* [[World map]]
+
+[[Category:Vehicles]]
+[[Category:Prototype]]

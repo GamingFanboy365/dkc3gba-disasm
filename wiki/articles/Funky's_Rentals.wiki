@@ -1,0 +1,56 @@
+{{Infobox level
+| name     = Funky's Rentals
+| image    = Funky_hut.png
+| world    = [[Northern Kremisphere]]
+| number   = Hut 10
+| type     = Hut
+| music    = Brothers Bear (song 9)
+| animal   = none
+| bonus    = 0
+| previous =
+| next     =
+| internal = Funky hut
+| record   = 187
+}}
+'''Funky's Rentals''' is [[Funky Kong]]'s hut on the main map of the [[Northern Kremisphere]]. Here the Kongs pick up the vehicle they use to travel across the water, and Funky builds new vehicles from items they bring him. The hut also offers [[Funky's challenges]]. [[Wrinkly's Retreat]] stands just before it on the map. At the start of the story, Dixie finds [[Kiddy Kong]] here.
+
+== Vehicles ==
+The [[Motor Boat]] is available from the start. Funky builds the other vehicles over the course of the game:
+* '''[[Hover Craft]]''': built when the Kongs bring the patch, which [[Arich]] drops.
+* '''[[Turbo Ski]]''': built when they bring both skis, found after [[KAOS]] and [[Squirt]]. With only one ski, Funky asks for the other. Once it is built, he explains that B gives a burst of speed.
+* '''[[Gyrocopter]]''': Funky asks the Kongs for [[DK Coin]]s. Once all 46 have been found, he builds the Gyrocopter, which he calls the "Funky-Copter". Before that, he says how many coins are still missing.
+
+At the hut, Left and Right cycle through the vehicles built so far and A boards the chosen one. The vehicle is then parked at Funky's dock on the map. If the current vehicle has been left somewhere else on the map, Funky asks the Kongs to bring it back first.
+
+== Hut menu ==
+The menu has these entries:
+* "Hire boat". It changes to "Hire vehicle" once the Hover Craft exists.
+* The unlocked [[Funky's challenges]].
+* Leave.
+
+Until Funky's own Banana Bird has been given out, a [[Banana Bird]] is shown in the hut. Funky gives it once all four challenges are won.
+
+== Version differences ==
+* {{Version note|US|before the Gyrocopter can be built, the US release also needs a flag set by an earlier conversation about the coins. EU and JP check the 46 coins first.}}
+* In the prototype (2005-05-06), the world-map craft use other class numbers (58-61), and in the challenge code only the boat has full behaviour.
+
+== Unused content ==
+* An unused cheat bit in <code>Cheats_Apply</code> (<code>0x080A3BFC</code>) would mark every vehicle as built. No cheat code in the cheat table sets it. See [[Cheat codes]].
+
+== Technical details ==
+* Hut index 10, room 187. Funky is actor class 213 (sprite bank 351).
+* Map nodes: the hut is reached from main-map nodes 13 and 15. The vehicle dock is node 13.
+* Hut code: <code>HutFunky_Init</code> <code>0x0809F904</code>, <code>HutFunky_Update</code> <code>0x0809FB20</code>, <code>HutFunky_OpenMenu</code> <code>0x080A03F8</code>.
+* Vehicle flags: 1 = Turbo Ski built, 2 = Hover Craft built, 3 = Gyrocopter built.
+* The chosen vehicle is stored at <code>gGameState+0xCC</code>: 1 boat, 2 turbo ski, 3 hovercraft, 4 gyrocopter.
+
+== See also ==
+* [[Funky Kong]]
+* [[Funky's challenges]]
+* [[World map]]
+* [[Trade items]]
+
+[[Category:Vehicles]]
+[[Category:Subsystems]]
+[[Category:Regional differences]]
+[[Category:Unused content]]

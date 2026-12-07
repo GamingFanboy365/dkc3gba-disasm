@@ -1,0 +1,106 @@
+{{Infobox level
+| name     = Swanky's Dash
+| image    = Swanky's_Dash_course_A.png
+| world    = Eight of the nine lettered worlds (not [[Krematoa]])
+| number   = Game mode 7
+| type     = Minigame
+| music    = Jangle Bells (song 21)
+| animal   = none
+| bonus    = 0
+| previous =
+| next     =
+| internal = Swankys World 1-8
+| record   = 219-226
+}}
+'''Swanky's Dash''' is a minigame run by [[Swanky Kong]] in which [[Dixie Kong]] runs into the screen along a floating track. She has to collect stars and avoid spiked balls before the time runs out. It is new in the Game Boy Advance version. Along with [[Cranky's Dojo]] and [[Wrinkly's Retreat]], it replaces the save caves and Swanky's Sideshow of the SNES game. Swanky has a hut in eight of the nine lettered worlds. Each hut leads to its own track, but the game only has three different track layouts.
+
+== Playing ==
+Swanky's hut is room 201 ("Swanky's Dash"). Entering a run costs 2 [[Bear Coin]]s. Only Dixie can race: if [[Kiddy Kong]] is in the lead, Swanky turns him away because he is too young.
+
+A run then goes through these phases:
+* a fade-in;
+* a "GET READY" message;
+* "GO";
+* the run itself;
+* "TIME UP" when the 45-second limit runs out.
+
+Dixie runs forward on her own and builds up speed to a top speed. The player only has to handle her:
+* Left and Right steer her around the track.
+* A or Up makes her jump.
+* B or Down makes her duck.
+* Start pauses the run. Select on the pause screen quits, and the run then counts a score of zero.
+
+Each star collected adds one point to the score. A spiked ball resets the score to zero and makes Dixie stumble. The on-screen timer counts real time and blinks during the last ten seconds.
+
+Dixie wins if her score is more than 89% of the stars on the track. The table below gives the smallest winning score for each track.
+
+== Courses ==
+[[File:Swanky's_Dash_floor_1.png|thumb|The floor texture of the first Swanky's Dash track.]]
+The eight huts use only three track layouts. Each layout is a list of stars and spiked balls placed by angle around the track and by distance along it. The same three layouts are found in every release, including the prototype. All three have a time limit of 45 seconds.
+
+{| class="wikitable"
+! Hut !! World !! Room !! Course !! Stars !! Spiked balls !! Stars needed to win
+|-
+| 1 || [[Lake Orangatanga]] || 219 || A || 100 || 4 || 91
+|-
+| 2 || [[Kremwood Forest]] || 220 || B || 112 || 8 || 102
+|-
+| 3 || [[Cotton-Top Cove]] || 221 || C || 108 || 10 || 98
+|-
+| 4 || [[Mekanos]] || 222 || B || 112 || 8 || 102
+|-
+| 5 || [[K3]] || 223 || A || 100 || 4 || 91
+|-
+| 6 || [[Pacifica]] || 224 || C || 108 || 10 || 98
+|-
+| 7 || [[Razor Ridge]] || 225 || A || 100 || 4 || 91
+|-
+| 8 || [[Kaos Kore]] || 226 || C || 108 || 10 || 98
+|}
+The game picks the track from the hut's world-map location: locations 1-7 lead to tracks 2-8, and anything else leads to track 1. The huts share their layouts, but each world has its own floor texture.
+
+== Prizes ==
+* '''Win:''' 2 Bear Coins, an extra life and 10 [[Banana]]s. The first win also gives a [[Banana Bird]].
+* '''Loss:''' a consolation prize of 12 bananas.
+* Each save file keeps Dixie's best score for every track, which the hut shows as "BEST SCORE".
+
+The [[Extras menu]] also lets players run the tracks without a save file. Those runs keep a global record table with the holders' initials.
+
+== Version differences ==
+* In the prototype (2005-05-06), the rooms for huts 6 and 7 carry each other's world names (Razor Ridge and [[Pacifica]]). As a result, Razor Ridge runs course C and Pacifica runs course A.
+* The prototype also has a different floor texture order, with seven textures instead of eight.
+* The prototype's prizes are different:
+** a win gives 3 Bear Coins, an extra life and a [[Banana Bunch]], so after the 2-coin fee Dixie comes out one coin ahead;
+** a loss gives a Bear Coin and 2 bananas;
+** Swanky has 16 greeting lines.
+* In the prototype, stars and spikes still register after the time is up, and its actor class numbers are different (321/322/319).
+* {{Version note|EU|text ids are shifted by two. EU and JP draw the GET READY, GO and TIME UP messages in a different font than the US release.}}
+* {{Version note|JP|the track names are shown in Japanese.}}
+
+== Unused content ==
+* An orange pillar object (class 327, eight sizes) is fully supported by the track code, but none of the three layouts places one.
+
+== Technical details ==
+* The game runs at 20 frames per second (one game frame every three VBlanks).
+* Speed grows by <code>0x90</code> per frame up to <code>0xC00</code> (12 track units per frame). At top speed a run of 900 frames covers 10800 units, a little more than the longest course (10512).
+* Course table: <code>gSwankyCourses</code> at <code>0x086F10C0</code>, eight records of {time limit = 2700, pointer to object list}. The layout format is described in [[Swanky's Dash data]].
+* Mode entry <code>EnterSwankysDash</code> <code>0x08095BD4</code>.
+* Init and update: <code>SwankyDash_Init</code> <code>0x08095D38</code>, <code>SwankyDash_Update</code> <code>0x08095FB8</code>.
+* Exit: <code>SwankyDash_Exit</code> <code>0x08095E0C</code>.
+* Win test: <code>Swanky_IsPrizeScore</code> <code>0x080A925C</code>.
+* Contact handling: <code>SwankyDixie_HandleContacts</code> <code>0x08097204</code>.
+* Hut: <code>HutSwanky_Init</code> <code>0x080A070C</code> and <code>HutSwanky_Update</code> <code>0x080A08B4</code>.
+* Sprite banks: Dixie 417/418, star 419, spiked ball 420, pillar 421. The run's state lives at <code>gSwankyDash</code> (<code>0x0300121C</code>).
+* The floor is drawn by an ARM routine (<code>SwankyDashArm_DrawFloor</code>) that is copied to RAM.
+
+== See also ==
+* [[Swanky Kong]]
+* [[Swanky's Dash data]]
+* [[Extras menu]]
+* [[Banana Bird]]
+
+[[Category:Minigames]]
+[[Category:Subsystems]]
+[[Category:Prototype]]
+[[Category:Regional differences]]
+[[Category:Unused content]]

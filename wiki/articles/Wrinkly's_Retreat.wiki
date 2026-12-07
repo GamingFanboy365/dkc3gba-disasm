@@ -1,0 +1,48 @@
+{{Infobox level
+| name     = Wrinkly's Retreat
+| image    = Wrinkly_Kong_hut.png
+| world    = [[Northern Kremisphere]]
+| number   = Hut 12
+| type     = Hut
+| music    = Brothers Bear (song 9)
+| animal   = none
+| bonus    = 0
+| previous =
+| next     =
+| internal = Wrinkly Kong
+| record   = 190
+}}
+'''Wrinkly's Retreat''' is the hut on the main map of the [[Northern Kremisphere]] where [[Wrinkly Kong]] has gone to relax, away from her old school. It stands just before [[Funky's Rentals]]. The rescued [[Banana Bird]]s are kept here, and at the end of the game the hut is where the flight to the [[Banana Queen]] starts. The hut is new in the Game Boy Advance version. With [[Cranky's Dojo]] and [[Swanky's Dash]], it replaces the save caves of the SNES game, but unlike those caves it is not a save point. The game can be saved at any time from the pause screen (see [[Save system]]).
+
+== Behaviour ==
+* '''First visit:''' Wrinkly introduces herself and asks Dixie to watch out for Banana Birds and bring them back. She also explains that progress can be saved at any time: press START and choose ''Save Game''.
+* '''Later visits:''' she says one of 16 random lines.
+* '''Leaving:''' she says one of eight random farewells.
+* '''Birds:''' up to ten of the Banana Birds found so far are shown in the hut. Every second one flies around while the others perch.
+
+== The Banana Queen ==
+Once [[Baron K. Roolenstein]] has been beaten aboard the [[Knautilus]], Wrinkly's lines change:
+* With fewer than 20 Banana Birds, she says the birds are getting restless and suggests asking Funky for help with exploring.
+* With all 20, she says they want to take Dixie for a ride, and that Cranky will fetch the boat.
+The Kongs then leave the hut, and a world-map scene follows: 20 Banana Birds lift the lead Kong and fly off to the Banana Queen's room.
+
+== Version differences ==
+* The prototype (2005-05-06) has the same overall flow: Banana Birds in the hut, a first-visit text and random lines. Its world map has no Banana Bird flight event, and its Wrinkly code leaves the hut by entering a room directly.
+
+== Technical details ==
+* Hut index 12, room 190 (record name "Wrinkly Kong"). The hut is reached from main-map node 14.
+* Wrinkly is actor class 216 (sprite bank 218). A second Wrinkly class, 283, uses bank 394.
+* Hut code: <code>HutWrinkly_Init</code> <code>0x080A1144</code>, <code>HutWrinkly_Update</code>.
+* The greeting tables are at <code>0x086F3BF0</code> (16 lines) and <code>0x086F3C10</code> (8 farewells).
+* Bird counts: <code>BananaBirds_Count</code> <code>0x0801AE30</code>, <code>BananaBirds_AllFound</code> <code>0x0801AE54</code>.
+* Game flag <code>0x2A</code> marks the first visit. Flag <code>0x69</code> means the Knautilus has been won.
+* With all birds found, the update sets <code>gGameState+0x220</code> = 1 (the ride is unlocked) and the map location to 9, then leaves with world-map event 8 (bird flight, 20 actors of class 308).
+
+== See also ==
+* [[Wrinkly Kong]]
+* [[Banana Bird]]
+* [[Banana Queen]]
+* [[World map]]
+
+[[Category:Subsystems]]
+[[Category:Prototype]]

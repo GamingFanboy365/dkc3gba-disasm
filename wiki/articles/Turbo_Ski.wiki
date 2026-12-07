@@ -1,0 +1,35 @@
+{{Infobox item
+| name   = Turbo Ski
+| image  = Turbo_Ski.gif
+| type   = Vehicle
+| effect = Climbs waterfalls
+| total  = 1
+| class  = 60 (world map), 231 (Funky's challenges)
+}}
+'''Turbo Ski''' is the third vehicle [[Funky Kong]] builds at [[Funky's Rentals]]. He makes it from a pair of skis (see [[Trade items]]), which the Kongs find after beating [[KAOS]] and [[Squirt]]. With only one ski, Funky tells them to look for the other. Once the ski is built, he explains that the B Button gives a turbo boost. The Turbo Ski can climb waterfalls, which opens new parts of the [[Northern Kremisphere]].
+
+== On the world map ==
+The Turbo Ski is boarded at Funky's dock like the other water vehicles. Like the boat and the [[Hover Craft]], it counts as a water vehicle for the volcano secret on the main map.
+
+== In Funky's challenges ==
+The Turbo Ski is the player's vehicle in ''Race'', the fourth challenge. Building it unlocks the third challenge, ''Protect''. In the Race, the Turbo Ski goes against four computer-driven skis for three laps. The player's place is worked out from laps, checkpoints and the distance to the next checkpoint line.
+
+== Version differences ==
+* In the prototype (2005-05-06), the world-map Turbo Ski is class 59.
+* In the prototype's challenge, the Turbo Ski has no placing (it always reports place 0). Laps are counted only by crossing the finish line.
+* Unused content: a lookup routine for the world-map Turbo Ski is never called in either the US release or the prototype.
+
+== Technical details ==
+* World-map actor <code>MapTurboSki</code> (class 60), spawned by <code>MapTurboSki_Spawn</code> (<code>0x0808A7C0</code>).
+* Challenge actor <code>FunkyTurboSki</code> (class 231). The rival skis are class 239.
+* Sprite bank 160 (<code>0xA0</code>). Hit points are at craft +<code>0x9C</code>.
+* Built when game flag 1 is set. <code>gGameState+0xCC</code> = 2.
+
+== See also ==
+* [[Funky's Rentals]]
+* [[Motor Boat]], [[Hover Craft]], [[Gyrocopter]]
+* [[Funky's challenges]]
+
+[[Category:Vehicles]]
+[[Category:Prototype]]
+[[Category:Unused content]]

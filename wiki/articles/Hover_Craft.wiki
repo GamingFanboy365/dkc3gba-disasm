@@ -1,0 +1,37 @@
+{{Infobox item
+| name   = Hover Craft
+| image  = Hover_Craft.gif
+| type   = Vehicle
+| effect = Crosses the rocks that block the Motor Boat
+| total  = 1
+| class  = 61 (world map), 230 (Funky's challenges)
+}}
+'''Hover Craft''' is the second vehicle [[Funky Kong]] builds at [[Funky's Rentals]]. He needs the patch that [[Arich]] leaves behind (see [[Trade items]]). Once the Kongs bring it, Funky turns the patch into a hovercraft that can cross the rocky waters the [[Motor Boat]] cannot pass.
+
+== On the world map ==
+The Hover Craft has its own wall layer on the main map, which is used instead of the boat's layer, so it can pass where the boat is stopped. Like the boat, it is boarded at Funky's dock. While the Hover Craft exists, the hut menu reads "Hire vehicle" instead of "Hire boat".
+
+A Hover Craft also appears in the ending: after the [[Knautilus]] is beaten, [[Baron K. Roolenstein]] flees across the map in his own hovercraft (class 306).
+
+== In Funky's challenges ==
+The Hover Craft is the player's vehicle in ''Protect'', the third challenge. It has a gun. Having the Hover Craft also unlocks the second challenge, ''Disarm''.
+
+== Version differences ==
+* {{Version note|EU|the main-map circle secret that raises the volcano does not count laps driven in the Hover Craft. In the US version it does. JP matches EU.}}
+* {{Version note|EU|four islands on the Protect course block only the player's Hover Craft. JP matches EU.}}
+* In the prototype (2005-05-06), the world-map Hover Craft is class 60. Funky's challenge version has no state machine and is driven directly by its update routine.
+
+== Technical details ==
+* World-map actor <code>MapHovercraft</code> (class 61), spawned by <code>MapHovercraft_Spawn</code> (<code>0x08089FEC</code>). Its wall layer is type <code>0x15</code>.
+* Challenge actor <code>FunkyHovercraft</code> (class 230).
+* Sprite bank 159 (<code>0x9F</code>). Hit points are at craft +<code>0x9C</code>.
+* Built when game flag 2 is set. <code>gGameState+0xCC</code> = 3.
+
+== See also ==
+* [[Funky's Rentals]]
+* [[Motor Boat]], [[Turbo Ski]], [[Gyrocopter]]
+* [[Funky's challenges]]
+
+[[Category:Vehicles]]
+[[Category:Regional differences]]
+[[Category:Prototype]]

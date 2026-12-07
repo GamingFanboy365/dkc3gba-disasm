@@ -23,8 +23,28 @@
   "path": "backgrounds/rooms/012_Bobbing_Barrel_Brawl.png",
   "ver": "us"
  },
+ "Bonus_Collect_Stars.png": {
+  "path": "backgrounds/rooms/164_Bonus___Collect_Stars.png",
+  "ver": "us"
+ },
+ "Cobra_Track_0.png": {
+  "path": "backgrounds/rooms/183_Cobra_Track_0.png",
+  "ver": "us"
+ },
+ "Cobra_Track_4.png": {
+  "path": "backgrounds/rooms/235_Cobra_Track_4.png",
+  "ver": "us"
+ },
  "Cotton-Top_Cove_map.png": {
   "path": "backgrounds/rooms/156_Cotton_Top_Cove.png",
+  "ver": "us"
+ },
+ "Cranky's_Dojo_1.png": {
+  "path": "backgrounds/rooms/191_Cranky_s_Dojo_1.png",
+  "ver": "us"
+ },
+ "Cranky_Interior.png": {
+  "path": "backgrounds/rooms/199_Cranky_Interior.png",
   "ver": "us"
  },
  "DKC3_GBA_credits_background.png": {
@@ -39,6 +59,10 @@
   "path": "backgrounds/rooms/021_Demolition_Drainpipe.png",
   "ver": "us"
  },
+ "DojoKong.gif": {
+  "path": "sprites/bank_378_DojoKong/anim_00/anim.gif",
+  "ver": "us"
+ },
  "Doorstop_Dash.png": {
   "path": "backgrounds/rooms/003_Doorstop_Dash.png",
   "ver": "us"
@@ -49,6 +73,18 @@
  },
  "Fish_Food_Frenzy.png": {
   "path": "backgrounds/rooms/018_Fish_Food_Frenzy.png",
+  "ver": "us"
+ },
+ "Funky_hut.png": {
+  "path": "backgrounds/rooms/187_Funky_hut.png",
+  "ver": "us"
+ },
+ "Gyrocopter.gif": {
+  "path": "sprites/bank_161_MapGyrocopter_FunkyGyrocopter/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Hover_Craft.gif": {
+  "path": "sprites/bank_159_MapHovercraft_FunkyHovercraft/anim_00/anim.gif",
   "ver": "us"
  },
  "K3_map.png": {
@@ -87,8 +123,16 @@
   "path": "backgrounds/rooms/024_Low_G_Labyrinth.png",
   "ver": "us"
  },
+ "Main_World_Map.png": {
+  "path": "backgrounds/rooms/153_Main_World_Map.png",
+  "ver": "us"
+ },
  "Mekanos_map.png": {
   "path": "backgrounds/rooms/157_Mekanos.png",
+  "ver": "us"
+ },
+ "Motor_Boat.gif": {
+  "path": "sprites/bank_158_MapBoat_FunkyBoat/anim_00/anim.gif",
   "ver": "us"
  },
  "Murky_Mill.png": {
@@ -105,6 +149,10 @@
  },
  "Pacifica_map.png": {
   "path": "backgrounds/rooms/159_Pacifica.png",
+  "ver": "us"
+ },
+ "Pause_screen_background.png": {
+  "path": "backgrounds/frontend/screen_39_141_SAVE_PAGE.png",
   "ver": "us"
  },
  "Razor_Ridge_map.png": {
@@ -139,12 +187,36 @@
   "path": "backgrounds/rooms/019_Squirt_s_Showdown.png",
   "ver": "us"
  },
+ "Swanky's_Dash_course_A.png": {
+  "path": "swanky/course_219_Swankys_World_1.png",
+  "ver": "us"
+ },
+ "Swanky's_Dash_floor_1.png": {
+  "path": "backgrounds/swanky_dash/floor_219_Swankys_World_1.png",
+  "ver": "us"
+ },
+ "Swanky_Backdrop.png": {
+  "path": "backgrounds/frontend/screen_47_231_Swanky_Backdrop.png",
+  "ver": "us"
+ },
  "Tidal_Trouble.png": {
   "path": "backgrounds/rooms/004_Tidal_Trouble.png",
   "ver": "us"
  },
+ "Title_Screen.png": {
+  "path": "backgrounds/frontend/screen_02_167_Title_Screen.png",
+  "ver": "us"
+ },
  "Tracker_Barrel_Trek.png": {
   "path": "backgrounds/rooms/017_Tracker_Barrel_Trek.png",
+  "ver": "us"
+ },
+ "Turbo_Ski.gif": {
+  "path": "sprites/bank_160_MapTurboSki_FunkyTurboSki/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Wrinkly_Kong_hut.png": {
+  "path": "backgrounds/rooms/190_Wrinkly_Kong.png",
   "ver": "us"
  }
 }

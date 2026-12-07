@@ -1,0 +1,92 @@
+{{Infobox level
+| name     = Funky's challenges
+| image    = Cobra_Track_0.png
+| world    = [[Northern Kremisphere]] ([[Funky's Rentals]])
+| number   = Game mode 6
+| type     = Minigame (vehicle)
+| music    = Funky's Game (song 28)
+| animal   = none
+| bonus    = 0
+| previous =
+| next     =
+| internal = Cobra Track 0-4
+| record   = 183, 184, 185, 234, 235
+}}
+'''Funky's challenges''' are four vehicle minigames that [[Funky Kong]] offers at [[Funky's Rentals]]: '''Destroy''', '''Disarm''', '''Protect''' and '''Race'''. They are new in the Game Boy Advance version. Each one takes place on its own river course, named "Cobra Track" in the room table. The player drives one of Funky's vehicles against the clock or against Kremling boats. Winning all four earns a [[Banana Bird]]. The prototype (2005-05-06) has a fifth challenge, '''Slalom''', for the [[Gyrocopter]].
+
+== The challenges ==
+{| class="wikitable"
+! # !! Name !! Room !! Vehicle !! Time !! Goal
+|-
+| 1 || Destroy || 183 (Cobra Track 0) || [[Motor Boat]] || 60 s || Sink 10 enemy boats
+|-
+| 2 || Disarm || 185 (Cobra Track 2) || Motor Boat || 2 min || Bring every mine to the safety zone
+|-
+| 3 || Protect || 184 (Cobra Track 1) || [[Hover Craft]] || 2 min || Keep at least one Kong safe until time runs out
+|-
+| 4 || Race || 234 (Cobra Track 3) || [[Turbo Ski]] || counts up || Finish three laps in first place
+|}
+
+; Destroy
+: The course has 27 enemy boats. Guns are on: the player steers with the +Control Pad, accelerates with B and fires with A. The challenge is won if 10 boats have been sunk by the time the clock runs out or a lap is finished. It is lost if the boat is wrecked, or if time runs out or a lap ends with fewer than 10.
+; Disarm
+: Four mines float on the course along with one thief boat. The player tows the mines across a zone marked with buoys, and each mine delivered there is removed. The thief boat tries to take mines back. The challenge is won once no mines are left.
+; Protect
+: Nine Kongs are swimming in the river, including several [[Kong cameos]]. Raider boats come out one at a time and tow Kongs away. The hovercraft has guns. The challenge is won if at least one Kong is still there when time runs out, and lost once all of them are taken.
+; Race
+: The player races four enemy skis over three laps, past checkpoints, and has to finish first. The place (1st-5th) is shown during the race. The timer counts up and is the record for this challenge.
+
+The "GET READY!" and "GO!" messages open each challenge, and "MISSION COMPLETE!" or "MISSION FAILED!" closes it. Any challenge is also lost if the player's vehicle is wrecked.
+
+== Unlocking and prizes ==
+The hut menu always offers Challenge 1. The others appear as vehicles are built:
+* Challenge 2 once the [[Hover Craft]] exists;
+* Challenge 3 once the [[Turbo Ski]] exists;
+* Challenge 4 once the [[Gyrocopter]] exists.
+
+Every win pays 2 [[Bear Coin]]s, an extra life and 3 [[Banana]]s, and marks the challenge as beaten. After all four are beaten, Funky hands over a Banana Bird.
+
+Each save file keeps a best result per challenge. The [[Extras menu]] can also start the challenges directly; those runs keep global records with initials. In Destroy, Disarm and Protect a higher result is better, and in the Race a lower time is better.
+
+== Prototype fifth challenge ==
+[[File:Cobra_Track_4.png|thumb|Cobra Track 4, the room of the unused Slalom challenge.]]
+The prototype (2005-05-06) lists five challenges, and its briefing texts include '''Challenge 5 - Slalom'''. In it the player flies the Gyrocopter through targets: red ones in the forward direction and blue ones in reverse. Its room is Cobra Track 4 (room 235), with a 4-minute timer.
+
+The retail games still contain this room, but it is empty. The retail challenge-to-room function no longer reaches it, the challenge menus offer only four entries, and the fifth briefing slot reads "NOT USED". A fifth "won" flag also still exists in the code.
+
+Other prototype differences:
+* The prototype keeps five records.
+* The hovercraft, turbo ski and gyrocopter have no complete behaviour.
+* The Race shows no placing.
+* Disarmed mines are not counted.
+* The prize is a banana, a Bear Coin and a life.
+* The Race briefing adds the best time to beat.
+* The name entry only opens the first time a record is set.
+
+== Version differences ==
+* {{Version note|EU|in Protect, the raider boat gets an escape point and a return-to-start behaviour, and four islands on Cobra Track 1 block only the player's hovercraft. JP matches EU.}}
+
+== Technical details ==
+* Mode entry: <code>EnterGameMode6</code> <code>0x08091B9C</code>.
+* Init and update: <code>FunkyGame_Init</code> <code>0x0809115C</code>, <code>FunkyGame_Update</code> <code>0x080913AC</code>.
+* Challenge to room: <code>FunkyChallenge_GetRoom</code> <code>0x08091DAC</code>.
+* Win and fail tests: <code>FunkyGame_CheckWon</code> <code>0x08093B24</code>, <code>FunkyGame_CheckFailed</code> <code>0x08093A1C</code>.
+* The guns are switched on by <code>FunkyGame_HasGuns</code>.
+* Actor classes:
+** player craft: boat 229, hovercraft 230, turbo ski 231, gyrocopter 232;
+** mine 233, enemy boat 234, thief boat 235, swimming Kong 237, raider boat 238, race ski 239.
+* Hut menu: <code>HutFunky_OpenMenu</code> <code>0x080A03F8</code>. Won flags 8-12 are set by <code>HutFunky_SetChallengeWon</code> <code>0x080A05A8</code>.
+* Prize icons: <code>HutFunky_InitPrizeIcons</code> <code>0x080A0634</code>.
+* Records are stored in the global save block, see [[Save system]].
+
+== See also ==
+* [[Funky's Rentals]]
+* [[Funky Kong]]
+* [[Motor Boat]], [[Hover Craft]], [[Turbo Ski]], [[Gyrocopter]]
+* [[Extras menu]]
+
+[[Category:Minigames]]
+[[Category:Vehicles]]
+[[Category:Unused content]]
+[[Category:Prototype]]
+[[Category:Regional differences]]

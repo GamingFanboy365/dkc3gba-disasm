@@ -1,0 +1,67 @@
+{{Infobox level
+| name     = Bonus Room
+| image    = Bonus_Collect_Stars.png
+| world    = All worlds
+| number   = Game mode 3
+| type     = Bonus
+| music    = Bonus Time (song 6)
+| animal   = depends on the level
+| bonus    = 93 rooms
+| previous =
+| next     =
+| internal = BR1 / BR2 / BR3 <level>
+| record   = per level
+}}
+A '''Bonus Room''' is a short timed challenge that the Kongs reach through a [[Bonus Barrel]] hidden in a level. Most regular levels have two or three of them. Clearing the challenge before the timer runs out reveals a [[Bonus Coin]]. The coins are later spent at Boomer's to open [[Krematoa]]. In the Game Boy Advance version, Bonus Barrels only warp the Kongs into the room, with the shrinking "B" effect.
+
+== Challenge types ==
+Before each room starts, an intro screen shows the task with its own background. The game has four working types:
+{| class="wikitable"
+! Type !! On-screen task !! Goal !! Rooms (US)
+|-
+| 1 || COLLECT XX STARS || Pick up every star in the room. The stars are the room's ordinary banana placements, drawn with the star graphics || 30
+|-
+| 2 || BASH THE BADDIES! || Defeat the shown number of enemies. A counter on the HUD tracks them || 16
+|-
+| 3 || FIND THE COIN! || Reach the Bonus Coin, which is visible from the start || 24
+|-
+| 4 || COLLECT XX BANANAS || Green bananas appear one at a time at random spots and vanish again; collect the target number || 23
+|}
+That gives 93 bonus rooms, the same in the US, EU and prototype data. In every star room, the target equals the number of stars placed.
+
+== Behaviour ==
+The timer counts down in seconds. Limits range from 10 to 60 seconds, depending on the room.
+* '''Success:''' the hidden Bonus Coin appears with a sparkle once the goal is met. Touching it stops the timer and plays the "Win Bonus" jingle. The Kongs then return to the level.
+* '''Failure:''' if time runs out, the "Bonus Lose" tune plays and the Kongs are sent back.
+* '''Quitting:''' a bonus room can also be left to the map from the pause menu.
+
+Some rooms let the Kongs keep the animal friend they were riding. The "Bonus Time" music starts from a different point each time a room is entered. After a bonus room, the Kongs stand still on their return to the level.
+
+== Unused content ==
+* A fifth type, '''LEVEL WARP''', has an intro text and an intro background (room 168), but no game code handles it and no room uses it.
+* Two bonus-room records, BR2 of [[Ropey Rumpus]] (room 128) and BR2 of [[Stampede Sprint]] (room 140), are not the target of any Bonus Barrel in any version. Stampede Sprint uses a third room, 233, instead.
+
+== Version differences ==
+* In the prototype (2005-05-06), green bananas spawn only at visible placements of one marker class. Retail uses that class plus a second marker class.
+
+== Technical details ==
+* Mode entry <code>EnterGameMode3</code> (<code>0x080AB804</code>). The target room is the one stored by the Bonus Barrel in <code>gGameMode3Room</code>.
+* Intro: <code>BonusIntro_Init</code> <code>0x080AC028</code>. Intro rooms: 164 stars, 166 baddies, 165 coin, 163 green bananas, 168 warp.
+* Room logic: <code>BonusRoom_Init</code> <code>0x080ABB20</code> and <code>BonusRoom_Update</code> <code>0x080ABBDC</code>.
+** States: 0 iris, 1 play, 2 won, 3 back to the level, 4 failed, 5 quit to the map.
+** The timer comes from level record +<code>0x44</code> and the target from +<code>0x48</code>. The type is at +<code>0x40</code>.
+* Win test: <code>Bonus_IsChallengeComplete</code> <code>0x080AC450</code>. The coin waits in <code>BonusCoin_StateHidden</code> (<code>0x080347D0</code>).
+* Green bananas: <code>BonusRoom_SpawnNextGreenBanana</code> <code>0x080ABF0C</code>.
+* Room flag <code>0x20</code> keeps the animal buddy.
+* See [[Level table]] for the record layout.
+
+== See also ==
+* [[Bonus Barrel]]
+* [[Bonus Coin]]
+* [[Level table]]
+* [[Unused content]]
+
+[[Category:Minigames]]
+[[Category:Subsystems]]
+[[Category:Unused content]]
+[[Category:Prototype]]

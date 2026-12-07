@@ -1,0 +1,87 @@
+{{Infobox format
+| name      = Title screen and menus
+| kind      = Subsystem (frontend screens, game mode 0)
+| location  = screen table <code>gFrontendScreens</code> <code>0x080E213C</code> (51 records of 28 bytes)
+| reader    = <code>Frontend_EnterScreen</code> <code>0x080A2FD4</code>, <code>Frontend_Update</code> <code>0x080A3098</code>
+| extractor = tools/render_bg.py (backgrounds)
+}}
+The '''title screen and menus''' are the game's "frontend": everything from power-on to the moment a save file is loaded, plus the in-game pause screen, the game-over screen and the hut dialogues. The remake has no story intro. It opens with a short logo sequence set under water, which leads into the title screen.
+
+[[File:Title_Screen.png|thumb|The title screen background (room 167).]]
+
+== Boot sequence ==
+# '''Warning page''': the health and safety notice.
+# '''Logo intro''': the camera moves through the water among rising bubbles, seen through a diving mask (room "Diddymask Frontend"). The [[Knautilus]] charges at the Nintendo and Rare logos, and each one shatters when it is hit.
+# '''Title screen''': shortly after the title appears, the Knautilus comes into view while the title theme plays. A or START continues.
+
+From the title, the game normally goes straight to '''Select Save Slot'''. Once the EXTRAS cheat has been entered (see [[Cheat codes]]), a '''main menu''' with ''Main Game'' and ''Extras'' comes first.
+
+== Menus ==
+* '''Select Save Slot''': the three save files, plus ''Erase'', ''Copy'' and ''Options''. Erase and Copy are greyed out when they cannot be used, and the cursor skips greyed-out entries. See [[Save system]].
+* '''New game''': choose ''Single Player'' or ''Two-Player Team'' (see [[Multiplayer]]), then enter a name. A blank name gets a default.
+* '''Name and cheat entry''': both use the same on-screen keyboard of 30 keys.
+* '''Options''': music volume and sound-effect volume (ten steps each) and ''Enter Cheat''. The EU version adds the language.
+* '''[[Music Player]]''': opened with the MUSIC cheat.
+* '''[[Extras menu]]''': [[Funky's challenges]], [[Swanky's Dash]] and [[Cranky's Dojo]].
+
+== In-game screens ==
+* '''Pause screen''': START during play. It shows the play time, the name, a grid of the collectibles found, and the menu ''Save game / Return to game / Quit game''.
+* '''Game over''': the GAME OVER lettering is made of six sprites that are thrown up, bounce and hop about. A save prompt follows.
+* '''Huts''': every hut, from the Brothers Bear to Funky, Cranky, Wrinkly, Swanky and the Banana Queen, runs as a frontend screen sharing one set of routines.
+* '''Credits and All-Time Greats''': besides the [[Credits]], the game keeps an "All-Time Greats" table of five entries, ranked by completion and then by play time.
+
+Holding A+B+START+SELECT at any time resets the game.
+
+== Version differences ==
+* The prototype (2005-05-06):
+** Its screen numbers are shifted, because it has no warning page and no separate save-result screen.
+** The title opens with an iris instead of a fade.
+** Main Game and Extras are available from the start.
+** The cheat check always fails.
+** Holding A+SELECT+L at power-on shows a hidden screen with the build date, "May 6 2005 15:23".
+* {{Version note|EU|four extra warning-page records, one per extra language. The Options screen cycles the language with Left/Right, and leaving Options after a change goes through the save screen.}}
+* {{Version note|JP|the title logo is reported to be redesigned.}}
+
+== Unused content ==
+* Screen 50, '''SPRITE GRID''', is a leftover animation tester. It is reachable in no version, but it still works when forced. See [[Debug features]].
+* Screen 17 has only empty routines.
+
+== Technical details ==
+* Each screen record holds a room and Init/Update/Draw/VBlank/Exit routines. The requested screen is stored at <code>gGameState+0x10E</code>.
+* Screens 0-4:
+** 0 warning: <code>WarningScreen_Init</code> <code>0x08077F90</code>;
+** 1 logo intro: <code>LogoIntro_Update</code> <code>0x0807818C</code>;
+** 2 title: <code>TitleScreen_Init</code> <code>0x0807DEE0</code> and <code>TitleScreen_Update</code> <code>0x0807DFD4</code>, which spawns the Knautilus at (110, 138) after 30 frames;
+** 3 main menu: <code>MainMenu_Init</code> <code>0x08078754</code>;
+** 4 Extras: <code>ExtrasMenu_Init</code> <code>0x08077958</code>.
+* Screens 5-14:
+** 5/6 save select;
+** 7-11 erase/copy;
+** 12 player mode: <code>PlayerModeMenu_Init</code> <code>0x08077E48</code>;
+** 13/15 text entry: <code>TextEntry_Init</code> <code>0x08078C94</code>, keys in <code>gKeyboardKeys</code> <code>0x080E1C0C</code>;
+** 14 options: <code>OptionsMenu_Init</code> <code>0x0807A814</code>.
+* Screens 16-19:
+** 16 save result;
+** 18 Music Player: <code>MusicPlayer_Init</code> <code>0x080788AC</code>;
+** 19 game-over save prompt.
+* Screens 20-50:
+** 20-38 huts;
+** 39 pause: <code>PauseScreen_Init</code> <code>0x0808B1F8</code>;
+** 40 game over: <code>GameOverScreen_Init</code> <code>0x08077AF0</code>;
+** 41-49 the Extras record screens;
+** 50 SPRITE GRID.
+* <code>Frontend_GoToScreenOrMainMenu</code> <code>0x080A35B4</code> sends the player to the main menu when <code>gGameState+0xC9</code> bit 0 (Extras unlocked) is set.
+* Cheat table: <code>gCheatCodes</code> <code>0x086EF33C</code>.
+* Credits: game mode 12, <code>EnterCredits</code> <code>0x08099690</code>. All-Time Greats: mode 13, <code>AllTimeGreats_Update</code> <code>0x08099D18</code>.
+
+== See also ==
+* [[Save system]]
+* [[Extras menu]]
+* [[Cheat codes]]
+* [[Credits]]
+* [[Debug features]]
+
+[[Category:Subsystems]]
+[[Category:Prototype]]
+[[Category:Regional differences]]
+[[Category:Unused content]]

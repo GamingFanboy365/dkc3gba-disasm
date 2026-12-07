@@ -1,0 +1,99 @@
+{{Infobox level
+| name     = Cranky's Dojo
+| image    = Cranky_Interior.png
+| world    = All nine lettered worlds
+| number   = Game mode 8
+| type     = Minigame / hut
+| music    = Cranky's Dojo (hut, song 25); Cranky's Dojo 2 (training, song 27)
+| animal   = none
+| bonus    = 0
+| previous =
+| next     =
+| internal = Cranky Interior; Cranky's Dojo 1-9
+| record   = 199; 191-198, 239
+}}
+'''Cranky's Dojo''' is [[Cranky Kong]]'s training hall. In this minigame Cranky holds up a shield, and the player moves it to knock back spiky critters thrown at him from both sides. The Dojo is new in the Game Boy Advance version. Together with [[Wrinkly's Retreat]] and [[Swanky's Dash]], it takes the place of the save caves of the SNES game. There is a Dojo in every lettered world, nine in all, and each has its own course. Between sessions Cranky also tells the Kongs where to go next and explains the secret-cave minigame.
+
+== Training ==
+[[File:Cranky's_Dojo_1.png|thumb|The Dojo training room for Lake Orangatanga (room 191).]]
+Cranky charges a fee to train:
+* 1 [[Bear Coin]] in [[Lake Orangatanga]];
+* 2 Bear Coins in every other world.
+
+The fee is paid only once per course, and later sessions on a paid course are free. If the Kongs cannot pay, Cranky refuses to train "unworthy" pupils. If they decline, he grumbles and says goodbye.
+
+During training, the +Control Pad moves Cranky's shield between three guard positions: high, to the side and low. Critters curled up into spiky balls, using the [[Bristles]] graphics, are thrown in from the left and right along four lanes. Every critter that hits the shield counts as deflected. A course is three waves of ten critters, 30 in total. The session opens with "GET READY!" and "GO!" and ends with "TRAINING COMPLETE!" or "TRAINING OVER!".
+
+== Courses ==
+The nine courses go with the nine Dojo huts. The game picks the course from the hut's world-map location. All courses have the same structure of three waves of ten. They differ only in the tuning values of the random spawner: the random thresholds rise from course to course, and one other field doubles after the first course.
+
+{| class="wikitable"
+! Course !! World !! Room !! Fee
+|-
+| 1 || [[Lake Orangatanga]] || 191 || 1 Bear Coin
+|-
+| 2 || [[Kremwood Forest]] || 192 || 2 Bear Coins
+|-
+| 3 || [[Cotton-Top Cove]] || 193 || 2
+|-
+| 4 || [[Mekanos]] || 194 || 2
+|-
+| 5 || [[K3]] || 195 || 2
+|-
+| 6 || [[Pacifica]] || 196 || 2
+|-
+| 7 || [[Razor Ridge]] || 197 || 2
+|-
+| 8 || [[Kaos Kore]] || 198 || 2
+|-
+| 9 || [[Krematoa]] || 239 || 2
+|}
+
+== Prizes ==
+Prizes build up with the number of critters deflected:
+{| class="wikitable"
+! Deflected !! Prize added
+|-
+| 5 || [[Banana]]
+|-
+| 10 || Banana
+|-
+| 15 || Banana
+|-
+| 20 || [[Banana Bunch]]
+|-
+| 25 || [[Bear Coin]]
+|-
+| 30 || Extra life
+|}
+* A perfect score of 30 earns praise and, the first time, a [[Banana Bird]].
+* A lower score above zero gets "room for improvement" and a reminder that a perfect run earns the bird.
+* A score of zero gets nothing.
+
+Each save file keeps a best score per course. The hut shows it as "BEST SCORE". The [[Extras menu]] runs the courses with a separate set of nine global records.
+
+== Version differences ==
+* The prototype (2005-05-06) has only eight Dojo rooms. "Cranky's Dojo 9" (Krematoa) is missing, the hut code handles seven map locations, and only eight records are kept.
+* The prototype's prize ladder is more generous: Banana Bunch, red balloon, Banana Bunch, green balloon, Bear Coin, then blue balloon (see [[Extra Life Balloon]]).
+* {{Version note|EU|the prize ladder is the same as in the US release.}}
+
+== Technical details ==
+[[File:DojoKong.gif|thumb|Cranky's Dojo sprite (bank 378).]]
+* Mode entry: <code>EnterCrankysDojo</code> <code>0x0809728C</code>.
+* Init and update: <code>Dojo_Init</code> <code>0x080973C0</code>, <code>Dojo_Update</code> <code>0x080974C0</code>.
+* Course from map location: <code>Dojo_GetRoomForMapLocation</code> <code>0x080A8E54</code>. Locations 1-8 map to courses 2-9, anything else to course 1.
+* Cranky is <code>DojoKong</code> (class 331, sprite bank 378). Each guard pose has a swing box that counts contacts.
+* Critters are <code>DojoCritter</code> (class 332, sprite bank 122, shared with Bristles).
+* Waves are spawned by <code>DojoSpawner_Init</code> (<code>0x08097C5C</code>). The wave tables start at <code>0x086F2E70</code>, one per room, <code>0x6C</code> bytes apart.
+* Hut: <code>HutCranky_Init</code> <code>0x0809F324</code>, <code>HutCranky_Update</code> <code>0x0809F4E8</code>. Prize icons are in <code>gCrankyPrizeIcons</code> (<code>0x086F3904</code>).
+* The Dojo hut is node 9 on each world's map.
+
+== See also ==
+* [[Cranky Kong]]
+* [[Bristles]]
+* [[Extras menu]]
+* [[Save system]]
+
+[[Category:Minigames]]
+[[Category:Prototype]]
+[[Category:Regional differences]]
