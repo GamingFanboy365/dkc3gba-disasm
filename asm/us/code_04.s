@@ -672,7 +672,7 @@ _08040518:
 	adds r1, r5, r2
 	b _0804057E
 _08040524:
-	.word sub_08019C24+1
+	.word Ellie_StateIdle+1
 _08040528:
 	.word 0x0000035E
 _0804052C:
@@ -721,7 +721,7 @@ _0804057E:
 	strh r0, [r1]
 	b _080405E4
 _08040584:
-	.word sub_0801969C+1
+	.word Enguarde_StateIdle+1
 _08040588:
 	.word 0x0000035E
 _0804058C:
@@ -755,7 +755,7 @@ _080405AE:
 	str r0, [r1, #0x5c]
 	b _080405E4
 _080405C4:
-	.word sub_0801A200+1
+	.word Squitter_StateIdle+1
 _080405C8:
 	ldr r0, _08040634 @ =gGameState
 	ldr r0, [r0, #0x14]
@@ -816,7 +816,7 @@ _0804062A:
 _08040634:
 	.word gGameState
 _08040638:
-	.word sub_0801A614+1
+	.word Squawks_StateIdle+1
 _0804063C:
 	.word gPartnerActor
 _08040640:
@@ -2980,7 +2980,7 @@ _080416A2:
 	movs r0, #0x29
 	bl Actor_Spawn
 	movs r1, #1
-	bl sub_08060C3C
+	bl EllieWaterSquirt_Setup
 	ldr r0, _08041728 @ =0x0000014D
 	adds r1, r5, r0
 	ldrb r0, [r1]
@@ -3049,7 +3049,7 @@ _08041730:
 	movs r0, #0x29
 	bl Actor_Spawn
 	movs r1, #0
-	bl sub_08060C3C
+	bl EllieWaterSquirt_Setup
 	ldr r0, _080417B4 @ =0x0000014D
 	adds r1, r5, r0
 	ldrb r0, [r1]
@@ -3590,7 +3590,7 @@ _08041B44:
 	bl AnimChannel_SetScriptKeepTime
 	mov r0, r8
 	adds r1, r6, #0
-	bl sub_0801A000
+	bl Ellie_PlayFootstepSfx
 	b _08041B82
 _08041B60:
 	.word 0x086EC504
@@ -3870,7 +3870,7 @@ _08041D68:
 	bl AnimChannel_SetScriptKeepTime
 	mov r0, r8
 	adds r1, r6, #0
-	bl sub_0801A000
+	bl Ellie_PlayFootstepSfx
 	b _08041DA6
 _08041D84:
 	.word 0x086EC504
@@ -10411,7 +10411,7 @@ _08044E78:
 _08044E7C:
 	.word 0x086EDA20
 _08044E80:
-	.word sub_0801A6CC+1
+	.word Squawks_StateFlyAway+1
 _08044E84:
 	ldr r0, [r6]
 	movs r1, #0x50
@@ -14497,13 +14497,13 @@ sub_08046C68:
 	ldr r0, [r6]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08034FC0
+	bl Room_HasCog
 	cmp r0, #0
 	beq _08046CB0
 	ldr r0, [r6]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_08034FB0
+	bl Room_IsCogCollected
 	cmp r0, #0
 	bne _08046CB0
 	movs r1, #0xef
@@ -14518,7 +14518,7 @@ sub_08046C68:
 	movs r2, #0x10
 	str r2, [sp]
 	movs r2, #0
-	bl sub_08034BF8
+	bl Cog_Spawn
 _08046CB0:
 	ldr r0, [r4, #0x10]
 	movs r1, #1
@@ -14635,7 +14635,7 @@ _08046D60:
 	str r0, [r1, #0x14]
 	movs r0, #2
 	str r0, [r1, #0x1c]
-	bl sub_080A7518
+	bl Checkpoint_ClearForLevel
 _08046D98:
 	adds r0, r4, #0
 	movs r1, #0x5a
@@ -15088,7 +15088,7 @@ _08047100:
 _08047104:
 	cmp r0, #0x28
 	bne _08047160
-	ldr r1, _0804714C @ =0x030008A4
+	ldr r1, _0804714C @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	movs r4, #0x80
@@ -15120,7 +15120,7 @@ _08047104:
 	b _08047166
 	.incbin "baserom_us.gba", 0x4714A, 0x2
 _0804714C:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08047150:
 	.word gPartnerData
 _08047154:
@@ -15286,7 +15286,7 @@ _08047274:
 	adds r1, #0xd4
 	movs r3, #0
 	strb r0, [r1]
-	ldr r1, _080472C4 @ =0x030008A4
+	ldr r1, _080472C4 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _080472C8 @ =gGameState
@@ -15308,7 +15308,7 @@ _080472BC:
 _080472C0:
 	.word gPlayerActor
 _080472C4:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _080472C8:
 	.word gGameState
 _080472CC:
@@ -18050,7 +18050,7 @@ _0804877E:
 	bl Player_PromptStartToContinue
 	cmp r0, #0
 	beq _080487F0
-	ldr r1, _080487E8 @ =0x030008A4
+	ldr r1, _080487E8 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	movs r0, #0xda
@@ -18071,7 +18071,7 @@ _080487E0:
 _080487E4:
 	.word 0x086EE2B4
 _080487E8:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _080487EC:
 	.word Kiddy_StateSwim+1
 _080487F0:
@@ -18233,7 +18233,7 @@ _080488E8:
 	bl Player_PromptStartToContinue
 	cmp r0, #0
 	beq _0804895C
-	ldr r1, _08048954 @ =0x030008A4
+	ldr r1, _08048954 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	movs r0, #0xda
@@ -18255,7 +18255,7 @@ _0804894C:
 _08048950:
 	.word 0x086EE374
 _08048954:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08048958:
 	.word Kiddy_StateJump+1
 _0804895C:
@@ -18316,7 +18316,7 @@ _080489BC:
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08048A08
-	ldr r1, _08048A00 @ =0x030008A4
+	ldr r1, _08048A00 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	movs r0, #0xda
@@ -18343,7 +18343,7 @@ _080489BC:
 	bl CallViaR2
 	b _08048A24
 _08048A00:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08048A04:
 	.word Kiddy_StateJump+1
 _08048A08:
@@ -18616,7 +18616,7 @@ _08048C16:
 	bl Player_PromptStartToContinue
 	cmp r0, #0
 	beq _08048D14
-	ldr r1, _08048C8C @ =0x030008A4
+	ldr r1, _08048C8C @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, _08048C80 @ =gGameState
@@ -18663,7 +18663,7 @@ _08048C84:
 _08048C88:
 	.word 0x0000040F
 _08048C8C:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08048C90:
 	.word Dixie_StateStand+1
 _08048C94:
@@ -19096,7 +19096,7 @@ _08048FE0:
 	ldr r4, [r5, #4]
 	bl Player_MountAnimal
 	str r4, [r5, #4]
-	ldr r1, _0804901C @ =0x030008A4
+	ldr r1, _0804901C @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	movs r0, #0xda
@@ -19117,7 +19117,7 @@ _0804900E:
 _08049018:
 	.word KiddyPartner_StateAbsent+1
 _0804901C:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08049020:
 	.word gGameState
 _08049024:
@@ -19191,7 +19191,7 @@ _08049096:
 	lsls r0, r0, #1
 	add r0, sb
 	ldr r0, [r0]
-	bl sub_0801A758
+	bl Toboggan_Abandon
 	ldr r0, [r7, #0x1c]
 	strb r4, [r0, #3]
 _080490BA:
@@ -19332,7 +19332,7 @@ _080491C0:
 	bl Player_PromptStartToContinue
 	cmp r0, #0
 	beq _08049254
-	ldr r1, _08049240 @ =0x030008A4
+	ldr r1, _08049240 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, _08049238 @ =gGameState
@@ -19385,7 +19385,7 @@ _08049238:
 _0804923C:
 	.word gKongSwapFlag
 _08049240:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08049244:
 	.word gPartnerActor
 _08049248:
@@ -19852,7 +19852,7 @@ _080495D2:
 	bl Player_PromptStartToContinue
 	cmp r0, #0
 	beq _08049690
-	ldr r1, _08049624 @ =0x030008A4
+	ldr r1, _08049624 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, _08049628 @ =gGameState
@@ -19883,7 +19883,7 @@ _0804961C:
 _08049620:
 	.word gPlayerHistoryRead
 _08049624:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08049628:
 	.word gGameState
 _0804962C:
@@ -24304,7 +24304,7 @@ _0804B6A4:
 _0804B6A8:
 	.word gActorFreeze
 _0804B6AC:
-	ldr r1, _0804B6C4 @ =0x030008A4
+	ldr r1, _0804B6C4 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, [r7, #0x10]
@@ -24317,7 +24317,7 @@ _0804B6AC:
 	b _0804B6CA
 	.incbin "baserom_us.gba", 0x4B6C2, 0x2
 _0804B6C4:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _0804B6C8:
 	ldr r0, _0804B6E0 @ =0xFFFFFF00
 _0804B6CA:
@@ -24343,7 +24343,7 @@ _0804B6E8:
 	movs r0, #4
 	bl Camera_SetStyle
 _0804B6F6:
-	ldr r0, _0804B75C @ =0x030008A4
+	ldr r0, _0804B75C @ =gActorUnfreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B706
@@ -24394,7 +24394,7 @@ _0804B730:
 	bx r0
 	.incbin "baserom_us.gba", 0x4B75A, 0x2
 _0804B75C:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _0804B760:
 	.word gActorFreeze
 _0804B764:
@@ -24541,7 +24541,7 @@ _0804B86C:
 	str r1, [r4, #0x5c]
 	movs r2, #0
 	bl AnimChannel_SetScript
-	ldr r1, _0804B8A4 @ =0x030008A4
+	ldr r1, _0804B8A4 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, [r5, #0x10]
@@ -24560,7 +24560,7 @@ _0804B89C:
 _0804B8A0:
 	.word 0x086EE37C
 _0804B8A4:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _0804B8A8:
 	ldr r0, _0804B940 @ =0xFFFFFF00
 _0804B8AA:
@@ -24583,7 +24583,7 @@ _0804B8B4:
 	movs r0, #4
 	bl Camera_SetStyle
 _0804B8CE:
-	ldr r0, _0804B948 @ =0x030008A4
+	ldr r0, _0804B948 @ =gActorUnfreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804B8E0
@@ -24648,7 +24648,7 @@ _0804B940:
 _0804B944:
 	.word 0xFFFFFC00
 _0804B948:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _0804B94C:
 	.word gActorFreeze
 _0804B950:
@@ -25412,7 +25412,7 @@ _0804BF36:
 _0804BF3E:
 	adds r0, r7, #0
 	str r1, [sp, #4]
-	bl sub_0801D4C0
+	bl Barrel_GetAimDir8
 	ldr r1, [sp, #4]
 	cmp r0, #0
 	bne _0804BF52
@@ -26052,7 +26052,7 @@ _0804C406:
 	b _0804C4A2
 _0804C41A:
 	adds r0, r7, #0
-	bl sub_0801D4C0
+	bl Barrel_GetAimDir8
 	cmp r0, #7
 	bhi _0804C4A4
 	lsls r0, r0, #2
@@ -26251,7 +26251,7 @@ _0804C58C:
 	beq _0804C674
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
-	bl sub_0801C754
+	bl Barrel_SpawnBreakEffects
 	ldr r4, [r6, #0x14]
 	ldrh r1, [r4]
 	movs r0, #0x40
@@ -26327,7 +26327,7 @@ _0804C61E:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804C650
-	bl sub_080A95BC
+	bl HudAnimalIcon_Clear
 _0804C650:
 	ldrb r0, [r4, #0x1b]
 	cmp r0, #0
@@ -26523,7 +26523,7 @@ _0804C7A4:
 _0804C7C2:
 	adds r0, r5, #0
 	str r3, [sp]
-	bl sub_0801D4C0
+	bl Barrel_GetAimDir8
 _0804C7CA:
 	adds r1, r0, #0
 	ldr r3, [sp]
@@ -26773,7 +26773,7 @@ _0804C99E:
 	ldr r6, [r6, #0x30]
 	adds r0, r5, #0
 	str r2, [sp]
-	bl sub_0801D4C0
+	bl Barrel_GetAimDir8
 	adds r1, r0, #0
 	ldr r2, [sp]
 	cmp r1, #0
@@ -31297,7 +31297,7 @@ _0804EB86:
 	movs r0, #0x29
 	bl Actor_Spawn
 	movs r1, #1
-	bl sub_08060C3C
+	bl EllieWaterSquirt_Setup
 	ldr r0, _0804EC0C @ =0x0000014D
 	adds r1, r5, r0
 	ldrb r0, [r1]
@@ -31366,7 +31366,7 @@ _0804EC14:
 	movs r0, #0x29
 	bl Actor_Spawn
 	movs r1, #0
-	bl sub_08060C3C
+	bl EllieWaterSquirt_Setup
 	ldr r0, _0804EC98 @ =0x0000014D
 	adds r1, r5, r0
 	ldrb r0, [r1]
@@ -31714,7 +31714,7 @@ _0804EECC:
 	bl AnimChannel_SetScriptKeepTime
 	mov r0, r8
 	adds r1, r6, #0
-	bl sub_0801A000
+	bl Ellie_PlayFootstepSfx
 	b _0804EF0A
 _0804EEE8:
 	.word 0x086EC504
@@ -31994,7 +31994,7 @@ _0804F0F0:
 	bl AnimChannel_SetScriptKeepTime
 	mov r0, r8
 	adds r1, r6, #0
-	bl sub_0801A000
+	bl Ellie_PlayFootstepSfx
 	b _0804F12E
 _0804F10C:
 	.word 0x086EC504

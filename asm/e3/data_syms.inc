@@ -1,6 +1,7 @@
 @ data symbols for e3 (from symbols/e3.sym)
 	.set gRandomState, 0x03000010
 	.set gRandomStateHi, 0x03000014
+	.set gResCacheEnabled, 0x03000200
 	.set gFrameCount, 0x03000300
 	.set gSoundVBlankDisabled, 0x03000304
 	.set gVBlankFlag, 0x03000308
@@ -24,7 +25,9 @@
 	.set gGameMode, 0x030004B8
 	.set gSaveInProgress, 0x030004BC
 	.set gKeysHeld, 0x030004C0
+	.set gReturnMarkerId, 0x030004C4
 	.set gGameMode3Room, 0x030004C8
+	.set gKongLetters, 0x030004D0
 	.set gLevelState, 0x03000544
 	.set gLoadedAnimBanks, 0x03000548
 	.set gGameState, 0x03000550
@@ -41,6 +44,8 @@
 	.set gPartnerData, 0x03000924
 	.set gKongSwapFlag, 0x0300092C
 	.set gGamePaused, 0x03000930
+	.set gActorUnfreezeRequest, 0x03000934
+	.set gRoomLeaving, 0x03000938
 	.set gActorFreeze, 0x03000940
 	.set gTextCache, 0x03000E50
 	.set gTerrain, 0x03000EB4
@@ -57,11 +62,28 @@
 	.set gFreeSprites, 0x030010A4
 	.set gSpriteList, 0x030010AC
 	.set gLanguage, 0x030010C4
+	.set gResCache, 0x030010D0
+	.set gParticlePool, 0x0300120C
+	.set gFlushHook, 0x03001270
 	.set gVBlankCallback, 0x03001274
+	.set gBgTileAnimLayers, 0x03001280
+	.set gBgTileAnimTimers, 0x030012A0
+	.set gFrameHook, 0x030012A4
+	.set gLateFrameHook, 0x030012A8
 	.set gIrisWipe, 0x030012AC
+	.set gKRoolFx, 0x030012B0
 	.set gFrontend, 0x0300131C
+	.set gSpriteWave, 0x03001320
 	.set gLevelPauseMenu, 0x03001334
+	.set gHudCog, 0x03001344
+	.set gHudDkCoin, 0x03001348
+	.set gHudEnemyCount, 0x0300134C
+	.set gHudItems, 0x03001350
+	.set gHudBearCoin, 0x03001354
+	.set gHudGreenBanana, 0x03001358
 	.set gFlyingIcons, 0x0300135C
+	.set gHudBananaBird, 0x03001360
+	.set gHudBonusCoin, 0x03001364
 	.set gBonusRoom, 0x0300136C
 	.set gCurrentSong, 0x03001390
 	.set gSfxVolume, 0x030014B4
@@ -71,6 +93,7 @@
 	.set gSfxTimers, 0x03002800
 	.set gSfxChannels, 0x03004310
 	.set gEepromType, 0x03004410
+	.set ReturnBarrel_ReadPlacement, 0x0801E1E4
 	.set Player_SlowDownX, 0x08040E20
 	.set Dixie_EllieTryGrabBarrel, 0x08041988
 	.set Player_UpdateJumpBuffer, 0x0805B2E4

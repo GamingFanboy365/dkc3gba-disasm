@@ -142,8 +142,8 @@ _08070102:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08070108
-sub_08070108:
+	thumb_func_start PlayerCrosshair_Init
+PlayerCrosshair_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -180,8 +180,8 @@ sub_08070108:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08070158
-sub_08070158:
+	thumb_func_start PlayerCrosshair_Update
+PlayerCrosshair_Update:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r0, #0x94
@@ -419,7 +419,7 @@ _0807030A:
 	bl PlaySfx
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
-	bl sub_0806B7F8
+	bl CrosshairShot_Spawn
 _08070342:
 	adds r4, r6, #4
 	adds r0, r6, #0
@@ -459,7 +459,11 @@ _08070388:
 	.word gKeysNew
 _0807038C:
 	.word gActorList
-	.incbin "baserom_eu.gba", 0x70390, 0x4
+
+	thumb_func_start PlayerCrosshair_Destroy
+PlayerCrosshair_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x70392, 0x2
 
 	thumb_func_start sub_08070394
 sub_08070394:
@@ -1278,8 +1282,8 @@ _08070A10:
 _08070A14:
 	.word 0x0870CB78
 
-	thumb_func_start sub_08070A18
-sub_08070A18:
+	thumb_func_start BarrelSpawner_Init
+BarrelSpawner_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x14]
@@ -1328,20 +1332,25 @@ _08070A60:
 _08070A70:
 	.word gTerrain
 _08070A74:
-	.word sub_08070CC8+1
+	.word BarrelSpawner_StateSingle+1
 _08070A78:
-	.word sub_08070D24+1
+	.word BarrelSpawner_StateMulti+1
 
-	thumb_func_start sub_08070A7C
-sub_08070A7C:
+	thumb_func_start BarrelSpawner_Update
+BarrelSpawner_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x70A86, 0x6
+	.incbin "baserom_eu.gba", 0x70A86, 0x2
 
-	thumb_func_start sub_08070A8C
-sub_08070A8C:
+	thumb_func_start BarrelSpawner_Destroy
+BarrelSpawner_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x70A8A, 0x2
+
+	thumb_func_start BarrelSpawner_Spawn
+BarrelSpawner_Spawn:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1400,7 +1409,7 @@ _08070AEE:
 	movs r0, #2
 _08070AF8:
 	adds r3, r5, #0
-	bl sub_08070C2C
+	bl BarrelSpawner_SpawnBarrel
 	str r0, [r4, #0x68]
 _08070B00:
 	ldr r0, [r4, #0x68]
@@ -1580,8 +1589,8 @@ _08070C24:
 	bx r0
 	.incbin "baserom_eu.gba", 0x70C2A, 0x2
 
-	thumb_func_start sub_08070C2C
-sub_08070C2C:
+	thumb_func_start BarrelSpawner_SpawnBarrel
+BarrelSpawner_SpawnBarrel:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1669,8 +1678,8 @@ _08070CB4:
 	bx r1
 	.incbin "baserom_eu.gba", 0x70CC6, 0x2
 
-	thumb_func_start sub_08070CC8
-sub_08070CC8:
+	thumb_func_start BarrelSpawner_StateSingle
+BarrelSpawner_StateSingle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -1681,7 +1690,7 @@ sub_08070CC8:
 	beq _08070CE0
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_08070A8C
+	bl BarrelSpawner_Spawn
 _08070CE0:
 	ldr r0, [r4, #0x68]
 	ldr r1, [r4, #0x6c]
@@ -1706,7 +1715,7 @@ _08070D04:
 	bgt _08070D18
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08070A8C
+	bl BarrelSpawner_Spawn
 	b _08070D1C
 _08070D18:
 	subs r0, #1
@@ -1717,8 +1726,8 @@ _08070D1C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x70D22, 0x2
 
-	thumb_func_start sub_08070D24
-sub_08070D24:
+	thumb_func_start BarrelSpawner_StateMulti
+BarrelSpawner_StateMulti:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1732,7 +1741,7 @@ sub_08070D24:
 	beq _08070D48
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_08070A8C
+	bl BarrelSpawner_Spawn
 	adds r0, r6, #0
 	bl sub_08070B14
 _08070D48:
@@ -1775,7 +1784,7 @@ _08070D70:
 	bne _08070DAC
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08070A8C
+	bl BarrelSpawner_Spawn
 	adds r0, r6, #0
 	bl sub_08070B14
 	b _08070DD6
@@ -1842,8 +1851,8 @@ _08070E14:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08070E20
-sub_08070E20:
+	thumb_func_start Ripsaw_Init
+Ripsaw_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2010,10 +2019,10 @@ _08070F80:
 _08070F84:
 	.word gBackground
 _08070F88:
-	.word sub_08071248+1
+	.word Ripsaw_StateStartDelay+1
 
-	thumb_func_start sub_08070F8C
-sub_08070F8C:
+	thumb_func_start Ripsaw_Update
+Ripsaw_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2026,7 +2035,7 @@ sub_08070F8C:
 	ldr r1, [r5, #4]
 	mov sb, r1
 	adds r0, r5, #0
-	bl sub_08071154
+	bl Ripsaw_HandleSensor
 	adds r0, r5, #0
 	bl Actor_CommitState
 	movs r2, #0x96
@@ -2116,7 +2125,7 @@ _08071030:
 	b _08071070
 	.incbin "baserom_eu.gba", 0x71056, 0x2
 _08071058:
-	.word 0x080712D9
+	.word Ripsaw_StateRise+1
 _0807105C:
 	.word 0xFFFF8000
 _08071060:
@@ -2142,7 +2151,7 @@ _08071070:
 	mvns r2, r2
 	lsrs r2, r2, #0x1f
 	mov r3, r8
-	bl sub_080711F4
+	bl Ripsaw_SpawnChips
 	adds r0, r7, #0
 	adds r0, #0xd8
 	ldr r1, [r5, #4]
@@ -2153,7 +2162,7 @@ _08071070:
 	mvns r2, r2
 	lsrs r2, r2, #0x1f
 	mov r3, r8
-	bl sub_080711F4
+	bl Ripsaw_SpawnChips
 	movs r1, #0xb4
 	lsls r1, r1, #1
 	adds r0, r6, r1
@@ -2165,7 +2174,7 @@ _08071070:
 	mvns r2, r2
 	lsrs r2, r2, #0x1f
 	mov r3, r8
-	bl sub_080711F4
+	bl Ripsaw_SpawnChips
 	movs r1, #0xfc
 	lsls r1, r1, #1
 	adds r0, r7, r1
@@ -2177,7 +2186,7 @@ _08071070:
 	mvns r2, r2
 	lsrs r2, r2, #0x1f
 	mov r3, r8
-	bl sub_080711F4
+	bl Ripsaw_SpawnChips
 _080710DA:
 	adds r0, r5, #0
 	adds r0, #0xb8
@@ -2200,8 +2209,8 @@ _080710DA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08071104
-sub_08071104:
+	thumb_func_start Ripsaw_Destroy
+Ripsaw_Destroy:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x1c
@@ -2209,10 +2218,18 @@ sub_08071104:
 	bl AnimChannel_Remove
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x71114, 0xC
 
-	thumb_func_start sub_08071120
-sub_08071120:
+	thumb_func_start RipsawStop_Init
+RipsawStop_Init:
+	ldr r1, [r0, #0x10]
+	movs r2, #0x40
+	orrs r1, r2
+	str r1, [r0, #0x10]
+	bx lr
+	.incbin "baserom_eu.gba", 0x7111E, 0x2
+
+	thumb_func_start RipsawStop_Update
+RipsawStop_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0807114C @ =gActorList
@@ -2223,7 +2240,7 @@ sub_08071120:
 	ldr r0, [r4, #4]
 	cmp r1, r0
 	bge _08071146
-	bl sub_080711BC
+	bl Ripsaw_Stop
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
@@ -2234,10 +2251,14 @@ _08071146:
 	bx r0
 _0807114C:
 	.word gActorList
-	.incbin "baserom_eu.gba", 0x71150, 0x4
 
-	thumb_func_start sub_08071154
-sub_08071154:
+	thumb_func_start RipsawStop_Destroy
+RipsawStop_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x71152, 0x2
+
+	thumb_func_start Ripsaw_HandleSensor
+Ripsaw_HandleSensor:
 	push {lr}
 	movs r1, #0x8e
 	lsls r1, r1, #1
@@ -2263,8 +2284,8 @@ _08071178:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807117C
-sub_0807117C:
+	thumb_func_start Ripsaw_Find
+Ripsaw_Find:
 	push {lr}
 	ldr r0, _0807118C @ =gActorList
 	ldr r1, [r0]
@@ -2275,8 +2296,8 @@ sub_0807117C:
 _0807118C:
 	.word gActorList
 
-	thumb_func_start sub_08071190
-sub_08071190:
+	thumb_func_start Ripsaw_Resume
+Ripsaw_Resume:
 	push {lr}
 	ldr r0, _080711B0 @ =gActorList
 	ldr r1, [r0]
@@ -2296,12 +2317,12 @@ _080711AA:
 _080711B0:
 	.word gActorList
 _080711B4:
-	.word 0x080712D1
+	.word Ripsaw_StateStopped+1
 _080711B8:
-	.word sub_08071280+1
+	.word Ripsaw_StateWaitResume+1
 
-	thumb_func_start sub_080711BC
-sub_080711BC:
+	thumb_func_start Ripsaw_Stop
+Ripsaw_Stop:
 	push {lr}
 	ldr r0, _080711D0 @ =gActorList
 	ldr r1, [r0]
@@ -2314,11 +2335,26 @@ sub_080711BC:
 _080711D0:
 	.word gActorList
 _080711D4:
-	.word 0x080712D1
-	.incbin "baserom_eu.gba", 0x711D8, 0x1C
+	.word Ripsaw_StateStopped+1
 
-	thumb_func_start sub_080711F4
-sub_080711F4:
+	thumb_func_start Ripsaw_Halt
+Ripsaw_Halt:
+	push {lr}
+	ldr r0, _080711EC @ =gActorList
+	ldr r1, [r0]
+	movs r0, #0xc1
+	bl FindActorByClass
+	ldr r1, _080711F0 @ =0x080712D5
+	str r1, [r0, #0x5c]
+	pop {r0}
+	bx r0
+_080711EC:
+	.word gActorList
+_080711F0:
+	.word Ripsaw_StateHalted+1
+
+	thumb_func_start Ripsaw_SpawnChips
+Ripsaw_SpawnChips:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -2362,8 +2398,8 @@ _08071238:
 _08071244:
 	.word 0x03000320
 
-	thumb_func_start sub_08071248
-sub_08071248:
+	thumb_func_start Ripsaw_StateStartDelay
+Ripsaw_StateStartDelay:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -2388,7 +2424,7 @@ _08071262:
 	str r0, [r2, #0x5c]
 	b _0807127C
 _08071274:
-	.word 0x080712D9
+	.word Ripsaw_StateRise+1
 _08071278:
 	subs r0, #1
 	str r0, [r1]
@@ -2396,8 +2432,8 @@ _0807127C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08071280
-sub_08071280:
+	thumb_func_start Ripsaw_StateWaitResume
+Ripsaw_StateWaitResume:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -2434,14 +2470,36 @@ _0807129A:
 _080712C0:
 	.word gPlayerData
 _080712C4:
-	.word 0x080712D9
+	.word Ripsaw_StateRise+1
 _080712C8:
 	subs r0, #1
 	str r0, [r1]
 _080712CC:
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x712D0, 0x1C
+
+	thumb_func_start Ripsaw_StateStopped
+Ripsaw_StateStopped:
+	bx lr
+	.incbin "baserom_eu.gba", 0x712D2, 0x2
+
+	thumb_func_start Ripsaw_StateHalted
+Ripsaw_StateHalted:
+	bx lr
+	.incbin "baserom_eu.gba", 0x712D6, 0x2
+
+	thumb_func_start Ripsaw_StateRise
+Ripsaw_StateRise:
+	movs r1, #0x98
+	lsls r1, r1, #1
+	adds r2, r0, r1
+	ldr r1, [r2]
+	subs r1, #0xb0
+	str r1, [r2]
+	ldr r1, [r0, #4]
+	subs r1, #0xb0
+	str r1, [r0, #4]
+	bx lr
 
 	thumb_func_start RocketRushRocket_Init
 RocketRushRocket_Init:
@@ -5119,8 +5177,8 @@ _0807271C:
 _08072720:
 	.word sub_08071704+1
 
-	thumb_func_start sub_08072724
-sub_08072724:
+	thumb_func_start RocketBoostBarrel_Init
+RocketBoostBarrel_Init:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -5178,16 +5236,21 @@ _08072794:
 _08072798:
 	.word 0x0000FFF2
 
-	thumb_func_start sub_0807279C
-sub_0807279C:
+	thumb_func_start RocketBoostBarrel_Update
+RocketBoostBarrel_Update:
 	push {lr}
-	bl sub_080727AC
+	bl RocketBoostBarrel_CheckTouched
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x727A6, 0x6
+	.incbin "baserom_eu.gba", 0x727A6, 0x2
 
-	thumb_func_start sub_080727AC
-sub_080727AC:
+	thumb_func_start RocketBoostBarrel_Destroy
+RocketBoostBarrel_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x727AA, 0x2
+
+	thumb_func_start RocketBoostBarrel_CheckTouched
+RocketBoostBarrel_CheckTouched:
 	push {lr}
 	adds r3, r0, #0
 	adds r1, r3, #0
@@ -5272,8 +5335,8 @@ _0807283C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x72842, 0x2
 
-	thumb_func_start sub_08072844
-sub_08072844:
+	thumb_func_start NpcCranky215_Init
+NpcCranky215_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -5309,18 +5372,23 @@ sub_08072844:
 _08072888:
 	.word 0x0000FFD8
 _0807288C:
-	.word sub_080728A0+1
+	.word NpcCranky215_StateIdle+1
 
-	thumb_func_start sub_08072890
-sub_08072890:
+	thumb_func_start NpcCranky215_Update
+NpcCranky215_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x7289A, 0x6
+	.incbin "baserom_eu.gba", 0x7289A, 0x2
 
-	thumb_func_start sub_080728A0
-sub_080728A0:
+	thumb_func_start NpcCranky215_Destroy
+NpcCranky215_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7289E, 0x2
+
+	thumb_func_start NpcCranky215_StateIdle
+NpcCranky215_StateIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -5350,7 +5418,7 @@ _080728B6:
 _080728D4:
 	.word 0x0870C2A0
 _080728D8:
-	.word sub_08072904+1
+	.word NpcCranky215_StateMoveX+1
 _080728DC:
 	movs r0, #0x40
 	ands r0, r1
@@ -5359,7 +5427,7 @@ _080728DC:
 	ldr r0, _080728E8 @ =0x080729A9
 	b _080728F6
 _080728E8:
-	.word sub_080729A8+1
+	.word NpcCranky215_StateMoveUp+1
 _080728EC:
 	movs r0, #0x80
 	ands r0, r1
@@ -5374,10 +5442,10 @@ _080728F8:
 	bx r0
 	.incbin "baserom_eu.gba", 0x728FE, 0x2
 _08072900:
-	.word sub_08072A54+1
+	.word NpcCranky215_StateMoveDown+1
 
-	thumb_func_start sub_08072904
-sub_08072904:
+	thumb_func_start NpcCranky215_StateMoveX
+NpcCranky215_StateMoveX:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -5456,10 +5524,10 @@ _0807299E:
 	pop {r0}
 	bx r0
 _080729A4:
-	.word sub_080728A0+1
+	.word NpcCranky215_StateIdle+1
 
-	thumb_func_start sub_080729A8
-sub_080729A8:
+	thumb_func_start NpcCranky215_StateMoveUp
+NpcCranky215_StateMoveUp:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -5544,10 +5612,10 @@ _08072A48:
 	bx r0
 	.incbin "baserom_eu.gba", 0x72A4E, 0x2
 _08072A50:
-	.word sub_080728A0+1
+	.word NpcCranky215_StateIdle+1
 
-	thumb_func_start sub_08072A54
-sub_08072A54:
+	thumb_func_start NpcCranky215_StateMoveDown
+NpcCranky215_StateMoveDown:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -5630,10 +5698,10 @@ _08072AF0:
 	bx r0
 	.incbin "baserom_eu.gba", 0x72AF6, 0x2
 _08072AF8:
-	.word sub_080728A0+1
+	.word NpcCranky215_StateIdle+1
 
-	thumb_func_start sub_08072AFC
-sub_08072AFC:
+	thumb_func_start NpcCranky215_StatePlayAnim
+NpcCranky215_StatePlayAnim:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -5665,10 +5733,10 @@ _08072B2C:
 _08072B34:
 	.word 0x0870CC24
 _08072B38:
-	.word sub_08072B3C+1
+	.word NpcCranky215_StateHoldPose+1
 
-	thumb_func_start sub_08072B3C
-sub_08072B3C:
+	thumb_func_start NpcCranky215_StateHoldPose
+NpcCranky215_StateHoldPose:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -5690,8 +5758,8 @@ _08072B52:
 _08072B60:
 	.word 0x0870CC34
 
-	thumb_func_start sub_08072B64
-sub_08072B64:
+	thumb_func_start NpcCranky215_Find
+NpcCranky215_Find:
 	push {lr}
 	ldr r0, _08072B74 @ =gActorList
 	ldr r1, [r0]
@@ -5702,8 +5770,8 @@ sub_08072B64:
 _08072B74:
 	.word gActorList
 
-	thumb_func_start sub_08072B78
-sub_08072B78:
+	thumb_func_start NpcCranky215_SetKeys
+NpcCranky215_SetKeys:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -5711,7 +5779,7 @@ sub_08072B78:
 	lsrs r4, r4, #0x10
 	lsls r5, r5, #0x10
 	lsrs r5, r5, #0x10
-	bl sub_08072B64
+	bl NpcCranky215_Find
 	adds r1, r0, #0
 	adds r1, #0x68
 	strh r4, [r1]
@@ -5722,20 +5790,20 @@ sub_08072B78:
 	bx r0
 	.incbin "baserom_eu.gba", 0x72B9A, 0x2
 
-	thumb_func_start sub_08072B9C
-sub_08072B9C:
+	thumb_func_start NpcCranky215_StartAnim
+NpcCranky215_StartAnim:
 	push {lr}
-	bl sub_08072B64
+	bl NpcCranky215_Find
 	ldr r1, _08072BAC @ =0x08072AFD
 	str r1, [r0, #0x5c]
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x72BAA, 0x2
 _08072BAC:
-	.word sub_08072AFC+1
+	.word NpcCranky215_StatePlayAnim+1
 
-	thumb_func_start sub_08072BB0
-sub_08072BB0:
+	thumb_func_start BarrelShield_InitCommon
+BarrelShield_InitCommon:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x14]
@@ -5793,23 +5861,23 @@ _08072BC8:
 	pop {r0}
 	bx r0
 _08072C28:
-	.word sub_08072CB4+1
+	.word BarrelShield_StateMove+1
 
-	thumb_func_start sub_08072C2C
-sub_08072C2C:
+	thumb_func_start BarrelShield109_Init
+BarrelShield109_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa8
 	bl Motion_Reset
 	adds r0, r4, #0
-	bl sub_08072BB0
+	bl BarrelShield_InitCommon
 	pop {r4}
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x72C42, 0x2
 
-	thumb_func_start sub_08072C44
-sub_08072C44:
+	thumb_func_start BarrelShield110_Init
+BarrelShield110_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r4, #0
@@ -5822,25 +5890,25 @@ sub_08072C44:
 	movs r1, #0x30
 	bl Motion_SetPatrolAccel
 	adds r0, r4, #0
-	bl sub_08072BB0
+	bl BarrelShield_InitCommon
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x72C6A, 0x2
 
-	thumb_func_start sub_08072C6C
-sub_08072C6C:
+	thumb_func_start BarrelShield_Update
+BarrelShield_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08072C90
+	bl BarrelShield_BlockHits
 	adds r0, r4, #0
 	bl Actor_CommitState
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08072C80
-sub_08072C80:
+	thumb_func_start BarrelShield_Destroy
+BarrelShield_Destroy:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x1c
@@ -5849,8 +5917,8 @@ sub_08072C80:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08072C90
-sub_08072C90:
+	thumb_func_start BarrelShield_BlockHits
+BarrelShield_BlockHits:
 	push {lr}
 	adds r0, #0xa4
 	ldr r1, [r0]
@@ -5873,8 +5941,8 @@ _08072CB0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08072CB4
-sub_08072CB4:
+	thumb_func_start BarrelShield_StateMove
+BarrelShield_StateMove:
 	push {lr}
 	adds r1, r0, #4
 	adds r2, r0, #0
@@ -5883,8 +5951,8 @@ sub_08072CB4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08072CC4
-sub_08072CC4:
+	thumb_func_start Skidda_HandleMessage
+Skidda_HandleMessage:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x94
@@ -5939,10 +6007,10 @@ _08072D58:
 	pop {r0}
 	bx r0
 _08072D64:
-	.word sub_08073008+1
+	.word Skidda_StateDefeated+1
 
-	thumb_func_start sub_08072D68
-sub_08072D68:
+	thumb_func_start Skidda_InitCommon
+Skidda_InitCommon:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x14]
@@ -6022,10 +6090,10 @@ _08072E08:
 _08072E0C:
 	.word gTerrain
 _08072E10:
-	.word sub_08072E88+1
+	.word Skidda_StateWalk+1
 
-	thumb_func_start sub_08072E14
-sub_08072E14:
+	thumb_func_start Skidda85_Init
+Skidda85_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r4, #0
@@ -6038,7 +6106,7 @@ sub_08072E14:
 	movs r1, #4
 	bl Motion_SetPatrolAccel
 	adds r0, r4, #0
-	bl sub_08072D68
+	bl Skidda_InitCommon
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -6058,17 +6126,17 @@ Skidda_Init:
 	movs r1, #4
 	bl Motion_SetPatrolAccel
 	adds r0, r4, #0
-	bl sub_08072D68
+	bl Skidda_InitCommon
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x72E62, 0x2
 
-	thumb_func_start sub_08072E64
-sub_08072E64:
+	thumb_func_start Skidda_Update
+Skidda_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08072CC4
+	bl Skidda_HandleMessage
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r0, r4, #0
@@ -6079,10 +6147,14 @@ sub_08072E64:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x72E84, 0x4
 
-	thumb_func_start sub_08072E88
-sub_08072E88:
+	thumb_func_start Skidda_Destroy
+Skidda_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x72E86, 0x2
+
+	thumb_func_start Skidda_StateWalk
+Skidda_StateWalk:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -6185,10 +6257,10 @@ _08072F44:
 _08072F50:
 	.word 0x0870CC50
 _08072F54:
-	.word sub_08072F58+1
+	.word Skidda_StateSkidTurn+1
 
-	thumb_func_start sub_08072F58
-sub_08072F58:
+	thumb_func_start Skidda_StateSkidTurn
+Skidda_StateSkidTurn:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x10]
@@ -6273,10 +6345,10 @@ _08072FD4:
 _08073000:
 	.word 0x0870CC40
 _08073004:
-	.word sub_08072E88+1
+	.word Skidda_StateWalk+1
 
-	thumb_func_start sub_08073008
-sub_08073008:
+	thumb_func_start Skidda_StateDefeated
+Skidda_StateDefeated:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x10]
@@ -7058,16 +7130,16 @@ _08073660:
 _08073668:
 	.word 0x0000011B
 _0807366C:
-	.word sub_08073710+1
+	.word SneekWheel_StateRunning+1
 _08073670:
-	.word sub_08073784+1
+	.word SneekWheel_StateStopped+1
 
 	thumb_func_start SneekWheel_Update
 SneekWheel_Update:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl sub_080736B0
+	bl SneekWheel_HandleMessage
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r4, #0xb0
@@ -7094,8 +7166,8 @@ SneekWheel_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080736B0
-sub_080736B0:
+	thumb_func_start SneekWheel_HandleMessage
+SneekWheel_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x94
@@ -7141,10 +7213,10 @@ _080736FC:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7370A, 0x2
 _0807370C:
-	.word sub_08073784+1
+	.word SneekWheel_StateStopped+1
 
-	thumb_func_start sub_08073710
-sub_08073710:
+	thumb_func_start SneekWheel_StateRunning
+SneekWheel_StateRunning:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r5, #0
@@ -7201,8 +7273,8 @@ _0807377E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08073784
-sub_08073784:
+	thumb_func_start SneekWheel_StateStopped
+SneekWheel_StateStopped:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -7249,8 +7321,8 @@ _080737D4:
 	bx r0
 	.incbin "baserom_eu.gba", 0x737DA, 0x2
 
-	thumb_func_start sub_080737DC
-sub_080737DC:
+	thumb_func_start SneekWheelGate_Init
+SneekWheelGate_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x14]
@@ -7300,14 +7372,14 @@ _08073806:
 	movs r0, #0
 	str r0, [r1]
 	ldr r0, [r7]
-	bl sub_08073898
+	bl SneekWheel_AllStoppedInGroup
 	cmp r0, #0
 	beq _08073858
 	ldr r0, _08073854 @ =0x080738DD
 	b _0807385A
 	.incbin "baserom_eu.gba", 0x73852, 0x2
 _08073854:
-	.word sub_080738DC+1
+	.word SneekWheelGate_StateOpen+1
 _08073858:
 	ldr r0, _08073864 @ =0x080739C1
 _0807385A:
@@ -7317,10 +7389,10 @@ _0807385A:
 	bx r0
 	.incbin "baserom_eu.gba", 0x73862, 0x2
 _08073864:
-	.word sub_080739C0+1
+	.word SneekWheelGate_StateClosed+1
 
-	thumb_func_start sub_08073868
-sub_08073868:
+	thumb_func_start SneekWheelGate_Update
+SneekWheelGate_Update:
 	push {lr}
 	adds r2, r0, #0
 	adds r2, #0x94
@@ -7331,8 +7403,8 @@ sub_08073868:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7387A, 0x2
 
-	thumb_func_start sub_0807387C
-sub_0807387C:
+	thumb_func_start SneekWheelGate_Destroy
+SneekWheelGate_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0xc4
@@ -7348,8 +7420,8 @@ _08073892:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08073898
-sub_08073898:
+	thumb_func_start SneekWheel_AllStoppedInGroup
+SneekWheel_AllStoppedInGroup:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x75
@@ -7381,16 +7453,16 @@ _080738CA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080738D0
-sub_080738D0:
+	thumb_func_start SneekWheel_AllStoppedInGroup3
+SneekWheel_AllStoppedInGroup3:
 	push {lr}
 	movs r0, #3
-	bl sub_08073898
+	bl SneekWheel_AllStoppedInGroup
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080738DC
-sub_080738DC:
+	thumb_func_start SneekWheelGate_StateOpen
+SneekWheelGate_StateOpen:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -7411,7 +7483,7 @@ sub_080738DC:
 	adds r0, r4, #0
 	adds r0, #0x98
 	bl Solid_Unregister
-	bl sub_080738D0
+	bl SneekWheel_AllStoppedInGroup3
 	cmp r0, #0
 	beq _08073914
 	bl sub_08087694
@@ -7419,7 +7491,7 @@ _08073914:
 	adds r0, r4, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
-	bl sub_08073898
+	bl SneekWheel_AllStoppedInGroup
 	cmp r0, #0
 	bne _08073926
 	ldr r0, _0807392C @ =0x080739E1
@@ -7429,10 +7501,10 @@ _08073926:
 	pop {r0}
 	bx r0
 _0807392C:
-	.word sub_080739E0+1
+	.word SneekWheelGate_StateClosing+1
 
-	thumb_func_start sub_08073930
-sub_08073930:
+	thumb_func_start SneekWheelGate_StateOpening
+SneekWheelGate_StateOpening:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r6, [r4, #0x14]
@@ -7455,7 +7527,7 @@ sub_08073930:
 	movs r0, #1
 	str r0, [r5]
 _0807395C:
-	bl sub_080738D0
+	bl SneekWheel_AllStoppedInGroup3
 	cmp r0, #0
 	beq _08073968
 	bl sub_08087694
@@ -7503,15 +7575,15 @@ _080739B6:
 	pop {r0}
 	bx r0
 _080739BC:
-	.word sub_080738DC+1
+	.word SneekWheelGate_StateOpen+1
 
-	thumb_func_start sub_080739C0
-sub_080739C0:
+	thumb_func_start SneekWheelGate_StateClosed
+SneekWheelGate_StateClosed:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
-	bl sub_08073898
+	bl SneekWheel_AllStoppedInGroup
 	cmp r0, #0
 	beq _080739D4
 	ldr r0, _080739DC @ =0x08073931
@@ -7522,10 +7594,10 @@ _080739D4:
 	bx r0
 	.incbin "baserom_eu.gba", 0x739DA, 0x2
 _080739DC:
-	.word sub_08073930+1
+	.word SneekWheelGate_StateOpening+1
 
-	thumb_func_start sub_080739E0
-sub_080739E0:
+	thumb_func_start SneekWheelGate_StateClosing
+SneekWheelGate_StateClosing:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -7592,10 +7664,10 @@ _08073A5A:
 	pop {r0}
 	bx r0
 _08073A60:
-	.word sub_080739C0+1
+	.word SneekWheelGate_StateClosed+1
 
-	thumb_func_start sub_08073A64
-sub_08073A64:
+	thumb_func_start SneekWheelMeter_Init
+SneekWheelMeter_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x14]
@@ -7606,7 +7678,7 @@ sub_08073A64:
 	movs r0, #0xfc
 	strb r0, [r1]
 	ldr r0, [r4, #0x6c]
-	bl sub_08073A9C
+	bl SneekWheel_CountInGroup
 	str r0, [r4, #0x68]
 	ldr r0, _08073A88 @ =0x08073B01
 	str r0, [r4, #0x5c]
@@ -7614,18 +7686,23 @@ sub_08073A64:
 	pop {r0}
 	bx r0
 _08073A88:
-	.word sub_08073B00+1
+	.word SneekWheelMeter_StateShow+1
 
-	thumb_func_start sub_08073A8C
-sub_08073A8C:
+	thumb_func_start SneekWheelMeter_Update
+SneekWheelMeter_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x73A96, 0x6
+	.incbin "baserom_eu.gba", 0x73A96, 0x2
 
-	thumb_func_start sub_08073A9C
-sub_08073A9C:
+	thumb_func_start SneekWheelMeter_Destroy
+SneekWheelMeter_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x73A9A, 0x2
+
+	thumb_func_start SneekWheel_CountInGroup
+SneekWheel_CountInGroup:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -7650,8 +7727,8 @@ _08073ABA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08073AC8
-sub_08073AC8:
+	thumb_func_start SneekWheel_CountStoppedInGroup
+SneekWheel_CountStoppedInGroup:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -7682,8 +7759,8 @@ _08073AF2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08073B00
-sub_08073B00:
+	thumb_func_start SneekWheelMeter_StateShow
+SneekWheelMeter_StateShow:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -7693,7 +7770,7 @@ sub_08073B00:
 	cmp r0, #0
 	beq _08073B24
 	ldr r0, [r4, #0x6c]
-	bl sub_08073AC8
+	bl SneekWheel_CountStoppedInGroup
 	ldr r2, [r4, #0x1c]
 	ldr r1, [r4, #0x68]
 	subs r1, r1, r0
@@ -7703,7 +7780,7 @@ sub_08073B00:
 	strh r0, [r2, #6]
 _08073B24:
 	ldr r0, [r4, #0x6c]
-	bl sub_08073AC8
+	bl SneekWheel_CountStoppedInGroup
 	ldr r1, [r4, #0x68]
 	subs r1, r1, r0
 	movs r2, #0xa
@@ -7721,10 +7798,10 @@ _08073B42:
 	pop {r0}
 	bx r0
 _08073B48:
-	.word sub_08073B4C+1
+	.word SneekWheelMeter_StateBlink+1
 
-	thumb_func_start sub_08073B4C
-sub_08073B4C:
+	thumb_func_start SneekWheelMeter_StateBlink
+SneekWheelMeter_StateBlink:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -7751,7 +7828,7 @@ _08073B72:
 	cmp r1, #0
 	bne _08073B8E
 	ldr r0, [r4, #0x6c]
-	bl sub_08073AC8
+	bl SneekWheel_CountStoppedInGroup
 	ldr r2, [r4, #0x1c]
 	ldr r1, [r4, #0x68]
 	subs r1, r1, r0
@@ -7773,7 +7850,7 @@ _08073B9C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x73BA2, 0x2
 _08073BA4:
-	.word sub_08073B00+1
+	.word SneekWheelMeter_StateShow+1
 
 	thumb_func_start KillerBees_Init
 KillerBees_Init:
@@ -8407,8 +8484,8 @@ _0807404A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08074050
-sub_08074050:
+	thumb_func_start Swoopy158_Init
+Swoopy158_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x14]
@@ -8459,10 +8536,10 @@ _08074068:
 _080740B4:
 	.word 0x0000FFF0
 _080740B8:
-	.word sub_080743B0+1
+	.word Swoopy158_StateWait+1
 
-	thumb_func_start sub_080740BC
-sub_080740BC:
+	thumb_func_start Swoopy158_Update
+Swoopy158_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Actor_CommitState
@@ -8474,10 +8551,15 @@ sub_080740BC:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x740D6, 0x6
+	.incbin "baserom_eu.gba", 0x740D6, 0x2
 
-	thumb_func_start sub_080740DC
-sub_080740DC:
+	thumb_func_start Swoopy158_Destroy
+Swoopy158_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x740DA, 0x2
+
+	thumb_func_start Swoopy_SpawnOnPath
+Swoopy_SpawnOnPath:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -8499,8 +8581,8 @@ sub_080740DC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08074108
-sub_08074108:
+	thumb_func_start Swoopy160_Init
+Swoopy160_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r0, #0x98
@@ -8539,22 +8621,35 @@ sub_08074108:
 _08074158:
 	.word 0x0000FFF0
 _0807415C:
-	.word sub_080742D4+1
+	.word Swoopy160_StateFly+1
 
-	thumb_func_start sub_08074160
-sub_08074160:
+	thumb_func_start Swoopy160_Update
+Swoopy160_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080741C0
+	bl Swoopy160_HandleMessage
 	adds r0, r4, #0
 	bl Actor_CommitState
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x74174, 0x10
 
-	thumb_func_start sub_08074184
-sub_08074184:
+	thumb_func_start Swoopy160_Destroy
+Swoopy160_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x74176, 0x2
+
+	thumb_func_start SwoopySpawner_Init
+SwoopySpawner_Init:
+	ldr r1, [r0, #0x10]
+	movs r2, #0x40
+	orrs r1, r2
+	str r1, [r0, #0x10]
+	bx lr
+	.incbin "baserom_eu.gba", 0x74182, 0x2
+
+	thumb_func_start SwoopySpawner_Update
+SwoopySpawner_Update:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x68]
@@ -8573,7 +8668,7 @@ sub_08074184:
 	bl MapData_FindById
 	movs r2, #0xc
 	ldrsh r1, [r4, r2]
-	bl sub_080740DC
+	bl Swoopy_SpawnOnPath
 	b _080741B4
 _080741B0:
 	subs r0, #1
@@ -8582,10 +8677,15 @@ _080741B4:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x741BA, 0x6
+	.incbin "baserom_eu.gba", 0x741BA, 0x2
 
-	thumb_func_start sub_080741C0
-sub_080741C0:
+	thumb_func_start SwoopySpawner_Destroy
+SwoopySpawner_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x741BE, 0x2
+
+	thumb_func_start Swoopy160_HandleMessage
+Swoopy160_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x94
@@ -8652,10 +8752,10 @@ _0807426C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7427A, 0x2
 _0807427C:
-	.word sub_08074328+1
+	.word Swoopy160_StateDefeated+1
 
-	thumb_func_start sub_08074280
-sub_08074280:
+	thumb_func_start Swoopy_IsPlayerInRange
+Swoopy_IsPlayerInRange:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r2, [r4, #0x14]
@@ -8701,8 +8801,8 @@ _080742CE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080742D4
-sub_080742D4:
+	thumb_func_start Swoopy160_StateFly
+Swoopy160_StateFly:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x10]
@@ -8745,8 +8845,8 @@ _0807431C:
 _08074324:
 	.word 0x0870CCC8
 
-	thumb_func_start sub_08074328
-sub_08074328:
+	thumb_func_start Swoopy160_StateDefeated
+Swoopy160_StateDefeated:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -8810,8 +8910,8 @@ _080743A8:
 _080743AC:
 	.word 0x0870CCD4
 
-	thumb_func_start sub_080743B0
-sub_080743B0:
+	thumb_func_start Swoopy158_StateWait
+Swoopy158_StateWait:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -8819,7 +8919,7 @@ sub_080743B0:
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r4, #0
-	bl sub_08074280
+	bl Swoopy_IsPlayerInRange
 	cmp r0, #0
 	beq _080743CC
 	ldr r0, _080743D8 @ =0x080743DD
@@ -8832,10 +8932,10 @@ _080743CC:
 _080743D4:
 	.word 0x0870CCC8
 _080743D8:
-	.word sub_080743DC+1
+	.word Swoopy158_StateWindUp+1
 
-	thumb_func_start sub_080743DC
-sub_080743DC:
+	thumb_func_start Swoopy158_StateWindUp
+Swoopy158_StateWindUp:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -8864,10 +8964,10 @@ _08074404:
 _0807440C:
 	.word 0x0870CCE0
 _08074410:
-	.word sub_08074414+1
+	.word Swoopy158_StateDive+1
 
-	thumb_func_start sub_08074414
-sub_08074414:
+	thumb_func_start Swoopy158_StateDive
+Swoopy158_StateDive:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -8959,10 +9059,10 @@ _080744CA:
 _080744D0:
 	.word 0x0870CCEC
 _080744D4:
-	.word sub_080744D8+1
+	.word Swoopy158_StateStuck+1
 
-	thumb_func_start sub_080744D8
-sub_080744D8:
+	thumb_func_start Swoopy158_StateStuck
+Swoopy158_StateStuck:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -9057,8 +9157,8 @@ _08074584:
 _08074594:
 	.word 0x0870CD2C
 
-	thumb_func_start sub_08074598
-sub_08074598:
+	thumb_func_start TradeItem_Spawn
+TradeItem_Spawn:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r3, #0
@@ -9073,7 +9173,7 @@ sub_08074598:
 	adds r0, r6, r1
 	str r4, [r0]
 	adds r0, r4, #0
-	bl sub_08074708
+	bl TradeItem_GetAnimBank
 	ldr r1, [r6, #0x1c]
 	strh r0, [r1, #0x1a]
 	adds r4, r6, #0
@@ -9112,10 +9212,10 @@ _080745F8:
 	pop {r1}
 	bx r1
 _08074608:
-	.word sub_08074A30+1
+	.word TradeItem_StateBounce+1
 
-	thumb_func_start sub_0807460C
-sub_0807460C:
+	thumb_func_start TradeItem_Init
+TradeItem_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xe0
@@ -9158,7 +9258,7 @@ sub_0807460C:
 	str r0, [r2]
 	movs r2, #8
 	ldrsh r0, [r1, r2]
-	bl sub_08074708
+	bl TradeItem_GetAnimBank
 	ldr r1, [r5, #0x1c]
 	strh r0, [r1, #0x1a]
 _08074670:
@@ -9167,13 +9267,13 @@ _08074670:
 	bx r0
 	.incbin "baserom_eu.gba", 0x74676, 0x2
 _08074678:
-	.word sub_08074AAC+1
+	.word TradeItem_StateIdle+1
 
-	thumb_func_start sub_0807467C
-sub_0807467C:
+	thumb_func_start TradeItem_Update
+TradeItem_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080746C8
+	bl TradeItem_HandleMessage
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r0, r4, #0
@@ -9204,11 +9304,15 @@ _080746B4:
 _080746BC:
 	.word gBackground
 _080746C0:
-	.word sub_08074AAC+1
-	.incbin "baserom_eu.gba", 0x746C4, 0x4
+	.word TradeItem_StateIdle+1
 
-	thumb_func_start sub_080746C8
-sub_080746C8:
+	thumb_func_start TradeItem_Destroy
+TradeItem_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x746C6, 0x2
+
+	thumb_func_start TradeItem_HandleMessage
+TradeItem_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x94
@@ -9225,7 +9329,7 @@ sub_080746C8:
 	asrs r1, r1, #8
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
-	bl sub_080AAF80
+	bl HudItems_Collect
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
@@ -9240,8 +9344,8 @@ _080746F8:
 	bx r0
 	.incbin "baserom_eu.gba", 0x74706, 0x2
 
-	thumb_func_start sub_08074708
-sub_08074708:
+	thumb_func_start TradeItem_GetAnimBank
+TradeItem_GetAnimBank:
 	push {lr}
 	cmp r0, #0xb
 	bhi _0807479A
@@ -9322,8 +9426,8 @@ _0807479E:
 	bx r1
 	.incbin "baserom_eu.gba", 0x747A2, 0x2
 
-	thumb_func_start sub_080747A4
-sub_080747A4:
+	thumb_func_start TradeItem_IsCollected
+TradeItem_IsCollected:
 	push {r4, lr}
 	cmp r0, #0xb
 	bhi _0807485C
@@ -9411,8 +9515,8 @@ _0807485E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08074864
-sub_08074864:
+	thumb_func_start TradeItem_SetCollected
+TradeItem_SetCollected:
 	push {lr}
 	cmp r0, #0xb
 	bhi _08074924
@@ -9498,11 +9602,11 @@ _08074924:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08074928
-sub_08074928:
+	thumb_func_start TradeItem_IsHeld
+TradeItem_IsHeld:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080747A4
+	bl TradeItem_IsCollected
 	cmp r0, #0
 	beq _08074A28
 	cmp r4, #0xb
@@ -9556,7 +9660,7 @@ _080749A2:
 	cmp r0, #0
 	bne _080749FE
 	movs r0, #2
-	bl sub_080747A4
+	bl TradeItem_IsCollected
 	cmp r0, #0
 	beq _080749FC
 	movs r0, #6
@@ -9571,7 +9675,7 @@ _080749C4:
 	cmp r0, #0
 	bne _080749FE
 	movs r0, #1
-	bl sub_080747A4
+	bl TradeItem_IsCollected
 	cmp r0, #0
 	beq _080749FC
 	movs r0, #5
@@ -9627,8 +9731,8 @@ _08074A2A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08074A30
-sub_08074A30:
+	thumb_func_start TradeItem_StateBounce
+TradeItem_StateBounce:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -9690,10 +9794,10 @@ _08074A8E:
 	bx r0
 	.incbin "baserom_eu.gba", 0x74AA6, 0x2
 _08074AA8:
-	.word sub_08074AAC+1
+	.word TradeItem_StateIdle+1
 
-	thumb_func_start sub_08074AAC
-sub_08074AAC:
+	thumb_func_start TradeItem_StateIdle
+TradeItem_StateIdle:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -9798,8 +9902,8 @@ _08074B58:
 	bx r0
 	.incbin "baserom_eu.gba", 0x74B5E, 0x2
 
-	thumb_func_start sub_08074B60
-sub_08074B60:
+	thumb_func_start BleakDkBarrel_Init
+BleakDkBarrel_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r0, #0x1c
@@ -9840,19 +9944,19 @@ sub_08074B60:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08074BB8
-sub_08074BB8:
+	thumb_func_start BleakDkBarrel_Update
+BleakDkBarrel_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08074BE0
+	bl BleakDkBarrel_CheckBroken
 	adds r0, r4, #0
-	bl sub_08074C10
+	bl BleakDkBarrel_Animate
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08074BCC
-sub_08074BCC:
+	thumb_func_start BleakDkBarrel_Destroy
+BleakDkBarrel_Destroy:
 	push {lr}
 	adds r2, r0, #0
 	adds r2, #0x1c
@@ -9863,8 +9967,8 @@ sub_08074BCC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08074BE0
-sub_08074BE0:
+	thumb_func_start BleakDkBarrel_CheckBroken
+BleakDkBarrel_CheckBroken:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -9878,7 +9982,7 @@ sub_08074BE0:
 	bne _08074C0A
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_0801C958
+	bl Barrel_SpawnBreakEffects
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
@@ -9888,8 +9992,8 @@ _08074C0A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08074C10
-sub_08074C10:
+	thumb_func_start BleakDkBarrel_Animate
+BleakDkBarrel_Animate:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -9904,11 +10008,11 @@ sub_08074C10:
 	bx r0
 	.incbin "baserom_eu.gba", 0x74C2A, 0x2
 
-	thumb_func_start sub_08074C2C
-sub_08074C2C:
+	thumb_func_start BleakKong_Init
+BleakKong_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	bl sub_080754D8
+	bl BleakKong_IsOnlyOne
 	cmp r0, #0
 	beq _08074C48
 	adds r0, r5, #0
@@ -10014,16 +10118,16 @@ _08074D0A:
 _08074D10:
 	.word sub_08074F98+1
 
-	thumb_func_start sub_08074D14
-sub_08074D14:
+	thumb_func_start BleakKong_Update
+BleakKong_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08074E4C
+	bl BleakKong_HandleContacts
 	bl sub_08029674
 	cmp r0, #0
 	beq _08074D32
 	adds r0, r4, #0
-	bl sub_08075510
+	bl BleakKong_IsPartner
 	cmp r0, #0
 	bne _08074D32
 	ldr r0, _08074D4C @ =0x080753C1
@@ -10032,19 +10136,23 @@ _08074D32:
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r0, r4, #0
-	bl sub_08074DC8
+	bl BleakKong_UpdateBlink
 	adds r0, r4, #0
-	bl sub_08074EEC
+	bl BleakKong_ClampX
 	pop {r4}
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x74D4A, 0x2
 _08074D4C:
-	.word sub_080753C0+1
-	.incbin "baserom_eu.gba", 0x74D50, 0x4
+	.word BleakKong_StateVictory+1
 
-	thumb_func_start sub_08074D54
-sub_08074D54:
+	thumb_func_start BleakKong_Destroy
+BleakKong_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x74D52, 0x2
+
+	thumb_func_start BleakKong_ApplyInput
+BleakKong_ApplyInput:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r2, r2, #0x10
@@ -10100,8 +10208,8 @@ _08074DB6:
 	bx r0
 	.incbin "baserom_eu.gba", 0x74DC6, 0x2
 
-	thumb_func_start sub_08074DC8
-sub_08074DC8:
+	thumb_func_start BleakKong_UpdateBlink
+BleakKong_UpdateBlink:
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r4, r3, #0
@@ -10146,8 +10254,8 @@ _08074E0C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x74E12, 0x2
 
-	thumb_func_start sub_08074E14
-sub_08074E14:
+	thumb_func_start BleakKong_SetRestartPoint
+BleakKong_SetRestartPoint:
 	push {r4, lr}
 	ldr r3, _08074E38 @ =gGameState
 	movs r2, #0x52
@@ -10179,8 +10287,8 @@ _08074E42:
 	bx r0
 	.incbin "baserom_eu.gba", 0x74E4A, 0x2
 
-	thumb_func_start sub_08074E4C
-sub_08074E4C:
+	thumb_func_start BleakKong_HandleContacts
+BleakKong_HandleContacts:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -10203,7 +10311,7 @@ _08074E6A:
 	str r0, [r1, #0x14]
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl sub_08074E14
+	bl BleakKong_SetRestartPoint
 	b _08074ED8
 _08074E7A:
 	adds r0, r5, #0
@@ -10227,7 +10335,7 @@ _08074E7A:
 	b _08074EB8
 	.incbin "baserom_eu.gba", 0x74EA2, 0x2
 _08074EA4:
-	.word sub_080753C0+1
+	.word BleakKong_StateVictory+1
 _08074EA8:
 	.word gGameState
 _08074EAC:
@@ -10262,10 +10370,10 @@ _08074EDE:
 	bx r0
 	.incbin "baserom_eu.gba", 0x74EE6, 0x2
 _08074EE8:
-	.word sub_08075340+1
+	.word BleakKong_StateHit+1
 
-	thumb_func_start sub_08074EEC
-sub_08074EEC:
+	thumb_func_start BleakKong_ClampX
+BleakKong_ClampX:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, [r2, #0x5c]
@@ -10313,8 +10421,8 @@ _08074F3C:
 _08074F40:
 	.word gBackground
 
-	thumb_func_start sub_08074F44
-sub_08074F44:
+	thumb_func_start BleakKong_SetWalkAnim
+BleakKong_SetWalkAnim:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0xe0
@@ -10379,7 +10487,7 @@ sub_08074F98:
 	bl Sensor_Unregister
 _08074FC0:
 	adds r0, r4, #0
-	bl sub_08075510
+	bl BleakKong_IsPartner
 	cmp r0, #0
 	bne _08074FE4
 	ldr r0, _08074FD8 @ =gGameState
@@ -10451,7 +10559,7 @@ _08075040:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0x10
-	bl sub_08074D54
+	bl BleakKong_ApplyInput
 	b _0807506A
 _0807504C:
 	.word gBackground
@@ -10468,10 +10576,10 @@ _08075060:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0x20
-	bl sub_08074D54
+	bl BleakKong_ApplyInput
 _0807506A:
 	adds r0, r4, #0
-	bl sub_08074F44
+	bl BleakKong_SetWalkAnim
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -10529,13 +10637,13 @@ _080750D6:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0x10
-	bl sub_08074D54
+	bl BleakKong_ApplyInput
 	b _0807510C
 	.incbin "baserom_eu.gba", 0x750E2, 0x2
 _080750E4:
 	.word gBackground
 _080750E8:
-	.word sub_080751B0+1
+	.word BleakKong_StateIdle+1
 _080750EC:
 	ldr r0, [r4]
 	asrs r0, r0, #8
@@ -10551,15 +10659,15 @@ _08075102:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0x20
-	bl sub_08074D54
+	bl BleakKong_ApplyInput
 _0807510C:
 	adds r0, r4, #0
-	bl sub_08074F44
+	bl BleakKong_SetWalkAnim
 	pop {r4}
 	pop {r0}
 	bx r0
 _08075118:
-	.word sub_080751B0+1
+	.word BleakKong_StateIdle+1
 
 	thumb_func_start sub_0807511C
 sub_0807511C:
@@ -10601,7 +10709,7 @@ _08075142:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0x20
-	bl sub_08074D54
+	bl BleakKong_ApplyInput
 	ldr r0, [r4]
 	asrs r0, r0, #8
 	movs r2, #4
@@ -10620,7 +10728,7 @@ _0807517C:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0x10
-	bl sub_08074D54
+	bl BleakKong_ApplyInput
 	ldr r0, [r4]
 	asrs r0, r0, #8
 	movs r2, #4
@@ -10632,15 +10740,15 @@ _0807519C:
 	str r0, [r4, #0x5c]
 _080751A0:
 	adds r0, r4, #0
-	bl sub_08074F44
+	bl BleakKong_SetWalkAnim
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _080751AC:
 	.word sub_08074F98+1
 
-	thumb_func_start sub_080751B0
-sub_080751B0:
+	thumb_func_start BleakKong_StateIdle
+BleakKong_StateIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -10680,7 +10788,7 @@ _080751F0:
 	ldr r0, _08075220 @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
-	bl sub_08074D54
+	bl BleakKong_ApplyInput
 	adds r0, r4, #0
 	adds r0, #0xe0
 	ldr r0, [r0]
@@ -10695,7 +10803,7 @@ _080751F0:
 _08075214:
 	.word gKeysNew
 _08075218:
-	.word sub_080752A4+1
+	.word BleakKong_StateThrow+1
 _0807521C:
 	.word sub_0807523C+1
 _08075220:
@@ -10755,23 +10863,23 @@ _0807527C:
 	ldr r0, _080752A0 @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
-	bl sub_08074D54
+	bl BleakKong_ApplyInput
 	adds r0, r4, #0
-	bl sub_08074F44
+	bl BleakKong_SetWalkAnim
 	pop {r4}
 	pop {r0}
 	bx r0
 _08075294:
 	.word gKeysNew
 _08075298:
-	.word sub_080752A4+1
+	.word BleakKong_StateThrow+1
 _0807529C:
-	.word sub_080751B0+1
+	.word BleakKong_StateIdle+1
 _080752A0:
 	.word gKeysHeld
 
-	thumb_func_start sub_080752A4
-sub_080752A4:
+	thumb_func_start BleakKong_StateThrow
+BleakKong_StateThrow:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -10813,14 +10921,14 @@ _080752D4:
 	movs r1, #0x7f
 	bl PlaySfx
 	adds r0, r4, #0
-	bl sub_08075664
+	bl BleakKong_ThrowSnowball
 _080752F8:
 	ldr r0, _08075314 @ =gKeysNew
 	ldrh r1, [r0]
 	ldr r0, _08075318 @ =gKeysHeld
 	ldrh r2, [r0]
 	adds r0, r4, #0
-	bl sub_08074D54
+	bl BleakKong_ApplyInput
 	ldr r0, [r5]
 	cmp r0, #1
 	bne _08075320
@@ -10851,10 +10959,10 @@ _08075332:
 _08075338:
 	.word 0x0870CD60
 _0807533C:
-	.word sub_080751B0+1
+	.word BleakKong_StateIdle+1
 
-	thumb_func_start sub_08075340
-sub_08075340:
+	thumb_func_start BleakKong_StateHit
+BleakKong_StateHit:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -10921,8 +11029,8 @@ _080753B8:
 	bx r0
 	.incbin "baserom_eu.gba", 0x753BE, 0x2
 
-	thumb_func_start sub_080753C0
-sub_080753C0:
+	thumb_func_start BleakKong_StateVictory
+BleakKong_StateVictory:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -11003,8 +11111,8 @@ _08075452:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08075458
-sub_08075458:
+	thumb_func_start BleakKong_SpawnPair
+BleakKong_SpawnPair:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r7, [sp, #0x18]
@@ -11055,7 +11163,7 @@ _080754B4:
 _080754B8:
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_08074E14
+	bl BleakKong_SetRestartPoint
 _080754C0:
 	movs r0, #1
 	bl Camera_SetStyle
@@ -11067,8 +11175,8 @@ _080754C0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080754D8
-sub_080754D8:
+	thumb_func_start BleakKong_IsOnlyOne
+BleakKong_IsOnlyOne:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xa0
@@ -11100,8 +11208,8 @@ _08075508:
 	bx r1
 	.incbin "baserom_eu.gba", 0x7550E, 0x2
 
-	thumb_func_start sub_08075510
-sub_08075510:
+	thumb_func_start BleakKong_IsPartner
+BleakKong_IsPartner:
 	adds r0, #0xe0
 	ldr r2, _08075524 @ =gGameState
 	ldr r1, [r0]
@@ -11115,8 +11223,8 @@ sub_08075510:
 _08075524:
 	.word gGameState
 
-	thumb_func_start sub_08075528
-sub_08075528:
+	thumb_func_start BleakKong_FindLead
+BleakKong_FindLead:
 	push {r4, lr}
 	movs r0, #0xa0
 	lsls r0, r0, #1
@@ -11128,7 +11236,7 @@ _08075538:
 	.word gActorList
 _0807553C:
 	adds r0, r4, #0
-	bl sub_08075510
+	bl BleakKong_IsPartner
 	cmp r0, #0
 	bne _0807554A
 	adds r0, r4, #0
@@ -11149,8 +11257,8 @@ _0807555C:
 	bx r1
 	.incbin "baserom_eu.gba", 0x75562, 0x2
 
-	thumb_func_start sub_08075564
-sub_08075564:
+	thumb_func_start KongSnowball_Init
+KongSnowball_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -11178,8 +11286,8 @@ sub_08075564:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080755A0
-sub_080755A0:
+	thumb_func_start KongSnowball_Update
+KongSnowball_Update:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	bl sub_0807576C
@@ -11281,10 +11389,14 @@ _0807565A:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x75660, 0x4
 
-	thumb_func_start sub_08075664
-sub_08075664:
+	thumb_func_start KongSnowball_Destroy
+KongSnowball_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x75662, 0x2
+
+	thumb_func_start BleakKong_ThrowSnowball
+BleakKong_ThrowSnowball:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _08075688 @ =0x0000013D
@@ -12920,8 +13032,8 @@ _080762A8:
 	bx r0
 	.incbin "baserom_eu.gba", 0x762AE, 0x2
 
-	thumb_func_start sub_080762B0
-sub_080762B0:
+	thumb_func_start TrackerBarrel_Init
+TrackerBarrel_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r1, [r6, #0x1c]
@@ -12971,22 +13083,26 @@ _0807630E:
 	pop {r0}
 	bx r0
 _08076318:
-	.word sub_08076360+1
+	.word TrackerBarrel_StateIdle+1
 
-	thumb_func_start sub_0807631C
-sub_0807631C:
+	thumb_func_start TrackerBarrel_Update
+TrackerBarrel_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08076334
+	bl TrackerBarrel_HandleMessage
 	adds r0, r4, #0
 	bl Actor_CommitState
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x76330, 0x4
 
-	thumb_func_start sub_08076334
-sub_08076334:
+	thumb_func_start TrackerBarrel_Destroy
+TrackerBarrel_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x76332, 0x2
+
+	thumb_func_start TrackerBarrel_HandleMessage
+TrackerBarrel_HandleMessage:
 	push {lr}
 	adds r1, r0, #0
 	adds r0, #0x94
@@ -13005,7 +13121,7 @@ _08076348:
 	bx r0
 	.incbin "baserom_eu.gba", 0x76352, 0x2
 _08076354:
-	.word sub_08076380+1
+	.word TrackerBarrel_StateLoaded+1
 
 	thumb_func_start sub_08076358
 sub_08076358:
@@ -13014,8 +13130,8 @@ sub_08076358:
 	ldrsh r0, [r0, r1]
 	bx lr
 
-	thumb_func_start sub_08076360
-sub_08076360:
+	thumb_func_start TrackerBarrel_StateIdle
+TrackerBarrel_StateIdle:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -13033,8 +13149,8 @@ _0807637A:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7637E, 0x2
 
-	thumb_func_start sub_08076380
-sub_08076380:
+	thumb_func_start TrackerBarrel_StateLoaded
+TrackerBarrel_StateLoaded:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -13072,7 +13188,7 @@ _080763A4:
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
 	movs r2, #0
-	bl sub_0801CED4
+	bl Barrel_SpawnBlastSmoke
 	ldr r0, _080763E8 @ =0x08076435
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
@@ -13084,7 +13200,7 @@ _080763A4:
 	strb r0, [r1]
 	b _080763F8
 _080763E8:
-	.word sub_08076434+1
+	.word TrackerBarrel_StateTrack+1
 _080763EC:
 	.word gPlayerData
 _080763F0:
@@ -13124,8 +13240,8 @@ _0807642C:
 _08076430:
 	.word gPartnerActor
 
-	thumb_func_start sub_08076434
-sub_08076434:
+	thumb_func_start TrackerBarrel_StateTrack
+TrackerBarrel_StateTrack:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x14]
@@ -13198,10 +13314,10 @@ _080764B0:
 _080764B8:
 	.word gPlayerActor
 _080764BC:
-	.word sub_08076360+1
+	.word TrackerBarrel_StateIdle+1
 
-	thumb_func_start sub_080764C0
-sub_080764C0:
+	thumb_func_start Trapdoor_Init
+Trapdoor_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r2, [r6, #0x14]
@@ -13302,12 +13418,12 @@ _08076588:
 _0807658C:
 	.word 0xFFFFFE00
 _08076590:
-	.word sub_080765E8+1
+	.word Trapdoor_StateClosed+1
 _08076594:
 	.word gBackground
 
-	thumb_func_start sub_08076598
-sub_08076598:
+	thumb_func_start Trapdoor_Update
+Trapdoor_Update:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -13326,10 +13442,14 @@ sub_08076598:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x765C0, 0x4
 
-	thumb_func_start sub_080765C4
-sub_080765C4:
+	thumb_func_start Trapdoor_Destroy
+Trapdoor_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x765C2, 0x2
+
+	thumb_func_start Trapdoor_UnlockAll
+Trapdoor_UnlockAll:
 	push {r4, lr}
 	movs r0, #0xbe
 	bl Placement_FindFirst
@@ -13349,8 +13469,8 @@ _080765E2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080765E8
-sub_080765E8:
+	thumb_func_start Trapdoor_StateClosed
+Trapdoor_StateClosed:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x14]
@@ -13383,7 +13503,7 @@ _0807660E:
 	b _08076650
 	.incbin "baserom_eu.gba", 0x76626, 0x2
 _08076628:
-	.word sub_08076658+1
+	.word Trapdoor_StateOpening+1
 _0807662C:
 	adds r0, r4, #0
 	adds r0, #0x88
@@ -13410,8 +13530,8 @@ _08076650:
 	bx r0
 	.incbin "baserom_eu.gba", 0x76656, 0x2
 
-	thumb_func_start sub_08076658
-sub_08076658:
+	thumb_func_start Trapdoor_StateOpening
+Trapdoor_StateOpening:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -13461,10 +13581,10 @@ _080766B6:
 	pop {r0}
 	bx r0
 _080766BC:
-	.word sub_080766C0+1
+	.word Trapdoor_StateClosing+1
 
-	thumb_func_start sub_080766C0
-sub_080766C0:
+	thumb_func_start Trapdoor_StateClosing
+Trapdoor_StateClosing:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -13480,10 +13600,10 @@ _080766D6:
 	pop {r0}
 	bx r0
 _080766DC:
-	.word sub_080765E8+1
+	.word Trapdoor_StateClosed+1
 
-	thumb_func_start sub_080766E0
-sub_080766E0:
+	thumb_func_start Decor201_Init
+Decor201_Init:
 	push {lr}
 	ldr r2, [r0, #0x1c]
 	movs r1, #0xfc
@@ -13508,18 +13628,23 @@ _08076702:
 _08076708:
 	.word gBackground
 
-	thumb_func_start sub_0807670C
-sub_0807670C:
+	thumb_func_start Decor201_Update
+Decor201_Update:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	movs r1, #0x1b
 	bl AnimChannel_AdvanceLooped
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x7671A, 0x6
+	.incbin "baserom_eu.gba", 0x7671A, 0x2
 
-	thumb_func_start sub_08076720
-sub_08076720:
+	thumb_func_start Decor201_Destroy
+Decor201_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7671E, 0x2
+
+	thumb_func_start WaterLevelTrigger_Init
+WaterLevelTrigger_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, [r4, #0x14]
@@ -13567,8 +13692,8 @@ _08076774:
 _0807677C:
 	.word gPlayerData
 
-	thumb_func_start sub_08076780
-sub_08076780:
+	thumb_func_start WaterLevelTrigger_Update
+WaterLevelTrigger_Update:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r4, [r2, #0x14]
@@ -13644,7 +13769,7 @@ _08076808:
 _08076810:
 	adds r0, r2, #0
 	adds r1, r4, #0
-	bl sub_08076844
+	bl WaterLevelTrigger_Apply
 	b _08076834
 	.incbin "baserom_eu.gba", 0x7681A, 0x2
 _0807681C:
@@ -13666,10 +13791,14 @@ _08076834:
 	.incbin "baserom_eu.gba", 0x7683A, 0x2
 _0807683C:
 	.word gPlayerData
-	.incbin "baserom_eu.gba", 0x76840, 0x4
 
-	thumb_func_start sub_08076844
-sub_08076844:
+	thumb_func_start WaterLevelTrigger_Destroy
+WaterLevelTrigger_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x76842, 0x2
+
+	thumb_func_start WaterLevelTrigger_Apply
+WaterLevelTrigger_Apply:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -13691,8 +13820,8 @@ sub_08076844:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08076874
-sub_08076874:
+	thumb_func_start DropBarrelSpawner_Init
+DropBarrelSpawner_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x14]
@@ -13735,18 +13864,23 @@ _080768BE:
 	pop {r0}
 	bx r0
 _080768C4:
-	.word sub_080768D8+1
+	.word DropBarrelSpawner_StateFill+1
 
-	thumb_func_start sub_080768C8
-sub_080768C8:
+	thumb_func_start DropBarrelSpawner_Update
+DropBarrelSpawner_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x768D2, 0x6
+	.incbin "baserom_eu.gba", 0x768D2, 0x2
 
-	thumb_func_start sub_080768D8
-sub_080768D8:
+	thumb_func_start DropBarrelSpawner_Destroy
+DropBarrelSpawner_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x768D6, 0x2
+
+	thumb_func_start DropBarrelSpawner_StateFill
+DropBarrelSpawner_StateFill:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -13805,7 +13939,7 @@ _08076928:
 	str r0, [sp]
 	mov r0, r8
 	adds r2, r6, #0
-	bl sub_080769D0
+	bl DropBarrel_Spawn
 _0807694E:
 	movs r1, #0xe
 	ldrsh r0, [r5, r1]
@@ -13825,10 +13959,10 @@ _0807694E:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7696E, 0x2
 _08076970:
-	.word sub_08076974+1
+	.word DropBarrelSpawner_StateRun+1
 
-	thumb_func_start sub_08076974
-sub_08076974:
+	thumb_func_start DropBarrelSpawner_StateRun
+DropBarrelSpawner_StateRun:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -13865,7 +13999,7 @@ sub_08076974:
 	ldrsh r0, [r4, r6]
 	str r0, [sp]
 	adds r0, r5, #0
-	bl sub_080769D0
+	bl DropBarrel_Spawn
 	b _080769C8
 _080769C4:
 	subs r0, #1
@@ -13876,8 +14010,8 @@ _080769C8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080769D0
-sub_080769D0:
+	thumb_func_start DropBarrel_Spawn
+DropBarrel_Spawn:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r3, #0
@@ -13906,8 +14040,8 @@ sub_080769D0:
 	bx r1
 	.incbin "baserom_eu.gba", 0x76A06, 0x2
 
-	thumb_func_start sub_08076A08
-sub_08076A08:
+	thumb_func_start DropBarrel_Init
+DropBarrel_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r0, #0x1c
@@ -13981,8 +14115,8 @@ sub_08076A08:
 	bx r0
 	.incbin "baserom_eu.gba", 0x76AAA, 0x2
 
-	thumb_func_start sub_08076AAC
-sub_08076AAC:
+	thumb_func_start DropBarrel_Update
+DropBarrel_Update:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -14024,7 +14158,7 @@ sub_08076AAC:
 	beq _08076B0E
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_0801C958
+	bl Barrel_SpawnBreakEffects
 	b _08076B50
 _08076B0E:
 	movs r2, #0xa4
@@ -14080,8 +14214,8 @@ _08076B6C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08076B74
-sub_08076B74:
+	thumb_func_start DropBarrel_Destroy
+DropBarrel_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x95
@@ -14097,8 +14231,8 @@ sub_08076B74:
 	bx r0
 	.incbin "baserom_eu.gba", 0x76B92, 0x2
 
-	thumb_func_start sub_08076B94
-sub_08076B94:
+	thumb_func_start StormySeasTrigger_Init
+StormySeasTrigger_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, [r4, #0x14]
@@ -14119,8 +14253,8 @@ _08076BB6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08076BBC
-sub_08076BBC:
+	thumb_func_start StormySeasTrigger_Update
+StormySeasTrigger_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x14]
@@ -14130,7 +14264,7 @@ sub_08076BBC:
 	ldr r0, [r4]
 	cmp r1, r0
 	ble _08076BE6
-	bl sub_080827E8
+	bl RoomFxStormySeas_SetFlag14C
 	ldrh r1, [r5]
 	movs r0, #0x40
 	orrs r0, r1
@@ -14145,10 +14279,14 @@ _08076BE6:
 	bx r0
 _08076BEC:
 	.word gPlayerActor
-	.incbin "baserom_eu.gba", 0x76BF0, 0x4
 
-	thumb_func_start sub_08076BF4
-sub_08076BF4:
+	thumb_func_start StormySeasTrigger_Destroy
+StormySeasTrigger_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x76BF2, 0x2
+
+	thumb_func_start WaterCurrent_Init
+WaterCurrent_Init:
 	push {r4, r5, lr}
 	ldr r1, [r0, #0x1c]
 	movs r4, #0
@@ -14178,10 +14316,10 @@ sub_08076BF4:
 _08076C28:
 	.word 0x0000FFEC
 _08076C2C:
-	.word sub_08076C4C+1
+	.word WaterCurrent_StateWait+1
 
-	thumb_func_start sub_08076C30
-sub_08076C30:
+	thumb_func_start WaterCurrent_Update
+WaterCurrent_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x5c]
@@ -14192,14 +14330,19 @@ sub_08076C30:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x76C46, 0x6
+	.incbin "baserom_eu.gba", 0x76C46, 0x2
 
-	thumb_func_start sub_08076C4C
-sub_08076C4C:
+	thumb_func_start WaterCurrent_Destroy
+WaterCurrent_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x76C4A, 0x2
+
+	thumb_func_start WaterCurrent_StateWait
+WaterCurrent_StateWait:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x14]
-	bl sub_08076CA8
+	bl WaterCurrent_IsPlayerInBox
 	cmp r0, #0
 	beq _08076C9C
 	ldrh r1, [r5, #0x10]
@@ -14245,10 +14388,10 @@ _08076C9C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x76CA2, 0x2
 _08076CA4:
-	.word sub_08076CFC+1
+	.word WaterCurrent_StateActive+1
 
-	thumb_func_start sub_08076CA8
-sub_08076CA8:
+	thumb_func_start WaterCurrent_IsPlayerInBox
+WaterCurrent_IsPlayerInBox:
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	ldr r1, [r3, #0x14]
@@ -14294,8 +14437,8 @@ _08076CF6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08076CFC
-sub_08076CFC:
+	thumb_func_start WaterCurrent_StateActive
+WaterCurrent_StateActive:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x14]
@@ -14326,7 +14469,7 @@ _08076D2E:
 	str r0, [r4, #0x70]
 _08076D30:
 	adds r0, r4, #0
-	bl sub_08076CA8
+	bl WaterCurrent_IsPlayerInBox
 	cmp r0, #0
 	bne _08076D4C
 	ldr r1, _08076D48 @ =0x08076C4D
@@ -14336,7 +14479,7 @@ _08076D30:
 	bl CallViaR1
 	b _08076DB6
 _08076D48:
-	.word sub_08076C4C+1
+	.word WaterCurrent_StateWait+1
 _08076D4C:
 	ldr r2, _08076D74 @ =gLevelState
 	ldr r0, [r2]
@@ -14398,8 +14541,8 @@ _08076DB6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08076DBC
-sub_08076DBC:
+	thumb_func_start Buzz_HandleMessage
+Buzz_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x94
@@ -14475,7 +14618,7 @@ _08076E96:
 	str r0, [r4, #0x5c]
 	b _08076EEE
 _08076E9C:
-	.word sub_080773C4+1
+	.word Buzz_StateDefeated+1
 _08076EA0:
 	adds r0, r4, #0
 	adds r0, #0x94
@@ -14522,8 +14665,8 @@ _08076EEE:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08076EFC
-sub_08076EFC:
+	thumb_func_start Buzz_InitCommon
+Buzz_InitCommon:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x1c]
@@ -14575,7 +14718,7 @@ _08076F5E:
 _08076F64:
 	.word 0x00000129
 _08076F68:
-	.word sub_080772B0+1
+	.word Buzz_StateFly+1
 _08076F6C:
 	.word gBackground
 
@@ -14589,7 +14732,7 @@ Buzz77_Init:
 	movs r3, #0
 	bl Motion_Init
 	adds r0, r5, #0
-	bl sub_08076EFC
+	bl Buzz_InitCommon
 	movs r1, #0x8c
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -14635,8 +14778,8 @@ _08076FD8:
 	bx r0
 	.incbin "baserom_eu.gba", 0x76FDE, 0x2
 
-	thumb_func_start sub_08076FE0
-sub_08076FE0:
+	thumb_func_start Buzz82_Init
+Buzz82_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xe0
@@ -14644,7 +14787,7 @@ sub_08076FE0:
 	movs r2, #2
 	bl Motion_InitFromPlacement
 	adds r0, r4, #0
-	bl sub_08076EFC
+	bl Buzz_InitCommon
 	movs r1, #0x90
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -14700,7 +14843,7 @@ Buzz81_Init:
 	movs r2, #5
 	bl Motion_InitFromPlacement
 	adds r0, r4, #0
-	bl sub_08076EFC
+	bl Buzz_InitCommon
 	ldr r2, [r4, #0x14]
 	cmp r2, #0
 	beq _08077086
@@ -14729,8 +14872,8 @@ _0807708E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08077094
-sub_08077094:
+	thumb_func_start Buzz80_Init
+Buzz80_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r5, #0
@@ -14743,7 +14886,7 @@ sub_08077094:
 	movs r1, #0x10
 	bl Motion_SetPatrolAccel
 	adds r0, r5, #0
-	bl sub_08076EFC
+	bl Buzz_InitCommon
 	ldr r2, [r5, #0x14]
 	cmp r2, #0
 	beq _080770DA
@@ -14781,7 +14924,7 @@ Buzz78_Init:
 	movs r2, #1
 	bl Motion_InitFromPlacement
 	adds r0, r4, #0
-	bl sub_08076EFC
+	bl Buzz_InitCommon
 	movs r1, #0x90
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -14842,7 +14985,7 @@ Buzz79_Init:
 	movs r1, #0x10
 	bl Motion_SetPatrolAccel
 	adds r0, r5, #0
-	bl sub_08076EFC
+	bl Buzz_InitCommon
 	movs r1, #0x8c
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -14878,11 +15021,11 @@ _080771B2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080771B8
-sub_080771B8:
+	thumb_func_start Buzz_Update
+Buzz_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08076DBC
+	bl Buzz_HandleMessage
 	ldr r1, _080771EC @ =0x00000129
 	adds r0, r4, r1
 	ldrb r0, [r0]
@@ -14906,8 +15049,8 @@ _080771DE:
 _080771EC:
 	.word 0x00000129
 
-	thumb_func_start sub_080771F0
-sub_080771F0:
+	thumb_func_start Buzz_Destroy
+Buzz_Destroy:
 	push {r4, lr}
 	ldr r1, _0807720C @ =0x00000129
 	adds r4, r0, r1
@@ -14925,8 +15068,8 @@ _08077206:
 _0807720C:
 	.word 0x00000129
 
-	thumb_func_start sub_08077210
-sub_08077210:
+	thumb_func_start Buzz_AnimateFlight
+Buzz_AnimateFlight:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r0, #0x96
@@ -14990,8 +15133,8 @@ _0807727C:
 _08077284:
 	.word 0x0870CE20
 
-	thumb_func_start sub_08077288
-sub_08077288:
+	thumb_func_start Buzz_StartTurn
+Buzz_StartTurn:
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #0x96
@@ -15014,8 +15157,8 @@ _080772AA:
 	bx r0
 	.incbin "baserom_eu.gba", 0x772AE, 0x2
 
-	thumb_func_start sub_080772B0
-sub_080772B0:
+	thumb_func_start Buzz_StateFly
+Buzz_StateFly:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r5, #4
@@ -15034,7 +15177,7 @@ sub_080772B0:
 	adds r1, r4, #0
 	bl SineOffset_Apply
 	adds r0, r5, #0
-	bl sub_08077210
+	bl Buzz_AnimateFlight
 	ldrh r0, [r5, #0x18]
 	subs r0, #0x4d
 	lsls r0, r0, #0x10
@@ -15101,7 +15244,7 @@ _08077340:
 	cmp r4, #0xc0
 	bls _08077380
 	adds r0, r5, #0
-	bl sub_08077288
+	bl Buzz_StartTurn
 	b _08077380
 _0807736E:
 	adds r0, r4, #0
@@ -15111,7 +15254,7 @@ _0807736E:
 	cmp r0, #0x7e
 	bhi _08077380
 	adds r0, r5, #0
-	bl sub_08077288
+	bl Buzz_StartTurn
 _08077380:
 	ldr r0, [r6]
 	cmp r0, #5
@@ -15133,7 +15276,7 @@ _0807739E:
 	bhi _080773BE
 _080773A2:
 	adds r0, r5, #0
-	bl sub_08077288
+	bl Buzz_StartTurn
 	b _080773BE
 _080773AA:
 	adds r0, r5, #0
@@ -15144,14 +15287,14 @@ _080773AA:
 	cmp r0, #0
 	beq _080773BE
 	adds r0, r5, #0
-	bl sub_08077288
+	bl Buzz_StartTurn
 _080773BE:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080773C4
-sub_080773C4:
+	thumb_func_start Buzz_StateDefeated
+Buzz_StateDefeated:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -17069,7 +17212,7 @@ ExtrasMenu_Draw:
 	push {r4, lr}
 	bl Frontend_GetScreenData
 	adds r4, r0, #0
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
@@ -17085,7 +17228,7 @@ ExtrasMenu_Draw:
 sub_08078354:
 	push {lr}
 	bl Frontend_GetScreenData
-	bl sub_080A4670
+	bl Frontend_DrawBubbles
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x78362, 0x2
@@ -17677,7 +17820,7 @@ PlayerModeMenu_Draw:
 	push {r4, lr}
 	bl Frontend_GetScreenData
 	adds r4, r0, #0
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
@@ -17693,7 +17836,7 @@ PlayerModeMenu_Draw:
 sub_08078808:
 	push {lr}
 	bl Frontend_GetScreenData
-	bl sub_080A4670
+	bl Frontend_DrawBubbles
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x78816, 0x2
@@ -18088,7 +18231,7 @@ _08078B14:
 	cmp r2, #0
 	beq _08078B2A
 	movs r0, #0
-	bl sub_0807FD60
+	bl IntroKnautilus_Start
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0xaa
@@ -18096,7 +18239,7 @@ _08078B14:
 	bl PlaySfx
 _08078B2A:
 	movs r0, #0
-	bl sub_0807FD9C
+	bl IntroKnautilus_IsRunning
 	cmp r0, #0
 	bne _08078B3A
 	movs r0, #4
@@ -18104,10 +18247,10 @@ _08078B2A:
 	b _08078BF6
 _08078B3A:
 	movs r0, #0
-	bl sub_0807FDE8
+	bl IntroKnautilus_ReachedHit
 	cmp r0, #0
 	beq _08078BF6
-	bl sub_0807F60C
+	bl IntroLogo_ShatterNintendo
 	b _08078BF6
 _08078B4A:
 	cmp r2, #0
@@ -18141,7 +18284,7 @@ _08078B7E:
 	cmp r2, #0
 	beq _08078B94
 	movs r0, #1
-	bl sub_0807FD60
+	bl IntroKnautilus_Start
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0xaa
@@ -18149,7 +18292,7 @@ _08078B7E:
 	bl PlaySfx
 _08078B94:
 	movs r0, #1
-	bl sub_0807FD9C
+	bl IntroKnautilus_IsRunning
 	cmp r0, #0
 	bne _08078BA4
 	movs r0, #7
@@ -18157,10 +18300,10 @@ _08078B94:
 	b _08078BF6
 _08078BA4:
 	movs r0, #1
-	bl sub_0807FDE8
+	bl IntroKnautilus_ReachedHit
 	cmp r0, #0
 	beq _08078BF6
-	bl sub_0807F62C
+	bl IntroLogo_ShatterRare
 	b _08078BF6
 _08078BB4:
 	cmp r2, #0
@@ -18180,14 +18323,14 @@ _08078BD0:
 	cmp r2, #0
 	beq _08078BDA
 	movs r0, #3
-	bl sub_0807FD60
+	bl IntroKnautilus_Start
 _08078BDA:
 	movs r0, #3
-	bl sub_0807FD9C
+	bl IntroKnautilus_IsRunning
 	cmp r0, #0
 	bne _08078BF6
 	movs r0, #0
-	bl sub_080A4684
+	bl Frontend_SetFadeLevel
 	movs r0, #9
 	str r0, [r4]
 	b _08078BF6
@@ -18227,7 +18370,7 @@ LogoIntro_Draw:
 	push {r4, lr}
 	bl Frontend_GetScreenData
 	adds r4, r0, #0
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	ldr r0, [r4, #0xc]
 	movs r1, #0
 	movs r2, #0
@@ -18244,7 +18387,7 @@ sub_08078C50:
 	sub sp, #4
 	bl Frontend_GetScreenData
 	adds r4, r0, #0
-	bl sub_080A4670
+	bl Frontend_DrawBubbles
 	bl Oam_GetFreeCount
 	str r0, [sp]
 	adds r4, #0x10
@@ -18444,7 +18587,7 @@ sub_08078DC0:
 	str r1, [sp]
 	movs r1, #0xbd
 	movs r3, #0
-	bl sub_08014ACC
+	bl ParticleEmitter_Init
 	movs r0, #1
 	str r0, [r4, #0x4c]
 	movs r0, #8
@@ -18493,7 +18636,7 @@ _08078E18:
 	bgt _08078E70
 	adds r0, r4, #0
 	adds r0, #0x10
-	bl sub_08014FCC
+	bl ParticleEmitter_FindDead
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _08078E70
@@ -18841,7 +18984,7 @@ MainMenu_Draw:
 	push {r4, lr}
 	bl Frontend_GetScreenData
 	adds r4, r0, #0
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	ldr r0, [r4]
 	movs r1, #0
 	movs r2, #0
@@ -18857,7 +19000,7 @@ MainMenu_Draw:
 sub_08079110:
 	push {lr}
 	bl Frontend_GetScreenData
-	bl sub_080A4670
+	bl Frontend_DrawBubbles
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7911E, 0x2
@@ -19617,7 +19760,7 @@ TextEntry_Draw:
 	bl Frontend_GetScreenData
 	adds r4, r0, #0
 	bl sub_08079D34
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	movs r0, #0xda
 	lsls r0, r0, #1
 	adds r4, r4, r0
@@ -19966,7 +20109,7 @@ _080799B2:
 	thumb_func_start sub_080799B8
 sub_080799B8:
 	push {lr}
-	bl sub_080A4670
+	bl Frontend_DrawBubbles
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x799C2, 0x2
@@ -20439,7 +20582,7 @@ sub_08079D34:
 	adds r0, r2, #0
 	movs r2, #4
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	b _08079D76
 _08079D5E:
 	movs r3, #0x18
@@ -20541,7 +20684,7 @@ _08079E08:
 	movs r3, #0x16
 	ldrsh r2, [r5, r3]
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	b _08079E78
 _08079E22:
 	adds r0, r4, #0
@@ -21138,7 +21281,7 @@ _0807B3BA:
 	subs r1, r1, r2
 	movs r2, #0x22
 	movs r3, #5
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r5, #0x4c]
 	movs r2, #0x28
 	ldrsh r1, [r5, r2]
@@ -21148,7 +21291,7 @@ _0807B3BA:
 	adds r1, #0x84
 	movs r2, #0x22
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	b _0807B6F2
 	.incbin "baserom_eu.gba", 0x7B3F6, 0x2
 _0807B3F8:
@@ -21166,12 +21309,12 @@ _0807B40C:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x44
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r5, #0x4c]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x44
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	b _0807B6F2
 _0807B426:
 	bl sub_0807B8BC
@@ -21553,7 +21696,7 @@ OptionsMenu_Draw:
 	movs r2, #4
 	rsbs r2, r2, #0
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r4, #0x18]
 	movs r1, #0x78
 	movs r2, #0xc
@@ -21580,7 +21723,7 @@ OptionsMenu_Draw:
 	subs r1, r5, r1
 	movs r2, #0x2a
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x78
 	movs r2, #0x3a
@@ -21600,7 +21743,7 @@ OptionsMenu_Draw:
 	subs r1, r5, r1
 	movs r2, #0x56
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r4, #0x20]
 	movs r1, #0x78
 	movs r2, #0x66
@@ -21621,13 +21764,13 @@ OptionsMenu_Draw:
 	adds r1, r5, #0
 	movs r2, #0x80
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r4, #0x24]
 	movs r1, #0x78
 	movs r2, #0x90
 	movs r3, #4
 	bl Sprite_SetPosition
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	ldr r0, [r4, #0x50]
 	movs r1, #0
 	movs r2, #0
@@ -21690,7 +21833,7 @@ _0807B824:
 	thumb_func_start sub_0807B85C
 sub_0807B85C:
 	push {lr}
-	bl sub_080A4670
+	bl Frontend_DrawBubbles
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7B866, 0x2
@@ -21968,7 +22111,7 @@ SaveSlotSelect_Init:
 _0807BA7A:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0807CC6C
+	bl SaveSlotSummary_Create
 	adds r5, #0x18
 	adds r4, #1
 	cmp r4, #2
@@ -23072,24 +23215,24 @@ _0807C34C:
 	adds r4, r7, #0
 	adds r4, #0x3c
 	adds r0, r4, #0
-	bl sub_0807CE38
+	bl SaveSlotSummary_Destroy
 	adds r5, r7, #0
 	adds r5, #0x54
 	adds r0, r5, #0
-	bl sub_0807CE38
+	bl SaveSlotSummary_Destroy
 	adds r6, r7, #0
 	adds r6, #0x6c
 	adds r0, r6, #0
-	bl sub_0807CE38
+	bl SaveSlotSummary_Destroy
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0807CC6C
+	bl SaveSlotSummary_Create
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_0807CC6C
+	bl SaveSlotSummary_Create
 	adds r0, r6, #0
 	movs r1, #2
-	bl sub_0807CC6C
+	bl SaveSlotSummary_Create
 	movs r0, #0x29
 	movs r1, #0
 	bl TextSprite_CreateFromId
@@ -23151,24 +23294,24 @@ _0807C3FC:
 	adds r4, r7, #0
 	adds r4, #0x3c
 	adds r0, r4, #0
-	bl sub_0807CE38
+	bl SaveSlotSummary_Destroy
 	adds r5, r7, #0
 	adds r5, #0x54
 	adds r0, r5, #0
-	bl sub_0807CE38
+	bl SaveSlotSummary_Destroy
 	adds r6, r7, #0
 	adds r6, #0x6c
 	adds r0, r6, #0
-	bl sub_0807CE38
+	bl SaveSlotSummary_Destroy
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0807CC6C
+	bl SaveSlotSummary_Create
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_0807CC6C
+	bl SaveSlotSummary_Create
 	adds r0, r6, #0
 	movs r1, #2
-	bl sub_0807CC6C
+	bl SaveSlotSummary_Create
 	movs r0, #0x2a
 	movs r1, #0
 	bl TextSprite_CreateFromId
@@ -23643,7 +23786,7 @@ _0807C778:
 	subs r0, #0xf
 	ldrb r1, [r0]
 	adds r0, r4, #0
-	bl sub_0807CC6C
+	bl SaveSlotSummary_Create
 _0807C7D2:
 	ldr r0, _0807C824 @ =gKeysNew
 	ldrh r1, [r0]
@@ -23823,7 +23966,7 @@ SaveSlotSelect_Draw:
 	subs r1, r4, r1
 	movs r2, #4
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r5, #0x18]
 	cmp r0, #0
 	beq _0807C940
@@ -24056,7 +24199,7 @@ _0807CB18:
 	movs r1, #9
 	bl Sprite_SetPalette
 _0807CB20:
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	mov r2, sl
 	ldr r0, [r2]
 	movs r1, #0
@@ -24119,7 +24262,7 @@ SaveSlotSelect_Exit:
 	movs r6, #2
 _0807CBAC:
 	adds r0, r4, #0
-	bl sub_0807CE38
+	bl SaveSlotSummary_Destroy
 	adds r4, #0x18
 	subs r6, #1
 	cmp r6, #0
@@ -24218,8 +24361,8 @@ _0807CC66:
 	bx r1
 	.incbin "baserom_eu.gba", 0x7CC6A, 0x2
 
-	thumb_func_start sub_0807CC6C
-sub_0807CC6C:
+	thumb_func_start SaveSlotSummary_Create
+SaveSlotSummary_Create:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -24424,8 +24567,8 @@ _0807CE30:
 _0807CE34:
 	.word 0x03000320
 
-	thumb_func_start sub_0807CE38
-sub_0807CE38:
+	thumb_func_start SaveSlotSummary_Destroy
+SaveSlotSummary_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -24533,7 +24676,7 @@ _0807CF1C:
 	thumb_func_start sub_0807CF20
 sub_0807CF20:
 	push {lr}
-	bl sub_080A4670
+	bl Frontend_DrawBubbles
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7CF2A, 0x2
@@ -24739,7 +24882,7 @@ SaveSlotSelect2_Draw:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r4, #8]
 	movs r1, #0x78
 	movs r2, #0x14
@@ -24780,7 +24923,7 @@ _0807D12A:
 _0807D136:
 	ldr r0, [r4]
 	bl MenuList_Draw
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	ldr r0, [r4, #0x14]
 	movs r1, #0
 	movs r2, #0
@@ -24983,7 +25126,7 @@ EraseSlotSelect_Draw:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r4, #8]
 	movs r1, #0x78
 	movs r2, #0x14
@@ -25024,7 +25167,7 @@ _0807D33A:
 _0807D346:
 	ldr r0, [r4]
 	bl MenuList_Draw
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	ldr r0, [r4, #0x14]
 	movs r1, #0
 	movs r2, #0
@@ -25236,7 +25379,7 @@ _0807D4FE:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #4
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 	ldr r0, [r4, #8]
 	movs r1, #0x78
 	movs r2, #0x14
@@ -25280,7 +25423,7 @@ _0807D55E:
 _0807D56A:
 	ldr r0, [r4]
 	bl MenuList_Draw
-	bl sub_080A4654
+	bl Frontend_UpdateBubbles
 	ldr r0, [r4, #0x14]
 	movs r1, #0
 	movs r2, #0
@@ -26502,7 +26645,7 @@ CopyResult_Exit:
 	thumb_func_start sub_0807DF38
 sub_0807DF38:
 	push {lr}
-	bl sub_080A4670
+	bl Frontend_DrawBubbles
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7DF42, 0x2
@@ -28133,7 +28276,7 @@ TitleScreen_Draw:
 	subs r2, r2, r0
 	adds r0, r3, #0
 	movs r3, #0
-	bl sub_080A4974
+	bl SpriteWave_SetSpritePosition
 _0807EC52:
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
@@ -28897,7 +29040,7 @@ _0807F23A:
 _0807F260:
 	ldr r0, [r5, #0xc]
 	bl Swanky_GetRoom
-	bl sub_08097810
+	bl SwankyDash_CountStars
 	adds r3, r0, #0
 	ldr r1, _0807F324 @ =0x080E30C8
 	adds r0, r6, #0
@@ -29002,8 +29145,8 @@ _0807F33C:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F342, 0x2
 
-	thumb_func_start sub_0807F344
-sub_0807F344:
+	thumb_func_start FrontendFish_Init
+FrontendFish_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x68
@@ -29012,7 +29155,7 @@ sub_0807F344:
 	movs r1, #1
 	bl Actor_SetBoxShape
 	adds r0, r4, #0
-	bl sub_0807F434
+	bl FrontendFish_Randomise
 	ldr r0, _0807F368 @ =0x0807F395
 	str r0, [r4, #0x5c]
 	pop {r4}
@@ -29020,10 +29163,10 @@ sub_0807F344:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F366, 0x2
 _0807F368:
-	.word sub_0807F394+1
+	.word FrontendFish_StateWait+1
 
-	thumb_func_start sub_0807F36C
-sub_0807F36C:
+	thumb_func_start FrontendFish_Update
+FrontendFish_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Actor_CommitState
@@ -29038,10 +29181,15 @@ sub_0807F36C:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x7F38E, 0x6
+	.incbin "baserom_eu.gba", 0x7F38E, 0x2
 
-	thumb_func_start sub_0807F394
-sub_0807F394:
+	thumb_func_start FrontendFish_Destroy
+FrontendFish_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7F392, 0x2
+
+	thumb_func_start FrontendFish_StateWait
+FrontendFish_StateWait:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -29078,10 +29226,10 @@ _0807F3D0:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F3D6, 0x2
 _0807F3D8:
-	.word sub_0807F3DC+1
+	.word FrontendFish_StateSwim+1
 
-	thumb_func_start sub_0807F3DC
-sub_0807F3DC:
+	thumb_func_start FrontendFish_StateSwim
+FrontendFish_StateSwim:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -29091,7 +29239,7 @@ sub_0807F3DC:
 	cmp r0, #0
 	beq _0807F3F2
 	adds r0, r4, #0
-	bl sub_0807F434
+	bl FrontendFish_Randomise
 _0807F3F2:
 	adds r0, r4, #0
 	adds r0, #0x94
@@ -29128,10 +29276,10 @@ _0807F424:
 _0807F42C:
 	.word 0xFFFFEC00
 _0807F430:
-	.word sub_0807F394+1
+	.word FrontendFish_StateWait+1
 
-	thumb_func_start sub_0807F434
-sub_0807F434:
+	thumb_func_start FrontendFish_Randomise
+FrontendFish_Randomise:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -29248,8 +29396,8 @@ _0807F508:
 _0807F50C:
 	.word gBackground
 
-	thumb_func_start sub_0807F510
-sub_0807F510:
+	thumb_func_start IntroLogo_InitCommon
+IntroLogo_InitCommon:
 	ldr r2, [r0, #0x1c]
 	movs r1, #1
 	strb r1, [r2, #1]
@@ -29261,79 +29409,84 @@ sub_0807F510:
 	bx lr
 	.incbin "baserom_eu.gba", 0x7F522, 0x2
 _0807F524:
-	.word 0x0807F591
+	.word IntroLogo_StateIdle+1
 
-	thumb_func_start sub_0807F528
-sub_0807F528:
+	thumb_func_start IntroLogo_UpdateCommon
+IntroLogo_UpdateCommon:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F532, 0x2
 
-	thumb_func_start sub_0807F534
-sub_0807F534:
+	thumb_func_start IntroLogo_DestroyCommon
+IntroLogo_DestroyCommon:
 	bx lr
 	.incbin "baserom_eu.gba", 0x7F536, 0x2
 
-	thumb_func_start sub_0807F538
-sub_0807F538:
+	thumb_func_start IntroRareLogo_Init
+IntroRareLogo_Init:
 	push {lr}
 	ldr r2, [r0, #0x1c]
 	movs r1, #0xbb
 	lsls r1, r1, #1
 	strh r1, [r2, #0x1a]
-	bl sub_0807F510
+	bl IntroLogo_InitCommon
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F54A, 0x2
 
-	thumb_func_start sub_0807F54C
-sub_0807F54C:
+	thumb_func_start IntroRareLogo_Update
+IntroRareLogo_Update:
 	push {lr}
-	bl sub_0807F528
+	bl IntroLogo_UpdateCommon
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F556, 0x2
 
-	thumb_func_start sub_0807F558
-sub_0807F558:
+	thumb_func_start IntroRareLogo_Destroy
+IntroRareLogo_Destroy:
 	push {lr}
-	bl sub_0807F534
+	bl IntroLogo_DestroyCommon
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F562, 0x2
 
-	thumb_func_start sub_0807F564
-sub_0807F564:
+	thumb_func_start IntroNintendoLogo_Init
+IntroNintendoLogo_Init:
 	push {lr}
 	ldr r2, [r0, #0x1c]
 	movs r1, #0xbc
 	lsls r1, r1, #1
 	strh r1, [r2, #0x1a]
-	bl sub_0807F510
+	bl IntroLogo_InitCommon
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F576, 0x2
 
-	thumb_func_start sub_0807F578
-sub_0807F578:
+	thumb_func_start IntroNintendoLogo_Update
+IntroNintendoLogo_Update:
 	push {lr}
-	bl sub_0807F528
+	bl IntroLogo_UpdateCommon
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F582, 0x2
 
-	thumb_func_start sub_0807F584
-sub_0807F584:
+	thumb_func_start IntroNintendoLogo_Destroy
+IntroNintendoLogo_Destroy:
 	push {lr}
-	bl sub_0807F534
+	bl IntroLogo_DestroyCommon
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x7F58E, 0x6
+	.incbin "baserom_eu.gba", 0x7F58E, 0x2
 
-	thumb_func_start sub_0807F594
-sub_0807F594:
+	thumb_func_start IntroLogo_StateIdle
+IntroLogo_StateIdle:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7F592, 0x2
+
+	thumb_func_start IntroLogo_StateShatter
+IntroLogo_StateShatter:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x18
@@ -29355,7 +29508,7 @@ sub_0807F594:
 	asrs r1, r0, #8
 	adds r0, r2, #0
 	movs r2, #0
-	bl sub_0807F6D8
+	bl IntroNintendoHalf_Spawn
 	ldr r0, [r4]
 	asrs r0, r0, #8
 	adds r2, r0, #0
@@ -29364,7 +29517,7 @@ sub_0807F594:
 	asrs r1, r0, #8
 	adds r0, r2, #0
 	movs r2, #1
-	bl sub_0807F6D8
+	bl IntroNintendoHalf_Spawn
 	b _0807F606
 _0807F5DA:
 	ldr r0, [r4]
@@ -29376,7 +29529,7 @@ _0807F5DA:
 	subs r1, #0x2d
 	adds r0, r2, #0
 	movs r2, #0
-	bl sub_0807F718
+	bl IntroRareHalf_Spawn
 	ldr r0, [r4]
 	asrs r0, r0, #8
 	adds r2, r0, #2
@@ -29386,14 +29539,14 @@ _0807F5DA:
 	adds r1, #0x2d
 	adds r0, r2, #0
 	movs r2, #1
-	bl sub_0807F718
+	bl IntroRareHalf_Spawn
 _0807F606:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0807F60C
-sub_0807F60C:
+	thumb_func_start IntroLogo_ShatterNintendo
+IntroLogo_ShatterNintendo:
 	push {lr}
 	movs r0, #0xa8
 	lsls r0, r0, #1
@@ -29408,10 +29561,10 @@ sub_0807F60C:
 _0807F624:
 	.word gActorList
 _0807F628:
-	.word sub_0807F594+1
+	.word IntroLogo_StateShatter+1
 
-	thumb_func_start sub_0807F62C
-sub_0807F62C:
+	thumb_func_start IntroLogo_ShatterRare
+IntroLogo_ShatterRare:
 	push {lr}
 	movs r0, #0xa7
 	lsls r0, r0, #1
@@ -29426,17 +29579,17 @@ sub_0807F62C:
 _0807F644:
 	.word gActorList
 _0807F648:
-	.word sub_0807F594+1
+	.word IntroLogo_StateShatter+1
 
-	thumb_func_start sub_0807F64C
-sub_0807F64C:
+	thumb_func_start IntroRareHalf_Init
+IntroRareHalf_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
 	ldr r0, _0807F670 @ =0x00000177
 	strh r0, [r1, #0x1a]
 	adds r0, r4, #0
-	bl sub_0807F510
+	bl IntroLogo_InitCommon
 	ldr r0, _0807F674 @ =0x0807F6D5
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
@@ -29449,33 +29602,33 @@ sub_0807F64C:
 _0807F670:
 	.word 0x00000177
 _0807F674:
-	.word 0x0807F6D5
+	.word IntroLogoHalf_StateIdle+1
 
-	thumb_func_start sub_0807F678
-sub_0807F678:
+	thumb_func_start IntroRareHalf_Update
+IntroRareHalf_Update:
 	push {lr}
-	bl sub_0807F528
+	bl IntroLogo_UpdateCommon
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F682, 0x2
 
-	thumb_func_start sub_0807F684
-sub_0807F684:
+	thumb_func_start IntroRareHalf_Destroy
+IntroRareHalf_Destroy:
 	push {lr}
-	bl sub_0807F534
+	bl IntroLogo_DestroyCommon
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F68E, 0x2
 
-	thumb_func_start sub_0807F690
-sub_0807F690:
+	thumb_func_start IntroNintendoHalf_Init
+IntroNintendoHalf_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
 	ldr r0, _0807F6B4 @ =0x00000179
 	strh r0, [r1, #0x1a]
 	adds r0, r4, #0
-	bl sub_0807F510
+	bl IntroLogo_InitCommon
 	ldr r0, _0807F6B8 @ =0x0807F6D5
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
@@ -29488,26 +29641,31 @@ sub_0807F690:
 _0807F6B4:
 	.word 0x00000179
 _0807F6B8:
-	.word 0x0807F6D5
+	.word IntroLogoHalf_StateIdle+1
 
-	thumb_func_start sub_0807F6BC
-sub_0807F6BC:
+	thumb_func_start IntroNintendoHalf_Update
+IntroNintendoHalf_Update:
 	push {lr}
-	bl sub_0807F528
+	bl IntroLogo_UpdateCommon
 	pop {r0}
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F6C6, 0x2
 
-	thumb_func_start sub_0807F6C8
-sub_0807F6C8:
+	thumb_func_start IntroNintendoHalf_Destroy
+IntroNintendoHalf_Destroy:
 	push {lr}
-	bl sub_0807F534
+	bl IntroLogo_DestroyCommon
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x7F6D2, 0x6
+	.incbin "baserom_eu.gba", 0x7F6D2, 0x2
 
-	thumb_func_start sub_0807F6D8
-sub_0807F6D8:
+	thumb_func_start IntroLogoHalf_StateIdle
+IntroLogoHalf_StateIdle:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7F6D6, 0x2
+
+	thumb_func_start IntroNintendoHalf_Spawn
+IntroNintendoHalf_Spawn:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -29542,8 +29700,8 @@ _0807F710:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F716, 0x2
 
-	thumb_func_start sub_0807F718
-sub_0807F718:
+	thumb_func_start IntroRareHalf_Spawn
+IntroRareHalf_Spawn:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -29578,8 +29736,8 @@ _0807F750:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7F756, 0x2
 
-	thumb_func_start sub_0807F758
-sub_0807F758:
+	thumb_func_start IntroSeaweed_Init
+IntroSeaweed_Init:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x14]
@@ -29645,10 +29803,19 @@ _0807F7C4:
 	.word 0x0000FFD8
 _0807F7C8:
 	.word 0x0000FFB0
-	.incbin "baserom_eu.gba", 0x7F7CC, 0x8
 
-	thumb_func_start sub_0807F7D4
-sub_0807F7D4:
+	thumb_func_start IntroSeaweed_Update
+IntroSeaweed_Update:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7F7CE, 0x2
+
+	thumb_func_start IntroSeaweed_Destroy
+IntroSeaweed_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7F7D2, 0x2
+
+	thumb_func_start IntroKnautilusPass_Init
+IntroKnautilusPass_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -29833,18 +30000,32 @@ _0807F940:
 _0807F944:
 	.word 0x0000FF88
 _0807F948:
-	.word 0x0807F95D
+	.word IntroKnautilusPass_StateHide+1
 
-	thumb_func_start sub_0807F94C
-sub_0807F94C:
+	thumb_func_start IntroKnautilusPass_Update
+IntroKnautilusPass_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x7F956, 0x12
+	.incbin "baserom_eu.gba", 0x7F956, 0x2
 
-	thumb_func_start sub_0807F968
-sub_0807F968:
+	thumb_func_start IntroKnautilusPass_Destroy
+IntroKnautilusPass_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7F95A, 0x2
+
+	thumb_func_start IntroKnautilusPass_StateHide
+IntroKnautilusPass_StateHide:
+	ldr r1, [r0, #0x10]
+	movs r2, #0x40
+	orrs r1, r2
+	str r1, [r0, #0x10]
+	bx lr
+	.incbin "baserom_eu.gba", 0x7F966, 0x2
+
+	thumb_func_start IntroKnautilusPass_StateRun
+IntroKnautilusPass_StateRun:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x10]
@@ -30051,8 +30232,8 @@ _0807FAEA:
 _0807FAF0:
 	.word gCamera
 
-	thumb_func_start sub_0807FAF4
-sub_0807FAF4:
+	thumb_func_start IntroKnautilusCharge_Init
+IntroKnautilusCharge_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -30155,18 +30336,32 @@ _0807FBB4:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7FBC2, 0x2
 _0807FBC4:
-	.word 0x0807FBD9
+	.word IntroKnautilusCharge_StateHide+1
 
-	thumb_func_start sub_0807FBC8
-sub_0807FBC8:
+	thumb_func_start IntroKnautilusCharge_Update
+IntroKnautilusCharge_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x7FBD2, 0x12
+	.incbin "baserom_eu.gba", 0x7FBD2, 0x2
 
-	thumb_func_start sub_0807FBE4
-sub_0807FBE4:
+	thumb_func_start IntroKnautilusCharge_Destroy
+IntroKnautilusCharge_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7FBD6, 0x2
+
+	thumb_func_start IntroKnautilusCharge_StateHide
+IntroKnautilusCharge_StateHide:
+	ldr r1, [r0, #0x10]
+	movs r2, #0x40
+	orrs r1, r2
+	str r1, [r0, #0x10]
+	bx lr
+	.incbin "baserom_eu.gba", 0x7FBE2, 0x2
+
+	thumb_func_start IntroKnautilusCharge_StateRun
+IntroKnautilusCharge_StateRun:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x10]
@@ -30329,8 +30524,8 @@ _0807FD1A:
 _0807FD20:
 	.word gCamera
 
-	thumb_func_start sub_0807FD24
-sub_0807FD24:
+	thumb_func_start IntroKnautilus_FindById
+IntroKnautilus_FindById:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	lsls r4, r1, #0x10
@@ -30364,12 +30559,12 @@ _0807FD58:
 	bx r1
 	.incbin "baserom_eu.gba", 0x7FD5E, 0x2
 
-	thumb_func_start sub_0807FD60
-sub_0807FD60:
+	thumb_func_start IntroKnautilus_Start
+IntroKnautilus_Start:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _0807FD74 @ =0x00000153
-	bl sub_0807FD24
+	bl IntroKnautilus_FindById
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _0807FD7C
@@ -30378,12 +30573,12 @@ sub_0807FD60:
 _0807FD74:
 	.word 0x00000153
 _0807FD78:
-	.word sub_0807F968+1
+	.word IntroKnautilusPass_StateRun+1
 _0807FD7C:
 	movs r1, #0xaa
 	lsls r1, r1, #1
 	adds r0, r4, #0
-	bl sub_0807FD24
+	bl IntroKnautilus_FindById
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _0807FD90
@@ -30396,14 +30591,14 @@ _0807FD90:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7FD96, 0x2
 _0807FD98:
-	.word sub_0807FBE4+1
+	.word IntroKnautilusCharge_StateRun+1
 
-	thumb_func_start sub_0807FD9C
-sub_0807FD9C:
+	thumb_func_start IntroKnautilus_IsRunning
+IntroKnautilus_IsRunning:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _0807FDB4 @ =0x00000153
-	bl sub_0807FD24
+	bl IntroKnautilus_FindById
 	cmp r0, #0
 	beq _0807FDBC
 	movs r2, #0
@@ -30414,12 +30609,12 @@ sub_0807FD9C:
 _0807FDB4:
 	.word 0x00000153
 _0807FDB8:
-	.word sub_0807F968+1
+	.word IntroKnautilusPass_StateRun+1
 _0807FDBC:
 	movs r1, #0xaa
 	lsls r1, r1, #1
 	adds r0, r4, #0
-	bl sub_0807FD24
+	bl IntroKnautilus_FindById
 	cmp r0, #0
 	beq _0807FDE0
 	movs r2, #0
@@ -30434,7 +30629,7 @@ _0807FDD6:
 	b _0807FDE2
 	.incbin "baserom_eu.gba", 0x7FDDA, 0x2
 _0807FDDC:
-	.word sub_0807FBE4+1
+	.word IntroKnautilusCharge_StateRun+1
 _0807FDE0:
 	movs r0, #0
 _0807FDE2:
@@ -30442,12 +30637,12 @@ _0807FDE2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0807FDE8
-sub_0807FDE8:
+	thumb_func_start IntroKnautilus_ReachedHit
+IntroKnautilus_ReachedHit:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, _0807FE08 @ =0x00000153
-	bl sub_0807FD24
+	bl IntroKnautilus_FindById
 	cmp r0, #0
 	beq _0807FE0C
 	movs r1, #0
@@ -30465,7 +30660,7 @@ _0807FE0C:
 	movs r1, #0xaa
 	lsls r1, r1, #1
 	adds r0, r4, #0
-	bl sub_0807FD24
+	bl IntroKnautilus_FindById
 	cmp r0, #0
 	beq _0807FE2E
 	movs r1, #0
@@ -30488,8 +30683,8 @@ _0807FE30:
 	bx r1
 	.incbin "baserom_eu.gba", 0x7FE36, 0x2
 
-	thumb_func_start sub_0807FE38
-sub_0807FE38:
+	thumb_func_start Knautilus_Init
+Knautilus_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x1c]
@@ -30508,18 +30703,23 @@ sub_0807FE38:
 	bx r0
 	.incbin "baserom_eu.gba", 0x7FE5A, 0x2
 _0807FE5C:
-	.word sub_0807FE70+1
+	.word Knautilus_StateSurface+1
 
-	thumb_func_start sub_0807FE60
-sub_0807FE60:
+	thumb_func_start Knautilus_Update
+Knautilus_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_eu.gba", 0x7FE6A, 0x6
+	.incbin "baserom_eu.gba", 0x7FE6A, 0x2
 
-	thumb_func_start sub_0807FE70
-sub_0807FE70:
+	thumb_func_start Knautilus_Destroy
+Knautilus_Destroy:
+	bx lr
+	.incbin "baserom_eu.gba", 0x7FE6E, 0x2
+
+	thumb_func_start Knautilus_StateSurface
+Knautilus_StateSurface:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -30575,10 +30775,10 @@ _0807FED8:
 _0807FEDC:
 	.word 0x0870CFE0
 _0807FEE0:
-	.word sub_0807FEE4+1
+	.word Knautilus_StateIdle+1
 
-	thumb_func_start sub_0807FEE4
-sub_0807FEE4:
+	thumb_func_start Knautilus_StateIdle
+Knautilus_StateIdle:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -30600,8 +30800,8 @@ _0807FEFA:
 _0807FF08:
 	.word 0x0870CFF0
 
-	thumb_func_start sub_0807FF0C
-sub_0807FF0C:
+	thumb_func_start Knautilus_SetSurfaced
+Knautilus_SetSurfaced:
 	push {lr}
 	ldr r0, _0807FF20 @ =0x00000155
 	ldr r1, _0807FF24 @ =gActorList
@@ -30616,10 +30816,10 @@ _0807FF20:
 _0807FF24:
 	.word gActorList
 _0807FF28:
-	.word sub_0807FEE4+1
+	.word Knautilus_StateIdle+1
 
-	thumb_func_start sub_0807FF2C
-sub_0807FF2C:
+	thumb_func_start Knautilus_IsSurfaced
+Knautilus_IsSurfaced:
 	push {lr}
 	movs r2, #0
 	ldr r1, [r0, #0x5c]
@@ -30632,7 +30832,7 @@ _0807FF3A:
 	pop {r1}
 	bx r1
 _0807FF40:
-	.word sub_0807FEE4+1
+	.word Knautilus_StateIdle+1
 
 	thumb_func_start sub_0807FF44
 sub_0807FF44:
@@ -30686,7 +30886,7 @@ sub_0807FF68:
 	movs r1, #0xf
 	movs r2, #1
 	movs r3, #1
-	bl sub_080803C8
+	bl Bubbles_Init
 	ldr r0, _0807FFE0 @ =0x080834B1
 	bl Sprite_CreateRaw
 	movs r2, #0x92

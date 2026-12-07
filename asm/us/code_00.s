@@ -681,7 +681,7 @@ _08000654:
 	adds r0, r0, r4
 	ldr r4, [r0]
 	adds r0, r4, #0
-	bl sub_0801A784
+	bl Toboggan_IsInZoneState
 	cmp r0, #0
 	beq _0800068C
 	movs r1, #0xba
@@ -5117,7 +5117,7 @@ _080031CE:
 	ldm r7!, {r1}
 	adds r0, r6, #0
 	adds r2, r5, #0
-	bl sub_08015D98
+	bl Grid_PushValue
 	adds r4, #1
 	ldr r0, [sp]
 	cmp r4, r0
@@ -11234,7 +11234,7 @@ _0800637A:
 	ldm r7!, {r1}
 	adds r0, r6, #0
 	adds r2, r5, #0
-	bl sub_08015D98
+	bl Grid_PushValue
 	adds r4, #1
 	ldr r0, [sp]
 	cmp r4, r0
@@ -11263,7 +11263,7 @@ _080063AE:
 	ldm r7!, {r1}
 	adds r0, r6, #0
 	adds r2, r5, #0
-	bl sub_08015DB0
+	bl Grid_RemoveValue
 	adds r4, #1
 	ldr r0, [sp]
 	cmp r4, r0
@@ -11297,7 +11297,7 @@ Room_BuildCellLists:
 	str r0, [sp]
 	str r0, [sp, #4]
 	adds r0, r1, #0
-	bl sub_08015CD0
+	bl Grid_Create
 	str r0, [r5, #0xc]
 	movs r6, #0x20
 	ldr r4, [r5, #4]
@@ -11328,7 +11328,7 @@ _08006428:
 	ldr r5, _08006468 @ =gPlacementList
 	ldr r0, [r5, #0xc]
 	adds r1, r6, #0
-	bl sub_08015D48
+	bl Grid_InitNodePool
 	ldr r4, [r5, #4]
 	cmp r4, #0
 	beq _0800645E

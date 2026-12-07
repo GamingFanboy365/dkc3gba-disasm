@@ -1,6 +1,7 @@
 @ data symbols for eu (from symbols/eu.sym)
 	.set gRandomState, 0x03000010
 	.set gRandomStateHi, 0x03000014
+	.set gResCacheEnabled, 0x030001F4
 	.set gFrameCount, 0x03000240
 	.set gSoundVBlankDisabled, 0x03000244
 	.set gVBlankFlag, 0x03000248
@@ -23,7 +24,9 @@
 	.set gGameMode, 0x030003A8
 	.set gSaveInProgress, 0x030003AC
 	.set gKeysHeld, 0x030003B4
+	.set gReturnMarkerId, 0x030003B8
 	.set gGameMode3Room, 0x030003BC
+	.set gKongLetters, 0x030003C0
 	.set gLevelState, 0x03000434
 	.set gLoadedAnimBanks, 0x03000438
 	.set gGameState, 0x03000440
@@ -42,6 +45,8 @@
 	.set gPartnerData, 0x03000894
 	.set gKongSwapFlag, 0x0300089C
 	.set gGamePaused, 0x030008A0
+	.set gActorUnfreezeRequest, 0x030008A4
+	.set gRoomLeaving, 0x030008A8
 	.set gActorFreeze, 0x030008B0
 	.set gTextCache, 0x03000DC0
 	.set gTerrain, 0x03000E24
@@ -58,11 +63,28 @@
 	.set gFreeSprites, 0x03000FFC
 	.set gSpriteList, 0x03001004
 	.set gLanguage, 0x0300101C
+	.set gResCache, 0x03001030
+	.set gParticlePool, 0x0300115C
+	.set gFlushHook, 0x03001180
 	.set gVBlankCallback, 0x03001184
+	.set gBgTileAnimLayers, 0x03001190
+	.set gBgTileAnimTimers, 0x030011B0
+	.set gFrameHook, 0x030011B4
+	.set gLateFrameHook, 0x030011B8
 	.set gIrisWipe, 0x030011BC
+	.set gKRoolFx, 0x030011C0
 	.set gFrontend, 0x03001234
+	.set gSpriteWave, 0x03001238
 	.set gLevelPauseMenu, 0x0300124C
+	.set gHudCog, 0x0300125C
+	.set gHudDkCoin, 0x03001260
+	.set gHudEnemyCount, 0x03001264
+	.set gHudItems, 0x03001268
+	.set gHudBearCoin, 0x0300126C
+	.set gHudGreenBanana, 0x03001270
 	.set gFlyingIcons, 0x03001274
+	.set gHudBananaBird, 0x03001278
+	.set gHudBonusCoin, 0x0300127C
 	.set gBonusRoom, 0x03001284
 	.set gCurrentSong, 0x030012A0
 	.set gSfxVolume, 0x030013E4
@@ -73,9 +95,11 @@
 	.set gSfxTimers, 0x03002430
 	.set gSfxChannels, 0x03003C60
 	.set gEepromType, 0x03003D38
+	.set ReturnBarrel_ReadPlacement, 0x0801CE5C
 	.set Player_SlowDownX, 0x080413B4
 	.set Dixie_EllieTryGrabBarrel, 0x08041F24
 	.set Player_UpdateJumpBuffer, 0x0805C9AC
+	.set gKonveyorTileAnim, 0x080D33F0
 	.set gFrontendScreens, 0x080E3304
 	.set gEepromType4K, 0x080E4AA4
 	.set gEepromType64K, 0x080E4AB0

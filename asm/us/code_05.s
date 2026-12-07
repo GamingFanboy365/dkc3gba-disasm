@@ -4012,7 +4012,7 @@ _08051DF0:
 _08051DF4:
 	.word 0x086EE26C
 _08051DF8:
-	.word sub_0801A6CC+1
+	.word Squawks_StateFlyAway+1
 _08051DFC:
 	ldr r0, [r6]
 	movs r1, #0x50
@@ -7566,13 +7566,13 @@ sub_0805383C:
 	ldr r0, [r6]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08034FC0
+	bl Room_HasCog
 	cmp r0, #0
 	beq _08053884
 	ldr r0, [r6]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_08034FB0
+	bl Room_IsCogCollected
 	cmp r0, #0
 	bne _08053884
 	movs r1, #0xef
@@ -7587,7 +7587,7 @@ sub_0805383C:
 	movs r2, #0x10
 	str r2, [sp]
 	movs r2, #0
-	bl sub_08034BF8
+	bl Cog_Spawn
 _08053884:
 	ldr r0, [r4, #0x10]
 	movs r1, #1
@@ -7704,7 +7704,7 @@ _08053934:
 	str r0, [r1, #0x14]
 	movs r0, #2
 	str r0, [r1, #0x1c]
-	bl sub_080A7518
+	bl Checkpoint_ClearForLevel
 _0805396C:
 	adds r0, r4, #0
 	movs r1, #0x5a
@@ -8151,7 +8151,7 @@ _08053CC8:
 _08053CCC:
 	cmp r0, #0x28
 	bne _08053CFC
-	ldr r1, _08053CF4 @ =0x030008A4
+	ldr r1, _08053CF4 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	movs r2, #0xc0
@@ -8168,7 +8168,7 @@ _08053CCC:
 	bl CallViaR2
 	b _08053D02
 _08053CF4:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08053CF8:
 	.word Kiddy_StateTeamIdle+1
 _08053CFC:
@@ -8328,7 +8328,7 @@ _08053E10:
 	adds r1, #0xd4
 	movs r3, #0
 	strb r0, [r1]
-	ldr r1, _08053E60 @ =0x030008A4
+	ldr r1, _08053E60 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08053E64 @ =gGameState
@@ -8350,7 +8350,7 @@ _08053E58:
 _08053E5C:
 	.word gPlayerActor
 _08053E60:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08053E64:
 	.word gGameState
 _08053E68:
@@ -10161,8 +10161,8 @@ _08054BE0:
 _08054BE4:
 	.word gPlayerData
 
-	thumb_func_start sub_08054BE8
-sub_08054BE8:
+	thumb_func_start RescuedKong_Init
+RescuedKong_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -10235,18 +10235,23 @@ _08054C7C:
 _08054C80:
 	.word 0xFFFFFE80
 _08054C84:
-	.word sub_08054CB0+1
+	.word RescuedKong_StateJumpOut+1
 
-	thumb_func_start sub_08054C88
-sub_08054C88:
+	thumb_func_start RescuedKong_Update
+RescuedKong_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x54C92, 0x6
+	.incbin "baserom_us.gba", 0x54C92, 0x2
 
-	thumb_func_start sub_08054C98
-sub_08054C98:
+	thumb_func_start RescuedKong_Destroy
+RescuedKong_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x54C96, 0x2
+
+	thumb_func_start RescuedKong_SetDiddy
+RescuedKong_SetDiddy:
 	ldr r2, [r0, #0x1c]
 	movs r3, #0
 	movs r1, #0xd8
@@ -10260,8 +10265,8 @@ sub_08054C98:
 	str r1, [r0, #0x10]
 	bx lr
 
-	thumb_func_start sub_08054CB0
-sub_08054CB0:
+	thumb_func_start RescuedKong_StateJumpOut
+RescuedKong_StateJumpOut:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r1, r4, #4
@@ -10289,10 +10294,10 @@ _08054CE2:
 	pop {r0}
 	bx r0
 _08054CE8:
-	.word sub_08054CEC+1
+	.word RescuedKong_StateStand+1
 
-	thumb_func_start sub_08054CEC
-sub_08054CEC:
+	thumb_func_start RescuedKong_StateStand
+RescuedKong_StateStand:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x10]
@@ -10315,8 +10320,8 @@ _08054D0E:
 	bx r0
 	.incbin "baserom_us.gba", 0x54D12, 0x2
 
-	thumb_func_start sub_08054D14
-sub_08054D14:
+	thumb_func_start RescuedKong_StateTalk
+RescuedKong_StateTalk:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -10338,8 +10343,8 @@ _08054D2A:
 _08054D38:
 	.word 0x086EE640
 
-	thumb_func_start sub_08054D3C
-sub_08054D3C:
+	thumb_func_start KaosEndCranky_Init
+KaosEndCranky_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x1c]
@@ -10391,18 +10396,23 @@ sub_08054D3C:
 _08054DA4:
 	.word 0x0000FFD8
 _08054DA8:
-	.word sub_08054DBC+1
+	.word KaosEndCranky_StateEnter+1
 
-	thumb_func_start sub_08054DAC
-sub_08054DAC:
+	thumb_func_start KaosEndCranky_Update
+KaosEndCranky_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x54DB6, 0x6
+	.incbin "baserom_us.gba", 0x54DB6, 0x2
 
-	thumb_func_start sub_08054DBC
-sub_08054DBC:
+	thumb_func_start KaosEndCranky_Destroy
+KaosEndCranky_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x54DBA, 0x2
+
+	thumb_func_start KaosEndCranky_StateEnter
+KaosEndCranky_StateEnter:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -10504,8 +10514,8 @@ _08054E76:
 _08054E80:
 	.word 0x086EE660
 
-	thumb_func_start sub_08054E84
-sub_08054E84:
+	thumb_func_start KaosEndCranky_StateExit
+KaosEndCranky_StateExit:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -10661,8 +10671,8 @@ _08054FBA:
 	bx r0
 	.incbin "baserom_us.gba", 0x54FC2, 0x2
 
-	thumb_func_start sub_08054FC4
-sub_08054FC4:
+	thumb_func_start KaosEndKongBack_Init
+KaosEndKongBack_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x1c]
@@ -10712,18 +10722,23 @@ sub_08054FC4:
 _08055028:
 	.word 0x0000FFD8
 _0805502C:
-	.word sub_080552BC+1
+	.word KaosEndKongBack_StateWalk+1
 
-	thumb_func_start sub_08055030
-sub_08055030:
+	thumb_func_start KaosEndKongBack_Update
+KaosEndKongBack_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x5503A, 0x6
+	.incbin "baserom_us.gba", 0x5503A, 0x2
 
-	thumb_func_start sub_08055040
-sub_08055040:
+	thumb_func_start KaosEndKongBack_Destroy
+KaosEndKongBack_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x5503E, 0x2
+
+	thumb_func_start KaosEndKongBack_SetKiddy
+KaosEndKongBack_SetKiddy:
 	push {lr}
 	ldr r2, [r0, #0x1c]
 	movs r3, #0
@@ -10746,8 +10761,8 @@ sub_08055040:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0805506C
-sub_0805506C:
+	thumb_func_start KaosEndStandIn_Init
+KaosEndStandIn_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -10803,7 +10818,7 @@ _080550C6:
 _080550D0:
 	.word gPartnerActor
 _080550D4:
-	.word sub_08055130+1
+	.word KaosEndStandIn_StateDixieTurn+1
 _080550D8:
 	ldr r0, _080550E4 @ =gGameState
 	ldr r0, [r0, #0x14]
@@ -10841,10 +10856,10 @@ _08055108:
 _08055110:
 	.word gPartnerActor
 _08055114:
-	.word sub_080551A0+1
+	.word KaosEndStandIn_StateKiddyTurn+1
 
-	thumb_func_start sub_08055118
-sub_08055118:
+	thumb_func_start KaosEndStandIn_Update
+KaosEndStandIn_Update:
 	push {lr}
 	ldr r3, [r0, #0x68]
 	ldr r1, [r3, #0x10]
@@ -10854,10 +10869,14 @@ sub_08055118:
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x5512C, 0x4
 
-	thumb_func_start sub_08055130
-sub_08055130:
+	thumb_func_start KaosEndStandIn_Destroy
+KaosEndStandIn_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x5512E, 0x2
+
+	thumb_func_start KaosEndStandIn_StateDixieTurn
+KaosEndStandIn_StateDixieTurn:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x10]
@@ -10875,7 +10894,7 @@ sub_08055130:
 	b _0805515E
 	.incbin "baserom_us.gba", 0x5514E, 0x2
 _08055150:
-	.word sub_08055210+1
+	.word KaosEndStandIn_StateDixieLeave+1
 _08055154:
 	ldr r0, [r4, #0x1c]
 	movs r1, #6
@@ -10900,7 +10919,7 @@ _0805515E:
 	str r0, [r4, #0x5c]
 	b _08055198
 _08055180:
-	.word sub_08055210+1
+	.word KaosEndStandIn_StateDixieLeave+1
 _08055184:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x80
@@ -10917,8 +10936,8 @@ _08055198:
 	bx r0
 	.incbin "baserom_us.gba", 0x5519E, 0x2
 
-	thumb_func_start sub_080551A0
-sub_080551A0:
+	thumb_func_start KaosEndStandIn_StateKiddyTurn
+KaosEndStandIn_StateKiddyTurn:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x10]
@@ -10959,7 +10978,7 @@ _080551CA:
 	b _08055204
 	.incbin "baserom_us.gba", 0x551EA, 0x2
 _080551EC:
-	.word sub_08055264+1
+	.word KaosEndStandIn_StateKiddyLeave+1
 _080551F0:
 	ldr r0, [r4, #0x1c]
 	movs r1, #0x80
@@ -10976,10 +10995,10 @@ _08055204:
 	bx r0
 	.incbin "baserom_us.gba", 0x5520A, 0x2
 _0805520C:
-	.word sub_08055264+1
+	.word KaosEndStandIn_StateKiddyLeave+1
 
-	thumb_func_start sub_08055210
-sub_08055210:
+	thumb_func_start KaosEndStandIn_StateDixieLeave
+KaosEndStandIn_StateDixieLeave:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -11022,10 +11041,10 @@ _08055258:
 _0805525C:
 	.word 0xFFFFEC00
 _08055260:
-	.word 0x080552B9
+	.word KaosEndStandIn_StateDone+1
 
-	thumb_func_start sub_08055264
-sub_08055264:
+	thumb_func_start KaosEndStandIn_StateKiddyLeave
+KaosEndStandIn_StateKiddyLeave:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -11054,7 +11073,7 @@ _0805527A:
 	adds r0, r0, r2
 	cmp r1, r0
 	ble _080552A4
-	bl sub_08055458
+	bl KaosCapsule_SignalKongLeft
 	ldr r0, _080552B4 @ =0x080552B9
 	str r0, [r4, #0x5c]
 _080552A4:
@@ -11067,11 +11086,15 @@ _080552AC:
 _080552B0:
 	.word gCamera
 _080552B4:
-	.word 0x080552B9
-	.incbin "baserom_us.gba", 0x552B8, 0x4
+	.word KaosEndStandIn_StateDone+1
 
-	thumb_func_start sub_080552BC
-sub_080552BC:
+	thumb_func_start KaosEndStandIn_StateDone
+KaosEndStandIn_StateDone:
+	bx lr
+	.incbin "baserom_us.gba", 0x552BA, 0x2
+
+	thumb_func_start KaosEndKongBack_StateWalk
+KaosEndKongBack_StateWalk:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -11157,8 +11180,8 @@ _08055356:
 _0805535C:
 	.word 0x086EE688
 
-	thumb_func_start sub_08055360
-sub_08055360:
+	thumb_func_start KaosCapsule_Init
+KaosCapsule_Init:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0xed
@@ -11261,18 +11284,23 @@ _0805543C:
 _08055440:
 	.word 0xFFFFD800
 _08055444:
-	.word sub_08055478+1
+	.word KaosCapsule_StateFall+1
 
-	thumb_func_start sub_08055448
-sub_08055448:
+	thumb_func_start KaosCapsule_Update
+KaosCapsule_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x55452, 0x6
+	.incbin "baserom_us.gba", 0x55452, 0x2
 
-	thumb_func_start sub_08055458
-sub_08055458:
+	thumb_func_start KaosCapsule_Destroy
+KaosCapsule_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x55456, 0x2
+
+	thumb_func_start KaosCapsule_SignalKongLeft
+KaosCapsule_SignalKongLeft:
 	push {lr}
 	movs r0, #0x8e
 	lsls r0, r0, #1
@@ -11289,8 +11317,8 @@ sub_08055458:
 _08055474:
 	.word gActorList
 
-	thumb_func_start sub_08055478
-sub_08055478:
+	thumb_func_start KaosCapsule_StateFall
+KaosCapsule_StateFall:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -11372,7 +11400,7 @@ _080554BC:
 	adds r1, r5, #0
 	adds r1, #0xa4
 	str r0, [r1]
-	bl sub_08054C98
+	bl RescuedKong_SetDiddy
 _08055524:
 	ldr r0, [r7]
 	adds r0, #1
@@ -11399,7 +11427,7 @@ _08055524:
 _08055554:
 	.word 0x0000011D
 _08055558:
-	.word sub_080555B8+1
+	.word KaosCapsule_StateCutscene+1
 _0805555C:
 	adds r0, r6, #0
 	movs r1, #0xa0
@@ -11448,8 +11476,8 @@ _080555B0:
 _080555B4:
 	.word 0xBFFF0000
 
-	thumb_func_start sub_080555B8
-sub_080555B8:
+	thumb_func_start KaosCapsule_StateCutscene
+KaosCapsule_StateCutscene:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -11504,7 +11532,7 @@ _0805561A:
 	ldr r0, [r0]
 	mov pc, r0
 _08055624:
-	.word sub_08054D14+1
+	.word RescuedKong_StateTalk+1
 _08055628:
 	.word gCamera
 _0805562C:
@@ -11555,9 +11583,9 @@ _08055664:
 	str r4, [r7]
 	b _08055882
 _0805569C:
-	.word sub_08054D14+1
+	.word RescuedKong_StateTalk+1
 _080556A0:
-	.word sub_08054CEC+1
+	.word RescuedKong_StateStand+1
 _080556A4:
 	.word 0x00000197
 _080556A8:
@@ -11599,9 +11627,9 @@ _080556BC:
 	movs r0, #2
 	b _08055880
 _080556F4:
-	.word sub_08054CEC+1
+	.word RescuedKong_StateStand+1
 _080556F8:
-	.word sub_08054D14+1
+	.word RescuedKong_StateTalk+1
 _080556FC:
 	.word gCamera
 _08055700:
@@ -11635,7 +11663,7 @@ _08055710:
 	b _08055880
 	.incbin "baserom_us.gba", 0x5573A, 0x2
 _0805573C:
-	.word sub_08054CEC+1
+	.word RescuedKong_StateStand+1
 _08055740:
 	.word gCamera
 _08055744:
@@ -11757,7 +11785,7 @@ _080557FC:
 	adds r1, r6, #0
 	adds r1, #0xb0
 	str r0, [r1]
-	bl sub_08055040
+	bl KaosEndKongBack_SetKiddy
 	adds r0, r6, #0
 	adds r0, #0xa8
 	ldr r1, [r0]
@@ -11771,7 +11799,7 @@ _08055848:
 _0805584C:
 	.word gCamera
 _08055850:
-	.word sub_08054E84+1
+	.word KaosEndCranky_StateExit+1
 _08055854:
 	adds r0, r6, #0
 	adds r0, #0xac
@@ -11804,8 +11832,8 @@ _08055882:
 	bx r0
 	.incbin "baserom_us.gba", 0x5588A, 0x2
 
-	thumb_func_start sub_0805588C
-sub_0805588C:
+	thumb_func_start ExitRoomWarp_Init
+ExitRoomWarp_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r4, #0
@@ -11830,16 +11858,21 @@ sub_0805588C:
 	bx r0
 	.incbin "baserom_us.gba", 0x558BE, 0x2
 
-	thumb_func_start sub_080558C0
-sub_080558C0:
+	thumb_func_start ExitRoomWarp_Update
+ExitRoomWarp_Update:
 	push {lr}
-	bl sub_080558D0
+	bl ExitRoomWarp_HandleMessage
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x558CA, 0x6
+	.incbin "baserom_us.gba", 0x558CA, 0x2
 
-	thumb_func_start sub_080558D0
-sub_080558D0:
+	thumb_func_start ExitRoomWarp_Destroy
+ExitRoomWarp_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x558CE, 0x2
+
+	thumb_func_start ExitRoomWarp_HandleMessage
+ExitRoomWarp_HandleMessage:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x94
@@ -11867,18 +11900,33 @@ _080558FC:
 	.word gPlayerData
 _08055900:
 	.word 0x0000034A
-	.incbin "baserom_us.gba", 0x55904, 0x10
 
-	thumb_func_start sub_08055914
-sub_08055914:
+	thumb_func_start FlameBurst_Init
+FlameBurst_Init:
+	ldr r2, [r0, #0x1c]
+	movs r1, #0xfc
+	strb r1, [r2]
+	ldr r1, _08055910 @ =0x08055925
+	str r1, [r0, #0x5c]
+	bx lr
+_08055910:
+	.word FlameBurst_StateWait+1
+
+	thumb_func_start FlameBurst_Update
+FlameBurst_Update:
 	push {lr}
 	bl Actor_CommitState
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x5591E, 0x6
+	.incbin "baserom_us.gba", 0x5591E, 0x2
 
-	thumb_func_start sub_08055924
-sub_08055924:
+	thumb_func_start FlameBurst_Destroy
+FlameBurst_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x55922, 0x2
+
+	thumb_func_start FlameBurst_StateWait
+FlameBurst_StateWait:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x10]
@@ -11910,10 +11958,10 @@ _08055954:
 	bx r0
 	.incbin "baserom_us.gba", 0x5595A, 0x2
 _0805595C:
-	.word sub_08055960+1
+	.word FlameBurst_StateBurst+1
 
-	thumb_func_start sub_08055960
-sub_08055960:
+	thumb_func_start FlameBurst_StateBurst
+FlameBurst_StateBurst:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -11944,7 +11992,7 @@ _08055990:
 	bx r0
 	.incbin "baserom_us.gba", 0x55996, 0x2
 _08055998:
-	.word sub_08055924+1
+	.word FlameBurst_StateWait+1
 
 	thumb_func_start LevelFlagpole_Init
 LevelFlagpole_Init:
@@ -12336,8 +12384,8 @@ _08055C84:
 _08055C88:
 	.word gPartnerActor
 
-	thumb_func_start sub_08055C8C
-sub_08055C8C:
+	thumb_func_start BreakableWall_Init
+BreakableWall_Init:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x50
 	adds r6, r0, #0
@@ -12549,11 +12597,11 @@ _08055E2C:
 _08055E34:
 	.word 0xFFFFE000
 
-	thumb_func_start sub_08055E38
-sub_08055E38:
+	thumb_func_start BreakableWall_Update
+BreakableWall_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08055EF8
+	bl BreakableWall_HandleMessage
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -12600,7 +12648,7 @@ sub_08055E38:
 	bhi _08055EA8
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_0801E1FC
+	bl Effect_SpawnSplinters
 	b _08055EBC
 _08055EA8:
 	lsls r0, r1, #0x10
@@ -12611,7 +12659,7 @@ _08055EA8:
 	rsbs r2, r2, #0
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_08055F24
+	bl BreakableWall_SpawnDebris
 _08055EBC:
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
@@ -12643,8 +12691,8 @@ _08055EF0:
 	bx r0
 	.incbin "baserom_us.gba", 0x55EF6, 0x2
 
-	thumb_func_start sub_08055EF8
-sub_08055EF8:
+	thumb_func_start BreakableWall_HandleMessage
+BreakableWall_HandleMessage:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, #0x9c
@@ -12666,10 +12714,14 @@ _08055F14:
 	str r0, [r1]
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x55F20, 0x4
 
-	thumb_func_start sub_08055F24
-sub_08055F24:
+	thumb_func_start BreakableWall_Destroy
+BreakableWall_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x55F22, 0x2
+
+	thumb_func_start BreakableWall_SpawnDebris
+BreakableWall_SpawnDebris:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -12843,8 +12895,8 @@ _08056080:
 _08056084:
 	.word 0x0000FC80
 
-	thumb_func_start sub_08056088
-sub_08056088:
+	thumb_func_start BreakablePlank_Init
+BreakablePlank_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, [r7, #0x1c]
@@ -12935,8 +12987,8 @@ _0805613C:
 _08056140:
 	.word gBackground
 
-	thumb_func_start sub_08056144
-sub_08056144:
+	thumb_func_start BreakablePlank_Update
+BreakablePlank_Update:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -12980,7 +13032,7 @@ sub_08056144:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
 	adds r1, r1, r3
-	bl sub_0801E1FC
+	bl Effect_SpawnSplinters
 	adds r0, r5, #0
 	bl Actor_MarkPlacementDone
 	str r4, [r5, #0x68]
@@ -13008,7 +13060,7 @@ _080561D8:
 	str r0, [r1]
 _080561DC:
 	adds r0, r5, #0
-	bl sub_08056200
+	bl BreakablePlank_ClearMessage
 	adds r0, r5, #0
 	adds r0, #0x8c
 	movs r1, #0
@@ -13021,10 +13073,15 @@ _080561F2:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x561FA, 0x6
+	.incbin "baserom_us.gba", 0x561FA, 0x2
 
-	thumb_func_start sub_08056200
-sub_08056200:
+	thumb_func_start BreakablePlank_Destroy
+BreakablePlank_Destroy:
+	bx lr
+	.incbin "baserom_us.gba", 0x561FE, 0x2
+
+	thumb_func_start BreakablePlank_ClearMessage
+BreakablePlank_ClearMessage:
 	adds r0, #0xc8
 	movs r1, #0
 	str r1, [r0]
@@ -18551,7 +18608,7 @@ _08059000:
 _0805900A:
 	ldr r1, [r5, #0x10]
 	adds r0, r3, #0
-	bl sub_08061C38
+	bl Player_CollectItem
 	b _080591D0
 _08059014:
 	movs r0, #0xfe
@@ -18596,7 +18653,7 @@ _08059060:
 	ldr r0, [r0]
 	adds r1, r3, #0
 	adds r2, r5, #0
-	bl sub_08061BDC
+	bl Player_GrantInvincibility
 	b _080591D0
 	.incbin "baserom_us.gba", 0x5906E, 0x2
 _08059070:
@@ -19158,7 +19215,7 @@ _08059482:
 	ldr r1, [r5, #0x1c]
 	movs r0, #0xff
 	strb r0, [r1, #4]
-	ldr r1, _0805951C @ =0x030008A4
+	ldr r1, _0805951C @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08059520 @ =gGameState
@@ -19225,7 +19282,7 @@ _08059514:
 _08059518:
 	.word 0x086EDB2C
 _0805951C:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _08059520:
 	.word gGameState
 _08059524:
@@ -27632,7 +27689,7 @@ _0805D49E:
 	ldr r1, [r5, #0x1c]
 	movs r0, #0xff
 	strb r0, [r1, #4]
-	ldr r1, _0805D538 @ =0x030008A4
+	ldr r1, _0805D538 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _0805D53C @ =gGameState
@@ -27699,7 +27756,7 @@ _0805D530:
 _0805D534:
 	.word 0x086EE374
 _0805D538:
-	.word 0x030008A4
+	.word gActorUnfreezeRequest
 _0805D53C:
 	.word gGameState
 _0805D540:

@@ -907,6 +907,10 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
 Reported for the 2005-05-06 build (cartridge labelled v0.6). Items marked [ROM] are confirmed here.
 
 * Actor streaming: 16 box shapes instead of 17. Retail added shape 16 (a wide range) for the "No Animal" signs [ROM].
+* Actor classes: 365 instead of 373. US classes 328-372 are prototype classes 320-364 (same callbacks, placement and
+  allocation sizes), so the 8 retail-only classes all sit below US 320 [ROM].
+* Animation bank ids are shifted in places: prototype = US + 4 for banks 0x13D-0x155, US + 0xE for 0x1A6-0x1B7,
+  and US + 5 for the intro banks 0x176-0x179 [ROM].
 * Boot and title:
   * No health/safety screen [ROM: record 206 is "NOT USED" and the frontend screen table has no warning screen].
   * Title opens with an iris instead of a fade.
