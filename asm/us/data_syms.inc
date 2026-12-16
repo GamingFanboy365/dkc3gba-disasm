@@ -254,4 +254,7 @@
 	.set gSongHeaderPtrs, 0x08701AC0
 	.set gSongHeaders, 0x08701B3C
 	.set gSongTrackPtrs, 0x0871E354
+	.set gSndSongCountData, 0x08F2D0C8
+	.set gFontCharMaps, 0x08F2D0D4
 	.set gFontTable, 0x08F2DF34
+	.set gStaleLinkTail, 0x08F2DF44

@@ -11,6 +11,19 @@ The '''fonts''' of ''[[Donkey Kong Country 3 (Game Boy Advance)]]'' are the game
 == Font table ==
 <code>GetFont(flags)</code> returns the descriptor <code>gFontTable[flags &amp; 0xFF]</code>. In JP it switches to font 4 or 5 when the string has flag <code>0x2000</code> (16-bit Japanese text).
 
+<code>gFontTable</code> is a list of pointers to the 0x18-byte descriptors. It is the last game data in the ROM, after the sound data: the char maps (0x380 bytes each, codes <code>0x20</code>-<code>0xFF</code>), then the descriptors, then the table.
+{| class="wikitable"
+! Version !! Char maps !! Descriptors !! <code>gFontTable</code>
+|-
+| US || <code>0x08F2D0D4</code> (fonts 0-3) || <code>0x08F2DED4</code> || <code>0x08F2DF34</code>
+|-
+| EU || <code>0x08F4AF84</code> || <code>0x08F4BD84</code> || <code>0x08F4BDE4</code>
+|-
+| JP || <code>0x08F33488</code> (fonts 4 and 5 use the maps of fonts 0 and 1) || <code>0x08F34288</code> || <code>0x08F34318</code>
+|-
+| Prototype || <code>0x08F52708</code> || <code>0x08F53508</code> || <code>0x08F53568</code>
+|}
+
 == Descriptor ==
 {| class="wikitable"
 ! Offset !! Type !! Meaning

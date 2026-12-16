@@ -28,7 +28,7 @@ There are '''31 song headers''' (prototype 32), each 0x14 bytes, with a list of 
 |-
 | <code>+0x10</code> || ptr || instrument pool (<code>gInstrumentTable</code>)
 |}
-All songs share the same program map and pool. The track counts are 9 9 9 8 8 9 9 6 7 5 5 8 10 9 8 7 10 7 7 7 9 8 9 8 4 7 9 8 7 3 9: '''238 tracks''' (prototype 250). The 238 track pointers form one list (US <code>0x0871E354</code>) pointing to byte-aligned streams (US <code>0x08E970ED</code>-<code>0x08F2C6CF</code>). The sequence data is byte-identical in the three retail versions; only its address changes.
+All songs share the same program map and pool. The track counts are 9 9 9 8 8 9 9 6 7 5 5 8 10 9 8 7 10 7 7 7 9 8 9 8 4 7 9 8 7 3 9: '''238 tracks''' (prototype 250). After the streams the ROM holds two words, the song count (31) and the sound-effect count (203); retail code never reads them, but the prototype driver reads its copy (32 and 194). The 238 track pointers form one list (US <code>0x0871E354</code>) pointing to byte-aligned streams (US <code>0x08E970ED</code>-<code>0x08F2D0C5</code>; the last one starts at <code>0x08F2C6CF</code>). The streams follow the samples directly; see [[ROM map]] for the other versions. The sequence data is byte-identical in the three retail versions; only its address changes.
 
 Which song a room plays is the [[Level table]] record's <code>+0x38</code>. Songs 7 (Bonus Lose), 15 (Win Level), 16 (Win Bonus) and 26 (Chase) are used by no record and started by code.
 
@@ -69,9 +69,9 @@ Controllers:
 |-
 | <code>0x14</code>-<code>0x17</code> || per-channel override of attack, decay rate, sustain level and release rate (&ge; <code>0x80</code> = use the instrument's value)
 |-
-| <code>0x18</code> || no effect (used only in song 2, tracks 1 and 8, value 100)
+| <code>0x18</code> || no effect: the driver has no case for it. Used only in song 2 (Northern Kremisphere), tracks 1 and 8, value 100, each time right after controllers <code>0x15</code>-<code>0x17</code> [tentative: a fifth envelope override that was never implemented]
 |-
-| <code>0x64</code> || stored to a table that nothing reads; used by no song
+| <code>0x64</code> || stored to a per-channel table (<code>0x030013F0</code>, prototype <code>0x030014C0</code>) that nothing reads in any version (also checked in an emulator); used by no song
 |-
 | <code>0x66</code> / <code>0x67</code> || loop start (save the stream position) / loop jump (restore it); loops forever
 |-

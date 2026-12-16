@@ -248,3 +248,4 @@
 	.set gSongHeaders, 0x0871F9EC
 	.set gSongTrackPtrs, 0x0873C204
 	.set gFontTable, 0x08F4BDE4
+	.set gStaleLinkTail, 0x08F4BDF4

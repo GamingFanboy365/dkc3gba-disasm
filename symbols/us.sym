@@ -525,6 +525,8 @@
 08701AC0 gSongHeaderPtrs                 ; data. 31 pointers to gSongHeaders entries
 08701B3C gSongHeaders                    ; data. 31 x 0x14-byte song headers (480 PPQN)
 0871E354 gSongTrackPtrs                  ; data. 238 track stream pointers
+08F2D0C8 gSndSongCountData               ; data. u32 31 songs, u32 203 sound effects; unreferenced in retail (the prototype's copy at 0x08F526FC is read)
+08F2D0D4 gFontCharMaps                   ; data. 4 char maps of 0x380 bytes (codes 0x20-0xFF, {u8 glyph, u8 accent, u8 width, 0}), then the font descriptors at 0x08F2DED4
 0300101C gLanguage                       ; data. text bank index (EU 0-4: English, French, Spanish, Italian, German); saved in the global block +8
 080A3B94 GlobalState_SetDefaults         ; language 0, volumes 0x100 (new global save)
 08077F90 WarningScreen_Init              ; frontend screen 0 init
@@ -692,6 +694,7 @@
 0800F104 MeasureText                     ; (str, flags): width -> 0x03001014, height -> 0x03001008, glyph count -> 0x03001020
 0800EEE8 TextSprite_Create               ; (str, flags): measures the text, allocates a sprite and renders the glyphs into OBJ VRAM
 08F2DF34 gFontTable                      ; data. font descriptors {u16 glyph w, line h, cell h, ..., +0xE tiles/glyph, +0x10 chars resource, +0x12 ?, +0x14 char map}
+08F2DF44 gStaleLinkTail                  ; data. unreferenced leftover of an older link (0x08F2DF44-0x08FBBE90 = 0x08E9FF9C-0x08F2DEE8, shift +0x8DFA8; stale font table 0x08FBBEDC, stale newlib data to 0x08FBC660), then FF
 08091DAC FunkyChallenge_GetRoom          ; (0-3) -> Cobra Track room 0xB7/0xB9/0xB8/0xEA (prototype: 5 challenges, 4 -> 0xEB)
 08091DE0 FunkyRoom_GetChallenge          ; inverse of FunkyChallenge_GetRoom
 08009C34 Sprite_AllocFromPool            ; pops gFreeSprites (linked through +0x30)
@@ -1874,7 +1877,7 @@
 0809C53C HutBaffle_UpdateMenu            ; menu input + draw (Menu at state +0x14); returns the choice
 0809C558 HutBaffle_CloseMenu             ; frees the menu
 0809F904 HutFunky_Init                   ; hut 10 (Funky's Rentals hut, room 187)
-0809FB20 HutFunky_Update                 ; hut 10
+0809FB20 HutFunky_Update                 ; hut 10; text code 0x0F as the next typed character (0x0809FBCE) -> Player_RestorePartner at class-3 marker 10 (Kiddy appears on "cousin Kiddy Kong")
 0809F324 HutCranky_Init                  ; hut 11 (Cranky, room 199)
 0809F4E8 HutCranky_Update                ; hut 11. Fee once per course: flag 0x5C + course; price 1 for course 0, else 2 Bear Coins. Perfect run: texts 184/183 and Banana Bird flag 0x4C
 0809F7E0 HutCranky_Draw                  ; hut 11 draw callback
@@ -1947,8 +1950,8 @@
 080A7810 Room_IsIcy                      ; (room) -> record +0x14 bit 6: Skidda's Row, Tearaway Toboggan, Lemguin Lunge + their BRs [tentative meaning]
 080A7870 Room_TestFlag80                 ; (room) -> record +0x14 bit 7: Demolition Drainpipe, Surf's Up, Tearaway Toboggan (+BRs)
 080A7888 Room_TestFlag100                ; (room) -> record +0x14 bit 8: room has rope/hook grabbing; gates the grab block in PlayerKong_UpdateOnLand and Kiddy_PhysicsLand
-080A78B8 Room_TestFlag2000               ; (room) -> record +0x14 bit 13: rope grab y snaps to the nearest 24-px line (same effect as bit 14): Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc (+BRs)
-080A78D0 Room_TestFlag4000               ; (room) -> record +0x14 bit 14: same as bit 13: Konveyor Rope Klash, Koindozer Klamber, Stampede Sprint (+BRs)
+080A78B8 Room_TestFlag2000               ; (room) -> record +0x14 bit 13: hanging-rope rows use the 12-px-shifted 24-px phase (jump grab rounds to the nearest line +1, climb floors +1; unflagged +13); same code as bit 14 in every reader: Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc (+BRs)
+080A78D0 Room_TestFlag4000               ; (room) -> record +0x14 bit 14: same effect as bit 13 (shifted rope phase): Konveyor Rope Klash, Koindozer Klamber, Stampede Sprint (+BRs)
 080A7828 Room_TestFlag20000              ; (room) -> record +0x14 bit 17: same rooms as bit 6 (Skidda's Row, Tearaway Toboggan, Lemguin Lunge)
 080A7840 Room_TestFlag10000              ; (room) -> record +0x14 bit 16: Demolition/Dingy Drainpipe, Low-G Labyrinth, Surf's Up, Poisonous Pipeline (+BRs)
 080A7910 Room_TestFlag40000              ; (room) -> record +0x14 bit 18: Ellie can draw and squirt water: Trev's Test Level, Bobbing Barrel Brawl, Tracker Barrel Trek, Squirt's Showdown
@@ -4745,8 +4748,8 @@
 080AB7F8 HudEnemyCount_GetCount          ; returns gHudEnemyCount +0x7C
 080ABF0C BonusRoom_SpawnNextGreenBanana  ; spawns the next green banana at a random placement off screen
 080AC450 Bonus_IsChallengeComplete       ; gates BonusCoin_StateHidden; boss rooms and bonus types 1-4
-080AD410 Bananas_UpdateAnimSprite        ; 0x03000FF4, anim 0x1B
-080AD49C Bananas_Draw                    ; draw callback; collects by distance to the player
+080AD410 Bananas_UpdateAnimSprite        ; 0x03000FF4, anim bank 0x1B (BananaBunch, ping-pong): the art of flagged layout bananas
+080AD49C Bananas_Draw                    ; draw callback; collects by distance to the player; layout flag bit = banana bunch (32x32 OBJ from the 0x03000FF4 sprite, collected with BananaBunchCollected_Spawn(x, y, 10))
 080AD8D8 FlyingBananas_DrawAndCollect    ; flying bananas
 080ADC84 SndArm_MixChannel               ; arm. mixes one channel (SndArm_MixChannelSamples); stops mixing when the channel budget (0x03001410) runs out
 080ADD04 SndArm_SkipChannelFrame         ; arm. advances an unmixed channel's sample position by one frame and handles loop end (types 1/3 stop with state 0x10, 2/4 loop) [tentative]
@@ -5619,7 +5622,7 @@
 080AE314 SndArm_UpdateSong               ; arm. missed by generator (IWRAM copy 0x03003234, called by Snd_ProcessSongRequest): per track, subtract the tick rate and run due events (low nibble = event via gSndSongEventTable, high nibble = channel); all tracks ended -> current song -1
 080AE3E4 gSndSongEventTable              ; data. 13 x s32 offsets of the song event handlers, relative to the dispatch in SndArm_UpdateSong
 080AE4F8 SndArm_SongEvNoteOff            ; arm. missed by generator. song event: (key, velocity): matching playing channels -> state 0x12 (release)
-080AE550 SndArm_SongEvControl            ; arm. missed by generator. song event: controller: 1 vibrato depth 0x030012F0, 7 volume 0x03001380, 0x64 -> 0x030013F0, 0x66/0x67 loop start/jump (0x030012B0), 0x68 marker, 0x7E/0x7F mono on/off, 0x14-0x17 envelope overrides 0x030023F0
+080AE550 SndArm_SongEvControl            ; arm. missed by generator. song event: controller: 1 vibrato depth 0x030012F0, 7 volume 0x03001380, 0x64 -> 0x030013F0 (never read; no song uses it), 0x66/0x67 loop start/jump (0x030012B0), 0x68 marker, 0x7E/0x7F mono on/off, 0x14-0x17 envelope overrides 0x030023F0; others (0x18 in song 2) ignored
 080AE680 SndArm_SongEvProgram            ; arm. missed by generator. song event: program change via the song map 0x0300129C and instruments 0x03002A10 -> 0x03001470[track]; clears the envelope overrides
 080AE6C4 SndArm_SongEvSkip1              ; arm. missed by generator. song event: skips one data byte
 080AE6CC SndArm_SongEvPitchBend          ; arm. missed by generator. song event: pitch bend -> 0x03001420[track]

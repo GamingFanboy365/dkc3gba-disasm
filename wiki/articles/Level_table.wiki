@@ -41,13 +41,13 @@ Records are <code>0x9C</code> bytes; record n is at <code>base + n * 0x9C</code>
 |-
 | <code>+0x14</code> || u32 || flags (below) || many
 |-
-| <code>+0x18</code> || s32 || no reader; 0, or -1 on SPRITE GRID, SAVE PAGE, WORLDMAP PAUSE and FRONTEND || -
+| <code>+0x18</code> || s32 || no reader in any version; 0, or -1 on SPRITE GRID, SAVE PAGE, WORLDMAP PAUSE and FRONTEND || -
 |-
 | <code>+0x1C</code> || s32 || level number including bosses (the level-status slot); -1 = none || <code>Room_SetLevelStatus</code> <code>0x080A3DE4</code>, <code>FindRoomByLevelNumber</code> <code>0x080A7970</code>
 |-
 | <code>+0x20</code> || s32 || parent room: a level's world map (153-162); a bonus or exit room's level || <code>WorldMap_GetAreaOfRoom</code> <code>0x0808FC24</code>
 |-
-| <code>+0x24</code> || s32 || no reader; 1 only on the underwater levels and their exit rooms [tentative] || -
+| <code>+0x24</code> || s32 || no reader in any version; 1 on Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish, Exit Fish Food Frenzy and Exit Ripcurl Reef, 0 elsewhere (see below) || -
 |-
 | <code>+0x28</code> || s32 || DK Coin id (level number without bosses; exit rooms share their level's) || <code>Room_GetDkCoinId</code> <code>0x080A7768</code>
 |-
@@ -99,7 +99,7 @@ The music field is shown to be the song number by its groupings: all bosses shar
 |-
 | <code>0x1000</code> || caves (Banana Bird and Brothers Bear caves)
 |-
-| <code>0x2000</code> / <code>0x4000</code> || rope grid: the grab height snaps to a 24-pixel grid. Always tested together with the same effect. <code>0x2000</code>: Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc; <code>0x4000</code>: Konveyor Rope Klash, Koindozer Klamber, Stampede Sprint (and their bonus rooms)
+| <code>0x2000</code> / <code>0x4000</code> || rope phase: hanging-rope rows use a 24-pixel grid shifted by 12 pixels (below). Every reader in every version, the prototype included, tests 0x2000 and then 0x4000 and runs the same code for either. <code>0x2000</code>: Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc; <code>0x4000</code>: Konveyor Rope Klash, Koindozer Klamber, Stampede Sprint (and their bonus rooms)
 |-
 | <code>0x8000</code> || End Sequence
 |-
@@ -114,6 +114,18 @@ The music field is shown to be the song number by its groupings: all bosses shar
 | <code>0x100000</code> || hero pages (HEROPAGE 1-3)
 |}
 In retail all used flags together make <code>0x1FFFFF</code>. The prototype's record 206 has <code>0xFFFFFFFF</code>.
+
+=== Rope phase (0x2000 / 0x4000) ===
+A Kong grabs a horizontal hanging rope (zone type 7, see [[Room object lists]]) on a 24-pixel grid of rows. The flags only move that grid by 12 pixels:
+* Grabbing from a jump (<code>PlayerKong_UpdateOnLand</code> and its Kiddy twin) takes y - 27 pixels. With a flag it rounds to the nearest row and adds 1 pixel; without one it rounds down and adds 13.
+* Climbing up into a rope (<code>Dixie_StateClimb</code>, <code>Kiddy_StateClimb</code>) rounds down and adds 1 pixel with a flag, 13 without.
+* The unused <code>Zones_GetHangRopeRow</code> uses a row offset of -1 with a flag and 11 without.
+The data match: the rope zones start at y mod 24 = 16 or 18 in the flagged rooms that have ropes (Fire-Ball Frenzy, Blazing Bazukas, Konveyor Rope Klash, Koindozer Klamber and the two Konveyor Rope Klash bonus rooms), and at 4, 6 or 8 in the other rope levels (Lakeside Limbo, Kreeping Klasps, Krevice Kreepers, Stormy Seas, Ropey Rumpus, Criss Kross Cliffs). Either way the Kong hangs 12 pixels below the rope's top. Kaos Karnage, Krack Shot Kroc, Stampede Sprint and the other flagged bonus rooms have no hanging ropes, so the flag does nothing there. No code tells 0x2000 from 0x4000, so why both exist is unknown; the 0x4000 rooms include the conveyor-rope rooms [tentative: once meant for moving ropes].
+
+=== Fields without a reader ===
+No instruction reads <code>+0x18</code> or <code>+0x24</code> in any version (checked for every access through a record pointer, and in an emulator with read watches on the US table). Their values are the same in all four versions.
+* <code>+0x18</code> is -1 only on four screens (SPRITE GRID, SAVE PAGE, WORLDMAP PAUSE, FRONTEND).
+* <code>+0x24</code> is 1 on four underwater levels and two of their exit rooms. It is not a complete underwater mark: Exit Bazza's Blockade and Exit Floodlit Fish have 0 although their records otherwise match Exit Fish Food Frenzy's, and so does the underwater boss room Barbos's Barrier. The underwater effects are chosen by room number in <code>RoomFx_Init</code>. What the field was for is unknown.
 
 == Bonus types (+0x40) ==
 {| class="wikitable"

@@ -75,7 +75,10 @@ Bytes below <code>0x20</code> (except <code>0x0A</code>) are drawn as small anim
 |-
 | <code>0x0F</code>-<code>0x12</code> || no sprite || 0
 |}
-JP adds <code>0xFE0F</code>-<code>0xFE12</code>, which can never match because the lookup compares one byte; the prototype stops at <code>0x0F</code>. Code <code>0x0F</code> follows "Kiddy Kong" in the US, EU and prototype text and draws nothing. The French bank has <code>0x09</code> twice, which would draw a Right-arrow inside a sentence. Otherwise no text uses the button icons.
+For the codes without a sprite <code>TextIcon_Place</code> allocates nothing and the width is 0, so they are invisible.
+JP adds <code>0xFE0F</code>-<code>0xFE12</code>, which can never match because the lookup compares one byte; the prototype stops at <code>0x0F</code>.
+* '''<code>0x0F</code> is a cue.''' It appears once, after "cousin Kiddy Kong" in Funky's first speech (US and JP id 134, EU 136, prototype 131). While the text types out, <code>HutFunky_Update</code> checks whether the next character is <code>0x0F</code> and, if so, brings Kiddy in at the hut's marker 10 (<code>Player_RestorePartner</code>), so he appears as Funky names him. The same call runs when the speech ends, which is when he appears in French: the French bank lacks the <code>0x0F</code>. JP writes <code>0xFE0F</code>; the check reads the low byte, so it works there too.
+* <code>0x10</code>-<code>0x12</code> never occur in the Latin banks. In JP, <code>0xFE10</code>-<code>0xFE12</code> are the number and name tokens, which the code replaces before the text is drawn [tentative: the icon entries are placeholders for them]. The French bank has <code>0x09</code> twice, which would draw a Right-arrow inside a sentence. Otherwise no text uses the button icons.
 
 == Japanese text ==
 JP strings (flag <code>0x2000</code>) are 16-bit:
@@ -108,6 +111,10 @@ JP strings (flag <code>0x2000</code>) are 16-bit:
 | <code>TextCache_LoadForGameMode</code> || <code>0x080DD83C</code> || <code>0x080DE9EC</code> || <code>0x080DEE8C</code> || <code>0x080D73CC</code>
 |-
 | <code>TextBox_RenderPage</code> || <code>0x0800E26C</code> || <code>0x0800E478</code> || <code>0x0800E528</code> || <code>0x0800E20C</code>
+|-
+| <code>TextBox_Update</code> || <code>0x0800E368</code> || <code>0x0800E574</code> || <code>0x0800E708</code> || <code>0x0800E308</code>
+|-
+| <code>TextIcon_Place</code> || <code>0x0800D3D4</code> || <code>0x0800D5E0</code> || <code>0x0800D660</code> || <code>0x0800D320</code>
 |-
 | <code>TextSprite_Create</code> || <code>0x0800EEE8</code> || <code>0x0800F0F4</code> || <code>0x0800F56C</code> || <code>0x0800EE80</code>
 |-

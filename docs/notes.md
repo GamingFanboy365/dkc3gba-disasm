@@ -71,7 +71,7 @@ Code also uses the end-of-table address (US `0x087000E4`).
 | `+0x18` | s32 | no reader; 0, or -1 on four screens |
 | `+0x1C` | s32 | **level number** including bosses (level-status slot); `-1` = none |
 | `+0x20` | s32 | **parent room**: a level's world-map room (153-162); a bonus/exit room's level |
-| `+0x24` | s32 | no reader; 1 only on the underwater levels and their exit rooms [tentative] |
+| `+0x24` | s32 | no reader; 1 on four underwater levels and two of their exit rooms (not a complete underwater mark) |
 | `+0x28` | s32 | **DK Coin id** (level number without bosses; exit rooms share their level's) |
 | `+0x2C` | s32 | **Bonus Coin id** (bosses have ids too) |
 | `+0x30` / `+0x34` | u32 | **name**: text id and line |
@@ -115,12 +115,14 @@ green bananas, 5 level warp** (has an intro but no gameplay, and no room uses it
   - Mode 2: layers 0 and 1 both stream. LoadBackground copies layer 0's tile-set id to layer 1 (around `0x0800FE60`), and Background_Init sets layer1+0x1C = layer0+0x1C.
 - `+0x14` flags. See the next section.
 - `+0x18` has **no reader** in any version. It is 0, except -1 on SPRITE GRID, SAVE PAGE, WORLDMAP PAUSE and FRONTEND.
+  - Checked by following every register derived from gLevelTable through the code of all four versions (offsets read: 0x00-0x10, 0x14, 0x1C-0x20, 0x28-0x48 and the layer blocks; no record pointer is stored to memory), and in the emulator with read watches on the US table (rooms 2, 14, 20, 36, 41, 45, 57, 141, 151, 153). Neither +0x18 nor +0x24 is read.
 - `+0x1C` level number (status slot): Room_SetLevelStatus `0x080A3DE4`, Room_GetLevelStatus `0x080A3E30`, LevelStatus_SetAll `0x080A3E78` and FindRoomByLevelNumber `0x080A7970` (which returns 0 when nothing matches and is used only by the status counters).
 - `+0x20` parent room. A level holds its world-map room (153-162); a bonus/exit room holds its level's room.
   - Readers: WorldMap_GetAreaOfRoom `0x0808FC24` (walks the chain up to a map room), Room_GetParentMapIndex `0x0808FCB0`, WorldMap_GetNodeLevelIndex `0x0808FB44` (the first boss record whose +0x20 is the map), CountRoomsInGroup `0x080A779C` and CountCollectedBonusCoinsInGroup `0x080A77D0` (used by Level_AllBonusCoinsCollected).
   - Data anomaly: Exit Fish Food Frenzy (room 151) has +0x20 = 1 (Trev's Test Level) instead of its level.
   - Data anomaly: BR3 Stampede Sprint (233) has +0x20 = 233 (itself), so it is never counted for Stampede Sprint (51). WorldMap_GetAreaOfRoom(233) would never end, but the world map is never entered from a bonus room, so it cannot happen.
-- `+0x24` has **no reader**. The value is 1 only on Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish, Exit Fish Food Frenzy and Exit Ripcurl Reef [tentative: marks the underwater levels].
+- `+0x24` has **no reader** in any version. The value is 1 only on Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish, Exit Fish Food Frenzy (151) and Exit Ripcurl Reef (228), the same in all four versions.
+  - It is not a complete underwater mark: Exit Bazza's Blockade (150) and Exit Floodlit Fish (152) have 0, although their records match 151 and 228 in everything else (flags 0xC, palette 0x194, song 20), and so does Barbos's Barrier (38). The underwater effects are chosen by room number (RoomFx_Init `0x08085070`). Its purpose is unknown.
 - `+0x28` DK Coin id (Room_GetDkCoinId `0x080A7768`, Room_IsDkCoinCollected `0x08034EF0`). It equals the level number with bosses skipped; Exit rooms share their parent's id.
 - `+0x2C` Bonus Coin id (Room_GetBonusCoinId `0x080A7754`).
   - Readers: BonusCoin_*, the Barbos/Belcha/KRoolenstein/Kroctopus reward code, Boss_UpdateVictory and the group counter above.
@@ -142,7 +144,12 @@ green bananas, 5 level warp** (has an intro but no gameplay, and no room uses it
 - `0x100` = the room has rope/hook grabbing. It gates the whole grab block in PlayerKong_UpdateOnLand `0x08036564` and Kiddy_PhysicsLand `0x080482B0`. That block covers Zones_IsRopeDropAt (zone type 6, which no version uses), Zones_GetClimbRope (type 5) and type-7 ropes.
   - 33 of the 35 flagged rooms have type-5/7 zones. Kong-Fused Cliffs and Trev's have the flag but no zones. Krack Shot Kroc has a type-5 zone but no flag.
 - `0x2000` and `0x4000` are always tested together and have the same effect. Readers: PlayerKong_UpdateOnLand, Dixie_StateClimb `0x0803F7B0` (around `0x0803F930`), the Kiddy twins and Zones_GetHangRopeRow `0x08084A20`.
-  - With either flag, the rope grab y (y-27 px) snaps to the nearest 24-px grid line, plus 1. Without them it floors and adds 13.
+  - Every reader, in all four versions (the prototype too), is `if (flag 0x2000) {X} else if (flag 0x4000) {X}` with the same X. No code tells them apart.
+  - Grab from a jump: with either flag, the rope grab y (y-27 px) snaps to the nearest 24-px grid line, plus 1. Without them it floors and adds 13.
+  - Climb up into a hanging rope (Dixie/Kiddy_StateClimb): floors, then +1 px with a flag, +13 px without. Zones_GetHangRopeRow: row offset -1 with a flag, 11 without.
+  - So the flags shift the type-7 rope rows by 12 px. The data match: the type-7 zone tops lie at y0 mod 24 = 16/18 in the flagged rope rooms (Fire-Ball Frenzy, Blazing Bazukas, Konveyor Rope Klash, Koindozer Klamber, BR1/BR2 Konveyor Rope Klash) and at 4/6/8 in the unflagged rope rooms (Lakeside Limbo, Kreeping Klasps, Krevice Kreepers, Stormy Seas, Ropey Rumpus, Criss Kross Cliffs). Either way the Kong ends 12 px below the rope top.
+  - Kaos Karnage, Krack Shot Kroc (a type-5 zone only), Stampede Sprint and the other flagged bonus rooms have no type-7 zones, so the flag does nothing there.
+  - Why there are two flags is unknown. The 0x4000 rooms include the conveyor-rope rooms (class 54 ConveyorRope in Konveyor Rope Klash, Koindozer Klamber and BR1/BR2 Konveyor Rope Klash) [tentative: once meant for moving ropes].
   - 0x2000: Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc, and their bonus rooms.
   - 0x4000: Konveyor Rope Klash, Koindozer Klamber, Stampede Sprint, and their bonus rooms.
 - `0x40000` = Ellie can draw and squirt water (water count +0x14D → Dixie_StateEllieSquirt).
@@ -185,7 +192,8 @@ green bananas, 5 level warp** (has an intro but no gameplay, and no room uses it
   - +0x10/+0x12: camera point. -1 means none; otherwise it goes to player data +0x60/+0x64 with camera style 8.
   - +0x16: start animal. 0-4 give classes 0x16-0x1A; 5 means none.
   - Placement flag bit 0 clear = facing flipped.
-  - +0x14: unknown.
+  - +0x14: **no reader** in any version. Class 3 has no init or update callback, so it is never spawned; its entries are read only by Placement_FindClass3ById (+8), the hut code (+4/+6), EnterLevel / EnterGameMode3 / HutScreen_Init (+0, +4, +6, +0x10, +0x12) and PlayerKongs_Spawn (+0x16). PlayerKongs_Spawn stores the entry pointer in the player and partner actors' +0x14, but no player or partner code reads placement +0x14 (the classes that do are ArrowBarrel, Barrel32, Buzz80, GhostBarrel, Karbine, KuffNKlout154, RotatableBarrel and WaterCurrent). Emulator (US Lakeside Limbo, read watch on the class-3 entries): reads at +0, +2, +4, +6, +8, +0x10, +0x12, +0x16 only.
+    * Values: US 300 entries, 0 ×120, 1 ×179, 2 ×1 (Exit Ripcurl Reef); e3 302 entries, 0 ×122, 1 ×179, 2 ×1. Levels mostly have marker 0 = 0 and markers 1/2 = 1, with exceptions; no link to the marker id, flags, camera point or animal. Meaning unknown.
 - Dixie_StateWarpBarrel `0x0803E764` and Kiddy_StateWarpBarrel `0x0804C078` would copy placement +0x16/+0x18 into +0x34A/+0x34E, but **nothing can reach them**.
   - The stack slot they depend on (sp+0x20/+0x24 in PlayerKong_ResolveContacts) is cleared and never set by PlayerKong_ScanSensorHits.
   - The contact group for Tracker, Ghost and Rocket barrels (0x5D) fills sp+0x40/0x44 instead.
@@ -209,10 +217,10 @@ green bananas, 5 level warp** (has an intro but no gameplay, and no room uses it
 
 #### Still unknown
 
-- `+0x18` and `+0x24`: no instruction reads them in any version, so their meaning can only be guessed from the data.
+- `+0x18` and `+0x24`: no instruction reads them in any version (static scan and emulator), so their meaning can only be guessed from the data. `+0x24` is not a full underwater mark (see above).
 - Layer block +0xA/+0xC/+0x10: copied to layer +0x30/+0x34/+0x38, but those layer fields' consumers were not traced [tentative: scroll factors].
-- Why 0x2000 and 0x4000 both exist: every reader tests them together with identical effect. They may have differed in an earlier build.
-- Class 3 placement +0x14: no reader found in EnterLevel or PlayerKongs_Spawn.
+- Why 0x2000 and 0x4000 both exist: every reader tests them together with identical effect (a 12-px shift of the hanging-rope rows), in the prototype too. They may have differed in an earlier build.
+- Class 3 placement +0x14: no reader in any version (values 0, 1, 2).
 - BR2 Ropey Rumpus (128) and BR2 Stampede Sprint (140) have no placed bonus barrel. They are reached through Parry's No Animal Sign prize instead. `NoAnimalSignPrize_SpawnItem` turns prize type 10 into class 16 (Bonus Barrel) with no placement data, and `BonusBarrel_Init` then picks the target from the current room: room 0x2B (Ropey Rumpus) → 0x80, room 0x33 (Stampede Sprint) → 0x8C.
 - Bonus type 5 (level warp) has intro text and a background but no gameplay handler, and no record uses it.
 
@@ -248,7 +256,10 @@ green bananas, 5 level warp** (has an intro but no gameplay, and no room uses it
   An array of 31 pointers to the headers sits right before them.
 * Track counts: 9 9 9 8 8 9 9 6 7 5 5 8 10 9 8 7 10 7 7 7 9 8 9 8 4 7 9 8 7 3 9, which is **238 tracks** in total.
   The 238 track pointers are one contiguous list (US `0x0871E354`) pointing to **byte-aligned** streams
-  (US `0x08E970ED`-`0x08F2C6CF`).
+  (US `0x08E970ED`-`0x08F2D0C5`; `0x08F2C6CF` is where the last stream starts). EU `0x08EB4F9D`-`0x08F4AF75`,
+  JP `0x08E9D4A1`-`0x08F33479`, e3 `0x08EC3BFA`-`0x08F526F9`. After them (4-aligned) come two u32: the song count and
+  the sfx count (US `0x08F2D0C8`: 31, 203; e3 `0x08F526FC`: 32, 194). Retail code does not read them; the e3 driver
+  reads its copy (around `0x080A8F30` and `0x080A95F0`).
 * All songs share one instrument pool, `gInstrumentTable` (US `0x08700154`): a pointer array of 1627 entries
   (prototype 1618) to 0x44-byte instrument records (see *Sound driver formats* below).
 * The music sequence data is **byte-identical in all three versions**. Only its address changes.
@@ -350,7 +361,10 @@ advance.
 Signed 8-bit PCM, mono, byte aligned, from `+0x10` to `+0x18`. Loop types 2/4 loop the last `+0x14` bytes, 1/3 stop at
 the end (no meaning found for 3/4 vs 1/2: only SndArm_HandleSampleEnd and SndArm_SkipChannelFrame read the field).
 The WAV `smpl` chunk gives unity note = base - fine/100 (as note + fraction) and the loop as
-`[length - loop_len, length - 1]`. The sample data lies at US 0x0871E70C-0x08E970EC (7.9 M points, 1388 samples).
+`[length - loop_len, length - 1]`. The sample data lies at US 0x0871E70C-0x08E970ED (7.9 M points, 1388 samples),
+EU 0x0873C5BC-0x08EB4F9D, JP 0x08724AC0-0x08E9D4A1, e3 0x0875A960-0x08EC3BFA (1384); ends exclusive. Every sample is
+followed by one guard byte that is not part of it (US: 170 of 171 looped samples repeat their loop-start byte, one-shots
+repeat their last byte (683) or have 0 (534)); the last guard byte is US 0x08E970EC, and the streams follow it.
 
 #### Sound effects
 
@@ -375,9 +389,12 @@ anchors are paired in order. Result: 0-5, 7, 9-11, 14-20, 23-26, 28-30 are ident
 
 * Loop types 3/4 only mark sound-effect samples (every sfx record has 3 or 4, every music instrument 1 or 2); the
   driver treats 3 like 1 (no loop) and 4 like 2 (loop).
-* Controller 0x18 falls through `SndArm_SongEvControl` with no effect; only song 2 uses it (tracks 1 and 8, value 100).
-  Controller 0x64 stores to `0x030013F0[channel]` (prototype `0x030014C0`), which nothing in any version reads, and no
-  song uses it. Their intended purposes are unknown.
+* Controller 0x18 falls through `SndArm_SongEvControl` with no effect in every version; only song 2 uses it (track 1,
+  channel 0, tick 60; track 8, channel 7, tick 61; value 100). Both times it comes right after 0x15 = 0, 0x16 = 0x50 and
+  0x17 = 0 (ticks 30, 40, 50) [tentative: a fifth envelope override that was never implemented].
+  Controller 0x64 stores to `0x030013F0[channel]` (prototype `0x030014C0`), which nothing in any version reads (one
+  literal per version; emulator read watch over 1200 frames: no reads, while the mix factors at `0x03001400` are read
+  by the IWRAM mixer), and no song uses it. Their intended purposes are unknown.
 * MIDI cannot express the driver's "wait uses the tempo at read time" rule; with constant tempos (all songs) it makes
   no difference.
 
@@ -477,6 +494,10 @@ Decoded for `tools/extract_levels.py` (US addresses).
 * **Banana layouts**: the jump table of `Bananas_InitForRoom` (case = room - 1) gives each room's layout:
   `{u16 cells, u16 bananas, ptr cell[]}`, cell `{s16 x0, x1, y0, y1, n}` followed by n × `{u8 dx, u8 dy, u16 index << 1 | flag}`;
   a banana sits at (x0 + dx, y0 + dy). 144 layouts in every version (US 5532 bananas).
+  * The flag bit marks a **banana bunch** (83 per version, all in main levels, the same rooms in every version; Rocket
+    Rush has 10). `Bananas_Draw` (US `0x080AD49C`) draws it as a 32x32 OBJ (y - 13, x - 7) with the tiles of the
+    sprite at `0x03000FF4` (`Bananas_UpdateAnimSprite`, anim bank 0x1B = BananaBunch, ping-pong), and collecting it
+    calls `BananaBunchCollected_Spawn(x, y, 10)` (`0x080ADA58`, class 30) instead of `FlyingBanana_Add`.
   * In exactly one layout per version the header total is one more than the bananas listed: retail room 80
     (BR2, Rocket Barrel Ride) says 61 but lists 60.
 * **World-map nodes**: the switch in `WorldMapNode_Find` selects one of 10 area tables of 0x20-byte records (id -1
@@ -555,12 +576,12 @@ Decoded for `tools/extract_levels.py` (US addresses).
   | 4 | 105 | **pit**: `0x0806455C` (now `Mover_TouchesSolidType4`, proposed `Mover_IsInPitZone`) -> `Dixie/Kiddy_StateFallInPit`; also thrown partners and runaway animals (`Ellie_StateRunAway`, `Squitter_StateRunAway`). The data are flat strips under the gaps at the level bottom (Skidda's Row, Lemguin Lunge, Koindozer Klamber, bonus rooms...) |
   | 5 | 38 | **vertical climbing rope** (the data are 14-px-wide tall strips, e.g. Doorstop Dash). Grabbed from a jump (`PlayerKong_UpdateOnLand`) or from a hanging rope (`Dixie_StateHang`), then `Dixie_StateClimb`, which keeps the Kong on it with `Zones_IsHangGripAt`. The rope x is where `(x - id - 11) mod 24 <= 4` (`Zones_GetGridPhase` `0x08084908`); ids 0, 12, -12. The current names (`Zones_GetHangGrip`...) have hang and climb swapped |
   | 6 | 0 | rope drop-off [tentative]: a climbing Kong inside one falls (`Zones_IsClimbGripAt` -> `Dixie_StateClimbFall`) |
-  | 7 | 217 | **horizontal hanging rope** (16-px-high strips): `Dixie/Kiddy_StateHang` tests type 7 1 px left and right, and climbing up into one 27 px above the Kong starts the hang. In rooms with flag 0x2000 the y snaps to a 24-px grid (`Kiddy_PhysicsLand`). `Zones_GetType7GridPhase`/`Zones_IsType7GridAt` (unreferenced) are the y-grid twins |
+  | 7 | 217 | **horizontal hanging rope** (16-px-high strips): `Dixie/Kiddy_StateHang` tests type 7 1 px left and right, and climbing up into one 27 px above the Kong starts the hang. In rooms with flag 0x2000 or 0x4000 the 24-px y grid is shifted by 12 px (`Kiddy_PhysicsLand`, see the level flags). `Zones_GetHangRopeRow`/`Zones_IsHangRopeRowAt` (unreferenced) are the y-grid twins |
   | 8 | 0 | Squitter web platform shrinks on touching it (`SquitterWebPlatform_Update`) |
   | 9 | 0 | unused toboggan: A jumps inside it (`UnusedToboggan_StateRide`) |
   | 0xA | 1270 | **camera zone**: `Camera_ClampToZone` + `Camera_ClampPlayerToScreen`, controlled by the id bits below |
   | 0xB | 0 | free-camera zone: `Camera_ApplyZones` returns at once (no zone clamp, no camera polygons) |
-  | 0xC, 0xD, 0x18 | 0 | no reader in any version |
+  | 0xC, 0xD, 0x18 | 0 | unused: no zone query passes them (queries use 3-0xB, 0xE, 0x12, 0x13, 0x17, 0x19), `Zones_SetTypeById` has no caller, and no list in any version (the unreferenced entries 17 and 155 included) holds them |
   | 0xE | 37 | world-map hop (`WorldMap_IsInHopZone`, `WorldMapPartner_IsInHopZone`; roaming and vehicle states). The id 1-16 is mapped to a node by `WorldMap_ZoneIndexToNode` |
   | 0x12 | 3 | Funky's challenges. **id 0** = start/safe zone (`FunkyKong_IsInSafeZone` in Cobra Track 1; `FunkyMine_IsInStartZone`; a mine brought back by the thief returns home). **id 1** = disposal zone (`FunkyMine_StateTowed`: go to `Polygon_GetCentroid`, then disarmed). Cobra Track 1/2 |
   | 0x13 | 10 | water pool in Krack Shot Kroc (and its BR2): the crosshair shot splashes (`CrosshairShot_StateFlyIn`) |
@@ -598,7 +619,8 @@ Decoded for `tools/extract_levels.py` (US addresses).
       * 0x16: Kong on foot (`WorldMapKong_EnableWalls`; `WorldMapKong_DisableWalls` on boarding);
       * 0x1A: after the volcano rises (`WorldMap_EnableVolcanoWalls`);
       * 0x1B: `WorldMap_EnableCoverWalls` (flag 0x70);
-      * 0x11: no data, no code.
+      * 0x11: no data, no code (the wall code compares only 0x10, 0x14-0x16, 0x1A and 0x1B; 0x11 would be built as a
+        surface like the others). All lists in all versions hold only types 1, 3-5, 7, 0xA, 0xE-0x10, 0x12-0x17, 0x19-0x1B.
   * **EU/JP only**: `MapSurface_Sweep` skips edges with `0x800` unless the mover's `+0x10` has `0x800`.
     `FunkyHovercraft_Init` sets mover flags `0x2008FF` (US `0x2000FF`), and four islands in Cobra Track 1 carry
     `0x18FF`. So in EU/JP those islands block only Funky's hovercraft. US and the prototype have `0x10FF` there
@@ -1190,7 +1212,14 @@ four versions (prototype screen 48).
   The prototype's bank 0 has 446; its secondary bank splits the credits into two strings (10000, 10001).
 * String 19 is the Music Player track list; it gives the official song names (see below).
 * **Fonts.** `GetFont(flags)` returns a descriptor from `gFontTable` (US `0x08F2DF34`, 4 fonts; JP `0x08F34318`,
-  6 fonts). Each descriptor holds the glyph cell size, tiles per glyph (`+0x0E`), the chars resource (type 4) with the
+  6 fonts). The table holds pointers to 0x18-byte descriptors (US `0x08F2DED4`); before them are the char maps, 0x380
+  bytes each (US `0x08F2D0D4`, EU `0x08F4AF84`, JP `0x08F33488`, e3 `0x08F52708`; JP fonts 4 and 5 reuse the maps of
+  fonts 0 and 1). The font table is the last game data. After it: JP is FF from `0x08F34330`; US (`0x08F2DF44`-
+  `0x08FBC660`), EU (`0x08F4BDF4`-`0x08FDAD1C`) and e3 (after its live newlib data, to `0x08FD9554`) hold an
+  unreferenced stale copy of an older build's tail (streams, counts, char maps, descriptors, font table, newlib data),
+  shifted by +0x8DFA8 / +0x8E7E0 / +0x85894. In US `0x08F2DF44`-`0x08FBBE90` equals `0x08E9FF9C`-`0x08F2DEE8` byte for
+  byte. EU's copy is overwritten at `0x08FD0000`-`0x08FD0631` by the AGBPrint log. e3's has a 162-byte block at
+  `0x08FA0000` that matches nothing, and its copy of Boss Boogie track 3 has the retail velocity 0x30 (live e3: 0x70). Each descriptor holds the glyph cell size, tiles per glyph (`+0x0E`), the chars resource (type 4) with the
   glyph graphics (`+0x10`) and a char map pointer (`+0x14`). The char map has one 4-byte entry per code from 0x20:
   `{u8 glyph, u8 accent glyph, u8 width, 0}`. Accented Latin letters are drawn as a base glyph plus an accent glyph
   (0x70-0x75), which is how EU fits French/German/Spanish/Italian into one font.
@@ -1558,7 +1587,7 @@ group, class and player-data field numbers) are not listed.
   | 0x09 | Right | 12 |
   | 0x04 | L | 23 |
   | 0x05 | R | 23 |
-  | 0x0F-0x12 | no sprite | 0 |
+  | 0x0F-0x12 | no sprite (`TextIcon_Place` returns 0 without a sprite) | 0 |
 
   - JP adds 0xFE0F-0xFE12. They can never match, because the lookup compares one byte.
   - e3 stops at 0x0F.
@@ -1566,7 +1595,13 @@ group, class and player-data field numbers) are not listed.
   - `TextBox_RenderPage` `0x0800E2A8` and `TextSprite_Create` send every byte below 0x20 except 0x0A to `TextIcon_Place`.
   - `Text_MeasureLine` and the text measure helper add the width through `TextIcon_GetWidth`.
 - Text usage:
-  - 0x0F follows "Kiddy Kong" in the US/EU/e3 banks; it draws nothing.
+  - 0x0F follows "Kiddy Kong" in the US/EU/e3 banks; it draws nothing. It is a **cue**: `HutFunky_Update` (US
+    `0x0809FBCE`) checks whether the next character of the typing text box (dialog +0x38 -> box +0x20 -> +0x28) is
+    0x0F and then calls `Player_RestorePartner` at class-3 marker 10, so Kiddy appears as Funky names him. The call
+    runs again when the speech ends (fallback). Only Funky's intro has it (US/JP id 134, EU 136, e3 131); the French
+    bank lacks it, so there Kiddy appears at the end. JP writes 0xFE0F; the `ldrb` reads the low byte, so it works too.
+  - 0x10-0x12 occur in no Latin bank. JP's 0xFE10 / 0xFE11 / 0xFE12 (number, player name, second number) are replaced
+    by StrReplace before drawing [tentative: the 0x10-0x12 entries are placeholders for them].
   - The French bank has 0x09 twice, which would draw a Right-arrow icon inside a sentence (a likely text bug).
   - No text bank uses the button icons otherwise.
   - Icon graphics are identical in all versions.
@@ -1734,10 +1769,13 @@ ignores every defeating code except 0xF, 0x16, 0x21 and 0x22. Bazuka is beaten o
 ## TODO / open questions
 
 Done: resource types 0-9, the level record fields, bonus types, music and instrument formats, the prototype songs,
-asset extraction (`tools/extract.py`), Swanky's Dash courses, BG layer scroll fields, room object lists and map data.
+asset extraction (`tools/extract.py`), Swanky's Dash courses, BG layer scroll fields, room object lists and map data,
+the banana bunch flag, text code 0x0F (Funky's Kiddy cue), the ROM tail after the font table and the sample ranges,
+the MediaWiki articles (`wiki/`), boss hit counts, the hit-code map, Banana Birds, Dojo, trade items and the cave links.
 
-* After the disassembly is done: MediaWiki articles on the game's subjects and technical topics.
-* Level record `+0x18` / `+0x24` (no reader), flags 0x2000 vs 0x4000 (same effect), class 3 placement `+0x14`.
-* Zone types 0xC / 0xD / 0x18 and wall type 0x11 (no reader, no data); the type-0x19 map trigger's visible effect.
-* Sound controllers 0x18 / 0x64 (no effect / write-only); text codes 0x0F-0x12 (icons without a sprite).
+* Level record `+0x18` / `+0x24` and class 3 placement `+0x14`: confirmed unread in every version; their meaning
+  cannot be found from the code. Flags 0x2000 / 0x4000: identical rope-phase effect; why two exist is unknown.
+* The type-0x19 map trigger's visible effect. (Zone types 0xC / 0xD / 0x18 and wall type 0x11: confirmed unused.)
+* Sound controllers 0x18 / 0x64: confirmed no effect / write-only; intended purpose unknown.
+* The 162-byte block at e3 `0x08FA0000` inside the stale tail.
 * Review the names still marked [tentative] in the symbol files.

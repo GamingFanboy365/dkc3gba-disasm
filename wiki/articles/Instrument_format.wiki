@@ -1,7 +1,7 @@
 {{Infobox format
 |name=Instrument format
 |kind=0x44-byte instrument and sample records, signed 8-bit PCM
-|location=Pool US 0x08700154 (1627 pointers); samples US 0x0871E70C-0x08E970EC
+|location=Pool US 0x08700154 (1627 pointers); samples US 0x0871E70C-0x08E970ED
 |reader=<code>SndArm_SongEvNoteOn</code> (US 0x080AE228), <code>SndArm_StartChannel</code> (US 0x080ADB00), <code>SndArm_CalcChannelStep</code> (US 0x080AEB8C)
 |extractor=<code>tools/extract_audio.py</code> (kind <code>audio</code>)
 }}
@@ -81,7 +81,19 @@ The level goes from 0 to <code>0x80000</code> and is updated once per frame:
 Almost every record is A=99, D=99, S=99, R=90, a release of about 8 frames.
 
 == Samples ==
-Samples are signed 8-bit PCM, mono and byte aligned, from <code>+0x10</code> to <code>+0x18</code>. Loop types 2 and 4 repeat the last <code>+0x14</code> bytes; 1 and 3 stop at the end. In US the sample data lies at <code>0x0871E70C</code>-<code>0x08E970EC</code>: 1388 samples and about 7.9 million sample points. The prototype has 1384 samples.
+Samples are signed 8-bit PCM, mono and byte aligned, from <code>+0x10</code> to <code>+0x18</code>. Loop types 2 and 4 repeat the last <code>+0x14</code> bytes; 1 and 3 stop at the end. Each sample is followed by one extra byte that is not part of it: in US, 170 of the 171 looping samples repeat their loop-start byte there, and the one-shot samples repeat their last byte (683) or have 0 (534). The music track streams start right after the last of these bytes.
+{| class="wikitable"
+! Version !! Sample data !! Samples
+|-
+| US || <code>0x0871E70C</code>-<code>0x08E970ED</code> || 1388
+|-
+| EU || <code>0x0873C5BC</code>-<code>0x08EB4F9D</code> || 1388
+|-
+| JP || <code>0x08724AC0</code>-<code>0x08E9D4A1</code> || 1388
+|-
+| Prototype || <code>0x0875A960</code>-<code>0x08EC3BFA</code> || 1384
+|}
+The end addresses are exclusive and include the last guard byte. US has about 7.9 million sample points.
 
 == Sound effects ==
 A sound effect is an ordinary type-<code>0x20</code> record. <code>PlaySfx(id, volume, pitch)</code> passes <code>sfxTable[id]</code> to <code>Snd_AllocSfxChannel</code>, which starts a voice at the record's own base note, so the effect is its sample played at its rate and scaled by the 16.16 pitch argument. There are 5 sound-effect voices. Looping effects (34 in retail) use loop type 2 or 4 and are stopped with <code>Sfx_Release</code> or <code>Sfx_Stop</code>. Retail has 203 sound effects, the prototype 194.

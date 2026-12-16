@@ -17417,7 +17417,7 @@ Snd_RequestSong:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	ldr r7, _080A8F30 @ =0x08F526FC
+	ldr r7, _080A8F30 @ =gSndSongCount
 	ldr r7, [r7]
 	cmp r0, r7
 	blt _080A8C58
@@ -17627,7 +17627,7 @@ Snd_ProcessSongRequest:
 	push {r3, r4, r5, r6, r7}
 	ldr r0, _080A8FDC @ =gCurrentSong
 	ldr r0, [r0]
-	ldr r7, _080A8FE0 @ =0x08F526FC
+	ldr r7, _080A8FE0 @ =gSndSongCount
 	ldr r7, [r7]
 	cmp r0, r7
 	blt _080A8DF2
@@ -17782,7 +17782,7 @@ _080A8EF0:
 _080A8EFA:
 	ldr r0, _080A9058 @ =gCurrentSong
 	ldr r0, [r0]
-	ldr r7, _080A905C @ =0x08F526FC
+	ldr r7, _080A905C @ =gSndSongCount
 	ldr r7, [r7]
 	cmp r0, r7
 	blt _080A8F1C
@@ -17810,7 +17810,7 @@ _080A8F1C:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _080A8F30:
-	.word 0x08F526FC
+	.word gSndSongCount
 _080A8F34:
 	.word 0x080AA8B0
 _080A8F38:
@@ -17898,7 +17898,7 @@ _080A8FD8:
 _080A8FDC:
 	.word gCurrentSong
 _080A8FE0:
-	.word 0x08F526FC
+	.word gSndSongCount
 _080A8FE4:
 	.word 0x080AA8B0
 _080A8FE8:
@@ -17960,7 +17960,7 @@ _080A9054:
 _080A9058:
 	.word gCurrentSong
 _080A905C:
-	.word 0x08F526FC
+	.word gSndSongCount
 _080A9060:
 	.word 0x080AA8B0
 _080A9064:

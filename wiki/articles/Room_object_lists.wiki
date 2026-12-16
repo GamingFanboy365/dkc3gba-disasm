@@ -38,7 +38,7 @@ A point is <code>s8 dx, s8 dy</code> (in 2-pixel steps), for walls followed by <
 |-
 | 6 || 0 || zone: rope drop-off [tentative]
 |-
-| 7 || 217 || zone: horizontal hanging rope (16-pixel-high strips)
+| 7 || 217 || zone: horizontal hanging rope (16-pixel-high strips; the grab rows follow a 24-pixel grid, shifted by 12 pixels in rooms with [[Level table]] flag <code>0x2000</code> or <code>0x4000</code>)
 |-
 | 8 || 0 || zone: Squitter web platform shrinks
 |-
@@ -48,7 +48,7 @@ A point is <code>s8 dx, s8 dy</code> (in 2-pixel steps), for walls followed by <
 |-
 | <code>0xB</code> || 0 || free-camera zone
 |-
-| <code>0xC</code>, <code>0xD</code>, <code>0x18</code> || 0 || no reader in any version
+| <code>0xC</code>, <code>0xD</code>, <code>0x18</code> || 0 || unused: no query passes these types and no list in any version holds them
 |-
 | <code>0xE</code> || 37 || world-map hop zone (id 1-16 mapped to a node)
 |-
@@ -56,7 +56,7 @@ A point is <code>s8 dx, s8 dy</code> (in 2-pixel steps), for walls followed by <
 |-
 | <code>0x10</code> || 121 || wall: world-map shores and river banks, Cobra Track banks (always on)
 |-
-| <code>0x11</code> || 0 || wall type with no data and no code
+| <code>0x11</code> || 0 || unused wall type: no list holds it and no code tests it (it would be built as a surface like the other non-<code>0x10</code> walls)
 |-
 | <code>0x12</code> || 3 || zone: Funky's challenges (id 0 start/safe zone, id 1 mine disposal); Cobra Track 1 and 2
 |-
@@ -101,6 +101,8 @@ Floor class <code>0xA9</code> = normals pointing up or sideways; ceiling class <
 
 == Zones and camera ==
 Zone entries carry bounds <code>x0, y0, x1, y1</code> and an id at <code>+0x10</code>. For camera zones the id bits are: <code>1</code> top, <code>2</code> bottom, <code>4</code> left, <code>8</code> right edge of the zone clamps the camera; <code>0x10</code>-<code>0x80</code> keep the player inside the screen (y &ge; camera + 16, y &le; camera + 160, x &ge; camera + 8, x &le; camera + 232). Camera polygons are used only when the player is in no camera zone.
+
+The zone queries in the code use types 3-<code>0xB</code>, <code>0xE</code>, <code>0x12</code>, <code>0x13</code>, <code>0x17</code> and <code>0x19</code>; the only function that changes a zone's type at run time, <code>Zones_SetTypeById</code> (US <code>0x08003D28</code>), is never called. Every type-5 list in every version, the two lists no room uses included, holds only types 1, 3, 4, 5, 7, <code>0xA</code>, <code>0xE</code>-<code>0x10</code>, <code>0x12</code>-<code>0x17</code>, <code>0x19</code>, <code>0x1A</code> and <code>0x1B</code>.
 
 == Walls and map surfaces ==
 <code>WallList_Build</code> makes 0x38-byte records with heights in 8.8 (z grows upwards) and an optional sloped top, but '''every height and every point dz is 0 in every version''', so all surfaces are flat. Wall flags: low byte edge mask (always <code>0xFF</code>), <code>0x1000</code> edges block movers, <code>0x200</code> disabled, <code>0x100</code> surface (set for every type but <code>0x10</code>).

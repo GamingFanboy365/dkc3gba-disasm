@@ -54,13 +54,29 @@ All four images use the internal title <code>RAREDKC3</code> with maker code <co
 |-
 | Track list || <code>0x0871E354</code> || <code>0x0873C204</code> || <code>0x08724708</code> || <code>0x0875A578</code> || One pointer per track stream
 |-
-| Samples || <code>0x0871E70C</code>-<code>0x08E970EC</code> || colspan=3 | moved || 1388 samples (about 7.9 million sample points)
+| Samples || <code>0x0871E70C</code> || <code>0x0873C5BC</code> || <code>0x08724AC0</code> || <code>0x0875A960</code> || 1388 samples (prototype 1384), each followed by one guard byte; about 7.9 million sample points
 |-
-| Track streams || <code>0x08E970ED</code>-<code>0x08F2C6CF</code> || colspan=3 | moved || Byte-aligned sequence data, identical in all retail versions
+| Track streams || <code>0x08E970ED</code>-<code>0x08F2D0C5</code> || <code>0x08EB4F9D</code>-<code>0x08F4AF75</code> || <code>0x08E9D4A1</code>-<code>0x08F33479</code> || <code>0x08EC3BFA</code>-<code>0x08F526F9</code> || Byte-aligned sequence data, identical in all retail versions
 |-
-| Font table || <code>0x08F2DF34</code> || <code>0x08F4BDE4</code> || <code>0x08F34318</code> || <code>0x08F53568</code> || See [[Fonts]]
+| Sound counts || <code>0x08F2D0C8</code> || <code>0x08F4AF78</code> || <code>0x08F3347C</code> || <code>0x08F526FC</code> || Two words: song count and sound-effect count (31 and 203; prototype 32 and 194). Only the prototype's code reads them
+|-
+| Char maps, font descriptors || <code>0x08F2D0D4</code> || <code>0x08F4AF84</code> || <code>0x08F33488</code> || <code>0x08F52708</code> || See [[Fonts]]
+|-
+| Font table || <code>0x08F2DF34</code> || <code>0x08F4BDE4</code> || <code>0x08F34318</code> || <code>0x08F53568</code> || Pointers to the font descriptors; the last game data (US ends <code>0x08F2DF44</code>, JP <code>0x08F34330</code>)
 |}
-The rest of the data area up to the end of the used space is not described in detail yet.
+
+== After the font table ==
+In JP the font table is followed directly by <code>FF</code> padding. US, EU and the prototype instead carry a '''stale copy''' of the end of an older, larger build: the bytes are an exact copy of the end of the current data (sequence streams, sound counts, char maps, font descriptors) at a higher address, followed by a font table and newlib data that belong to that copy. No code points into it.
+{| class="wikitable"
+! Version !! Stale copy !! Offset from the live data !! Notes
+|-
+| US || <code>0x08F2DF44</code>-<code>0x08FBC660</code> || <code>+0x8DFA8</code> || <code>0x08F2DF44</code>-<code>0x08FBBE90</code> equals <code>0x08E9FF9C</code>-<code>0x08F2DEE8</code> byte for byte; then descriptors whose char-map pointers are also shifted, a font table (<code>0x08FBBEDC</code>) and newlib data
+|-
+| EU || <code>0x08F4BDF4</code>-<code>0x08FDAD1C</code> || <code>+0x8E7E0</code> || <code>0x08FD0000</code>-<code>0x08FD0631</code> is overwritten by the AGBPrint log
+|-
+| Prototype || about <code>0x08F53CC0</code>-<code>0x08FD9554</code> || <code>+0x85894</code> || A 162-byte block at <code>0x08FA0000</code> matches nothing (short sequences of 16-bit numbers) [unknown]. One byte differs from the live data: the copy has the retail velocity <code>0x30</code> of the Boss Boogie note that the prototype's own song has as <code>0x70</code>
+|}
+The <code>FF</code> padding starts at US <code>0x08FBC660</code>, EU <code>0x08FDAD1C</code>, JP <code>0x08F34330</code> and prototype <code>0x08FD9554</code>.
 
 == End of the image ==
 The last part of every image is not game data (see [[Debug features]]):
@@ -75,10 +91,11 @@ The last part of every image is not game data (see [[Debug features]]):
 |-
 | Prototype || <code>0x000000</code>-<code>0x1000000</code> || none || inside the data
 |}
+* The table counts whole 64 KiB blocks; where the data really ends is given in [[#After the font table|After the font table]].
 * File offset <code>0xFD0000</code> (bus <code>0x09FD0000</code>): the AGBPrint log buffer, which holds a developer log in US and EU.
 * File offset <code>0xFE0000</code>-<code>0xFE4000</code>: a debugger monitor module.
 * File offset <code>0xFFF000</code>-<code>0xFFFEFF</code>: about 3.8 KB of mostly-zero data that differs per version.
-In the prototype, newlib's writable data is linked into the cartridge area (around <code>0x08F5xxxx</code>), and <code>0x08F526FC</code> holds the sound driver's song count (32).
+In the prototype, newlib's writable data is linked into the cartridge area right after the font table (about <code>0x08F53578</code>-<code>0x08F53C8C</code>, used by the library code), and <code>0x08F526FC</code> holds the sound driver's song count (32).
 
 == Code area ==
 * The game code is Thumb and fills roughly the first <code>0xE0000</code> bytes. A scan of <code>BL</code> targets finds about 2650 called functions (US 2651, EU 2662, JP 2664); leaf functions and functions called only through pointers are not counted. The disassembly names 5683 functions in US.

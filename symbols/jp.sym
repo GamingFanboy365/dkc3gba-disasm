@@ -5179,7 +5179,7 @@
 080A0CAC HutCranky_CloseMenu             ; frees the menu
 080A0CB8 HutCranky_InitPrizeIcons        ; (data, score): FlyingIconSeq_Init(+0x38, every gCrankyPrizeIcons entry whose minimum (5..30) <= score, 45)
 080A0D04 HutFunky_Init                   ; hut 10 (Funky's Rentals hut, room 187)
-080A0F20 HutFunky_Update                 ; hut 10; text ids +2 in EU; JP inserts numbers as 16-bit text; EU/JP give the gyrocopter as soon as all 46 DK coins are found (US first needs game flag 7)
+080A0F20 HutFunky_Update                 ; hut 10; text ids +2 in EU; JP inserts numbers as 16-bit text; EU/JP give the gyrocopter as soon as all 46 DK coins are found (US first needs game flag 7); text code 0x0F (low byte of 0xFE0F) cue -> Player_RestorePartner at marker 10
 080A1748 HutFunky_Update_L0326           ; local. epilogue of HutFunky_Update (US HutFunky_Update_L0326), reached by a long bl used as a jump
 080A1758 HutFunky_Draw                   ; hut 10 draw callback (table 0x086F3CB8): places the 10 menu sprites
 080A1818 HutFunky_OpenMenu               ; (data): ChoiceMenu at +0x14 with items depending on flags 1, 2, 8, 9, 10
@@ -5498,8 +5498,8 @@
 080A8DB0 Room_TestFlag80                 ; (room) -> record +0x14 bit 7: Demolition Drainpipe, Surf's Up, Tearaway Toboggan (+BRs)
 080A8DC8 Room_TestFlag100                ; (room) -> record +0x14 bit 8
 080A8DE0 Room_IsBleaksHouse              ; (room) -> record +0x14 bit 11 (only Bleak's House)
-080A8DF8 Room_TestFlag2000               ; (room) -> record +0x14 bit 13: Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc (+BRs)
-080A8E10 Room_TestFlag4000               ; (room) -> record +0x14 bit 14
+080A8DF8 Room_TestFlag2000               ; (room) -> record +0x14 bit 13: shifted hanging-rope phase, same as bit 14: Fire-Ball Frenzy, Blazing Bazukas, Kaos Karnage, Krack Shot Kroc (+BRs)
+080A8E10 Room_TestFlag4000               ; (room) -> record +0x14 bit 14: same effect as bit 13 (shifted rope phase)
 080A8E28 Room_IsKongFusedCliffs          ; rooms 40/121/122
 080A8E50 Room_TestFlag40000              ; (room) -> record +0x14 bit 18: Trev's Test Level, Bobbing Barrel Brawl, Tracker Barrel Trek, Squirt's Showdown
 080A8E68 Room_IsRipsawRage               ; rooms 22/91/92
@@ -5696,9 +5696,9 @@
 080AE8CC Bananas_ShowInRect              ; unreferenced, missed by generator
 080AE8E0 Bananas_HideInRect              ; unreferenced, missed by generator
 080AE8F4 Bananas_SetFlagsInRect          ; unreferenced, missed by generator
-080AEA48 Bananas_UpdateAnimSprite        ; 0x03000FF4, anim 0x1B
+080AEA48 Bananas_UpdateAnimSprite        ; 0x03000FF4, anim bank 0x1B (BananaBunch, ping-pong): the art of flagged layout bananas
 080AEA94 Bananas_CreateDrawSprite        ; callback sprite that draws/collects the room's bananas
-080AEAD4 Bananas_Draw                    ; draw callback; collects by distance to the player
+080AEAD4 Bananas_Draw                    ; draw callback; collects by distance to the player; layout flag bit = banana bunch worth 10
 080AEF10 FlyingBananas_DrawAndCollect    ; flying bananas
 080AEFE4 Banana_Collect                  ; (room): bonus type 1 counts gGameState+0x70 down; else +0x6E += 1, at 100 -> ExtraLife_Queue(60, 1)
 080AF030 FlyingBanana_Add                ; (x, y, arg): 25 slots at 0x03000FEC, flies to (20,20) in 30 frames
@@ -5731,7 +5731,7 @@
 080AF94C SndArm_UpdateSong               ; arm. missed by generator (IWRAM copy 0x03003234, called by Snd_ProcessSongRequest): per track, subtract the tick rate and run due events (low nibble = event via gSndSongEventTable, high nibble = channel); all tracks ended -> current song -1
 080AFA1C gSndSongEventTable              ; data. 13 x s32 offsets of the song event handlers, relative to this table (SndArm_UpdateSong)
 080AFB30 SndArm_SongEvNoteOff            ; arm. missed by generator. song event: (key, velocity): matching playing channels -> state 0x12 (release)
-080AFB88 SndArm_SongEvControl            ; arm. missed by generator. song event: controller: 1 vibrato depth 0x030012F0, 7 volume 0x03001380, 0x64 -> 0x030013F0, 0x66/0x67 loop start/jump (0x030012B0), 0x68 marker, 0x7E/0x7F mono on/off, 0x14-0x17 envelope overrides 0x030023F0
+080AFB88 SndArm_SongEvControl            ; arm. missed by generator. song event: controller: 1 vibrato depth 0x030012F0, 7 volume 0x03001380, 0x64 -> 0x030013F0 (never read; no song uses it), 0x66/0x67 loop start/jump (0x030012B0), 0x68 marker, 0x7E/0x7F mono on/off, 0x14-0x17 envelope overrides 0x030023F0; others (0x18 in song 2) ignored
 080AFCB8 SndArm_SongEvProgram            ; arm. missed by generator. song event: program change via the song map 0x0300129C and instruments 0x03002A10 -> 0x03001470[track]; clears the envelope overrides
 080AFCFC SndArm_SongEvSkip1              ; arm. missed by generator. song event: skips one data byte
 080AFD04 SndArm_SongEvPitchBend          ; arm. missed by generator. song event: pitch bend -> 0x03001420[track]
