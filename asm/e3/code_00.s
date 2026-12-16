@@ -484,8 +484,8 @@ _08000544:
 _08000548:
 	.word 0x03000000
 
-	thumb_func_start Camera_SplitLineIrq
-Camera_SplitLineIrq:
+	thumb_func_start KRoolFx_VCountIrq
+KRoolFx_VCountIrq:
 	push {r4, lr}
 	ldr r4, _0800055C @ =0x030008B4
 	ldr r0, [r4]
@@ -7410,8 +7410,8 @@ _08003B9C:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Terrain_GetGroundAttr
-Terrain_GetGroundAttr:
+	thumb_func_start Terrain_GetGroundAngle
+Terrain_GetGroundAngle:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8216,8 +8216,8 @@ _0800413A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Segment_Intersect
-Segment_Intersect:
+	thumb_func_start Segments_FindCrossedByLine
+Segments_FindCrossedByLine:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -14280,8 +14280,8 @@ _08006C54:
 _08006C60:
 	.word gActorList
 
-	thumb_func_start Actors_ClearSpritePrevLinks
-Actors_ClearSpritePrevLinks:
+	thumb_func_start Actors_ClearChannelSprites
+Actors_ClearChannelSprites:
 	push {lr}
 	ldr r0, _08006C84 @ =gActorList
 	ldr r0, [r0]
@@ -17147,8 +17147,8 @@ BgPalette_UnusedStub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Palette_ScaleRange
-Palette_ScaleRange:
+	thumb_func_start Palette_RotateRange
+Palette_RotateRange:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -17248,7 +17248,7 @@ BgPalette_SetBrightnessRange:
 	ldr r1, [r1]
 	str r2, [sp]
 	adds r2, r4, #0
-	bl Palette_ScaleRange
+	bl Palette_RotateRange
 	ldr r1, _08008114 @ =0x03000768
 	movs r0, #1
 	strh r0, [r1]
@@ -17280,7 +17280,7 @@ ObjPalette_SetBrightnessRange:
 	ldr r1, [r1]
 	str r6, [sp]
 	adds r2, r4, #0
-	bl Palette_ScaleRange
+	bl Palette_RotateRange
 	ldr r0, _08008154 @ =gObjPalFlags
 	adds r5, r5, r0
 	ldrb r1, [r5]
@@ -26766,8 +26766,8 @@ Oam_AddEntry:
 _0800C568:
 	.word 0x030003BC
 
-	thumb_func_start Sprite_GetFrameGfx
-Sprite_GetFrameGfx:
+	thumb_func_start Sprite_GetFrameTile
+Sprite_GetFrameTile:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r2, [r5, #0xc]
@@ -29009,7 +29009,7 @@ _0800D4EC:
 	cmp r3, #0
 	bne _0800D4EC
 	mov r0, r8
-	bl TextLayer_SetupRegs
+	bl DispCnt_EnableBg
 	ldr r0, _0800D524 @ =0x030010B8
 	ldr r0, [r0]
 	mov r1, sb
@@ -29046,8 +29046,8 @@ TextLayer_Shutdown:
 _0800D54C:
 	.word 0x030010B8
 
-	thumb_func_start TextLayer_SetupRegs
-TextLayer_SetupRegs:
+	thumb_func_start DispCnt_EnableBg
+DispCnt_EnableBg:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	cmp r5, #1
@@ -30939,7 +30939,7 @@ TextBox_Update:
 	movs r2, #0
 	bl Sprite_SetOrder
 	ldr r0, [r5, #0x2c]
-	bl Sprite_GetFrameGfx
+	bl Sprite_GetFrameTile
 	adds r4, r0, #0
 	lsls r4, r4, #5
 	ldr r3, _0800E3C8 @ =0x06010000
@@ -32503,7 +32503,7 @@ _0800EEA4:
 	movs r2, #0
 	bl Sprite_SetOrder
 	adds r0, r6, #0
-	bl Sprite_GetFrameGfx
+	bl Sprite_GetFrameTile
 	adds r4, r0, #0
 	lsls r4, r4, #5
 	ldr r0, _0800EF24 @ =0x06010000

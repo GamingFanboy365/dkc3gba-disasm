@@ -9041,7 +9041,7 @@ _08064148:
 Player_UpdateInvincibility:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	ldr r0, _080641A8 @ =gKongSwapFlag
+	ldr r0, _080641A8 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08064210
@@ -9086,7 +9086,7 @@ _0806418C:
 	b _0806423A
 	.hword 0x0000 @ alignment padding
 _080641A8:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _080641AC:
 	.word gActorFreeze
 _080641B0:

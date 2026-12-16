@@ -1867,7 +1867,7 @@ _08060DFC:
 	bl Snd_RequestSong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
-	ldr r1, _08060E3C @ =gKongSwapFlag
+	ldr r1, _08060E3C @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08060E40 @ =gPlayerData
@@ -1893,7 +1893,7 @@ _08060E2E:
 	str r0, [r1, #0x68]
 	b _08060E8A
 _08060E3C:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08060E40:
 	.word gPlayerData
 _08060E44:
@@ -11061,7 +11061,7 @@ _0806507C:
 Player_UpdateInvincibility:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	ldr r0, _080650DC @ =gKongSwapFlag
+	ldr r0, _080650DC @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08065144
@@ -11106,7 +11106,7 @@ _080650C0:
 	b _0806516E
 	.hword 0x0000 @ alignment padding
 _080650DC:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _080650E0:
 	.word gActorFreeze
 _080650E4:

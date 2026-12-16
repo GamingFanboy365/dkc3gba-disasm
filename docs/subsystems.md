@@ -1317,7 +1317,7 @@ nothing. Dixie_StateLevelEnd and others call it. It is probably a search that wa
 ### KRoolFx (gKRoolFx 0x030011C0)
 The electric field used in the KRoolenstein fight. Fields: +4 mode, +8 blend, +0xC timer,
 +0x10/+0x14 window x, +0x18/+0x1C window x set by the spark, +0x20 on-time, +0x24 delay. It has its own
-VBlank and split-line handlers. a_core's Camera_SplitLineIrq calls KRoolFx_SplitIrq. Hum sfx 0xB5.
+VBlank and split-line handlers. a_core's KRoolFx_VCountIrq calls KRoolFx_SplitIrq. Hum sfx 0xB5.
 
 ### Weak / structural names
 Barbos_OpSet90, Kaos_OpSet1A0, KRoolenstein_OpSetCannon8C and KRoolenstein_OpSetCannonHold only

@@ -14285,7 +14285,7 @@ GameMode_ResetGlobals:
 	strb r0, [r1]
 	ldr r0, _080A6D90 @ =gGamePaused
 	strb r4, [r0]
-	ldr r0, _080A6D94 @ =gKongSwapFlag
+	ldr r0, _080A6D94 @ =gActorFreezeRequest
 	strb r4, [r0]
 	ldr r0, _080A6D98 @ =gActorUnfreezeRequest
 	strb r4, [r0]
@@ -14467,7 +14467,7 @@ _080A6D8C:
 _080A6D90:
 	.word gGamePaused
 _080A6D94:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _080A6D98:
 	.word gActorUnfreezeRequest
 _080A6D9C:
@@ -19114,7 +19114,7 @@ ActorFreeze_ApplyRequests:
 	movs r0, #1
 	strb r0, [r5]
 _080A909C:
-	ldr r1, _080A90CC @ =gKongSwapFlag
+	ldr r1, _080A90CC @ =gActorFreezeRequest
 	ldrb r0, [r1]
 	ldr r2, _080A90D0 @ =gActorFreeze
 	cmp r0, #0
@@ -19142,7 +19142,7 @@ _080A90C2:
 _080A90C8:
 	.word gRoomLeaving
 _080A90CC:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _080A90D0:
 	.word gActorFreeze
 _080A90D4:

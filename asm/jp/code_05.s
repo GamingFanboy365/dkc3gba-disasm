@@ -9846,7 +9846,7 @@ Kiddy_StateTeamUp:
 	ldr r6, [r7, #0x68]
 	cmp r6, #0
 	bne _08054A0E
-	ldr r1, _08054A64 @ =gKongSwapFlag
+	ldr r1, _08054A64 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08054A68 @ =gGameState
@@ -9959,7 +9959,7 @@ _08054A0E:
 	str r0, [r2, #4]
 	b _08054AAC
 _08054A64:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08054A68:
 	.word gGameState
 _08054A6C:
@@ -10016,7 +10016,7 @@ Kiddy_StateTeamSplit:
 	ldr r6, [r7, #0x68]
 	cmp r6, #0
 	bne _08054B52
-	ldr r1, _08054BB0 @ =gKongSwapFlag
+	ldr r1, _08054BB0 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08054BB4 @ =gPartnerActor
@@ -10125,7 +10125,7 @@ _08054B52:
 	b _08054C24
 	.hword 0x0000 @ alignment padding
 _08054BB0:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08054BB4:
 	.word gPartnerActor
 _08054BB8:
@@ -21071,7 +21071,7 @@ DixiePartner_StateLeapToLead:
 	ldr r0, [r5, #0x68]
 	cmp r0, #0
 	bne _0805A288
-	ldr r1, _0805A33C @ =gKongSwapFlag
+	ldr r1, _0805A33C @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r2, [r5, #0x10]
@@ -21251,7 +21251,7 @@ _0805A332:
 	ldr r0, [r0]
 	mov pc, r0
 _0805A33C:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0805A340:
 	.word gPlayerActor
 _0805A344:
@@ -26622,7 +26622,7 @@ _0805CA38:
 	bl Snd_RequestSong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
-	ldr r1, _0805CA78 @ =gKongSwapFlag
+	ldr r1, _0805CA78 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _0805CA7C @ =gPlayerData
@@ -26648,7 +26648,7 @@ _0805CA6A:
 	str r0, [r1, #0x68]
 	b _0805CAC6
 _0805CA78:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0805CA7C:
 	.word gPlayerData
 _0805CA80:
@@ -29823,7 +29823,7 @@ KiddyPartner_StateLeapToLead:
 	ldr r0, [r5, #0x68]
 	cmp r0, #0
 	bne _0805E2F8
-	ldr r1, _0805E3AC @ =gKongSwapFlag
+	ldr r1, _0805E3AC @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r2, [r5, #0x10]
@@ -30003,7 +30003,7 @@ _0805E3A2:
 	ldr r0, [r0]
 	mov pc, r0
 _0805E3AC:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0805E3B0:
 	.word gPlayerActor
 _0805E3B4:

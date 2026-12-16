@@ -14154,7 +14154,7 @@ _08016C4C:
 	ldr r0, [r0]
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
-	bl Terrain_GetGroundAttr
+	bl Terrain_GetGroundAngle
 	movs r1, #0x80
 	lsls r1, r1, #7
 	adds r5, r0, r1
@@ -16144,7 +16144,7 @@ _08017B7C:
 	ldr r0, [r1]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl Terrain_GetGroundAttr
+	bl Terrain_GetGroundAngle
 	movs r2, #0x80
 	lsls r2, r2, #7
 	adds r0, r0, r2

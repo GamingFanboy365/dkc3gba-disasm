@@ -6282,7 +6282,7 @@ _08062B90:
 Player_UpdateInvincibility:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
-	ldr r0, _08062BF0 @ =gKongSwapFlag
+	ldr r0, _08062BF0 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08062C58
@@ -6327,7 +6327,7 @@ _08062BD4:
 	b _08062C72
 	.hword 0x0000 @ alignment padding
 _08062BF0:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08062BF4:
 	.word gActorFreeze
 _08062BF8:
@@ -32515,7 +32515,7 @@ _0806F52C:
 _0806F530:
 	.word gSpriteDefaultOrder
 _0806F534:
-	ldr r0, _0806F550 @ =gKongSwapFlag
+	ldr r0, _0806F550 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0806F544
@@ -32531,7 +32531,7 @@ _0806F544:
 	strh r1, [r0, #0x26]
 	b _0806F586
 _0806F550:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0806F554:
 	.word gActorFreeze
 _0806F558:

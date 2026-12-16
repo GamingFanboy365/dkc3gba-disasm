@@ -10,7 +10,7 @@
 08000384 thumb AckVBlank
 0800039C thumb WaitForVBlank
 080003B4 thumb IrqVCount
-08000400 thumb Camera_SplitLineIrq
+08000400 thumb KRoolFx_VCountIrq
 0800046C thumb IrqDma1
 08000470 thumb IrqDummy
 08000474 thumb SetIrqHandler
@@ -122,7 +122,7 @@
 080039CC thumb Terrain_FindCeilingAbove
 08003AA4 thumb Terrain_FindSegmentRight
 08003B4C thumb Terrain_FindSegmentLeft
-08003BE0 thumb Terrain_GetGroundAttr
+08003BE0 thumb Terrain_GetGroundAngle
 08003CC4 thumb Zones_CollectAt
 08003D28 thumb Zones_SetTypeById
 08003D48 thumb Polygon_GetCentroid
@@ -134,7 +134,7 @@
 08004014 thumb Polygon_ContainsPoint
 080040A4 thumb Polygon32_ContainsPoint
 08004128 thumb Terrain_FindSolidPolygonAt
-08004174 thumb Segment_Intersect
+08004174 thumb Segments_FindCrossedByLine
 08004238 thumb Grid_SweepPointPushOut
 080043B4 thumb MapSurface_ContainsPoint
 08004444 thumb MapSurface_Sweep
@@ -259,7 +259,7 @@
 08006B9C thumb ActorList_Remove
 08006BD0 thumb ActorSystem_Reset
 08006BF4 thumb UpdateAllActors
-08006C94 thumb Actors_ClearSpritePrevLinks
+08006C94 thumb Actors_ClearChannelSprites
 08006CBC thumb DrawAllActors
 08006CDC thumb DestroyAllActors
 08006CFC thumb Actor_Update
@@ -332,7 +332,7 @@
 08007F0C thumb BgPalette_CrossFadeStepTo
 08007F40 thumb BgPalette_CrossFadeApply
 0800807C thumb BgPalette_UnusedStub
-08008080 thumb Palette_ScaleRange
+08008080 thumb Palette_RotateRange
 08008120 thumb BgPalette_SetBrightnessRange
 08008154 thumb ObjPalette_SetBrightnessRange
 08008194 thumb ObjPalette_FindSlot
@@ -494,7 +494,7 @@
 0800C4F4 thumb Sprite_AdvanceFramePingPong
 0800C570 thumb Sprite_AdvanceFramePingPongRange
 0800C600 thumb Oam_AddEntry
-0800C620 thumb Sprite_GetFrameGfx
+0800C620 thumb Sprite_GetFrameTile
 0800C6EC thumb Sprite_GetAnim
 0800C700 thumb AnimBank_GetAnimDup
 0800C710 thumb Sprite_GetFrameRecord
@@ -544,7 +544,7 @@
 0800D3D4 thumb TextIcon_Place
 0800D450 thumb TextLayer_Init
 0800D5E4 thumb TextLayer_Shutdown
-0800D604 thumb TextLayer_SetupRegs
+0800D604 thumb DispCnt_EnableBg
 0800D6B4 thumb DispCnt_DisableBg
 0800D70C thumb Clamp
 0800D720 thumb DialogBox_DrawFrame
@@ -1203,7 +1203,7 @@
 08025450 thumb Barbos_AdvanceOnHit
 08025488 thumb Barbos_GotoStep
 080254C4 thumb Barbos_PositionEyes
-08025520 thumb Barbos_ShakeEyes
+08025520 thumb Barbos_UpdateHurtWobble
 0802556C thumb Barbos_SetExtension
 080255F4 thumb Barbos_OnLurchinHit
 08025660 thumb Barbos_SpawnReward

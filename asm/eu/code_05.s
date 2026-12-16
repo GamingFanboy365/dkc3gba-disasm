@@ -8874,7 +8874,7 @@ Kiddy_StateTeamUp:
 	ldr r6, [r7, #0x68]
 	cmp r6, #0
 	bne _080542BE
-	ldr r1, _08054314 @ =gKongSwapFlag
+	ldr r1, _08054314 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08054318 @ =gGameState
@@ -8987,7 +8987,7 @@ _080542BE:
 	str r0, [r2, #4]
 	b _0805435C
 _08054314:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08054318:
 	.word gGameState
 _0805431C:
@@ -9044,7 +9044,7 @@ Kiddy_StateTeamSplit:
 	ldr r6, [r7, #0x68]
 	cmp r6, #0
 	bne _08054402
-	ldr r1, _08054460 @ =gKongSwapFlag
+	ldr r1, _08054460 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08054464 @ =gPartnerActor
@@ -9153,7 +9153,7 @@ _08054402:
 	b _080544D4
 	.hword 0x0000 @ alignment padding
 _08054460:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08054464:
 	.word gPartnerActor
 _08054468:
@@ -20099,7 +20099,7 @@ DixiePartner_StateLeapToLead:
 	ldr r0, [r5, #0x68]
 	cmp r0, #0
 	bne _08059B38
-	ldr r1, _08059BEC @ =gKongSwapFlag
+	ldr r1, _08059BEC @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r2, [r5, #0x10]
@@ -20279,7 +20279,7 @@ _08059BE2:
 	ldr r0, [r0]
 	mov pc, r0
 _08059BEC:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08059BF0:
 	.word gPlayerActor
 _08059BF4:
@@ -25650,7 +25650,7 @@ _0805C2E8:
 	bl Snd_RequestSong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
-	ldr r1, _0805C328 @ =gKongSwapFlag
+	ldr r1, _0805C328 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _0805C32C @ =gPlayerData
@@ -25676,7 +25676,7 @@ _0805C31A:
 	str r0, [r1, #0x68]
 	b _0805C376
 _0805C328:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0805C32C:
 	.word gPlayerData
 _0805C330:
@@ -28851,7 +28851,7 @@ KiddyPartner_StateLeapToLead:
 	ldr r0, [r5, #0x68]
 	cmp r0, #0
 	bne _0805DBA8
-	ldr r1, _0805DC5C @ =gKongSwapFlag
+	ldr r1, _0805DC5C @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r2, [r5, #0x10]
@@ -29031,7 +29031,7 @@ _0805DC52:
 	ldr r0, [r0]
 	mov pc, r0
 _0805DC5C:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0805DC60:
 	.word gPlayerActor
 _0805DC64:

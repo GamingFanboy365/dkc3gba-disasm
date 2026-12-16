@@ -13571,7 +13571,7 @@ RiversideRace_TickTimer:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0808693A
-	ldr r0, _08086944 @ =gKongSwapFlag
+	ldr r0, _08086944 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0808693A
@@ -13592,7 +13592,7 @@ _0808693A:
 _08086940:
 	.word gActorFreeze
 _08086944:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08086948:
 	.word gGameState
 _0808694C:

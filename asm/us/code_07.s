@@ -2328,7 +2328,7 @@ _08071198:
 _0807119C:
 	.word gSpriteDefaultOrder
 _080711A0:
-	ldr r0, _080711BC @ =gKongSwapFlag
+	ldr r0, _080711BC @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080711B0
@@ -2344,7 +2344,7 @@ _080711B0:
 	strh r1, [r0, #0x26]
 	b _080711F2
 _080711BC:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _080711C0:
 	.word gActorFreeze
 _080711C4:

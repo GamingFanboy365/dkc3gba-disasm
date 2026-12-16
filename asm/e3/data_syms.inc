@@ -60,7 +60,7 @@
 	.set gZoneCountPass, 0x03000918
 	.set gPlayerClass47Actor, 0x03000920
 	.set gPartnerData, 0x03000924
-	.set gKongSwapFlag, 0x0300092C
+	.set gActorFreezeRequest, 0x0300092C
 	.set gGamePaused, 0x03000930
 	.set gActorUnfreezeRequest, 0x03000934
 	.set gRoomLeaving, 0x03000938

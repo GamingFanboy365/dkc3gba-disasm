@@ -13237,8 +13237,8 @@ _080266CC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Barbos_ShakeEyes
-Barbos_ShakeEyes:
+	thumb_func_start Barbos_UpdateHurtWobble
+Barbos_UpdateHurtWobble:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, [r5, #0x5c]
@@ -13330,7 +13330,7 @@ _0802678E:
 	adds r0, r5, #0
 	bl Barbos_PositionEyes
 	adds r0, r5, #0
-	bl Barbos_ShakeEyes
+	bl Barbos_UpdateHurtWobble
 	ldr r2, [r5, #0x1c]
 	movs r1, #0x88
 	lsls r1, r1, #1
@@ -30150,7 +30150,7 @@ _0802E7C0:
 _0802E7C4:
 	.word gBackground
 _0802E7C8:
-	.word Camera_SplitLineIrq+1
+	.word KRoolFx_VCountIrq+1
 _0802E7CC:
 	.word 0x0000F7FF
 _0802E7D0:

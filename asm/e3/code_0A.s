@@ -4016,7 +4016,7 @@ ActorFreeze_ApplyRequests:
 	movs r0, #1
 	strb r0, [r5]
 _080A1E40:
-	ldr r1, _080A1E70 @ =gKongSwapFlag
+	ldr r1, _080A1E70 @ =gActorFreezeRequest
 	ldrb r0, [r1]
 	ldr r2, _080A1E74 @ =gActorFreeze
 	cmp r0, #0
@@ -4044,7 +4044,7 @@ _080A1E66:
 _080A1E6C:
 	.word gRoomLeaving
 _080A1E70:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _080A1E74:
 	.word gActorFreeze
 _080A1E78:

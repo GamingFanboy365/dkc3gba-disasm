@@ -33390,7 +33390,7 @@ GameMode_ResetGlobals:
 	strb r0, [r1]
 	ldr r0, _0809FE08 @ =gGamePaused
 	strb r4, [r0]
-	ldr r0, _0809FE0C @ =gKongSwapFlag
+	ldr r0, _0809FE0C @ =gActorFreezeRequest
 	strb r4, [r0]
 	ldr r0, _0809FE10 @ =gActorUnfreezeRequest
 	strb r4, [r0]
@@ -33572,7 +33572,7 @@ _0809FE04:
 _0809FE08:
 	.word gGamePaused
 _0809FE0C:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0809FE10:
 	.word gActorUnfreezeRequest
 _0809FE14:

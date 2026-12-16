@@ -59,12 +59,12 @@
 03000880 gZones                          ; data. pointer: zone records, 0x1C bytes, sorted by x: {edge count, edges, bounds +8..+0x14, +0x18 s16 type, +0x1A id}
 03000884 gCameraLineCount                ; data. s32: camera-boundary polygons built; Camera_ApplyZones skips the corner sweep when 0
 03000888 gZoneCountPass                  ; data. s32: zones counted by ZoneList_Count (allocation size)
-03000890 gPlayerClass47Actor             ; data. pointer: class-47 actor spawned by PlayerKong1_Init that follows the lead Kong; the jump state registers its hitbox (group 3) too [tentative purpose]
+03000890 gPlayerClass47Actor             ; data. pointer: the class-47 PlayerExtraHitbox actor spawned by PlayerKong1_Init (Actor_Spawn 0x2F); PlayerKong1_Update copies the lead Kong's x/y and flip bits to it; Dixie/Kiddy jump and stomp-bounce states init its hitbox +0x74 and register node +0x8C / sensor +0xA4, PlayerKong_ResolveContacts reads its hits
 03000894 gPartnerData                    ; data. pointer: partner Kong's 0x428-byte player block (same layout as gPlayerData)
-0300089C gKongSwapFlag                   ; data. u8: set to 1 when the lead Kong changes (switch, loss of a Kong) [tentative]
+0300089C gActorFreezeRequest             ; data. u8: request to freeze actors; ActorFreeze_ApplyRequests sets gActorFreeze = 1 and clears it (pair of gActorUnfreezeRequest). Set by the lead-change, Kong-loss, team-up and death states; cleared by GameMode_ResetGlobals
 030008A0 gGamePaused                     ; data. frame counter stops; only actor classes 10-13 update
-030008A4 gActorUnfreezeRequest           ; data. u8: when set, ActorFreeze_ApplyRequests clears gActorFreeze (and this flag) [tentative]
-030008A8 gRoomLeaving                    ; data. u8: 1 while GameMode_IsLeaving (refreshed each frame by ActorFreeze_ApplyRequests) [tentative]
+030008A4 gActorUnfreezeRequest           ; data. u8: when set, ActorFreeze_ApplyRequests clears gActorFreeze (and this flag); cleared by GameMode_ResetGlobals
+030008A8 gRoomLeaving                    ; data. u8: 1 while GameMode_IsLeaving (refreshed each frame by ActorFreeze_ApplyRequests); LevelPause_Update does not pause while set
 030008B0 gActorFreeze                    ; data. only a few classes (players?) update
 03000DC0 gTextCache                      ; data. 12-byte entries {u16 first id, u16 last id, ...}
 03000DF0 gTerrainSegmentCountPass        ; data. s32: terrain segments counted by TerrainList_Count (edges kept by the direction mask)
@@ -135,8 +135,8 @@
 03001230 gEndSequence                    ; data. pointer: mode 11 (End Sequence, room 227) state
 03001234 gFrontend                       ; data. pointer to the frontend state
 03001238 gSpriteWave                     ; data. pointer: frontend scanline sprite wobble state (0x2BCC bytes, SpriteWave_Init)
-0300123C gUnusedTourRoomIndex            ; data. index into gUnusedTourRooms [tentative]
-03001244 gUnusedTourEventIndex           ; data. index into gUnusedTourMapEvents [tentative]
+0300123C gUnusedTourRoomIndex            ; data. s32 index into gUnusedTourRooms (zeroed by the UnusedTour reset, post-incremented by UnusedTour_NextRoom)
+03001244 gUnusedTourEventIndex           ; data. s32 index into gUnusedTourMapEvents (zeroed by the UnusedTour reset, post-incremented by UnusedTour_NextMapEvent)
 0300124C gLevelPauseMenu                 ; data. pointer: in-level pause overlay (LevelPause_Open)
 0300125C gHudCog                         ; data. pointer: HUD cog counter block (HudCog_*)
 03001260 gHudDkCoin                      ; data. pointer: HUD DK Coin counter block (HudDkCoin_*)
@@ -151,13 +151,13 @@
 030012A0 gCurrentSong                    ; data
 030012F0 gSndTrackVibrato                ; data. 16 x 8 bytes per music track: +0 vibrato depth (controller 1, SndArm_SongEvControl), +4 phase advanced by Snd_UpdateVibratoPhases
 030013E4 gSfxVolume                      ; data. sfx-channel volume (Snd_SetSfxVolume)
-030013E8 gSndMusicPaused                 ; data. 1 = music tracks are not mixed (Snd_PauseMusic / Snd_ResumeMusic) [tentative]
+030013E8 gSndMusicPaused                 ; data. 1 = music tracks are not mixed (Snd_PauseMusic / Snd_ResumeMusic); SndArm_Mix skips the music channels (status 0x11/0x12), also checked by Snd_ProcessSongRequest
 03001464 gSongRequest                    ; data
 030014B0 gSndTrackMono                   ; data. 16 bytes, one per music track: mono mode set/cleared by song events; SndArm_SongEvNoteOn then reuses the track channel
 030023C0 gSongSection                    ; data. marker value the tracks seek to when a song starts (-1 = start); bonus rooms cycle 0-2
 030023C4 gMusicVolume                    ; data. track-channel volume (Snd_SetMusicVolume)
 030023D0 gSfxHandles                     ; data. per-channel handle
-030023F0 gSndTrackEnvOverride            ; data. 16 x 4 bytes per music track: envelope overrides written by song events 0x14-0x17; a byte >= 0x80 means use the instrument value (SndArm_EnvAttack) [tentative]
+030023F0 gSndTrackEnvOverride            ; data. 16 x 4 bytes per music track: +0 attack rate, +1 decay rate, +2 sustain level, +3 release rate, set by song controllers 0x14-0x17 (SndArm_SongEvControl); a byte >= 0x80 means use the instrument value (SndArm_EnvAttack/Decay/Release); reset to 0xFF by Snd_ResetTrackEnvOverrides and on program change
 03002430 gSfxTimers                      ; data. per-channel timer (PlaySfxTimed)
 03003C60 gSfxChannels                    ; data. 0x28 bytes per channel
 03003D2C gSndTempo                       ; data. song tempo; read by Snd_GetTempo, written by the ARM routine at 0x080AE0AC (IWRAM 0x03002FCC)
@@ -174,7 +174,7 @@
 08000384 AckVBlank                       ; IF |= VBlank, gVBlankFlag = 1
 0800039C WaitForVBlank                   ; clears gVBlankFlag, spins until IrqVBlank sets it
 080003B4 IrqVCount                       ; IRQ table slot 2
-08000400 Camera_SplitLineIrq             ; [tentative] interrupt-time handler, no bl callers; reprograms VCOUNT compare from camera Y then calls sub_0802DAB4
+08000400 KRoolFx_VCountIrq               ; [tentative] interrupt-time handler, no bl callers; reprograms VCOUNT compare from camera Y then calls sub_0802DAB4
 0800046C IrqDma1                         ; IRQ table slot 9 (sound DMA)
 08000470 IrqDummy                        ; default handler for unused slots
 08000474 SetIrqHandler                   ; (slot, fn) with IME off
@@ -241,7 +241,7 @@
 080020C4 SinCosLerp                      ; unreferenced, missed by generator. (angle, *sin, *cos): interpolated sine and cosine
 08002134 InitKeys                        
 08002160 UpdateKeys                      ; KEYINPUT -> gKeysHeld/gKeysNew; A+B+START+SELECT soft-resets
-080021B0 MusicPlayer_TrackHasNewNotes    ; (track 0-15): counts the track's 6 sound channels (0x28-byte records at 0x030014C0 + track*0xF0) whose status went 0x10 -> 0x11 since the last call; 1 when more than last time. Sound-test sprite pulse [tentative]
+080021B0 MusicPlayer_TrackHasNewNotes    ; (track 0-15): counts the track's 6 sound channels (0x28-byte records at 0x030014C0 + track*0xF0) whose status went 0x10 -> 0x11 since the last call; 1 when more than last time. Sound-test sprite pulse (MusicPlayer_UpdateRing)
 08002220 InitStackGuard                  ; writes 11 33 55 77 at 0x03007600 (bottom of the stack area)
 0800223C nullsub_080020F0                
 08002240 AdvanceFrame                    ; gFrameCount++ (unless paused), WaitForVBlank
@@ -260,16 +260,16 @@
 08002A58 LoadResource                    ; (dest, type, index, *size) decompress by header method
 08002B48 AllocLoadResource               ; (type, index, heapflags, *size) alloc + decompress
 08002C64 Resource_LoadUnpacked           ; (type, index, heap, u32 *size): GetResource, then unpack into a new AllocA block (stored types return the ROM data)
-08002D64 Palette_GetResource             ; [tentative] resolves palette id; ids with bit 31 encode entry<<8 plus sub-palette
+08002D64 Palette_GetResource             ; (id, *block, *size): palette directory (type 0) entry with bit 31 set -> bits 8-23 = real resource, bits 0-7 = 256-colour block (Palette_LoadExpanded offsets by block * 0x200); otherwise id itself with block 0. Returns Resource_LoadUnpacked(0, ...)
 08002DA8 TextCache_Reset                 ; marks the gTextCache slots empty (called by GameLoop)
 08002DE4 TextCache_FreeAll               ; EU only: frees every loaded gTextCache group (FreeIfHeapPtr) and resets the cache; OptionsMenu_Update calls it after a language change
 08002E1C TextCache_LoadGroup             ; loads a string group into one of the cache slots
-08002F9C TextCache_UnloadGroup           ; unreferenced, missed by generator. Releases all text cache entries of one group [tentative]
+08002F9C TextCache_UnloadGroup           ; unreferenced, missed by generator. Inverse of TextCache_LoadGroup: frees the first of the 4 cache slots (12 bytes: +4 group, +8 data) holding the group and sets it to -1
 08002FE8 GetText                         ; (id): id >= 10000 -> secondary bank (type 8 entry 1, id - 10000)
 0800305C Resource_GetMethod              ; unreferenced, missed by generator. Compression method = header byte >> 4
 0800306C Resource_GetUnpackedSize        ; unreferenced, missed by generator. Unpacked size = header word >> 8
 0800307C Room_LoadObjectList             ; record +0x0A -> type 5 list
-080030E0 Grid_GatherLineCells            ; (terrain, out list): grid cells touched by the sweep [tentative]
+080030E0 Grid_GatherLineCells            ; (grid, out {count, cell ptrs}, line {x0, y0, x1, y1, +0x10 cached slope}): collects the grid cells the line crosses; used by Grid_CountLineCells, Grid_InsertLine, Grid_SweepPointPushOut, MapSurface_Sweep, Terrain_FindSegmentOnLine, Terrain_Sweep
 08003260 Grid_CountLineCells             ; (grid, line {x0,y0,x1,y1}): number of cells Grid_GatherLineCells returns for the line
 08003274 Grid_GatherBoxCells             ; missed by generator; (grid, out list, record with box at +8..+0x14): every cell of the box (Grid_CellX/Y, Grid_GetCell); no callers except the two below
 080032F4 Grid_CountBoxCells              ; missed by generator; no callers. (grid, record): Grid_GatherBoxCells count
@@ -277,9 +277,9 @@
 0800333C Grid_InsertLine                 ; (grid, line): Grid_PushValue(line) into every cell the line crosses; used by the code_08 terrain/edge builders
 08003370 Segment_FlagsFromAngle          ; (u16 angle): maps the high byte of a segment angle to one direction bit 1/2/4/8/0x10/0x20/0x40/0x80 (floor bits 0xA9, ceiling bits 0x56); stored into segment +0x1C by the terrain builders
 080033D8 Segment_XAtY                    ; x on terrain segment at given y using +0x10 slope
-08003400 Terrain_Sweep                   ; (terrain, mover state, new x, new y, flags, mask): moves against the solid segments in the grid cells crossed, returns contact bits [tentative]
+08003400 Terrain_Sweep                   ; (terrain, mover state, new x, new y, flags, mask): moves against the solid segments in the grid cells crossed, returns contact bits (Mover_Move ORs them into mover +0xC; also UnusedToboggan_MoveOnTerrain)
 080037DC Terrain_FindSegmentOnLine       ; (terrain, x0, y0, x1, y1 on stack): first segment of the crossed cells that the line (x0,y0)-(x1,y1) crosses from its front side (normal +0x14/+0x18), else 0; PlayerKong_GetGroundYAhead wall check
-080038D8 Mover_ReflectAngle              ; (mover, angle8): reflects an 8-bit direction about the surface of the contact segment (+0x30, normal +0x14/+0x18 via Bios_ArcTan2) [tentative]
+080038D8 Mover_ReflectAngle              ; (mover, angle8): reflects an 8-bit direction about the surface of the contact segment: 2n - (a + 0x80), n = ArcTan2 of normal +0x14/+0x18 of segment +0x30 plus 0x40; used by RocketRushRocket_BounceOffWall
 08003910 Terrain_GetGroundY              ; ground y below (x,y); returns y unchanged when none
 08003930 Terrain_GetGroundDistance       ; distance from y down to ground, -1 when none
 08003950 Terrain_GetGroundDistanceEx     ; as Terrain_GetGroundDistance with layer/type flags arg
@@ -289,25 +289,25 @@
 08003B54 Terrain_FindCeilingAbove        ; uses ceiling-type mask 0x56, scans upward from 8px below y
 08003C2C Terrain_FindSegmentRight        ; nearest wall/segment to the right of point
 08003CD4 Terrain_FindSegmentLeft         ; nearest wall/segment to the left of point
-08003D68 Terrain_GetGroundAttr           ; returns segment +0x1E attribute of ground below [tentative meaning]
+08003D68 Terrain_GetGroundAngle          ; (terrain, x, y): angle +0x1E of the nearest segment with flags & 0xA9 that spans x at or below y - 0x800, else -1; toboggan code adds 0x4000 for the ground angle +0x154
 08003E4C Zones_CollectAt                 ; collects ids (+0x10) and types (+0x1C) of all zones containing point; count at +0xE
 08003EB0 Zones_SetTypeById               ; generator-missed start (no bl callers); sets +0x18 type of zones whose +0x1A id matches
 08003ED0 Polygon_GetCentroid             ; average of zone edge start points
 08003F1C Zones_FindAt                    ; first zone of type containing (x,y)
 08003F34 Zones_FindNext                  ; (zones,&count,type(-1 any),x,y) continues search through x-sorted zone list
-08003FB8 Zones_FindNextMarginY           ; [tentative] variant of Zones_FindNext with vertical margin
+08003FB8 Zones_FindNextMarginY           ; (zones, &count, type, x, y, top add, bottom add): Zones_FindNext with the two values added to the zone top (+0xC) and bottom (+0x14) in the prefilter; used by Zones_GetGridPhaseInBox
 08004044 Zones_FindAtOrBelow             ; fills {zone,top,bottom} for zone at or below point
 080040E8 Zone_ContainsPointGetSpan       ; point-in-polygon also returning vertical span
 0800419C Polygon_ContainsPoint           ; odd edge-crossing test on 0x14-byte edges
 0800422C Polygon32_ContainsPoint         ; same test on 0x20-stride edges
 080042B0 Terrain_FindSolidPolygonAt      ; (x, y): first terrain polygon (gTerrainPolygons, 0xC-byte records) whose edge mask is 0xFF and that contains the point (Polygon32_ContainsPoint), else 0. SteelBarrel_Update, Partner_BlockUnsafeWalk (was Zones2_FindAt)
-080042FC Segment_Intersect               ; generator-missed start; segment/segment intersection test [tentative]
+080042FC Segments_FindCrossedByLine      ; generator-missed start; unreferenced. (list {count, ptr to 0x20-byte segments}, x0, y0, x1, y1): first segment the line crosses from its front side (same test as Edge_CrossDepth), else 0
 080043C0 Grid_SweepPointPushOut          ; (grid, x0, y0, s32 *x1, s32 *y1): moves a point; each crossed edge pushes it back along the edge normal (+0x14/+0x18, 2.14) by depth + 0x10; up to 3 passes, else reset to the start; returns 1 when an edge was hit. Used on the grid 0x03000830 by Camera_SweepPoint
 0800453C MapSurface_ContainsPoint        ; (surface {count, edges[0x28]}, x, y): odd crossing count; 1 when exactly on an edge
-080045CC MapSurface_Sweep                ; (grid, pos state, x, y, z, flags): world-map counterpart of Terrain_Sweep over the 0x38-byte surface records (0x03000DFC); edges need flag 0x1000 without 0x200; returns contact bits [tentative]
+080045CC MapSurface_Sweep                ; (grid, pos state, x, y, z, flags): world-map counterpart of Terrain_Sweep over the 0x38-byte surface records (0x03000DFC); edges need flag 0x1000 without 0x200; returns contact bits (Mover_MoveOnMap)
 08004900 MapEdge_HeightAtX               ; (edge, x): linear height between edge +0x20 (at x0) and +0x24 (at x1)
-0800495C MapSurface_HeightAt             ; (surface, x, y): height interpolated between the two edges that span x [tentative]
-08004A44 MapSurface_FindHeightBelow      ; (x, y, z): highest surface height not above z among the enabled (flag 0x100) surfaces of 0x03000DFC containing the point [tentative]
+0800495C MapSurface_HeightAt             ; (surface, x, y): height interpolated between the two edges that span x
+08004A44 MapSurface_FindHeightBelow      ; (x, y, z): highest surface height not above z among the enabled (flag 0x100) surfaces of 0x03000DFC containing the point; used by Craft_UpdateShadow
 08004AF0 MapSurface_Enable               ; (surface): clears flag 0x200 on the surface and all its edges (0x200 = skipped by MapSurface_Sweep)
 08004B20 MapSurface_Disable              ; (surface): sets flag 0x200 on the surface and all its edges
 08004B4C Edge_CrossDepth                 ; missed by generator; no callers. (edge, x0, y0, x1, y1): the crossing test inlined in Grid_SweepPointPushOut; penetration depth or -1
@@ -332,20 +332,20 @@
 08005214 Heap_GetFreeTotalEwram          ; missed by generator; no callers. Same for the EWRAM heap (0x02000000)
 08005244 Heap_GetLargestFree             ; largest free block size (flag 4 = IWRAM heap)
 08005284 AllocLargest                    ; allocates largest free block, writes its size to *out
-080052A0 Heap_ShrinkTo                   ; generator-missed start; trims block so it ends at given pointer, splitting off free tail [tentative]
+080052A0 Heap_ShrinkTo                   ; generator-missed start; unreferenced. (block, end): shrinks the block to align4(end - block) + 8 header; the tail joins the next block if free, else becomes a new free block (partner of Heap_AllocLargest)
 0800537C Heap_SetBlockChecksum           ; unreferenced, missed by generator. Block header +6 = (+0 + +2 + +4 + 0xABAB) & 0xFFFF; the counterpart of Heap_IsValidBlock
-08005394 Angle8_TurnDir                  ; [tentative] sign of shortest turn between two 8-bit angles
-080053B8 Angle8_PickNearer               ; unreferenced, missed by generator. (ref, a, b): returns whichever of a/b is angularly closer to ref, using Angle8_Delta (0x08005694, in the 0x400-byte run handled by r4_rawbig) [tentative]
+08005394 Angle8_TurnDir                  ; (from, to): +1 / -1 / 0 sign of the shorter turn between two 8-bit angles
+080053B8 Angle8_PickNearer               ; unreferenced, missed by generator. (ref, a, b): returns whichever of a/b is angularly closer to ref, using Angle8_Delta (0x08005694, in the 0x400-byte run handled by r4_rawbig)
 080053F8 FixedSqrt                       ; square root of 24.8 value
 08005428 Vec2_Length                     ; length of (x,y) via ARM helper 0x08015A58
-08005434 Vec2_Normalize                  ; generator-missed start [tentative]
+08005434 Vec2_Normalize                  ; generator-missed start; unreferenced. (v, out): out = (x << 8) / |v|, (y << 8) / |v|
 08005468 Vec2_Add                        ; unreferenced, missed by generator. (a, b, out): out = a + b, s32 x/y (24.8)
 08005480 Vec3_Copy                       ; unreferenced, missed by generator. (src, dst): copies x, y, z
 08005490 Vec3_Clear                      ; unreferenced, missed by generator. (v): x = y = z = 0
 0800549C Vec2_Sub                        ; unreferenced, missed by generator. (a, b, out): out = a - b
 080054B4 Vec2_Dot                        ; unreferenced, missed by generator. (a, b) -> (ax*bx + ay*by) >> 8
 080054CC Vec2_Cross                      ; unreferenced, missed by generator. (a, b) -> (ax*by - ay*bx) >> 8
-080054E0 Vec3_CrossXZ                    ; unreferenced, missed by generator. (a, b, out): stores two cross-product components (x and z) into out[0], out[1] [tentative]
+080054E0 Vec3_CrossXZ                    ; unreferenced, missed by generator. (a, b, out): out[0] = (ay*bz - az*by) >> 8, out[1] = (ax*by - ay*bx) >> 8
 0800550C Vec2_DivScalar                  ; unreferenced, missed by generator. (v, s, out): x and y divided by s via Divide
 08005540 Vec2_MulInt                     ; unreferenced, missed by generator. (v, n, out): x*n, y*n
 08005550 Vec2_Scale                      ; unreferenced, missed by generator. (v, s, out): (x*s) >> 8, (y*s) >> 8
@@ -388,7 +388,7 @@
 0800629C MapData_GetEntrySize            ; unreferenced, missed by generator. (type) -> entry size from gMapDataTypeInfo (+4 of each 8-byte record)
 080062B0 MapData_GetFirst                ; first entry of a type
 080062C4 MapData_GetNext                 ; next entry of same type (size from table)
-080062FC Placement_IsValidEntry          ; unreferenced, missed by generator. Pointer lies inside the placement table [tentative]
+080062FC Placement_IsValidEntry          ; unreferenced, missed by generator. 1 if the placement class (+2) <= 372, its class record size is non-zero and even, and the pointer lies inside gPlacementList (+4..+8)
 08006348 Placement_FindFirst             ; (class) -> first entry of that class in gPlacementList, or NULL
 08006394 Placement_FindNext              ; (class, entry) -> next entry of that class after entry, or NULL
 080063EC Placement_SetPosition           ; moves placement and re-links it into cell lists
@@ -398,7 +398,7 @@
 08006510 CellList_Query1                 ; same
 08006544 CellList_Query2                 ; same
 08006578 Room_BuildCellLists             
-08006628 PlacementList_Load              ; [tentative] builds placement list for a room
+08006628 PlacementList_Load              ; (data {u16 count, entries}, size): called by Room_LoadType6; sets gPlacementList {count, first, end} and copies the entries into a new AllocA block (Placement_CopyEntry); flag-0x20 entries sharing a +8 group are gathered first and marked 0x100; count 0 frees and clears the list
 080067A8 Placement_CopyEntry             ; copies one placement record
 080067DC PlacementList_Reset             ; clears room (-1) and list pointers
 080067F0 PlacementList_ClearSaved        ; drops saved copy pointer (0x03000E30)
@@ -418,14 +418,14 @@
 08006B34 Actors_DespawnOutOfRange        ; actors with a placement leave when their shape test fails; group members (flag 0x20, group id +8) leave together
 08006C84 Placement_GetFirst              ; first placement record
 08006C90 Placement_GetNext               ; next placement record
-08006CC4 Placement_GetEntrySize          ; unreferenced, missed by generator. Size of one placement record [tentative]
+08006CC4 Placement_GetEntrySize          ; unreferenced, missed by generator. Size of one placement record: gActorClasses[class] +0x18
 08006CDC ActorPool_Alloc                 ; size from gActorClasses[class] +0x1A
 08006D18 ActorList_RemoveAndFree         
 08006D2C ActorList_Append                
 08006D4C ActorList_Remove                ; doubly linked: +0x60 next, +0x64 prev
 08006D80 ActorSystem_Reset               ; gActorList = NULL
 08006DA4 UpdateAllActors                 ; walks gActorList; paused (0x030008A0): classes 10-13 only; freeze (0x030008B0): classes 1-2, 0x2F, 0x33-0x35, 0xAC only
-08006E44 Actors_ClearSpritePrevLinks     ; unreferenced, missed by generator. Clears the back links of the actor sprite list [tentative]
+08006E44 Actors_ClearChannelSprites      ; unreferenced, missed by generator. For every actor, clears the sprite pointer +0x2C of each anim channel in its +0x1C chain (next +0x30)
 08006E6C DrawAllActors                   
 08006E8C DestroyAllActors                
 08006EAC Actor_Update                    ; flag 0x800 while class +0x10 (update) runs; deferred destroy (0x1000); returns actor->next
@@ -485,9 +485,9 @@
 08007CE0 Solids_GetTopAt                 ; top y of solid under (x,y)
 08007D28 CollisionNodes_FindTopAt        ; top y of collision node under (x,y)
 08007D90 Solids_FindTopAt                ; EU/JP only: (x, y) -> solid from the solid list whose box spans x and reaches y, highest top first; replaces the US grounded-bit test in PlayerKong_CheckTeamUp / PlayerKong_CheckSwitchKongs
-08007DD8 CollisionNode_IsRegistered      ; [tentative] list membership test
-08007DEC Sensor_IsRegistered             ; [tentative] list membership test
-08007E00 Solid_IsRegistered              ; [tentative] list membership test
+08007DD8 CollisionNode_IsRegistered      ; 1 if the node's list link (+0) is set; the Register functions skip linked nodes, Unregister clears it
+08007DEC Sensor_IsRegistered             ; 1 if the sensor's list link (+0) is set
+08007E00 Solid_IsRegistered              ; 1 if the solid's list link (+0) is set
 08007E14 Hitbox_Set                      ; (hitbox,scale,def)
 08007E28 Palettes_Init                   ; allocates BG/OBJ palette work and output buffers
 08007E84 Palette_IsFadeExempt            ; (palette id) -> bit set in gPalFadeExempt
@@ -498,26 +498,26 @@
 080080F0 BgPalette_CrossFadeStep         ; advances cross-fade one step
 08008118 BgPalette_CrossFadeStepTo       ; advances toward limit; returns 1 when reached
 0800814C BgPalette_CrossFadeApply        ; writes interpolated colours to BG work palette
-0800828C Palette_ScaleRange              ; [tentative] scales colour range by brightness
+0800828C Palette_RotateRange             ; (work colours u32[], palette u16[], first, last, dir): rotates the colour range by one step in both buffers (dir 1 toward higher indexes, last wraps to first): palette cycling
 0800832C BgPalette_SetBrightnessRange    ; brightness for range of BG colours
 08008360 ObjPalette_SetBrightnessRange   ; brightness for range of OBJ colours
 080083A0 ObjPalette_FindSlot             ; (id) OBJ palette slot holding id, or -1
 080083CC ObjPaletteFade_Init             ; sets up 0x90-byte OBJ palette fade state
-08008458 ObjPaletteFade_Advance          ; unreferenced, missed by generator. One step of the OBJ palette fade [tentative]
-08008478 ObjPaletteFade_Apply            ; [tentative] writes faded OBJ colours
+08008458 ObjPaletteFade_Advance          ; unreferenced, missed by generator. (fade, step): +8 += step (capped at 0x10000), then ObjPaletteFade_Apply
+08008478 ObjPaletteFade_Apply            ; (fade, t): blends the 16 colours of palette id +2 toward palette id +4 by (t >> 8)/256 into the OBJ slot holding either id (gObjPalBuffer); skips when t >> 8 is unchanged (+0xC). Used by Kroctopus, DojoCritter, the RocketRush fuel gauge
 080085A4 ObjPaletteFade_Finish           ; ends OBJ palette fade
 080085D8 Color_Pack                      ; 0x00BBGGRR work colour to RGB555
 080085F4 ObjPalettes_MarkFollowFade      ; flags OBJ palettes to follow global fade
-08008630 ObjPalettes_MarkExemptFollow    ; unreferenced, missed by generator. Marks OBJ palettes as exempt from following the global fade [tentative]
+08008630 ObjPalettes_MarkExemptFollow    ; unreferenced, missed by generator. Sets bit 0 (follows the fade) on every OBJ palette that has bit 1 (fade-exempt) in gObjPalFlags
 08008660 ObjPalettes_SetTint             ; (r, g, b 8.8): re-tints every slot flagged for update (exempt slots stay 1.0)
 080086D0 ObjPalettes_SetBrightness       ; (level 8.8) = SetTint(level, level, level)
 08008734 ObjPalette_ApplyTint            ; (r, g, b, slot): scales the slot's work colours into the OBJ palette buffer
 0800879C BgPalettes_SetTint              ; stores current r,g,b tint
 080087B4 BgPalettes_SetBrightness        ; (level,bankmask)
 080087D0 BgPalettes_ApplyTint            ; (r,g,b,bankmask) recomputes BG palettes
-08008860 ObjPalette_ApplyOffset          ; unreferenced, missed by generator. (slot, delta): adds a brightness offset to one OBJ palette [tentative]
+08008860 ObjPalette_ApplyOffset          ; unreferenced, missed by generator. (slot, delta): adds delta to each 5-bit component of the slot's 16 work colours, clamps to 0-31, writes RGB555
 080088FC BgPalette_Load                  ; (id) loads BG palette resource into work buffer
-08008934 BgPalette_LoadFromBuffer        ; unreferenced, missed by generator. Copies a BG palette from the work buffer [tentative]
+08008934 BgPalette_LoadFromBuffer        ; unreferenced, missed by generator. (src): BgPalette_Load from an already expanded buffer: CpuFastSet of 256 work colours from src into the BG work buffer 0x0300067C, clears the tint 0x03000EB0/B4/B8, sets 0x03000698
 08008970 ObjPalette_LoadSlot             ; (slot, palette id): GetResource(0, id) -> 16 colours, expanded to 0x00BBGGRR words in the work buffer
 080089B0 BgPalette_Flush                 ; copies the BG palette buffer to 0x05000000 when dirty (DMA or CpuFastSet)
 08008A10 ObjPalette_Flush                ; copies each dirty OBJ slot (flag bit 2) to 0x05000200 + 32*slot
@@ -530,11 +530,11 @@
 08008CB0 Palette_BuildBlendTable         ; EU: (from, to, dest, steps, full): writes steps palettes blended from->to (16 or 256 expanded colours each); only used by BgPalette_StartCrossFadeTable (raw in US 0x08008AA4 / JP 0x08008D30)
 08008D4C DigitCounter_SetValue           ; splits value into digits (powers of ten table)
 08008DD4 DigitCounter_Init               ; digit counter display init
-08008E20 DigitCounter_Draw               ; [tentative]
+08008E20 DigitCounter_Draw               ; (counter, x, y, draw flags): places up to 5 digit sprites (+8.., frames +0x1C..) 6 px apart; leading zeros drawn hidden (0x40) unless +5 is set; +0 == -1 shifts by (+4, -2)
 08008EB8 DigitCounter_InitWithValue      ; unreferenced, missed by generator. Init + set the shown value
 08008EE4 DigitCounter_DrawThunk          ; unreferenced, missed by generator. Tail call to the digit-counter draw
 08008EF0 TimerDisplay_Init               ; [tentative]
-08008F88 TimerDisplay_Draw               ; [tentative] frame count to hours/min/sec/hundredths
+08008F88 TimerDisplay_Draw               ; (display, frames, x, y): sign sprite (frame 0xC/0xB) if flag 0x100; clamps to 0xC5C0FF, splits by gFramesPerTimeUnit (216000, 3600, 60), hundredths = rest * 0x1AE >> 8; two digits per enabled field
 080090E0 TextSprite_CreateTime           ; (frames, ?, arg): builds "MM:SS" from a frame count (60 fps) and creates a text sprite (0x0800EEE8); All-Time Greats times
 08009188 SaveManager_Init                ; allocates slot buffers, reads save status
 080091D0 AnySaveFileUsed                 
@@ -550,7 +550,7 @@
 080093CC StoreCurrentSlotInManager       ; copy gCurrentSaveSlot into loaded slot i
 080093F0 GetSaveSlotStatus               
 08009400 GetGlobalSaveStatus             ; returns save manager +0xC status
-0800940C SaveManager_GetGlobalReset      ; returns gSaveManager +0x11C: set to 1 when the global save failed validation and was reset to defaults [tentative]
+0800940C SaveManager_GetGlobalReset      ; returns gSaveManager +0x11C: 1 when GlobalSave_ResetIfInvalid reset the global save for a bad signature (status 3) or checksum (4); not set for an erased save (6); cleared by SaveManager_Init; LoadAllSaves ignores the result
 0800941C GetGlobalSave                   
 08009424 GetCurrentSaveSlot              
 0800942C GlobalSave_Validate             ; 0 ok, 3 bad signature, 4 bad checksum, 6 erased
@@ -606,10 +606,10 @@
 0800A2A8 SpriteList_InsertAfter          
 0800A2DC SpriteList_InsertBefore         
 0800A31C Sprite_SetScale                 ; (sprite,sx,sy) +0x18/+0x1A
-0800A350 AnimBank_GetFrameTile           ; [tentative] tile index for bank anim frame
+0800A350 AnimBank_GetFrameTile           ; (bank, anim, frame): OBJ tile of a bank anim frame = SharedTiles_GetFirstTile * 2 + (frame gfx - anim +4) / 32; used by ParticleEmitter_Init
 0800A394 Sprite_BuildOam                 ; (sprite, anim, frame record): one OBJ per piece, positions accumulate the pieces' s8 dx/dy (flip subtracts dx)
 0800A738 Sprite_BuildOamAffine           ; same with an affine matrix, used when the scale (+0x18/+0x1A, 8.8) is <= 1.0
-0800AC74 Sprite_BuildOamAffineBig        ; affine variant used when scaled above 1.0 or +0x1E is set [tentative: double-size OBJs]
+0800AC74 Sprite_BuildOamAffineBig        ; affine variant used when scaled above 1.0 or +0x1E is set: ORs attr0 with 0x300 (affine + double size)
 0800B214 Sprite_UpdatePalette            ; moves the sprite to a slot for its requested palette (+0x12) after Sprite_SetPalette
 0800B278 Sprite_QueueFrameTiles          ; (sprite, src, frame rec): queues the current frame's tiles to the sprite's VRAM (shared-bank sprites, flag 0x800, use the gSharedTiles slot +0x23) via ObjTileQueue_Add
 0800B39C Sprite_Draw                     ; frame = (+0x16 >> 8); picks Sprite_BuildOam / Affine / AffineBig from the scale
@@ -640,13 +640,13 @@
 0800BF7C AnimBank_GetLoaded              ; loaded bank data pointer or 0
 0800BFA8 Sprite_GetFrameCount            ; unreferenced, missed by generator. Frame count of the sprite's current anim
 0800BFCC ObjVram_ClearMap                ; clears OBJ VRAM allocation bitmap
-0800BFE8 ObjVram_ReserveFirst            ; [tentative]
+0800BFE8 ObjVram_ReserveFirst            ; marks the first 256 of the 512 OBJ VRAM units (16 KiB, 0x06010000-0x06013FFF) as used; only caller EnterSwankysDash (bitmap mode 4, where that area holds BG data)
 0800C004 ObjVram_MarkRange               ; (first,count,set) bitmap at 0x03000270
-0800C05C ObjVram_FindFromStart           ; [tentative] free tile run searching upward
-0800C134 ObjVram_FindFromEnd             ; [tentative] free tile run searching downward
+0800C05C ObjVram_FindFromStart           ; free tile run searching upward
+0800C134 ObjVram_FindFromEnd             ; free tile run searching downward; ObjVram_Alloc uses it for runs larger than 0x60
 0800C218 ObjVram_Alloc                   ; (tiles) -> first tile or -1; blocks over 0x60 tiles and small ones come from different ends
 0800C22C ObjVram_Free                    ; (first tile, tiles)
-0800C238 ObjVram_Compact                 ; called when ObjVram_Alloc fails, then the allocation is retried [tentative]
+0800C238 ObjVram_Compact                 ; defragments OBJ VRAM: frees the 10 shared-tile entries; sprite records (0x34 bytes, count 0x03000674) with flag 0x400 have their tiles saved to an AllocLargest buffer, others are freed; then re-uploads shared tiles and restores the saved sprites. Sprite_Create calls it when ObjVram_Alloc fails, then retries
 0800C438 Sprite_SetOrder                 ; (sprite, order +0x20, +0x21): re-sorts gSpriteList when the order changes
 0800C470 Sprite_SetAnimFrame             ; (sprite,anim,frame)
 0800C49C Sprite_SetFrame                 ; (sprite,frame)
@@ -658,13 +658,13 @@
 0800C700 Sprite_AdvanceFramePingPong     ; direction in flag 0x100
 0800C77C Sprite_AdvanceFramePingPongRange; unreferenced, missed by generator. Advances the frame back and forth inside a range
 0800C80C Oam_AddEntry                    ; appends to OAM buffer
-0800C82C Sprite_GetFrameGfx              ; [tentative]
+0800C82C Sprite_GetFrameTile             ; OBJ tile number (32-byte units) of the current frame: own block (+0x14 * 2), or with flag 0x800 the shared-tiles block (+0x23) plus the frame offset; callers form tile << 5 + 0x06010000
 0800C8F8 Sprite_GetAnim                  ; unreferenced, missed by generator. Anim index (+0x1D)
 0800C90C AnimBank_GetAnimDup             ; unreferenced, missed by generator. Duplicate of AnimBank_GetAnim
 0800C91C Sprite_GetFrameRecord           ; unreferenced, missed by generator. Current frame record of the sprite
 0800C92C Oam_AddEntryWords               ; unreferenced, missed by generator. Appends an OAM entry from words via the OAM pointer 0x030002FC
 0800C940 Sprite_GetScreenPos             ; unreferenced, missed by generator. Screen x/y of a sprite
-0800C980 Anim_CreateSingleFrame          ; [tentative]
+0800C980 Anim_CreateSingleFrame          ; (n pieces, heap flags): AllocA(n*4 + 0x20) RAM anim bank with one anim of one frame and room for n OBJ pieces; TextSprite_Render (glyph count), TextSprite_CreateChar (1)
 0800C9C0 ObjSize_FromDims                ; width/height to OBJ shape/size
 0800CA04 ObjSize_RoundUp                 ; rounds dims to legal OBJ size
 0800CAA4 AnimPiece_Set                   
@@ -676,7 +676,7 @@
 0800CBC0 AnimFrame_GetPieces             ; (anim, frame record) -> anim + u16 +2
 0800CBC8 AnimChannel_Init                ; 0x38-byte channel defaults (margins -40/+40)
 0800CC18 AnimChannel_GetFrameCount       
-0800CC4C AnimChannel_New                 ; (list, anim, flags): allocates a 0x38-byte animation channel and appends it [tentative]
+0800CC4C AnimChannel_New                 ; (list, anim, flags): allocates a 0x38-byte animation channel (AllocA flags | 8) and appends it (AnimChannel_InitAppend)
 0800CC74 AnimChannel_Delete              ; unlinks and frees channel
 0800CC88 AnimChannel_InitAppend          ; init + append to a list linked through +0x30 next / +0x34 prev
 0800CCB8 AnimChannel_Remove              ; unlink (+0x30/+0x34)
@@ -684,9 +684,9 @@
 0800CCF4 AnimChannelList_RemoveAll       ; unreferenced, missed by generator. Removes every channel of a list
 0800CD10 AnimChannel_Draw                ; (ch,x,y,flags) creates or drops sprite depending on visibility
 0800CE3C AnimChannel_HideSprite          
-0800CE50 AnimChannel_Advance             ; time +6 (8.8) += speed * +0x10 >> 8 [tentative]
+0800CE50 AnimChannel_Advance             ; time +6 += step * speed (+0x10) >> 8; if that passes either end it is undone and returns 1; +2 = new frame index when it changed, else 0xFF
 0800CEA8 AnimChannel_AdvanceClampRange   ; unreferenced, missed by generator. Channel version of Sprite_AdvanceFrameClampRange
-0800CF14 AnimChannel_AdvanceLooped       ; same, wrapping at the animation length [tentative]
+0800CF14 AnimChannel_AdvanceLooped       ; same, wrapping at the animation length
 0800CF80 AnimChannel_AdvanceLoopRange    ; unreferenced, missed by generator. Channel version of Sprite_AdvanceFrameLoopRange
 0800D008 AnimChannel_AdvancePingPong     
 0800D074 AnimChannel_AdvanceRange        
@@ -707,11 +707,11 @@
 0800D5B4 TextIcon_GetWidth               ; width of control-char icon
 0800D5E0 TextIcon_Place                  
 0800D65C TextLayer_Init                  ; finds BG layer flagged 0x100 and sets up text map
-0800D7F0 TextLayer_Shutdown              ; unreferenced, missed by generator. Frees the text layer [tentative]
-0800D810 TextLayer_SetupRegs             ; [tentative]
+0800D7F0 TextLayer_Shutdown              ; unreferenced, missed by generator. Frees the text layer: DispCnt_DisableBg on its BG (+0), frees 0x03001010 and clears it
+0800D810 DispCnt_EnableBg                ; (n): sets the BGn enable bit in DISPCNT and zeroes BGnHOFS/VOFS; used by TextLayer_Init; counterpart of DispCnt_DisableBg
 0800D8C0 DispCnt_DisableBg               ; unreferenced, missed by generator. (n): clears the BGn enable bit in DISPCNT
 0800D918 Clamp                           ; (v,lo,hi)
-0800D92C DialogBox_DrawFrame             ; [tentative]
+0800D92C DialogBox_DrawFrame             ; (str, *x, *y, tail 0-3 or -1, flags): measures the text, places the frame 16 px above the point within x 8-232, writes the centred x/y, TextFrame_Create, draws the speech-bubble tail tiles at the speaker x (0x18-0xD8); returns the frame (DialogBox_Update keeps it at +0x24)
 0800DCF4 Text_CenterInRect               ; unreferenced, missed by generator. Centres a text record inside a rectangle
 0800DD70 TextFrame_Create                
 0800DDA8 TextFrame_Draw                  
@@ -721,16 +721,16 @@
 0800E3EC TextBox_Create                  ; (str, flags, x, y): measures and renders the text into a window
 0800E464 Text_AtEnd                      
 0800E478 TextBox_RenderPage              ; stops at 0x0C page break; plays sfx 0x87
-0800E504 TextBox_SkipPage                ; unreferenced, missed by generator. Jumps to the end of the current text box page [tentative]
+0800E504 TextBox_SkipPage                ; unreferenced, missed by generator. Advances the text position +0x28 to the next page break (0x0C) or the terminator without drawing
 0800E524 TextBox_NextPage                ; returns 1 when text finished (box destroyed)
-0800E574 TextBox_Update                  ; [tentative]
+0800E574 TextBox_Update                  ; (box, new keys, sfx on): first call creates the sprite, then types one character per call (sfx 0x4A every other character when on); A shows the rest of the page (RenderPage) or, at a page end, TextBox_NextPage; returns 1 when done
 0800E708 TextBox_Destroy                 
 0800E724 DialogBox_CreateFromId          
 0800E788 DialogBox_Create                ; (str, flags, x, y, tail) -> 0x34-byte box; +0x20 text box, +0x30 state; sets BLDALPHA
 0800E7EC DialogBox_Update                ; per-frame state machine (+0x30: 0 open, 1 shown / wait for keys, 2 close)
 0800E90C DialogRect_CreateFromId         ; unreferenced, missed by generator. DialogRect_Create with the rectangle of a text id
-0800E994 DialogRect_Create               ; unreferenced, missed by generator. Creates a dialog rectangle [tentative]
-0800EA08 DialogRect_Update               ; unreferenced, missed by generator. Per-frame update of a dialog rectangle [tentative]
+0800E994 DialogRect_Create               ; unreferenced, missed by generator. DialogBox_Create without the tail: 0x34-byte box, TextBox_Create, text centred in the rectangle +0x10..+0x1C (Text_CenterInRect)
+0800EA08 DialogRect_Update               ; unreferenced, missed by generator. +0x30: 0 fades in (every 2nd frame up to 8), 1 TextBox_Update(gKeysNew) with re-centring, Start closes, 2 fades out, then TextFrame_Destroy, Free, returns 1
 0800EB54 Text_GetLengthById              ; unreferenced, missed by generator. Length of a text by id
 0800EB74 Text_GetLineLengthById          ; unreferenced, missed by generator. Length of one line of a text by id
 0800EBAC StrReplace                      ; (str, find, repl): new AllocA string with the first occurrence of find replaced, or NULL when not found
@@ -741,29 +741,29 @@
 0800EDB4 IntToStr                        ; decimal, no leading zeros
 0800EEC0 TextSprite_Wave                 
 0800EF2C TextSprite_ResetWave            
-0800EF6C TextSprite_Render               ; [tentative]
+0800EF6C TextSprite_Render               ; TextSprite_Create path for flag 0x1000: custom sprite (Anim_CreateSingleFrame, Sprite_CreateCustom) with one OBJ piece per glyph, drawn by TextSprite_DrawChar; spaces only advance
 0800F0F4 TextSprite_Create               ; (str, flags): measures the text, allocates a sprite and renders the glyphs into OBJ VRAM
 0800F224 TextSprite_CreateFromLine       
 0800F270 TextSprite_CreateFromId         ; (text id, extra flags) = TextSprite_Create(GetText(id), flags | extra)
 0800F28C Text_GetAlignOffset             ; flag 0x100 centre, 0x200 right
 0800F2C8 Text_MeasureLine                ; pixel width of line
 0800F310 MeasureText                     ; (str, flags): width -> 0x03001014, height -> 0x03001008, glyph count -> 0x03001020
-0800F3A8 Text_MeasureRecord              ; unreferenced, missed by generator. Measures a text record [tentative]
+0800F3A8 Text_MeasureRecord              ; unreferenced, missed by generator. (record {u32 flags, chars}, extra flags): MeasureText(rec + 4, flags | extra)
 0800F3B8 TextSprite_PickSize             ; smallest fitting size from 28-entry table
-0800F3FC Text_DrawGlyph                  ; [tentative]
-0800F5EC TextSprite_DrawChar             ; (char, font flags, tile buffer) -> advance: ORs the accent glyph (font +0x14 table, higher for uppercase) and the base glyph into an 8x8-tile text sprite buffer [tentative]
-0800F7BC TextSprite_BlitGlyph            ; (sprite, x, y, w, ...): copies a glyph bitmap into the sprite's OBJ VRAM tiles (0x06010000) [tentative]
-0800F924 TextSprite_CreateChar           ; unreferenced, missed by generator. Creates a sprite for one character [tentative]
+0800F3FC Text_DrawGlyph                  ; (char, font flags, x, y, sprite, size) -> advance: font +0x14 map (4 bytes per char from 0x20); blits the base glyph (8x8 blocks for wide fonts) then the accent glyph via TextSprite_BlitGlyph; space returns the font advance, a -1 entry draws nothing and returns 0
+0800F5EC TextSprite_DrawChar             ; (char, font flags, tile buffer) -> advance: ORs the accent glyph (font +0x14 table, higher for uppercase via CharIsUpper) and the base glyph into an 8x8-tile text sprite buffer
+0800F7BC TextSprite_BlitGlyph            ; (sprite, x, y, w, ...): ORs 4bpp glyph rows into the sprite's OBJ VRAM tiles (0x06010000 + +0x14 * 64) at pixel x, y, spilling into the next tile (+0x20)
+0800F924 TextSprite_CreateChar           ; unreferenced, missed by generator. (char, font flags, double): one-piece custom sprite (Anim_CreateSingleFrame(1)) with the glyph centred; the third argument doubles the piece size
 0800FAE8 Background_Init                 ; (layer descriptor built by LoadBackground): allocates gBackground (0x164 bytes), loads the layers
 0800FFA0 LoadBackground                  ; (level record index): "NEW BACKGROUND" in debug log
-080100D0 BgLayer_RedrawAll               ; [tentative]
+080100D0 BgLayer_RedrawAll               ; called by Background_Update on layer flag 0x20: resets map streaming: scroll +0x1C/+0x20 from +0x44/+0x48 (axis flags 2/4), metatile column/row +0xC/+0x10 (24 px, wrapped), tile in metatile +0x14/+0x18 and +0x24, backed off 0xF8 px horizontally or (flag 4) 0xA8 px vertically [tentative: so streaming redraws the whole view]
 080101D4 BgLayer_WriteBgCnt              ; builds BGxCNT from layer block
 08010210 Background_Free                 
 0801030C Background_LoadLayer            ; (desc,layer,tile)
 0801044C Background_LoadLayerMap         
-0801048C BgLayer_Copy                    ; unreferenced, missed by generator. (src, dst, a, b): copies a BG layer state [tentative]
+0801048C BgLayer_Copy                    ; unreferenced, missed by generator. (src, dst, a, b): frees dst's data (+4/+8) unless another layer shares it, copies src into dst (0x54-byte records at gBackground +0x14), a -> +0x2D and b -> +0x30 unless -1, then BgLayer_WriteBgCnt
 080105B4 Background_DrawStaticLayers     ; for every map-only layer that is on and static (flag 8), BgLayer_DrawStaticMap
-08010618 BgLayer_DrawStaticMap           ; (layer): writes the layer's whole tile map (3x3 metatiles) to its screen block; two passes for flag 0x10/0x80 layers [tentative]
+08010618 BgLayer_DrawStaticMap           ; (layer): writes the layer's whole tile map (3x3 metatiles) to its screen block; second pass for the next 32 tiles across (flag 0x10) or down (flag 0x80)
 08010814 Background_Update               ; streams map edges and writes scroll registers
 080108F0 BgLayer_StreamRows              
 08011338 BgLayer_StreamRows_L1130        ; local. inside BgLayer_StreamRows (reached by a long bl used as a jump, or not a function start)
@@ -893,34 +893,34 @@
 080162A4 BgTileAnim_SetFrame             ; (entry, pos 8.8, layer): sets the timer and DMAs that frame's tiles to the layer's char block
 08016330 BgTileAnim_Advance              ; (entry, delta 8.8, layer): wraps at frames << 8, DMAs the tiles when the frame changes (Konveyor belts)
 080163F8 VBlankCallback_Default          ; missed by generator (only referenced as a literal): empty bx lr, installed by ResetVBlankCallback
-08016400 Sprite_BuildOamScaled_Arm       ; arm. unreferenced, missed by generator. Builds OAM entries for a sprite frame with scaling [tentative]
-08016680 Oam_AddEntry_Arm                ; arm. unreferenced, missed by generator. Appends one OAM entry [tentative]
+08016400 Sprite_BuildOamScaled_Arm       ; arm. unreferenced, missed by generator. Builds OAM entries for a sprite frame with scaling: piece offsets times +0x18/+0x1A, one loop per flip mode (+0x14 & 3), entries via Oam_AddEntry_Arm
+08016680 Oam_AddEntry_Arm                ; arm. unreferenced except by Sprite_BuildOamScaled_Arm. (attr0 | attr1 << 16, attr2): stores one entry at the OAM pointer 0x030002FC and advances it by 8
 0801669C Toboggan_Init                   ; class 55 [emu: sled, anim bank 342]: rooms with level flag 0x80 (Demolition Drainpipe, Tearaway Toboggan, Surf's Up); group 0x43
 0801691C Toboggan_Update                 ; class 55: messages, state, tilts the rider's sensors/hitboxes with the sled angle (+0x16C)
 08016AF0 Toboggan_Destroy                ; class 55
 08016B1C Toboggan_HandleMessage          ; message 4 (Kong boarded): Idle -> Ride, IdleInZone -> RideZone; Ride -> Airborne when the rider is in state 0803F748/0804D034 (sub_080631F4) and vy >= 0
-08016BF4 Toboggan_SpawnCrashEffect       ; player data +0x36C = 1, hit effect at the sled nose [tentative]
-08016C24 Hitbox_IsBottomAbove            ; (hitbox, node): 1 when the hitbox bottom is above 72% (0xB9/256) of the node box height; used by PlayerKong_ScanTobogganBoxHits [tentative]
+08016BF4 Toboggan_SpawnCrashEffect       ; player data +0x36C = 1 (rider crash flag, also set by SteelBarrel_HandleHits / UnusedToboggan_FlagRiderHit) and HitEffect_SpawnDefault at x + 12, y - 12; from StateRide (contact bit 0x40, sfx 0x6B) and StateAirborne
+08016C24 Hitbox_IsBottomAbove            ; (hitbox, node): 1 when the hitbox bottom is above 72% (0xB9/256) of the node box height; used by PlayerKong_ScanTobogganBoxHits
 08016C54 Toboggan_StateIdle              ; riderless on the ground: registers group 0x43
-08016C74 Toboggan_StateIdleInZone        ; riderless inside a type-3 zone [tentative]; falls back to Toboggan_StateIdle when no zone
+08016C74 Toboggan_StateIdleInZone        ; riderless inside a type-3 zone: on entry Zones_FindAtOrBelow(type 3) at x - 4, y - 49 (none -> Toboggan_StateIdle), keeps it at +0x178, registers group 0x43, holds the sled with Toboggan_PlaceAtAnchor2
 08016CF4 Toboggan_StateRide              ; ridden on terrain: slope physics, sfx, crash checks
-08016F18 Toboggan_StateRideZone          ; ridden along a type-3 zone edge (ArcTan2 of the edge) [tentative]
-0801715C Toboggan_UpdateZoneSpin         ; (sled, vx, vy, edge angle): spin +0x170 from speed and edge angle, clamped +-0x800, tilt +0x16C updated (RideZone) [tentative]
+08016F18 Toboggan_StateRideZone          ; ridden along a type-3 zone edge (ArcTan2 of the edge); no zone -> Toboggan_LeaveZone
+0801715C Toboggan_UpdateZoneSpin         ; (sled, vx, vy, edge angle): spin +0x170 from speed and edge angle, clamped +-0x800, tilt +0x16C updated (RideZone)
 08017260 Toboggan_DampSpin               ; moves the spin +0x170 toward 0 by 3
 08017288 Toboggan_RideStep               ; ground physics + tilt, x/y += +0x160/+0x164, Toboggan_MoveOnTerrain (called from PlayerKong_ResolveContacts)
 080172C0 Toboggan_EnterAirborne          ; state -> Toboggan_StateAirborne (called from PlayerKong_ResolveContacts)
 080172DC Toboggan_LeaveZone              ; releases the slide sfx (+0x194) and enters the airborne state
-08017310 Toboggan_StateAirborne          ; gravity (Toboggan_ApplyGravity) until landing on terrain or a zone [tentative]
-08017518 Toboggan_SpawnSprayEffect       ; (x, y, ...): pipe rooms (flag 0x10000) water spray effect 0x198/0x197 + sfx 0xB3, snow rooms (flag 0x20000) effect 0x196 + sfx 0xD [tentative]
+08017310 Toboggan_StateAirborne          ; gravity (Toboggan_ApplyGravity) until landing on terrain (-> StateRide) or, after 10 frames, a type-3 zone (-> StateRideZone)
+08017518 Toboggan_SpawnSprayEffect       ; (x, y, ...): pipe rooms (flag 0x10000) water spray effect 0x198/0x197 + sfx 0xB3, snow rooms (flag 0x20000) effect 0x196 + sfx 0xD
 0801760C Toboggan_RotateOffset           ; (x, y, angle, dx, dy, *ox, *oy): rotates (dx, dy) by angle and adds it to (x, y)
 0801766C Toboggan_BufferJump             ; A pressed while falling within 12 px of the ground sets +0x168; cleared when A is released or when rising
 080176E8 Toboggan_AirGravity             ; wrapper of Toboggan_ApplyGravity (StateAirborne)
 080176F4 Toboggan_ApplyGravity           ; vy (+0x164) += +0x15C, capped at 0x600
-08017718 Toboggan_UpdateGroundPhysics    ; on ground (+0x150): landing sfx (0x6B pipe / 0x5C snow), redirects the velocity along the ground angle +0x154, spray effects; slope acceleration [tentative]
+08017718 Toboggan_UpdateGroundPhysics    ; on ground (+0x150): landing sfx (0x6B pipe / 0x5C snow), redirects the velocity along the ground angle +0x154, spray effects; slope acceleration
 08017A24 Toboggan_ClampVelX              ; vx (+0x160) clamped to [+0x17E, +0x180]
 08017A58 Toboggan_UpdateAirTilt          ; airborne: damps the spin when below +0x192, tilt += spin, Toboggan_ClampTilt
 08017AB0 Toboggan_ClampTilt              ; tilt +0x16C clamped to [+0x182, +0x184], wrapped to u16
-08017AEC Toboggan_UpdateTilt             ; on landing / slope change: turns the tilt +0x16C toward the ground angle with spin +0x170 [tentative]
+08017AEC Toboggan_UpdateTilt             ; on landing / slope change: turns the tilt +0x16C toward the ground angle with spin +0x170
 08017D4C Toboggan_MoveOnTerrain          ; Mover_Move + ground distance / attribute
 08017DE8 Toboggan_SetVelocityFromAngle   ; (sled, angle, speed): vx = sin*speed, vy = -cos*speed
 08017E28 Toboggan_UpdateRiderAnchor      ; rider point (+0x174/+0x178) from the sled angle
@@ -943,7 +943,7 @@
 08018754 EllieCrate_Init                 ; class 37 [emu]
 08018814 EllieCrate_Update               ; class 37 [emu]
 08018844 EllieCrate_Destroy              ; class 37 [emu]
-08018860 EllieCrate_GetIconBank          ; (animal 0-4) -> anim bank 0x3C/0x39/0x3A/0x3A/0x3B of the picture channel added by EllieCrate_Init [tentative]
+08018860 EllieCrate_GetIconBank          ; (animal 0-4) -> anim bank 0x3C/0x39/0x3A/0x3A/0x3B of the picture channel added by EllieCrate_Init (0x39 Enguarde, 0x3A Squawks, 0x3B Squitter, 0x3C Ellie)
 0801889C EllieCrate_GetAnimalClass       ; (placement +8: 0-4) -> class 22 Ellie, 23 Enguarde, 24 Squawks, 25 Squawks (purple), 26 Squitter
 080188DC EllieCrate_HandleMessage        ; message 1 or 0xC-0x10 (+0x98): breaks (sfx 0x14, placement done), spawns the animal (EllieCrate_GetAnimalClass) facing like the placement
 08018974 ParryCrate_Init                 ; class 38 [emu]
@@ -958,13 +958,13 @@
 08018DEC Parry_StateFollow               ; default state: flies above the lead Kong (Parry_FollowX/Y), turn anim when facing differs
 08018F3C Parry_FollowX                   ; x velocity eases toward the lead Kong's x (lagging), faster when moving the other way
 08018FC0 Parry_FollowY                   ; keeps y 80 px above the lead Kong, max 0x60 per frame
-08019010 UnusedFollower_Init             ; unreferenced, missed by generator. Init of an unused flying follower (singleton gPlayerData +0x39C, anims next to Parry's) [tentative]
-08019094 UnusedFollower_Update           ; unreferenced, missed by generator [tentative]
+08019010 UnusedFollower_Init             ; unreferenced, missed by generator. Init of an unused follower (no class table entry in any version): singleton at gPlayerData +0x39C, data AllocA 0x68 -> UnusedFollower_StateFollow
+08019094 UnusedFollower_Update           ; unreferenced, missed by generator. Runs the state, then UnusedFollower_CalcScreenLines, +0x6C++
 080190C4 UnusedFollower_CalcScreenLines  ; unreferenced, missed by generator. Contains an 8-entry jump table at 0x08018F14 [tentative]
-0801929C UnusedFollower_Destroy          ; unreferenced, missed by generator [tentative]
-080192A8 UnusedFollower_StateFollow      ; dead code: state of the unreferenced class code 0x08018E0C/0x08018E90 (singleton gPlayerData +0x39C, anims 0x086EC410/418 next to Parry's): flies 45 px behind / 6 px above the lead Kong [tentative]
+0801929C UnusedFollower_Destroy          ; unreferenced, missed by generator. Frees data +0x68
+080192A8 UnusedFollower_StateFollow      ; dead code: state of the unreferenced class code 0x08018E0C/0x08018E90 (singleton gPlayerData +0x39C, anims 0x086EC410/418 next to Parry's): flies 45 px behind / 6 px above the lead Kong
 080193C8 UnusedFollower_PlayScript       ; dead code: AnimChannel_SetScript(actor channel, *script) != 0
-080193E0 UnusedFollower_MoveToward       ; dead code: (actor, data, x, y): x/y velocity toward the point, min 0x14, max 0x400/0x580 [tentative]
+080193E0 UnusedFollower_MoveToward       ; dead code: (actor, data, x, y): x/y velocity = distance px * 32 toward the point, |v| min 0x14, max 0x400 (x) / 0x580 (y)
 080194B8 Enguarde_Init                   ; class 23 [emu round 1; anim bank 15 = swordfish]: state Enguarde_StateIdle, mover, node, sensor
 08019564 Enguarde_Update                 ; class 23: registers group 35 node + sensor, Enguarde_HandleAttackHits, state, free movement when not ridden, Mover_Move
 080195EC Enguarde_Destroy                ; class 23
@@ -1019,8 +1019,8 @@
 0801AB30 DrainpipeDecor_Destroy          ; class 192; bx lr stub, missed by generator
 0801AB34 BonusRoom_IsEnemyGoalMet        ; bonus type 2: 1 when Placements_CountEnemies (defeated) >= the HUD target (gHudEnemyCount +0x7C)
 0801AB50 Placements_CountAllEnemies      ; missed by generator; no callers. Placements whose class passes Class_IsDefeatableEnemy
-0801AB7C Placements_CountEnemies         ; count of placements with flag bit 3 whose class passes Class_IsDefeatableEnemy: the bonus type-2 counter [tentative]
-0801ABB4 Class_IsDefeatableEnemy         ; (class 72-138) -> 1 for enemy classes (Bristles, Buzz, Sneek, Klasp, Bazuka, Re-Koil, Koco, Knik-Knak, Koin...) [tentative]
+0801AB7C Placements_CountEnemies         ; number of defeated enemies: placements marked done (flag 8) whose class passes Class_IsDefeatableEnemy; used by HudEnemyCount_Update and BonusRoom_IsEnemyGoalMet (bonus type 2)
+0801ABB4 Class_IsDefeatableEnemy         ; (class) -> 1 for classes 72-75, 77-88, 90-91, 94-98, 100-101, 106-107, 111-113, 115-116, 132-134, 137-138 (enemies: Bristles, Buzz, Sneek, Klasp, Bazuka, Re-Koil, Koco, Knik-Knak, Koin...), else 0
 0801ACE4 ExtraLifeBalloonRed_Init        ; classes 4,7: palette 0x1E, worth 1 life; group 27; class 4 marks its placement done at init
 0801AD74 ExtraLifeBalloonGreen_Init      ; classes 5,8: palette 0x20, worth 2 lives [code: ExtraLife_Queue x2, sfx 0x69]
 0801AE04 ExtraLifeBalloonBlue_Init       ; classes 6,9: palette 0x1F, worth 3 lives [code: ExtraLife_Queue x3, sfx 0x6A]
@@ -1043,7 +1043,7 @@
 0801B278 BananaBird_CheckPerch           ; sensor hit list: on group 0x6A (perch spots, class 283) goes to StatePerch or StatePerchAnim at random
 0801B2B0 BananaBird_StateFly             ; class 282: flap anim (script 0x086EC61C), bounce off the box top/bottom, turn at +0xF0, chirps; perch check when the +0xFC timer is 0
 0801B3B0 BananaBird_StateTurn            ; class 282: stops, plays the turn scripts 0x086EC5F0/0x086EC5FC, flips facing, picks a new target -> StateFly
-0801B448 BananaBird_StatePerch           ; class 282: holds anim 0 frame 0 for 25-90 frames (sfx 0x92 chance), then StateFly with a 120-300 frame cooldown [tentative]
+0801B448 BananaBird_StatePerch           ; class 282: holds anim 0 frame 0 for 25-90 frames (at timer 25, 1-in-5 chirp sfx 0x92 if BananaBird_IsAmongFirstTwo), then StateFly with a 120-300 frame cooldown
 0801B4DC BananaBird_StatePerchAnim       ; class 282: plays anim 4 once (script 0x086EC60C), 1-in-3 chance per loop to fly off [tentative]
 0801B540 NpcWrinkly283_Init              ; class 283 [emu]: invisible Banana Bird perch spot (hidden, collision node group 0x6A for BananaBird_CheckPerch); 14 in room 190
 0801B594 NpcWrinkly283_Update            ; class 283 [emu]
@@ -1079,7 +1079,7 @@
 0801C828 Barrel20_UpdateRollSfx          ; loop sfx 0x6E while on ground (flag data +6)
 0801C880 Barrel20_StateRoll              ; class 20: rolls at +-0x180 (anim 2) until off view; only set by the unreferenced helper 0x08020F04 [tentative]
 0801C958 Barrel_SpawnBreakEffects        ; (x, y): sfx 0x14 at positional volume, smoke effect 0x1F + pieces (sub_0801C7DC); barrels, ReturnBarrel, InvincibilityBarrel
-0801C9B0 Barrel_SpawnBreakDebris         ; unreferenced, missed by generator. Spawns the break debris of a barrel [tentative]
+0801C9B0 Barrel_SpawnBreakDebris         ; unreferenced, missed by generator. (x, y): sfx 0x14 at positional volume and Barrel_SpawnDebris 10 px higher (Barrel_SpawnBreakEffects without the smoke)
 0801C9E0 Barrel_SpawnDebris              ; (x, y): effect 0x25 pieces with random velocities and gravity (Barrel_SpawnBreakEffects, BelchaBarrel)
 0801CB9C Explosion_Spawn                 ; (x, y) 24.8: spawns class 104; used by BazukaTnt and other TNT code
 0801CBB4 Explosion_Init                  ; class 104: group 0x30 hitbox, sfx 0xA [anim: explosion bank 47]
@@ -1101,7 +1101,7 @@
 0801D298 Barrel32_StepPathX              ; x step inside the box
 0801D340 Barrel32_StepPathY              ; y step inside the box
 0801D3E8 Barrel32_RotateBetween          ; (actor, speed, frame a, frame b): ping-pong rotation between two anim frames (channel flag 0x100)
-0801D538 Barrel32_UpdateAim              ; class 32: rotation while empty / occupied (Barrel32_RotateBetween or looping) [tentative]
+0801D538 Barrel32_UpdateAim              ; class 32: aim mode data +0x1C: 1 (3 when occupied) rotates continuously or ping-pongs between frames +0x28/+0x2A at speed +0x20 (+0x2A = -1 full loop) with stop timer +0x3A/+0x3C; 2 turns to frame +0x26; separate empty / occupied (gPlayerData +0x340) branches
 0801D67C Barrel32_StateMain              ; class 32: path + aim
 0801D694 Barrel32_HandleMessage          ; class 32: message 4 (Kong entered, +0xC4): data +0x36 = 1, sfx 0x13
 0801D6C4 Barrel_GetAimDir8               ; anim frame (16 frames per turn) -> direction 0-7, -1 if out of range
@@ -1127,11 +1127,11 @@
 0801E00C StarBarrel_Update               ; class 14 [emu]
 0801E028 StarBarrel_Destroy              ; class 14 [emu]
 0801E034 StarBarrel_HandleMessage        ; class 14: message 1: sfx 0x3C + 0x14, StarBarrel_SetCheckpoint, KongLetters snapshot -> StarBarrel_StateBroken
-0801E0A0 StarBarrel_StateRestart         ; class 14 (placement flag 0x40): the Kong restarts inside it; shakes, then releases the Kong in a state for the context (swim, fall, animal) -> StarBarrel_StateBroken [tentative]
+0801E0A0 StarBarrel_StateRestart         ; class 14 (placement flag 0x40): the Kong restarts inside it; shakes, then releases the Kong in a state for the context (Dixie/Kiddy fall, Ellie/Squitter fall, Squawks, swim, Enguarde) -> StarBarrel_StateBroken
 0801E320 StarBarrel_StateIdle            ; class 14: spinning animation (group 29 registered by StarBarrel_Init)
 0801E330 StarBarrel_SetCheckpoint        ; gGameState +0x78 = room; +0x7C = room when past the furthest level or room == +0x7A; Riverside Race split time in room 9
 0801E360 StarBarrel_StateBroken          ; class 14: splinters, star sprite (bank 0x30) 10 px up, animates and fades
-0801E3DC Effect_SpawnSplinters           ; (x, y): several effect 0x25 pieces with random velocity [tentative: wood splinters]
+0801E3DC Effect_SpawnSplinters           ; (x, y): 6 effect 0x25 pieces with random velocity (same as Barrel_SpawnDebris); BreakablePlank, BreakableWall, StarBarrel_StateBroken
 0801E57C BonusBarrel_Init                ; class 16 [emu]
 0801E65C BonusBarrel_Update              ; class 16 [emu]
 0801E690 BonusBarrel_Destroy             ; class 16 [emu]
@@ -1151,9 +1151,9 @@
 0801F450 SteelBarrel_StartThrow          ; class 17: throw anim (or the Squawks variant via SteelBarrel_IsAnim27) -> SteelBarrel_StateThrown
 0801F4A0 SteelBarrel_Drop                ; class 17 (PlayerKong_DropHeldObject): -> SteelBarrel_StateThrown
 0801F4C0 SteelBarrel_StateThrown         ; class 17 thrown: rolls along the ground, bounces off walls
-0801F6E4 SteelBarrel_UpdateRollSound     ; on ground toggles data +6 every 4 frames and computes a positional volume (result unused) [tentative]
-0801F74C SteelBarrel_StateRoll           ; unreferenced, missed by generator. Steel barrel (class 17) rolling state [tentative]
-0801F81C SteelBarrel_StateKnockedAway    ; class 17: y vel -0x300, collision off, placement done; destroyed when out of view [tentative]
+0801F6E4 SteelBarrel_UpdateRollSound     ; from StateThrown: on ground while drawn sets data +6, in the air clears it (on 4-frame boundaries); while set computes a positional volume (result unused, no sfx call)
+0801F74C SteelBarrel_StateRoll           ; unreferenced, missed by generator. Class 17 version of Barrel20_StateRoll that reverses (flips facing) on a wall instead of breaking
+0801F81C SteelBarrel_StateKnockedAway    ; class 17: y vel -0x300, collision off (node and sensor unregistered), placement done; destroyed when out of view; set by SteelBarrel_HandleHits / Update
 0801F930 TntBarrel_Init                  ; class 15 [emu]
 0801FA34 TntBarrel_Update                ; class 15 [emu]
 0801FBD4 TntBarrel_Destroy               ; class 15 [emu]
@@ -1162,22 +1162,22 @@
 0801FFB4 TntBarrel_StateIdle             ; class 15 resting/falling: group 26, Barrel_GroundFriction
 08020040 TntBarrel_StateHeld             ; class 15 carried
 0802007C TntBarrel_StateThrown           ; class 15 thrown: group 0x30 (explosive), explodes on contact (0x08020018)
-08020144 TntBarrel_StateDropped          ; class 15 dropped (PlayerKong_DropHeldObject): explodes on landing hard / contact [tentative]
+08020144 TntBarrel_StateDropped          ; class 15 dropped (PlayerKong_DropHeldObject, also Barrel_SetStateRoll): anim 1 frame 3, rolls at +-0x180 easing to +-0x100, placement done; a wall contact after 4 frames -> TntBarrel_StateExplode; destroyed out of view
 08020220 TntBarrel_StateExplode          ; class 15: sfx 0x8C, explosion anim (bank 0x2F), hitbox grows through defs 0x44-0x49 with the frame, destroyed at anim end; also entered from Barrel_BreakOrExplode
 08020350 DkBarrel_Init                   ; class 18; carryable barrel (registers group 26) whose break calls Player_RestorePartner
 080204AC DkBarrel_Update                 ; class 18
 0802067C DkBarrel_IsFirstVisible         ; 1 if this barrel is the first class 18/19 actor in the list whose sprite is visible
-080206B4 DkBarrel_UpdateCallSfx          ; class 18/19: while the partner Kong is missing and this is the first visible barrel, plays sfx 0x70/0x71 on a timer (pattern depends on the lead Kong) and animates the barrel [tentative: partner calling from inside]
+080206B4 DkBarrel_UpdateCallSfx          ; class 18/19: while the partner is missing (gGameState+0x1B and +0x1D 0) and this is the first visible barrel, plays sfx 0x70/0x71 when the last one ended: Dixie lead 0x70, 0x71 2 frames later, 80-frame gap; Kiddy lead 0x70, gap, 0x70, 0x71, gap. Animates the barrel when shown [tentative: partner calling from inside]
 080207B8 DkBarrel_Destroy                ; class 18
 080207DC DkBarrel_CheckHits              ; class 18: while held (+0xC0 == 0x31) sensor hits from many groups break it; otherwise contact check and group 0x69 hit -> break effects and destroy
 08020A80 DkBarrel_Break                  ; class 18/19: clears gPlayerData+0x70 if held, restores partner (sub_08020B0C), destroys actor
-08020AC4 DkBarrel_StateIdle              ; class 18 default state (set by init and DkBarrel_Spawn); registers group 26 on entry [tentative]
-08020B3C DkBarrel_StateHeld              ; class 18 state set by Kong pick-up code; registers group 49, sets actor flag 0x200 [tentative]
+08020AC4 DkBarrel_StateIdle              ; class 18 resting/falling (set by init, DkBarrel_Spawn, DkBarrel_Update, the set-down states): group 26 on entry, DkBarrel_UpdateCallSfx, stops on landing, Barrel_GroundFriction
+08020B3C DkBarrel_StateHeld              ; class 18 carried (Dixie/Kiddy BarrelPickUp, EllieGrabBarrel, SquawksGrabBarrel): group 49 on entry, order 0x1F, actor flag 0x200
 08020B74 DkBarrel_StartThrow             ; class 18: sets anim 0x086ECABC, state -> DkBarrel_StateThrown [tentative]
-08020BA0 DkBarrel_StateThrown            ; class 18 [tentative]
+08020BA0 DkBarrel_StateThrown            ; class 18 thrown (BarrelThrow, EllieBarrelThrow, DkBarrel_StartThrow): Squawks throw +-0x300, else Barrel_SetThrowVelocity; breaks (DkBarrel_ReleasePartner, placement done) on floor/wall contact after 4 frames or below the view
 08020CE8 DkBarrel_StateDropped           ; class 18 state set by PlayerKong_DropHeldObject; x speed 0x180 by facing
 08020DDC DkBarrel_ReleasePartner         ; calls Player_RestorePartner at barrel x,y (sub_08020D90) plus break effect sub_0801C754
-08020E20 DkBarrelFixed_Init              ; class 19; same barrel art as class 18, group 50; breaks -> Player_RestorePartner; self-removes when both Kongs present in some rooms [tentative]
+08020E20 DkBarrelFixed_Init              ; class 19; same barrel art as class 18, node group 50, sensor group 0x69; breaks -> Player_RestorePartner; removes itself in huts and boss rooms when the partner is present, and with cheat bit 0x40 (no DK Barrels)
 08020F4C DkBarrelFixed_Update            ; class 19
 08020F68 DkBarrelFixed_Destroy           ; class 19
 08020F90 DkBarrelFixed_CheckBreak        ; class 19: breaks on sensor hit 0x69 or contact flag +0xC4 when DkBarrel_CanRestorePartner
@@ -1186,7 +1186,7 @@
 08021078 DkBarrel_CanRestorePartner      ; 1 if not dying (sub_08063C88), partner absent (gGameState+0x1B==0) and not losing a Kong (sub_08063D2C)
 080210A4 Barrel_AnimateRoll              ; anim speed from 
 080210F0 Actor_SavePlacementPosition     ; Placement_SetPosition(actor placement, x>>8, y>>8)
-08021108 Barrel_InitHeldHitbox           ; hitbox def 5 when Dixie leads, 0x16 for Kiddy [tentative]
+08021108 Barrel_InitHeldHitbox           ; hitbox def 5 when Dixie leads (gGameState+0x14 == 1), 0x16 otherwise (Kiddy); called each frame by TntBarrel_StateHeld
 0802113C Barrel_UpdateThrownVelX         ; friction mode 10 -> Barrel_ApplyFriction; else gravity 0x46 and 
 08021190 Barrel_ApplyFriction            ; moves vx toward 0 by data+0x10
 080211B8 Barrel_SetStateThrown           ; unreferenced, missed by generator. Sets the thrown state
@@ -1247,54 +1247,54 @@
 080225F8 BazzaSpawner_Update             ; class 105 [emu]
 08022604 BazzaSpawner_Destroy            ; class 105 [emu]
 08022608 BazzaSpawner_SpawnFish          ; spawns class 106 (called by BazzaSpawner_Init)
-08022688 Bazza_Init                      ; class 106 [tentative]
-080226D8 Bazza_Update                    ; class 106 [tentative]
-08022710 Bazza_Destroy                   ; class 106 [tentative]; empty bx lr stub, not split by generator
+08022688 Bazza_Init                      ; class 106 (spawned by BazzaSpawner_SpawnFish): node group 0x40, box shape 1 -> Bazza_StateSwim
+080226D8 Bazza_Update                    ; class 106: Bazza_CheckHit, Actor_CommitState; destroyed when its spawner (+0xD4) is gone or replaced (+0xC != +0xD8)
+08022710 Bazza_Destroy                   ; class 106; empty bx lr stub, not split by generator
 08022714 Bazza_CheckHit                  ; class 106: messages 0xB/0x12/0x16 (Enguarde attack, Enguarde super dash, invincibility) -> Bazza_StateDefeated
 080227A0 BazzaSpawner_StateFirstDelay    ; class 105: initial delay placement +0x10 -> BazzaSpawner_StateSpawn
 080227E0 BazzaSpawner_StateWait          ; class 105: waits placement +0x12 frames -> BazzaSpawner_StateSpawn
 08022820 BazzaSpawner_StateSpawn         ; class 105: sfx 0x45, spawns placement +0x14 fish every +0x16 frames
 080228CC Bazza_StateSwim                 ; class 106: swims, destroyed past the x limit in +0xD0
 08022934 Bazza_StateDefeated             ; class 106: knocked away
-080229B0 UnusedCritter_InitCommon        ; unreferenced, missed by generator. Shared init of an unused critter group (no class table entry); also in the prototype, where classes 237-241 use it [tentative]
-080229FC UnusedCritter_InitA             ; unreferenced, missed by generator [tentative]
-08022A14 UnusedCritter_InitB             ; unreferenced, missed by generator [tentative]
-08022A2C UnusedCritter_InitC             ; unreferenced, missed by generator [tentative]
-08022A44 UnusedCritter_InitD             ; unreferenced, missed by generator [tentative]
-08022A5C UnusedCritter_InitE             ; unreferenced, missed by generator [tentative]
-08022A74 UnusedCritter_Update            ; unreferenced, missed by generator [tentative]
-08022A90 UnusedCritter_Destroy           ; unreferenced, missed by generator. bx lr stub [tentative]
-08022A94 UnusedCritter_StateWalkD        ; state of an unreferenced critter group (no class table entry points to its inits) [tentative]
-08022B0C UnusedCritter_StateWalkC        ; unreferenced critter group state [tentative]
-08022BA8 UnusedCritter_StateIdleC        ; unreferenced critter group state [tentative]
-08022BF8 UnusedCritter_StateWalkB        ; unreferenced critter group state [tentative]
-08022C70 UnusedCritter_StateWalkE        ; unreferenced critter group state [tentative]
-08022D0C UnusedCritter_StateWalkA        ; unreferenced critter group state [tentative]
-08022DB0 UnusedCritter_StateIdleA        ; unreferenced critter group state [tentative]
-08022E18 UnusedCritter_StateTurnB        ; unreferenced critter group state [tentative]
-08022E9C UnusedCritter_StateTurnE        ; unreferenced critter group state [tentative]
-08022F20 UnusedCritter_StateTurnA        ; unreferenced critter group state [tentative]
-08022FA4 UnusedPatroller_InitCommon      ; unreferenced, missed by generator [tentative]
-08022FD4 UnusedPatroller_InitA           ; unreferenced, missed by generator [tentative]
-08022FEC UnusedPatroller_InitB           ; unreferenced, missed by generator [tentative]
-08023004 UnusedPatroller_Update          ; unreferenced, missed by generator [tentative]
-08023010 UnusedPatroller_Destroy         ; unreferenced, missed by generator. bx lr stub [tentative]
-08023014 UnusedPatroller_StateA          ; unreferenced patroller state [tentative]
-0802304C UnusedPatroller_StateB          ; unreferenced patroller state [tentative]
-08023084 UnusedPathCritter_Init          ; unreferenced, missed by generator [tentative]
-080230D4 UnusedPathCritter_Update        ; unreferenced, missed by generator [tentative]
-080230E0 UnusedPathCritter_Destroy       ; unreferenced, missed by generator. bx lr stub [tentative]
-080230E4 UnusedPathCritter_StateFollow   ; unreferenced path follower: moves along its path [tentative]
-08023158 UnusedPathCritter_StatePause    ; unreferenced path follower: random 60-180 frame pause [tentative]
-080231A0 UnusedPathCritter_StateDrift    ; unreferenced path follower state [tentative]
+080229B0 UnusedCritter_InitCommon        ; unreferenced, missed by generator. Shared init of an unused critter group (no class table entry; prototype classes 237-241): Motion_InitFromPlacement mode 1, +0x8C = 0x20, faces by placement flag bit 0, order 0xFC, Mover_Init
+080229FC UnusedCritter_InitA             ; unreferenced, missed by generator. Prototype class 241: InitCommon -> UnusedCritter_StateWalkA
+08022A14 UnusedCritter_InitB             ; unreferenced, missed by generator. Prototype class 237: InitCommon -> UnusedCritter_StateWalkB
+08022A2C UnusedCritter_InitC             ; unreferenced, missed by generator. Prototype class 240: InitCommon -> UnusedCritter_StateWalkC
+08022A44 UnusedCritter_InitD             ; unreferenced, missed by generator. Prototype class 238: InitCommon -> UnusedCritter_StateWalkD
+08022A5C UnusedCritter_InitE             ; unreferenced, missed by generator. Prototype class 239: InitCommon -> UnusedCritter_StateWalkE
+08022A74 UnusedCritter_Update            ; unreferenced, missed by generator. Actor_CommitState, Mover_Move
+08022A90 UnusedCritter_Destroy           ; unreferenced, missed by generator. bx lr stub
+08022A94 UnusedCritter_StateWalkD        ; state of an unreferenced critter group (no class table entry points to its inits)
+08022B0C UnusedCritter_StateWalkC        ; unreferenced critter group state
+08022BA8 UnusedCritter_StateIdleC        ; unreferenced critter group state
+08022BF8 UnusedCritter_StateWalkB        ; unreferenced critter group state
+08022C70 UnusedCritter_StateWalkE        ; unreferenced critter group state
+08022D0C UnusedCritter_StateWalkA        ; unreferenced critter group state
+08022DB0 UnusedCritter_StateIdleA        ; unreferenced critter group state
+08022E18 UnusedCritter_StateTurnB        ; unreferenced critter group state
+08022E9C UnusedCritter_StateTurnE        ; unreferenced critter group state
+08022F20 UnusedCritter_StateTurnA        ; unreferenced critter group state
+08022FA4 UnusedPatroller_InitCommon      ; unreferenced, missed by generator. Shared init of an unused patroller (prototype classes 242/243): Motion_InitFromPlacement mode 2, no gravity
+08022FD4 UnusedPatroller_InitA           ; unreferenced, missed by generator. Prototype class 242 -> UnusedPatroller_StateA
+08022FEC UnusedPatroller_InitB           ; unreferenced, missed by generator. Prototype class 243 -> UnusedPatroller_StateB
+08023004 UnusedPatroller_Update          ; unreferenced, missed by generator
+08023010 UnusedPatroller_Destroy         ; unreferenced, missed by generator. bx lr stub
+08023014 UnusedPatroller_StateA          ; unreferenced patroller state
+0802304C UnusedPatroller_StateB          ; unreferenced patroller state
+08023084 UnusedPathCritter_Init          ; unreferenced, missed by generator. Prototype class 244: PathFollower on the path of placement +8, sine bob -> UnusedPathCritter_StateFollow
+080230D4 UnusedPathCritter_Update        ; unreferenced, missed by generator
+080230E0 UnusedPathCritter_Destroy       ; unreferenced, missed by generator. bx lr stub
+080230E4 UnusedPathCritter_StateFollow   ; unreferenced path follower: moves along its path at 0x180; waypoint with +6 != -1 -> StatePause, path end -> StateDrift
+08023158 UnusedPathCritter_StatePause    ; unreferenced path follower: random 60-179 frame pause
+080231A0 UnusedPathCritter_StateDrift    ; unreferenced path follower: drifts up-left 1 px per frame with the bob, facing flag set
 080231DC AmbientFish_Setup               ; sine bob +0xA0, facing from placement flags bit 0, anim channel order 0xFC, -> StateSwim
 08023218 AmbientFish_Init                ; classes 241-243 [anim]: small decorative fish (banks 104 orange, 105 blue, 106 tiny); patrol motion from the placement, no hitbox
 08023234 AmbientFish_Update              ; classes 241-243: drawn (flag 0x40 cleared) only when at least 0xC00 below WaterLevel_Get
 08023264 AmbientFish_Destroy             ; classes 241-243 (missed by generator: 4-byte bx lr stub)
 08023268 AmbientFish_StateSwim           ; script 0x086ECC48, Motion_UpdatePatrol + SineOffset_Apply, turns at the patrol ends
-080232C0 UnusedHiddenActor_Init          ; unreferenced, missed by generator. Hidden actor init [tentative]
-08023300 UnusedHiddenActor_Update        ; unreferenced, missed by generator. bx lr stub [tentative]
-08023304 UnusedHiddenActor_Destroy       ; unreferenced, missed by generator. bx lr stub [tentative]
+080232C0 UnusedHiddenActor_Init          ; unreferenced, missed by generator; no class entry in any version. Order 0xFE, actor flag 8, facing from placement bit 0, hidden (0x40) [tentative: the actor ActorList_FindNone / UnhideFound look for]
+08023300 UnusedHiddenActor_Update        ; unreferenced, missed by generator. bx lr stub
+08023304 UnusedHiddenActor_Destroy       ; unreferenced, missed by generator. bx lr stub
 08023308 ActorList_FindNone              ; walks the actor list but always returns NULL (leftover search)
 08023324 ActorList_UnhideFound           ; clears flag 0x40 on the actor found by ActorList_FindNone (so does nothing); called by Dixie_StateLevelEnd
 08023340 Actor_SetFlag40                 ; sets actor flag 0x40
@@ -1314,7 +1314,7 @@
 080238AC Arich_Init                      ; class 202 (only in Arich's Ambush)
 08023BC0 Arich_Update                    
 08023C50 Arich_Destroy                   
-08023CA8 Arich_UpdateSilkThread          ; class 202: keeps a chain of thread sprites (bank 0x79) every 16 px from the top of the screen down to Arich [tentative]
+08023CA8 Arich_UpdateSilkThread          ; class 202: keeps a chain of thread sprites (bank 0x79) every 16 px from the top of the screen (gBackground +0x5C) down to Arich; extra channels deleted
 08023D1C Arich_DeleteSilkThread          ; class 202: removes the thread sprite chain
 08023D4C Arich_CheckHits                 ; class 202: message 0xD (barrel) -> sfx 0x9F and skip to the next script phase; leg hits -> sfx 0x26
 08023DBC Arich_FindAndStartScript        ; finds Arich and calls Arich_StartScript
@@ -1322,14 +1322,14 @@
 08023DE8 Arich_SpawnStartBarrel          ; spawns the class 20 barrel used against Arich
 08023E20 Arich_RespawnBarrel             ; if no barrel exists, spawns one on the ground at x 0xD4 px (checked every 32 frames)
 08023E58 Arich_SpawnBarrelSmoke          ; smoke puff where the barrel appears
-08023E84 Arich_IsPlayerAtRight           ; player position test used to pick the left fly-off [tentative]
+08023E84 Arich_IsPlayerAtRight           ; 1 if the player is right of 196 px and above the ground at x 212 (+8 px); used by StateSpitAtPlayer and UpdateBounce
 08023EC4 Arich_IsPlayerOnTop             ; 1 if the Kong stands on Arich
 08023F00 Arich_StartScript               ; +0x1AC = script table 0x086ECD28, runs the first entry
 08023F24 Arich_RunScriptStep             ; state = current script entry
 08023F34 Arich_NextScriptStep            ; advances the script pointer +0x1AC and runs the entry
 08023F44 Arich_RewindToMarker            ; moves the script pointer back to the previous phase marker (0x08023BCD)
 08023F7C Arich_SkipToNextMarker          ; moves the script pointer forward past the next phase marker
-08023FB8 Arich_AimEyesAtPlayer           ; eye sprite offsets toward the player [tentative]
+08023FB8 Arich_AimEyesAtPlayer           ; the two eye channels get frame (ArcTan2 to the player - 0x40) >> 5: 8 directions
 08024000 Arich_UpdatePose                ; leg/body frames from pose +0x198 (0-9), previous pose in +0x19C
 080244C8 Arich_UpdateBounce              ; bounce motion: floor at y 0xAF px (sfx 0x97), walls, bounce count +0x238; player at right -> Arich_StateFlyToLeft
 08024580 Arich_OpBounceA                 ; script op: endless bounces, speed 0x1C0
@@ -1357,9 +1357,9 @@
 08024FC8 Arich_StateDefeated             ; class 202: spawns the reward; once it is gone and no HUD item is active, Boss_SetDefeated -> Arich_StateDone
 0802500C Arich_StateDone                 ; class 202: final idle state
 08025018 Arich_SpawnShot                 ; (x, y, vx, vy, gravity, bounce): spawns class 203 shot
-08025074 ArichShot_Init                  ; class 203; spawned by Arich code (sub_08024CE8) [tentative]
-080250D8 ArichShot_Update                ; class 203 [tentative]
-080250F8 ArichShot_Destroy               ; class 203 [tentative]; empty bx lr stub, not split by generator
+08025074 ArichShot_Init                  ; class 203; spawned by Arich code (sub_08024CE8)
+080250D8 ArichShot_Update                ; class 203: ArichShot_CheckHit, Actor_CommitState, Mover_Move
+080250F8 ArichShot_Destroy               ; class 203; empty bx lr stub, not split by generator
 080250FC ArichShot_CheckHit              ; class 203: message 0xD -> destroyed
 08025120 ArichShot_StateFly              ; class 203: flies with gravity and bounces
 0802517C ArichShot_PlayBounceSfx         ; sfx 0x97
@@ -1378,14 +1378,14 @@
 0802578C Barbos_AdvanceOnHit             ; class 267: steps through the script until the step state is Barbos_StateHurt (re-entered if already there)
 080257C4 Barbos_GotoStep                 ; (barbos, index): script table 0x080DF9BC, 8-byte steps {state, arg}; +0xD0 step, +0xD4 index
 08025800 Barbos_PositionEyes             ; class 267: places the eye sprites
-0802585C Barbos_ShakeEyes                ; class 267: random eye offset [tentative]
-080258A8 Barbos_SetExtension             ; class 267: shell extension +0x118 with mode +0x11C [tentative]
+0802585C Barbos_UpdateHurtWobble         ; class 267, Barbos_StateHurt only: offsets both eye actors (+0xA8/+0xAC) by RoomFxBarbos_GetWave(eye y - Barbos y) and the body channel +0xC the opposite way; otherwise clears the offset
+080258A8 Barbos_SetExtension             ; class 267: (barbos, amount): +0x118 = amount; mode +0x11C 1/2 moves y up/down from +0x120 by amount * 0x72 / 4, scrolls BG2 by the change (RoomFxBarbos_AddScrollY, +0x124), then positions the eyes, the wobble and channel y offset
 08025930 Barbos_OnLurchinHit             ; class 267: reaction when a guarding Lurchin is hit
 0802599C Barbos_SpawnReward              ; sfx 0x5A; Bonus Coin unless collected, else a Bear Coin
 08025A18 Barbos_OpLoopStart              ; script step: remembers the next step at +0xD8
 08025A34 Barbos_OpLoopEnd                ; script step: jumps back to +0xD8
 08025A44 Barbos_OpSet90                  ; script op: +0x90 = 100
-08025A60 Barbos_OpExtend                 ; script op: sfx 0x8C, extension to 0x100 [tentative]
+08025A60 Barbos_OpExtend                 ; script op: sfx 0x8C on entry, extension grows by the step argument per frame to 0x100, then the next op
 08025AB4 Barbos_OpRetract                ; script op: sfx 0x8D, extension back to 0x20
 08025B08 Barbos_OpWait                   ; script step: waits arg frames
 08025B4C Barbos_OpSpawnLurchins          ; script step: spawns class-269 Lurchins
@@ -1407,7 +1407,7 @@
 08026214 BarbosEye_Close                 ; -> StateClosed
 08026220 BarbosEye_StateTrack            ; pupil offset towards the player (ArcTan2, table 0x080DFCFC)
 080262CC BarbosEye_StateBlink            ; lid closed (frame 0, pupil hidden) for 5 frames, then StateTrack
-08026310 BarbosEye_StateRollPupil        ; eye open, pupil plays script 0x086ECDA8 from a random point [tentative: dazed]
+08026310 BarbosEye_StateRollPupil        ; eye open, pupil plays script 0x086ECDA8 from a random point [dazed]
 0802635C BarbosEye_StateRollPupil2       ; variant of StateRollPupil
 080263AC BarbosEye_StateClosed           ; lid closed, pupil hidden
 080263D8 BarbosLurchin_Init              ; class 269 [anim+code]: Lurchin (bank 142) spawned by Barbos; group 0x65
@@ -1422,7 +1422,7 @@
 08026654 MissileShell_Update             ; class 270
 08026668 MissileShell_Destroy            ; class 270 (missed by generator: 4-byte bx lr stub)
 0802666C MissileShell_SteerToPlayer      ; target velocity towards the player (ArcTan2/Divide)
-08026734 MissileShell_RotateTowardPlayer ; turns its angle toward the player [tentative]
+08026734 MissileShell_RotateTowardPlayer ; channel byte +3 += 4 (up to 0x5F) while the player is to the right, -= 4 (down to 0xA0) while left; x only; from StateHoming
 08026770 MissileShell_UpdateBlink        ; sfx 0x67, alternates palettes 0xF5/0xF6
 08026808 MissileShell_StateHoming        ; steers at the player
 080268B0 MissileShell_StateDash          ; after 400 frames dashes (sfx 0x7C, sensor group 0x65)
@@ -1440,9 +1440,9 @@
 08026DD8 Belcha_BeginAttack              ; pose 0, -> Belcha_StateAttack (called by Belcha_Init)
 08026E04 Belcha_CheckKnikHits            ; scans hit slots at +0xF4 (stride 0x18) for hit code 0xD: slot 2 or 4 -> sfx 0x2D, StateHurt, removes the current Knik; other slots (slot 1 only while the mouth is open) just forget the current Knik
 08026E88 Belcha_SetCurrentKnik           ; (knik): Belcha +0x1A0/+0x1A4 = actor/id (called by BelchaBarrel_Update)
-08026EB4 Belcha_IsMouthNode              ; 1 if the node is Belcha's +0xF8 node [tentative]
-08026ED8 Belcha_IsMouthOpen              ; abs(Belcha +0x1F8) > 0x6FF [tentative: +0x1F8 = jaw ramp value]
-08026F08 Belcha_IsMouthFullyOpen         ; abs(Belcha +0x1F8) == 0xE00 [tentative]
+08026EB4 Belcha_IsMouthNode              ; 1 if the node is Belcha's second node +0xF8 (hitbox 0x9C, group 0x44): the mouth; a Knik counts only there while open
+08026ED8 Belcha_IsMouthOpen              ; abs(Belcha +0x1F8) > 0x6FF; +0x1F8 = ramp value of part 0 (+0x1C0 + 0x38); the open poses target +-0xE00
+08026F08 Belcha_IsMouthFullyOpen         ; abs(Belcha +0x1F8) == 0xE00
 08026F38 BelchaRamp_SetTarget            ; (ramp, target, step): +0x3C = target << 8, +0x40 = signed step
 08026F5C BelchaRamp_Step                 ; +0x38 moves towards +0x3C by +0x40; returns 1 once it is there
 08026F90 Belcha_SetPose                  ; (belcha, pose 0-9): sets the ramp targets of its parts (tables 0x080DFD2C/0x080DFD54) [tentative]
@@ -1456,13 +1456,13 @@
 0802769C Belcha_StateDefeated            ; sinks with bounces, makes class 248 fall, Belcha_SpawnReward, Boss_SetDefeated when the HUD is idle
 0802782C Belcha_StateDone                ; final state (missed by generator: 4-byte bx lr stub)
 08027830 Belcha_SpawnReward              ; sfx 0x5A; Bonus Coin (BonusCoin_Spawn) unless already collected, else a Bear Coin
-080278A4 BelchaBarrel_Init               ; class 245; barrel spawned by Belcha (sub_08026FB8) [tentative]
+080278A4 BelchaBarrel_Init               ; class 245; barrel spawned by Belcha (sub_08026FB8)
 08027950 BelchaBarrel_Update             ; class 245: releases a Knik (class 246) only on message 7 (a Kong jumps on it) or 0x17; touching group 0x41 (spiked drum) breaks it without a Knik
-08027AB4 BelchaBarrel_Destroy            ; class 245 [tentative]; empty bx lr stub, not split by generator
-08027AB8 BelchaKnik_Init                 ; class 246; Knik-Knak-graphics actor spawned from Belcha barrel [tentative]
+08027AB4 BelchaBarrel_Destroy            ; class 245; empty bx lr stub, not split by generator
+08027AB8 BelchaKnik_Init                 ; class 246 (bank 137, Knik-Knak art); spawned from Belcha's barrel: node group 0x50, sensor group 0x44 -> StateFall
 08027B6C BelchaKnik_CheckHits            ; class 246: hit handling
-08027CF4 BelchaKnik_Update               ; class 246 [tentative]
-08027D14 BelchaKnik_Destroy              ; class 246 [tentative]
+08027CF4 BelchaKnik_Update               ; class 246: CheckHits, Mover_Move, Actor_CommitState
+08027D14 BelchaKnik_Destroy              ; class 246: sets the state to BelchaKnik_Remove (also called by Belcha_CheckKnikHits)
 08027D20 BelchaKnik_StateFall            ; class 246: falls to the ground
 08027D70 BelchaKnik_StateLandTurn        ; class 246: lands and turns
 08027DE4 BelchaKnik_StateWalk            ; class 246: walks with vx -0x80
@@ -1488,9 +1488,9 @@
 0802842C BelchaFloorPlank_Init           ; class 248 [anim+code]: wooden plank (bank 286), Belcha's Barn, no collision; Belcha_StateDefeated gives it gravity so it falls away
 0802848C BelchaFloorPlank_Update         ; class 248: gravity + Motion_Apply
 080284AC BelchaFloorPlank_Destroy        ; class 248 (missed by generator: 4-byte bx lr stub)
-080284B0 Bleak_Init                      ; class 317 (only actor besides class 3 in Bleak's House) [tentative]
-0802851C Bleak_Update                    ; class 317 [tentative]
-08028568 Bleak_Destroy                   ; class 317 [tentative]; empty bx lr stub, not split by generator
+080284B0 Bleak_Init                      ; class 317 (bank 229; only actor besides class 3 in Bleak's House): loads banks 0xEA/0xEB, sensor group 0x77, particle sprite -> StateIdle
+0802851C Bleak_Update                    ; class 317: CheckSnowballHits, Actor_CommitState, palette/depth/glow/hitboxes
+08028568 Bleak_Destroy                   ; class 317; empty bx lr stub, not split by generator
 0802856C Bleak_StartScript               ; step table 0x086ECE38 (12-byte {fn, a, b}), index +0x138
 08028594 Bleak_SetPaletteForSide         ; class 317: palette for the current side
 080285BC Bleak_ApplyDepth                ; class 317: side +0x14C picks y (0x5C/0x34 px) and scale (0x100/0xA0), plus offset +0x144
@@ -1511,7 +1511,7 @@
 08028E58 Bleak_SubWait                   ; sub-state: timed wait
 08028E90 Bleak_SubThrowVolley            ; sub-state: volley throw
 08028F48 Bleak_ThrowSnowballs318         ; sfx 0x65, spawns class 318 snowballs
-08029014 Bleak_SubExposed                ; sub-state: stays exposed to hits [tentative]
+08029014 Bleak_SubExposed                ; sub-state: stays exposed to hits
 080290A8 Bleak_SubHurt2                  ; sub-state: second hurt reaction
 080290E0 Bleak_OpLoopStart               ; step-table marker: loop start (bx lr stub, missed by generator)
 080290E4 Bleak_OpLoopEnd                 ; step-table marker: loop end (bx lr stub, missed by generator)
@@ -1521,18 +1521,18 @@
 080292FC Bleak_StateDefeated             ; class 317: sfx 0x91
 08029370 Bleak_StateMelt                 ; class 317: sfx 0x7F, melt puffs, HudBonusCoin_Collect(0x33), Boss_SetDefeated after 240 frames
 080294D8 Bleak_InitMeltParticles         ; 12 particles from bank 0xEB
-0802955C Bleak_InitSnowfall              ; 50 particles from bank 0x9C [tentative]
+0802955C Bleak_InitSnowfall              ; 50 particles from bank 0x9C (snowflake), emitter at room width / 2, 208 px above; only from Bleak_StateMelt [tentative: particle motion fields not decoded]
 08029600 Bleak_DrawParticles             ; updates and draws the particle array
 0802965C Bleak_Find                      ; returns the class 317 actor
 08029674 Bleak_IsDefeated                ; 1 when Bleak is in its defeated states
-08029690 BleakSnowball318_Init           ; class 318 [tentative]
-080296F8 BleakSnowball318_Update         ; class 318 [tentative]
-08029724 BleakSnowball318_Destroy        ; class 318 [tentative]; empty bx lr stub, not split by generator
-08029728 BleakSnowball319_Init           ; class 319 [tentative]
-08029790 BleakSnowball319_Update         ; class 319 [tentative]
-080297BC BleakSnowball319_Destroy        ; class 319 [tentative]; empty bx lr stub, not split by generator
-080297C0 Bleak_SpawnSnowball318          ; spawns class 318 [tentative]
-08029804 Bleak_SpawnSnowball319          ; spawns class 319 [tentative]
+08029690 BleakSnowball318_Init           ; class 318 (bank 234, hitbox 0xC2); thrown in volleys by Bleak_ThrowSnowballs318
+080296F8 BleakSnowball318_Update         ; class 318: CheckHit, Actor_CommitState, gravity, Motion_Apply
+08029724 BleakSnowball318_Destroy        ; class 318; empty bx lr stub, not split by generator
+08029728 BleakSnowball319_Init           ; class 319 (bank 235, hitbox 0xC3); thrown at the lead Kong by Bleak_SubThrowAtKong
+08029790 BleakSnowball319_Update         ; class 319
+080297BC BleakSnowball319_Destroy        ; class 319; empty bx lr stub, not split by generator
+080297C0 Bleak_SpawnSnowball318          ; (x, y, vx, vy, ax, ay): spawns class 318 with velocity and acceleration, returns it
+08029804 Bleak_SpawnSnowball319          ; (x, y, vx, vy, ax, ay): spawns class 319 with velocity and acceleration, returns it
 08029848 Bleak_SpawnThrowPuff            ; puff effect at the throw point
 08029888 BleakSnowball_Setup             ; class 318/319 shared setup
 080298B8 BleakSnowball_StateKnockedAway  ; snowball knocked away

@@ -16752,7 +16752,7 @@ Dixie_StateTeamUp:
 	ldr r6, [r7, #0x68]
 	cmp r6, #0
 	bne _08047DBA
-	ldr r1, _08047E10 @ =gKongSwapFlag
+	ldr r1, _08047E10 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08047E14 @ =gGameState
@@ -16869,7 +16869,7 @@ _08047DBA:
 	str r0, [r2, #4]
 	b _08047E88
 _08047E10:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08047E14:
 	.word gGameState
 _08047E18:
@@ -16949,7 +16949,7 @@ Dixie_StateTeamSplit:
 	ldr r6, [r7, #0x68]
 	cmp r6, #0
 	bne _08047F2E
-	ldr r1, _08047F8C @ =gKongSwapFlag
+	ldr r1, _08047F8C @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08047F90 @ =gPartnerActor
@@ -17058,7 +17058,7 @@ _08047F2E:
 	b _08048000
 	.hword 0x0000 @ alignment padding
 _08047F8C:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08047F90:
 	.word gPartnerActor
 _08047F94:
@@ -20214,7 +20214,7 @@ Kiddy_StateSwapOut:
 	mov sl, r0
 	cmp r0, #0
 	bne _0804988A
-	ldr r1, _080498D0 @ =gKongSwapFlag
+	ldr r1, _080498D0 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, _080498D4 @ =gPartnerActor
@@ -20355,7 +20355,7 @@ _080498B2:
 	str r0, [r7, #0x68]
 	b _08049A8C
 _080498D0:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _080498D4:
 	.word gPartnerActor
 _080498D8:
@@ -20707,7 +20707,7 @@ _08049B94:
 	adds r1, r6, #0
 	bl PlayerKong_DropHeldObject
 _08049BA2:
-	ldr r1, _08049BE0 @ =gKongSwapFlag
+	ldr r1, _08049BE0 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	movs r2, #0xcf
@@ -20738,7 +20738,7 @@ _08049BDA:
 	bl BonusRoom_Fail
 	b _08049D9C
 _08049BE0:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08049BE4:
 	.word gBackground
 _08049BE8:
@@ -21016,7 +21016,7 @@ _08049E00:
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 _08049E0E:
-	ldr r1, _08049EB8 @ =gKongSwapFlag
+	ldr r1, _08049EB8 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, [r7, #0x1c]
@@ -21098,7 +21098,7 @@ _08049E44:
 	b _08049F0A
 	.hword 0x0000 @ alignment padding
 _08049EB8:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08049EBC:
 	.word gBackground
 _08049EC0:
@@ -21160,7 +21160,7 @@ Kiddy_StateHurtHandOver:
 	movs r1, #1
 	strb r1, [r0, #0x1d]
 	strb r2, [r0, #0x1b]
-	ldr r0, _08049FB4 @ =gKongSwapFlag
+	ldr r0, _08049FB4 @ =gActorFreezeRequest
 	strb r1, [r0]
 _08049F38:
 	ldr r0, [r7, #0x68]
@@ -21222,7 +21222,7 @@ _08049F38:
 _08049FB0:
 	.word gGameState
 _08049FB4:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08049FB8:
 	.word gActorUnfreezeRequest
 _08049FBC:
@@ -21301,7 +21301,7 @@ _0804A044:
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 _0804A052:
-	ldr r1, _0804A0A4 @ =gKongSwapFlag
+	ldr r1, _0804A0A4 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, [r7, #0x1c]
@@ -21344,7 +21344,7 @@ _0804A092:
 	movs r0, #0x12
 	b _0804A0B8
 _0804A0A4:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0804A0A8:
 	.word 0x0000036D
 _0804A0AC:
@@ -21473,7 +21473,7 @@ Kiddy_StateSwitchSwim:
 	mov sl, r0
 	cmp r0, #0
 	bne _0804A274
-	ldr r1, _0804A308 @ =gKongSwapFlag
+	ldr r1, _0804A308 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, _0804A30C @ =gPartnerActor
@@ -21648,7 +21648,7 @@ _0804A2FA:
 	ldr r0, _0804A318 @ =0x086F3E10
 	b _0804A330
 _0804A308:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0804A30C:
 	.word gPartnerActor
 _0804A310:
@@ -26085,7 +26085,7 @@ Kiddy_StateDie:
 	adds r4, r6, r1
 	ldr r1, [r4]
 	bl Animal_SetKnockedOffPose
-	ldr r1, _0804C418 @ =gKongSwapFlag
+	ldr r1, _0804C418 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	str r5, [r6, #0x74]
@@ -26114,7 +26114,7 @@ _0804C3DC:
 	adds r1, r6, #0
 	bl PlayerKong_DropHeldObject
 _0804C3EA:
-	ldr r0, _0804C418 @ =gKongSwapFlag
+	ldr r0, _0804C418 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C3FA
@@ -26137,7 +26137,7 @@ _0804C3FA:
 	b _0804C46E
 	.hword 0x0000 @ alignment padding
 _0804C418:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0804C41C:
 	.word gBackground
 _0804C420:
@@ -26191,7 +26191,7 @@ _0804C46E:
 	cmp r0, #0
 	bne _0804C4A8
 _0804C47E:
-	ldr r0, _0804C4DC @ =gKongSwapFlag
+	ldr r0, _0804C4DC @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C4A8
@@ -26237,7 +26237,7 @@ _0804C4D4:
 _0804C4D8:
 	.word gActorFreeze
 _0804C4DC:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0804C4E0:
 	.word 0x030008AC
 
@@ -26292,7 +26292,7 @@ _0804C536:
 	adds r1, r4, #0
 	bl PlayerKong_DropHeldObject
 _0804C550:
-	ldr r1, _0804C58C @ =gKongSwapFlag
+	ldr r1, _0804C58C @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 _0804C556:
@@ -26325,7 +26325,7 @@ _0804C578:
 	b _0804C5A0
 	.hword 0x0000 @ alignment padding
 _0804C58C:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0804C590:
 	.word 0x0000036D
 _0804C594:
@@ -26362,7 +26362,7 @@ _0804C5CA:
 _0804C5D0:
 	.word gBackground
 _0804C5D4:
-	ldr r0, _0804C610 @ =gKongSwapFlag
+	ldr r0, _0804C610 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C5E4
@@ -26393,7 +26393,7 @@ _0804C5E4:
 	b _0804C622
 	.hword 0x0000 @ alignment padding
 _0804C610:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0804C614:
 	.word gActorFreeze
 _0804C618:
@@ -26432,7 +26432,7 @@ _0804C646:
 	beq _0804C658
 	b _0804C7A6
 _0804C658:
-	ldr r0, _0804C6C8 @ =gKongSwapFlag
+	ldr r0, _0804C6C8 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0804C662
@@ -26491,7 +26491,7 @@ _0804C6C0:
 _0804C6C4:
 	.word gActorFreeze
 _0804C6C8:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0804C6CC:
 	.word 0x086F4740
 _0804C6D0:
@@ -26623,7 +26623,7 @@ _0804C7BC:
 	ldr r1, [r5, #0x1c]
 	movs r0, #0x3d
 	strb r0, [r1]
-	ldr r0, _0804C810 @ =gKongSwapFlag
+	ldr r0, _0804C810 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0804C7DE
@@ -26657,7 +26657,7 @@ _0804C808:
 _0804C80C:
 	.word gBackground
 _0804C810:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0804C814:
 	.word gActorFreeze
 _0804C818:

@@ -8024,7 +8024,7 @@ Kiddy_StateTeamUp:
 	ldr r6, [r7, #0x68]
 	cmp r6, #0
 	bne _08053C5E
-	ldr r1, _08053CB4 @ =gKongSwapFlag
+	ldr r1, _08053CB4 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08053CB8 @ =gGameState
@@ -8137,7 +8137,7 @@ _08053C5E:
 	str r0, [r2, #4]
 	b _08053CFC
 _08053CB4:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08053CB8:
 	.word gGameState
 _08053CBC:
@@ -8194,7 +8194,7 @@ Kiddy_StateTeamSplit:
 	ldr r6, [r7, #0x68]
 	cmp r6, #0
 	bne _08053DA2
-	ldr r1, _08053DF8 @ =gKongSwapFlag
+	ldr r1, _08053DF8 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08053DFC @ =gPartnerActor
@@ -8299,7 +8299,7 @@ _08053DA2:
 	str r0, [r2, #4]
 	b _08053E6C
 _08053DF8:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08053DFC:
 	.word gPartnerActor
 _08053E00:
@@ -19183,7 +19183,7 @@ DixiePartner_StateLeapToLead:
 	ldr r0, [r5, #0x68]
 	cmp r0, #0
 	bne _0805944E
-	ldr r1, _08059504 @ =gKongSwapFlag
+	ldr r1, _08059504 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r2, [r5, #0x10]
@@ -19354,7 +19354,7 @@ _080594F8:
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _08059504:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _08059508:
 	.word gPlayerActor
 _0805950C:
@@ -24692,7 +24692,7 @@ _0805BBBC:
 	bl Snd_RequestSong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
-	ldr r1, _0805BBFC @ =gKongSwapFlag
+	ldr r1, _0805BBFC @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _0805BC00 @ =gPlayerData
@@ -24718,7 +24718,7 @@ _0805BBEE:
 	str r0, [r1, #0x68]
 	b _0805BC4A
 _0805BBFC:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0805BC00:
 	.word gPlayerData
 _0805BC04:
@@ -27893,7 +27893,7 @@ KiddyPartner_StateLeapToLead:
 	ldr r0, [r5, #0x68]
 	cmp r0, #0
 	bne _0805D46A
-	ldr r1, _0805D520 @ =gKongSwapFlag
+	ldr r1, _0805D520 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r2, [r5, #0x10]
@@ -28064,7 +28064,7 @@ _0805D514:
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0805D520:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0805D524:
 	.word gPlayerActor
 _0805D528:
@@ -33870,7 +33870,7 @@ _0805FF4C:
 	bl Snd_RequestSong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
-	ldr r1, _0805FF8C @ =gKongSwapFlag
+	ldr r1, _0805FF8C @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _0805FF90 @ =gPlayerData
@@ -33896,7 +33896,7 @@ _0805FF7E:
 	str r0, [r1, #0x68]
 	b _0805FFDA
 _0805FF8C:
-	.word gKongSwapFlag
+	.word gActorFreezeRequest
 _0805FF90:
 	.word gPlayerData
 _0805FF94:
