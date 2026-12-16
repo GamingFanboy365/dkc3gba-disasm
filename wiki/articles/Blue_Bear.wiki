@@ -19,7 +19,7 @@ When the Kongs bring the '''present''' from his best friend [[Blizzard Bear]], B
 == Technical details ==
 * Hut index 1, room 170: <code>HutBlue_Init</code> (<code>0x0809E494</code>) and <code>HutBlue_Update</code> (<code>0x0809E4E4</code>).
 * The first visit sets flag 0x17. The present is taken with <code>HudItems_GiveAway</code>(7, 0x18), and the bowling ball arrives as flying icon kind 8.
-* Blue uses two animation banks (201 and 202) and an extra NPC class, 228.
+* Blue uses two animation banks (201 and 202). Bank 202 belongs to class 228, a fire burning in an iron grate. It only plays a back-and-forth animation, and the same object is placed in [[Blizzard Bear]]'s basecamp.
 * Texts 308-318.
 
 == See also ==

@@ -1027,10 +1027,14 @@ Scope: code_01 engine helpers, frontend raster effect, HUD panels and counters, 
 - Cogs: rooms 51-55 are the Krematoa levels. Cogs handed to Boomer are flags 0x57-0x5B.
 - Boomer gate prices (HutBoomer_GetGatePrice): 18 Bonus Coins for the gates behind flags 0x51-0x54, 26 for flag 0x55.
 - Level status values: 1 not cleared, 2 cleared with Dixie leading, 3 cleared with Kiddy leading. Level_SetClearedByLeadKong picks 2 or 3.
-- Trade items 0-11 (TradeItem_GetAnim / IsCollected / SetCollected / IsHeld). Item identities come from rendered sprites [tentative]:
-  - 0: anim 0x180, white X placeholder; 1: 0x184 ski; 2: 0x185 ski; 3: 0x185 frame 1, pair of skis.
+- Trade items 0-11 (TradeItem_GetAnimBank / IsCollected / SetCollected / IsHeld), confirmed from the givers and takers:
+  - 0: anim 0xC0, patch (from Arich; Funky's Hover Craft); 1: 0x184 ski from Squirt (the "first" ski);
+    2: 0x185 ski from KAOS; 3: 0x185 frame 1, pair of skis (HUD picture only, never spawned). Funky takes the skis in
+    either order.
   - 4: 0x183 shell; 5: 0x17F mirror; 6: 0x17B bowling ball; 7: 0x181 present.
-  - 8: 0x186 wrench; 9: 0x17E red flower; 10: 0x187 purple flower; 11: 0x188 orange item.
+  - 8: 0x186 No.6 wrench; 9: 0x17E flower; 10: 0x187 rose; 11: 0x188 box of chocolates.
+  - There is no cog item: cogs are gCogBits (below). The prototype has items 0-10 (no pair entry; retail 4-11 are
+    prototype 3-10).
   - Collected flags, in item order: 0x30, 0x31, 0x32, (0x31 and 0x32), 0x33, 0x34, 0x35, 0x13, 0x2F, 0x20, 0x37, 0x36.
   - Handed-over flags: item 0 -> 2; 4 -> 0x10; 5 -> 0x15/0x1C/0x1D; 6 -> 0x1A; 7 -> 0x18; 8 -> 0x28; 9 -> 0x21; 10 -> 0x24; 11 -> 0x25. Items 1-3 use flags 5/6.
 - Boss_IsRewardCollected (Boss_IsRewardCollected): tests a boss room's reward flag.

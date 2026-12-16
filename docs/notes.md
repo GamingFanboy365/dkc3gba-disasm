@@ -1611,6 +1611,38 @@ group, class and player-data field numbers) are not listed.
 - Only 32 bytes are ever loaded (`ObjPalette_LoadSlot` `0x08008764`). `BgPalette_Load` and the cross-fade code are never called with 9.
 - Rows 1-15 are leftover data (mostly 0x7C00 fill plus part of row 1).
 
+## Quest facts confirmed from the code
+
+* **Secret caves reached from bear huts.**
+  * Brash's tantrum (map event 1) sets flag 0x64. The Kremwood Forest log (class 66) then bridges node 0x1C to node
+    0x23, which enters Arich's Hoard (room 207).
+  * Björn's repaired chairlift (map event 2) unlocks nodes 32 and 35. Node 35 enters Clifftop Cache (room 214).
+  * Baffle's code leads to Sewer Stockpile (room 211); Bazooka's cannon to Sky-High Secret (room 0xD5).
+* **Banana Birds (20).** Flag n is bit n&7 of slot byte 0x4A + (n>>3).
+  * 14 caves: flags 0x3A, 0x3B, 0x3D-0x40, 0x42-0x48, 0x4B, listed in the table at US 0x080E2040
+    (BirdCave_GetIndex).
+  * 6 characters: Barnacle 0x3C, Bramble 0x41, Funky 0x49, Bachelor 0x4A, Cranky 0x4C, Swanky 0x4D.
+  * The ten class-282 birds in the Banana Queen's room are decoration, spawned once all 20 are found.
+* **Cranky's Dojo.**
+  * The fee is 1 Bear Coin for course 0 (Lake Orangatanga) and 2 for the others, paid once per course. Flag
+    0x5C + course records the payment.
+  * Prizes: 5, 10 and 15 critters give a banana; 20 a Banana Bunch; 25 a Bear Coin; 30 a red balloon.
+  * The first perfect run gives the Banana Bird (flag 0x4C).
+* **Flag clash (retail US/EU/JP, checked in the emulator).** The fee flag of course 8 (Krematoa) is 0x5C + 8 =
+  0x64, which is also Brash's log flag. Paying that fee opens the log path to Arich's Hoard without beating Brash, and
+  his scene is skipped. Beating Brash first makes the course free. The prototype uses 0x5B-0x62 for the fees and 0x63
+  for the log, so it has no clash.
+* **Cogs.** Collected cogs are gCogBits (gGameState+0xB8; bits 0-4 = rooms 51-55), saved at slot +0x49. Cogs fitted
+  at Boomer's machine are flags 0x57-0x5B, set in order.
+* **NPC classes.**
+  * 195: Boomer's machine cogs.
+  * 223-226: Funky's parked vehicles (Motor Boat, Hover Craft, Turbo Ski, Gyrocopter).
+  * 227: pennants in Brash's stadium.
+  * 228: a fire in an iron grate (Blue's and Blizzard's huts).
+  * 283: 14 invisible Banana Bird perch spots at Wrinkly's.
+  * 293: a cloud in the Banana Queen's room.
+* **Default player name.** "DKC", used when all three letters are left blank (TextEntry_Submit).
+
 ## TODO / open questions
 
 Done: resource types 0-9, the level record fields, bonus types, music and instrument formats, the prototype songs,

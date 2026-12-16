@@ -1040,12 +1040,12 @@
 0801B1C4 BananaBird_FlyAsIcon            ; (actor, kind, x, y): FlyingIcon_Start(10, kind, bird pos -> x, y), destroys the bird (hut payments fly to the Kong)
 0801B1EC BananaBird_FlyToHud             ; (actor, item): HudBananaBird_Collect (sfx 0x5B, HudFly_Start from the bird position), destroys the bird
 0801B20C BananaBird_PickTargetX          ; picks a random turn x between the box middle and the edge ahead (+0xF0), vel x -/+0x100 by facing
-0801B278 BananaBird_CheckPerch           ; sensor hit list: on group 0x6A goes to StatePerch or StatePerchAnim at random [tentative: perch spots]
+0801B278 BananaBird_CheckPerch           ; sensor hit list: on group 0x6A (perch spots, class 283) goes to StatePerch or StatePerchAnim at random
 0801B2B0 BananaBird_StateFly             ; class 282: flap anim (script 0x086EC61C), bounce off the box top/bottom, turn at +0xF0, chirps; perch check when the +0xFC timer is 0
 0801B3B0 BananaBird_StateTurn            ; class 282: stops, plays the turn scripts 0x086EC5F0/0x086EC5FC, flips facing, picks a new target -> StateFly
 0801B448 BananaBird_StatePerch           ; class 282: holds anim 0 frame 0 for 25-90 frames (sfx 0x92 chance), then StateFly with a 120-300 frame cooldown [tentative]
 0801B4DC BananaBird_StatePerchAnim       ; class 282: plays anim 4 once (script 0x086EC60C), 1-in-3 chance per loop to fly off [tentative]
-0801B540 NpcWrinkly283_Init              ; class 283 [emu]
+0801B540 NpcWrinkly283_Init              ; class 283 [emu]: invisible Banana Bird perch spot (hidden, collision node group 0x6A for BananaBird_CheckPerch); 14 in room 190
 0801B594 NpcWrinkly283_Update            ; class 283 [emu]
 0801B598 NpcWrinkly283_Destroy           ; class 283 [emu]
 0801B59C InvincibilityBarrel_Init        ; class 46 [anim: barrel with "!" (bank 53)]: group 54; hidden when placement +8
@@ -3482,12 +3482,12 @@
 080743DC Swoopy158_StateWindUp           ; anim, then StateDive
 08074414 Swoopy158_StateDive             ; dives
 080744D8 Swoopy158_StateStuck            ; stuck in the wall (SFX 0x5C): solid platform, wobbles when ridden
-08074598 TradeItem_Spawn                 ; (item index, x, y, vel x, vel y, accel): spawns class 189
+08074598 TradeItem_Spawn                 ; (item index, x, y, vel x, vel y, accel): spawns class 189. Items: 0 patch, 1 ski (Squirt), 2 ski (KAOS), 3 pair of skis (HUD only), 4 shell, 5 mirror, 6 bowling ball, 7 present, 8 No.6 wrench, 9 flower, 10 rose, 11 chocolates
 0807460C TradeItem_Init                  ; class 189: item pickup; item index +0x118 from placement +8
 0807467C TradeItem_Update                ; class 189
 080746C4 TradeItem_Destroy               ; class 189; bx lr stub, missed by generator
 080746C8 TradeItem_HandleMessage         ; +0x94 code 1 (touched) -> HudItems_Collect(index, x, y), destroyed
-08074708 TradeItem_GetAnimBank           ; item index -> anim bank (0xC0, 0x17B-0x188) stored at sprite +0x1A
+08074708 TradeItem_GetAnimBank           ; item index -> anim bank stored at sprite +0x1A: 0 patch 0xC0, 1 ski 0x184, 2/3 ski(s) 0x185, 4 shell 0x183, 5 mirror 0x17F, 6 bowling ball 0x17B, 7 present 0x181, 8 wrench 0x186, 9 flower 0x17E, 10 rose 0x187, 11 chocolates 0x188
 080747A4 TradeItem_IsCollected           ; (item 0-11) -> its game flag (0x30-0x37, 0x13, 0x20, 0x2F; item 3 = flags 0x31 and 0x32)
 08074864 TradeItem_SetCollected          ; (item 0-11) sets its flag (item 5 a second time sets 0x1D)
 08074928 TradeItem_IsHeld                ; (item): collected and not yet handed over (hand-over flags 2, 0x10, 0x15, 0x18, 0x1A, 0x21, 0x24, 0x25, 0x28...)
@@ -3716,7 +3716,7 @@
 08079758 Cheat_IsValid                   ; (string): 1 if it matches one of the 7 codes at 0x086EF33C
 08079788 Cheat_Enter                     ; (string): ORs the matching code's bit into gGameState+4
 080797CC TextEntry_Cancel                ; sfx 0x89; screen 13 (name) -> screen 12, screen 15 (cheat) -> screen 14
-0807980C TextEntry_Submit                ; name: blank -> default, copied to gGameState+0xC, game mode 4; cheat: valid -> Cheat_Enter + bit effects (credits room 0xE8, music player, Extras unlock +0xC9), invalid -> sfx 0x5D, cleared
+0807980C TextEntry_Submit                ; name: all three letters blank ('_') -> "DKC", other '_' -> space, copied to gGameState+0xC, game mode 4; cheat: valid -> Cheat_Enter + bit effects (credits room 0xE8, music player, Extras unlock +0xC9), invalid -> sfx 0x5D, cleared
 080799B8 TextEntry_DrawBubbles           ; raw-sprite callback: Frontend_DrawBubbles
 080799C4 Keyboard_Init                   ; creates the 30 key sprites (table 0x080E1C0C), clears the entered text and cursor
 08079A78 Keyboard_Destroy                ; destroys the key sprites and the text / cursor sprites
@@ -4885,8 +4885,8 @@
 080998F8 BirdCave_FlushVideo             ; mode 9 per-frame palette/OAM flush
 08099924 BirdCave_FindActors             ; caches the four crystals (classes 276-279) and the bird (275)
 08099998 BirdCave_SpawnKongs             ; spawns class 281 for Dixie at (-8, 0xBE) and for Kiddy at (0xF8, 0xBE) (BirdCaveKong_SetKiddy) when present; state +0x28/+0x2C
-08099A24 BirdCave_GetIndex               ; (room 204..218) -> cave number
-08099AB8 BirdCave_IsCleared              ; (cave) -> GetGameFlag(table 0x080E2040[cave])
+08099A24 BirdCave_GetIndex               ; (room 204..218) -> cave index 0-13 into gBirdCaveFlags (204 0, 205 6, 207 7, 208 1, 209 2, 210 8, 211 13, 212 10, 213 9, 214 12, 215 3, 216 4, 217 5, 218 11), else -1
+08099AB8 BirdCave_IsCleared              ; (cave) -> GetGameFlag(table 0x080E3208[cave])
 08099AD0 BirdCave_Init                   ; mode 9 (Banana Bird cave): allocates state 0x03001224
 08099B70 BirdCave_Update                 ; mode 9 per-frame logic: crystal sequence game
 08099E20 BirdCave_LightCrystal           ; (crystal 0-3, on): plays its note (table 0x080E2078) and shows/hides it
@@ -5007,7 +5007,7 @@
 0809C480 NpcBananaQueen290_SetRisen      ; (queen): end position of the reunion rise (+0xB8 = 74): BG layer offset gBackground+0xFC = -74 px and the 17 glyph/barrier channels offset by 74; used when flag 0x4E is already set
 0809C4B4 NpcBananaQueen290_StateIdle     ; class 290 initial state set by Init: empty bx lr (missed by generator)
 0809C4B8 NpcBananaQueen290_StateReunion  ; class 290: spawns the 15 glyphs (class 291) one by one, then the barrier (292) shatters, text 415, scene scroll, flag 0x4E, exits (Hut_ExitToMap 6 -> world-map event 6)
-0809C79C NpcBananaQueen293_Init          ; class 293 [emu]
+0809C79C NpcBananaQueen293_Init          ; class 293 [emu]: static cloud sprite (bank 0x12C) in room 203
 0809C7F0 NpcBananaQueen293_Update        ; class 293 [emu]
 0809C7F4 NpcBananaQueen293_Destroy       ; class 293 [emu]
 0809C7F8 NpcBarnacle_Init                ; class 219 [emu]
@@ -5050,8 +5050,8 @@
 0809CAAC HutBrash_SetBrashBeaten         ; class 211 -> NpcBrash211_StateBeaten (race time <= 4499 and flag 0x64 clear) [tentative]
 0809CAC8 NpcBrash211_StateIdle           ; class 211 initial state: ping-pong animation
 0809CAD8 NpcBrash211_StateBeaten         ; plays script 0x086F3440 keeping time [tentative: shown after his race time is beaten]
-0809CB00 NpcBoomer195_Init               ; class 195 [emu]
-0809CB54 NpcBoomer195_Update             ; class 195 [emu]
+0809CB00 NpcBoomer195_Init               ; class 195 [emu]: one cog of Boomer's machine (bank 0x17D); placement +8 (0-4) -> flag 0x57+n at +0x68
+0809CB54 NpcBoomer195_Update             ; class 195: hidden until its flag 0x57+n is set; spins once Cogs_CountGiven == 5 (flag 0x5B cog the other way)
 0809CB98 NpcBoomer195_Destroy            ; class 195 [emu]
 0809CB9C NpcFunky213_Init                ; class 213 [emu]
 0809CBE0 NpcFunky213_Update              ; class 213 [emu]
@@ -5062,10 +5062,10 @@
 0809CD34 NpcFunky213_StateStand          ; anim mode 0, x speed 0
 0809CD64 NpcFunky213_StateWalkLeft       ; x speed -1 px; turns first when facing right
 0809CDA4 NpcFunky213_StateWalkRight      ; x speed +1 px; turns first when facing left
-0809CDE4 NpcBrash227_Init                ; class 227 [emu]
+0809CDE4 NpcBrash227_Init                ; class 227 [emu]: stadium pennant flag (bank 0xCC); placement +8 1/2 -> palette 0x4D/0x4C; random start frame
 0809CE28 NpcBrash227_Update              ; class 227 [emu]
 0809CE38 NpcBrash227_Destroy             ; class 227 [emu]
-0809CE3C NpcBlue228_Init                 ; class 228 [emu]
+0809CE3C NpcBlue228_Init                 ; class 228 [emu]: fire in an iron grate (bank 0xCA), ping-pong anim; placed in Blue's (170) and Blizzard's (177) huts
 0809CE44 NpcBlue228_Update               ; class 228 [emu]
 0809CE54 NpcBlue228_Destroy              ; class 228 [emu]
 0809CE58 HutBachelor_Init                ; hut 14 (Bachelor Pad)
@@ -5080,7 +5080,7 @@
 0809D46C HutBaffle_OpenMenu              ; "No problem!" / "It's a picture frame!" (text 366)
 0809D4A4 HutBaffle_UpdateMenu            ; menu input + draw (Menu at state +0x14); returns the choice
 0809D4C0 HutBaffle_CloseMenu             ; frees the menu
-0809D4CC HutBananaQueen_Init             ; hut 18 (Banana Queen, room 203)
+0809D4CC HutBananaQueen_Init             ; hut 18 (Banana Queen, room 203); once all 20 birds are found spawns a flock of class 282 for flags 0x3A-0x43 (decoration, no reward)
 0809D6B0 HutBananaQueen_Update           ; hut 18
 0809D87C HutBananaQueen_Draw             ; missed by generator. empty Draw (bx lr) from gHutDrawFuncs
 0809D880 HutBarnacle_Init                ; hut 15 (Barnacle's Island)
@@ -5169,16 +5169,16 @@
 080A003C HutBramble_UpdateMenu           ; menu input + draw (Menu at state +0x14); returns the choice
 080A0058 HutBramble_CloseMenu            ; frees the menu
 080A0064 HutBramble_HasFlowerToGive      ; trade item 9 (red flower) collected and flag 0x21 (handed over) clear
-080A0088 HutBrash_Init                   ; hut 7 (Brash's Stadium)
+080A0088 HutBrash_Init                   ; hut 7 (Brash's Stadium). Beaten time (<= 4499) and flag 0x64 clear -> state 2 (text 305, Hut_ExitToMap(1)); flag 0x64 set -> state 3 (sulking). Flag 0x64 is also the Dojo course 8 fee flag (0x5C + 8) [emulator]
 080A0128 HutBrash_Update                 ; hut 7
 080A0284 HutBrash_Draw                   ; hut 7 draw: best Riverside Race time gGameState+0x98, or Brash's 4500 frames while unset (35940)
 080A02E8 HutCranky_Init                  ; hut 11 (Cranky, room 199)
-080A04D0 HutCranky_Update                ; hut 11
+080A04D0 HutCranky_Update                ; hut 11. Fee once per course: flag 0x5C + course; price 1 for course 0, else 2 Bear Coins. Perfect run: texts 184/183 and Banana Bird flag 0x4C
 080A07C8 HutCranky_Draw                  ; hut 11 draw callback
 080A0840 HutCranky_OpenMenu              ; "Let's train!" / "Not today, thanks." (text 176)
 080A0878 HutCranky_UpdateMenu            ; menu input + draw (Menu at state +0x14); returns the choice
 080A0894 HutCranky_CloseMenu             ; frees the menu
-080A08A0 HutCranky_InitPrizeIcons        ; (data, score): FlyingIconSeq_Init(+0x38, prizes of table 0x086F3904 whose threshold (5..30) <= score, 45)
+080A08A0 HutCranky_InitPrizeIcons        ; (data, score): FlyingIconSeq_Init(+0x38, every gCrankyPrizeIcons entry whose minimum (5..30) <= score, 45)
 080A08EC HutFunky_Init                   ; hut 10 (Funky's Rentals hut, room 187)
 080A0B08 HutFunky_Update                 ; hut 10; text ids +2 in EU; JP inserts numbers as 16-bit text; EU/JP give the gyrocopter as soon as all 46 DK coins are found (US first needs game flag 7)
 080A131C HutFunky_Update_L0326           ; local. epilogue of HutFunky_Update (US HutFunky_Update_L0326), reached by a long bl used as a jump
@@ -5200,16 +5200,16 @@
 080A1C90 HutSwanky_CloseMenu             
 080A1C9C HutSwanky_InitPrizeIcons        ; (data, world, alt): FlyingIconSeq_Init(+0x38, list, 45)
 080A1D2C HutSwanky_SayResult             ; (won): text 0x57/0x59 formatted with gGameState+0x170 and the stage's pickup total
-080A1E24 NpcFunky223_Init                ; classes 223,224 [emu]
-080A1E80 NpcFunky225_Init                ; class 225 [emu]
-080A1EDC NpcFunky226_Init                ; class 226 [emu]
+080A1E24 NpcFunky223_Init                ; classes 223 Motor Boat (bank 0x191), 224 Hover Craft (0x192) parked in Funky's hut; rider 0x18B if gGameState+0x14 == 1, else 0x18C
+080A1E80 NpcFunky225_Init                ; class 225: Turbo Ski in Funky's hut (bank 0x193); rider 0x18D / 0x18E
+080A1EDC NpcFunky226_Init                ; class 226: Gyrocopter in Funky's hut (bank 0x194, rotor 0x195); rider 0x18F / 0x190
 080A1F58 NpcFunky223_Update              ; classes 223,224,225 [emu]
 080A1F70 NpcFunky226_Update              ; class 226 [emu]
 080A1F84 NpcFunky223_Destroy             ; classes 223,224,225,226 [emu]
 080A1FA4 HutFunky_ReleaseVehicleSprite   ; clears appended-channel flag 0x40 unless class 224 [tentative]
 080A1FC8 HutFunky_FindVehicleActor       ; (menu value 2-5) -> actor of class 223-226
 080A2020 HutFunky_ChoiceToMapVehicle     ; (menu value 2-5) -> map vehicle 1/3/2/4, else -1
-080A2054 NpcFunky_CheckUnlocked          ; game flags 2/0x30, 1/0x31+0x32, 3/46 DK Coins; destroys or hides the NPC
+080A2054 NpcFunky_CheckUnlocked          ; 224 Hover Craft: flag 2, or hidden while the patch (0x30) is held; 225 Turbo Ski: flag 1, or hidden while both skis (0x31, 0x32); 226 Gyrocopter: flag 3 or 46 DK Coins; else destroyed
 080A20E0 NpcFunky_ShowIfUnlocked         ; unhides when the flag is set
 080A211C NpcFunky_SetPoseFromPlacement   ; pose from the placement
 080A2154 HutWrinkly_Init                 ; hut 12 init (table 0x086F3C20)
@@ -5555,7 +5555,7 @@
 080A9DD0 Actor_ClampToPlaneMarker        ; clamps an actor to the plane-swap marker x [tentative]
 080A9E64 IsDojoRoom                      ; (room) -> rooms 191-198 and 239 (Cranky's Dojo 1-9); GameMode_ForRoom -> mode 8
 080A9E7C Dojo_GetRoom                    ; (course 0-8) -> Dojo room
-080A9EE4 Dojo_GetCourse                  ; (Dojo room) -> course 0-8, -1 otherwise
+080A9EE4 Dojo_GetCourse                  ; (Dojo room) -> course 0-8 (191-198 -> 0-7, 239 -> 8), -1 otherwise. HutCranky_Update fee flag = 0x5C + course, so course 8 shares flag 0x64 with Brash's log
 080A9FEC Dojo_GetCurrentCourse           ; course for gGameState+0xE4 (map location)
 080AA008 Dojo_GetRoomForMapLocation      ; (world-map location 1-8) -> Dojo room, else Dojo 1
 080AA068 DojoRecords_Clear               ; clears the 9 global best scores (gGameState+0x15B)
@@ -5633,9 +5633,9 @@
 080ABAE4 HudBananaBird_AnimateIcon       ; anim 0x18A
 080ABB1C HudBananaBird_IsFlying          
 080ABB44 HudCog_Show                     ; panel pinned
-080ABB64 HudCog_Init                     ; (layout) [tentative]
-080ABBD8 HudCog_Collect                  ; from class 71 [tentative]
-080ABC5C HudCog_Update                   ; sets gCogBits (5 bits) on arrival [tentative]
+080ABB64 HudCog_Init                     ; (layout): HUD cog counter (shows Cogs_Count - Cogs_CountGiven)
+080ABBD8 HudCog_Collect                  ; (cog index, x, y) from class 71 (Cog_CheckCollect): flies a cog icon to the HUD
+080ABC5C HudCog_Update                   ; Cog_SetCollected (gCogBits) when the flying cog arrives; count = Cogs_Count - Cogs_CountGiven
 080ABD04 HudCog_AnimateIcon              ; anim 0x14
 080ABD3C HudGreenBanana_Show             ; panel pinned
 080ABD6C HudGreenBanana_Init             ; bonus type 4 rooms [tentative]
@@ -5650,8 +5650,8 @@
 080AC520 BearCoins_Add1                  ; capped at 99
 080AC544 Lives_Add1                      ; gLives + 1, capped at 99
 080AC560 Lives_Sub1                      
-080AC570 FlyingIcon_Start                ; (anim, kind, x0, y0, x1, y1): 5 slots x 0x24 at 0x03001274 (hut payments)
-080AC5EC FlyingIcon_Deliver              ; (kind, arg, x, y): arrival action per icon kind (trade item, Banana Bird, bananas, ...)
+080AC570 FlyingIcon_Start                ; (kind, arg, x0, y0, x1, y1): 5 slots x 0x24 at 0x03001274; kind at +0, arg at +0x20 (Banana Bird flag for kind 10); see FlyingIcon_Deliver
+080AC5EC FlyingIcon_Deliver              ; (kind, arg, x, y): 1 banana, 2 bunch of 10, 3/4/5 balloon class 4/5/6 (red/green/blue), 6-9 trade items 4-7, 10 Banana Bird (flag arg), 11-14 trade items 8, 9, 11, 10, 15 Bear Coin
 080AC6C8 FlyingIcon_AllDone              
 080AC6F0 FlyingIcon_Update               
 080AC8AC FlyingIconSeq_Init              ; (seq, list, interval)
@@ -5902,7 +5902,7 @@
 0870ED00 gSwankyCourses                  ; data. 8 x {s32 time limit (1/60 s, all 2700), ptr object list}, by Swanky_GetWorld (rooms 219-226)
 0870ED40 gSwankyCourseObjects            ; data. the 8 object lists back to back: {s16 class (star/spike ball/pillar), u16 angle (256 = turn), u16 radius (balls; 256 = floor), u16 distance from previous}, class -1 ends; 3 distinct courses (worlds 0/4/6, 1/3, 2/5/7)
 08710A6C gSwankyDixieBoxes               ; data. 3 s16 boxes: run {-12,12,-32,15}, duck {-10,10,-24,0}, jump {-10,10,-40,-12}
-08711544 gCrankyPrizeIcons               ; data. 6 x {u32 icon, u8 minimum score} (5, 10, 15, 20, 25, 30) for HutCranky_InitPrizeIcons
+08711544 gCrankyPrizeIcons               ; data. 6 x {u32 icon kind, u8 minimum}: 5 banana, 10 banana, 15 banana, 20 bunch, 25 Bear Coin, 30 red balloon (1 life)
 08711704 gSwankyGreetingTexts            ; data. s16 text ids: Swanky's random greetings (15; prototype 16)
 08711722 gSwankyGoodbyeTexts             ; data. s16 text ids x2: player declines
 08711726 gSwankyWinTexts                 ; data. s16 text ids x4: after a win, before the prizes

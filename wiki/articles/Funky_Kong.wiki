@@ -5,7 +5,7 @@
 |role=Vehicle rental and minigame host
 |location=[[Funky's Rentals]] on the main map of the [[Northern Kremisphere]] (room 187)
 |first=[[Funky's Rentals]]
-|class=213 (<code>NpcFunky213</code>); helpers 223-226
+|class=213 (<code>NpcFunky213</code>); vehicles 223-226
 |bank=351 (<code>NpcFunky</code>)
 }}
 '''Funky Kong''' is the laid-back surfer Kong who runs [[Funky's Rentals]] in ''[[Donkey Kong Country 3 (Game Boy Advance)]]''. He lends the Kongs the vehicles they need to travel around the [[World map]], and in the remake he also hosts four minigames, [[Funky's challenges]].
@@ -25,7 +25,7 @@ Funky is always short of spare parts. Each new vehicle needs something the Kongs
 |-
 | [[Gyrocopter]] || All 46 [[DK Coin]]s
 |}
-When the second ski arrives he builds what he calls his ultimate boat. When every DK Coin has been found he first jokes that he has nothing new to show, then presents his finest creation, the "Funky-Copter".
+The two skis can be brought in either order: with one he asks for its partner, and when the second ski arrives he builds what he calls his ultimate boat. When every DK Coin has been found he first jokes that he has nothing new to show, then presents his finest creation, the "Funky-Copter".
 
 == Funky's challenges ==
 The hut menu offers "Hire boat", "Hire vehicle", "Funky's Challenge" and "Leave". The four challenges are Destroy, Disarm, Protect and Race. Which ones can be played depends on the vehicles already unlocked. Each challenge pays out a prize, and clearing all of them earns a [[Banana Bird]]. Funky's Protect challenge is where several other Kongs make a cameo (see [[Kong cameos]]).
@@ -59,9 +59,10 @@ Funky stands in his hut, talks through the shared hut text box and replaces "XXX
 
 == Technical details ==
 * Hut index 10 in the hut tables (<code>HutFunky_Init</code> <code>0x0809F904</code>, <code>HutFunky_Update</code> <code>0x0809FB20</code>). <code>HutFunky_IsChoiceUnlocked</code> (<code>0x080A06AC</code>) gates the menu entries on game flags. <code>NpcFunky_CheckUnlocked</code> (<code>0x080A1044</code>) decides which vehicles are available.
-* NPC actors: class 213 (<code>NpcFunky213_Init</code> <code>0x0809BC34</code>) and helper classes 223-226 (<code>NpcFunky223_Init</code> <code>0x080A0E14</code> and others).
+* NPC actors: class 213 (<code>NpcFunky213_Init</code> <code>0x0809BC34</code>) is Funky. Classes 223-226 are the vehicles parked in the hut: 223 the Motor Boat (bank 401), 224 the Hover Craft (402), 225 the Turbo Ski (403) and 226 the Gyrocopter (404, with a spinning rotor from bank 405). Each carries a small rider, Dixie when she leads and Kiddy otherwise. <code>NpcFunky_CheckUnlocked</code> removes the vehicles that are not unlocked (flag 2 Hover Craft, flag 1 Turbo Ski, flag 3 or 46 DK Coins Gyrocopter). For the Hover Craft and the Turbo Ski, if the parts are in hand but not yet handed over, the vehicle stays hidden and appears when Funky finishes building it.
+* Funky's Banana Bird is flag 0x49, given when <code>HutFunky_AllChallengesWon</code> finds the four challenge flags 8-0xB set.
 * Challenge records are 32-bit values at <code>gGameState+0x1CC</code> (higher is better for challenges 0-2, lower for the race). Initials are at <code>gGameState+0x1C0</code>.
-* Texts: 134 (first visit), 145 (both skis), 158 (all DK Coins), 167-170 (challenge briefings), 449 (all challenges cleared).
+* Texts: 134 (first visit), 143 (patch), 144 (one ski), 145 (both skis), 158 (all DK Coins), 167-170 (challenge briefings), 449 (all challenges cleared).
 
 == See also ==
 * [[Funky's Rentals]]

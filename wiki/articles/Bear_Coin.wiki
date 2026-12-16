@@ -40,7 +40,9 @@ Checked against the Bear Coin compares in the hut code:
 |-
 | [[Swanky's Dash]] || one game || 2
 |}
-[[Cranky's Dojo]] charges 1 Bear Coin for the first course and 2 for each later one; the hut code compares the coin count against a price held in a variable rather than a fixed number.
+[[Cranky's Dojo]] charges 1 Bear Coin for the first course (Lake Orangatanga) and 2 for each of the other eight. Each course is paid for only once: a game flag per course (0x5C + course) records the payment, and later sessions on that course are free. The hut code compares the coin count against a price held in a variable rather than a fixed number.
+
+The Dojo also pays a Bear Coin back as a prize for deflecting at least 25 critters.
 
 == Swanky's Dash prizes ==
 A win pays out 2 Bear Coins (the stake back), an extra life and 10 bananas; the first win also gives a [[Banana Bird]]. A loss gives 12 bananas as a consolation. In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] a win paid 3 Bear Coins, a life and a Banana Bunch, and a loss paid a Bear Coin and 2 bananas.

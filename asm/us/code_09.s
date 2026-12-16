@@ -18299,7 +18299,7 @@ _08098BA0:
 	thumb_func_start BirdCave_IsCleared
 BirdCave_IsCleared:
 	push {lr}
-	ldr r1, _08098BB8 @ =0x080E2040
+	ldr r1, _08098BB8 @ =gBirdCaveFlags
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
@@ -18308,7 +18308,7 @@ BirdCave_IsCleared:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _08098BB8:
-	.word 0x080E2040
+	.word gBirdCaveFlags
 
 	thumb_func_start BirdCave_Init
 BirdCave_Init:
@@ -18646,7 +18646,7 @@ _08098E60:
 	adds r0, r1, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
-	ldr r2, _08098E90 @ =0x080E2040
+	ldr r2, _08098E90 @ =gBirdCaveFlags
 	ldr r1, [r1]
 	lsls r1, r1, #2
 	adds r1, r1, r2
@@ -18662,7 +18662,7 @@ _08098E7C:
 	b _08098ECC
 	.hword 0x0000 @ alignment padding
 _08098E90:
-	.word 0x080E2040
+	.word gBirdCaveFlags
 _08098E94:
 	ldr r0, [r5]
 	ldr r0, [r0, #0x28]

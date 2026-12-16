@@ -207,6 +207,7 @@
 	.set gPowersOfTen, 0x080DF540
 	.set gFramesPerTimeUnit, 0x080DF550
 	.set gKeyboardKeys, 0x080E1C0C
+	.set gBirdCaveFlags, 0x080E2040
 	.set gBoomerGateFlags, 0x080E211C
 	.set gFrontendScreens, 0x080E213C
 	.set gUnusedTourRooms, 0x080E26D0

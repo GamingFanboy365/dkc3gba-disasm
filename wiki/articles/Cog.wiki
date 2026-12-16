@@ -11,7 +11,12 @@
 == How it works ==
 A cog is class 71. It is not placed in the rooms: the game spawns it with <code>Cog_Spawn</code>, called from the Kong's code, so it appears with a velocity, falls and bounces (<code>Cog_StateBounce</code>), then rests (<code>Cog_StateIdle</code>). It is collected when it comes within reach of the lead Kong (<code>Cog_CheckCollect</code>).
 
-<code>Cog_GetIndexForRoom</code> gives the cog's number from the room: rooms 51-55 ([[Stampede Sprint]], [[Criss Kross Cliffs]], [[Tyrant Twin Tussle]], [[Swoopy Salvo]] and [[Rocket Rush]]) are cogs 0-4. On arrival at the HUD <code>HudCog_Update</code> sets the cog's bit in <code>gCogBits</code>. Cogs handed over to Boomer are tracked separately with game flags 0x57-0x5B (<code>Cogs_CountGiven</code>).
+<code>Cog_GetIndexForRoom</code> gives the cog's number from the room: rooms 51-55 ([[Stampede Sprint]], [[Criss Kross Cliffs]], [[Tyrant Twin Tussle]], [[Swoopy Salvo]] and [[Rocket Rush]]) are cogs 0-4. On arrival at the HUD <code>HudCog_Update</code> sets the cog's bit in <code>gCogBits</code> (<code>gGameState+0xB8</code>, bits 0-4). Cogs handed over to Boomer are tracked separately with game flags 0x57-0x5B (<code>Cogs_CountGiven</code>). Boomer sets them in order, one per cog, so they count the cogs fitted rather than naming the levels. The HUD shows the cogs still in hand: collected minus fitted.
+
+== Saving ==
+Both records are saved with the file (see [[Save data format]]):
+* the collected cogs are byte <code>+0x49</code> of the save slot, a copy of <code>gGameState+0xB8</code>: bit 0 is the Stampede Sprint cog and bit 4 the Rocket Rush cog;
+* the fitted cogs are progress flags 0x57-0x5B, which are bit 7 of slot byte <code>+0x54</code> and bits 0-3 of <code>+0x55</code>.
 
 == Version differences ==
 In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the cog is class 68.

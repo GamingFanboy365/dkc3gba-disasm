@@ -24,7 +24,7 @@ The '''Brothers Bear''' are a family of fourteen bears who live in huts all over
 |-
 | [[Bachelor Bear]] || Bachelor Pad || [[Lake Orangatanga]] || Gives the flower; wants the rose and chocolates; Banana Bird
 |-
-| [[Brash Bear]] || Stadium || [[Kremwood Forest]] || [[Riverside Race]] record; a log bridge when beaten
+| [[Brash Bear]] || Stadium || [[Kremwood Forest]] || [[Riverside Race]] record; when beaten, a log bridge to the Arich's Hoard cave
 |-
 | [[Blue Bear]] || Beach Hut || [[Cotton-Top Cove]] || Swaps the present for the bowling ball
 |-
@@ -36,7 +36,7 @@ The '''Brothers Bear''' are a family of fourteen bears who live in huts all over
 |-
 | [[Benny Bear]] || Chairlift || [[Razor Ridge]] || Free chairlift
 |-
-| [[Björn Bear]] || Chairlift || [[Razor Ridge]] || Needs the No.6 wrench to repair his lift
+| [[Björn Bear]] || Chairlift || [[Razor Ridge]] || Needs the No.6 wrench to repair his lift, which leads to the Clifftop Cache cave
 |-
 | [[Baffle Bear]] || Code Room || [[Kaos Kore]] || Reads a backwards riddle with the mirror
 |-
@@ -45,10 +45,12 @@ The '''Brothers Bear''' are a family of fourteen bears who live in huts all over
 
 == Trade chains ==
 * '''Shell''': [[Bazaar Bear]] (5 [[Bear Coin]]s) → [[Barnacle Bear]] → Banana Bird.
-* '''Mirror''': Bazaar (50) → [[Barter Bear]] (gives the No.6 wrench) → [[Björn Bear]] (repaired chairlift, a cave). The mirror also goes to [[Baffle Bear]] (riddle for the Sewer Stockpile cave); Barter sells it back for 10.
+* '''Mirror''': Bazaar (50) → [[Barter Bear]] (gives the No.6 wrench) → [[Björn Bear]] (repaired chairlift to the Clifftop Cache cave). The mirror also goes to [[Baffle Bear]] (riddle for the Sewer Stockpile cave); Barter sells it back for 10.
 * '''Present''': [[Blizzard Bear]] → [[Blue Bear]] (gives the bowling ball) → [[Bazooka Bear]] (cannon to Sky-High Secret).
 * '''Flower and rose''': [[Bachelor Bear]] (flower) → [[Bramble Bear]] (rose) → Bachelor, who also needs Bazaar's chocolates (20) → Banana Bird.
-The patch from [[Arich]] and the skis from [[Squirt]] and [[KAOS]] are also trade items, but they go to [[Funky Kong]].
+The patch from [[Arich]] and the skis from [[Squirt]] and [[KAOS]] are also trade items, but they go to [[Funky Kong]]. [[Brash Bear]] trades nothing: beating his record opens the way to the Arich's Hoard cave.
+
+Three of the six [[Banana Bird]]s that are not in caves come from the bears: [[Barnacle Bear]], [[Bramble Bear]] and [[Bachelor Bear]] each give one.
 
 == Behaviour ==
 All the bear huts share one framework. A hut has an Init, Update and Draw routine picked by its hut index. The bears speak through a common text box, and "XXXXX" in their lines is replaced by Dixie, Kiddy or "Kongs". Payments and gifts fly between the HUD and the bear as small icons. Every hut plays the same music, the Brothers Bear theme (song 9), which the remake also uses for Funky, Wrinkly, Swanky and the Banana Queen.
@@ -61,6 +63,7 @@ All the bear huts share one framework. A hut has an Init, Update and Draw routin
 * Hut tables indexed by hut index: Init <code>0x086F3C20</code>, Update <code>0x086F3C6C</code>, Draw <code>0x086F3CB8</code>. NPC class table: <code>0x086F3D04</code>.
 * Hut indices 0-9 and 14-17 are the bears: 0 Bazaar, 1 Blue, 2 Blunder, 3 Boomer, 4 Benny, 5 Björn, 6 Bazooka, 7 Brash, 8 Blizzard, 9 Baffle, 14 Bachelor, 15 Barnacle, 16 Barter, 17 Bramble. Indices 10-13 and 18 are Funky, Cranky, Wrinkly, Swanky and the Banana Queen.
 * NPC classes: 204 Bazaar, 205 Blue, 206 Blunder, 207 Boomer, 208 Benny, 209 Björn, 210 Bazooka, 211 Brash, 212 Blizzard, 218 Bachelor, 219 Barnacle, 220 Bramble, 221 Barter, 222 Baffle.
+* Three more classes are hut scenery: 195, the five cogs in [[Boomer Bear]]'s machine; 227, the pennants in [[Brash Bear]]'s stadium; 228, a fire burning in an iron grate, placed in the huts of [[Blue Bear]] and [[Blizzard Bear]].
 * <code>Hut_SayText</code> (<code>0x080A16AC</code>) shows a line; <code>Text_GetWithKongName</code> (<code>0x080A79A8</code>) fills in the Kong name. <code>HudItems_GiveAway</code> (<code>0x080A9E40</code>) sends an item from the HUD to the bear and sets a game flag on arrival. <code>Hut_ExitToMap</code> (<code>0x080A17B0</code>) returns to the map with a pending world-map event: 1 Brash's log, 2 Björn's chairlift, 3 and 4 Boomer, 7 Bazooka's cannon.
 
 == See also ==

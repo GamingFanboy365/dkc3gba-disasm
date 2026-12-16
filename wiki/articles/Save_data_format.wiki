@@ -37,7 +37,7 @@ The 4 Kbit EEPROM has 64 blocks of 8 bytes (512 bytes). The game uses 496 of the
 |-
 | <code>+0x08</code> || 1 || <code>+0x14</code> || probably the lead Kong (1 on a new game; read by <code>EnterLevel</code> and the player classes) (tentative)
 |-
-| <code>+0x09</code> || 3 || <code>+0x0C</code> || file name (default "DKC", tested)
+| <code>+0x09</code> || 3 || <code>+0x0C</code> || file name. A name left blank on the entry screen becomes "DKC"; a blank letter in a longer name becomes a space (<code>TextEntry_Submit</code>; tested)
 |-
 | <code>+0x0C</code> || 4 || <code>+0x08</code> || ? (the game state calls this the play time)
 |-
@@ -69,15 +69,33 @@ The 4 Kbit EEPROM has 64 blocks of 8 bytes (512 bytes). The game uses 496 of the
 |-
 | <code>+0x48</code> || 1 || <code>+0xB9</code> || ?
 |-
-| <code>+0x49</code> || 1 || <code>+0xB8</code> || probably the Krematoa cogs, as bits (shown on the pause screen; tentative)
+| <code>+0x49</code> || 1 || <code>+0xB8</code> || [[Cog]]s collected, bits 0-4 for the Krematoa levels 51-55 (<code>Cog_SetCollected</code>, <code>gCogBits</code>)
 |-
-| <code>+0x4A</code> || 15 || <code>+0xBA</code> || progress flags, 120 bits (<code>GetGameFlag</code>)
+| <code>+0x4A</code> || 15 || <code>+0xBA</code> || progress flags, 120 bits (<code>GetGameFlag</code>); flag n is bit n & 7 of byte <code>+0x4A + (n >> 3)</code>
 |-
 | <code>+0x59</code> || 14 || <code>+0x80</code> || level status, 2 bits for each of 55 levels (bytes <code>55 55 ... 15</code> on a new game; tested)
 |-
-| <code>+0x67</code>, <code>+0x70</code> || 9 + 8 || <code>+0x164</code>, <code>+0x1A4</code> || ? (8 bytes at <code>+0x1A4</code> match the per-world best scores that [[Swanky's Dash data|Swanky's Dash]] keeps in the game state)
+| <code>+0x67</code> || 9 || <code>+0x164</code> || the file's best score for each [[Cranky's Dojo]] course (<code>Dojo_SetFileBest</code>)
+|-
+| <code>+0x70</code> || 8 || <code>+0x1A4</code> || ? (8 bytes that match the per-world best scores that [[Swanky's Dash data|Swanky's Dash]] keeps in the game state)
 |}
 The slot number of the file being played is kept at <code>+0x7C</code> of the RAM copy and is not saved.
+
+=== Some progress flags ===
+{| class="wikitable"
+! Flags !! Slot bytes !! Meaning
+|-
+| 0x13, 0x20, 0x2F, 0x30-0x37 || +0x4C, +0x4E, +0x4F, +0x50 || [[Trade items]] collected
+|-
+| 0x3A-0x4D || +0x51 bit 2 to +0x53 bit 5 || the 20 [[Banana Bird]]s (14 caves, then Barnacle 0x3C, Bramble 0x41, Funky 0x49, Bachelor 0x4A, Cranky 0x4C, Swanky 0x4D)
+|-
+| 0x57-0x5B || +0x54 bit 7, +0x55 bits 0-3 || cogs fitted into [[Boomer Bear]]'s machine
+|-
+| 0x5C-0x64 || +0x55 bit 4 to +0x56 bit 4 || [[Cranky's Dojo]] fee paid, flag 0x5C + course (0-8)
+|-
+| 0x64 || +0x56 bit 4 || [[Brash Bear]]'s log bridge is in place
+|}
+Flag 0x64 has two users: the fee flag of the ninth Dojo course ([[Krematoa]]) and Brash's log bridge. Paying that course's fee therefore also puts the log in place on the [[Kremwood Forest]] map (checked in an emulator), and beating Brash makes the Krematoa course free. The prototype has no such overlap: its eight Dojo courses use flags 0x5B-0x62 and its log uses 0x63.
 
 == Global block fields ==
 <code>GlobalSave_Pack</code> and <code>GlobalSave_Unpack</code> fill the global block; <code>gs</code> is <code>gGameState</code>.
@@ -96,7 +114,7 @@ The slot number of the file being played is kept at <code>+0x7C</code> of the RA
 |-
 | <code>+0x10</code> || 1 || <code>gs+0xC9</code> || ? (flags; bit 0 sends the title screen, music player and file select straight to the main menu)
 |-
-| <code>+0x11</code> / <code>+0x2C</code> || 9 x 3 / 9 x 1 || <code>gs+0x140</code> / <code>gs+0x15B</code> || 9 records of a 3-letter name and a value; 9 matches the nine Cranky's Dojo courses (tentative)
+| <code>+0x11</code> / <code>+0x2C</code> || 9 x 3 / 9 x 1 || <code>gs+0x140</code> / <code>gs+0x15B</code> || the nine [[Cranky's Dojo]] records: 3-letter name and best score (<code>Dojo_SetRecord</code>)
 |-
 | <code>+0x35</code> / <code>+0x4D</code> || 8 x 3 / 8 x 1 || <code>0x030005C4</code> / <code>0x030005DC</code> || 8 records of a name and a value; 8 matches the eight worlds of Swanky's Dash (tentative)
 |-

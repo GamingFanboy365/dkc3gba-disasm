@@ -9,31 +9,62 @@
 The '''trade items''' are the objects the Kongs buy, find and swap during the [[Brothers Bear]] side quest. Each trade usually opens a way to a [[Banana Bird]] cave or gives a reward, such as a Banana Bird or a part for one of [[Funky Kong]]'s vehicles.
 
 == The items ==
-The items reported for the game are: the shell, the mirror, the box of chocolates (new in this version), the flower, the rose, the No.6 wrench, the present, the bowling ball, the patch and the skis.
+The code numbers the items 0-11. Index 3 is not a separate object: the HUD shows it, a pair of skis, when both skis are held.
+{| class="wikitable"
+! Index !! Item !! Sprite bank !! Collected flag !! Handed-over flag !! From !! To
+|-
+| 0 || patch || 0xC0 || 0x30 || 0x02 || [[Arich]] || [[Funky Kong]]
+|-
+| 1 || ski (the first) || 0x184 || 0x31 || 0x05 || [[Squirt]] || Funky
+|-
+| 2 || ski (the second) || 0x185 || 0x32 || 0x06 || [[KAOS]] || Funky
+|-
+| 3 || pair of skis (HUD only) || 0x185 || 0x31 and 0x32 || 0x05 and 0x06 || both skis held || Funky
+|-
+| 4 || shell || 0x183 || 0x33 || 0x10 || [[Bazaar Bear]] || [[Barnacle Bear]]
+|-
+| 5 || mirror || 0x17F || 0x34 || 0x15 (lent to Baffle), 0x1C (given to Barter) || Bazaar || [[Baffle Bear]], [[Barter Bear]]
+|-
+| 6 || bowling ball || 0x17B || 0x35 || 0x1A || [[Blue Bear]] || [[Bazooka Bear]]
+|-
+| 7 || present || 0x181 || 0x13 || 0x18 || [[Blizzard Bear]] || Blue
+|-
+| 8 || No.6 wrench || 0x186 || 0x2F || 0x28 || Barter || [[Björn Bear]]
+|-
+| 9 || flower || 0x17E || 0x20 || 0x21 || [[Bachelor Bear]] || [[Bramble Bear]]
+|-
+| 10 || rose (purple) || 0x187 || 0x37 || 0x24 || Bramble || Bachelor
+|-
+| 11 || box of chocolates || 0x188 || 0x36 || 0x25 || Bazaar || Bachelor
+|}
+The box of chocolates is new in this version. The ski numbered 1 comes from Squirt, in [[Cotton-Top Cove]], and the ski numbered 2 from KAOS, in [[Mekanos]]. Funky does not mind the order: with one ski he asks for its partner, and with both he builds the [[Turbo Ski]].
+
+The cogs from [[Krematoa]] are not trade items. They have their own counter and flags (see [[Cog]]).
 
 == The trading chain ==
 * [[Bazaar Bear]] sells the shell (5 [[Bear Coin|Bear Coins]]), the box of chocolates (20) and the mirror (50).
 * [[Barnacle Bear]] in [[Pacifica]] takes the shell and gives a Banana Bird.
-* [[Barter Bear]] swaps the mirror for the No.6 wrench. With the mirror, [[Baffle Bear]]'s code can be read, which gives the location of a secret cave.
-* The wrench repairs [[Björn Bear]]'s chairlift, which leads to a cave.
-* [[Blizzard Bear]] gives a present for [[Blue Bear]], who swaps it for the bowling ball. With the bowling ball, [[Bazooka Bear]]'s cannon fires the Kongs to a secret cave.
+* [[Barter Bear]] swaps the mirror for the No.6 wrench, and later sells the mirror back for 10 Bear Coins. With the mirror, [[Baffle Bear]]'s code can be read; he hands the mirror back, and his riddle opens the way to the Sewer Stockpile cave.
+* The wrench repairs [[Björn Bear]]'s chairlift, which carries the Kongs to the Clifftop Cache cave (room 214).
+* [[Blizzard Bear]] gives a present for [[Blue Bear]], who swaps it for the bowling ball. With the bowling ball, [[Bazooka Bear]]'s cannon fires the Kongs to the Sky-High Secret cave.
 * [[Bachelor Bear]] wants a rose and a box of chocolates for his girlfriend, and gives the flower. [[Bramble Bear]] swaps the rose for the flower.
 * The patch comes from beating [[Arich]] and lets Funky build the Hover Craft; the skis come after [[KAOS]] and [[Squirt]] and give the Turbo Ski. See [[Funky's Rentals]].
 
 == How the code handles them ==
 * A trade item lying in the world is class 189 (<code>TradeItem_Init</code>), with its item index (0-11) taken from placement +8 or passed to <code>TradeItem_Spawn</code> by hut or boss code. Each index has its own sprite bank (<code>TradeItem_GetAnimBank</code>).
-* Touching it (message 1) calls <code>HudItems_Collect</code>: sound 0x99, and the item flies to its slot in the items panel. On arrival <code>TradeItem_SetCollected</code> sets its game flag (flags 0x30-0x37, 0x13, 0x20 and 0x2F; one item uses two flags, 0x31 and 0x32).
+* Touching it (message 1) calls <code>HudItems_Collect</code>: sound 0x99, and the item flies to its slot in the items panel. On arrival <code>TradeItem_SetCollected</code> sets its game flag (see the table; the pair of skis has no flag of its own). Items given by a bear arrive as flying icons instead (<code>FlyingIcon_Deliver</code>): kinds 6-9 are items 4-7, and kinds 11, 12, 13 and 14 are items 8, 9, 11 and 10.
 * Handing an item over (<code>HudItems_GiveAway</code>) flies it from its slot to a point on screen and sets the hut's hand-over flag. <code>TradeItem_IsHeld</code> treats an item as held when it is collected and not yet handed over.
+* The mirror is the only item that comes back. Baffle borrows it (flag 0x15) and returns it, clearing 0x15 and setting 0x16. After Barter has it (0x1C), buying it back sets flag 0x1D, and the mirror counts as held again.
 * The panel draws six slot frames, 18 pixels apart (<code>HudItems_DrawSlots</code>). Items 1 and 2 share a slot, and at most five slots are used for new items (<code>HudItems_GetNewSlot</code>).
 
 == Version differences ==
-In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the items panel has four slots instead of six.
+In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] the items panel has four slots instead of six, and there are only 11 item indices (0-10): the pair-of-skis entry does not exist yet, so the prototype's items 3-10 are retail items 4-11. The US, EU and JP releases use the same numbering and flags.
 
 == Technical details ==
 * <code>TradeItem_Spawn</code> <code>0x08073CF4</code>, <code>TradeItem_Init</code> <code>0x08073D68</code>, <code>TradeItem_HandleMessage</code> <code>0x08073E24</code>, <code>TradeItem_GetAnimBank</code> <code>0x08073E64</code>.
 * <code>TradeItem_IsCollected</code> <code>0x08073F00</code>, <code>TradeItem_SetCollected</code> <code>0x08073FC0</code>, <code>TradeItem_IsHeld</code> <code>0x08074084</code>.
 * <code>HudItems_Collect</code> <code>0x080A9DC8</code>, <code>HudItems_GiveAway</code> <code>0x080A9E40</code>, <code>HudItems_DrawSlots</code> <code>0x080A9FA4</code>.
-* The index-to-item mapping is not fully confirmed in the disassembly, so it is not listed here.
+* The items were identified from the hut code that sells, swaps and takes them and from their rendered sprite banks.
 
 == See also ==
 * [[Brothers Bear]]

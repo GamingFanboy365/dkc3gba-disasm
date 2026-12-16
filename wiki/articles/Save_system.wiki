@@ -11,7 +11,7 @@ The '''save system''' of the Game Boy Advance version lets the player save at an
 [[File:Pause_screen_background.png|thumb|Background of the pause screen, from which the game is saved (room "SAVE PAGE").]]
 * '''Pause screen:''' pressing START on the map or in a level opens the pause screen. Its menu offers ''Save game'', ''Return to game'' and ''Quit game''. Quitting asks for a yes/no confirmation first. [[Wrinkly Kong]] explains this on the Kongs' first visit to [[Wrinkly's Retreat]].
 * '''Game over:''' a save screen also follows the game-over screen.
-* '''File select:''' the Select Save Slot screen lists the three files. Each one shows the lead Kong, play time, completion percentage and name. Picking an empty file starts a new game: the player chooses one or two players (see [[Multiplayer]]) and enters a name. Picking a used file loads it and goes straight to the [[World map]].
+* '''File select:''' the Select Save Slot screen lists the three files. Each one shows the lead Kong, play time, completion percentage and name. Picking an empty file starts a new game: the player chooses one or two players (see [[Multiplayer]]) and enters a three-letter name. A name left blank becomes "DKC". Picking a used file loads it and goes straight to the [[World map]].
 * '''Erase and Copy''' are greyed out when they cannot be used. Erase needs at least one used file. Copy needs one used and one empty file.
 * '''Shared data''' is written when a new record is set in the [[Extras menu]], and in EU/JP also when certain options change (see below).
 
@@ -21,7 +21,8 @@ Each file (120 bytes) holds:
 * the map location and where the Kongs and their vehicle were left;
 * the [[Bear Coin]] count;
 * one bit per [[Bonus Coin]] (98) and per [[DK Coin]] (46);
-* 120 progress flags (vehicles, items, events, Banana Birds);
+* the [[Cog]]s collected, one bit each;
+* 120 progress flags (vehicles, items, events, Banana Birds, cogs fitted, Dojo fees paid);
 * a 2-bit status for each of the 55 levels;
 * the player mode;
 * the file's own best scores in [[Cranky's Dojo]] (9) and [[Swanky's Dash]] (8).

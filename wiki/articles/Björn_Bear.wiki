@@ -14,7 +14,7 @@
 Björn's chairlift is broken. When the Kongs arrive with the '''No.6 wrench''' that [[Barter Bear]] gave them, he recognises it as his own and asks for it back.
 * If the Kongs hand it over, he repairs the lift (sparks and wood chips fly), thanks them and lets them ride for free from then on.
 * If they refuse, he sends them away. Should they change their mind and return the wrench later, he still repairs the lift, but each ride now costs two [[Bear Coin]]s.
-Once repaired, the lift carries the Kongs on the [[World map]] to a place that leads to a secret cave.
+Once repaired, the lift carries the Kongs up the cliffs on the [[World map]] to the secret cave Clifftop Cache (room 214).
 
 == Version differences ==
 * No US/EU/JP difference was found in his hut.
@@ -23,6 +23,7 @@ Once repaired, the lift carries the Kongs on the [[World map]] to a place that l
 * Hut index 5, room 174: <code>HutBjorn_Init</code> (<code>0x0809DD50</code>) and <code>HutBjorn_Update</code> (<code>0x0809DDCC</code>). The code and the level record spell the name "Bjorn".
 * The wrench is handed over with <code>HudItems_GiveAway</code>(8, 0x28). Refusing first sets flag 0x27, which switches the lift to the paid mode. After the hand-over the hut plays the <code>HutBuildFx</code> repair effect, then <code>Hut_ExitToMap(2)</code>.
 * World-map event 2 starts <code>MapCableCar</code> (class 63, <code>0x080878D8</code>) on the Razor Ridge map. It waits for flag 0x29 unless it is already set; flag 0x28 sets it.
+* In the Razor Ridge node table, Björn's hut (node 16) unlocks nodes 32 and 35. Nodes 29-32 are the chairlift stops: 31 is at Björn's hut, and 32 walks the Kong on to node 35, which enters room 214. (Benny's lift runs from stop 29 at his hut to stop 30 beside [[Kong-Fused Cliffs]].)
 * Texts 348-360.
 
 == See also ==
