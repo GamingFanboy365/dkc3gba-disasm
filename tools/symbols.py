@@ -381,13 +381,14 @@ def classified_bytes(v, syms):
 
 
 def progress():
-    """Code area decoded: share of the code area the generated asm decodes as instructions/literals
-    (asm/<ver>/stats.json). Code area explained: decoded plus raw bytes covered by ROM data symbols.
+    """Code area as instructions: share of the code area the generated asm decodes as instructions, literal pools
+    and jump tables (asm/<ver>/stats.json). Code area identified: that plus the bytes covered by ROM data symbols
+    (tables and graphics kept as .incbin so the source holds no ROM data).
     Functions named: symbols/<ver>.sym out of all functions gen_asm found (local labels and data excluded)."""
     import json
-    print("| Version | Builds byte-identical | Code area decoded | Code area explained | Functions named "
+    print("| Version | Builds byte-identical | Code area as instructions | Code area identified | Functions named "
           "| Progress (named) |")
-    print("|---------|-----------------------|-------------------|---------------------|-----------------"
+    print("|---------|-----------------------|---------------------------|----------------------|-----------------"
           "|------------------|")
     for v in VERSIONS:
         syms = read_syms(v)

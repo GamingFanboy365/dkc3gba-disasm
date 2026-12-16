@@ -69,7 +69,7 @@ Each line of a symbol file is an address, a name and an optional comment. Thumb 
 == Progress ==
 <code>tools/symbols.py progress</code> prints the table kept in the README:
 {| class="wikitable"
-! Version !! Builds byte-identical !! Code area decoded !! Code area explained !! Functions named
+! Version !! Builds byte-identical !! Code area as instructions !! Code area identified !! Functions named
 |-
 | USA (BDQE) || yes || 79.5% || 100.0% || 5683 / 5683
 |-
@@ -79,7 +79,7 @@ Each line of a symbol file is an address, a name and an optional comment. Thumb 
 |-
 | Prototype (A5NE) || yes || 79.4% || 100.0% || 5710 / 5710
 |}
-"Code area decoded" is the share of the code area that the generator decodes as instructions, literal pools and jump tables; "explained" also counts raw bytes covered by a named data symbol. The US code area is 914708 bytes with 294032 instructions.
+"Code area as instructions" is the share of the code area that the generator decodes as instructions, literal pools and jump tables. All of the code is decoded. The other part of the code area is data, which stays <code>.incbin</code> from the user's own ROM on purpose so that the source holds no ROM data. In the US release it is one 186 KB block after the code (sound-driver tables, tile-animation graphics, banana layouts), the cartridge header and a few small tables inside ARM routines. The EU code area also holds a second 75 KB data block (frontend screens, keyboard layout, time formats and other tables), which is why its figure is lower. "Code area identified" also counts the bytes covered by a named data symbol: at 100%, every byte is decoded code or a documented table. The US code area is 914708 bytes with 294032 instructions.
 
 == Tools ==
 {| class="wikitable"

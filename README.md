@@ -46,16 +46,21 @@ python3 tools/rominfo.py
 ## Progress
 
 * **Builds byte-identical**: `make` reproduces the original ROM from `asm/`.
-* **Code area decoded**: share of the code area (first ~0.9-1 MiB) that `asm/` decodes as instructions,
-  literal pools and jump tables. The rest is still `.incbin` (data tables, strings, and code not reached yet).
+* **Code area as instructions**: share of the code area (first ~0.9-1 MiB) that `asm/` decodes as instructions,
+  literal pools and jump tables. All of the code is decoded. The other ~20% is data, kept as `.incbin` from your own
+  ROM on purpose, so the repository holds no ROM data. It is mostly one block after the code: sound-driver tables,
+  tile-animation graphics, banana layouts. The rest is the cartridge header and a few small tables inside the ARM
+  routines.
+* **Code area identified**: instructions plus the bytes covered by a named data symbol. At 100%, every byte of
+  the code area is either decoded code or a documented data table.
 * **Progress (named)**: functions with a real name in `symbols/<ver>.sym`, out of every function the generator
   found. This is the headline completion figure.
 
-Regenerate with `python3 tools/symbols.py progress`. *Code area explained* counts the decoded code plus raw bytes covered by a named data symbol. Data formats are tracked in [`docs/notes.md`](docs/notes.md). Per-subsystem notes (structs, state machines, game modes) are in [`docs/subsystems.md`](docs/subsystems.md).
+Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in [`docs/notes.md`](docs/notes.md). Per-subsystem notes (structs, state machines, game modes) are in [`docs/subsystems.md`](docs/subsystems.md).
 
 <!-- progress:start -->
-| Version | Builds byte-identical | Code area decoded | Code area explained | Functions named | Progress (named) |
-|---------|-----------------------|-------------------|---------------------|-----------------|------------------|
+| Version | Builds byte-identical | Code area as instructions | Code area identified | Functions named | Progress (named) |
+|---------|-----------------------|---------------------------|----------------------|-----------------|------------------|
 | USA (BDQE) | yes | 79.5% | 100.0% | 5683 / 5683 | 100.00% |
 | Europe (BDQP) | yes | 73.6% | 100.0% | 5698 / 5698 | 100.00% |
 | Japan (BDQJ) | yes | 79.6% | 100.0% | 5701 / 5701 | 100.00% |
