@@ -9450,8 +9450,8 @@ _0806456E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Player_IsLaunchJumping
-Player_IsLaunchJumping:
+	thumb_func_start Player_IsNotLaunchJumping
+Player_IsNotLaunchJumping:
 	push {lr}
 	ldr r0, _08064588 @ =gGameState
 	ldr r0, [r0, #0x14]
@@ -25919,7 +25919,7 @@ _0806C2C4:
 	movs r1, #0xa
 	movs r2, #0xf
 	movs r3, #1
-	bl ObjPalette_SetBrightnessRange
+	bl ObjPalette_RotateRange
 	ldr r0, [r4]
 	ldr r1, _0806C2F0 @ =0xFFFFFF00
 	adds r0, r0, r1

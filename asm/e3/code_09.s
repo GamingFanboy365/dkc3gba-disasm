@@ -21889,7 +21889,7 @@ _0809A650:
 	bl Camera_SetMode
 	movs r0, #1
 	bl Camera_SetStyle
-	bl Player_IsLaunchJumping
+	bl Player_IsNotLaunchJumping
 	cmp r0, #0
 	bne _0809A66E
 	b _0809A972

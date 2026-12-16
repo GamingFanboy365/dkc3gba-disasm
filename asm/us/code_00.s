@@ -17294,8 +17294,8 @@ _0800810E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start BgPalette_SetBrightnessRange
-BgPalette_SetBrightnessRange:
+	thumb_func_start BgPalette_RotateRange
+BgPalette_RotateRange:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -17322,8 +17322,8 @@ _0800814C:
 _08008150:
 	.word 0x03000680
 
-	thumb_func_start ObjPalette_SetBrightnessRange
-ObjPalette_SetBrightnessRange:
+	thumb_func_start ObjPalette_RotateRange
+ObjPalette_RotateRange:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0

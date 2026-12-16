@@ -1468,7 +1468,7 @@ _08070A92:
 	movs r1, #0xa
 	movs r2, #0xf
 	movs r3, #1
-	bl ObjPalette_SetBrightnessRange
+	bl ObjPalette_RotateRange
 	movs r0, #4
 	str r0, [r4]
 _08070ACC:

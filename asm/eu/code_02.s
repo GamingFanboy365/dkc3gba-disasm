@@ -32061,7 +32061,7 @@ KastleKaosOrb_Update:
 	rsbs r3, r3, #0
 	movs r1, #3
 	movs r2, #0xe
-	bl ObjPalette_SetBrightnessRange
+	bl ObjPalette_RotateRange
 	b _0802F48E
 _0802F48A:
 	subs r0, #1

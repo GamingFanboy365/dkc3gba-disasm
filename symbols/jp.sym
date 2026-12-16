@@ -498,8 +498,8 @@
 08008198 BgPalette_CrossFadeStepTo       ; advances toward limit; returns 1 when reached
 080081CC BgPalette_CrossFadeApply        ; writes interpolated colours to BG work palette
 0800830C Palette_RotateRange             ; (work colours u32[], palette u16[], first, last, dir): rotates the colour range by one step in both buffers (dir 1 toward higher indexes, last wraps to first): palette cycling
-080083AC BgPalette_SetBrightnessRange    ; brightness for range of BG colours
-080083E0 ObjPalette_SetBrightnessRange   ; brightness for range of OBJ colours
+080083AC BgPalette_RotateRange           ; (first, last, dir): Palette_RotateRange on the BG work/palette buffers, then marks the BG palette dirty (0x03000680 = 1): BG palette cycling
+080083E0 ObjPalette_RotateRange          ; (palette, first, last, dir): Palette_RotateRange on colours palette*16+first .. palette*16+last of the OBJ buffers, then marks them dirty: OBJ palette cycling
 08008420 ObjPalette_FindSlot             ; (id) OBJ palette slot holding id, or -1
 0800844C ObjPaletteFade_Init             ; sets up 0x90-byte OBJ palette fade state
 080084D8 ObjPaletteFade_Advance          ; unreferenced, missed by generator. (fade, step): +8 += step (capped at 0x10000), then ObjPaletteFade_Apply
@@ -1741,7 +1741,7 @@
 0802F9EC KastleKaosBars_Init             ; class 304 (Kastle Kaos entrance): vertical bars [anim: bank 0xFF], hidden (flag 0x40) until KastleKaosBars_Show
 0802FA38 KastleKaosBars_Update           ; class 304; empty bx lr stub, missed by generator
 0802FA3C KastleKaosBars_Destroy          ; class 304; empty bx lr stub, missed by generator
-0802FA40 KastleKaosBars_Show             ; clears flag 0x40 on class 304; called by the Kaos code when the fight starts [tentative: shuts the way back]
+0802FA40 KastleKaosBars_Show             ; clears flag 0x40 on class 304, so the entrance bars appear; called by Kaos_OpWalkPlayerRight once the Kong has been walked in for the KAOS fight, and by KRoolenstein_OpIntroKastle
 0802FA60 KastleKaosCurtain_Init          ; class 305: red curtain in the exit arch [anim: bank 0x100, curtain rising] -> StateIdle
 0802FA94 KastleKaosCurtain_Update        ; class 305: Actor_CommitState
 0802FAA0 KastleKaosCurtain_Destroy       ; class 305; empty bx lr stub, missed by generator
@@ -1752,7 +1752,7 @@
 0802FB14 KastleKaosSpark_Update          ; class 309: plays the arc animation once, then hidden for a random 60-240 frames
 0802FB68 KastleKaosSpark_Destroy         ; class 309; empty bx lr stub, missed by generator
 0802FB6C KastleKaosOrb_Init              ; classes 310/311: green screen orb [anim: bank 0x102, anim 0 for 310, 1 for 311]
-0802FBB4 KastleKaosOrb_Update            ; classes 310/311: every 3 frames ObjPalette_SetBrightnessRange(palette, 3, 14, -1) (glow cycling)
+0802FBB4 KastleKaosOrb_Update            ; classes 310/311: every 3 frames ObjPalette_RotateRange(palette, 3, 14, -1) (glow cycling)
 0802FBE4 KastleKaosOrb_Destroy           ; classes 310/311; empty bx lr stub, missed by generator
 0802FBE8 KastleKaosSwirl_Init            ; class 312 (no placements): green swirl [anim: bank 0x103]
 0802FC0C KastleKaosSwirl_Update          ; class 312; empty bx lr stub, missed by generator
@@ -2801,7 +2801,7 @@
 08064464 Player_IsEnguardeSuperDashDup   ; unreferenced, missed by generator. Same states as Player_IsEnguardeSuperDash
 08064490 Player_IsClearingLevel          ; state 0x08046C68: flagpole contact (+0xA8 = 1 on the pole), cog spawn, Room_SetLevelStatus(2), action 0x5A
 080644BC Player_IsJumping                ; jump states incl. team-up / riding [emulator: 0x0803C7CC]
-08064574 Player_IsLaunchJumping          ; Dixie_StateJumpToPos and twins
+08064574 Player_IsNotLaunchJumping       ; 1 unless the lead Kong is in Dixie/Kiddy_StateJumpToPos (the jump started by Player_StartLaunchJump); HutFunky_Update waits on it
 080645B4 Player_IsLowJumping             ; unreferenced, missed by generator. Lead in Dixie/Kiddy_StateJumpLow (the vy -0x380 jump used by Player_LeaveAnimal)
 080645E0 Player_IsStompBouncing          ; single state per Kong 0x0803D458 / 0x0804ADBC [emulator, tentative: seen in the air after a hop]
 0806460C Player_IsInFallState            ; fall / fall-alt states

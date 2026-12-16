@@ -16788,11 +16788,11 @@ WarningScreen_Init:
 	movs r0, #4
 	movs r1, #7
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	movs r0, #4
 	movs r1, #7
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -16859,11 +16859,11 @@ _08078020:
 	movs r0, #4
 	movs r1, #7
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	movs r0, #4
 	movs r1, #7
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	b _08078062
 	.hword 0x0000 @ alignment padding
 _08078048:

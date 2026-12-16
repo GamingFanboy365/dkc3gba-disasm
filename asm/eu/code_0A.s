@@ -1926,7 +1926,7 @@ _080A0F80:
 	bl Camera_SetMode
 	movs r0, #1
 	bl Camera_SetStyle
-	bl Player_IsLaunchJumping
+	bl Player_IsNotLaunchJumping
 	cmp r0, #0
 	bne _080A0F9E
 	b HutFunky_Update_L0326

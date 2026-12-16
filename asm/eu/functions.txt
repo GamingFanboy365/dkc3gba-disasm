@@ -336,8 +336,8 @@
 0800814C thumb BgPalette_CrossFadeApply
 08008288 thumb BgPalette_UnusedStub
 0800828C thumb Palette_RotateRange
-0800832C thumb BgPalette_SetBrightnessRange
-08008360 thumb ObjPalette_SetBrightnessRange
+0800832C thumb BgPalette_RotateRange
+08008360 thumb ObjPalette_RotateRange
 080083A0 thumb ObjPalette_FindSlot
 080083CC thumb ObjPaletteFade_Init
 08008458 thumb ObjPaletteFade_Advance
@@ -2627,7 +2627,7 @@
 08063D14 thumb Player_IsEnguardeSuperDashDup
 08063D40 thumb Player_IsClearingLevel
 08063D6C thumb Player_IsJumping
-08063E24 thumb Player_IsLaunchJumping
+08063E24 thumb Player_IsNotLaunchJumping
 08063E64 thumb Player_IsLowJumping
 08063E90 thumb Player_IsStompBouncing
 08063EBC thumb Player_IsInFallState

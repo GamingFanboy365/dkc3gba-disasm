@@ -493,8 +493,8 @@
 08007ED0 BgPalette_CrossFadeStepTo       ; advances toward limit; returns 1 when reached
 08007F04 BgPalette_CrossFadeApply        ; writes interpolated colours to BG work palette
 08008044 Palette_RotateRange             ; (work colours u32[], palette u16[], first, last, dir): rotates the colour range by one step in both buffers (dir 1 toward higher indexes, last wraps to first): palette cycling
-080080E4 BgPalette_SetBrightnessRange    ; brightness for range of BG colours
-08008118 ObjPalette_SetBrightnessRange   ; brightness for range of OBJ colours
+080080E4 BgPalette_RotateRange           ; (first, last, dir): Palette_RotateRange on the BG work/palette buffers, then marks the BG palette dirty (0x03000768 = 1): BG palette cycling
+08008118 ObjPalette_RotateRange          ; (palette, first, last, dir): Palette_RotateRange on colours palette*16+first .. palette*16+last of the OBJ buffers, then marks them dirty: OBJ palette cycling
 08008158 ObjPalette_FindSlot             ; (id) OBJ palette slot holding id, or -1
 08008184 ObjPaletteFade_Init             ; sets up 0x90-byte OBJ palette fade state
 08008210 ObjPaletteFade_Advance          ; unreferenced, missed by generator. (fade, step): +8 += step (capped at 0x10000), then ObjPaletteFade_Apply
@@ -1247,7 +1247,7 @@
 08023754 BazzaSpawner_StateSpawn         ; class 105: sfx 0x45, spawns placement +0x14 fish every +0x16 frames
 08023800 Bazza_StateSwim                 ; class 106: swims, destroyed past the x limit in +0xD0
 08023868 Bazza_StateDefeated             ; class 106: knocked away; fall speed cap 0x400 (retail 0x600)
-080238E0 UnusedCritter_InitCommon        ; prototype classes 237-241: motion from placement, Mover, +0x8C = 0x20, hidden unless placement flag 1; retail keeps the code unreferenced (no class entry)
+080238E0 UnusedCritter_InitCommon        ; prototype classes 237-241: Motion_InitFromPlacement mode 1, +0x8C = 0x20, sets the facing flag (actor +0x10 bit 0) unless placement flag bit 0 is set, order 0xFC, Mover_Init; retail keeps the code unreferenced (no class entry)
 0802392C UnusedCritter_InitA             ; prototype class 241 -> UnusedCritter_StateWalkA (class removed in retail)
 08023944 UnusedCritter_InitB             ; prototype class 237 -> UnusedCritter_StateWalkB (class removed in retail)
 0802395C UnusedCritter_InitC             ; prototype class 240 -> UnusedCritter_StateWalkC (class removed in retail)
@@ -1265,7 +1265,7 @@
 08023D48 UnusedCritter_StateTurnB        ; unreferenced critter group state
 08023DCC UnusedCritter_StateTurnE        ; unreferenced critter group state
 08023E50 UnusedCritter_StateTurnA        ; unreferenced critter group state
-08023ED4 UnusedPatroller_InitCommon      ; prototype classes 242/243: motion from placement (mode 2), hidden unless placement flag 1
+08023ED4 UnusedPatroller_InitCommon      ; prototype classes 242/243: Motion_InitFromPlacement mode 2, sets the facing flag (actor +0x10 bit 0) unless placement flag bit 0 is set, order 0xFC
 08023F04 UnusedPatroller_InitA           ; prototype class 242 -> UnusedPatroller_StateA (class removed in retail)
 08023F1C UnusedPatroller_InitB           ; prototype class 243 -> UnusedPatroller_StateB (class removed in retail)
 08023F34 UnusedPatroller_Update          ; prototype classes 242/243: Actor_CommitState
@@ -1720,7 +1720,7 @@
 0802FA90 KastleKaosBars_Init             ; class 300 (US 304)
 0802FAE4 KastleKaosBars_Update           ; class 304; empty bx lr stub, missed by generator
 0802FAE8 KastleKaosBars_Destroy          ; class 304; empty bx lr stub, missed by generator
-0802FAEC KastleKaosBars_Show             ; clears flag 0x40 on class 304; called by the Kaos code when the fight starts [tentative: shuts the way back]
+0802FAEC KastleKaosBars_Show             ; clears flag 0x40 on class 304, so the entrance bars appear; called by Kaos_OpWalkPlayerRight once the Kong has been walked in for the KAOS fight, and by KRoolenstein_OpIntroKastle
 0802FB0C KastleKaosCurtain_Init          ; class 305: red curtain in the exit arch [anim: bank 0x100, curtain rising] -> StateIdle
 0802FB40 KastleKaosCurtain_Update        ; class 305: Actor_CommitState
 0802FB4C KastleKaosCurtain_Destroy       ; class 305; empty bx lr stub, missed by generator
@@ -1731,7 +1731,7 @@
 0802FBC0 KastleKaosSpark_Update          ; class 309: plays the arc animation once, then hidden for a random 60-240 frames
 0802FC14 KastleKaosSpark_Destroy         ; class 309; empty bx lr stub, missed by generator
 0802FC18 KastleKaosOrb_Init              ; classes 310/311: green screen orb [anim: bank 0x102, anim 0 for 310, 1 for 311]
-0802FC64 KastleKaosOrb_Update            ; classes 310/311: every 3 frames ObjPalette_SetBrightnessRange(palette, 3, 14, -1) (glow cycling)
+0802FC64 KastleKaosOrb_Update            ; classes 310/311: every 3 frames ObjPalette_RotateRange(palette, 3, 14, -1) (glow cycling)
 0802FC94 KastleKaosOrb_Destroy           ; classes 310/311; empty bx lr stub, missed by generator
 0802FC98 KastleKaosSwirl_Init            ; class 312 (no placements): green swirl [anim: bank 0x103]
 0802FCBC KastleKaosSwirl_Update          ; RENAME of KnautilusArenaDeco_Update: prototype class 307 (retail 312) Update slot; the prototype has no classes 313-315. Empty bx lr stub, missed by generator
@@ -2759,7 +2759,7 @@
 08061FA8 Player_IsEnguardeSuperDashDup   ; unreferenced, missed by generator. Same states as Player_IsEnguardeSuperDash
 08061FD4 Player_IsClearingLevel          ; state 0x08046C68: flagpole contact (+0xA8 = 1 on the pole), cog spawn, Room_SetLevelStatus(2), action 0x5A
 08062000 Player_IsJumping                ; jump states incl. team-up / riding [emulator: 0x0803C7CC]
-080620B8 Player_IsLaunchJumping          ; Dixie_StateJumpToPos and twins
+080620B8 Player_IsNotLaunchJumping       ; 1 unless the lead Kong is in Dixie/Kiddy_StateJumpToPos (the jump started by Player_StartLaunchJump); HutFunky_Update waits on it
 080620F8 Player_IsLowJumping             ; unreferenced, missed by generator. Lead in Dixie/Kiddy_StateJumpLow (the vy -0x380 jump used by Player_LeaveAnimal)
 08062124 Player_IsStompBouncing          ; single state per Kong 0x0803D458 / 0x0804ADBC [emulator, tentative: seen in the air after a hop]
 08062150 Player_IsInFallState            ; fall / fall-alt states

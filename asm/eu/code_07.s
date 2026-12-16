@@ -448,7 +448,7 @@ _08070342:
 	movs r1, #0xa
 	movs r2, #0xf
 	movs r3, #1
-	bl ObjPalette_SetBrightnessRange
+	bl ObjPalette_RotateRange
 	movs r0, #4
 	str r0, [r4]
 _0807037C:
@@ -17934,11 +17934,11 @@ WarningScreen_Init:
 	movs r0, #4
 	movs r1, #7
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	movs r0, #4
 	movs r1, #7
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -18005,11 +18005,11 @@ _08078918:
 	movs r0, #4
 	movs r1, #7
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	movs r0, #4
 	movs r1, #7
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	b _0807895A
 	.hword 0x0000 @ alignment padding
 _08078940:

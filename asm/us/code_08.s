@@ -3653,7 +3653,7 @@ _08081B7E:
 	movs r0, #0xc1
 	movs r1, #0xcf
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	ldr r0, [r4]
 	ldr r1, _08081BE0 @ =0xFFFFFF00
 	adds r0, r0, r1
@@ -3676,7 +3676,7 @@ _08081BAA:
 	movs r0, #0xd1
 	movs r1, #0xdd
 	movs r2, #1
-	bl BgPalette_SetBrightnessRange
+	bl BgPalette_RotateRange
 	ldr r0, [r4]
 	ldr r1, _08081BE0 @ =0xFFFFFF00
 	adds r0, r0, r1

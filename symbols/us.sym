@@ -1015,8 +1015,8 @@
 08007F0C BgPalette_CrossFadeStepTo       ; advances toward limit; returns 1 when reached
 08007F40 BgPalette_CrossFadeApply        ; writes interpolated colours to BG work palette
 08008080 Palette_RotateRange             ; (work colours u32[], palette u16[], first, last, dir): rotates the colour range by one step in both buffers (dir 1 toward higher indexes, last wraps to first): palette cycling
-08008120 BgPalette_SetBrightnessRange    ; brightness for range of BG colours
-08008154 ObjPalette_SetBrightnessRange   ; brightness for range of OBJ colours
+08008120 BgPalette_RotateRange           ; (first, last, dir): Palette_RotateRange on the BG work/palette buffers, then marks the BG palette dirty (0x03000680 = 1): BG palette cycling
+08008154 ObjPalette_RotateRange          ; (palette, first, last, dir): Palette_RotateRange on colours palette*16+first .. palette*16+last of the OBJ buffers, then marks them dirty: OBJ palette cycling
 08008194 ObjPalette_FindSlot             ; (id) OBJ palette slot holding id, or -1
 080081C0 ObjPaletteFade_Init             ; sets up 0x90-byte OBJ palette fade state
 0800826C ObjPaletteFade_Apply            ; (fade, t): blends the 16 colours of palette id +2 toward palette id +4 by (t >> 8)/256 into the OBJ slot holding either id (gObjPalBuffer); skips when t >> 8 is unchanged (+0xC). Used by Kroctopus, DojoCritter, the RocketRush fuel gauge
@@ -3152,7 +3152,7 @@
 0802EF4C KastleKaosBars_Init             ; class 304 (Kastle Kaos entrance): vertical bars [anim: bank 0xFF], hidden (flag 0x40) until KastleKaosBars_Show
 0802EF98 KastleKaosBars_Update           ; class 304; empty bx lr stub, missed by generator
 0802EF9C KastleKaosBars_Destroy          ; class 304; empty bx lr stub, missed by generator
-0802EFA0 KastleKaosBars_Show             ; clears flag 0x40 on class 304; called by the Kaos code when the fight starts [tentative: shuts the way back]
+0802EFA0 KastleKaosBars_Show             ; clears flag 0x40 on class 304, so the entrance bars appear; called by Kaos_OpWalkPlayerRight once the Kong has been walked in for the KAOS fight, and by KRoolenstein_OpIntroKastle
 0802EFC0 KastleKaosCurtain_Init          ; class 305: red curtain in the exit arch [anim: bank 0x100, curtain rising] -> StateIdle
 0802EFF4 KastleKaosCurtain_Update        ; class 305: Actor_CommitState
 0802F000 KastleKaosCurtain_Destroy       ; class 305; empty bx lr stub, missed by generator
@@ -3163,7 +3163,7 @@
 0802F074 KastleKaosSpark_Update          ; class 309: plays the arc animation once, then hidden for a random 60-240 frames
 0802F0C8 KastleKaosSpark_Destroy         ; class 309; empty bx lr stub, missed by generator
 0802F0CC KastleKaosOrb_Init              ; classes 310/311: green screen orb [anim: bank 0x102, anim 0 for 310, 1 for 311]
-0802F114 KastleKaosOrb_Update            ; classes 310/311: every 3 frames ObjPalette_SetBrightnessRange(palette, 3, 14, -1) (glow cycling)
+0802F114 KastleKaosOrb_Update            ; classes 310/311: every 3 frames ObjPalette_RotateRange(palette, 3, 14, -1) (glow cycling)
 0802F144 KastleKaosOrb_Destroy           ; classes 310/311; empty bx lr stub, missed by generator
 0802F148 KastleKaosSwirl_Init            ; class 312 (no placements): green swirl [anim: bank 0x103]
 0802F16C KastleKaosSwirl_Update          ; class 312; empty bx lr stub, missed by generator
@@ -4571,7 +4571,7 @@
 08063278 Player_IsPickingUpBarrel        ; pick-up states (Dixie, Kiddy)
 080632D0 Player_IsPuttingDownBarrel      ; lead in Dixie/Kiddy_StateBarrelSetDown: putting the carried barrel or enemy down (0x08045E3C)
 0806355C Player_IsClearingLevel          ; state 0x08046C68: flagpole contact (+0xA8 = 1 on the pole), cog spawn, Room_SetLevelStatus(2), action 0x5A
-08063640 Player_IsLaunchJumping          ; Dixie_StateJumpToPos and twins
+08063640 Player_IsNotLaunchJumping       ; 1 unless the lead Kong is in Dixie/Kiddy_StateJumpToPos (the jump started by Player_StartLaunchJump); HutFunky_Update waits on it
 080636D8 Player_IsInFallState            ; fall / fall-alt states
 08063718 Player_IsUnusedStateB           ; always returns 0
 0806371C Player_IsInHardFall             ; lead in a HardFall state (Dixie/Kiddy_StateHardFall, the Ellie, Squitter and team variants): the knockback fall from PlayerKong_ContactKnockback, airborne until it lands
