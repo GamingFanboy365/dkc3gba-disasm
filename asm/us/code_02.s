@@ -22102,8 +22102,8 @@ _0802A958:
 _0802A95C:
 	.word Kaos_OpDisarmFlame+1
 
-	thumb_func_start Kaos_IsInHitStep
-Kaos_IsInHitStep:
+	thumb_func_start Kaos_IsVulnerable
+Kaos_IsVulnerable:
 	push {lr}
 	movs r1, #0
 	ldr r2, [r0, #0x5c]
@@ -25517,7 +25517,7 @@ _0802C302:
 	lsls r2, r2, #1
 	adds r0, r4, r2
 	ldr r0, [r0]
-	bl Kaos_IsInHitStep
+	bl Kaos_IsVulnerable
 	cmp r0, #0
 	beq _0802C324
 	adds r0, r4, #0

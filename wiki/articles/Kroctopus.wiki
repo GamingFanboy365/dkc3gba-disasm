@@ -13,7 +13,7 @@
 == Battle ==
 Kroctopus attacks with three long tentacles made of green segments, which shoot out, snap at the Kongs and pull back. It also sinks down with a wobble, and it drops bombs with lit fuses from above. The bombs fall into one of nine columns, bounce on the ground, flash during the last second of the fuse and explode.
 
-The trick is to lure a tentacle onto a bomb. When a tentacle is caught in an explosion, it recoils, shaking, and Kroctopus takes damage. It turns redder as it gets hurt. After enough damage it is beaten and its tentacles are removed.
+The trick is to lure a tentacle onto a bomb while it bites. A tentacle that touches a bomb sets it off at once, recoils, shaking, and Kroctopus takes damage. It turns redder as it gets hurt. It takes nine hits, in three phases of three: the bomb fuses get shorter in each phase (500, 300, then 130 frames), and in the last phase it bites with two tentacles at a time. After the ninth hit it is beaten and its tentacles are removed.
 
 == Reward ==
 Kroctopus gives a [[Bonus Coin]], or a [[Bear Coin]] if that coin has already been collected.
@@ -29,7 +29,8 @@ Kroctopus gives a [[Bonus Coin]], or a [[Bear Coin]] if that coin has already be
 
 == Technical details ==
 * <code>Kroctopus_Init</code> (<code>0x0802F3A0</code>) spawns three <code>KroctopusTentacle</code> actors (class 295, <code>0x08030248</code>). Each has seven segment channels (bank 0x110) with collision nodes in group 0x41 and a sensor for bombs (group 0x6C). Tentacle states: idle, <code>KroctopusTentacle_StateExtend</code> (<code>0x0803091C</code>), <code>KroctopusTentacle_StateBite</code> (<code>0x0803098C</code>), <code>KroctopusTentacle_StateRetract</code> (<code>0x08030A0C</code>) and <code>KroctopusTentacle_StateRecoil</code> (<code>0x08030A68</code>, hit by an exploding bomb).
-* The attack sequence is a list of 12-byte steps at <code>0x080E172C</code> (<code>Kroctopus_GotoStep</code>, <code>0x0802F8E0</code>), with steps such as <code>Kroctopus_StepSink</code> (<code>0x08030144</code>) and <code>Kroctopus_StepDropBomb</code> (<code>0x0803021C</code>).
+* The attack sequence is a list of 12-byte steps at <code>0x080E172C</code> (<code>Kroctopus_GotoStep</code>, <code>0x0802F8E0</code>), with steps such as <code>Kroctopus_StepSink</code> (<code>0x08030144</code>) and <code>Kroctopus_StepDropBomb</code> (<code>0x0803021C</code>). It contains nine <code>Kroctopus_StateHurt</code> steps (<code>0x0802FAA4</code>), three per phase; the same table is used in EU, JP and the prototype.
+* A hit: during a bite, <code>KroctopusTentacle_CheckBombHit</code> (<code>0x080303C4</code>) finds a bomb (group 0x6C) on the tentacle's sensor, sends it message 0x23, which sets it off, and puts the tentacle into the recoil state. <code>Kroctopus_OnTentacleHit</code> (<code>0x0802F8A8</code>) then moves the script on to the next hurt step.
 * <code>Kroctopus_DropBomb</code> (<code>0x0802F59C</code>) spawns class 296 (<code>KroctopusBomb_Init</code> <code>0x08030AE0</code>, bank 0x113) in column 0-8 (x from table <code>0x080E1718</code>) or a random one. <code>KroctopusBomb_StateFall</code> (<code>0x08030BAC</code>) bounces and counts the fuse down; <code>KroctopusBomb_StateExplode</code> (<code>0x08030CCC</code>) grows a harmful hitbox.
 * The boss id used by the Bonus Coin code is 85. The background is drawn on layer 1 of room 44.
 

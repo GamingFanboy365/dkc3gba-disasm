@@ -17,9 +17,9 @@
 '''Bleak's House''' is the boss level of [[K3]], where [[Dixie Kong]] and [[Kiddy Kong]] fight the snowman [[Bleak]] in a snowball fight. It plays ''Boss Boogie''. The room is unusual: it has its own tile set, and its record carries a flag (0x800) that only this room uses.
 
 == The fight ==
-The Kongs face Bleak from the front of the room. They are moved left and right and throw snowballs at him. The aim is to hit his amulet, and later in the fight his hat launches giant snowballs. Bleak's own snowballs are drawn smaller or larger according to how far they have travelled into the scene.
+The Kongs face Bleak from the front of the room. They are moved left and right and throw snowballs at him. The aim is to hit his amulet: each of the six rounds ends with one amulet hit, so six hits melt him. Later in the fight his hat launches giant snowballs. Bleak's own snowballs are drawn smaller or larger according to how far they have travelled into the scene.
 
-When a Kong is hit, he or she walks out of the scene and back in, and stays invulnerable for 180 frames. If the partner Kong is missing, a DK barrel appears for it. Bleak does not award a [[Bonus Coin]]: both the DK Coin and Bonus Coin bits of this record are -1.
+When a Kong is hit, he or she walks out of the scene and back in, and stays invulnerable for 180 frames. If the partner Kong is missing, a DK barrel appears for it. When Bleak melts he gives a [[Bonus Coin]] directly (<code>Bleak_StateMelt</code> calls <code>HudBonusCoin_Collect</code> with coin id 0x33), so the record itself needs no coin: both its DK Coin and Bonus Coin bits are -1.
 
 == Version differences ==
 * '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the room has the same placements.
@@ -32,7 +32,7 @@ When a Kong is hit, he or she walks out of the scene and back in, and stays invu
 * Song 8 (Boss Boogie); background palette id 400; default sprite priority 0.
 * Placement list (type-6 resource 186): 2 entries. Object list (type-5 resource 183): 1 entries (1 terrain).
 * Only two actors are placed: an entry marker and Bleak (class 317, <code>Bleak_Init</code> <code>0x08028174</code>). The Kongs are spawned by <code>BleakKong_SpawnPair</code> <code>0x08074BB4</code> (class 320) and throw class 321 snowballs; Bleak throws classes 318/319. Class 322 is the DK barrel for a missing partner.
-* Bleak's script steps are at <code>0x086ECE38</code>. <code>RoomFxBleak_Init</code> <code>0x0807F758</code> gives the top 48 lines of BG0 priority 3; <code>Room_IsBleaksHouse</code> <code>0x080A78A0</code> tests the flag.
+* Bleak's script steps are at <code>0x086ECE38</code>: six rounds of one attack each, each repeated until one amulet hit lands. <code>RoomFxBleak_Init</code> <code>0x0807F758</code> gives the top 48 lines of BG0 priority 3; <code>Room_IsBleaksHouse</code> <code>0x080A78A0</code> tests the flag.
 
 == See also ==
 * [[Bleak]]

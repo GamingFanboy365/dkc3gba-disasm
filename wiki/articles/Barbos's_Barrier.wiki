@@ -17,7 +17,7 @@
 '''Barbos's Barrier''' is the boss level of [[Pacifica]], where the Kongs, as [[Enguarde]], fight [[Barbos]]. On the SNES this fight closed [[Razor Ridge]]; the Game Boy Advance version moved it to the new world. It plays ''Boss Boogie''. The record's internal name is <code>Barbos Barrier</code>, without the possessive.
 
 == The fight ==
-The Kongs enter through an animal barrel that turns them into Enguarde. Barbos hides in her shell, and the fight brings in [[Lurchin]]s. Enguarde must spear a Lurchin into her shell, and then strike her exposed body. Barbos fights back with homing missile shells, which can be lured into the wall or into a Lurchin, and with fans of spikes.
+The Kongs enter through an animal barrel that turns them into Enguarde. Barbos needs four strikes from Enguarde. In the first two phases she is guarded by two [[Lurchin]]s that Enguarde cannot spear. In the first phase Enguarde spears one of the Lurchins that keep arriving, and the knocked Lurchin can knock out the guards; once both are gone, Enguarde can strike her. In the second phase the guards return, and her homing missile shell, which can be lured into the wall or into a guard, is the way to clear them. In the last two phases she fires fans of spines and is struck between them.
 
 The barrier of the title is made of invisible solid blocks (class 272), and each time the fight opens the barrier it removes the highest block that is left. Beating Barbos gives the [[Bonus Coin]] for this record (bit 62), or a [[Bear Coin]] if that coin is already collected.
 

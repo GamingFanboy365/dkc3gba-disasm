@@ -45,7 +45,7 @@ The Kongs were told apart by comparing the sprite sheets with the named Kongs' o
 * Funky's result lines either congratulate the Kongs on bringing the family back safely or tell them that every Kong has been abducted.
 
 == Other appearances and references ==
-* [[Donkey Kong]] and [[Diddy Kong]] appear in person only after [[Kastle Kaos]], and an old ape drawn with [[Cranky Kong]]'s goggles sprite closes that scene.
+* [[Donkey Kong]] and [[Diddy Kong]] appear in person only after [[Kastle Kaos]], and [[Cranky Kong]] closes that scene (unnamed in the text, but drawn with his sprite).
 * Most Kong voices are reused from ''Donkey Kong 64'', and Diddy's sounds come from ''Diddy Kong Racing''. Diddy's falling scream from ''Donkey Kong 64'' plays when Cranky is hit in [[Cranky's Dojo]] and when [[Kiddy Kong]] falls in a toboggan level.
 
 == Version differences ==

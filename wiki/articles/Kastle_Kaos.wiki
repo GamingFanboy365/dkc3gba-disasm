@@ -17,12 +17,24 @@
 '''Kastle Kaos''' is the boss level of [[Kaos Kore]]. The Kongs fight a rebuilt [[KAOS]] and then [[Baron K. Roolenstein]], the villain who had been controlling the robot. It plays ''Boss Boogie''. The room was redesigned for the Game Boy Advance version.
 
 == The fight ==
-KAOS returns with a new head carrying a bomb launcher and takes one hit per phase. When it is beaten, the Baron himself appears. He flies on a jetpack and uses electricity: caged electric orbs on the walls are switched on and off as a group. To hurt him, the Kongs pull a handle lowered from the ceiling, which drops a [[Barrel]], and throw it at his jetpack.
+KAOS returns with a new head carrying a bomb launcher and takes two hits: the first ends its flame attacks and sends it up on its jets, the second ends its missile attacks and it breaks apart. Barrels keep appearing at the left and right ends of the hall while it can be hit, so the Kongs are meant to throw them at it [tentative]; landing on it also counts. When it is beaten, the Baron himself appears. He flies on a jetpack and uses electricity: caged electric orbs on the walls are switched on and off as a group. To hurt him, the Kongs pull a handle lowered from the ceiling, which drops a [[Barrel]], and throw it at his jetpack. He takes eight barrel hits: after the first two he bounces around the hall, after each of the other six he is electrocuted.
 
 The room also places scenery that only this fight uses: a stone arch around the exit door, bars that are shown when the fight starts, a red curtain in the arch that rises once KAOS is beaten, electric sparks and a glowing orb.
 
 == Ending ==
-At the end, a capsule (class 284) falls to the ground and frees [[Donkey Kong]] and [[Diddy Kong]] (class 285). An ending conversation follows, and Cranky Kong walks in (class 286). After his last line, an iris wipe leads to the CREDITS record (232). Beating the level also gives the [[Bonus Coin]] for this record (bit 73), or a [[Bear Coin]] if it is already collected. Retail sets game flag 0x68 when KAOS's head is beaten; with flag 0x67 set, KAOS goes straight to breaking apart.
+The ending runs in this order:
+# After the eighth hit the Baron is knocked upwards and falls out of the hall. His electric field shuts down and the [[Bonus Coin]] for this record (bit 73) appears, or a [[Bear Coin]] if it is already collected.
+# Once the coin has been collected, the level is marked as cleared by the lead Kong and a capsule (class 284) appears above the hall. The lead Kong is walked into place, the capsule falls and lands, and [[Donkey Kong]] and [[Diddy Kong]] (class 285) jump out.
+# Donkey Kong (text 406) wakes up dazed: he was dreaming of the biggest pile of bananas in the world, and then he was a power-crazed madman.
+# Diddy (text 407) tells him not to worry: thanks to Dixie, it's over.
+# Donkey Kong (text 408) is impressed and bets that even Cranky would be.
+# [[Cranky Kong]] (class 286) walks in from the left and answers (text 409) that he is not.
+# The lead Kong (text 410) tells Kiddy to go one way while she goes the other. The line is Dixie's; the box is drawn over whichever Kong is leading.
+# Dixie walks off to the left and Kiddy to the right. Both then come back into view seen from behind, from opposite sides, while Cranky moves further to the right.
+# Cranky (text 411) asks whether they would hit a guy with glasses.
+# After his last animation and a short pause (A, B or Start skip it), an iris wipe leads to the CREDITS record (232).
+
+Retail sets game flag 0x68 when KAOS's head is beaten; with flag 0x67 set, KAOS goes straight to breaking apart.
 
 == Version differences ==
 * '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the room has the same placements as retail (under the prototype's own class numbers). Retail sets game flag 0x68 when KAOS's head is defeated; the prototype does not.
@@ -34,7 +46,8 @@ At the end, a capsule (class 284) falls to the ground and frees [[Donkey Kong]] 
 * Song 8 (Boss Boogie); background palette id 412; default sprite priority 1.
 * Placement list (type-6 resource 162): 11 entries. Object list (type-5 resource 162): 7 entries (6 terrain, 1 zone).
 * Placements: KAOS (class 249), K. Roolenstein (258), two caged electric orbs (263), arch (303), bars (304), curtain (305, <code>KastleKaosCurtain_Open</code> <code>0x0802F004</code>), spark (309), orb (310) and a DK barrel.
-* KAOS script: 12-byte steps at <code>0x080E07FC</code> (dialog 397), ending in the K. Roolenstein intro. K. Roolenstein script: 16-byte steps at <code>0x080E0A18</code> (dialog 399/401). Ending dialogue: texts 406-411.
+* KAOS script: 12-byte steps at <code>0x080E07FC</code> (dialog 397), with two hit steps, ending in the K. Roolenstein intro. <code>Kaos_CheckHits</code> accepts hit code 7 (a Kong landing on it) and 0xD (a thrown barrel); the barrels are dropped by <code>KRoolenstein_RespawnBarrel</code> (<code>0x0802BF28</code>). K. Roolenstein script: 16-byte steps at <code>0x080E0A18</code> (dialog 399/401), eight loops, each ended by a barrel hit (hit code 0xD, sfx 0x8E).
+* Ending: <code>KRoolenstein_OpDefeatKastle</code> (<code>0x0802C87C</code>) spawns the reward and, once it is collected, the capsule at (220, -40). <code>KaosCapsule_StateFall</code> (<code>0x08055478</code>) and <code>KaosCapsule_StateCutscene</code> (<code>0x080555B8</code>) run the scene; Cranky is <code>KaosEndCranky</code> (class 286, Cranky's bank 0xD6), the Kongs walking off are stand-ins (classes 288/289) and the back views are class 287. Speakers: 406 DK, 407 Diddy, 408 DK, 409 Cranky, 410 Dixie (over the lead Kong), 411 Cranky. JP uses the same text ids; EU's are two higher (408-413).
 
 == See also ==
 * [[KAOS]]

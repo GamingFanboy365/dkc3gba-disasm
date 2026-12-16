@@ -14,7 +14,7 @@ In [[Mekanos]] they first face [[KAOS]], a robot that declares the Kongs enemies
 == Kastle Kaos ==
 In Kastle Kaos KAOS fights again and loses. Its maker, [[Baron K. Roolenstein]] (K. Rool in a new disguise), then appears. He moans that he built the robot from his wife's best cookware, says KAOS was his ticket to ruling the world, and fights the Kongs himself.
 
-When he is beaten, a capsule from KAOS falls and breaks, and Donkey Kong and Diddy come out: they had been used as KAOS's power source. A dazed Donkey Kong says he had been dreaming of a huge pile of bananas before turning into a power-crazed madman, and he is told that, thanks to Dixie, it is all over. An old ape with glasses, Cranky by his look, walks in, and the credits start (see [[Credits]]).
+When he is beaten, a capsule from KAOS falls and breaks, and Donkey Kong and Diddy come out: they had been used as KAOS's power source. A dazed Donkey Kong says he had been dreaming of a huge pile of bananas before turning into a power-crazed madman, and he is told that, thanks to Dixie, it is all over. [[Cranky Kong]] walks in (he is never named, but he uses Cranky's sprite and talks about his glasses), Dixie sends Kiddy one way and goes the other, Cranky has the last word, and the credits start (see [[Credits]]).
 
 == The Banana Queen ==
 The [[Banana Queen]] has been sealed behind a barrier by K. Rool with a powerful spell. Her children, the Banana Birds, were hidden by his Kremlings, and only all of them together can split the "Crystal Key" that holds her. She asks the Kongs to find them and promises to deal with K. Rool once she is free. When all the birds have been found she sends the Kongs to Wrinkly; the birds then sing with their mother, the barrier shatters and the family is reunited.
@@ -35,7 +35,7 @@ In [[Prototype (2005-05-06)|the prototype (2005-05-06)]] the ending is simpler. 
 
 == Technical details ==
 * KAOS's lines are text ids 395-397; the Baron's scenes 398-405; the rescue scene 406-411; the Banana Queen 412-421 (US English bank).
-* The rescue scene uses actor classes 284 (capsule), 285 (rescued Kongs) and 286 (the old ape, who starts the iris wipe to room 232, the credits).
+* The rescue scene uses actor classes 284 (capsule), 285 (rescued Kongs) and 286 (Cranky, who has the last line and starts the iris wipe to room 232, the credits).
 * The End Sequence is room 227 (game mode 11); its actors are classes 297-302. The escape is world-map event 8 (<code>WorldMapEvent_StartKRoolEscape</code>, class 306).
 * The Banana Queen room is 203; the reunion is driven by class 290, with the glyphs (291) and the barrier (292).
 

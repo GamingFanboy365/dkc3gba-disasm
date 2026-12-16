@@ -1415,7 +1415,7 @@
 0802B2EC thumb Kaos_Destroy
 0802B344 thumb Kaos_StartScript
 0802B3C4 thumb Kaos_SkipToHitStep
-0802B400 thumb Kaos_IsInHitStep
+0802B400 thumb Kaos_IsVulnerable
 0802B430 thumb Kaos_IsBeatenInKastle
 0802B454 thumb Kaos_GotoStep
 0802B4C8 thumb Kaos_UpdateHoverAndFlame

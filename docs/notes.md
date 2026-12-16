@@ -1611,6 +1611,27 @@ group, class and player-data field numbers) are not listed.
 - Only 32 bytes are ever loaded (`ObjPalette_LoadSlot` `0x08008764`). `BgPalette_Load` and the cross-fade code are never called with 9.
 - Rows 1-15 are leftover data (mostly 0x7C00 fill plus part of row 1).
 
+## Boss hits (from the code; emulator where noted)
+
+| boss | hits | how |
+|------|------|-----|
+| Belcha | no fixed count (2-4 in practice) | each thrown Knik-Knak pushes him ~83 px right; beaten once a push carries him past x 528 (starts at 401, hops back ~17 px). A Knik comes out only when a Kong jumps on the barrel |
+| Arich | 4 | thrown barrel (0xD) to the face |
+| Squirt | 2 per eye per round, 5 rounds | record +4 non-zero = the attack continues with the next record; rounds = records with +4 = 0 (prototype: 4 rounds) |
+| KAOS (Kaos Karnage) | 7 | stomps (code 7, from above): 3 before the head comes off, 4 after [emulator] |
+| Bleak | 6 | one snowball on the amulet per round; gives Bonus Coin 0x33 directly when he melts |
+| Kroctopus | 9 | 3 per phase: a biting tentacle touching a bomb (fuses 500/300/130 frames) |
+| Barbos | 4 | Enguarde attack or super dash. Phases 1-2 have two guard Lurchins, cleared by a speared stray Lurchin (phase 1) or the missile shell (phase 2) |
+| KAOS (Kastle Kaos) | 2 | thrown barrel (0xD) or stomp; a hidden Baron actor drops a barrel at x 20 or 355 when none is left [emulator] |
+| K. Roolenstein (Kastle Kaos) | 8 | barrel (0xD) in any state [emulator] |
+| K. Roolenstein (Knautilus) | 10 | thrown steel barrel (0xE) while he moves back and forth, or the keg the ceiling vent (class 264) drops when hit by a steel barrel (hits 1 and 4-6) [emulator]. The prototype accepts either barrel in any state |
+
+Kaos_CheckHits takes 7 (stomp, sfx 0x3E) and 0xD (barrel). Kaos_IsVulnerable is 0 during HitBounce, JetRise and
+BreakApart. Kastle Kaos ending: the Baron falls out after hit 8 and leaves his coin; once it is collected the capsule
+lands and DK and Diddy jump out (texts 406 DK, 407 Diddy, 408 DK); Cranky (class 286, bank 0xD6, unnamed in the
+text) walks in (409); Dixie sends Kiddy the other way (410, drawn over the lead Kong); Cranky has the last word
+(411); 120 frames later an iris wipe goes to the credits (room 232). EU text ids are 2 higher.
+
 ## Actor hit codes (+0x94)
 
 Actors receive a message code at +0x94 and handle it in their *_HandleMessage / *_CheckHit jump tables.

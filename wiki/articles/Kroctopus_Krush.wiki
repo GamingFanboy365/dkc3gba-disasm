@@ -17,7 +17,7 @@
 '''Kroctopus Krush''' is the boss level of [[Razor Ridge]], where the Kongs fight [[Kroctopus]], a boss that is new in the Game Boy Advance version. It replaces [[Barbos]], who moved to [[Pacifica]]. The level plays the ''Arich Boss'' theme, which Kroctopus shares with [[Arich]], and it uses the waterfall tile set of the barrel-ride levels.
 
 == The fight ==
-Kroctopus drops bombs and reaches for the Kongs with three tentacles. The trick is to lure a claw onto a bomb: a bomb that touches a tentacle blows up and the tentacle recoils. Kroctopus turns redder as it takes damage.
+Kroctopus drops bombs and reaches for the Kongs with three tentacles. The trick is to lure a claw onto a bomb: a bomb that touches a biting tentacle blows up and the tentacle recoils. Kroctopus turns redder as it takes damage. It needs nine such hits, three in each of its three phases; the bomb fuses shorten from phase to phase, and in the last phase two tentacles bite at once.
 
 Each tentacle (class 295) extends, bites and pulls back. In retail the bombs (class 296) fall and bounce with a fuse sound before exploding.
 

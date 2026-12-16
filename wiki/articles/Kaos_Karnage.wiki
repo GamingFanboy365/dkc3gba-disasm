@@ -18,13 +18,13 @@
 == The fight ==
 The room has three placements: the entry marker, a DK Barrel and KAOS (class 249). The object list has four terrain polygons and one camera zone; there are no bananas.
 
-KAOS runs a script of 12-byte steps, each naming a state routine and two arguments (<code>Kaos_GotoStep</code> <code>0x0802A9B4</code>). This room uses the table at <code>0x080E0274</code>; Kastle Kaos uses another one at <code>0x080E07FC</code>. KAOS first uses flames, then spinning blades that serve as platforms up to its head; it punches with a boxing glove on a spring (class 254) and lobs green missiles (class 256). The spinning blades are class 253, short-lived platforms. Its head (class 251) comes off and fires a laser downwards. The beam is drawn with the window registers and HDMA (<code>RoomFxKaos_Init</code> <code>0x0807FCD0</code>), and a fire burst (class 255) marks where it hits.
+KAOS runs a script of 12-byte steps, each naming a state routine and two arguments (<code>Kaos_GotoStep</code> <code>0x0802A9B4</code>). This room uses the table at <code>0x080E0274</code>; Kastle Kaos uses another one at <code>0x080E07FC</code>. KAOS first uses flames, then spinning blades that serve as platforms up to its head; it punches with a boxing glove on a spring (class 254) and lobs green missiles (class 256). The spinning blades are class 253, short-lived platforms. KAOS is hurt when a Kong lands on top of it (hit code 7); the blades are the way up. It takes seven hits: three with the head on, after which its head (class 251) comes off and fires a laser downwards, and four more. The beam is drawn with the window registers and HDMA (<code>RoomFxKaos_Init</code> <code>0x0807FCD0</code>), and a fire burst (class 255) marks where it hits.
 
 KAOS speaks twice, in text 395 ("You must be... DESTROYED!!!") and text 396, after its defeat ("DOES NOT COMPUTE... Next time we meet... KAOS will win!!!").
 
 == Version differences ==
 * '''EU and JP''': identical to the US release.
-* '''Prototype (2005-05-06)''': the same three placements at the same positions (KAOS is class 250 in the prototype's numbering). In the prototype's code, the defeated head sets no game flag (retail sets flag 0x68), and KAOS's hit bounce is weaker (target speed -0x400 instead of -0x600).
+* '''Prototype (2005-05-06)''': the same three placements at the same positions (KAOS is class 250 in the prototype's numbering). In the prototype's code, the defeated head sets no game flag (retail sets flag 0x68), and KAOS's hit bounce is weaker (target speed -0x400 instead of -0x600). Its script has no flame-disarm steps and other positions, but the same seven hits.
 
 == Technical details ==
 * Level-table record 25 at <code>0x086F7DE0</code> (US); developer name <code>Kaos Karnage</code> (see [[Level table]]).

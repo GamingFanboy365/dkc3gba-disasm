@@ -17,7 +17,7 @@ Cranky says he is fed up with the young ones having all the fun, and is training
 * '''[[Cranky's Dojo]]''': a Dojo entrance stands on the map of each world. Inside, Cranky holds a shield and the player moves it with the +Control Pad to deflect spiky critters (curled-up [[Bristles]]) that come at him in four lanes. Each course is paid for once: the first course, in [[Lake Orangatanga]], costs one [[Bear Coin]] and every other course two, and later sessions on a paid course are free. Prizes depend on the score, with steps at 5, 10, 15 (a banana each), 20 (a Banana Bunch), 25 (a Bear Coin) and 30 (an extra life) deflected critters, and the first perfect run also earns a [[Banana Bird]]. When Cranky is hit, the game plays Diddy's falling scream from ''Donkey Kong 64''.
 * '''After bosses''': when a boss is beaten, Cranky shows up to comment on the fight and say where to go next. After two of the item-dropping bosses he sends the Kongs back to [[Funky Kong]].
 * '''Banana Bird caves''': Cranky, wearing goggles, explains the crystal memory game in the secret caves.
-* '''[[Kastle Kaos]] ending''': after [[Donkey Kong]] and [[Diddy Kong]] are freed, an old ape with glasses drawn from Cranky's goggles bank shuffles in, speaks, and the scene fades to the [[Credits]].
+* '''[[Kastle Kaos]] ending''': after [[Donkey Kong]] and [[Diddy Kong]] are freed, Cranky shuffles in and answers DK (texts 409 and 411; he is not named, but he uses Cranky's sprite bank 0xD6 and talks about his glasses). After his last line the scene fades to the [[Credits]].
 * [[Bazaar Bear]] mentions that the mirror he sells once belonged to Cranky's great-grandfather, and Wrinkly says she will get Cranky to fetch the Kongs' boat when the Banana Birds carry them away.
 
 == Behaviour ==

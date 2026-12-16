@@ -1409,7 +1409,7 @@
 0802A860 thumb Kaos_Destroy
 0802A8A4 thumb Kaos_StartScript
 0802A924 thumb Kaos_SkipToHitStep
-0802A960 thumb Kaos_IsInHitStep
+0802A960 thumb Kaos_IsVulnerable
 0802A990 thumb Kaos_IsBeatenInKastle
 0802A9B4 thumb Kaos_GotoStep
 0802AA28 thumb Kaos_UpdateHoverAndFlame

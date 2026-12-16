@@ -42,7 +42,7 @@ Fourteen animated sprites are scattered through the credits, in blank rows betwe
 == How it is shown ==
 * The credits are game mode 12 in room 232 ("CREDITS"). <code>Credits_BuildRows</code> lays out 18 rows, 12 pixels apart, taking each row either from the text or from the picture table (<code>Credits_FindPicture</code>).
 * <code>Credits_Scroll</code> moves them up one pixel per frame, or three while A is held.
-* After the Kastle Kaos rescue scene, an old ape (actor class 286) speaks his last line and starts an iris wipe into room 232. The KREDITS cheat goes to the same room directly.
+* After the Kastle Kaos rescue scene, Cranky (actor class 286) speaks his last line and starts an iris wipe into room 232. The KREDITS cheat goes to the same room directly.
 
 == Version differences ==
 {| class="wikitable"

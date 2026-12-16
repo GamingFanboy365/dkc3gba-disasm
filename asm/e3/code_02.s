@@ -24143,8 +24143,8 @@ _0802B9EC:
 _0802B9F0:
 	.word Kaos_OpBreakApart+1
 
-	thumb_func_start Kaos_IsInHitStep
-Kaos_IsInHitStep:
+	thumb_func_start Kaos_IsVulnerable
+Kaos_IsVulnerable:
 	push {lr}
 	movs r1, #0
 	ldr r2, [r0, #0x5c]
@@ -27405,7 +27405,7 @@ _0802D26A:
 	lsls r2, r2, #1
 	adds r0, r4, r2
 	ldr r0, [r0]
-	bl Kaos_IsInHitStep
+	bl Kaos_IsVulnerable
 	cmp r0, #0
 	beq _0802D28C
 	adds r0, r4, #0

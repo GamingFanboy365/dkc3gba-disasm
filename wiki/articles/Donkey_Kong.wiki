@@ -13,7 +13,7 @@
 == Overview ==
 At the start of the [[Story of Donkey Kong Country 3|story]], DK and Diddy leave a note saying that they have gone exploring, and then fail to come back. [[Dixie Kong]] sets out to find them and picks up [[Kiddy Kong]] on the way. In the [[Northern Kremisphere]] the two of them learn that the robot [[KAOS]] is behind the trouble, and that the captured Kongs are being used as its power source.
 
-When KAOS is beaten for the second time in [[Kastle Kaos]], a capsule drops out of the wreck and breaks open. DK and Diddy jump out. DK, dazed, explains that one moment he was dreaming of the world's biggest pile of bananas and the next he was a power-crazed madman. The rescued Kongs then praise Dixie, a grumpy old ape with glasses (drawn with [[Cranky Kong]]'s sprite) shuffles in, and the scene fades to the [[Credits]].
+When KAOS is beaten for the second time in [[Kastle Kaos]], a capsule drops out of the wreck and breaks open. DK and Diddy jump out. DK, dazed, explains that one moment he was dreaming of the world's biggest pile of bananas and the next he was a power-crazed madman. Diddy speaks, DK mentions Cranky, and then [[Cranky Kong]] himself shuffles in. The text never names him, but he uses Cranky's sprite, answers DK's remark and talks about his glasses. After a last word from Dixie and one more from Cranky, the scene fades to the [[Credits]].
 
 == Appearances ==
 * [[Kastle Kaos]]: the rescue scene after the boss fight. This is DK's only appearance in the main game.

@@ -1223,7 +1223,7 @@
 08024DA8 ArichShot_Update                ; class 203 [tentative]
 08024DC8 ArichShot_Destroy               ; class 203 [tentative]; empty bx lr stub, not split by generator
 08027568 BelchaBarrel_Init               ; class 245; barrel spawned by Belcha (Belcha_StateAttack) [tentative]
-08027614 BelchaBarrel_Update             ; class 245; spawns class 246 [tentative]
+08027614 BelchaBarrel_Update             ; class 245: releases a Knik (class 246) only on message 7 (a Kong jumps on it) or 0x17; touching group 0x41 (spiked drum) breaks it without a Knik
 08027778 BelchaBarrel_Destroy            ; class 245 [tentative]; empty bx lr stub, not split by generator
 0802777C BelchaKnik_Init                 ; class 246; Knik-Knak-graphics actor spawned from Belcha barrel [tentative]
 080279B8 BelchaKnik_Update               ; class 246 [tentative]
@@ -2876,7 +2876,7 @@
 08026F28 Belcha_StateIdle                ; initial state set by Belcha_Init (missed by generator: 4-byte bx lr stub)
 08026F2C Belcha_StateHop                 ; hops (x -0x80, y -0x100), lands with sfx 0x76, -> StateAttack
 08026FB8 Belcha_StateAttack              ; attack cycle: waits for the old barrel/Knik, opens the mouth, spits class 245 (sfx 0xB0), closes, -> StateHop
-08027148 Belcha_StateHurt                ; hit reaction after a Knik reached him (horizontal push [tentative]); -> StateDefeated after the last hit, else StateAttack
+08027148 Belcha_StateHurt                ; hit reaction: pushed right (vx 0x220, decel 7, about 83 px); past x 0x21000 (528 px) -> StateDefeated, else StateAttack. No hit counter: 2 or more Knik hits depending on his hops (-0x80 each)
 08027360 Belcha_StateDefeated            ; sinks with bounces, makes class 248 fall, Belcha_SpawnReward, Boss_SetDefeated when the HUD is idle
 080274F0 Belcha_StateDone                ; final state (missed by generator: 4-byte bx lr stub)
 080274F4 Belcha_SpawnReward              ; sfx 0x5A; Bonus Coin (BonusCoin_Spawn) unless already collected, else a Bear Coin
@@ -2905,8 +2905,8 @@
 08029D98 KaosHead_StateFinish            ; once the reward is collected: Boss_SetDefeated, removes itself
 0802A9B4 Kaos_GotoStep                   ; (kaos, index): script table 0x080E0274 (room 0x19 Kaos Karnage) or 0x080E07FC (room 0x32 Kastle Kaos), 12-byte steps {state, arg1, arg2}; +0x11C index, +0x114 step
 0802A924 Kaos_SkipToHitStep              ; advances the script to the next step run by 0802B088, 0802B6CC or 0802B914 (called on a hit)
-0802A960 Kaos_IsInHitStep                ; state is 0802B088, 0802B3BC or 0802B6CC
-0802AC30 Kaos_CheckHits                  ; hit code 7: sfx 0x3E + Kaos_SkipToHitStep [tentative]
+0802A960 Kaos_IsVulnerable               ; was Kaos_IsInHitStep (name inverted): 0 while the state is Kaos_OpHitBounce, Kaos_OpJetRise or Kaos_OpBreakApart, else 1; KRoolenstein_UpdateKaosBarrels drops a barrel only while it is 1
+0802AC30 Kaos_CheckHits                  ; message +0xEC of the group-0x45 node +0xD8: hit code 7 (a Kong landing on top, posted by the player's group-0x45 stomp handler) -> sfx 0x3E + Kaos_SkipToHitStep; 0xD (thrown barrel) -> Kaos_SkipToHitStep. 7 hits in Kaos Karnage, 2 in Kastle Kaos
 0802AC8C Kaos_OpDialog                   ; script step: dialog box with text arg1 (395 intro, 396 Kaos Karnage end, 397 Kastle Kaos intro)
 0802AD00 Kaos_OpLoopStart                ; script step: remembers the next step at +0x118
 0802AD24 Kaos_OpLoopEnd                  ; script step: jumps back to +0x118
@@ -2915,7 +2915,7 @@
 0802AE48 Kaos_OpWalkPlayerRight          ; script step: scripted Right input until the player's x >= arg1
 0802AECC Kaos_OpBladesAndPunch             ; script step: timed attack spawning class-253 spinning blades (frames 0..320) and a class-254 glove toward the player (frame 160/200)
 0802B030 Kaos_RemoveAttackParts          ; destroys the actors at +0xFC, +0x100, +0x104, +0x10C
-0802B248 Kaos_OpReleaseHead              ; script step: part 251 -> KaosHead_StateRise, resizes Kaos's hitbox [tentative]
+0802B248 Kaos_OpReleaseHead              ; script step: part 251 -> KaosHead_StateRise, resizes the stomp hitbox (node +0xD8) to 0xA6
 0802B2D0 Kaos_OpHeadLaser              ; script step: part 251 -> KaosHead_StateLaser
 0802B2F0 Kaos_OpHeadDefeated             ; script step: part 251 -> KaosHead_StateDefeated
 0802B378 Kaos_OpRemoveHead               ; script step (first of Kastle Kaos): destroys part 251
@@ -2971,7 +2971,7 @@
 0802EDB0 ElectricOrb_Init                ; class 263 [anim+dist]: caged blue orb (bank 291) on the walls of Kastle Kaos/Knautilus; hidden until KRoolFx_SetMode, harmful while armed
 0802EE40 ElectricOrb_Update              ; class 263: animation script 0x086ED198
 0802EE5C ElectricOrb_Destroy             ; class 263 (missed by generator: 4-byte bx lr stub)
-0802E2A0 KRoolKegDropper_Init            ; class 264 [anim+code]: green-sparks object (bank 261) spawned by KRoolCannon; group 0x63 [tentative role]
+0802E2A0 KRoolKegDropper_Init            ; class 264 [anim+code]: ceiling vent object (bank 261, green sparks) spawned by KRoolCannon_StateKegDropper; group 0x63; a steel barrel thrown into it drops a class-265 keg
 0802E340 KRoolKegDropper_Update          ; class 264
 0802E35C KRoolKegDropper_Destroy         ; class 264 (missed by generator: 4-byte bx lr stub)
 0802E310 KRoolKegDropper_CheckHit        ; hit code 0xE: sfx 0x4D, spawns class 265 at (0xBE, 0)
@@ -3206,8 +3206,8 @@
 08030EE8 Squirt_Destroy                  ; class 323; empty bx lr stub, missed by generator
 0803111C Squirt_StateIdle                ; class 323; bx lr, missed by generator
 08030EEC Squirt_ScheduleStart            ; finds Squirt and enters state 0x08031141 after 120 frames (Squirt_SetStateDelayed)
-08030F10 Squirt_SpawnSprays              ; walks the attack-pattern records (0x1C bytes, table 0x086ED1AC) and spawns spray type 0/1/2 (classes 324/326/325) from the mouth [tentative]
-080310AC Squirt_NextPattern              ; advances +0x23C to the next pattern record whose +4 is non-zero [tentative]
+08030F10 Squirt_SpawnSprays              ; spawns the pattern record at +0x23C (0x1C bytes, table 0x086ED1AC) and the following ones while the record's +4 is non-zero (+4 = 1: fired together with the next record; 0: last spray of the attack); type +0 0/1/2 = classes 324/326/325
+080310AC Squirt_NextPattern              ; advances +0x23C past the current attack, i.e. past the first record whose +4 is 0
 080310F8 Squirt_SetStateDelayed          ; (actor, state, frames): frames > 0 -> StateWait with next state in +0x68 and timer +0x238; else sets the state now
 08031120 Squirt_StateWait                ; class 323: counts +0x238 down, then state = +0x68
 08031834 Squirt_DrawSprays               ; wrapper for SquirtSpray_DrawAll
@@ -3247,7 +3247,7 @@
 08055454 KaosCapsule_Destroy             ; class 284; empty bx lr stub, missed by generator
 08055458 KaosCapsule_SignalKongLeft      ; finds class 284 and increments its +0xB4 (called when the Kiddy stand-in walks off)
 08055478 KaosCapsule_StateFall           ; class 284: walks the player in (scripted input), lands with sfx 0x3E, releases DK and Diddy (two class 285) -> StateCutscene
-080555B8 KaosCapsule_StateCutscene       ; class 284: ending dialogue (texts 406-410), spawns Cranky (286), the player stand-ins (288/289) and class 287
+080555B8 KaosCapsule_StateCutscene       ; class 284: ending dialogue: 406 DK, 407 Diddy, 408 DK, spawns Cranky (286; he says 409), 410 over the lead Kong (Dixie's line), spawns stand-ins 288/289 and the back-view Kongs 287; Cranky then says 411 (KaosEndCranky_StateExit)
 08054BE8 RescuedKong_Init                ; class 285: Donkey Kong (bank 0xD9) jumping out of the Kaos capsule [emu]
 08054C88 RescuedKong_Update              ; class 285: Actor_CommitState
 08054C94 RescuedKong_Destroy             ; class 285; empty bx lr stub, missed by generator
@@ -3812,8 +3812,8 @@
 080310D4 Squirt_CountRounds              ; number of pattern records (0x1C bytes at 0x086ED1AC, 7) with +4 == 0; stored in +0x240 by Squirt_Init
 08031140 Squirt_StateAttack              ; on entry opens the mouth and Squirt_SpawnSprays; when the sprays are done -> Squirt_StateEyesCycle
 0803117C Squirt_StateEyesCycle           ; closes both eyes, waits, then opens them (draw order 1) -> Squirt_StateVulnerable [tentative]
-08031270 Squirt_StateVulnerable          ; +0x1E0 = 1 (hittable); when both eyes are hit twice: rounds--, -> StateBeaten or StateNextRound; also times out after 160 frames [tentative]
-08031344 Squirt_StateNextRound           ; Squirt_NextPattern, closes the eyes, back to Squirt_StateAttack [tentative]
+08031270 Squirt_StateVulnerable          ; +0x1E0 = 1 (hittable); when both eyes are hit twice: rounds (+0x240) -1, -> StateBeaten at 0, else StateNextRound; after 160 frames -> StateNextRound without the decrement
+08031344 Squirt_StateNextRound           ; closes and reopens the eyes, then Squirt_StateAttack; resets the eyes and calls Squirt_NextPattern only if both eyes were hit twice (after a 160-frame timeout the same attack repeats with the eye hits kept)
 08031458 Squirt_StateBeaten              ; eyes to order 2, opens the mouth; when open sets gPlayerData +0x398, Squirt_SpawnReward -> Squirt_StateDefeated
 080314D4 Squirt_StateDefeated            ; parts fall away (Motion_SetAccel), waits for the reward actor, Boss_SetDefeated
 08031578 Squirt_SpawnReward              ; spawns the trade item (TradeItem_Spawn) if not collected, else a Bear Coin (BearCoin_Spawn), toward the player side
@@ -4139,8 +4139,8 @@
 0802B914 Kaos_OpDisarmFlame              ; script op: switches the flame off
 0802B938 Kaos_OpSet1A0                   ; script op: sets +0x1A0
 0802BD84 KRoolenstein_StartScript        ; 16-byte step table: +0x15C step pointer, +0x1B0 index
-0802BDCC KRoolenstein_OnHit              ; class 258: sfx 0x8E, hit reaction
-0802BE80 KRoolenstein_CheckHits          ; class 258: hit detection
+0802BDCC KRoolenstein_OnHit              ; class 258: sfx 0x8E, skips the script to the step after the next KRoolenstein_OpLoopEnd (8 loops in Kastle Kaos, 10 on the Knautilus)
+0802BE80 KRoolenstein_CheckHits          ; class 258: Kastle Kaos: code 0xD at +0xF4 (node +0xE0, group 0x52) in any state; Knautilus: foreground code 0xE at +0xF4 only during KRoolenstein_OpMoveTo, background (+0x1AC) code 0xE at +0x124 (group 0x53, falling keg) in any state -> KRoolenstein_OnHit
 0802BF28 KRoolenstein_RespawnBarrel      ; class 258: new barrel at x 20 or 355 px, alternating
 0802BFC4 KRoolenstein_LowerBarrelSwitch  ; class 258: lowers the barrel switch
 0802C098 KRoolenstein_ApplyBob           ; class 258: vertical bob

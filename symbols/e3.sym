@@ -1440,12 +1440,12 @@
 08028014 Belcha_StateIdle                ; initial state set by Belcha_Init (missed by generator: 4-byte bx lr stub)
 08028018 Belcha_StateHop                 ; hops (x -0x80, y -0x100), lands with sfx 0x76, -> StateAttack
 080280A4 Belcha_StateAttack              ; attack cycle: waits for the old barrel/Knik, opens the mouth, spits class 245 (sfx 0xB0), closes, -> StateHop
-08028234 Belcha_StateHurt                ; hit reaction after a Knik reached him (horizontal push [tentative]); -> StateDefeated after the last hit, else StateAttack
+08028234 Belcha_StateHurt                ; hit reaction: pushed right (vx 0x220, decel 7, about 83 px); past x 0x21000 (528 px) -> StateDefeated, else StateAttack. No hit counter: 2 or more Knik hits depending on his hops (-0x80 each)
 0802844C Belcha_StateDefeated            ; sinks, Belcha_SpawnReward
 080285DC Belcha_StateDone                ; final state (missed by generator: 4-byte bx lr stub)
 080285E0 Belcha_SpawnReward              ; sfx 0x5A; Bonus Coin (BonusCoin_Spawn) unless already collected, else a Bear Coin
 08028654 BelchaBarrel_Init               ; class 245; barrel spawned by Belcha (sub_08026FB8) [tentative]
-08028700 BelchaBarrel_Update             ; class 245; spawns class 246 [tentative]
+08028700 BelchaBarrel_Update             ; class 245: releases a Knik (class 246) only on message 7 (a Kong jumps on it) or 0x17; touching group 0x41 (spiked drum) breaks it without a Knik
 08028864 BelchaBarrel_Destroy            ; class 245 [tentative]; empty bx lr stub, not split by generator
 08028868 BelchaKnik_Init                 ; class 246; Knik-Knak-graphics actor spawned from Belcha barrel [tentative]
 0802891C BelchaKnik_CheckHits            ; class 246: hit handling
@@ -1569,12 +1569,12 @@
 0802B8F0 Kaos_Destroy                    
 0802B934 Kaos_StartScript                ; starts the step list; already beaten in Kastle Kaos -> straight to Kaos_OpBreakApart
 0802B9B4 Kaos_SkipToHitStep              ; advances the script to the next step run by 0802B088, 0802B6CC or 0802B914 (called on a hit)
-0802B9F4 Kaos_IsInHitStep                ; state is 0802B088, 0802B3BC or 0802B6CC
+0802B9F4 Kaos_IsVulnerable               ; was Kaos_IsInHitStep (name inverted): 0 in Kaos_OpHitBounce/OpJetRise/OpBreakApart, else 1
 0802BA24 Kaos_IsBeatenInKastle           ; 1 in room 0x32 when game flag 0x67 is set
 0802BA48 Kaos_GotoStep                   ; (kaos, index): script table 0x080E0274 (room 0x19 Kaos Karnage) or 0x080E07FC (room 0x32 Kastle Kaos), 12-byte steps {state, arg1, arg2}; +0x11C index, +0x114 step
 0802BAB8 Kaos_UpdateHoverAndFlame        ; hover bob and jet flame [tentative]
 0802BBEC Kaos_AimHeadAtPlayer            ; head angle toward the player [tentative]
-0802BCC0 Kaos_CheckHits                  ; hit code 7: sfx 0x3E + Kaos_SkipToHitStep [tentative]
+0802BCC0 Kaos_CheckHits                  ; message +0xEC of the group-0x45 node +0xD8: hit code 7 (a Kong landing on top, posted by the player's group-0x45 stomp handler) -> sfx 0x3E + Kaos_SkipToHitStep; 0xD (thrown barrel) -> Kaos_SkipToHitStep. 7 hits in Kaos Karnage, 2 in Kastle Kaos
 0802BCFC Kaos_OpDialog                   ; script step: dialog box with text arg1 (395 intro, 396 Kaos Karnage end, 397 Kastle Kaos intro)
 0802BD78 Kaos_OpLoopStart                ; script step: remembers the next step at +0x118
 0802BD9C Kaos_OpLoopEnd                  ; script step: jumps back to +0x118
@@ -1587,7 +1587,7 @@
 0802C0B0 Kaos_OpHitBounce                ; script op: hit bounce; target y speed -0x400 (retail -0x600)
 0802C218 Kaos_OpRaiseHead                ; script op: raises the class 251 part
 0802C248 Kaos_OpLowerHead                ; script op: lowers the class 251 part
-0802C274 Kaos_OpReleaseHead              ; script step: part 251 -> KaosHead_StateRise, resizes Kaos's hitbox [tentative]
+0802C274 Kaos_OpReleaseHead              ; script step: part 251 -> KaosHead_StateRise, resizes the stomp hitbox (node +0xD8) to 0xA6
 0802C2FC Kaos_OpHeadLaser              ; script step: part 251 -> KaosHead_StateLaser
 0802C31C Kaos_OpHeadDefeated             ; script step: part 251 -> KaosHead_StateDefeated
 0802C3A4 Kaos_OpRemoveHead               ; script step (first of Kastle Kaos): destroys part 251
@@ -1600,9 +1600,9 @@
 0802CC0C KRoolenstein_Update             ; class 258 [emu]
 0802CD08 KRoolenstein_Destroy            ; class 258; prototype does not stop loop sfx 0x9E
 0802CD38 KRoolenstein_StartScript        ; 16-byte step table: +0x15C step pointer, +0x1B0 index
-0802CD74 KRoolenstein_OnHit              ; class 258: sfx 0x8E, hit reaction
+0802CD74 KRoolenstein_OnHit              ; class 258: sfx 0x8E, skips the script to the step after the next KRoolenstein_OpLoopEnd (8 loops in Kastle Kaos, 10 on the Knautilus)
 0802CDC8 KRoolenstein_GotoStep           ; (actor, index): script table 0x080E0A18 (Kastle Kaos) or 0x080E0FB8 (Knautilus, when +0x1A8 set), 16-byte steps {state, a, b, c}; +0x1B0 index
-0802CE28 KRoolenstein_CheckHits          ; class 258: hit detection
+0802CE28 KRoolenstein_CheckHits          ; class 258: Kastle Kaos: code 0xD at +0xF4 (node +0xE0, group 0x52) in any state; Knautilus: foreground code 0xE at +0xF4 only during KRoolenstein_OpMoveTo, background (+0x1AC) code 0xE at +0x124 (group 0x53, falling keg) in any state -> KRoolenstein_OnHit
 0802CE78 KRoolenstein_DropBarrel         ; (actor, x): spawns class 20 (Barrel) at (x, -20), kept at +0x12C/+0x130
 0802CEA8 KRoolenstein_RespawnBarrel      ; class 258: new barrel at x 20 or 355 px, alternating
 0802CF14 KRoolenstein_HasBarrel          ; barrel at +0x12C still valid
@@ -1672,7 +1672,7 @@
 0802ED90 KRoolPlatform_StateMoveOnce     ; moves along the path and stops at the end
 0802EDB8 KRoolPlatform_StateShuttle      ; moves back and forth, reversing at the ends
 0802EDDC KRoolPlatform_UpdateBob         ; bob, different while ridden
-0802EE48 KRoolKegDropper_Init            ; class 264 [anim+code]: green-sparks object (bank 261) spawned by KRoolCannon; group 0x63 [tentative role]
+0802EE48 KRoolKegDropper_Init            ; class 264 [anim+code]: ceiling vent object (bank 261, green sparks) spawned by KRoolCannon_StateKegDropper; group 0x63; a steel barrel thrown into it drops a class-265 keg
 0802EEB8 KRoolKegDropper_CheckHit        ; hit code 0xE: sfx 0x4D, spawns class 265 at (0xBE, 0)
 0802EEDC KRoolKegDropper_Update          ; class 264
 0802EEF8 KRoolKegDropper_Destroy         ; class 264 (missed by generator: 4-byte bx lr stub)
@@ -1793,15 +1793,15 @@
 08031860 Squirt_ScheduleStart            ; finds Squirt and enters state 0x08031141 after 120 frames (Squirt_SetStateDelayed)
 08031884 Squirt_SpawnSprays              ; walks the attack-pattern records (0x1C bytes, table 0x086ED1AC) and spawns spray type 0/1/2 (classes 324/326/325) from the mouth [tentative]
 08031990 Squirt_UpdateSprays             ; clears the 4 spray actor slots (+0x244, ids +0x254) whose actor is gone; sfx 0x95 every 30 frames while active; 1 when all are gone
-08031A20 Squirt_NextPattern              ; advances +0x23C to the next pattern record whose +4 is non-zero [tentative]
+08031A20 Squirt_NextPattern              ; advances +0x23C past the current attack, i.e. past the first record whose +4 is 0
 08031A48 Squirt_CountRounds              ; number of pattern records (0x1C bytes at 0x086ED1AC, 7) with +4 == 0; stored in +0x240 by Squirt_Init
 08031A6C Squirt_SetStateDelayed          ; (actor, state, frames): frames > 0 -> StateWait with next state in +0x68 and timer +0x238; else sets the state now
 08031A90 Squirt_StateIdle                ; class 323; bx lr, missed by generator
 08031A94 Squirt_StateWait                ; class 323: counts +0x238 down, then state = +0x68
 08031AB4 Squirt_StateAttack              ; on entry opens the mouth and Squirt_SpawnSprays; when the sprays are done -> Squirt_StateEyesCycle
 08031AF0 Squirt_StateEyesCycle           ; closes both eyes, waits, then opens them (draw order 1) -> Squirt_StateVulnerable [tentative]
-08031BE4 Squirt_StateVulnerable          ; +0x1E0 = 1 (hittable); when both eyes are hit twice: rounds--, -> StateBeaten or StateNextRound; also times out after 160 frames [tentative]
-08031CA0 Squirt_StateNextRound           ; Squirt_NextPattern, closes the eyes, back to Squirt_StateAttack [tentative]
+08031BE4 Squirt_StateVulnerable          ; +0x1E0 = 1 (hittable); when both eyes are hit twice: rounds (+0x240) -1, -> StateBeaten at 0, else StateNextRound; after 160 frames -> StateNextRound without the decrement
+08031CA0 Squirt_StateNextRound           ; closes and reopens the eyes, then Squirt_StateAttack; resets the eyes and calls Squirt_NextPattern only if both eyes were hit twice (after a 160-frame timeout the same attack repeats with the eye hits kept)
 08031DB4 Squirt_StateBeaten              ; eyes to order 2, opens the mouth; when open sets gPlayerData +0x398, Squirt_SpawnReward -> Squirt_StateDefeated
 08031E30 Squirt_StateDefeated            ; parts fall away, waits for the reward
 08031ED0 Squirt_SpawnReward              ; spawns the trade item (TradeItem_Spawn) if not collected, else a Bear Coin (BearCoin_Spawn), toward the player side
@@ -2410,7 +2410,7 @@
 08054E14 KaosCapsule_Destroy             ; class 284; empty bx lr stub, missed by generator
 08054E18 KaosCapsule_SignalKongLeft      ; finds class 284 and increments its +0xB4 (called when the Kiddy stand-in walks off)
 08054E38 KaosCapsule_StateFall           ; class 284: walks the player in (scripted input), lands with sfx 0x3E, releases DK and Diddy (two class 285) -> StateCutscene
-08054F78 KaosCapsule_StateCutscene       ; class 284: ending dialogue (texts 406-410), spawns Cranky (286), the player stand-ins (288/289) and class 287
+08054F78 KaosCapsule_StateCutscene       ; class 284: ending dialogue: 406 DK, 407 Diddy, 408 DK, spawns Cranky (286; he says 409), 410 over the lead Kong (Dixie's line), spawns stand-ins 288/289 and the back-view Kongs 287; Cranky then says 411 (KaosEndCranky_StateExit)
 0805522C ExitRoomWarp_Init               ; class 48 (no sprite): group 55 trigger in Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish
 08055260 ExitRoomWarp_Update             ; class 48
 0805526C ExitRoomWarp_Destroy            ; class 48: bx lr stub (missed by generator)
