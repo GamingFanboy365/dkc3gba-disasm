@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Demolition Drain-Pipe
+| jp_name = ダクト コースター (''Dakuto Kōsutā'', "Duct coaster")
 | image = Demolition_Drain-Pipe.png
 | world = [[Mekanos]]
 | number = 2 of 6

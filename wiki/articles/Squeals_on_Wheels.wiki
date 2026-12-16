@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Squeals on Wheels
+| jp_name = スクイール ホイール (''Sukuīru Hoīru'', "Squeal wheel")
 | image = Squeals_on_Wheels.png
 | world = [[Kremwood Forest]]
 | number = 3 of 6

@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Creepy Caverns
+| jp_name = おばけタルのどうくつ (''Obake Taru no Dōkutsu'', "Cave of ghost barrels")
 | image = Creepy_Caverns.png
 | world = [[Kaos Kore]]
 | number = 2 of 6

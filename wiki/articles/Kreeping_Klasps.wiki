@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Kreeping Klasps
+| jp_name = クラスプ ロープ (''Kurasupu Rōpu'', "Klasp rope")
 | image = Kreeping_Klasps.png
 | world = [[Cotton-Top Cove]]
 | number = 3 of 6

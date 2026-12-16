@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Kroctopus Krush
+| jp_name = みずべのかいぶつ クロクタプス (''Mizube no Kaibutsu Kurokutapusu'', "Kroctopus, the waterside monster")
 | image = Kroctopus_Krush.png
 | world = [[Razor Ridge]]
 | number = 6 of 6 (boss)

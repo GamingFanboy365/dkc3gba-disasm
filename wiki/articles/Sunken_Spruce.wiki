@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Sunken Spruce
+| jp_name = すいちゅうたんけん (''Suichū Tanken'', "Underwater expedition")
 | image = Sunken_Spruce.png
 | world = [[Pacifica]]
 | number = 3 of 7

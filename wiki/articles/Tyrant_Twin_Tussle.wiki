@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Tyrant Twin Tussle
+| jp_name = さいきょうのふたご (''Saikyō no Futago'', "The strongest twins")
 | image = Tyrant_Twin_Tussle.png
 | world = [[Krematoa]]
 | number = 3 of 5

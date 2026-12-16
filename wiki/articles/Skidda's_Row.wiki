@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Skidda's Row
+| jp_name = スリップ スリップ (''Surippu Surippu'', "Slip, slip")
 | image = Skidda's_Row.png
 | world = [[Lake Orangatanga]]
 | number = 4 of 6

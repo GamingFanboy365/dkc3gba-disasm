@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Knautilus
+| jp_name = いかりのかがくしゃ バロンクルール (''Ikari no Kagakusha Baron Kurūru'', "Baron K. Rool, the furious scientist")
 | image = Knautilus.png
 | world = [[Krematoa]]
 | number = boss

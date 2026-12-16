@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Krack Shot Kroc
+| jp_name = ねらわれたスクイッター (''Nerawareta Sukuittā'', "Squitter in the sights")
 | image = Krack_Shot_Kroc.png
 | world = [[K3]]
 | number = 4 of 6

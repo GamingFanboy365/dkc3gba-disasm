@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Kastle Kaos
+| jp_name = ふくしゅうのマシン カオス (''Fukushū no Mashin Kaosu'', "KAOS, the machine of revenge")
 | image = Kastle_Kaos.png
 | world = [[Kaos Kore]]
 | number = 6 of 6 (boss)

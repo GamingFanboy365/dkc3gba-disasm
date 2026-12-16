@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Floodlit Fish
+| jp_name = くらやみ すいちゅうめいろ (''Kurayami Suichū Meiro'', "Dark underwater maze")
 | image = Floodlit_Fish.png
 | world = [[Razor Ridge]]
 | number = 3 of 6

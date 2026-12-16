@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Rocket Barrel Ride
+| jp_name = タルでたきのぼり (''Taru de Takinobori'', "Up the falls by barrel")
 | image = Rocket_Barrel_Ride.png
 | world = [[Cotton-Top Cove]]
 | number = 2 of 6

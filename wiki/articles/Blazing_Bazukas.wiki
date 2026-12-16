@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Blazing Bazukas
+| jp_name = タルタルパニック (''Tarutaru Panikku'', "Barrel-barrel panic")
 | image = Blazing_Bazukas.png
 | world = [[Mekanos]]
 | number = 4 of 6

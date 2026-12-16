@@ -40,6 +40,40 @@ def is_kana(ch):
     return "\u3041" <= ch <= "\u30FF"
 
 
+KATA_FIX = {"り": "リ", "へ": "ヘ", "べ": "ベ", "ぺ": "ペ"}
+
+
+def is_kata(ch):
+    return "\u30A1" <= ch <= "\u30FA" or ch == "ー"
+
+
+def fix_katakana(s):
+    """The font has no katakana ri/he (and so no be/pe): the game draws the hiragana shapes, which look almost the
+    same. Restore the katakana inside katakana words: before katakana (but after hiragana only when that is a
+    particle, as in "no rifuto", since hiragana ri often ends a word: kowagari, anmari); after katakana (not he, which is also the
+    particle); ri also between katakana or a wave dash and a following wave dash."""
+    t = list(s)
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(t) - 1, -1, -1):
+            c = t[i]
+            if c not in KATA_FIX:
+                continue
+            prev = t[i - 1] if i else ""
+            nxt = t[i + 1] if i + 1 < len(t) else ""
+            hira_prev = "\u3041" <= prev <= "\u3096"
+            ri_word_end = (c == "り" and hira_prev and nxt not in "ァィゥェォャュョッ"
+                           and (prev not in "のがとをにはもでへや" or nxt in "アイウエオ"))
+            if ((is_kata(nxt) and not ri_word_end)
+                    or (c != "へ" and is_kata(prev))
+                    or (c == "り" and nxt == "～" and (is_kata(prev) or prev == "～"))
+                    or (c == "へ" and nxt == "～" and prev in ("", "\n", "、", "！"))):
+                t[i] = KATA_FIX[c]
+                changed = True
+    return "".join(t)
+
+
 def jp_decode(data, p):
     out = []
     while p + 1 < len(data):
@@ -68,7 +102,7 @@ def jp_decode(data, p):
         out.append(unicodedata.normalize("NFC", ch + JP_MARK.get(hi, "")))
         if hi and hi not in JP_MARK:
             out.append("{%02X}" % hi)
-    return "".join(out)
+    return fix_katakana("".join(out))
 
 
 def bank_strings(d, off):

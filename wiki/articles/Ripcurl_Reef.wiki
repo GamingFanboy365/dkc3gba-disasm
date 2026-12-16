@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Ripcurl Reef
+| jp_name = サンゴのもり (''Sango no Mori'', "Coral forest")
 | image = Ripcurl_Reef.png
 | world = [[Pacifica]]
 | number = 5 of 7

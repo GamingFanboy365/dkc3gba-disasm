@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Arich's Ambush
+| jp_name = きょうふのどくグモ アーリック (''Kyōfu no Dokugumo Ārikku'', "Arich, the dreaded venom spider")
 | image = Arich's_Ambush.png
 | world = [[Kremwood Forest]]
 | number = 6 of 6

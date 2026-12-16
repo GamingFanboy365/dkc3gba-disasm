@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Stampede Sprint
+| jp_name = ぼうそうエリー (''Bōsō Erī'', "Runaway Ellie")
 | image = Stampede_Sprint.png
 | world = [[Krematoa]]
 | number = 1 of 5 (plus the Knautilus)

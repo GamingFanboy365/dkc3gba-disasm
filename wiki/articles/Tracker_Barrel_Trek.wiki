@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Tracker Barrel Trek
+| jp_name = たきのぼり ふたたび (''Takinobori Futatabi'', "Up the falls again")
 | image = Tracker_Barrel_Trek.png
 | world = [[Cotton-Top Cove]]
 | number = 4 of 6

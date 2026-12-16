@@ -1207,9 +1207,11 @@ four versions (prototype screen 48).
     (Earlier notes and `tools/text.py` treated `0xFFFE` as an end too, so only the first page of 131 strings was shown.) `0xFE10`, `0xFE11`, `0xFE12` insert a number, the
     player's name and a second number (`XX`, `XXXXX`, `YY` in the English text).
   * There is no kanji. The font also lacks katakana ヘ and リ, so the hiragana へ/り are used in katakana words
-    (e.g. "カミソりけいこく", Razor Ridge).
+    (e.g. "カミソりけいこく", Razor Ridge; "べルチャ", Belcha). `text.fix_katakana` restores リ/ヘ/ベ/ペ in katakana
+    words from the neighbouring characters (not after a hiragana word ending in り, and not the particle へ), so the
+    extracted text reads カミソリけいこく, ベルチャ.
   * Japanese world names (string 0): クレミスとう (Northern Kremisphere), オランガタンガこ, クレムウッドのもり,
-    コットントップのいりえ, メカノスこうじょうのしま, ゆきやまK3, パシフィカのたきつぼ, カミソりけいこく,
+    コットントップのいりえ, メカノスこうじょうのしま, ゆきやまK3, パシフィカのたきつぼ, カミソリけいこく,
     カオスのかくれが, クレマトアとう.
   * The Music Player track names stay in English in JP.
 

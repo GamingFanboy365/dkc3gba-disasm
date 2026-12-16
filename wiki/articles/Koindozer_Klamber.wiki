@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Koindozer Klamber
+| jp_name = コインドーザーのもり (''Koindōzā no Mori'', "Koindozer's forest")
 | image = Koindozer_Klamber.png
 | world = [[Kaos Kore]]
 | number = 4 of 6

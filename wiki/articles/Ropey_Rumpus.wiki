@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Ropey Rumpus
+| jp_name = ロープでおおさわぎ (''Rōpu de Ōsawagi'', "Uproar on the ropes")
 | image = Ropey_Rumpus.png
 | world = [[Razor Ridge]]
 | number = 5 of 6

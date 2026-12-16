@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Lemguin Lunge
+| jp_name = レンギンのにわ (''Rengin no Niwa'', "Lemguin garden")
 | image = Lemguin_Lunge.png
 | world = [[K3]]
 | number = 5 of 6

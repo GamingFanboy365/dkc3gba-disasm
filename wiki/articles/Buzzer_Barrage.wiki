@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Buzzer Barrage
+| jp_name = とつげきコークス (''Totsugeki Kōkusu'', "Charge, Quawks!")
 | image = Buzzer_Barrage.png
 | world = [[Razor Ridge]]
 | number = 1 of 6

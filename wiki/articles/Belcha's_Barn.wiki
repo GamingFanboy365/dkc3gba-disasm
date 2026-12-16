@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Belcha's Barn
+| jp_name = きょだいタル ベルチャ (''Kyodai Taru Berucha'', "Belcha the giant barrel")
 | image = Belcha's_Barn.png
 | world = [[Lake Orangatanga]]
 | number = 6 of 6

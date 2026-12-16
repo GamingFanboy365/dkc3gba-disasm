@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Barbos's Barrier
+| jp_name = みずうみのばんにん バーボス (''Mizuumi no Bannin Bābosu'', "Barbos, guardian of the lake")
 | image = Barbos's_Barrier.png
 | world = [[Pacifica]]
 | number = 7 of 7 (boss)

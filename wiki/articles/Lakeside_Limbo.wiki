@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Lakeside Limbo
+| jp_name = みずうみのほとり (''Mizuumi no Hotori'', "By the lake")
 | image = Lakeside_Limbo.png
 | world = [[Lake Orangatanga]]
 | number = 1 of 6

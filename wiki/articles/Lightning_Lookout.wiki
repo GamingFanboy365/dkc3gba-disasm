@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Lightning Lookout
+| jp_name = カミナリにきをつけろ (''Kaminari ni Ki o Tsukero'', "Watch out for lightning!")
 | image = Lightning_Lookout.png
 | world = [[Kaos Kore]]
 | number = 3 of 6

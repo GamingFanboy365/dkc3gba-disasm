@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Bobbing Barrel Brawl
+| jp_name = おりこうエリー (''Orikō Erī'', "Clever Ellie")
 | image = Bobbing_Barrel_Brawl.png
 | world = [[Kremwood Forest]]
 | number = 5 of 6

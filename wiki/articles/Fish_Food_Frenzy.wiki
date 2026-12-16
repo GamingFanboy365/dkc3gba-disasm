@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Fish Food Frenzy
+| jp_name = はらペコ ニブラ (''Harapeko Nibura'', "Starving Nibbla")
 | image = Fish_Food_Frenzy.png
 | world = [[Cotton-Top Cove]]
 | number = 5 of 6

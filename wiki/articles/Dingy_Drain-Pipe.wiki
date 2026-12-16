@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Dingy Drain-Pipe
+| jp_name = よごれた はいすいこう (''Yogoreta Haisuikō'', "Dirty drain")
 | image = Dingy_Drain-Pipe.png
 | world = [[Pacifica]]
 | number = 1 of 7

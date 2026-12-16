@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Cliffside Blast
+| jp_name = タルたいほうのがけ (''Taru Taihō no Gake'', "Barrel-cannon cliff")
 | image = Cliffside_Blast.png
 | world = [[Pacifica]]
 | number = 4 of 7

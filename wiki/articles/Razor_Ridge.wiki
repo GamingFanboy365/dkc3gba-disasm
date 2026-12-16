@@ -47,7 +47,7 @@ The background of Benny's Chairlift (record 173) has a layer 288 pixels wide tha
 
 == Version differences ==
 * '''EU and JP vs US''': the object lists of Ropey Rumpus and of both Kong-Fused Cliffs bonus rooms differ from US. In the EU/JP code Kroctopus also checks whether the player is between its tentacles. See [[Regional differences]].
-* '''Names''': French ''Crête tranchante'', German ''Gipfelgrat'', Spanish ''Cumbre afilada'', Italian ''Cresta del Rasoio'', Japanese カミソりけいこく (the font has no katakana リ, so the hiragana り is used).
+* '''Names''': French ''Crête tranchante'', German ''Gipfelgrat'', Spanish ''Cumbre afilada'', Italian ''Cresta del Rasoio'', Japanese カミソリけいこく (the font has no katakana リ, so the hiragana り is used).
 * '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''':
 ** the chairlift nodes are wired differently in the node table: the unlock lists that retail keeps on the two chairlift nodes sit on separate in-between nodes;
 ** Floodlit Fish is never darkened and hitting a Gleamin' Bream does not light it;

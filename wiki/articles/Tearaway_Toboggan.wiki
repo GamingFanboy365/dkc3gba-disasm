@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Tearaway Toboggan
+| jp_name = とまらない とめられない (''Tomaranai Tomerarenai'', "Won't stop, can't be stopped")
 | image = Tearaway_Toboggan.png
 | world = [[K3]]
 | number = 2 of 6

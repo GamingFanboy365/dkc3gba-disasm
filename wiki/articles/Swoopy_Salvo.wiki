@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Swoopy Salvo
+| jp_name = スイーピーのもり (''Suīpī no Mori'', "Swoopy's forest")
 | image = Swoopy_Salvo.png
 | world = [[Krematoa]]
 | number = 4 of 5

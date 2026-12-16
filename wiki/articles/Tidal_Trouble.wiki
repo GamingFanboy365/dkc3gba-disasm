@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Tidal Trouble
+| jp_name = ながれにさからえ (''Nagare ni Sakarae'', "Swim against the current!")
 | image = Tidal_Trouble.png
 | world = [[Lake Orangatanga]]
 | number = 3 of 6

@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Springin' Spiders
+| jp_name = ジャンピング スパイダー (''Janpingu Supaidā'', "Jumping spider")
 | image = Springin'_Spiders.png
 | world = [[Kremwood Forest]]
 | number = 1 of 6

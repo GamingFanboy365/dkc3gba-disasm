@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Ripsaw Rage
+| jp_name = ハラハラのこぎり (''Harahara Nokogiri'', "Nail-biting saw")
 | image = Ripsaw_Rage.png
 | world = [[Mekanos]]
 | number = 3 of 6

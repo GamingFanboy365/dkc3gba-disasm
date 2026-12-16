@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Rocket Rush
+| jp_name = ポンコツロケットでゴー (''Ponkotsu Roketto de Gō'', "Off in a clunker rocket")
 | image = Rocket_Rush.png
 | world = [[Krematoa]]
 | number = 5 of 5

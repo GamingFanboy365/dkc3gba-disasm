@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Fire-Ball Frenzy
+| jp_name = ファイヤーボール カービン (''Faiyābōru Kābin'', "Fireball Karbine")
 | image = Fire-Ball_Frenzy.png
 | world = [[Mekanos]]
 | number = 1 of 6

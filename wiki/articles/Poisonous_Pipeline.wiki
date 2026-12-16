@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Poisonous Pipeline
+| jp_name = さかさまパイプライン (''Sakasama Paipurain'', "Upside-down pipeline")
 | image = Poisonous_Pipeline.png
 | world = [[Kaos Kore]]
 | number = 5 of 6

@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Squirt's Showdown
+| jp_name = げきりゅうのまもの スクワーター (''Gekiryū no Mamono Sukuwātā'', "Squirt, monster of the torrent")
 | image = Squirt's_Showdown.png
 | world = [[Cotton-Top Cove]]
 | number = 6 of 6

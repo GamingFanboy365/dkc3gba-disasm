@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Bleak's House
+| jp_name = K3のかいじん ブリーク (''K3 no Kaijin Burīku'', "Bleak, the phantom of K3")
 | image = Bleak's_House.png
 | world = [[K3]]
 | number = 6 of 6 (boss)

@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Stormy Seas
+| jp_name = あらしのまえ (''Arashi no Mae'', "Before the storm")
 | image = Stormy_Seas.png
 | world = [[Pacifica]]
 | number = 2 of 7

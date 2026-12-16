@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Barrel Drop Bounce
+| jp_name = ながれゆくタル (''Nagareyuku Taru'', "Drifting barrels")
 | image = Barrel_Drop_Bounce.png
 | world = [[K3]]
 | number = 3 of 6

@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Murky Mill
+| jp_name = こわがりエリー (''Kowagari Erī'', "Scaredy Ellie")
 | image = Murky_Mill.png
 | world = [[Lake Orangatanga]]
 | number = 5 of 6

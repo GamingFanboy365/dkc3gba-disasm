@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Kong-Fused Cliffs
+| jp_name = ファイヤーロープ パニック (''Faiyā Rōpu Panikku'', "Fire rope panic")
 | image = Kong-Fused_Cliffs.png
 | world = [[Razor Ridge]]
 | number = 2 of 6

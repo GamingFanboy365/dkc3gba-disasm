@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Konveyor Rope Klash
+| jp_name = コンベア ロープ (''Konbea Rōpu'', "Conveyor rope")
 | image = Konveyor_Rope_Klash.png
 | world = [[Kaos Kore]]
 | number = 1 of 6

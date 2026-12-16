@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Bazza's Blockade
+| jp_name = バッザーのみずうみ (''Bazzā no Mizuumi'', "Bazza's lake")
 | image = Bazza's_Blockade.png
 | world = [[Cotton-Top Cove]]
 | number = 1 of 6

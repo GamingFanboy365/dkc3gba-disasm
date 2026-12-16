@@ -82,7 +82,7 @@ JP strings (flag <code>0x2000</code>) are 16-bit:
 * The low byte is the glyph. <code>0x80</code>-<code>0xF6</code> are kana and punctuation in the order あいうえお...わをん, アイウエオ...ワンヲ, the small kana, then ・…～？！。、「」゛゜. Codes below <code>0x80</code> are the small font's Latin glyphs (from ASCII <code>0x20</code>); the dash <code>0x10</code> is used as the long-vowel mark, and <code>0x0000</code> is a space.
 * A high byte of <code>0x0E</code> or <code>0x0F</code> draws a dakuten or handakuten over the glyph.
 * <code>0xFFFF</code> new line, <code>0xFFFE</code> new dialogue page, <code>0xFFFD</code> end of string; <code>0xFE10</code>, <code>0xFE11</code> and <code>0xFE12</code> insert a number, the player's name and a second number.
-* There is no kanji, and the font has no katakana ヘ or リ, so the hiragana へ and り are used in katakana words (for example カミソりけいこく, Razor Ridge).
+* There is no kanji, and the font has no katakana ヘ or リ, so the hiragana へ and り (and べ, ぺ) are drawn in katakana words; their shapes are nearly the same. The ROM spells Razor Ridge カミソりけいこく and Belcha べルチャ. <code>tools/text.py</code> (<code>fix_katakana</code>) restores the katakana from the context: before or after katakana, except after a hiragana word ending in り (こわがりエリー) and the particle へ.
 * JP <code>GetFont</code> switches to font 4 (8x8) or font 5 (8x16) for these strings. The Music Player's track names stay in English.
 
 == Text cache and rendering ==

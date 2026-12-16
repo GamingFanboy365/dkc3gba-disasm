@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Kaos Karnage
+| jp_name = メカノスのきょうい カオス (''Mekanosu no Kyōi Kaosu'', "KAOS, the menace of Mekanos")
 | image = Kaos_Karnage.png
 | world = [[Mekanos]]
 | number = 6 of 6

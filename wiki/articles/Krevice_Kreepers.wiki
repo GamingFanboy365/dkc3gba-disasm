@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Krevice Kreepers
+| jp_name = クレバスをのぼれ (''Kurebasu o Nobore'', "Climb the crevasse!")
 | image = Krevice_Kreepers.png
 | world = [[K3]]
 | number = 1 of 6

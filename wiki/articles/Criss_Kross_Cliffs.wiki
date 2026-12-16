@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Criss Kross Cliffs
+| jp_name = タル100れんぱつ (''Taru 100 Renpatsu'', "100 barrels in a row")
 | image = Criss_Kross_Cliffs.png
 | world = [[Krematoa]]
 | number = 2 of 5

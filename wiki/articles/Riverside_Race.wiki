@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Riverside Race
+| jp_name = リバーサイドレース (''Ribāsaido Rēsu'', "Riverside race")
 | image = Riverside_Race.png
 | world = [[Kremwood Forest]]
 | number = 2 of 6

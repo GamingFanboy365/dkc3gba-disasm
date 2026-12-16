@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Doorstop Dash
+| jp_name = シャッターをかけぬけろ (''Shattā o Kakenukero'', "Dash through the shutters!")
 | image = Doorstop_Dash.png
 | world = [[Lake Orangatanga]]
 | number = 2 of 6

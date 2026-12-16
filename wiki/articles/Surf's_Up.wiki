@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Surf's Up
+| jp_name = ダクト サーフィン (''Dakuto Sāfin'', "Duct surfing")
 | image = Surf's_Up.png
 | world = [[Pacifica]]
 | number = 6 of 7

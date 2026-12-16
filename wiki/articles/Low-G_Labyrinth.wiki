@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Low-G Labyrinth
+| jp_name = ふわふわダクト (''Fuwafuwa Dakuto'', "Floaty duct")
 | image = Low-G_Labyrinth.png
 | world = [[Mekanos]]
 | number = 5 of 6

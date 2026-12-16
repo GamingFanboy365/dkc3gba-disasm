@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Pot Hole Panic
+| jp_name = ともだちがいっぱい (''Tomodachi ga Ippai'', "Lots of friends")
 | image = Pot_Hole_Panic.png
 | world = [[Razor Ridge]]
 | number = 4 of 6

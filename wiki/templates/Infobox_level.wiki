@@ -22,9 +22,13 @@
 |-
 ! Previous / next
 | {{{previous|}}} / {{{next|}}}
+{{#if:{{{jp_name|}}}|
+{{!}}-
+! Japanese name
+{{!}} {{{jp_name}}}}}
 |-
 ! Internal name
 | <code>{{{internal|}}}</code> (record {{{record|}}})
 |}[[Category:Levels]]</includeonly><noinclude>
-Infobox for a level. Parameters: name, image, world, number, type, music, animal, bonus, previous, next, internal (developer record name), record (level-table index).
+Infobox for a level. Parameters: name, jp_name (Japanese name with romanisation), image, world, number, type, music, animal, bonus, previous, next, internal (developer record name), record (level-table index).
 </noinclude>

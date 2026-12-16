@@ -1,5 +1,6 @@
 {{Infobox level
 | name = Barrel Shield Bust-Up
+| jp_name = タルのシールド (''Taru no Shīrudo'', "Barrel shield")
 | image = Barrel_Shield_Bust-Up.png
 | world = [[Kremwood Forest]]
 | number = 4 of 6
