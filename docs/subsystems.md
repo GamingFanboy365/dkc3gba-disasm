@@ -489,7 +489,7 @@ Most of it is a **player helper library**. It is called mainly from the Kong cod
   of type 1/4.
 - `+0x80` level status, 2 bits per level number (record +0x1C): new file = 1 everywhere, 2/3 = cleared (both count
   4 quarter-percent in GetCompletionQuarters; cheat bit 8 sets every level to 3).
-- `+0x90` level exit type: 1 normal finish (Level_FinishToMap), 2/3 boss defeated (3 when lead Kong +0x14 == 2),
+- `+0x90` level exit type: 1 the Kong was lost (Level_FailToMap; the world map then swaps the lead Kong), 2/3 boss defeated (3 when lead Kong +0x14 == 2),
   4 quit from the pause menu / bonus room quit.
 - `+0xC9` bit 0: title/music player/save select go straight to screen 3 (main menu) instead of the given screen
   (probably "Extras unlocked") [tentative].
@@ -884,7 +884,7 @@ message handlers and spawners. 44 classes identified (r2_c132.classes). Many cla
   - Draw order/layer switch with vertical direction (0x81/2 or 3 going down, 0x7F/1 going up).
   - The sprite scale (AnimChannel +8/+0xA) = 0x80 minus the distance travelled, clamped to 0xF6, so the ball shrinks with depth.
 - BleakDkBarrel (322): spawned only when the partner Kong is missing. It breaks with the shared DK-barrel effect (Barrel_SpawnBreakEffects).
-- BleakKong_SetRestartPoint (0x08074570) writes gGameState +0x52/+0x54/+0x5C/+0x60. It looks like a restart/checkpoint record. [tentative]
+- BleakKong_StartPartnerIcon (0x08074570) writes gGameState +0x52/+0x54/+0x5C/+0x60: the HUD animal-icon slot that HudAnimalIcon_Update reads. It flies the partner's head (bank 5 Kiddy, bank 7 Dixie) to the HUD corner when the partner joins.
 
 ### Squirt (323-326)
 - Squirt (323) is the only boss class in Squirt's Showdown. It uses four channels: mouth ring, eyes, face and water.
@@ -1504,7 +1504,9 @@ barrels and 0 for these classes.
     and track channel in state 0x11/0x12.
   - The first mixed channel stores into the buffer 0x03002850 and later channels add to it. Each mixed
     channel uses one unit of the budget.
-  - When the budget runs out, the remaining channels only advance (SndArm_SkipChannelFrame).
+  - Channels past the budget are not mixed. Separately, every frame after SndArm_Mix, SndArm_AdvanceSfxChannels and
+    SndArm_AdvanceMusicChannels advance every playing channel's sample position (SndArm_AdvanceChannel); the mixer
+    itself only reads the position.
   - When no channel was mixed, SndMix_ClearBuffer clears the buffer.
   - SndArm_HandleSampleEnd handles loop types: 1/3 stop the channel (state 0x10), 2/4 rewind by the loop length.
 - Snd_ResetTrackPitchBends fills 16 words at 0x03001420 with 0x2000. That is the usual pitch-bend centre
@@ -1672,7 +1674,6 @@ barrels and 0 for these classes.
 - Fake starts: 1 (0x0807BD44).
 - Still unknown: 0. Weakest names, marked [tentative]:
   - Sneek_ShouldStop / Sneek_StateStop (Ellie link inferred);
-  - TrackerBarrel_GetWarpEntry;
   - structural map walker names MapWalker_SetStatePose / MapWalker_ClearStateIfToNode.
 
 ## Room effects, object lists and world map (round 3: 0x08080000-0x0808FFFF)
@@ -2282,7 +2283,7 @@ These runs hold Thumb code with nothing pointing to it: no bl, no pointer and no
 - 080AEB98 (348): the rest of SndArm_CalcChannelStep, from its SMULL on.
 - 080AEF54 (56): Snd_ProcessSongRequest after its IWRAM calls. The code reaches it with the `mov r0, pc; adds r0, #7; mov lr, r0; bx r0` return-address pattern.
 - 080DF422 (114): a 2-byte pad, then `__muldi3`, which is already in us.sym. It is called from undecoded soft-float code at 080DE2EC.
-- 080ADCCC (20): `SndArm_SkipFrameMusicChannels`. It and `SndArm_SkipFrameSfxChannels` (080ADCB4) are reached only through their IWRAM copies at 0x03002BEC and 0x03002BD4.
+- 080ADCCC (20): `SndArm_AdvanceMusicChannels`. It and `SndArm_AdvanceSfxChannels` (080ADCB4) are reached only through their IWRAM copies at 0x03002BEC and 0x03002BD4.
 - 08029914 (28): `KaosHead_StateAttach`. It is not unreferenced: KaosHead_Init stores it as a state routine (literal at 080297C4).
 
 #### Literal pools: 3 runs, 64 bytes
@@ -2917,7 +2918,7 @@ mprec -> _calloc_r -> _malloc_r -> _sbrk_r -> _sbrk) -> `AGBPrint`, then `AGBPri
   The prototype only stops and restarts DMA1.
 - SndArm_Mix uses a 0x24-byte stack frame (retail 0x28).
 - **Level / bonus-room loop hook.** EnterLevel and the bonus-room loop test byte 0x030002F8. If it is set and the
-  room is in normal play (Level_IsInPlay / BonusRoom_IsInPlay, i.e. state field 0) and not leaving, they call
+  room is still in its opening state (Level_IsOpening / BonusRoom_IsStateZero, state field 0, the opening iris) and not leaving, they call
   0x080163E0, which clears byte +0xE5 of the struct pointed to by 0x03001268. IrqVBlank also tests 0x030002F8 and
   calls 0x08016004, which uses IME. Frontend_EnterScreen clears the flag.
   Retail has neither the flag test nor the call. The two predicates survive in US as dead raw code (0x080A74FC,
@@ -3327,7 +3328,7 @@ All addresses are US unless stated. EU/JP code is the same apart from text ids a
 
 * EU: same data and logic (tables at `0x0870ED00`, ...); text ids +2; in `gLanguage` 1 the BEST SCORE text uses
   font 0. EU/JP `SwankyDash_Update` creates the GET READY/GO/TIME UP sprites with font 1 (US 3) and the pause cursor
-  through `Pause_CreateCursorSprite`. JP `HutSwanky_SayResult` converts the numbers with `Str_ConvertToText16`.
+  through `Pause_CreatePausedSprite`. JP `HutSwanky_SayResult` converts the numbers with `Str_ConvertToText16`.
 
 ### Still unknown
 

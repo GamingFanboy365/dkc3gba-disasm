@@ -6816,7 +6816,7 @@ Level_ExitAfterDeath:
 _08062F70:
 	.word gBackground
 _08062F74:
-	bl Level_FinishToMap
+	bl Level_FailToMap
 _08062F78:
 	pop {r0}
 	bx r0

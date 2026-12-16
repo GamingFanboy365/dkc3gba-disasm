@@ -11977,8 +11977,8 @@ _08085C62:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start WorldMapPartner_IsInCraft
-WorldMapPartner_IsInCraft:
+	thumb_func_start WorldMapPartner_IsInWaterCraft
+WorldMapPartner_IsInWaterCraft:
 	push {lr}
 	bl WorldMapPartner_IsInVehicle
 	cmp r0, #0
@@ -24247,8 +24247,8 @@ _0808BBFE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start WorldMap_IsStateZero
-WorldMap_IsStateZero:
+	thumb_func_start WorldMap_IsOpening
+WorldMap_IsOpening:
 	push {lr}
 	movs r1, #0
 	ldr r0, _0808BC1C @ =gWorldMap

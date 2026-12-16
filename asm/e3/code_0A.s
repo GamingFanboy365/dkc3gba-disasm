@@ -2119,7 +2119,7 @@ _080A1078:
 	bl Level_IsLeaving
 	cmp r0, #0
 	bne _080A10C8
-	bl Level_IsInPlay
+	bl Level_IsOpening
 	cmp r0, #0
 	bne _080A10C8
 	bl Link_ReleaseFrame
@@ -2616,8 +2616,8 @@ _080A146E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start GameMode_IsPhaseZero
-GameMode_IsPhaseZero:
+	thumb_func_start GameMode_IsOpening
+GameMode_IsOpening:
 	push {lr}
 	ldr r0, _080A1488 @ =gGameMode
 	ldr r0, [r0]
@@ -2631,10 +2631,10 @@ GameMode_IsPhaseZero:
 _080A1488:
 	.word gGameMode
 _080A148C:
-	bl Level_IsInPlay
+	bl Level_IsOpening
 	b _080A149A
 _080A1492:
-	bl BonusRoom_IsInPlay
+	bl BonusRoom_IsStateZero
 	b _080A149A
 _080A1498:
 	movs r0, #0
@@ -2664,8 +2664,8 @@ _080A14BA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Level_IsInPlay
-Level_IsInPlay:
+	thumb_func_start Level_IsOpening
+Level_IsOpening:
 	push {lr}
 	ldr r0, _080A14D0 @ =gLevelState
 	ldr r0, [r0]
@@ -2919,8 +2919,8 @@ Level_ExitToMap:
 _080A1680:
 	.word gLevelState
 
-	thumb_func_start Level_BossDefeatedToMap
-Level_BossDefeatedToMap:
+	thumb_func_start Level_ClearToMap
+Level_ClearToMap:
 	push {lr}
 	ldr r1, _080A1694 @ =gGameState
 	ldr r0, [r1, #0x14]
@@ -2941,8 +2941,8 @@ _080A169C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Level_FinishToMap
-Level_FinishToMap:
+	thumb_func_start Level_FailToMap
+Level_FailToMap:
 	push {lr}
 	ldr r0, _080A16BC @ =gGameState
 	adds r0, #0x90
@@ -3696,7 +3696,7 @@ LevelPause_Run:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080A1BD0
-	bl Pause_CreateCursorSprite
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	str r0, [r1]
 _080A1BD0:
@@ -3904,7 +3904,7 @@ CobraPause_Run:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080A1D68
-	bl Pause_CreateCursorSprite
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	str r0, [r1]
 _080A1D68:
@@ -4052,8 +4052,8 @@ _080A1E78:
 _080A1E7C:
 	.word 0x03000928
 
-	thumb_func_start Pause_CreateCursorSprite
-Pause_CreateCursorSprite:
+	thumb_func_start Pause_CreatePausedSprite
+Pause_CreatePausedSprite:
 	push {r4, lr}
 	movs r0, #0x1e
 	bl Sprite_CreateDefault
@@ -11600,7 +11600,7 @@ _080A566C:
 	bl BonusRoom_IsLeaving
 	cmp r0, #0
 	bne _080A56A6
-	bl BonusRoom_IsInPlay
+	bl BonusRoom_IsStateZero
 	cmp r0, #0
 	bne _080A56A6
 	bl Link_ReleaseFrame
@@ -12716,8 +12716,8 @@ _080A5F92:
 _080A5F98:
 	.word 0x03001368
 
-	thumb_func_start BonusRoom_IsInPlay
-BonusRoom_IsInPlay:
+	thumb_func_start BonusRoom_IsStateZero
+BonusRoom_IsStateZero:
 	push {lr}
 	ldr r0, _080A5FAC @ =gBonusRoom
 	ldr r0, [r0]
@@ -15872,8 +15872,8 @@ SndArm_MixChannel:
 	ldr r2, [sp, #0x18]
 	ldr pc, [sp, #0xc]
 
-	arm_func_start SndArm_SkipFrameSfxChannels
-SndArm_SkipFrameSfxChannels:
+	arm_func_start SndArm_AdvanceSfxChannels
+SndArm_AdvanceSfxChannels:
 	stmdb sp!, {lr}
 	ldr fp, _080A8204 @ =0x080E1A5C
 	ldr fp, [fp]
@@ -15881,8 +15881,8 @@ SndArm_SkipFrameSfxChannels:
 	add sl, sl, fp
 	b _080A7908
 
-	arm_func_start SndArm_SkipFrameMusicChannels
-SndArm_SkipFrameMusicChannels:
+	arm_func_start SndArm_AdvanceMusicChannels
+SndArm_AdvanceMusicChannels:
 	stmdb sp!, {lr}
 	ldr fp, _080A820C @ =0x080E1A54
 	ldr fp, [fp]
@@ -15891,16 +15891,16 @@ SndArm_SkipFrameMusicChannels:
 _080A7908:
 	ldrb r2, [sl, -fp]
 	cmp r2, #0x11
-	bleq SndArm_SkipChannelFrame
+	bleq SndArm_AdvanceChannel
 	cmp r2, #0x12
-	bleq SndArm_SkipChannelFrame
+	bleq SndArm_AdvanceChannel
 	subs fp, fp, #0x30
 	bgt _080A7908
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start SndArm_SkipChannelFrame
-SndArm_SkipChannelFrame:
+	arm_func_start SndArm_AdvanceChannel
+SndArm_AdvanceChannel:
 	sub r0, sl, fp
 	ldr r7, [r0, #8]
 	movs r7, r7

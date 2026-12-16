@@ -12,7 +12,7 @@
 * <code>TrackerBarrel_StateIdle</code>: the barrel waits for the player.
 * When a Kong enters (message 4) it holds the Kong for 30 frames and then blasts them up with sound 9 (<code>TrackerBarrel_StateLoaded</code>, <code>Player_BlastFromBarrel</code>). The blast speed comes from the placement: the square root of placement +0xE × 0x8C.
 * <code>TrackerBarrel_StateTrack</code>: the barrel follows the player's x position, re-arms after 8 frames, and goes back to waiting at the ends of its range (placement +4, +0xA and +0xC).
-* Placement +0x12 is stored as the player's warp entry when the barrel fires (<code>TrackerBarrel_GetWarpEntry</code>).
+* Placement +0x12 (1 in every placement) is stored in the player data when the barrel fires (<code>TrackerBarrel_GetCameraFlag</code>). While that byte is set, the blasted Kong keeps its own camera style instead of switching to style 9 once it is falling or 32 px above the launch point.
 
 == Totals ==
 14 in the US version, all in [[Tracker Barrel Trek]]: 10 in the level and 4 in its bonus rooms.

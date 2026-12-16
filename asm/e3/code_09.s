@@ -15807,7 +15807,7 @@ _080976CA:
 	cmp r2, #0
 	beq _080976D4
 	adds r0, r5, #0
-	bl HutBarter_OpenMirrorMenu
+	bl HutBarter_OpenLendMirrorMenu
 _080976D4:
 	adds r0, r5, #0
 	bl HutBarter_UpdateMenu
@@ -15900,7 +15900,7 @@ _0809777E:
 	cmp r2, #0
 	beq _08097788
 	adds r0, r5, #0
-	bl HutBarter_OpenWrenchMenu
+	bl HutBarter_OpenMirrorBackMenu
 _08097788:
 	adds r0, r5, #0
 	bl HutBarter_UpdateMenu
@@ -15941,7 +15941,7 @@ _080977C8:
 	cmp r2, #0
 	beq _080977D2
 	adds r0, r5, #0
-	bl HutBarter_OpenSwapMenu
+	bl HutBarter_OpenBuyBackMenu
 _080977D2:
 	adds r0, r5, #0
 	bl HutBarter_UpdateMenu
@@ -16079,8 +16079,8 @@ HutBarter_Draw:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start HutBarter_OpenMirrorMenu
-HutBarter_OpenMirrorMenu:
+	thumb_func_start HutBarter_OpenLendMirrorMenu
+HutBarter_OpenLendMirrorMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
@@ -16106,8 +16106,8 @@ _08097904:
 _08097908:
 	.word 0x0872FB80
 
-	thumb_func_start HutBarter_OpenWrenchMenu
-HutBarter_OpenWrenchMenu:
+	thumb_func_start HutBarter_OpenMirrorBackMenu
+HutBarter_OpenMirrorBackMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
@@ -16133,8 +16133,8 @@ _0809793C:
 _08097940:
 	.word 0x0872FBB8
 
-	thumb_func_start HutBarter_OpenSwapMenu
-HutBarter_OpenSwapMenu:
+	thumb_func_start HutBarter_OpenBuyBackMenu
+HutBarter_OpenBuyBackMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
@@ -21824,7 +21824,7 @@ _0809A5D2:
 	cmp r0, #0
 	beq _0809A5F0
 	ldr r0, [r6, #0x50]
-	bl HutFunky_IsChoiceUnlocked
+	bl HutFunky_CanSelectNextVehicle
 	cmp r0, #0
 	beq _0809A5F0
 	ldr r0, [r6, #0x50]
@@ -22525,8 +22525,8 @@ _0809AB4C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start HutFunky_IsChoiceUnlocked
-HutFunky_IsChoiceUnlocked:
+	thumb_func_start HutFunky_CanSelectNextVehicle
+HutFunky_CanSelectNextVehicle:
 	push {lr}
 	cmp r0, #4
 	bgt _0809AB80
@@ -31912,8 +31912,8 @@ _0809F03C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Motion_StepCounter
-Motion_StepCounter:
+	thumb_func_start Motion_AccelToSpeed
+Motion_AccelToSpeed:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldrh r5, [r2, #2]
@@ -31982,7 +31982,7 @@ _0809F0AC:
 	.word _0809F1CE
 _0809F0C8:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -32010,7 +32010,7 @@ _0809F0F4:
 	b _0809F154
 _0809F0FC:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r2, #2
 	ldrsh r1, [r4, r2]
 	ldrh r0, [r4, #0x34]
@@ -32030,7 +32030,7 @@ _0809F11A:
 	b _0809F27C
 _0809F122:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -32069,7 +32069,7 @@ _0809F162:
 	b _0809F27C
 _0809F16A:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r2, #2
 	ldrsh r1, [r4, r2]
 	ldrh r0, [r4, #0x34]
@@ -32139,7 +32139,7 @@ _0809F1CE:
 	adds r0, r0, r1
 	str r0, [r7]
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]

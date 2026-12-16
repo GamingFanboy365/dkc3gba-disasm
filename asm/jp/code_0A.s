@@ -2393,7 +2393,7 @@ _080A131A:
 	cmp r0, #0
 	beq _080A1338
 	ldr r0, [r7, #0x78]
-	bl HutFunky_IsChoiceUnlocked
+	bl HutFunky_CanSelectNextVehicle
 	cmp r0, #0
 	beq _080A1338
 	ldr r0, [r7, #0x78]
@@ -3376,8 +3376,8 @@ _080A1AC8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start HutFunky_IsChoiceUnlocked
-HutFunky_IsChoiceUnlocked:
+	thumb_func_start HutFunky_CanSelectNextVehicle
+HutFunky_CanSelectNextVehicle:
 	push {lr}
 	cmp r0, #4
 	bgt _080A1AFC
@@ -13329,8 +13329,8 @@ _080A63E0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Motion_StepCounter
-Motion_StepCounter:
+	thumb_func_start Motion_AccelToSpeed
+Motion_AccelToSpeed:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldrh r5, [r2, #2]
@@ -13399,7 +13399,7 @@ _080A6450:
 	.word _080A6572
 _080A646C:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -13427,7 +13427,7 @@ _080A6498:
 	b _080A64F8
 _080A64A0:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r2, #2
 	ldrsh r1, [r4, r2]
 	ldrh r0, [r4, #0x34]
@@ -13447,7 +13447,7 @@ _080A64BE:
 	b _080A6620
 _080A64C6:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -13486,7 +13486,7 @@ _080A6506:
 	b _080A6620
 _080A650E:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r2, #2
 	ldrsh r1, [r4, r2]
 	ldrh r0, [r4, #0x34]
@@ -13556,7 +13556,7 @@ _080A6572:
 	adds r0, r0, r1
 	str r0, [r7]
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -18100,8 +18100,8 @@ _080A89EA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start GameMode_IsPhaseZero
-GameMode_IsPhaseZero:
+	thumb_func_start GameMode_IsOpening
+GameMode_IsOpening:
 	push {lr}
 	ldr r0, _080A8A04 @ =gGameMode
 	ldr r0, [r0]
@@ -18115,7 +18115,7 @@ GameMode_IsPhaseZero:
 _080A8A04:
 	.word gGameMode
 _080A8A08:
-	bl Level_IsPhaseZero
+	bl Level_IsOpening
 	b _080A8A16
 _080A8A0E:
 	bl BonusRoom_IsStateZero
@@ -18148,8 +18148,8 @@ _080A8A36:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Level_IsPhaseZero
-Level_IsPhaseZero:
+	thumb_func_start Level_IsOpening
+Level_IsOpening:
 	push {lr}
 	ldr r0, _080A8A4C @ =gLevelState
 	ldr r0, [r0]
@@ -18401,8 +18401,8 @@ Level_ExitToMap:
 _080A8BF8:
 	.word gLevelState
 
-	thumb_func_start Level_BossDefeatedToMap
-Level_BossDefeatedToMap:
+	thumb_func_start Level_ClearToMap
+Level_ClearToMap:
 	push {lr}
 	ldr r1, _080A8C0C @ =gGameState
 	ldr r0, [r1, #0x14]
@@ -18423,8 +18423,8 @@ _080A8C14:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Level_FinishToMap
-Level_FinishToMap:
+	thumb_func_start Level_FailToMap
+Level_FailToMap:
 	push {lr}
 	ldr r0, _080A8C34 @ =gGameState
 	adds r0, #0x90
@@ -19284,7 +19284,7 @@ LevelPause_Run:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080A920C
-	bl Pause_CreateCursorSprite
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	str r0, [r1]
 _080A920C:
@@ -19586,7 +19586,7 @@ CobraPause_Run:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080A9460
-	bl Pause_CreateCursorSprite
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	str r0, [r1]
 _080A9460:
@@ -19734,8 +19734,8 @@ _080A9570:
 _080A9574:
 	.word 0x03000898
 
-	thumb_func_start Pause_CreateCursorSprite
-Pause_CreateCursorSprite:
+	thumb_func_start Pause_CreatePausedSprite
+Pause_CreatePausedSprite:
 	push {r4, lr}
 	movs r0, #0x1e
 	bl Sprite_CreateDefault
@@ -31917,8 +31917,8 @@ SndArm_MixChannel:
 	ldr r2, [sp, #0x18]
 	ldr pc, [sp, #0xc]
 
-	arm_func_start SndArm_SkipFrameSfxChannels
-SndArm_SkipFrameSfxChannels:
+	arm_func_start SndArm_AdvanceSfxChannels
+SndArm_AdvanceSfxChannels:
 	stmdb sp!, {lr}
 	ldr fp, _080AFA90 @ =0x080E4F00
 	ldr fp, [fp]
@@ -31926,8 +31926,8 @@ SndArm_SkipFrameSfxChannels:
 	add sl, sl, fp
 	b _080AF318
 
-	arm_func_start SndArm_SkipFrameMusicChannels
-SndArm_SkipFrameMusicChannels:
+	arm_func_start SndArm_AdvanceMusicChannels
+SndArm_AdvanceMusicChannels:
 	stmdb sp!, {lr}
 	ldr fp, _080AFA98 @ =0x080E4EF8
 	ldr fp, [fp]
@@ -31936,16 +31936,16 @@ SndArm_SkipFrameMusicChannels:
 _080AF318:
 	ldrb r2, [sl, -fp]
 	cmp r2, #0x11
-	bleq SndArm_SkipChannelFrame
+	bleq SndArm_AdvanceChannel
 	cmp r2, #0x12
-	bleq SndArm_SkipChannelFrame
+	bleq SndArm_AdvanceChannel
 	subs fp, fp, #0x28
 	bgt _080AF318
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start SndArm_SkipChannelFrame
-SndArm_SkipChannelFrame:
+	arm_func_start SndArm_AdvanceChannel
+SndArm_AdvanceChannel:
 	sub r0, sl, fp
 	ldr r7, [r0, #8]
 	movs r7, r7

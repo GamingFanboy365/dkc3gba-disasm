@@ -865,8 +865,8 @@ _080A06A8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start HutFunky_IsChoiceUnlocked
-HutFunky_IsChoiceUnlocked:
+	thumb_func_start HutFunky_CanSelectNextVehicle
+HutFunky_CanSelectNextVehicle:
 	push {lr}
 	cmp r0, #4
 	bgt _080A06DC
@@ -10692,8 +10692,8 @@ _080A4ED4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Motion_StepCounter
-Motion_StepCounter:
+	thumb_func_start Motion_AccelToSpeed
+Motion_AccelToSpeed:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldrh r5, [r2, #2]
@@ -10762,7 +10762,7 @@ _080A4F44:
 	.word _080A5066
 _080A4F60:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -10790,7 +10790,7 @@ _080A4F8C:
 	b _080A4FEC
 _080A4F94:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r2, #2
 	ldrsh r1, [r4, r2]
 	ldrh r0, [r4, #0x34]
@@ -10810,7 +10810,7 @@ _080A4FB2:
 	b _080A5114
 _080A4FBA:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -10849,7 +10849,7 @@ _080A4FFA:
 	b _080A5114
 _080A5002:
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r2, #2
 	ldrsh r1, [r4, r2]
 	ldrh r0, [r4, #0x34]
@@ -10919,7 +10919,7 @@ _080A5066:
 	adds r0, r0, r1
 	str r0, [r7]
 	adds r0, r4, #0
-	bl Motion_StepCounter
+	bl Motion_AccelToSpeed
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	ldrh r0, [r4, #0x34]
@@ -15432,8 +15432,8 @@ _080A74AA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start GameMode_IsPhaseZero
-GameMode_IsPhaseZero:
+	thumb_func_start GameMode_IsOpening
+GameMode_IsOpening:
 	push {lr}
 	ldr r0, _080A74C4 @ =gGameMode
 	ldr r0, [r0]
@@ -15447,7 +15447,7 @@ GameMode_IsPhaseZero:
 _080A74C4:
 	.word gGameMode
 _080A74C8:
-	bl Level_IsPhaseZero
+	bl Level_IsOpening
 	b _080A74D6
 _080A74CE:
 	bl BonusRoom_IsStateZero
@@ -15480,8 +15480,8 @@ _080A74F6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Level_IsPhaseZero
-Level_IsPhaseZero:
+	thumb_func_start Level_IsOpening
+Level_IsOpening:
 	push {lr}
 	ldr r0, _080A750C @ =gLevelState
 	ldr r0, [r0]
@@ -15733,8 +15733,8 @@ Level_ExitToMap:
 _080A76B8:
 	.word gLevelState
 
-	thumb_func_start Level_BossDefeatedToMap
-Level_BossDefeatedToMap:
+	thumb_func_start Level_ClearToMap
+Level_ClearToMap:
 	push {lr}
 	ldr r1, _080A76CC @ =gGameState
 	ldr r0, [r1, #0x14]
@@ -15755,8 +15755,8 @@ _080A76D4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Level_FinishToMap
-Level_FinishToMap:
+	thumb_func_start Level_FailToMap
+Level_FailToMap:
 	push {lr}
 	ldr r0, _080A76F4 @ =gGameState
 	adds r0, #0x90
@@ -16564,7 +16564,7 @@ LevelPause_Run:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080A7C5C
-	bl Pause_CreateCursorSprite
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	str r0, [r1]
 _080A7C5C:
@@ -16848,7 +16848,7 @@ CobraPause_Run:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080A7E8C
-	bl Pause_CreateCursorSprite
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	str r0, [r1]
 _080A7E8C:
@@ -16996,8 +16996,8 @@ _080A7F9C:
 _080A7FA0:
 	.word 0x03000898
 
-	thumb_func_start Pause_CreateCursorSprite
-Pause_CreateCursorSprite:
+	thumb_func_start Pause_CreatePausedSprite
+Pause_CreatePausedSprite:
 	push {r4, lr}
 	movs r0, #0x1e
 	bl Sprite_CreateDefault
@@ -29136,8 +29136,8 @@ SndArm_MixChannel:
 	ldr r2, [sp, #0x18]
 	ldr pc, [sp, #0xc]
 
-	arm_func_start SndArm_SkipFrameSfxChannels
-SndArm_SkipFrameSfxChannels:
+	arm_func_start SndArm_AdvanceSfxChannels
+SndArm_AdvanceSfxChannels:
 	stmdb sp!, {lr}
 	ldr fp, _080AE458 @ =0x080E38C0
 	ldr fp, [fp]
@@ -29145,8 +29145,8 @@ SndArm_SkipFrameSfxChannels:
 	add sl, sl, fp
 	b _080ADCE0
 
-	arm_func_start SndArm_SkipFrameMusicChannels
-SndArm_SkipFrameMusicChannels:
+	arm_func_start SndArm_AdvanceMusicChannels
+SndArm_AdvanceMusicChannels:
 	stmdb sp!, {lr}
 	ldr fp, _080AE460 @ =0x080E38B8
 	ldr fp, [fp]
@@ -29155,16 +29155,16 @@ SndArm_SkipFrameMusicChannels:
 _080ADCE0:
 	ldrb r2, [sl, -fp]
 	cmp r2, #0x11
-	bleq SndArm_SkipChannelFrame
+	bleq SndArm_AdvanceChannel
 	cmp r2, #0x12
-	bleq SndArm_SkipChannelFrame
+	bleq SndArm_AdvanceChannel
 	subs fp, fp, #0x28
 	bgt _080ADCE0
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start SndArm_SkipChannelFrame
-SndArm_SkipChannelFrame:
+	arm_func_start SndArm_AdvanceChannel
+SndArm_AdvanceChannel:
 	sub r0, sl, fp
 	ldr r7, [r0, #8]
 	movs r7, r7

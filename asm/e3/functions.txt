@@ -3338,7 +3338,7 @@
 08072620 thumb BleakKong_Destroy
 08072624 thumb BleakKong_ApplyInput
 08072698 thumb BleakKong_UpdateBlink
-080726E4 thumb BleakKong_SetRestartPoint
+080726E4 thumb BleakKong_StartPartnerIcon
 0807271C thumb BleakKong_HandleContacts
 080727BC thumb BleakKong_ClampX
 08072814 thumb BleakKong_SetWalkAnim
@@ -3385,7 +3385,7 @@
 08073BB4 thumb TrackerBarrel_Update
 08073BC8 thumb TrackerBarrel_Destroy
 08073BCC thumb TrackerBarrel_HandleMessage
-08073BF0 thumb TrackerBarrel_GetWarpEntry
+08073BF0 thumb TrackerBarrel_GetCameraFlag
 08073BF8 thumb TrackerBarrel_StateIdle
 08073C18 thumb TrackerBarrel_StateLoaded
 08073CD4 thumb TrackerBarrel_StateTrack
@@ -3815,7 +3815,7 @@
 0807F08C thumb RoomFxLakeside_FrameUnused
 0807F100 thumb RoomFxLakeside_SplitPriority
 0807F190 thumb RoomFxLakeside_DrawSurfaceBg2
-0807F344 thumb RoomFxLakeside_DrawSurfaceBg3
+0807F344 thumb RoomFxLakeside_DrawSkyBg3
 0807F4C8 thumb RoomFxLakeside_SplitBlend
 0807F52C thumb OamStretch_InitHdma
 0807F578 thumb OamStretch_Frame
@@ -4098,7 +4098,7 @@
 08085BF0 thumb WorldMapPartner_StartCannon
 08085C0C thumb WorldMapPartner_IsRoaming
 08085C40 thumb WorldMapPartner_IsInVehicle
-08085C68 thumb WorldMapPartner_IsInCraft
+08085C68 thumb WorldMapPartner_IsInWaterCraft
 08085C90 thumb WorldMapPartner_IsOnCableCar
 08085CB8 thumb WorldMapPartner_IsInHopZone
 08085CE8 thumb WorldMapPartner_UpdateLayer
@@ -4306,7 +4306,7 @@
 0808BA6C thumb WorldMap_CreateNameText
 0808BAD0 thumb WorldMap_GetLevelResultKind
 0808BB78 thumb WorldMap_IsAreaBossDone
-0808BC04 thumb WorldMap_IsStateZero
+0808BC04 thumb WorldMap_IsOpening
 0808BC20 thumb WorldMap_IsStateTwo
 0808BC3C thumb WorldMapEvent_Set
 0808BC4C thumb WorldMapEvent_Clear
@@ -4838,9 +4838,9 @@
 08097518 thumb HutBarter_Init
 080975D0 thumb HutBarter_Update
 080978D0 thumb HutBarter_Draw
-080978D4 thumb HutBarter_OpenMirrorMenu
-0809790C thumb HutBarter_OpenWrenchMenu
-08097944 thumb HutBarter_OpenSwapMenu
+080978D4 thumb HutBarter_OpenLendMirrorMenu
+0809790C thumb HutBarter_OpenMirrorBackMenu
+08097944 thumb HutBarter_OpenBuyBackMenu
 0809797C thumb HutBarter_UpdateMenu
 08097998 thumb HutBarter_CloseMenu
 080979A4 thumb HutBazaar_Init
@@ -4935,7 +4935,7 @@
 0809AAA8 thumb HutFunky_AllChallengesWon
 0809AADC thumb HutFunky_InitPrizeIcons
 0809AB40 thumb HutFunky_CanSelectPrevVehicle
-0809AB50 thumb HutFunky_IsChoiceUnlocked
+0809AB50 thumb HutFunky_CanSelectNextVehicle
 0809AB88 thumb HutFunky_WalkPlayerTo
 0809ABB0 thumb HutSwanky_Init
 0809AD58 thumb HutSwanky_Update
@@ -5153,7 +5153,7 @@
 0809EE68 thumb Motion_InitType5
 0809EE78 thumb Motion_Init
 0809EF80 thumb Motion_Apply
-0809F044 thumb Motion_StepCounter
+0809F044 thumb Motion_AccelToSpeed
 0809F084 thumb Motion_UpdatePatrol
 0809F284 thumb Motion_GetSpeedRatio
 0809F2B0 thumb Motion_GetVelXRatio
@@ -5212,9 +5212,9 @@
 080A1410 thumb ScreenShake_Start
 080A1428 thumb ScreenShake_StartLayers
 080A1444 thumb GameMode_IsLeaving
-080A1474 thumb GameMode_IsPhaseZero
+080A1474 thumb GameMode_IsOpening
 080A14A0 thumb Level_IsLeaving
-080A14C0 thumb Level_IsInPlay
+080A14C0 thumb Level_IsOpening
 080A14DC thumb Checkpoint_ClearForLevel
 080A153C thumb Level_StartLeaving
 080A154C thumb PlayTime_Tick
@@ -5224,8 +5224,8 @@
 080A161C thumb Checkpoint_IsSavedStale
 080A1658 thumb Level_QuitToMap
 080A1670 thumb Level_ExitToMap
-080A1684 thumb Level_BossDefeatedToMap
-080A16A8 thumb Level_FinishToMap
+080A1684 thumb Level_ClearToMap
+080A16A8 thumb Level_FailToMap
 080A16C0 thumb Room_GetLevelSlot
 080A171C thumb Room_GetBonusCoinId
 080A1730 thumb Room_GetDkCoinId
@@ -5258,7 +5258,7 @@
 080A1D54 thumb CobraPause_Run
 080A1DE4 thumb CobraPause_Close
 080A1E2C thumb ActorFreeze_ApplyRequests
-080A1E80 thumb Pause_CreateCursorSprite
+080A1E80 thumb Pause_CreatePausedSprite
 080A1EA4 thumb Level_SetClearedByLeadKong
 080A1EE0 thumb Boss_SetDefeated
 080A1F20 thumb Room_IsLevelCleared2
@@ -5409,7 +5409,7 @@
 080A5C78 thumb BonusIntro_Init
 080A5E04 thumb BonusIntro_Update
 080A5EBC thumb BonusIntro_Run
-080A5F9C thumb BonusRoom_IsInPlay
+080A5F9C thumb BonusRoom_IsStateZero
 080A5FB8 thumb BonusRoom_IsLeaving
 080A5FD8 thumb BonusRoom_IsFailed
 080A601C thumb BonusRoom_WinEx
@@ -5450,9 +5450,9 @@
 080A771C arm SndArm_StartChannel
 080A7768 arm SndArm_Mix
 080A78A8 arm SndArm_MixChannel
-080A78DC arm SndArm_SkipFrameSfxChannels
-080A78F4 arm SndArm_SkipFrameMusicChannels
-080A792C arm SndArm_SkipChannelFrame
+080A78DC arm SndArm_AdvanceSfxChannels
+080A78F4 arm SndArm_AdvanceMusicChannels
+080A792C arm SndArm_AdvanceChannel
 080A7A54 arm SndArm_UpdateSfxEnvelopes
 080A7A70 arm SndArm_UpdateMusicEnvelopes
 080A7AAC arm SndArm_StepEnvelope

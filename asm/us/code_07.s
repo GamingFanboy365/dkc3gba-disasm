@@ -9163,8 +9163,8 @@ _08074568:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start BleakKong_SetRestartPoint
-BleakKong_SetRestartPoint:
+	thumb_func_start BleakKong_StartPartnerIcon
+BleakKong_StartPartnerIcon:
 	push {r4, lr}
 	ldr r3, _08074594 @ =gGameState
 	movs r2, #0x52
@@ -9220,7 +9220,7 @@ _080745C6:
 	str r0, [r1, #0x14]
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl BleakKong_SetRestartPoint
+	bl BleakKong_StartPartnerIcon
 	b _08074634
 _080745D6:
 	adds r0, r5, #0
@@ -9931,7 +9931,7 @@ _08074B08:
 _08074B0C:
 	.word BleakKong_StateWalkOut+1
 _08074B10:
-	bl Level_FinishToMap
+	bl Level_FailToMap
 _08074B14:
 	pop {r4}
 	pop {r0}
@@ -10072,7 +10072,7 @@ _08074C10:
 _08074C14:
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl BleakKong_SetRestartPoint
+	bl BleakKong_StartPartnerIcon
 _08074C1C:
 	movs r0, #1
 	bl Camera_SetStyle
@@ -12014,8 +12014,8 @@ _08075A80:
 _08075A8C:
 	.word TrackerBarrel_StateLoaded+1
 
-	thumb_func_start TrackerBarrel_GetWarpEntry
-TrackerBarrel_GetWarpEntry:
+	thumb_func_start TrackerBarrel_GetCameraFlag
+TrackerBarrel_GetCameraFlag:
 	ldr r0, [r0, #0x14]
 	movs r1, #0x12
 	ldrsh r0, [r0, r1]
@@ -12083,7 +12083,7 @@ _08075ADC:
 	ldr r0, _08075B20 @ =0x08075B6D
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
-	bl TrackerBarrel_GetWarpEntry
+	bl TrackerBarrel_GetCameraFlag
 	ldr r1, _08075B24 @ =gPlayerData
 	ldr r1, [r1]
 	ldr r2, _08075B28 @ =0x0000034E

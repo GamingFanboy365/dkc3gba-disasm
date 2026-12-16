@@ -359,7 +359,7 @@ advance.
 #### Samples
 
 Signed 8-bit PCM, mono, byte aligned, from `+0x10` to `+0x18`. Loop types 2/4 loop the last `+0x14` bytes, 1/3 stop at
-the end (no meaning found for 3/4 vs 1/2: only SndArm_HandleSampleEnd and SndArm_SkipChannelFrame read the field).
+the end (no meaning found for 3/4 vs 1/2: only SndArm_HandleSampleEnd and SndArm_AdvanceChannel read the field).
 The WAV `smpl` chunk gives unity note = base - fine/100 (as note + fraction) and the loop as
 `[length - loop_len, length - 1]`. The sample data lies at US 0x0871E70C-0x08E970ED (7.9 M points, 1388 samples),
 EU 0x0873C5BC-0x08EB4F9D, JP 0x08724AC0-0x08E9D4A1, e3 0x0875A960-0x08EC3BFA (1384); ends exclusive. Every sample is

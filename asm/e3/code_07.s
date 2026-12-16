@@ -5087,8 +5087,8 @@ _080726DC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start BleakKong_SetRestartPoint
-BleakKong_SetRestartPoint:
+	thumb_func_start BleakKong_StartPartnerIcon
+BleakKong_StartPartnerIcon:
 	push {r4, lr}
 	ldr r3, _08072708 @ =gGameState
 	movs r2, #0x52
@@ -5144,7 +5144,7 @@ _0807273A:
 	str r0, [r1, #0x14]
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl BleakKong_SetRestartPoint
+	bl BleakKong_StartPartnerIcon
 	b _080727A8
 _0807274A:
 	adds r0, r5, #0
@@ -5848,7 +5848,7 @@ _08072C6C:
 _08072C70:
 	.word BleakKong_StateWalkOut+1
 _08072C74:
-	bl Level_FinishToMap
+	bl Level_FailToMap
 _08072C78:
 	pop {r4}
 	pop {r0}
@@ -5989,7 +5989,7 @@ _08072D74:
 _08072D78:
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl BleakKong_SetRestartPoint
+	bl BleakKong_StartPartnerIcon
 _08072D80:
 	movs r0, #1
 	bl Camera_SetStyle
@@ -7928,8 +7928,8 @@ _08073BE0:
 _08073BEC:
 	.word TrackerBarrel_StateLoaded+1
 
-	thumb_func_start TrackerBarrel_GetWarpEntry
-TrackerBarrel_GetWarpEntry:
+	thumb_func_start TrackerBarrel_GetCameraFlag
+TrackerBarrel_GetCameraFlag:
 	ldr r0, [r0, #0x14]
 	movs r1, #0x12
 	ldrsh r0, [r0, r1]
@@ -8000,7 +8000,7 @@ _08073C44:
 	ldr r0, _08073C88 @ =0x08073CD5
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
-	bl TrackerBarrel_GetWarpEntry
+	bl TrackerBarrel_GetCameraFlag
 	ldr r1, _08073C8C @ =gPlayerData
 	ldr r1, [r1]
 	ldr r2, _08073C90 @ =0x00000336
@@ -31170,7 +31170,7 @@ RoomFxLakeside_Frame:
 	bl RoomFxLakeside_SplitPriority
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl RoomFxLakeside_DrawSurfaceBg3
+	bl RoomFxLakeside_DrawSkyBg3
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl RoomFxLakeside_SplitBlend
@@ -31306,7 +31306,7 @@ RoomFxLakeside_FrameUnused:
 	bl RoomFxLakeside_SplitPriority
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl RoomFxLakeside_DrawSurfaceBg3
+	bl RoomFxLakeside_DrawSkyBg3
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl RoomFxLakeside_SplitBlend
@@ -31635,8 +31635,8 @@ _0807F33C:
 _0807F340:
 	.word gGamePaused
 
-	thumb_func_start RoomFxLakeside_DrawSurfaceBg3
-RoomFxLakeside_DrawSurfaceBg3:
+	thumb_func_start RoomFxLakeside_DrawSkyBg3
+RoomFxLakeside_DrawSkyBg3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb

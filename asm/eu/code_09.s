@@ -569,8 +569,8 @@ _0809044E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start WorldMap_IsStateZero
-WorldMap_IsStateZero:
+	thumb_func_start WorldMap_IsOpening
+WorldMap_IsOpening:
 	push {lr}
 	movs r1, #0
 	ldr r0, _0809046C @ =gWorldMap
@@ -14697,7 +14697,7 @@ _08097078:
 	strb r0, [r1]
 	movs r0, #0xc0
 	strh r0, [r4, #4]
-	bl Pause_CreateCursorSprite
+	bl Pause_CreatePausedSprite
 	str r0, [r4, #0x54]
 	movs r0, #6
 	movs r1, #0
@@ -17485,7 +17485,7 @@ _08098578:
 	ldr r0, [r0, #0x18]
 	cmp r0, #0
 	bne _080985C2
-	bl Pause_CreateCursorSprite
+	bl Pause_CreatePausedSprite
 	ldr r1, [r6]
 	str r0, [r1, #0x2c]
 	movs r0, #6
@@ -29005,7 +29005,7 @@ _0809DCE4:
 	cmp r2, #0
 	beq _0809DCEE
 	adds r0, r5, #0
-	bl HutBarter_OpenMirrorMenu
+	bl HutBarter_OpenLendMirrorMenu
 _0809DCEE:
 	adds r0, r5, #0
 	bl HutBarter_UpdateMenu
@@ -29110,7 +29110,7 @@ _0809DDAE:
 	cmp r2, #0
 	beq _0809DDB8
 	adds r0, r5, #0
-	bl HutBarter_OpenWrenchMenu
+	bl HutBarter_OpenMirrorBackMenu
 _0809DDB8:
 	adds r0, r5, #0
 	bl HutBarter_UpdateMenu
@@ -29162,7 +29162,7 @@ _0809DE0C:
 	cmp r2, #0
 	beq _0809DE16
 	adds r0, r5, #0
-	bl HutBarter_OpenSwapMenu
+	bl HutBarter_OpenBuyBackMenu
 _0809DE16:
 	adds r0, r5, #0
 	bl HutBarter_UpdateMenu
@@ -29311,8 +29311,8 @@ HutBarter_Draw:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start HutBarter_OpenMirrorMenu
-HutBarter_OpenMirrorMenu:
+	thumb_func_start HutBarter_OpenLendMirrorMenu
+HutBarter_OpenLendMirrorMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
@@ -29338,8 +29338,8 @@ _0809DF5C:
 _0809DF60:
 	.word 0x08711188
 
-	thumb_func_start HutBarter_OpenWrenchMenu
-HutBarter_OpenWrenchMenu:
+	thumb_func_start HutBarter_OpenMirrorBackMenu
+HutBarter_OpenMirrorBackMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
@@ -29365,8 +29365,8 @@ _0809DF94:
 _0809DF98:
 	.word 0x087111C0
 
-	thumb_func_start HutBarter_OpenSwapMenu
-HutBarter_OpenSwapMenu:
+	thumb_func_start HutBarter_OpenBuyBackMenu
+HutBarter_OpenBuyBackMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14

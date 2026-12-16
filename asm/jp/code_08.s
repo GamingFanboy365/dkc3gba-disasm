@@ -4718,7 +4718,7 @@ RoomFxLakeside_Frame:
 	bl RoomFxLakeside_SplitPriority
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl RoomFxLakeside_DrawSurfaceBg3
+	bl RoomFxLakeside_DrawSkyBg3
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl RoomFxLakeside_SplitBlend
@@ -4854,7 +4854,7 @@ RoomFxLakeside_FrameUnused:
 	bl RoomFxLakeside_SplitPriority
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl RoomFxLakeside_DrawSurfaceBg3
+	bl RoomFxLakeside_DrawSkyBg3
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl RoomFxLakeside_SplitBlend
@@ -5183,8 +5183,8 @@ _08082678:
 _0808267C:
 	.word gGamePaused
 
-	thumb_func_start RoomFxLakeside_DrawSurfaceBg3
-RoomFxLakeside_DrawSurfaceBg3:
+	thumb_func_start RoomFxLakeside_DrawSkyBg3
+RoomFxLakeside_DrawSkyBg3:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -21030,8 +21030,8 @@ _08089FF6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start WorldMapPartner_IsInCraft
-WorldMapPartner_IsInCraft:
+	thumb_func_start WorldMapPartner_IsInWaterCraft
+WorldMapPartner_IsInWaterCraft:
 	push {lr}
 	bl WorldMapPartner_IsInVehicle
 	cmp r0, #0

@@ -26995,7 +26995,7 @@ _0809CD7C:
 	cmp r2, #0
 	beq _0809CD86
 	adds r0, r5, #0
-	bl HutBarter_OpenMirrorMenu
+	bl HutBarter_OpenLendMirrorMenu
 _0809CD86:
 	adds r0, r5, #0
 	bl HutBarter_UpdateMenu
@@ -27100,7 +27100,7 @@ _0809CE46:
 	cmp r2, #0
 	beq _0809CE50
 	adds r0, r5, #0
-	bl HutBarter_OpenWrenchMenu
+	bl HutBarter_OpenMirrorBackMenu
 _0809CE50:
 	adds r0, r5, #0
 	bl HutBarter_UpdateMenu
@@ -27152,7 +27152,7 @@ _0809CEA4:
 	cmp r2, #0
 	beq _0809CEAE
 	adds r0, r5, #0
-	bl HutBarter_OpenSwapMenu
+	bl HutBarter_OpenBuyBackMenu
 _0809CEAE:
 	adds r0, r5, #0
 	bl HutBarter_UpdateMenu
@@ -27299,8 +27299,8 @@ HutBarter_Draw:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start HutBarter_OpenMirrorMenu
-HutBarter_OpenMirrorMenu:
+	thumb_func_start HutBarter_OpenLendMirrorMenu
+HutBarter_OpenLendMirrorMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
@@ -27326,8 +27326,8 @@ _0809CFF0:
 _0809CFF4:
 	.word 0x086F3548
 
-	thumb_func_start HutBarter_OpenWrenchMenu
-HutBarter_OpenWrenchMenu:
+	thumb_func_start HutBarter_OpenMirrorBackMenu
+HutBarter_OpenMirrorBackMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
@@ -27353,8 +27353,8 @@ _0809D028:
 _0809D02C:
 	.word 0x086F3580
 
-	thumb_func_start HutBarter_OpenSwapMenu
-HutBarter_OpenSwapMenu:
+	thumb_func_start HutBarter_OpenBuyBackMenu
+HutBarter_OpenBuyBackMenu:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x14
@@ -33327,7 +33327,7 @@ _0809FF1A:
 	cmp r0, #0
 	beq _0809FF38
 	ldr r0, [r6, #0x78]
-	bl HutFunky_IsChoiceUnlocked
+	bl HutFunky_CanSelectNextVehicle
 	cmp r0, #0
 	beq _0809FF38
 	ldr r0, [r6, #0x78]
