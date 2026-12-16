@@ -5130,7 +5130,7 @@ _08082650:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08082668
-	bl Player_IsExitingRoomForLead
+	bl Player_IsInBonusBarrelForLead
 	cmp r0, #0
 	bne _08082668
 	ldr r0, [r4, #8]
@@ -5138,7 +5138,7 @@ _08082650:
 	subs r0, r0, r1
 	str r0, [r4, #8]
 _08082668:
-	bl Player_IsLosingLife
+	bl Player_IsFallingInPit
 	cmp r0, #0
 	bne _08082688
 	ldr r0, _08082690 @ =gPlayerActor

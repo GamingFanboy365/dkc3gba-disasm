@@ -61,7 +61,7 @@ Jumping onto an animal friend, or entering an [[Animal Barrel]], puts the Kong o
 
 == Version differences ==
 * {{Version note|EU|EU and JP decide whether the Kongs are "on the ground" for the team-up and the switch from the distance to the terrain or a solid platform. US tests a contact bit. The partner also gets a separate land-swap state.}}
-* [[Prototype (2005-05-06)|Prototype (2005-05-06)]]: the hidden-in-object states lack the life-lost path, the thrown and returning partner states lack several sounds, and <code>Player_IsLanding</code> lists no team hard-fall states.
+* [[Prototype (2005-05-06)|Prototype (2005-05-06)]]: the hidden-in-object states lack the life-lost path, the thrown and returning partner states lack several sounds, and <code>Player_IsInHardFall</code> lists no team hard-fall states.
 
 == Technical details ==
 * State transition idiom: <code>actor+0x5C</code> = new state routine, <code>actor+0x68</code> = 0 (frames in state), then the new state runs at once. <code>PlayerKong_UpdateMain</code> (<code>0x08035B14</code>) is the per-frame core: it reads the keys, scans sensor hits (<code>PlayerKong_ScanSensorHits</code> <code>0x080382BC</code>), resolves contacts (<code>PlayerKong_ResolveContacts</code> <code>0x08036E80</code>), checks switching and team-up, then runs the state.

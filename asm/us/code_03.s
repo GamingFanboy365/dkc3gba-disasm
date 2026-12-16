@@ -7255,8 +7255,8 @@ _080336F2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start HeldEnemy_SetReleasedState
-HeldEnemy_SetReleasedState:
+	thumb_func_start HeldEnemy_SetPutDownState
+HeldEnemy_SetPutDownState:
 	push {lr}
 	adds r0, r1, #0
 	movs r1, #0x18
@@ -11781,7 +11781,7 @@ _080358E0:
 	bl Player_IsEnteringRoom
 	cmp r0, #0
 	bne _080358F8
-	bl Player_IsExitingRoom
+	bl Player_IsInBonusBarrel
 	cmp r0, #0
 	bne _080358F8
 	bl Player_IsInLevelEnd
@@ -11890,7 +11890,7 @@ _08035988:
 _080359B4:
 	.word gGameState
 _080359B8:
-	bl Player_IsInRocket
+	bl Player_IsHiddenInObject
 	cmp r0, #0
 	beq _080359CC
 	movs r0, #0x80
@@ -12944,7 +12944,7 @@ _080361FA:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	bne _0803620A
-	bl Player_IsExitingRoom
+	bl Player_IsInBonusBarrel
 	cmp r0, #0
 	beq _08036212
 _0803620A:
@@ -13043,10 +13043,10 @@ _0803628E:
 	bl Player_IsEnteringRoom
 	cmp r0, #0
 	bne _0803638A
-	bl Player_IsExitingRoom
+	bl Player_IsInBonusBarrel
 	cmp r0, #0
 	bne _0803638A
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	bne _0803638A
 	bl Player_IsTakingOver
@@ -13055,7 +13055,7 @@ _0803628E:
 	bl Player_IsInLevelEnd
 	cmp r0, #0
 	bne _0803638A
-	bl Player_IsInLevelEnd2
+	bl Player_IsWalkingOut
 	cmp r0, #0
 	bne _0803638A
 	bl Player_IsJoiningPartner
@@ -13317,7 +13317,7 @@ _080364DA:
 	bl Player_IsUnusedStateA
 	cmp r0, #0
 	bne _08036536
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	bne _08036536
 	bl Player_IsSwitchingSwim
@@ -13469,7 +13469,7 @@ _080365FE:
 	subs r0, r2, #1
 	strh r0, [r1]
 _08036638:
-	bl Player_IsLosingLife
+	bl Player_IsFallingInPit
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0803667A
@@ -13875,7 +13875,7 @@ _08036960:
 	bl Player_IsUnusedStateA
 	cmp r0, #0
 	bne _08036996
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	bne _08036996
 	bl Player_IsHurt
@@ -15014,7 +15014,7 @@ _0803721E:
 	bne _08037228
 	b _08037600
 _08037228:
-	bl Player_IsLosingLife
+	bl Player_IsFallingInPit
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _08037236
@@ -15373,7 +15373,7 @@ _080374D4:
 _080374E4:
 	.word Dixie_StateDieAlt+1
 _080374E8:
-	bl Player_IsInRocket
+	bl Player_IsHiddenInObject
 	adds r2, r0, #0
 	cmp r2, #0
 	beq _08037508
@@ -15482,7 +15482,7 @@ _080375B4:
 _080375B8:
 	.word Toboggan_RideStep+1
 _080375BC:
-	bl Player_IsInRocket
+	bl Player_IsHiddenInObject
 	cmp r0, #0
 	beq _080375E8
 	ldrb r1, [r4, #0x1b]
@@ -16334,7 +16334,7 @@ _08037BE8:
 	bl Partner_IsThrown
 	cmp r0, #0
 	beq _08037C00
-	bl Partner_IsThrownMode13
+	bl Partner_IsLandedFromThrow
 	cmp r0, #0
 	beq _08037C08
 _08037C00:
@@ -17321,7 +17321,7 @@ _08038568:
 	bl Partner_IsThrown
 	cmp r0, #0
 	beq _0803857C
-	bl Partner_IsThrownMode13
+	bl Partner_IsLandedFromThrow
 	cmp r0, #0
 	bne _0803857C
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -17397,7 +17397,7 @@ _0803860C:
 	bl Partner_IsThrown
 	cmp r0, #0
 	beq _08038624
-	bl Partner_IsThrownMode13
+	bl Partner_IsLandedFromThrow
 	cmp r0, #0
 	beq _08038644
 _08038624:
@@ -17532,12 +17532,12 @@ _08038728:
 _0803872C:
 	.word gActorList
 _08038730:
-	bl Player_IsLanding
+	bl Player_IsInHardFall
 	cmp r0, #0
 	beq _0803873C
 	bl PlayerKong_ScanSensorHits_LA7A4
 _0803873C:
-	bl Player_IsTeamLanding
+	bl Player_IsInTeamHardFall
 	cmp r0, #0
 	beq _08038748
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -17552,10 +17552,10 @@ _08038748:
 	str r0, [r1, #0x14]
 	bl PlayerKong_ScanSensorHits_LA744
 _0803875E:
-	bl Player_IsLanding
+	bl Player_IsInHardFall
 	cmp r0, #0
 	beq _0803877E
-	bl Player_IsLanding
+	bl Player_IsInHardFall
 	cmp r0, #0
 	bne _08038772
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -17842,17 +17842,17 @@ _08038A04:
 	ldr r0, [r7]
 	bl PlayerKong_ScanSensorHits_LA748
 _08038A22:
-	bl Player_IsLanding
+	bl Player_IsInHardFall
 	cmp r0, #0
 	bne _08038A32
-	bl Player_IsTeamLanding
+	bl Player_IsInTeamHardFall
 	cmp r0, #0
 	beq _08038A52
 _08038A32:
-	bl Player_IsLanding
+	bl Player_IsInHardFall
 	cmp r0, #0
 	bne _08038A46
-	bl Player_IsTeamLanding
+	bl Player_IsInTeamHardFall
 	cmp r0, #0
 	bne _08038A46
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -18611,12 +18611,12 @@ _080391AC:
 	bl PlayerKong_CanStomp
 	cmp r0, #0
 	beq _08039208
-	bl Player_IsLanding
+	bl Player_IsInHardFall
 	cmp r0, #0
 	beq _080391C4
 	bl PlayerKong_ScanSensorHits_LA7A4
 _080391C4:
-	bl Player_IsTeamLanding
+	bl Player_IsInTeamHardFall
 	cmp r0, #0
 	beq _080391D0
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -18762,12 +18762,12 @@ _080392C8:
 	cmp r0, #0
 	beq _08039330
 _080392E2:
-	bl Player_IsLanding
+	bl Player_IsInHardFall
 	cmp r0, #0
 	beq _080392EE
 	bl PlayerKong_ScanSensorHits_LA7A4
 _080392EE:
-	bl Player_IsTeamLanding
+	bl Player_IsInTeamHardFall
 	cmp r0, #0
 	beq _080392FA
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -19149,10 +19149,10 @@ _080396A2:
 	ldr r0, [r7]
 	bl PlayerKong_ScanSensorHits_LA748
 _080396B4:
-	bl Player_IsLanding
+	bl Player_IsInHardFall
 	cmp r0, #0
 	beq _080396D4
-	bl Player_IsLanding
+	bl Player_IsInHardFall
 	cmp r0, #0
 	bne _080396C8
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -20075,7 +20075,7 @@ _08039EE8:
 	str r0, [r1, #0x14]
 	bl PlayerKong_ScanSensorHits_LA744
 _08039EF8:
-	bl Player_IsInLevelEnd2
+	bl Player_IsWalkingOut
 	cmp r0, #0
 	beq _08039F04
 	bl PlayerKong_ScanSensorHits_LA7A4
@@ -20536,7 +20536,7 @@ _0803A28C:
 	bl Partner_IsThrown
 	cmp r0, #0
 	beq _0803A29E
-	bl Partner_IsThrownMode13
+	bl Partner_IsLandedFromThrow
 	cmp r0, #0
 	bne _0803A29E
 	b PlayerKong_ScanSensorHits_LA7A4
@@ -20767,7 +20767,7 @@ _0803A436:
 	bl Partner_IsThrown
 	cmp r0, #0
 	beq _0803A44E
-	bl Partner_IsThrownMode13
+	bl Partner_IsLandedFromThrow
 	cmp r0, #0
 	beq _0803A46A
 _0803A44E:
@@ -20829,7 +20829,7 @@ _0803A4B4:
 	bl Partner_IsThrown
 	cmp r0, #0
 	beq _0803A4C6
-	bl Partner_IsThrownMode13
+	bl Partner_IsLandedFromThrow
 	cmp r0, #0
 	bne _0803A4C6
 	b PlayerKong_ScanSensorHits_LA7A4
@@ -20870,7 +20870,7 @@ _0803A4FE:
 	beq _0803A506
 	b PlayerKong_ScanSensorHits_LA7A4
 _0803A506:
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	beq _0803A510
 	b PlayerKong_ScanSensorHits_LA7A4
@@ -20883,7 +20883,7 @@ _0803A51A:
 	bl Partner_IsThrown
 	cmp r0, #0
 	beq _0803A52C
-	bl Partner_IsThrownMode13
+	bl Partner_IsLandedFromThrow
 	cmp r0, #0
 	bne _0803A52C
 	b PlayerKong_ScanSensorHits_LA7A4
@@ -21166,7 +21166,7 @@ _0803A728:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne PlayerKong_ScanSensorHits_LA7A4
-	bl Player_IsLosingLife
+	bl Player_IsFallingInPit
 	cmp r0, #0
 	bne PlayerKong_ScanSensorHits_LA7A4
 	mov r0, r8

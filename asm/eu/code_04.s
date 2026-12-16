@@ -5350,8 +5350,8 @@ _0804284E:
 _08042858:
 	.word 0x0870A160
 
-	thumb_func_start Dixie_EllieAnimFromSpeed
-Dixie_EllieAnimFromSpeed:
+	thumb_func_start Dixie_RiderAnimFromSpeed
+Dixie_RiderAnimFromSpeed:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8183,7 +8183,7 @@ _08043D8C:
 _08043D96:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Player_EnguardeDashAccelX
+	bl Player_EnguardeRecoilAccelX
 _08043D9E:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -8312,8 +8312,8 @@ _08043E8E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Player_EnguardeDashAccelX
-Player_EnguardeDashAccelX:
+	thumb_func_start Player_EnguardeRecoilAccelX
+Player_EnguardeRecoilAccelX:
 	push {lr}
 	adds r2, r1, #0
 	ldr r3, [r0, #0x10]
@@ -13731,7 +13731,7 @@ _08046638:
 _0804663C:
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl HeldEnemy_SetReleasedState
+	bl HeldEnemy_SetPutDownState
 _08046644:
 	movs r0, #0
 	str r0, [r7, #0x70]
@@ -16195,7 +16195,7 @@ Dixie_StateTeamIdle:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	adds r7, r0, #0
 	cmp r7, #0
 	beq _080478E4
@@ -16546,7 +16546,7 @@ _08047B42:
 	ldr r0, [r0, #0x1c]
 	str r6, [r0, #0x20]
 _08047B60:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	adds r7, r0, #0
 	cmp r7, #0
 	beq _08047B88
@@ -16894,7 +16894,7 @@ _08047DC2:
 	ldr r0, [r5, #0x1c]
 	str r2, [r0, #0x20]
 _08047DEA:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08047E10
@@ -17583,7 +17583,7 @@ _080482EE:
 	adds r1, r5, #0
 	bl PlayerKong_DropHeldObject
 _0804831A:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _0804833C
 	ldr r2, _08048338 @ =0x0803C205
@@ -17980,10 +17980,10 @@ _0804860E:
 	bl Player_IsEnteringRoom
 	cmp r0, #0
 	bne _080486DA
-	bl Player_IsExitingRoom
+	bl Player_IsInBonusBarrel
 	cmp r0, #0
 	bne _080486DA
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	bne _080486DA
 	bl Player_IsTakingOver
@@ -17992,7 +17992,7 @@ _0804860E:
 	bl Player_IsInLevelEnd
 	cmp r0, #0
 	bne _080486DA
-	bl Player_IsInLevelEnd2
+	bl Player_IsWalkingOut
 	cmp r0, #0
 	bne _080486DA
 	bl Player_IsJoiningPartner
@@ -18247,7 +18247,7 @@ _0804881C:
 	bl Player_IsUnusedStateA
 	cmp r0, #0
 	bne _08048878
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	bne _08048878
 	bl Player_IsSwitchingSwim
@@ -18400,7 +18400,7 @@ _08048942:
 	subs r0, r2, #1
 	strh r0, [r1]
 _0804897C:
-	bl Player_IsLosingLife
+	bl Player_IsFallingInPit
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080489BE
@@ -18808,7 +18808,7 @@ _08048CA8:
 	bl Player_IsUnusedStateA
 	cmp r0, #0
 	bne _08048CDE
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	bne _08048CDE
 	bl Player_IsHurt

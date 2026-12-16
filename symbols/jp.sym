@@ -1827,17 +1827,17 @@
 08031C48 Squirt_StateIdle                ; class 323; bx lr, missed by generator
 08031C4C Squirt_StateWait                ; class 323: counts +0x238 down, then state = +0x68
 08031C6C Squirt_StateAttack              ; on entry opens the mouth and Squirt_SpawnSprays; when the sprays are done -> Squirt_StateEyesCycle
-08031CA8 Squirt_StateEyesCycle           ; closes both eyes, waits, then opens them (draw order 1) -> Squirt_StateVulnerable [tentative]
+08031CA8 Squirt_StateEyesCycle           ; closes both eyes, waits until both are closed (or hit), then eyes to draw order 1 and opens them -> Squirt_StateVulnerable; also closes the mouth on entry
 08031D9C Squirt_StateVulnerable          ; +0x1E0 = 1 (hittable); when both eyes are hit twice: rounds (+0x240) -1, -> StateBeaten at 0, else StateNextRound; after 160 frames -> StateNextRound without the decrement
 08031E70 Squirt_StateNextRound           ; closes and reopens the eyes, then Squirt_StateAttack; resets the eyes and calls Squirt_NextPattern only if both eyes were hit twice (after a 160-frame timeout the same attack repeats with the eye hits kept)
 08031F84 Squirt_StateBeaten              ; eyes to order 2, opens the mouth; when open sets gPlayerData +0x398, Squirt_SpawnReward -> Squirt_StateDefeated
 08032000 Squirt_StateDefeated            ; parts fall away (Motion_SetAccel), waits for the reward actor, Boss_SetDefeated
 080320A4 Squirt_SpawnReward              ; spawns the trade item (TradeItem_Spawn) if not collected, else a Bear Coin (BearCoin_Spawn), toward the player side
 08032140 Squirt_IsRewardGone             ; 1 when the reward actor (+0x264, id +0x268) is no longer valid
-08032164 Squirt_StartShake               ; unreferenced, missed by generator. Starts a screen shake [tentative]
+08032164 Squirt_StartShake               ; unreferenced, missed by generator. (squirt, frames): +0xA8 = 0, +0xAC = frames; starts Squirt's own position shake run by Squirt_UpdateShake (never called, so Squirt never shakes)
 08032174 Squirt_UpdateShake              ; while +0xAC > 0: random shake offset (+0xB0/+0xB4) growing with +0xA8
 080321FC Squirt_InitMouth                ; mouth part at +0x1E4: channel bank 0xE6, sprite 0x08031835 for the spray drops, state 1
-08032268 Squirt_AnimateMouth             ; mouth state +0x1F8: 0 open, 1 closed, 2 opening (script 0x086ED278), 3 closing (reverse) [tentative]
+08032268 Squirt_AnimateMouth             ; mouth state +0x1F8: 0 open, 1 closed, 2 opening (script 0x086ED278), 3 closing (reverse)
 0803231C Squirt_PlaceMouth               ; mouth channel offset and spray sprite position
 08032360 Squirt_DrawSprays               ; wrapper for SquirtSpray_DrawAll
 0803236C Squirt_OpenMouth                ; mouth state = 2 (opening) unless 0
@@ -1885,7 +1885,7 @@
 08032BD8 SquirtSpray324_Sweep            ; angle +0x74 += +0x78 with wrap; each wrap decrements the sweep count +0x88
 08032C18 SquirtSpray324_EmitDrop         ; every +0x80 ticks: drop at the emitter with speed +0x68 along angle +0x74 + +0x7C (+-4 random)
 08032CA4 SquirtSpray325_EmitDrop         ; every tick budget: drop along angle +0x70 (+-4 random), count +0x7C
-08032D2C SquirtSpray326_EmitDrop         ; drop aimed at the player (Bios_ArcTan2) with random spread [tentative]
+08032D2C SquirtSpray326_EmitDrop         ; aims a drop at where the player was 45 frames earlier (45-entry position ring buffer at +0x7C/+0x130), Bios_ArcTan2 plus random spread -0x400..0x400, speed +0x68; one drop each time the +0x74 timer runs out (interval +0x70)
 08032E44 SquirtSpray_MoveDrops           ; (pool): moves live drops, gravity +4, frame +0x28 (max 8), life--
 08032E9C SquirtSpray_CheckPlayerHit      ; (pool): live drops vs. the player's hitbox -> sub_08061D98 [tentative: damage]
 08032F44 SquirtSpray324_Spawn            ; (x, y, speed, ?, angle, sweep speed, sweeps): spawns class 324
@@ -1922,49 +1922,49 @@
 08033BB4 BananaBunch49_Init              ; classes 49,347: group 42 node (banana bunch), class 49 never drawn; gives 10 bananas
 08033C30 BananaBunch49_Update            ; classes 49,347: BananaBunch_CheckCollected
 08033C3C BananaBunch49_Destroy           ; classes 49,347: bx lr stub (missed by generator)
-08033C40 BananaBunchCollected_Init       ; class 30 (same graphics as class 29) [tentative]
-08033C94 BananaBunchCollected_Update     ; class 30 [tentative]
-08033D2C BananaBunchCollected_Destroy    ; class 30 [tentative]; separate function not split by generator
+08033C40 BananaBunchCollected_Init       ; class 30 (same graphics as class 29): spawned by BananaBunchCollected_Spawn when a bunch is collected; first banana next frame (+0x68 = 1), default count +0x6A = 10
+08033C94 BananaBunchCollected_Update     ; class 30: every 10 frames sfx 0x23 and one FlyingBanana_Add from its screen position until the count +0x6A runs out, then destroys itself
+08033D2C BananaBunchCollected_Destroy    ; class 30: releases its anim channel (+0x2C = 0, +0x1A = 0xFFFF); separate function not split by generator
 08033D3C Banana_Init                     ; classes 31,346,348
 08033DC4 Banana_Update                   ; classes 31,346,348
 08033DDC Banana_CheckCollected           ; classes 31/346/348: message 1: sfx 0x22, FlyingBanana_Add from the screen position, destroy
 08033E2C Banana_Destroy                  ; classes 31,346,348; empty bx lr stub, not split by generator
 08033E30 BananaBunch29_SpawnWithVelocity ; unreferenced, missed by generator. Spawns a class 29 banana bunch with a velocity
-08033E9C Banana348_SetAllBoxShape        ; Placement_SetBoxShape(2) for every class-348 placement (after Trapdoor_UnlockAll in SneekWheelGate_UnlockTrapdoors) [tentative]
+08033E9C Banana348_SetAllBoxShape        ; Placement_SetBoxShape(2) for every class-348 placement, so the banana trail that starts with box shape 0 (never spawns; Squeals on Wheels) appears once the Sneek wheel gate opens
 08033EC8 FuseFlame_Init                  ; class 179 [emu]
 08033F64 FuseFlame_Update                ; class 179 [emu]
 08033F94 FuseFlame_Destroy               ; class 179 [emu]
 08033FB8 FuseFlame_SetHitboxes           ; class 179: the two hitbox defs (+0x68, +0x88) from FuseFlame_GetHeight
 0803400C FuseFlame_GetHeight             ; class 179: px from 12 px below the flame to the Kong-Fused Cliffs scroll line (RoomFxKongFused_GetScrollY), capped by placement +0xA
 08034034 FuseFlame_IsYOnScreen           ; (y px): within camera y -26 .. +170
-08034060 FuseFlame_UpdateColumn          ; class 179: adds/removes stacked channels for the flame column height [tentative]
+08034060 FuseFlame_UpdateColumn          ; class 179: one stacked channel (bank 0x79) per 16 px of the flame column that is on screen, the last piece scaled to the remainder; deletes the leftover channels
 080340DC FuseFlame_StateBurn             ; class 179: animation, column, hitboxes; random sparks (effect 0x20, sfx 0xD); -> StateBurnOut when the height reaches 0
-08034180 FuseFlame_StateBurnOut          ; class 179: node off, placement done, falls with gravity [tentative]
+08034180 FuseFlame_StateBurnOut          ; class 179: on entry Motion_SetAccel, both nodes unregistered, placement marked done; then falls with gravity while its anim loops
 080341DC HeldEnemy_SetDropState          ; (kong, object): drop state for carryable enemies (KnikKnakYellow 140/141, Knocka/Kracka 161/162, class 246) (PlayerKong_DropHeldObject)
 08034210 HeldEnemy_SetHeldState          ; same dispatch, held state (Dixie/Kiddy_StateBarrelPickUp)
-08034244 HeldEnemy_SetReleasedState      ; same dispatch, third state (Dixie_StateBarrelSetDown, Kiddy_StateBarrelSetDown) [tentative]
+08034244 HeldEnemy_SetPutDownState       ; same dispatch, put-down state: KnikKnak_OnPutDown (140/141), Knocka_OnPutDown (161/162), BelchaKnik_SetDropped (246); called by Dixie/Kiddy_StateBarrelSetDown
 08034278 HeldEnemy_SetThrownState        ; same dispatch, thrown state (Dixie/Kiddy_StateBarrelThrow)
 080342AC HeldObject_CopyMover            ; (object, src): copies 0x34 bytes of mover state into the object's mover (+0x118 KnikKnakYellow, +0xD4 Knocka/246, else +0x104)
 080342E8 UnusedToboggan_InitCommon       ; class 120: sled bank 342 channels, hitbox, node, sensor, Mover
-080343E4 UnusedToboggan_Init             ; class 120 (no placements): old toboggan-style sled [tentative]; destroys itself when another class-120 actor exists
-08034450 UnusedToboggan_InitInZone       ; unreferenced, missed by generator. Zone variant of UnusedToboggan_Init that uses UnusedToboggan_StateWaitRiderInZone [tentative]
+080343E4 UnusedToboggan_Init             ; class 120 (no placements): a second, unused toboggan with the class-55 Toboggan's sled art (bank 342) and the same ride / zone-ride states; destroys itself when another class-120 actor exists
+08034450 UnusedToboggan_InitInZone       ; unreferenced, missed by generator. Zone variant of UnusedToboggan_Init: other speed limits, UnusedToboggan_StateWaitRiderInZone when a type-3 zone is 0x24 px above, else StateWaitRider; registers the sensor; destroys itself when more than one class-55 Toboggan exists
 080344F0 UnusedToboggan_Update           ; class 120
 080345D4 UnusedToboggan_Destroy          ; class 120: removes the extra channels
-080345FC UnusedToboggan_HandleHits       ; class 120: hit effects; landing on it -> UnusedToboggan_StateHop [tentative]
+080345FC UnusedToboggan_HandleHits       ; class 120: hit list (+0xBC) codes 0x40/0x49 -> UnusedToboggan_StateHop and a hit effect; when the Kong lands on it (UnusedToboggan_IsKongLanding) the hit's code becomes 0x1A, otherwise UnusedToboggan_FlagRiderHit
 08034654 UnusedToboggan_IsKongLanding    ; UnusedToboggan_IsAirborne and PlayerKong_IsAboveTarget
 08034678 UnusedToboggan_SetMoved         ; +0xE4 = 1
 08034684 UnusedToboggan_AttachRiders     ; lead Kong at the sled (gPlayerData +0xBC), partner offset by the sled rotation
-0803475C UnusedToboggan_UpdateTimer      ; +0x10 = -1 or 0 by the flag at +0xC [tentative]
+0803475C UnusedToboggan_UpdateTimer      ; (sled, +0x140 block): +0x150 = 0 while +0x14C is set (StateRide sets it; the wait/fall/jump states clear it), else -1; nothing reads +0x150, so a ride timer is a guess [tentative]
 08034788 UnusedToboggan_MoveOnTerrain    ; Terrain_Sweep
 080347FC UnusedToboggan_IsAirborne       ; state is UnusedToboggan_StateFall / StateHop / StateJump
 0803482C UnusedToboggan_GetPlayerSled    ; unreferenced, missed by generator. gPlayerData +0x2F0
-08034840 UnusedToboggan_TurnToward       ; rotation byte (+3 of the channel) steps toward the target [tentative]
+08034840 UnusedToboggan_TurnToward       ; channel rotation byte (+3) toward the ground angle (+0x154): +2 per frame when turning up, snaps when the target is lower
 08034864 UnusedToboggan_SnapToGround     ; Terrain_FindGround, y velocity
 080348B0 UnusedToboggan_MoveOnGround     ; ground attribute, velocity, anim 0x086ED408 [tentative]
-08034958 UnusedToboggan_CheckRiderJump   ; not hurt/dying -> UnusedToboggan_LaunchRider [tentative]
-08034998 UnusedToboggan_LaunchRider      ; Player_StartJump [tentative]
+08034958 UnusedToboggan_CheckRiderJump   ; A pressed while riding: not hurt/dying, riding (gPlayerData +0x2ED) and not yet launched (+0x2EC) -> UnusedToboggan_LaunchRider; StateRide calls it outside type-9 zones, StateFall outside type-3 zones
+08034998 UnusedToboggan_LaunchRider      ; Player_StartJump off the sled: clears both Kongs' channel rotation, gPlayerData +0x2C (x speed) = sled speed +0x134, +0x2EC = 1 (launched)
 080349E0 UnusedToboggan_SetStateWaitRider; unreferenced, missed by generator
-080349EC UnusedToboggan_StartRide        ; unreferenced, missed by generator [tentative]
+080349EC UnusedToboggan_StartRide        ; unreferenced, missed by generator. When in StateWaitRider: sfx 0x13 (positional) -> UnusedToboggan_StateRide; the boarding step of StateWaitRider as a function
 08034A24 UnusedToboggan_StubA            ; empty bx lr
 08034A28 UnusedToboggan_StubB            ; empty bx lr
 08034A2C UnusedToboggan_StateWaitRider   ; snaps to the ground; when the Kong touches its sensor: sfx 0x13 -> UnusedToboggan_StateRide
@@ -1974,7 +1974,7 @@
 08034D40 UnusedToboggan_StateFall        ; sfx 0x3D, vy 0, gravity 0x3C until landing
 08034E74 UnusedToboggan_StateHop         ; vy -0x800, gravity 0xA0
 08034F60 UnusedToboggan_StateJump        ; sfx 0x3D, vy -0x500, gravity 0x3C
-0803509C UnusedToboggan_FlagRiderHit     ; sets a gPlayerData flag when the Kong rides it and is not hurt/dying [tentative]
+0803509C UnusedToboggan_FlagRiderHit     ; while ridden (gPlayerData +0x2ED) and the Kong is not invulnerable (+0x1B4), hurt or dying: gPlayerData +0x36C = 1, the crash flag that Toboggan_SpawnCrashEffect also sets
 080350E4 UnusedDkCoin_Init               ; class 70 (DK Coin art, bank 107; never placed or spawned): empty bx lr stub, missed by generator
 080350E8 UnusedDkCoin_Update             ; class 70: empty bx lr stub, missed by generator
 080350EC UnusedDkCoin_Destroy            ; class 70: empty bx lr stub, missed by generator
@@ -2037,27 +2037,27 @@
 0803606C PlayerKong_InitDixieState       ; Dixie first state: swim if gPlayerData+0x58, else stand/other
 08036108 PlayerKong1_Update              ; class 1 [emu]
 08036620 PlayerKong1_Destroy             ; class 1 [emu]
-08036660 PlayerKong_UpdateMain           ; per-frame core of PlayerKong1_Update: contacts, sensors, state call [tentative]
+08036660 PlayerKong_UpdateMain           ; per-frame core of PlayerKong1_Update: sensor/node unregistering in barrels and similar states, Ellie scared/stampede/run triggers, animal music, team split, hitbox and sensor setup, then PlayerKong_UpdateFrame (gGameState +0x14 == 1) or Kiddy_UpdateMovement, animal loop sfx, hurt flicker/invincibility, camera style
 08036DD0 PlayerKong_UpdateFrame          ; per-frame: enters Dixie_StateSwim (or 0x080433B4 on an animal) when submerged in a normal state (splash), spin flag reset, then UpdateInWater or UpdateOnLand
 08036F6C PlayerKong_UpdateInWater        ; water physics limits, contacts, sensor/node registration, switch check, state call
-080370E0 PlayerKong_UpdateOnLand         ; land physics, contacts, climb/hang checks, team-up/switch checks, state call [tentative]
-08037544 PlayerKong_ApplyIceSlide        ; icy rooms: slope slide speed in stand/walk/run/roll/crouch (PlayerKong_GetSlopeSlide) [tentative]
+080370E0 PlayerKong_UpdateOnLand         ; land physics, contacts (PlayerKong_ResolveContacts), ice slide and pending push, pit zone -> Dixie_StateFallInPit (or the toboggan variant), climb/hang checks, team-up/switch checks, then the state call (CallViaR2 on +0x5C)
+08037544 PlayerKong_ApplyIceSlide        ; (actor, data, *vx): icy rooms (Room_IsIcy) in stand/walk/run/room-entry/roll/crouch: data +0x4C eases toward *vx + PlayerKong_GetSlopeSlide by 15 (stand/walk), 30 (run/entry/roll) or 8 (crouch) per frame and replaces *vx; elsewhere +0x4C = *vx
 08037604 PlayerKong_ApplyPendingPush     ; (actor, data, *x, *y): adds data +0x40/+0x44 once when +0x48 is set
 0803762C Partner_UpdateIceSlide          ; sets data +0x4C = Partner_GetIceSlide
-0803763C Partner_GetIceSlide             ; partner version of PlayerKong_ApplyIceSlide [tentative]
-080376D8 PlayerKong_GetSlopeSlide        ; on ground: slide speed from the ground angle (+0xEF) [tentative]
+0803763C Partner_GetIceSlide             ; (actor, partner data): partner version of PlayerKong_ApplyIceSlide; returns +0x4C eased toward the x speed +0x2C plus the slope slide (15 stand/walk, 30 run/entry/roll), or +0x2C when not icy or in another state; stores nothing
+080376D8 PlayerKong_GetSlopeSlide        ; on ground (+0xD8 & 5 == 1): slide speed = 6 x the ground angle (+0xEF, clamped to +-0x20), 0 when under 0x18
 0803773C PlayerKong_CheckTeamUp          ; R new + both Kongs + on ground + stand/walk/run -> team-up states
 08037828 PlayerKong_CheckSwitchKongs     ; Select or L new press (0x204) with a partner (gGameState+0x1B), not while it leaps to the lead (+0x1C) or partner data +0x3F6 is set; land: both idle/walk/run on the ground, lead not carrying (+0x70) or riding (+0x350); water: both swimming -> switch states (sfx 0xE)
 080379EC PlayerKong_SyncRiddenAnimal     ; copies the Kong's mover (+0xE0, 0x34 bytes) and position into the ridden animal (data +0x350)
-08037A2C Actor_IsPointInFront            ; (pos, hit record): 1 when the point is on the side the hit actor faces [tentative]
+08037A2C Actor_IsPointInFront            ; (pos, hit record): 1 when the point is on the side the hit actor faces
 08037A58 PlayerKong_ResolveContacts      ; reacts to PlayerKong_ScanSensorHits results (hurt, barrels, items, animals)
 080386F6 PlayerKong_ResolveContacts_L86F6; local. inside PlayerKong_ResolveContacts: shared 'store state, clear timer, branch' tail reached by a long bl used as a jump
 080388CE PlayerKong_ResolveContacts_L7CD2; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
 08038998 PlayerKong_ResolveContacts_L7D9C; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
 08038A20 PlayerKong_ResolveContacts_L7E24; local. inside PlayerKong_ResolveContacts (reached by a long bl used as a jump, or not a function start)
-08038A38 PlayerKong_ScanAnimalHits       ; ridden animal's hit list: carryable barrels (group 26) the animal can pick up -> data +0x6C (Ellie on ground, Squawks) [tentative]
-08038B1C PlayerKong_ScanTobogganHits     ; hit list while riding the toboggan: items (Player_CollectItem), hit effects [tentative]
-08038CEC PlayerKong_ScanTobogganBoxHits  ; (actor, hit list, flags, box): same for the three extra toboggan boxes (data +0x280); uses Hitbox_IsBottomAbove [tentative]
+08038A38 PlayerKong_ScanAnimalHits       ; (actor, hit list at player data +0xE8): with the animal type +0x358 == 0x19, group-26 barrels (and group-47 steel barrels in anim 27 that are ahead within 0x180) -> data +0x6C; with Ellie (0x16) only group-26 barrels while on the ground; nothing held (+0x70/+0x74), not in a barrel
+08038B1C PlayerKong_ScanTobogganHits     ; hit list while riding the toboggan: 0x1B Player_CollectItem, 0x1C stored in flags +0x70, 0x1D Collision_SendCollectWithEffect, 0x21 Player_HandleBarrelContact, 0x2A/0x2B/0x32 answered with message 1, 0x40/0x49 hurt the Kong (flags +0, message 2) unless invulnerable (+0x1B4)
+08038CEC PlayerKong_ScanTobogganBoxHits  ; (actor, hit list, flags, box): the same table for the three extra toboggan boxes (data +0x280, 0x28 apart), except 0x40/0x49: when the box bottom is above the enemy (Hitbox_IsBottomAbove) it bounces (flags +1, message 0x1A) instead of hurting
 08038EB8 PlayerKong_ScanSensorHits       ; (actor, hit list +0xC8, flags out): jump table on the target's collision group, then on the Kong's group (+0x9C); sends messages to +0x94: 2 hurt Kong, 3 bounce, 4 barrel/handle, 7 stomp, 8 roll, 0xA rolled into front, 0x11 Ellie stomp, 0x12 super dash, 0x16 invincible, 0x1C carried partner; contains labels 0803A748/0803A7A4
 08038ED0 PlayerKong_ScanSensorHits_L82D4 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
 0803B20A PlayerKong_ScanSensorHits_LA592 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
@@ -2066,23 +2066,23 @@
 0803B3C0 PlayerKong_ScanSensorHits_LA748 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
 0803B41C PlayerKong_ScanSensorHits_LA7A4 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
 0803B426 PlayerKong_ScanSensorHits_LA7AE ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
-0803B440 PlayerKong_CanStomp             ; wrapper of sub_0803A7D4 [tentative]
-0803B44C PlayerKong_CanStompImpl         ; 0 when walking into target on ground, else PlayerKong_IsAboveTarget [tentative]
-0803B4A4 PlayerKong_IsAboveTarget        ; Kong box bottom vs target box top [tentative]
+0803B440 PlayerKong_CanStomp             ; wrapper of sub_0803A7D4
+0803B44C PlayerKong_CanStompImpl         ; 0 while idle/walking/running with player data y speed (+0x30) in 0..0x277 (lead 1 or 2), so walking into an enemy is not a stomp; else PlayerKong_IsAboveTarget
+0803B4A4 PlayerKong_IsAboveTarget        ; (actor, hit): 1 when the Kong box bottom (+0x88) is at most 72% (0xB9/256) down the target box (+0x10..+0x14 of hit +0xC)
 0803B4DC Dixie_StateLoseKong2            ; enters LoseKong after sub_0805C444(+0x358) (animal/riding path) [tentative]
 0803B4E8 Dixie_StateLoseKong             ; Dixie hit with partner: KO anim 9, sfx 0x53, after 30 frames lead becomes Kiddy
 0803B7BC Dixie_StateLoseKongToboggan     ; lose a Kong while riding the toboggan (Toboggan_Abandon), sfx 0xF; bonus room fail handling
-0803B90C Dixie_StateLoseKongPrompt       ; lose a Kong, then wait for Player_PromptStartToContinue; lead -> Kiddy (0x08054A34), partner DixiePartner_StateLost [tentative]
+0803B90C Dixie_StateLoseKongPrompt       ; hit in the rocket with a partner (PlayerKong_ResolveContacts, Player_IsInRocket): hidden, still, no collision, camera style 4; after 30 frames waits for Player_PromptStartToContinue, then lead = Kiddy (gGameState +0x14 = 2), this actor -> Kiddy_StateHiddenInObject and the partner -> DixiePartner_StateLost at this spot
 0803BA00 Dixie_StateWaterLoss            ; LoseKong variant used when gPlayerData+0x58 (water)
 0803BB84 Dixie_StateSwitchSwim           ; switch Kongs while swimming
 0803BE40 Dixie_StateTagInSwim            ; partner takes over in water, ends in swim
 0803BF60 Dixie_StateTagIn                ; partner moves from dead Kong pos to lead over 24 frames, then invulnerable (+0x1B4=0x82) and jump
-0803C1A8 Dixie_StateTagInAlt             ; take-over variant [tentative]
+0803C1A8 Dixie_StateTagInAlt             ; take-over after Kiddy is hit on the toboggan (Kiddy_StateHurtToboggan): still and without collision until Player_PromptStartToContinue, then 100 invulnerable frames (+0x1B4 = 0x64) -> Dixie_StateJump
 0803C240 Dixie_StateSwitch               ; switch Kongs on land (RecordAction 0x4B)
 0803C578 PlayerKong_ApplyKongSprite      ; class 1/2: anim channel +0x1A Dixie 0/Kiddy 1, +0x1C 14/15 by gGameState+0x14
 0803C5FC Dixie_StateSwim                 ; A strokes up, B swims faster (0x160 vs 0x130), sfx 0x1A
 0803C844 PlayerKong_AnimSwimTurn         ; swim turn anim
-0803C87C PlayerKong_AnimSwimSpeed        ; swim anim rate from x speed [tentative]
+0803C87C PlayerKong_AnimSwimSpeed        ; (actor, data): plays data +0x5C keeping its time at rate max(abs vx, rising vy) * 90/256, at least 0x40 (swim, swim-in room entry/exit, partner copies)
 0803C8BC PlayerKong_SwimDecelX           ; decelerate x by 0x14
 0803C8E0 PlayerKong_SwimAccelX           ; accelerate x toward d-pad direction in water
 0803C954 Dixie_StateStand                ; idle/stand: A jump, B roll, d-pad walk/run, Down crouch, ledge teeter
@@ -2119,8 +2119,8 @@
 0803E2F8 PlayerKong_DropHeldObject       ; releases gPlayerData+0x70 object, sets its per-class drop state
 0803E390 HeldObject_ResetMover           ; Mover_Init at object position (per-class mover offset)
 0803E434 Barrel_ResetMover               ; classes 15,17,18,20: mover at +0xF0
-0803E45C PlayerKong_AnimBall             ; rolling-ball anim helper [tentative]
-0803E478 Dixie_StateRollChain            ; re-roll with B held, faster speed table [tentative]
+0803E45C PlayerKong_AnimBall             ; rolling-ball anim helper
+0803E478 Dixie_StateRollChain            ; the roll hit an enemy (ResolveContacts flag +2): with B held the roll restarts and its speed +0x9C steps up (0x80/0x1E0 -> 0x340, then +0x40 steps to 0x580); -> Dixie_StateRoll
 0803E524 Dixie_StateRoll                 ; roll attack (anim 4 hair twirl, sfx 0x43); A -> jump
 0803E854 PlayerKong_BufferRoll           ; sets gPlayerData+0xA2 when B pressed close to ground
 0803E8AC Dixie_StateCrouch               ; Down on ground (anim 8); A -> crouch jump
@@ -2129,25 +2129,25 @@
 0803EB50 Dixie_StateDieAlt               ; death variant (sfx 0x53/0x55/0x49) [tentative]
 0803EE80 PlayerKong_AnimMoveForMount     ; walk anim for the ridden animal (Enguarde 0x08043948, Squitter 0x08044728, Squawks 0x08045514), swim anim in water, else PlayerKong_AnimWalk
 0803EF00 Dixie_StateInBonus              ; entered BonusBarrel (group 28): hidden, after 120 frames sub_08064548 sets gLevelState+0x14=3 (leave to game mode 3)
-0803EF74 Dixie_StateInBarrel28           ; as Dixie_StateInBonus for class 28 (group 41), game mode 2 [tentative]
-0803EFF4 Dixie_StateLevelEnd             ; walks right (x vel 0x100), camera style 3 [tentative]
+0803EF74 Dixie_StateInBarrel28           ; inside the class-28 WarpBarrel (group 41): Kong (and the actor at data +0x350) hidden, still, no collision, camera style 3, action 0x40; at 120 frames gLevelState next game mode = 2 (+0x14 = 2, +0x1C = 1)
+0803EFF4 Dixie_StateLevelEnd             ; bonus-win walk-off that nothing enters (only Player_IsInLevelEnd and UnusedDixie_ValidateState hold its address): faces right, x speed 0x100 (also on an animal, with its anim), camera style 3, collision off, BonusRoom_Win when the anim ends; actions 0x49/0x4A or the animal ones
 0803F1FC Dixie_StateInBarrel33           ; inside barrel of class 33 (group 31)
 0803F454 Dixie_StateWarpBarrel           ; barrel with destination room (placement +0x16 -> gPlayerData+0x34A) [tentative]
-0803F61C Dixie_StateInBarrel21           ; inside class 21 barrel (group 44); sine-based aim [tentative]
+0803F61C Dixie_StateInBarrel21           ; inside a class-21 ReturnBarrel (group 44): hidden, still, no collision; when the barrel fires it launches the Kong along the barrel angle (gSineTable) or one of 8 directions (Barrel_GetAimDir8) -> Dixie_StateBlasted
 0803F91C Dixie_StateToAnimal             ; inside animal barrel (group 53, EnguardeBarrel); spawns animal, sfx 0x74/0x60
-0803FA90 Dixie_StateInBarrel93           ; inside barrel of group 93 [tentative]
+0803FA90 Dixie_StateInBarrel93           ; inside the class-180 GhostBarrel (node group 0x5D = 93): drops the held object, still, Kong and data +0x350 actor hidden, action 0x28; GhostBarrel_StateLoaded fires it (Player_BlastFromBarrel)
 0803FAF0 Dixie_StateInBlast              ; inside Barrel32 (group 30); fires in 8 directions, speed 0x700 (0x300 in water)
 0803FD18 Dixie_StateInRotatableBarrel           ; inside barrel of class 35 (group 32)
 0803FEE8 Dixie_StateBlasted              ; flying after being fired from a barrel
 08040448 Dixie_StateToboggan             ; riding the toboggan (camera style, hitbox, anim); checked by Player_IsRidingToboggan
 080404B0 Dixie_StateClimb                ; vertical rope climb: up -0x1A0 (B -0x250), down 0x210/0x240
-080408C8 PlayerKong_ClimbAccelY          ; climb: Down adds 0xF/frame (B 0x14) up to 0x210/0x240; A/Up handling [tentative]
+080408C8 PlayerKong_ClimbAccelY          ; climb y speed (+0x30): Down adds 0xF/frame (0x14 with B) up to 0x210 (0x240); Up or A subtracts 0xE (0x14 with B) down to -0x1A0 (-0x250)
 08040938 Dixie_StateHang                 ; hand-over-hand horizontal hang (anims 19/20)
 08040C10 PlayerKong_HangAccelX           ; max 0x150, 0x2A0 with B
 08040CB0 Dixie_StateHangHandle           ; hanging on a grab handle (group 0x54: DoorHandle, KRoolBarrelSwitch; data +0x1A0): RecordAction 0x52, sfx 0x5F; A -> 0x0804007C
 08040D7C Dixie_StateHandleJump           ; A while hanging on a handle: Down picks anim, then Dixie_StateJump (action 8, anim 0x086EDBF0)
-08040DCC Dixie_StateClimbFuse            ; climbs the class-179 FuseFlame rope (group 95, node in data +0x310): Up/Down speed, x snapped to it; A+dir -> Dixie_StateJumpAlt; actions 0x24/0x25 [tentative: fuse rope]
-08041018 Dixie_StateFallInPit            ; death when the mover touches contact type 4 (bottom of level): no anim, camera style 4, sfx 0x54 or the animal cry, lost life after 120 frames; action 0x3D [tentative: pit]
+08040DCC Dixie_StateClimbFuse            ; climbs the class-179 FuseFlame rope (node group 0x5F = 95, node in data +0x310): Up/Down speed, x snapped to it; A + Left/Right -> Dixie_StateJumpAlt with a 20-frame re-grab delay (+0x318); actions 0x24/0x25
+08041018 Dixie_StateFallInPit            ; death when the mover is in a pit zone (Mover_IsInPitZone): no anim, camera style 4, sfx 0x54 or the animal cry, BonusRoom_Fail in bonus rooms, Level_ExitAfterDeath after 120 frames; action 0x3D
 08041108 Dixie_StateFallInPitToboggan    ; as Dixie_StateFallInPit while in the toboggan-ride state (0x0803F748); ping-pong anim; action 0x3E
 08041184 Player_DismountAnimalNoRun      ; Player_LeaveAnimal(run=0)
 08041190 Player_DismountAnimal           ; Player_LeaveAnimal(run=1) + delayed sfx 0x27 (5 frames); L/SELECT while riding [emu]
@@ -2155,10 +2155,10 @@
 08041634 Dixie_StateEllieIdle            ; Dixie riding Ellie [emu]
 080419B8 Dixie_UpdateRiderAnim           ; Dixie on an animal: idle/stop/walk anims, walk speed from abs(vx); halved underwater
 08041B04 Player_SlowDownX                ; moves data +0x2C (vx) 0x0F towards 0
-08041B28 Dixie_StateEllieInhale          ; riding Ellie, B held without direction: pulls the carryable barrel ahead (Player_FindBarrelAhead) toward Ellie by +-0x40/frame; releases -> idle, dir -> run [tentative]
-08041D10 Dixie_StateEllieDrink           ; R+Down, checks gTerrain [tentative]
+08041B28 Dixie_StateEllieInhale          ; riding Ellie, B held while standing still on the ground: Dixie_EllieTryGrabBarrel, else pulls the carryable barrel ahead (Player_FindBarrelAhead) toward Ellie by +-0x40/frame; B released -> idle, Left/Right -> run, A -> jump, Select/L -> dismount
+08041D10 Dixie_StateEllieDrink           ; R + Down riding Ellie: slows down and drinks when the ground 20 px ahead is under the water level (Terrain_GetGroundY vs WaterLevel_Get), filling the water count +0x14D (Player_EllieDrinkStep, max 7); Dixie_EllieDrinkExit on release
 08042168 Dixie_EllieDrinkExit            ; Dixie_StateEllieDrink exit: R+Down again -> drink (water < 7) else fall/idle; airborne -> Dixie_StateEllieFall
-08042228 Dixie_StateEllieSquirt          ; R with water count (+0x14D), spawns an actor [tentative]
+08042228 Dixie_StateEllieSquirt          ; R (without Down) riding Ellie with water in +0x14D: sfx 0x29, spawns a class-41 EllieWaterSquirt (EllieWaterSquirt_Setup) and uses one unit of water; -> Dixie_StateEllieIdle, or Dixie_StateEllieFall in the air
 08042518 Player_EllieSquirtAccelX        ; Ellie x accel while squirting: max 0x190, +0x1E (0x3C when reversing); shared by both Kongs
 08042598 Player_EllieDrinkStep           ; (.., data, actor, animPtr, script, arg): sets the stop script when arg == -1 or the water count (+0x14D) is full (7), else Player_EllieFillWater
 080425D0 Player_EllieFillWater           ; drink tick: +0x14C counts to 15 then water count +0x14D += 1 (max 7); looping sfx 0xBE (handle +0x178) while filling, released when full
@@ -2171,7 +2171,7 @@
 08042C84 Dixie_StateEllieFall            ; walked off a ledge on Ellie: jump fields set (released, start y), Ellie fall anim 0x086EC51C, then Dixie_StateEllieJump
 08042CCC Dixie_StateEllieSwimExit        ; leaves the water on Ellie: Ellie anim 0x086EC514, then Dixie_StateEllieJump
 08042D10 Dixie_StateEllieJump            ; [emu]
-08042FAC Dixie_EllieAnimFromSpeed        ; unreferenced, missed by generator. Picks the Ellie anim (0x086EDB7C, as Dixie_UpdateRiderAnim) from speed [tentative]
+08042FAC Dixie_RiderAnimFromSpeed        ; unreferenced, missed by generator. Picks the Ellie anim (0x086EDB7C, as Dixie_UpdateRiderAnim) from speed [tentative]
 08043028 Dixie_StateEllieGrabBarrel      ; [emu: B next to a barrel]
 080431B8 Player_SetHeldBarrelAnim        ; (barrel, def): if the actor is class 15/17/18/20 sets its anim to def +0x18 at speed 0x100
 080431E0 Dixie_StateEllieBarrelIdle      ; [emu]
@@ -2188,7 +2188,7 @@
 08044378 Player_EllieSwimAccelX          ; Ellie swim x: target +-0x100 (B: 0x200) by d-pad, step |diff|/8 (min 8)
 080443E4 Player_EllieAnimSwim            ; Ellie swim anim speed 0x20 + |vx|*0x3C/256
 08044418 Dixie_StateEnguardeIdle         ; [emu]
-080445E8 Player_EnguardeDashAccelX       ; Enguarde dash in the facing direction: +0x28 up to 0x400, then clears data +0x3B0; brakes by +0x3B4 when moving the other way [tentative]
+080445E8 Player_EnguardeRecoilAccelX     ; Enguarde recoil after its bill hit an enemy (data +0x3B0, set by Enguarde_HandleAttackHits): x speed grows 0x28/frame against the facing direction up to 0x400, then +0x3B0 is cleared; forward speed is first braked by +0x3B4
 08044650 Player_EnguardeAnimSwim         ; Enguarde anim speed from max(|vx|,|vy|)*0x46/256, min 0x30
 080446AC Player_EnguardeAnimTurn         ; Enguarde turn anim; flips facing at the last frame and returns 1
 08044704 Dixie_EnguardeSlowDownX         ; moves data +0x2C 0x0F toward 0 (copy of Player_SlowDownX)
@@ -2198,7 +2198,7 @@
 08044BD8 Dixie_StateEnguardeCharge       ; while R held [emu; tentative: charge]
 08044D60 Dixie_StateEnguardeSuperDash    ; Enguarde super dash after the R charge (Player_IsEnguardeSuperDash; sfx 0x2B, action 0x1E)
 08044EBC Dixie_EnguardeAccelX            ; Enguarde x accel: max 0x180, +0x0A (+0x3C reversing)
-08044F3C Dixie_EnguardeAccelY            ; Enguarde y accel by Up/Down (max 0x200 down) [tentative limits]
+08044F3C Dixie_EnguardeAccelY            ; Enguarde y speed by Down/Up: +-0xA per frame up to +-0x200, +-0x3C when reversing, eased back by 0xC per frame when beyond 0x200
 08044FBC Dixie_StateSquitterIdle         ; [emu]
 08045218 Dixie_SquitterDecelX            ; x toward 0 by 0x0F (0x1E with B)
 08045250 Dixie_StateSquitterWalk         ; [emu]
@@ -2213,12 +2213,12 @@
 080459F0 Dixie_StateSquitterHardFall     ; Squitter counterpart of Dixie_StateHardFall [tentative]
 08045AF0 Dixie_StateSquawks              ; state while riding Squawks: new B with animal type 0x18 (green) and cooldown +0x390 == 0 spits an egg (class 42 on anim frame 5, sfx 0x61, 20-frame cooldown); B + direction flies faster [emu]
 08045F24 Dixie_StateSquawksGrabBarrel    ; Squawks + B with a barrel in reach (+0x6C): flies to it (Player_MoveTowardPoint), takes it (data +0x70, DkBarrel_StateHeld); B release -> Dixie_StateSquawks
-080460D8 Player_MoveTowardPoint          ; (actor, data, x, y): sets vx/vy of length ~0x200 toward the point (gravity 0) [tentative: return value = arrived]
+080460D8 Player_MoveTowardPoint          ; (actor, data, x, y): speed 0x200 on the longer axis and the proportional share on the other (gravity +0x34 = 0); returns 1 and snaps to the point (speed 0) once this step reaches or passes it, else 0
 080461EC Dixie_SquawksKongAnim           ; Kong anim while held by Squawks: speed 0x20, faster when rising
 0804621C Dixie_SquawksAnimFlap           ; Kong and Squawks anims; flap speed 0xC0 (faster when rising) also stored in Squawks anim +0x5C
 08046284 Player_SquawksDecelX            ; x toward 0 by 0x14 for Squawks types 0x18/0x19
 080462BC Player_SquawksAccelX            ; Squawks x accel: max 0x180 (+0x1E, +0x3C reversing)
-0804634C Player_SquawksFastAccelX        ; Squawks x accel: max 0x240 (+0x0A, +0x50 reversing) [tentative: B held]
+0804634C Player_SquawksFastAccelX        ; Squawks x accel while B is held (Player_SquawksAccelX without B): max 0x240, +0xA, +0x50 reversing; no change for animal types other than 0x18/0x19
 080463B8 Player_SquawksFlap              ; A: flap impulse vy -0x280 (Up) / -0xC0 (Down) / -0x180; Up/Down set the gravity (type 0x18 and 0x19 tables)
 08046484 Dixie_StateCheckpointStart      ; room start at a Star Barrel (EnterLevel): hidden, placed by Player_TransformIntoAnimal from data +0x1A8, records the animal/swim action
 08046570 Dixie_StateBarrelPickUp         ; [emu]
@@ -2227,15 +2227,15 @@
 08046DE8 Dixie_StateBarrelCarryWalk      ; [emu]
 08046FB0 Dixie_BarrelCarryDecelX         ; x toward 0 by 0x32 (copy of PlayerKong_DecelX; also used by KiddyPartner barrel states)
 08046FD4 Dixie_BarrelCarryAnimWalk       ; carry-walk anim at |vx|*0x50/256, keeps the held barrel's anim in step
-080470DC Dixie_BarrelCarryAccelX         ; carry-walk/run x accel (max 0x240) [tentative limits]
+080470DC Dixie_BarrelCarryAccelX         ; carry-walk/jump x accel: +0x2D per frame up to 0x240, +0x104 when reversing, eased back by 0x14 when above 0x240
 08047164 Dixie_StateBarrelCarryFall      ; walked off a ledge carrying a barrel: anim 0x086EDBC8, action 0x37, then Dixie_StateBarrelCarryJump
 080471B0 Dixie_StateBarrelCarryJump      ; [emu]
 08047358 Dixie_StateBarrelThrow          ; on B release [emu]
 080474CC Dixie_TryPickUpBarrel           ; barrel in reach and B -> Dixie_StateBarrelPickUp; returns 1 when it switched
 08047508 Dixie_StateRideObject           ; stands on an object (data +0x74): a rolling SteelBarrel, or the partner (sfx 0x6E); no solids; A jumps off (Dixie_StateJump)
-08047604 Dixie_StateRoomEntry            ; room start: walks/swims in (or on the animal), then Stand/Swim/animal idle; action 0x38 [tentative]
+08047604 Dixie_StateRoomEntry            ; room start: walks/swims in (or on the animal), then Stand/Swim/animal idle; action 0x38 (animal actions 0x19/0x1B/0x22/0x23)
 08047984 Dixie_StateFlagpole             ; touched the level-end flagpole (group 56, actor at data +0x3BC): level status 2, cog spawn, victory anim; action 0x5A
-08047AD8 Dixie_StateWalkOut              ; walks right at 0x80 with camera style 3 and hides after 32 frames (actions 0x56/0x57) [tentative: side exit]
+08047AD8 Dixie_StateWalkOut              ; walks right at 0x100 with camera style 3 (team split, held object dropped) and hides after 32 frames; at 120 frames sets player data +0x34C, which makes PlayerKong1_Update leave for the warp room in +0x34A; actions 0x56/0x57
 08047D10 Dixie_StateTeamUp               ; R: lifts the partner [emu]
 08047E9C Dixie_StateTeamSplit            ; R again: puts the partner down [emu]
 08048014 Dixie_StateTeamIdle             ; carrying the partner [emu]
@@ -2247,7 +2247,7 @@
 08048478 Dixie_StateTeamJumpStart        ; sets the jump fields (+0xAC/+0xB0/+0xB4) and runs Dixie_StateTeamJump
 080484E8 Dixie_StateTeamJump             ; [emu]
 080486A0 Dixie_StateTeamThrow            ; B: throws the partner [emu]
-080487EC Dixie_StateFlyToPartner         ; the thrown partner caught a DoorHandle/KRoolBarrelSwitch: lead flies to it in the ball anim (KiddyPartner_StateThrown) [tentative]
+080487EC Dixie_StateFlyToPartner         ; the thrown partner caught a DoorHandle (class 135) or KRoolBarrelSwitch (class 259): lead flies straight to it in the ball anim, contacts still resolved, then Dixie_StateStand
 08048A0C Dixie_StateTeamHardFall         ; team-up counterpart of Dixie_StateHardFall [tentative]
 08048B74 Dixie_StateHiddenInObject       ; hidden, no collision (action 0x2D); data +0x1B1 set -> life lost after 0x50 frames; entered for a contact object (data +0x33C) and after the hand-over hit state
 08048C24 Dixie_StateOffstage             ; hidden and still (actions 0x58/0x59); used by PlayerCrosshair_Init and Funky's hut via Player_EnterHiddenState
@@ -2260,7 +2260,7 @@
 08049704 Kiddy_StateTagInAlt             ; twin of Dixie_StateTagInAlt
 0804979C Kiddy_StateSwapOut              ; L/SELECT: hands the lead to Dixie (action 0x4B) [emu]
 08049ADC Kiddy_StateHurt2                ; just runs Kiddy_StateHurt (twin of Dixie_StateLoseKong2)
-08049AE8 Kiddy_StateHurt                 ; twin of Dixie's 0x0803A870 (hit, loses the partner) [tentative]
+08049AE8 Kiddy_StateHurt                 ; twin of Dixie's 0x0803A870 (hit, loses the partner)
 08049DC8 Kiddy_StateHurtToboggan         ; hit while on the toboggan (calls Toboggan_Abandon); twin of 0x0803AB44
 08049F18 Kiddy_StateHurtHandOver         ; hit: no partner, after 30 frames Player_PromptStartToContinue, then lead = Dixie, this actor -> Dixie_StateHiddenInObject (twin of 0x0803AC94) [tentative]
 0804A00C Kiddy_StateWaterLoss            ; twin of Dixie_StateWaterLoss
@@ -2301,7 +2301,7 @@
 0804C238 Kiddy_StateCrouch               ; Down [emu]
 0804C344 Kiddy_AnimCrouch                ; Kiddy copy of PlayerKong_AnimCrouch
 0804C38C Kiddy_StateDie                  ; twin of Dixie_StateDie
-0804C4E4 Kiddy_StateDeath                ; twin of Dixie's 0x0803DE60 (hit with no partner) [tentative]
+0804C4E4 Kiddy_StateDeath                ; twin of Dixie's 0x0803DE60 (hit with no partner)
 0804C81C Kiddy_AnimMove                  ; walk/swim/animal movement anim by ridden animal type (twin of 0x0803E190)
 0804C89C Kiddy_StateInBonus              ; twin of Dixie_StateInBonus
 0804C910 Kiddy_StateInBarrel28           ; twin of Dixie_StateInBarrel28
@@ -2331,9 +2331,9 @@
 0804F014 Kiddy_SlowDownX                 ; Kiddy copy of Player_SlowDownX (Ellie states)
 0804F038 Player_EllieAnimTurn            ; Ellie turn anim at the given speed; flips facing at its end and returns 1
 0804F094 Kiddy_StateEllieInhale          ; twin of Dixie_StateEllieInhale
-0804F27C Kiddy_StateEllieDrink           ; twin [tentative]
+0804F27C Kiddy_StateEllieDrink           ; twin of Dixie_StateEllieDrink (R + Down on Ellie: drinks water into +0x14D)
 0804F6D4 Kiddy_EllieDrinkExit            ; twin of Dixie_EllieDrinkExit
-0804F794 Kiddy_StateEllieSquirt          ; twin [tentative]
+0804F794 Kiddy_StateEllieSquirt          ; twin of Dixie_StateEllieSquirt (R on Ellie with water: spawns a class-41 EllieWaterSquirt)
 0804FA84 Kiddy_EllieTryGrabBarrel        ; twin of Dixie_EllieTryGrabBarrel
 0804FAC0 Kiddy_StateEllieWalk            ; twin
 0804FCD4 Kiddy_StateEllieRun             ; twin
@@ -2358,8 +2358,8 @@
 080517B8 Kiddy_EnguardeSlowDownY         ; twin of Dixie_EnguardeSlowDownY
 080517DC Kiddy_StateEnguardeMove         ; twin
 08051A58 Player_EnguardeStayInWater      ; Enguarde: when y+8 px is not submerged, removes Up from held/new keys and damps upward vy to 3/4
-08051AB0 Kiddy_StateEnguardeAttack       ; twin [tentative]
-08051CC0 Kiddy_StateEnguardeCharge       ; twin [tentative]
+08051AB0 Kiddy_StateEnguardeAttack       ; twin of Dixie_StateEnguardeAttack (A/B Enguarde thrust) [emu]
+08051CC0 Kiddy_StateEnguardeCharge       ; twin of Dixie_StateEnguardeCharge (R held: Enguarde charge, release -> super dash) [emu]
 08051E48 Kiddy_StateEnguardeSuperDash    ; twin of Dixie_StateEnguardeSuperDash
 08051FA4 Kiddy_EnguardeAccelX            ; twin of Dixie_EnguardeAccelX
 08052024 Kiddy_EnguardeAccelY            ; twin of Dixie_EnguardeAccelY
@@ -2408,10 +2408,10 @@
 080557EC Kiddy_StateHiddenInObject       ; twin of Dixie_StateHiddenInObject
 0805589C Kiddy_StateOffstage             ; twin of Dixie_StateOffstage
 080558D0 Player_IsEllieStampedeStart     ; lead state is Dixie/Kiddy_StateEllieStampedeStart
-080558FC Player_SetRocketHitFlag         ; gPlayerData +0x1AE = 1 (RocketRushRocket hit with a partner present) [tentative]
-08055910 Player_SetRocketCrashFlag       ; gPlayerData +0x1AF = 1 (RocketRushRocket hit with no partner) [tentative]
-08055928 Player_SetRocketDoneFlag        ; gPlayerData +0x1B0 = 1 (RocketRushRocket anim finished) [tentative]
-0805593C Player_SetRocketFlag1B1         ; unreferenced, missed by generator. Sets byte +0x1B1 [tentative]
+080558FC Player_SetRocketHitFlag         ; gPlayerData +0x1AE = 1 (RocketRushRocket hit with a partner present); PlayerKong_ResolveContacts turns it into a hit on the Kong (loses the partner) unless hurt or dying, then clears it
+08055910 Player_SetRocketCrashFlag       ; gPlayerData +0x1AF = 1 (RocketRushRocket hit with no partner, rocket explodes); read and cleared by PlayerKong_ResolveContacts like +0x1AE (hit on the Kong unless hurt or dying)
+08055928 Player_SetRocketDoneFlag        ; gPlayerData +0x1B0 = 1 (RocketRushRocket exit anim finished); in Rocket Rush (room 0x37) PlayerKong_UpdateMain clears it, resyncs the history and lifts the Kong 0x16 px out of the rocket
+0805593C Player_SetRocketExplodedFlag    ; unreferenced, missed by generator. gPlayerData +0x1B1 = 1, the flag RocketRushRocket_StateExplode sets; Dixie/Kiddy_StateHiddenInObject then lose a life after 0x50 frames
 08055954 Player_StartFallInPit           ; lead -> Dixie/Kiddy_StateFallInPit, clears data +0x340 (Kong-Fused Cliffs, RoomFxKongFused_Update)
 080559E0 RescuedKong_Init                ; class 285: Donkey Kong (bank 0xD9) jumping out of the Kaos capsule [emu]
 08055A80 RescuedKong_Update              ; class 285: Actor_CommitState
@@ -2477,8 +2477,8 @@
 08058AFE Partner_Follow_L7CE6            ; local. inside Partner_Follow (reached by a long bl used as a jump, or not a function start)
 08058CC4 Partner_ReplaySnapshot          ; copies the read snapshot (pos, keys, velocity, flags, contact bits) into the partner and picks its state from the action id (jump table, actions 2-0x5A)
 080594B0 Partner_ReplaySnapshot_L8698    ; local. inside Partner_ReplaySnapshot (reached by a long bl used as a jump, or not a function start)
-080594BC Partner_BlockUnsafeWalk         ; clears Left/Right in the partner keys when no ground (Terrain_FindGround) or a Zones2 region is 0x600 ahead [tentative]
-08059680 PlayerHistory_FindGroundX       ; scans pending snapshots for the first ground move (action table) and returns its x; read cursor restored [tentative]
+080594BC Partner_BlockUnsafeWalk         ; (partner, data): stops the partner (vx, +0x4C and Left/Right keys cleared) when it heads past the lead's take-off x (PlayerHistory_FindGroundX) or the lead (standing start) and 6 px ahead there is no ground within 9 px below (Terrain_FindGround) or a solid polygon (Terrain_FindSolidPolygonAt)
+08059680 PlayerHistory_FindGroundX       ; returns the x of the first pending history snapshot whose action is a leave-the-walk move (jumps 2-9, falls 0xB-0xD, 0x10, 0x12, 0x14, fuse climb 0x24, Blasted 0x2E, carry 0x30/0x34/0x37, and 0x41-0x49 / 0x50-0x58 even ids: climb, handle, hang, walk-out, offstage), else the lead's x; read cursor restored [tentative: role]
 08059850 DixiePartner_MoveSwimming       ; free movement while data +0x58 (underwater) is set: gravity 8, max fall 0xD8, runs the state, integrates velocity
 08059910 DixiePartner_MoveOnLand         ; free movement on land: gravity 0x46 (0x28 with +0x1C4), max fall 0x580
 080599CC Partner_HandleContacts          ; partner sensor hits: collectibles (Player_CollectItem), splash, hit effects, thrown-partner hits (calls the HitWhileThrown states)
@@ -2544,8 +2544,8 @@
 0805BAA4 DixiePartner_StateBarrelJump    ; action 0x34
 0805BC4C DixiePartner_StateNop36         ; action 0x36: bx lr; missed by generator
 0805BC50 DixiePartner_StateRoomEntry     ; partner side of the room entry (PlayerKong2_Init, lead action 0x38)
-0805BDD4 DixiePartner_StateStill         ; zero velocity, collision off; swim anim when underwater [tentative]
-0805BE34 DixiePartner_StateRejoin        ; action 0x3C [tentative]
+0805BDD4 DixiePartner_StateStill         ; partner waits for the lead's history (Partner_Follow: 7 or fewer pending snapshots, 0x1D in water): zero velocity, collision off, swim anim (bank byte 0xA) when underwater; then Partner_Follow moves it to DixiePartner_StateRoomEntry
+0805BE34 DixiePartner_StateRejoin        ; action 0x3C (re-recorded at the lead by Partner_Follow after a resync): the partner copies the lead's hidden flag and takes the anim matching the lead's (rider, climb, hang, blasted, DixiePartner_RejoinAnim, air, idle, swim, run); skipped while the lead is in Kiddy_StateCheckpointStart or Kiddy_StateInBonus
 0805C0F8 DixiePartner_StateLeadInPit     ; action 0x3D: velocity 0, collision off, hidden when gGameState +0x22 is set
 0805C134 DixiePartner_StateLeadFallInPitToboggan; action 0x3E: zeroes vx/vy/gravity; missed by generator
 0805C140 DixiePartner_StateLevelEnd      ; actions 0x49/0x4A
@@ -2558,28 +2558,28 @@
 0805CB98 DixiePartner_StateOffstage      ; actions 0x58/0x59: sets flag 0x40; missed by generator
 0805CBA4 DixiePartner_StateFlagpole      ; action 0x5A: victory anim at the flagpole
 0805CC30 Partner_SetSpriteLayerByRoom    ; (actor): sprite byte +1 = 0..3 from a per-room switch (used by the Lost states)
-0805D008 Room_IsMurkyMillStart           ; (pos): room 6 (Murky Mill) and x < 0x100 px [tentative meaning]
+0805D008 Room_IsMurkyMillStart           ; (pos): room 6 (Murky Mill) and x < 0x100 px; while true the jump states and PlayerKong_MoveWithMover skip Camera_SetStyle, and Camera_Update clears its +0x10/+0x14
 0805D034 Hitbox_SetRotated               ; (box, def id, angle): loads gHitboxDefs[id] and rotates its centre by the angle (Toboggan_Update)
 0805D0FC Player_UpdateJumpBuffer         ; latches data +0xB4 by a new A press while falling (vy>0, actor +0xEC <= 11), cleared when A is released; states jump on A-new or +0xB4
 0805D154 Player_SquitterShootWeb         ; new B on Squitter: spawns class 39 at the Kong with sfx 0x11, 20-frame cooldown (+0x370)
 0805D18C Player_SquitterWebPlatform      ; new R on Squitter: spawns class 40 (kept in +0x374, sfx 0x10); the next R stops it as a platform (30-frame cooldown +0x372); with 3 platforms the one with the least time left expires
-0805D2C0 Player_PlayAnimalCrySfx         ; (animal type 0x16-0x1A): sfx 0x5E Ellie, 0x58 Enguarde, 0x62 Squawks (0x18/0x19), 0xA3 Squitter; hurt/death states [tentative: cry]
+0805D2C0 Player_PlayAnimalCrySfx         ; (animal type 0x16-0x1A): the animal's cry, sfx 0x5E Ellie, 0x58 Enguarde, 0x62 Squawks (0x18/0x19), 0xA3 Squitter; played by the hurt/death/pit states
 0805D31C Player_SwapLeftRightKeys        ; Left and Right swapped in the player's held/new keys (from Player_ReverseInPoisonWater)
-0805D3B0 Player_RequestTeamSplit         ; if the partner is carried: gGameState +0x1E = 0, data +0x3D2 = 1 [tentative]
+0805D3B0 Player_RequestTeamSplit         ; if the partner is carried (team-up): gGameState +0x1E = 0 (the flag that blocks PlayerKong_CheckTeamUp), data +0x3D2 = 1 [tentative: no reader of +0x3D2 found]
 0805D3DC Player_RemoveAnimal             ; dismount (no run), destroy the animal actor, gGameState +0x22 = 0, sfx 0x88
-0805D420 Player_ReleaseAnimal            ; if not dying and data +0x394 is set: animal data +0x50 = it, dismount (no run), gGameState +0x22 = 0 [tentative]
+0805D420 Player_ReleaseAnimal            ; if not dying, riding (+0x350) and a No Animal sign was passed (data +0x394, set by NoAnimalSign_Update): the animal's data +0x50 = the sign, +0x394 = 0, dismount (no run), gGameState +0x22 = 0
 0805D464 Partner_MatchAnimSpeed          ; partner anim speed (+6) = lead anim speed scaled by the two anims' lengths (Actor_GetAnimFrameCount)
 0805D498 Partner_SyncAnimToLead          ; (actor, data): own anim at the lead's time position, rescaled by Anim_RescaleTime
 0805D4D0 Partner_SyncAnimToLeadAlt       ; same with Anim_RescaleTimeAlt and sub_0800D150
 0805D508 Anim_RescaleTimeAlt             ; same using the s16 at +0
 0805D530 Anim_RescaleTime                ; (animA, animB, time 8.8): clamps to A's length (s16 +2) and scales to B's length
-0805D558 Partner_HasFlag400              ; gPartnerData +0x400 != 0 [tentative]
+0805D558 Partner_HasLandedFromThrow      ; gPartnerData +0x400 != 0: set by Dixie/KiddyPartner_StateThrown once the thrown partner has landed (node group 0x13), cleared by Dixie/KiddyPartner_MoveOnLand/MoveSwimming; the team-up states drop to stand/fall while it is set
 0805D57C Partner_IsRidingObject          ; partner anim is the ride-object anim (0x086EDBE0 / 0x086EE41C); used by SteelBarrel_Update
 0805D5A8 Partner_HasAnimal               ; gPartnerData +0x350 (animal actor) != NULL
 0805D5CC SteelBarrel_IsAnim27            ; (actor): class 17 and anim channel +0x1A == 0x27 and +4 == 1 [structural]
 0805D5F4 Partner_IsCarried               ; partner state is DixiePartner_StateCarried / KiddyPartner_StateCarried (team-up)
 0805D620 Partner_IsThrown                ; partner state is the thrown state (either Kong)
-0805D64C Partner_IsThrownMode13          ; Partner_IsThrown and partner actor +0x9C == 0x13 [tentative meaning of +0x9C]
+0805D64C Partner_IsLandedFromThrow       ; partner in Dixie/KiddyPartner_StateThrown with its collision node in group 0x13 (+0x9C), which it registers once it has landed (0x11 while flying); used by the lead's contact scan
 0805D684 Partner_IsReturningToLead       ; partner walks back after a team throw
 0805D6B0 Partner_IsEnteringRoom          ; partner state is the room-entry state (either Kong)
 0805D6DC Partner_IsThrownDup             ; byte-identical duplicate of Partner_IsThrown
@@ -2598,8 +2598,8 @@
 0805D9CC Partner_IsJumping               ; unreferenced, missed by generator. Partner jump replay state
 0805D9F8 Partner_IsRolling               ; partner roll replay (actions 0x0D/0x0E)
 0805DA24 Partner_IsCarriedDup            ; byte-identical duplicate of Partner_IsCarried
-0805DA50 Partner_IsHitWhileThrown        ; unreferenced, missed by generator [tentative]
-0805DA7C Partner_IsClimbingFuse          ; unreferenced, missed by generator [tentative]
+0805DA50 Partner_IsHitWhileThrown        ; unreferenced, missed by generator. Partner state is Dixie/KiddyPartner_StateHitWhileThrown
+0805DA7C Partner_IsClimbingFuse          ; unreferenced, missed by generator. Partner state is Dixie/KiddyPartner_StateClimbFuse
 0805DAA8 Partner_IsHiddenToAnimal        ; hidden state for action 0x2C (lead in an animal barrel)
 0805DAD4 Partner_IsHiddenInObject        ; hidden state for action 0x2D
 0805DB00 Partner_IsHiddenInBlast         ; hidden state for action 0x26 (lead in a blast barrel)
@@ -2647,7 +2647,7 @@
 0805EA68 KiddyPartner_StateHop           ; action 5
 0805EA74 KiddyPartner_StateSwimExit      ; action 7
 0805EA80 KiddyPartner_StateJump          ; [emu]
-0805ECA4 KiddyPartner_RejoinAnim         ; Kiddy copy of DixiePartner_RejoinAnim [tentative]
+0805ECA4 KiddyPartner_RejoinAnim         ; Kiddy copy of DixiePartner_RejoinAnim (lead Dixie's anim -> matching Kiddy anim)
 0805EE28 KiddyPartner_MatchAirAnim       ; Kiddy copy of DixiePartner_MatchAirAnim
 0805EE98 KiddyPartner_StateRoll          ; [emu]
 0805EEDC KiddyPartner_StateRun           ; EU/JP: twin of DixiePartner_StateRun
@@ -2666,8 +2666,8 @@
 0805F430 KiddyPartner_EnguardeRiderAnim  ; Kiddy copy of DixiePartner_EnguardeRiderAnim
 0805F484 KiddyPartner_StateRideSquitter  ; actions 0x1F-0x22
 0805F4B8 KiddyPartner_SquitterRiderAnim  ; Kiddy copy of DixiePartner_SquitterRiderAnim
-0805F50C KiddyPartner_AnimSpeedFromVxA   ; unreferenced, missed by generator. |vx| * 35 / 256 [tentative]
-0805F538 KiddyPartner_AnimSpeedFromVxB   ; unreferenced, missed by generator. |vx| * 100 / 256 [tentative]
+0805F50C KiddyPartner_AnimSpeedFromVxA   ; unreferenced, missed by generator. Plays data +0x5C (keep time) at rate abs(vx) * 35 / 256
+0805F538 KiddyPartner_AnimSpeedFromVxB   ; unreferenced, missed by generator. Plays data +0x5C (keep time) at rate abs(vx) * 100 / 256
 0805F560 KiddyPartner_StateRideSquawks   ; action 0x23
 0805F594 KiddyPartner_SquawksRiderAnim   ; Kiddy copy of DixiePartner_SquawksRiderAnim
 0805F604 KiddyPartner_SquawksKongAnim    ; copy of Dixie_SquawksKongAnim
@@ -2690,8 +2690,8 @@
 0805FB18 KiddyPartner_StateBarrelJump    ; [emu]
 0805FCC8 KiddyPartner_StateNop36         ; action 0x36: bx lr; missed by generator
 0805FCCC KiddyPartner_StateRoomEntry     ; twin of DixiePartner_StateRoomEntry
-0805FE50 KiddyPartner_StateStill         ; twin of DixiePartner_StateStill [tentative]
-0805FEB0 KiddyPartner_StateRejoin        ; [tentative]
+0805FE50 KiddyPartner_StateStill         ; twin of DixiePartner_StateStill (waits for the lead's history, then KiddyPartner_StateRoomEntry)
+0805FEB0 KiddyPartner_StateRejoin        ; twin of DixiePartner_StateRejoin (action 0x3C: shows again with the anim matching the lead's)
 080601B4 KiddyPartner_StateLeadInPit     ; action 0x3D
 080601F0 KiddyPartner_StateLeadFallInPitToboggan; action 0x3E: bx lr; missed by generator
 080601F4 KiddyPartner_StateLevelEnd      ; actions 0x49/0x4A
@@ -2730,20 +2730,20 @@
 080629E4 Partner_WarpToScreenEdge        ; if the partner is off screen: x = camera x - 16 or + 240 (side of the lead), y = lead y
 08062A40 View_PointInScreenLoose         ; (x, y): 1 if x - camX (unsigned) < 240 and y - camY <= 159
 08062A68 Collision_SendCollectWithEffect ; sets hit node +0x14 = 1, then Collision_SpawnHitEffect(actor + 0x74, record)
-08062A7C Player_HandleBarrelContact      ; sends message 4 to the barrel, hit effect, stores the barrel at state +0x24 and its placement +4/+6 in player data +0x344/+0x346 [tentative]
+08062A7C Player_HandleBarrelContact      ; (actor, barrel, hit, contact flags): unless already in a barrel, sends message 4 to the barrel, hit effect, flags +0x20 = 1 and +0x24 = barrel, copies the barrel's +0x68 record +4/+6 into data +0x344 (keep blast velocity) / +0x346 (left/right ignored) timers; flags +0x20 = 2 for the barrel just left (data +0x33C)
 08062B10 Player_GrantInvincibility       ; group-54 contact: player data +0x1B8 = placement +0xA * 60/256 frames (800 if 0), message 1 to the barrel
 08062B6C Player_CollectItem              ; (item actor, node): message 1; Bonus Coin (class 68) sets player data +0x3B8 (or +0x3C0 in boss rooms); used by the Kong and Parry
 08062BCC PlayerKongs_Spawn               ; (x, y, camX, camY, flipped, placement): spawns classes 1 and 2; placement +0x16 values 0-4 give a starting animal 0x16-0x1A (gGameState+0x20, +0x22 = 1); camera init; PlayerHistory_Init
-08062CCC PlayerKongs_SetPushVelocity     ; stores (x, y) in both Kongs' data +0x40/+0x44 and sets +0x48 = 1 [tentative]
+08062CCC PlayerKongs_SetPushVelocity     ; stores (x, y) in both Kongs' data +0x40/+0x44 and sets +0x48 = 1; PlayerKong_ApplyPendingPush adds it once (water currents, Squirt's sprays)
 08062CF0 PlayerKong_GetMoveVelocity      ; velocity for this frame: low-gravity scaling (+0x1C4; 0x90, or 0xC0 for the class-1 Kong on animal 0x19), gravity, plus push x velocity +0x30C
 08062DA8 PlayerKong_MoveBy               ; (actor, data, dx, dy): clamps against the blocking object (+0x2F8), moves the mover, moves the held object along when riding Squawks (0x19) or Ellie (0x16)
 080630B8 Partner_MoveByVelocity          ; partner version of PlayerKong_MoveBy with blocker side bits 0x42/0x22
-080631BC Barrel_SetCarriedFlag           ; barrel classes only: actor +0x138 = 1 [tentative]
-080631E4 Ellie_GetHeldObjectOffset       ; returns a point 32 px ahead (by facing) and 32 px up [tentative]
+080631BC Barrel_SetBlockedFlag           ; classes 15/17/18/20 only: +0x138 = 1. PlayerKong_MoveBy sets it when the object Ellie holds is blocked by terrain and drops it; on its next update the class 20 and DK barrels break, the steel barrel drops (SteelBarrel_Drop) and TNT explodes
+080631E4 Ellie_GetHeldObjectOffset       ; (actor, *dx, *dy): held-object offset while riding Ellie, 32 px ahead (by facing) and 32 px up
 0806320C PlayerKong_MoveWithMover        ; screen clamp when data +0x91 is set, then mover sweep
-0806329C Player_MarkFirstActiveFrame     ; guarded by +0x184, increments +0x188 [tentative]
+0806329C Player_MarkFirstActiveFrame     ; on the first frame with gActorFreeze clear: data +0x184 = 1 and +0x188++; nothing else reads either field
 080632CC Player_TransformIntoAnimal      ; spawns the animal class 0x16-0x1A named by (+0x1A8)->+0xC, mounts it keeping the current state, gGameState+0x22 = 1, starts the HUD animal icon
-08063384 Animal_SetKnockedOffPose        ; sets the ridden animal's channel anim/frame by class [tentative]
+08063384 Animal_SetKnockedOffPose        ; (animal +0x350, type +0x358): sets the animal's channel anim/frame (+4/+6): Ellie anim 5 frame 5, Enguarde anim 1, Squawks/Squitter anim 2; on entry of the riding death, lose-Kong and Kiddy hurt states [tentative: pose]
 080633DC HudAnimalIcon_Start             ; (x, y): gGameState+0x52 = 1, +0x5C/+0x60 = x, y, +0x54 = 0x08020D4C(ridden animal class) (r3_b: AnimalBuddy_GetHudIconAnim)
 08063410 HudAnimalIcon_StartFixedAnim    ; as HudAnimalIcon_Start but with anim 0x115
 08063438 Collision_GetContactPoint       ; (hitbox, hit record, *x, *y): point between the hitbox and the touched node's box, from the record's side bits (+0) and overlaps (+2..+8)
@@ -2751,7 +2751,7 @@
 08063588 HitEffect_SpawnDefault          ; (x, y): HitEffect_Create with the layer byte from 0x03000320
 0806359C HitEffect_SpawnAt               ; (x, y, layer) = HitEffect_Create
 080635A8 Player_FaceMoveDirection        ; (actor, player data): facing bit 0 of actor and ridden animal (+0x350) from the sign of x velocity (+0x2C)
-080635F0 Player_ApproachSpeed            ; (animal class, *v, *target, *accel): steps v toward target; factor 0x28 for Ellie, else 0x64 [tentative]
+080635F0 Player_ApproachSpeed            ; (animal type, *v, *target, *accel): above the target v drops by (v - target) x f / 256 (at least accel; f 0x28 for Ellie 0x16, else 0x64), below it rises by accel; clamped at the target. Water vy (data +0x30/+0x3C/+0x34) and Ellie's swim
 08063640 CarryData_ClearMotion           ; zeroes three words of a carry data block
 0806364C Player_UpdateInWater            ; player data +0x58 = submerged flag (depth depends on ridden animal class at +0x358)
 080636CC Player_IsSubmerged              ; Room_HasWater and lead Kong y + 20 px >= surface + depth(animal class +0x358)
@@ -2762,38 +2762,38 @@
 08063784 Player_IsStandingOnPlatform     ; (rider list of a platform actor): player mover (+0xCC) is in the list and y velocity >= 0; never while riding animal class 0x18/0x19
 080637CC CarriedObject_GetCarryData      ; barrels: actor +0x68 + 0x10; classes 140/141, 161/162 and 246: 0
 08063814 PlayerKong1_UpdateHook          ; empty (bx lr), called at the end of PlayerKong1_Update
-08063818 Player_PromptStartToContinue    ; (actor, player data): blinking 'Press START to continue.' (text 5) when gGameState +0 == 1; returns 1 once START is held or in other modes [tentative]
+08063818 Player_PromptStartToContinue    ; (actor, player data): in gGameState +0 == 1 (Two-Player Team mode [tentative]) shows text 5 'Press START to continue.' at the screen centre, blinks the Kong (+0x3C4/+0x3C8) and returns 1 once START is held; returns 1 at once in other modes; sets data +0x3C1
 08063910 Player_MountAnimal              ; (animal actor): player data +0x350 animal, +0x354 id, +0x358 class (0x16-0x1A); player moves onto it and both get per-class ride states
-08063B78 Player_RemountSavedAnimal       ; spawns the animal class saved in gGameState +0x20 (0x16-0x1A) at the player, mounts it and clears the field [tentative: after a room change]
+08063B78 Player_RemountSavedAnimal       ; spawns the animal class saved in gGameState +0x20 (0x16-0x1A) at the player, mounts it and clears the field; if the lead is in Dixie_StateRoomEntry the partner gets its Ride state for that animal. Pairs with Player_SaveRiddenAnimal across a room change
 08063D24 Level_SetBossExitType           ; unreferenced, missed by generator. gGameState +0x90 = 2, or 3 when Kiddy leads
 08063D4C Player_IsLosingKongOnToboggan   ; gPlayerActor state is 0x0803AB44 or its Kiddy twin 0x08049050
 08063D78 Player_IsInBarrel21             ; lead state is Dixie_StateInBarrel21 / 0804C240 (inside a ReturnBarrel)
-08063DA4 Player_IsJoiningPartner         ; state 0x08047ABC: after a team throw onto a handle the lead flies straight to the partner [tentative]
-08063DD0 Player_IsEnguardeSuperDash      ; lead state is 08044058/080510B0, entered from Dixie_StateEnguardeCharge [tentative: charge release]
+08063DA4 Player_IsJoiningPartner         ; lead in Dixie/Kiddy_StateFlyToPartner: after the thrown partner caught a grab handle (DoorHandle or KRoolBarrelSwitch) the lead flies straight to it
+08063DD0 Player_IsEnguardeSuperDash      ; lead in Dixie/Kiddy_StateEnguardeSuperDash, the dash released after the R charge (Dixie_StateEnguardeCharge)
 08063DFC Player_IsInLevelEnd             ; state is Dixie_StateLevelEnd (or Kiddy twin)
-08063E28 Player_IsEnteringRoom           ; state 0x080468E8, the room-start state set by PlayerKong_InitDixieState and PlayerKong2_Init [tentative]
+08063E28 Player_IsEnteringRoom           ; lead in Dixie/Kiddy_StateRoomEntry, the room-start state set by PlayerKong_InitDixieState and PlayerKong2_Init
 08063E54 Player_IsHanging                ; hanging state; used by Klasp to see the player on its rope
 08063E80 Player_IsClimbing               ; climb state (Dixie or Kiddy twin)
-08063EAC Player_IsExitingRoom            ; 0x0803E210 / 0x0804BB24: stops, then Level_ExitToGameMode3 after 0x78 frames [tentative]
+08063EAC Player_IsInBonusBarrel          ; lead in Dixie/Kiddy_StateInBonus: entered a BonusBarrel, hidden; after 0x78 frames Level_ExitToGameMode3 (bonus-room mode)
 08063ED8 Player_IsInBarrel28             ; state is the barrel-28 state (Dixie or Kiddy twin)
 08063F04 Player_IsSwitchingSwim          ; state is Dixie_StateSwitchSwim or 0x08049418
 08063F30 Player_IsUnusedStateA           ; always returns 0
 08063F34 Player_IsSwappingKongs          ; [emulator: SELECT -> 0x0803B558]
 08063F60 Player_IsTaggingInSwim          ; swim tag state (Dixie or Kiddy twin)
 08063F8C Player_IsSwimming               ; swim states, incl. riding animal 0x16 in water [emulator: underwater room -> 0x0803B90C]
-08063FCC Player_IsStartingAsAnimal       ; state 0x0804577C, set by EnterLevel [tentative]
-08063FF8 Player_IsLosingKongInRocket     ; state 0x0803AC94 [tentative]
-08064024 Player_IsTakingOver             ; 0x0803B2D8 / 0x08048828 [emulator: new lead Kong after the other one was hit; tentative]
-08064050 Player_IsRidingObject           ; suggested from the Dixie/Kiddy twin analysis [tentative]
+08063FCC Player_IsCheckpointStart        ; lead in Dixie/Kiddy_StateCheckpointStart: EnterLevel's restart at a Star Barrel (data +0x1A8), which also restores the animal the checkpoint recorded
+08063FF8 Player_IsLosingKongInRocket     ; lead in Dixie_StateLoseKongPrompt / Kiddy_StateHurtHandOver: hit in the rocket with a partner, waiting for Player_PromptStartToContinue
+08064024 Player_IsTakingOver             ; lead in Dixie_StateTagIn / Kiddy_StateTakeOver: the new lead Kong taking over after the other one was hit [emulator]
+08064050 Player_IsRidingObject           ; lead in Dixie/Kiddy_StateRideObject: standing on a rolling steel barrel or on the partner (data +0x74)
 0806407C Player_IsRolling                ; roll states [emulator: B on the ground -> 0x0803D834]
 080640BC Player_IsBarrelBlasted          ; the state Player_BlastFromBarrel enters (0x0803F1F8 / 0x0804CB0C)
-080640E8 Player_IsLosingLife             ; death states that fade out and call Level_ExitAfterDeath [tentative]
+080640E8 Player_IsFallingInPit           ; lead in Dixie/Kiddy_StateFallInPit or the toboggan variant (Dixie/Kiddy_StateFallInPitToboggan): the pit deaths that end with Level_ExitAfterDeath
 08064128 Player_IsRidingToboggan         ; states 0x0803F748/0x0804D034 (board the toboggan: message 4, sfx 0xD2, camera mode 10)
 08064154 Player_IsBarrelCarryIdle        ; missed by generator; tests states 0x08045A04/0x0805266C; unreferenced
 08064180 Player_IsBarrelCarryWalk        ; missed by generator; tests states 0x080460D4/0x08052D08; unreferenced
 080641AC Player_IsPickingUpBarrel        ; pick-up states (Dixie, Kiddy)
 080641D8 Player_IsBarrelCarryJumping     ; unreferenced, missed by generator
-08064204 Player_IsPuttingDownBarrel      ; state 0x08045E3C, which calls the put-down dispatcher 0x080336F8 [tentative]
+08064204 Player_IsPuttingDownBarrel      ; state 0x08045E3C, which calls the put-down dispatcher 0x080336F8
 08064230 Player_IsWalking                ; walk states incl. team-up walk [emulator: 0x0803C1D8]
 080642C0 Player_IsRunning                ; run states (B held) incl. team-up [emulator: 0x0803C3C8]
 08064368 Player_IsEnguardeAttacking      ; lead state is Dixie/Kiddy_StateEnguardeAttack
@@ -2802,19 +2802,19 @@
 08064490 Player_IsClearingLevel          ; state 0x08046C68: flagpole contact (+0xA8 = 1 on the pole), cog spawn, Room_SetLevelStatus(2), action 0x5A
 080644BC Player_IsJumping                ; jump states incl. team-up / riding [emulator: 0x0803C7CC]
 08064574 Player_IsLaunchJumping          ; Dixie_StateJumpToPos and twins
-080645B4 Player_IsLowJumping             ; unreferenced, missed by generator [tentative]
+080645B4 Player_IsLowJumping             ; unreferenced, missed by generator. Lead in Dixie/Kiddy_StateJumpLow (the vy -0x380 jump used by Player_LeaveAnimal)
 080645E0 Player_IsStompBouncing          ; single state per Kong 0x0803D458 / 0x0804ADBC [emulator, tentative: seen in the air after a hop]
 0806460C Player_IsInFallState            ; fall / fall-alt states
 0806464C Player_IsUnusedStateB           ; always returns 0
-08064650 Player_IsLanding                ; HardFall plus the Ellie, Squitter and team landing states 0x080432A8/0x08044CE8/0x08047CDC [tentative]
+08064650 Player_IsInHardFall             ; lead in a HardFall state (Dixie/Kiddy_StateHardFall, the Ellie, Squitter and team variants): the knockback fall from PlayerKong_ContactKnockback, airborne until it lands
 080646B8 Player_IsTeamUpIdle             ; [emulator: R -> pick up partner, then 0x08053E80 (Kiddy)]
 080646E4 Player_IsTeamUpJumping          ; [emulator: A while teamed up -> 0x0805438C (Kiddy)]
-08064710 Player_IsTeamLanding            ; team landing state [tentative]
-0806473C Player_IsTeamUpWalking          ; state also listed by Player_IsWalking / Player_IsRunning [tentative]
+08064710 Player_IsInTeamHardFall         ; lead in Dixie/Kiddy_StateTeamHardFall: the knockback fall while carrying the partner
+0806473C Player_IsTeamUpWalking          ; lead in Dixie/Kiddy_StateTeamWalk; that state is also listed by Player_IsWalking and Player_IsRunning
 08064768 Player_IsTeamSplitting          ; unreferenced, missed by generator
 08064794 Player_IsTeamingUp              ; unreferenced, missed by generator
-080647C0 Player_IsHangingFromHandle      ; state 0x0803FFB0, which uses GrabHandle_GetHangOffsetY [tentative]
-080647EC Player_IsInLevelEnd2            ; state 0x08046DB0: action 0x56, faces right, camera mode 3 [tentative]
+080647C0 Player_IsHangingFromHandle      ; lead in Dixie/Kiddy_StateHangHandle: hanging on a grab handle (DoorHandle, KRoolBarrelSwitch)
+080647EC Player_IsWalkingOut             ; lead in Dixie/Kiddy_StateWalkOut: walks off to the right and then leaves for the warp room in data +0x34A
 08064818 Player_IsOnSquawks              ; unreferenced, missed by generator
 08064844 Player_IsEllieDrinking          ; Ellie drink state
 08064870 Player_IsEllieSwimming          ; Ellie swim state 0x080433B4
@@ -2825,13 +2825,13 @@
 0806494C Player_IsEllieJumping           ; Ellie jump state
 08064978 Player_IsEllieInhaling          ; state 0x08040E20: B held, pulls the barrel found by Player_FindBarrelAhead toward Ellie
 080649A4 Player_IsEllieScared            ; state 0x08043088: a Sneek within 0x31 px (MurkyMillFxAnchor_HasSneekNear)
-080649D0 Player_IsEllieStampedeEvent     ; state 0x08043514: room 51 scripted jump, song 0x1A, sfx 0x7F [tentative]
-080649FC Player_IsInBarrel               ; barrel/cannon states: collision unregistered, history resync, barrel code (class 32) helpers [tentative]
-08064ACC Player_IsInRocket               ; state 0x08047E44: Kong hidden inside the rocket, action 0x2D [tentative]
-08064AF8 Player_IsClimbingFuse           ; suggested from the Dixie/Kiddy twin analysis [tentative]
+080649D0 Player_IsEllieStampedeEvent     ; lead in Dixie/Kiddy_StateEllieStampedeStart: the scripted Ellie opening of Stampede Sprint (room 51)
+080649FC Player_IsInBarrel               ; lead (by gGameState +0x14) inside a barrel or object: InBlast (barrel cannon), InBarrel33, InBarrel21 (ReturnBarrel), WarpBarrel, ToAnimal (animal barrel), InBarrel93 (GhostBarrel), HiddenInObject, InRotatableBarrel
+08064ACC Player_IsHiddenInObject         ; lead in Dixie/Kiddy_StateHiddenInObject: hidden inside a contact object (data +0x33C), as when riding the Rocket Rush rocket, or after the hand-over hit state
+08064AF8 Player_IsClimbingFuse           ; lead in Dixie/Kiddy_StateClimbFuse: climbing the class-179 FuseFlame rope
 08064B24 Player_IsCrouching              ; [emulator: DOWN -> 0x0803DBBC]
 08064B50 Player_IsThrowing               ; barrel throw and team throw states
-08064B90 Player_IsTeamThrowing           ; [emulator: B in the air while teamed up -> 0x08054558 (Kiddy); tentative]
+08064B90 Player_IsTeamThrowing           ; [emulator: B in the air while teamed up -> 0x08054558 (Kiddy)]
 08064BBC Player_IsDying                  ; death states [emulator: last Kong hit or fell in water -> 0x0803DE60]; enemies skip the player while set
 08064C3C Player_IsRidingAnimal           ; player data +0x350 (ridden animal) != NULL
 08064C60 Player_IsHurt                   ; hit states that cost a Kong [emulator: enemy contact with partner -> 0x0803A870]
@@ -2840,20 +2840,20 @@
 08064E34 Kiddy_ResetToIdleState          ; unreferenced, missed by generator. Contains a 27-entry jump table on the animal class (+0x358)
 08064F60 Player_ResetToIdleState         ; unreferenced, missed by generator. Calls the Dixie or Kiddy version for the lead Kong
 08064F8C Player_SetScriptedInput         ; (new keys, held keys): player data +0x408 = 1 (override), +0x52 new, +0x50 held; huts use RIGHT/LEFT to walk the Kong
-08064FB4 PlayerKongs_SetField404         ; unreferenced, missed by generator. Sets +0x404 on both Kongs [tentative]
+08064FB4 PlayerKongs_SetMoverFlags       ; unreferenced, missed by generator. (u16 flags): data +0x404 of the lead, and of the partner when gGameState +0x1B; the land/water updates copy +0x404 into the mover flags (actor +0xDC = mover +0x10; PlayerKong1_Update stores 0x200FF)
 08064FE8 Player_UpdateHurtFlicker        ; counts down the hurt flicker timer +0x1B4 and toggles visibility
 08065080 Player_UpdateInvincibility      ; timer +0x1B8: looping sfx 0x52, palette swap 0xE/0x10 or 0xF/0x11
 0806517C Player_BlastFromBarrel          ; (direction 0-15 clockwise from up, speed, arg): sets player velocity (+0x2C/+0x30), resyncs history, enters the barrel-blast state
 08065388 Player_EnterHiddenState         ; states 0x08047EF4/0x08054AE4: hidden and motionless, actions 0x58/0x59
 080653C0 Player_StartJump                ; player state = jump (Dixie 0x0803C7CC / Kiddy 0x0804A3A0) [emulator]
-080653FC Player_StartLaunchJump          ; (a, b): jump variant state 0x0803CCD8/0x0804A788 with player data +0x40C = a, +0x410 = b [tentative]
+080653FC Player_StartLaunchJump          ; (x, y): lead -> Dixie/Kiddy_StateJumpToPos, the ballistic jump to data +0x40C = x / +0x410 = y; used by HutFunky_Update (targets 16 or 32 px above a marker)
 08065458 Level_ExitAfterDeath            ; bonus room: end the bonus (0x03001284 = 4); else gGameState +0x90 = 1 and gLevelState exit to game mode 4
-0806547C Level_ExitToGameMode3           ; gLevelState +0x14 (next game mode) = 3, +0x1C (exit phase) = 1 [tentative: room change]
+0806547C Level_ExitToGameMode3           ; gLevelState +0x14 (next game mode) = 3 (bonus-room mode, EnterGameMode3), +0x1C (exit phase) = 1; used after a BonusBarrel (Dixie/Kiddy_StateInBonus) and by Dixie/Kiddy_StateBlasted
 08065490 Mover_IsInPitZone               ; (mover): 1 if the zones that Mover_Move collected (mover flag 0x20000; count +0x22, types +0x30) include type 4 (pit). Callers: Kong land physics -> StateFallInPit, thrown partners, Ellie/Squitter running away (was Mover_TouchesSolidType4)
 080654B8 Dixie_PositionHeldObject        ; places the held object relative to Dixie's frame
 080655A0 Kiddy_PositionHeldObject        ; places the held object relative to Kiddy's frame
-08065690 Ellie_PositionHeldObject        ; held object position while riding Ellie [tentative]
-0806576C Squawks25_PositionHeldObject    ; held object position for animal class 25 [tentative]
+08065690 Ellie_PositionHeldObject        ; (actor, data): riding Ellie (type 0x16), places the held object (data +0x70) from per-frame x/y byte tables chosen by Ellie's anim (0, 1, 3, 4, 6), mirrored by facing, then copies actor +0xE0 (0x34 bytes) to the object's +0x104
+0806576C Squawks25_PositionHeldObject    ; (actor, data): riding Squawks type 0x19 (class 25), places the held object like Ellie_PositionHeldObject; tables chosen by anim 0/1/3 with separate x tables for the steel barrel's anim (SteelBarrel_IsAnim27), facing copied only for it
 08065870 Dixie_UpdateRiderOffset         ; Kong sprite offset from the ridden animal's frame tables (Dixie)
 08065B20 Kiddy_UpdateRiderOffset         ; Kong sprite offset from the ridden animal's frame tables (Kiddy)
 08065DAC Player_RestorePartner           ; (x, y): if allowed (sub_08020DA0), sets both-Kongs flags gGameState +0x1B/+0x1C and moves gPartnerActor to x, y
@@ -2861,7 +2861,7 @@
 08065E70 Player_ReverseInPoisonWater     ; rooms 49/137/138: while in water, calls 0x0805C4A0 to swap Left/Right
 08065E9C Player_SetLowGravityRoom        ; rooms 24/95/96: player data +0x1C4 = 1
 08065EC8 PlayerContact_SetKnockback      ; record +7 = 1, vx +-0x200, vy -0x300
-08065EF0 Player_IsExitingRoomForLead     ; lead-only version of Player_IsExitingRoom
+08065EF0 Player_IsInBonusBarrelForLead     ; lead-only version of Player_IsInBonusBarrel (gPlayerActor in Dixie_StateInBonus)
 08065F30 HitEffect_Create                ; (x, y, layer): effect-pool object (sub_08001444) type 0x31 at x/y (+0x2C/+0x30); layer 0 in room 0x26 [tentative: impact sparkle]
 08065F78 GhostBarrel_Init                ; class 180 [emu]
 08065FD0 GhostBarrel_Update              ; class 180 [emu]

@@ -4287,7 +4287,7 @@ _08061FA0:
 	mov r2, r8
 	ldr r1, [r2]
 	str r1, [r0, #4]
-	bl Barrel_SetCarriedFlag
+	bl Barrel_SetBlockedFlag
 	mov r3, sb
 	ldr r0, [r3, #0x70]
 	bl Barrel_ResetMover
@@ -4326,7 +4326,7 @@ _080620AA:
 	str r1, [r0]
 	ldr r1, [r6]
 	str r1, [r0, #4]
-	bl Barrel_SetCarriedFlag
+	bl Barrel_SetBlockedFlag
 	mov r4, sb
 	ldr r0, [r4, #0x70]
 	bl Barrel_ResetMover
@@ -4546,8 +4546,8 @@ _08062268:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel_SetCarriedFlag
-Barrel_SetCarriedFlag:
+	thumb_func_start Barrel_SetBlockedFlag
+Barrel_SetBlockedFlag:
 	push {lr}
 	movs r1, #0x18
 	ldrsh r2, [r0, r1]
@@ -6395,8 +6395,8 @@ _08062F72:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Player_IsExitingRoom
-Player_IsExitingRoom:
+	thumb_func_start Player_IsInBonusBarrel
+Player_IsInBonusBarrel:
 	push {lr}
 	ldr r0, _08062F90 @ =gPlayerActor
 	ldr r0, [r0]
@@ -6578,8 +6578,8 @@ _08063092:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Player_IsStartingAsAnimal
-Player_IsStartingAsAnimal:
+	thumb_func_start Player_IsCheckpointStart
+Player_IsCheckpointStart:
 	push {lr}
 	ldr r0, _080630B0 @ =gPlayerActor
 	ldr r0, [r0]
@@ -6756,8 +6756,8 @@ _080631AE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Player_IsLosingLife
-Player_IsLosingLife:
+	thumb_func_start Player_IsFallingInPit
+Player_IsFallingInPit:
 	push {lr}
 	ldr r0, _080631D8 @ =gPlayerActor
 	ldr r0, [r0]
@@ -7568,8 +7568,8 @@ Player_IsUnusedStateB:
 	movs r0, #0
 	bx lr
 
-	thumb_func_start Player_IsLanding
-Player_IsLanding:
+	thumb_func_start Player_IsInHardFall
+Player_IsInHardFall:
 	push {lr}
 	ldr r0, _08063758 @ =gPlayerActor
 	ldr r0, [r0]
@@ -7682,8 +7682,8 @@ _080637D6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Player_IsTeamLanding
-Player_IsTeamLanding:
+	thumb_func_start Player_IsInTeamHardFall
+Player_IsInTeamHardFall:
 	push {lr}
 	ldr r0, _080637F4 @ =gPlayerActor
 	ldr r0, [r0]
@@ -7822,8 +7822,8 @@ _080638B2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Player_IsInLevelEnd2
-Player_IsInLevelEnd2:
+	thumb_func_start Player_IsWalkingOut
+Player_IsWalkingOut:
 	push {lr}
 	ldr r0, _080638D0 @ =gPlayerActor
 	ldr r0, [r0]
@@ -8270,8 +8270,8 @@ _08063B92:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Player_IsInRocket
-Player_IsInRocket:
+	thumb_func_start Player_IsHiddenInObject
+Player_IsHiddenInObject:
 	push {lr}
 	ldr r0, _08063BB0 @ =gPlayerActor
 	ldr r0, [r0]
@@ -8927,8 +8927,8 @@ Player_SetScriptedInput:
 _0806407C:
 	.word gPlayerData
 
-	thumb_func_start PlayerKongs_SetField404
-PlayerKongs_SetField404:
+	thumb_func_start PlayerKongs_SetMoverFlags
+PlayerKongs_SetMoverFlags:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
@@ -8975,7 +8975,7 @@ Player_UpdateHurtFlicker:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	bne _0806412C
-	bl Player_IsExitingRoom
+	bl Player_IsInBonusBarrel
 	cmp r0, #0
 	bne _0806412C
 	bl Player_IsInBarrel28
@@ -10999,8 +10999,8 @@ _08064FB4:
 _08064FB8:
 	.word 0xFFFFFE00
 
-	thumb_func_start Player_IsExitingRoomForLead
-Player_IsExitingRoomForLead:
+	thumb_func_start Player_IsInBonusBarrelForLead
+Player_IsInBonusBarrelForLead:
 	push {lr}
 	ldr r0, _08064FD0 @ =gGameState
 	ldr r0, [r0, #0x14]

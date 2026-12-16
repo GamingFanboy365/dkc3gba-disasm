@@ -578,7 +578,7 @@ Decoded for `tools/extract_levels.py` (US addresses).
   | 6 | 0 | rope drop-off [tentative]: a climbing Kong inside one falls (`Zones_IsClimbGripAt` -> `Dixie_StateClimbFall`) |
   | 7 | 217 | **horizontal hanging rope** (16-px-high strips): `Dixie/Kiddy_StateHang` tests type 7 1 px left and right, and climbing up into one 27 px above the Kong starts the hang. In rooms with flag 0x2000 or 0x4000 the 24-px y grid is shifted by 12 px (`Kiddy_PhysicsLand`, see the level flags). `Zones_GetHangRopeRow`/`Zones_IsHangRopeRowAt` (unreferenced) are the y-grid twins |
   | 8 | 0 | Squitter web platform shrinks on touching it (`SquitterWebPlatform_Update`) |
-  | 9 | 0 | unused toboggan: A jumps inside it (`UnusedToboggan_StateRide`) |
+  | 9 | 0 | unused toboggan: while riding, A launches the rider only when the sled is NOT inside a type-9 zone (`UnusedToboggan_StateRide` -> `UnusedToboggan_CheckRiderJump`); no room has one |
   | 0xA | 1270 | **camera zone**: `Camera_ClampToZone` + `Camera_ClampPlayerToScreen`, controlled by the id bits below |
   | 0xB | 0 | free-camera zone: `Camera_ApplyZones` returns at once (no zone clamp, no camera polygons) |
   | 0xC, 0xD, 0x18 | 0 | unused: no zone query passes them (queries use 3-0xB, 0xE, 0x12, 0x13, 0x17, 0x19), `Zones_SetTypeById` has no caller, and no list in any version (the unreferenced entries 17 and 155 included) holds them |

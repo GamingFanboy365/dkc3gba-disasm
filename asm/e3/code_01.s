@@ -16886,7 +16886,7 @@ _08018160:
 	bl Player_IsRidingToboggan
 	cmp r0, #0
 	beq _080181C0
-	bl Player_IsLosingLife
+	bl Player_IsFallingInPit
 	cmp r0, #0
 	bne _080181C0
 	ldr r0, _080181D0 @ =gPlayerData
@@ -22597,10 +22597,10 @@ _0801ADE2:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	bne _0801AE10
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	bne _0801AE10
-	bl Player_IsExitingRoom
+	bl Player_IsInBonusBarrel
 	cmp r0, #0
 	bne _0801AE10
 	bl Player_IsInBarrel21

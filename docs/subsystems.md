@@ -324,7 +324,7 @@ Most of it is a **player helper library**. It is called mainly from the Kong cod
   * 08063BC4: 080400CC/0804DACC
   * 08063C1C: throws, a superset of Player_IsTeamThrowing
   * 08063DA8: 0803A864/08048D64
-  * 08064FBC: lead-specific Player_IsExitingRoom
+  * 08064FBC: lead-specific Player_IsInBonusBarrel
   * Once the code_03-05 states have names, these can follow.
 * Unreferenced code at 0x08063DD2-0x08064057 (about 0x286 bytes, not disassembled as functions) looks like an unused remount routine.
 * A missed function at 0x08064080 writes a u16 to player data +0x404, and also to the partner's when both Kongs are present. Its meaning is unknown.
@@ -1434,7 +1434,7 @@ with Player_RecordAction.
 * Named by me: 290, plus 23 generator-missed stubs (313 lines in r3_c.sym).
 * Fake starts: 4 (above).
 * Still unknown: 0. Weakly understood ones are marked [tentative] in their comments:
-  * Partner_HasFlag400: the meaning of +0x400 is unknown.
+  * Partner_HasLandedFromThrow: the meaning of +0x400 is unknown.
   * SteelBarrel_IsAnim27: structural name only.
   * the *_StateHardFall family: inherits the tentative Dixie_StateHardFall meaning.
   * *_StateWalkOut and *_StateRoomEntry: these exit and entry walks were not checked in the emulator.
@@ -2794,7 +2794,7 @@ Funky's challenges (mode 6)
 * MapTurboSki_GetCraft (0x08090A0C) is unreferenced in both versions (US copy at 0x08094F58, inside raw data).
 
 Player
-* Player_IsLanding lists no team hard-fall states. The prototype has no Player_IsInBarrel28 predicate.
+* Player_IsInHardFall lists no team hard-fall states. The prototype has no Player_IsInBarrel28 predicate.
 
 ### Corrections (existing e3 symbols)
 

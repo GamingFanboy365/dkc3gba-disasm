@@ -2014,7 +2014,7 @@ _08050F38:
 _08050F42:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Player_EnguardeDashAccelX
+	bl Player_EnguardeRecoilAccelX
 _08050F4A:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -6849,7 +6849,7 @@ _0805330C:
 _08053310:
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl HeldEnemy_SetReleasedState
+	bl HeldEnemy_SetPutDownState
 _08053318:
 	movs r0, #0
 	str r0, [r7, #0x70]
@@ -9245,7 +9245,7 @@ Kiddy_StateTeamIdle:
 	ldr r0, [r0, #0x1c]
 	str r4, [r0, #0x20]
 _08054514:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _0805453C
@@ -9596,7 +9596,7 @@ _08054792:
 	ldr r0, [r0, #0x1c]
 	str r6, [r0, #0x20]
 _080547B0:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	adds r7, r0, #0
 	cmp r7, #0
 	beq _080547D8
@@ -9948,7 +9948,7 @@ _08054A1E:
 	ldr r0, [r5, #0x1c]
 	str r2, [r0, #0x20]
 _08054A46:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08054A6C
@@ -10648,7 +10648,7 @@ _08054F66:
 	adds r1, r5, #0
 	bl PlayerKong_DropHeldObject
 _08054F92:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _08054FB4
 	ldr r2, _08054FB0 @ =0x0804A04D
@@ -10971,8 +10971,8 @@ Player_SetRocketDoneFlag:
 _080551E8:
 	.word gPlayerData
 
-	thumb_func_start Player_SetRocketFlag1B1
-Player_SetRocketFlag1B1:
+	thumb_func_start Player_SetRocketExplodedFlag
+Player_SetRocketExplodedFlag:
 	ldr r0, _080551FC @ =gPlayerData
 	ldr r0, [r0]
 	ldr r2, _08055200 @ =0x000001B1
@@ -14231,7 +14231,7 @@ PlayerKong2_Update:
 	bl Player_IsSwimming
 	cmp r0, #0
 	beq _08056ACE
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _08056ACE
 	bl Partner_WarpToScreenEdge
@@ -16516,7 +16516,7 @@ _08057D00:
 _08057D04:
 	.word gFrameCount
 _08057D08:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _08057D14
 	bl Partner_WarpToScreenEdge
@@ -16572,7 +16572,7 @@ _08057D60:
 	bne _08057D76
 	b _08057F12
 _08057D76:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _08057D82
 	bl Partner_WarpToScreenEdge
@@ -16663,7 +16663,7 @@ _08057E16:
 	cmp r1, r0
 	beq _08057F12
 _08057E2A:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _08057E36
 	bl Partner_WarpToScreenEdge
@@ -19188,7 +19188,7 @@ _080592C0:
 	bl Partner_IsReturningToLead
 	cmp r0, #0
 	bne _0805930E
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	bne _0805930E
 	bl Partner_IsSubmerged
@@ -19409,7 +19409,7 @@ _0805954E:
 _0805957C:
 	.word gPlayerData
 _08059580:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _08059592
 	movs r3, #1
@@ -19438,7 +19438,7 @@ _0805959E:
 _080595B0:
 	.word gPlayerData
 _080595B4:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _080595C6
 	movs r0, #1
@@ -19488,7 +19488,7 @@ _080595FA:
 _0805960C:
 	.word gPlayerData
 _08059610:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _08059622
 	movs r3, #1
@@ -19796,7 +19796,7 @@ _08059852:
 	strh r0, [r2]
 	b _080598A4
 _08059858:
-	bl Partner_HasFlag400
+	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _0805986A
 	movs r4, #1
@@ -24682,7 +24682,7 @@ _0805BB80:
 	beq _0805BB9C
 	ldr r0, _0805BC08 @ =0x0870B644
 _0805BB9C:
-	bl Player_IsExitingRoom
+	bl Player_IsInBonusBarrel
 	cmp r0, #0
 	beq _0805BBAC
 	ldr r0, [r5, #0x10]
@@ -24992,7 +24992,7 @@ _0805BDD6:
 	strh r7, [r0]
 	adds r0, #2
 	strh r7, [r0]
-	bl Player_IsLosingLife
+	bl Player_IsFallingInPit
 	cmp r0, #0
 	bne _0805BE1A
 	ldr r4, _0805BE4C @ =gPlayerActor
@@ -25552,7 +25552,7 @@ _0805C228:
 _0805C22C:
 	.word 0x0870BE60
 _0805C230:
-	bl Player_IsTeamLanding
+	bl Player_IsInTeamHardFall
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _0805C250
@@ -25705,7 +25705,7 @@ _0805C35C:
 	bl Player_IsTeamUpJumping
 	cmp r0, #0
 	bne _0805C36C
-	bl Player_IsTeamLanding
+	bl Player_IsInTeamHardFall
 	cmp r0, #0
 	beq _0805C376
 _0805C36C:
@@ -26908,8 +26908,8 @@ _0805CDF2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Partner_HasFlag400
-Partner_HasFlag400:
+	thumb_func_start Partner_HasLandedFromThrow
+Partner_HasLandedFromThrow:
 	push {lr}
 	ldr r0, _0805CE20 @ =gPartnerData
 	ldr r0, [r0]
@@ -27063,8 +27063,8 @@ _0805CEF6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Partner_IsThrownMode13
-Partner_IsThrownMode13:
+	thumb_func_start Partner_IsLandedFromThrow
+Partner_IsLandedFromThrow:
 	push {lr}
 	ldr r0, _0805CF20 @ =gPartnerActor
 	ldr r1, [r0]
@@ -32828,7 +32828,7 @@ KiddyPartner_StateRejoin:
 	ands r0, r1
 	orrs r2, r0
 	str r2, [r5, #0x10]
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	beq _0805F788
 	b _0805FA5A
@@ -33588,7 +33588,7 @@ _0805FD24:
 _0805FD28:
 	ldr r0, _0805FD84 @ =0x0870BE90
 _0805FD2A:
-	bl Player_IsExitingRoom
+	bl Player_IsInBonusBarrel
 	cmp r0, #0
 	beq _0805FD3A
 	ldr r0, [r5, #0x10]

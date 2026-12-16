@@ -22226,7 +22226,7 @@ _080AA7B4:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080AA7D0
-	bl Player_IsInRocket
+	bl Player_IsHiddenInObject
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _080AA7D0

@@ -10673,7 +10673,7 @@ _08084FB4:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08084FCC
-	bl Player_IsExitingRoomForLead
+	bl Player_IsInBonusBarrelForLead
 	cmp r0, #0
 	bne _08084FCC
 	ldr r0, [r4, #8]
@@ -10681,7 +10681,7 @@ _08084FB4:
 	subs r0, r0, r1
 	str r0, [r4, #8]
 _08084FCC:
-	bl Player_IsLosingLife
+	bl Player_IsFallingInPit
 	cmp r0, #0
 	bne _08084FEC
 	ldr r0, _08084FF4 @ =gPlayerActor
@@ -13558,10 +13558,10 @@ _080868F4:
 	thumb_func_start RiversideRace_TickTimer
 RiversideRace_TickTimer:
 	push {lr}
-	bl Player_IsStartingAsAnimal
+	bl Player_IsCheckpointStart
 	cmp r0, #0
 	bne _0808693A
-	bl Player_IsExitingRoomForLead
+	bl Player_IsInBonusBarrelForLead
 	cmp r0, #0
 	bne _0808693A
 	bl Player_IsInBarrel21

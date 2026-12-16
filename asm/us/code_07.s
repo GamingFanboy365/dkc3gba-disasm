@@ -1807,7 +1807,7 @@ _08070D9C:
 	beq _08070DE0
 	adds r0, r4, #0
 	bl RocketRushRocket_UpdateFuelGauge
-	bl Player_IsInRocket
+	bl Player_IsHiddenInObject
 	cmp r0, #0
 	beq _08070DC2
 	ldr r0, _08070DD8 @ =gPlayerActor
