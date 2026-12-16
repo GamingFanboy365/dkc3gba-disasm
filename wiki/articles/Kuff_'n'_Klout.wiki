@@ -2,7 +2,7 @@
 |name=Kuff 'n' Klout
 |image=Kuff_n_Klout.gif
 |type=Pair of large Kremlings
-|defeat=Thrown barrels, or Squitter's webs
+|defeat=Thrown barrels, TNT, DK Barrels, animal friends' shots, Enguarde or invincibility; not by jumping or rolling
 |levels=[[Stampede Sprint]], [[Criss Kross Cliffs]], [[Tyrant Twin Tussle]]
 |class=150-157 (placed: 152, 154, 156)
 |bank=144
@@ -18,7 +18,7 @@ Only one of each pair is placed in a level. Its Init routine spawns the partner 
 The four pairs of classes (150/151, 152/153, 154/155, 156/157) differ in their movement settings.
 
 == Defeating it ==
-<code>KuffNKlout_HandleMessage</code> plays sound 0x90 and sends the hit member to <code>KuffNKlout_StateDefeated</code>. Each member has to be beaten separately. Reportedly they fall to barrels or to [[Squitter]]'s webs.
+<code>KuffNKlout_HandleMessage</code> plays sound 0x90 and sends the hit member to <code>KuffNKlout_StateDefeated</code>. Each member has to be beaten separately. The handler accepts codes 0xB-0x10 and 0x12-0x16: [[Enguarde]]'s attack and super dash, thrown wooden and steel barrels, a TNT blast, a thrown DK Barrel, [[Squitter]]'s web, [[Ellie]]'s water squirt, [[Squawks]]' egg and an invincible Kong. Jumping on them or rolling into them does not work: the Kong's sensor code puts their collision group (0x59) with the [[Buzz]] group, so touching one hurts the Kong unless the Kong is invincible.
 
 == Appearances ==
 27 placed leaders in the US version (so 54 Kremlings in all): [[Stampede Sprint]] (8), [[Criss Kross Cliffs]] (2) and [[Tyrant Twin Tussle]] (14, plus 3 in its bonus rooms). By class: 152 ×13, 154 ×12, 156 ×2; class 150 is not placed.

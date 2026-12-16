@@ -2,7 +2,7 @@
 |name=Bazza
 |image=Bazza.gif
 |type=Barracuda (underwater, endless stream)
-|defeat=Avoid; can be knocked away by some attacks (messages 0xC, 0x13, 0x17)
+|defeat=Avoid; Enguarde's attacks or invincibility knock one away (messages 0xB, 0x12, 0x16)
 |levels=[[Bazza's Blockade]], [[Stormy Seas]], [[Sunken Spruce]], [[Ripcurl Reef]]
 |class=106 (fish), 105 (spawner)
 |bank=129
@@ -19,7 +19,7 @@ The spawner also pre-fills the screen with fish when it is created.
 Each fish (class 106, <code>Bazza_Init</code> <code>0x08022358</code>) just swims in a straight line (<code>Bazza_StateSwim</code>) and is removed once it passes an x limit.
 
 == Defeating it ==
-<code>Bazza_CheckHit</code> only reacts to collision messages 0xC, 0x13 and 0x17, which send the fish into <code>Bazza_StateDefeated</code> (knocked away). Since the spawner is invisible and keeps working, the stream itself cannot be stopped.
+<code>Bazza_CheckHit</code> only reacts to collision messages 0xB, 0x12 and 0x16, which send the fish into <code>Bazza_StateDefeated</code> (knocked away). Message 0xB is [[Enguarde]]'s attack, 0x12 his super dash and 0x16 an invincible Kong; nothing else hurts a Bazza. The same codes apply in every version. Since the spawner is invisible and keeps working, the stream itself cannot be stopped.
 
 == Appearances ==
 52 spawners are placed in the US version:

@@ -17,9 +17,9 @@
 '''Rocket Rush''' is the fifth normal level of [[Krematoa]]. The Kongs pilot a rocket barrel through a long vertical cave and must keep it fuelled on the way. It plays ''Jangle Bells''. It has no bonus rooms and no [[Star Barrel]]. As in every normal [[Krematoa]] level, [[Boomer Bear]] first has to blow up the boulder in front of it, which costs [[Bonus Coin]]s, and the level is one of the five places where a [[Cog]] for his machine is found.
 
 == The rocket ==
-The rocket (class 342, <code>0x08070A48</code>) starts on a launch pad (class 344) that moves along a path. Boarding it gives half a tank of fuel, and each of the eight fuel barrels (class 343) adds a quarter. Hitting the walls also costs fuel, and a wall hit with an empty tank makes the rocket explode. The gauge flashes when less than a quarter tank is left. A boost barrel (class 345) at the bottom launches the rocket upward; during the boost it can only be steered left and right.
+The rocket (class 342, <code>0x08070A48</code>) starts on a launch pad (class 344) that moves along a path. Boarding it gives half a tank of fuel, and each of the eight fuel barrels (class 343) adds a quarter. Hitting the walls also costs fuel, and a wall hit with an empty tank makes the rocket explode. The gauge flashes when less than a quarter tank is left. A boost barrel (class 345) waits at the very bottom of the cave, far below the launch pad. Flying into it uses it up and launches the rocket back up the shaft: the main jet stays on by itself and the rocket can only be steered left and right. Fuel still burns during the climb. Near the top the rocket centres itself over the landing pad and lands there, which ends the level. This barrel is probably the one known as the Ignition Barrel [tentative: the code does not name it].
 
-The only enemies are [[Buzz]]es (37). In this version touching a green or red Buzz damages the rocket, and its exhaust no longer beats red ones. Unlike the SNES version, the rocket does not explode from falling too fast; instead, running out of fuel while touching a wall costs a life.
+The only enemies are [[Buzz]]es (37). In this version touching a green or red Buzz damages the rocket: with both Kongs aboard it costs a hit and the rocket blinks for 130 frames, and with one Kong the rocket explodes. The rocket's flames beat green Buzzes but not red ones. Unlike the SNES version, the rocket does not explode from falling too fast; instead, running out of fuel while touching a wall costs a life.
 
 == Enemies and objects ==
 Enemies placed in the main room (counts are placements; spawners create more):
@@ -49,6 +49,8 @@ Barrels and helpers:
 * Placement list (type-6 resource 35): 65 entries. Object list (type-5 resource 34): 48 entries (29 zone, 19 terrain).
 * <code>Cog_GetIndexForRoom</code> (<code>0x08034F30</code>) gives this level cog index 4.
 * Fuel is stored at rocket +0x228 (0x10000 = full); the gauge value is at +0x22C.
+* The rocket starts at (156, 1642) on its pad; the boost barrel is placed at (386, 5030). <code>RocketRushRocket_HandleContacts</code> (<code>0x080719DC</code>) sends message 1 to the barrel (collision group 0x7F) and switches to <code>RocketRushRocket_StateBoost</code> (<code>0x08070FA8</code>): thrust -0x16 per frame up to 0x300, fuel cost 0x28 per frame for the main jet plus 0x18 for each side jet. Once y is 330 pixels or less (near the top) the rocket moves to the ascend-to-pad state (centred on x 205), and at y 250 or less it lands and the level exits.
+* The same routine sends message 0x26 to any [[Buzz]] the flames touch; a red Buzz ignores that message.
 
 == See also ==
 * [[Krematoa]]

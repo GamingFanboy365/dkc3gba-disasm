@@ -2,7 +2,7 @@
 |name=Bazuka
 |image=Bazuka.gif
 |type=Kremling with a barrel cannon
-|defeat=A hit from the Kongs (collision message 0xF); its shots can be avoided or jumped on
+|defeat=Only a TNT blast (collision message 0xF); its shots can be avoided or jumped on
 |levels=[[Blazing Bazukas]], [[Koindozer Klamber]], [[Criss Kross Cliffs]], [[Tyrant Twin Tussle]]
 |class=98 (Bazuka), 99 (BazukaUp)
 |bank=128
@@ -27,7 +27,7 @@ The projectiles are actor classes of their own, created by three helper function
 The steel keg is thrown with the same rolling state as a [[Steel Barrel]] (<code>SteelBarrel_ThrowRight</code> / <code>SteelBarrel_ThrowLeft</code>). Some Bazukas take the type of their shot from a group of [[Switch Barrel]]s: <code>SwitchBarrel_GetGroupType</code> is called from the Bazuka firing code, so hitting the switch changes what the cannons fire.
 
 == Defeating it ==
-<code>Bazuka_CheckHit</code> sends the Bazuka to its knock-away state (<code>Bazuka_StateDefeated</code>) when it receives collision message 0xF. The barrels it fires are separate objects and are handled like other thrown barrels.
+<code>Bazuka_CheckHit</code> sends the Bazuka to its knock-away state (<code>Bazuka_StateDefeated</code>) when it receives collision message 0xF and ignores every other message. Message 0xF is the blast of a [[TNT Barrel]], sent both by a thrown TNT barrel (<code>TntBarrel_HandleHits</code>) and by the Bazuka's own TNT shots (<code>BazukaTnt_CheckHits</code>), so a Bazuka can only be beaten with TNT; stomps, rolls and ordinary barrels do nothing. The barrels it fires are separate objects and are handled like other thrown barrels.
 
 == Appearances ==
 22 Bazukas are placed in the US version:

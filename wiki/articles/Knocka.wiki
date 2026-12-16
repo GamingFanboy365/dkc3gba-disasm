@@ -27,6 +27,7 @@ The barrel disguise uses bank 146 with palette 198; the same bank with palette 1
 
 == Version differences ==
 * It was reported that in the US version one Knocka in [[Tidal Trouble]] can end up floating in the air.
+* {{Version note|EU|In EU and JP, [[Squitter]] landing on a Knocka sends it the stomp message (7), as a Kong's jump does. In US Squitter only bounces off it (message 3). The Knocka uses collision group 0x5B (set in <code>Knocka_Init</code>).}}
 * In the [[Prototype (2005-05-06)|prototype (2005-05-06)]] (class 156) a dropped Knocka falls at 0x80 instead of 0xC0 and there is no fall-away state.
 
 == Technical details ==

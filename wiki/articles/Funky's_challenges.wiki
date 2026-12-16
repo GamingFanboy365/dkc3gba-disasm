@@ -32,7 +32,7 @@
 ; Disarm
 : Four mines float on the course along with one thief boat. The player tows the mines across a zone marked with buoys, and each mine delivered there is removed. The thief boat tries to take mines back. The challenge is won once no mines are left.
 ; Protect
-: Nine Kongs are swimming in the river, including several [[Kong cameos]]. Raider boats come out one at a time and tow Kongs away. The hovercraft has guns. The challenge is won if at least one Kong is still there when time runs out, and lost once all of them are taken.
+: Nine Kongs are swimming in the river: Funky, Lanky, Tiny, Dixie, Donkey Kong, Chunky, Diddy, Candy and Cranky (see [[Kong cameos]]). Raider boats come out one at a time and tow Kongs away. The hovercraft has guns. The challenge is won if at least one Kong is still there when time runs out, and lost once all of them are taken.
 ; Race
 : The player races four enemy skis over three laps, past checkpoints, and has to finish first. The place (1st-5th) is shown during the race. The timer counts up and is the record for this challenge.
 

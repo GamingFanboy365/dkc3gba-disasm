@@ -26,8 +26,8 @@
 |}
 
 == Basic moves ==
-* '''Walk and run.''' Walking reaches a lower top speed than running. Kiddy walks more slowly than Dixie. Turning plays a short turn animation before the Kong faces the other way.
-* '''Jump.''' The jump height depends on how long A is held. A jump pressed shortly before landing is buffered.
+* '''Walk and run.''' Walking reaches a lower top speed than running. Kiddy walks more slowly than Dixie: Dixie's top walking speed is about 1.7 pixels per frame and Kiddy's 1.5. Both Kongs run at 2.25 pixels per frame. Turning plays a short turn animation before the Kong faces the other way.
+* '''Jump.''' The jump height depends on how long A is held. Letting go of A does not stop the Kong rising at once; it only makes gravity pull harder. A full jump with A held is about 67 pixels high and lasts about 49 frames; a tap of A gives about 50 pixels and 38 frames. Dixie and Kiddy use the same jump values, so both jump equally high. A jump pressed shortly before landing is buffered.
 * '''Roll.''' The roll is the basic ground attack. Pressing A during a roll turns it into a jump, and rolling off a ledge also becomes a jump. Holding B can chain into a faster roll.
 * '''Stomp bounce.''' Landing on an enemy knocks it away and puts the Kong into a dedicated bounce: a curled-up hop with an attack hitbox. The bounce is separate from the normal jump, and a roll can be buffered during it.
 * '''Helicopter spin''' (Dixie). Pressing B while falling slows the fall and gives extra air control. It works once per jump.
@@ -36,6 +36,14 @@
 
 == Carrying ==
 Barrels, Knik-Knak beetles and Knockas can be picked up and thrown. The throw happens when B is released. Holding Up gives a high throw. Kiddy's high throw goes the highest. A Kong can also stand on a rolling [[Steel Barrel]] and ride it.
+
+== Switching the lead Kong ==
+L or SELECT swaps the lead and the partner. The swap is refused when:
+* there is no partner, or the partner is still leaping back to the lead;
+* on land, the lead is not standing, walking or running on the ground, is carrying something, or is riding an animal friend;
+* on land, the partner is not standing, walking or running on the ground (or rejoining the lead);
+* in water, either Kong is not swimming.
+So the Kongs cannot be swapped in mid-air, while carrying a barrel or during a team-up.
 
 == Team-up ==
 Pressing R with both Kongs present makes the lead lift the partner. The pair can walk and jump together. B throws the partner, who flies off, comes back and is picked up again automatically. R again puts the partner down.
@@ -57,8 +65,9 @@ Jumping onto an animal friend, or entering an [[Animal Barrel]], puts the Kong o
 
 == Technical details ==
 * State transition idiom: <code>actor+0x5C</code> = new state routine, <code>actor+0x68</code> = 0 (frames in state), then the new state runs at once. <code>PlayerKong_UpdateMain</code> (<code>0x08035B14</code>) is the per-frame core: it reads the keys, scans sensor hits (<code>PlayerKong_ScanSensorHits</code> <code>0x080382BC</code>), resolves contacts (<code>PlayerKong_ResolveContacts</code> <code>0x08036E80</code>), checks switching and team-up, then runs the state.
-* Switching: <code>PlayerKong_CheckSwitchKongs</code> (<code>0x08036C80</code>) needs both Kongs, the ground, and a stand/walk/run state. It plays sfx 0xE. The team-up check is <code>PlayerKong_CheckTeamUp</code> (<code>0x08036BC0</code>).
-* Jump: start speed -0x550, gravity 0x34 while rising. Spin: max fall speed 0x99, air control 0x230 (<code>PlayerKong_SpinAccelX</code> <code>0x0803CEEC</code>).
+* Switching: <code>PlayerKong_CheckSwitchKongs</code> (<code>0x08036C80</code>) reacts to a new SELECT or L press (key mask 0x204). It needs a partner (<code>gGameState</code> +0x1B), no leap back to the lead in progress (+0x1C, set by the partner's <code>StateLeapToLead</code>) and partner data +0x3F6 clear. On land both Kongs must be in a stand/walk/run state on the ground, and the lead must not be carrying (+0x70) or riding (+0x350); in water both must be swimming. It plays sfx 0xE. The team-up check is <code>PlayerKong_CheckTeamUp</code> (<code>0x08036BC0</code>).
+* Walk: top speed 0x1B0 for Dixie (<code>PlayerKong_WalkAccelX</code> <code>0x0803C360</code>) and 0x180 for Kiddy (<code>Kiddy_WalkAccelX</code> <code>0x08049F38</code>), the same in every version. Run: top speed 0x240 for both. Speeds are in 1/256 pixel per frame.
+* Jump: start speed -0x550 (-0x570 in low-gravity rooms). Gravity is 0x34 while rising with A held and 0x46 otherwise (0x14 and 0x28 in low gravity), set each frame by <code>PlayerKong_UpdateOnLand</code> / <code>Kiddy_PhysicsLand</code>. Maximum fall speed 0x580. Spin: max fall speed 0x99, air control 0x230 (<code>PlayerKong_SpinAccelX</code> <code>0x0803CEEC</code>).
 * Stomp bounce: <code>Dixie_StateStompBounce</code> (<code>0x0803D458</code>) / <code>Kiddy_StateStompBounce</code> (<code>0x0804ADBC</code>), y speed -0x560, attack hitbox group 4. Only the stomp branch of <code>PlayerKong_ResolveContacts</code> enters it. On Ellie or in a team-up the stomp leads to the Ellie jump or the team jump instead.
 * Partner replay: the lead writes 0x3C-byte snapshots into a 50-entry history ring (<code>Player_RecordActionAt</code> <code>0x0805CEF8</code>). <code>Partner_Follow</code> (<code>0x08056664</code>) and <code>Partner_ReplaySnapshot</code> (<code>0x08057EAC</code>) replay them, about 25 frames behind the lead.
 * Barrel throw speeds: <code>Barrel_SetThrowVelocity</code> (<code>0x08020F64</code>). A low throw uses ±0x420; a high throw uses ±0x1C8/-0x640 for Dixie and Ellie and ±0x198/-0x800 for Kiddy.

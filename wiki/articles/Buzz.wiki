@@ -2,12 +2,12 @@
 |name=Buzz
 |image=Buzz.gif
 |type=Mechanical wasp (flying)
-|defeat=Green: a thrown barrel or an animal friend; red: only an explosion or invincibility
+|defeat=Green: a thrown barrel or an animal friend; red: only a TNT blast, invincibility, the Ripsaw blade or the Kroc crosshair
 |levels=38 levels in every world
 |class=77, 78, 79, 80, 81, 82
 |bank=124
 }}
-'''Buzz''' is a mechanical wasp with a buzzing saw-like body. It is by far the most common enemy in the game: 766 are placed in the US version, in every world. Green Buzzes can be beaten with a barrel or an animal friend. Red ones shrug off almost everything, so they mostly act as moving obstacles; only a few kinds of hit, such as a TNT blast or the Invincibility Barrel's effect, get rid of them.
+'''Buzz''' is a mechanical wasp with a buzzing saw-like body. It is by far the most common enemy in the game: 766 are placed in the US version, in every world. A Kong can never stomp or roll a Buzz; touching one hurts. Green Buzzes can be beaten with a barrel or an animal friend. Red ones shrug off almost everything, so they mostly act as moving obstacles; only a few kinds of hit, such as a TNT blast or the Invincibility Barrel's effect, get rid of them.
 [[File:Buzz_red.gif|thumb|A red Buzz (palette 167)]]
 
 == Behaviour ==
@@ -29,9 +29,44 @@ All six classes share <code>Buzz_InitCommon</code> (hitbox, collision group 0x49
 |}
 
 == Defeating it ==
-<code>Buzz_HandleMessage</code> reads the hit code left at +0x94 through a 39-entry jump table (codes 0 to 0x26). Codes 9, 0xB-0x10, 0x12-0x17, 0x1A-0x1C, 0x21, 0x22 and 0x26 can defeat a Buzz: it plays sound 0x3E and moves to <code>Buzz_StateDefeated</code> (collision off, knocked up, sound 0x38, falls off the screen). Code 0x26 is the message sent by the flames of the [[Rocket Rush]] rocket.
+<code>Buzz_HandleMessage</code> reads the hit code left at +0x94 through a 39-entry jump table (codes 0 to 0x26). Codes 9, 0xB-0x10, 0x12-0x17, 0x1A-0x1C, 0x21, 0x22 and 0x26 can defeat a Buzz: it plays sound 0x3E and moves to <code>Buzz_StateDefeated</code> (collision off, knocked up, sound 0x38, falls off the screen). Code 0x26 is the message sent by the flames of the [[Rocket Rush]] rocket. Codes 9 and 0xC are in the table but no routine in any version sends them.
 
-For most of these codes the handler first checks the palette. If it is 167 (red), the Buzz only plays a sound (sound 0x12 for code 0x13, sound 4 for code 0x15, otherwise 0x3E) and is not hurt. Four codes skip that check and defeat even a red Buzz: 0xF, 0x16, 0x21 and 0x22. Code 0x16 is sent by an invincible Kong, 0x21 by the blade in [[Ripsaw Rage]] (<code>Ripsaw_HandleSensor</code>) and 0x22 by the [[Kroc]] crosshair shot. This fits the reported rule that a red Buzz falls only to TNT or invincibility.
+What sends the other codes:
+{| class="wikitable"
+! Code !! Sender
+|-
+| 0xB / 0x12 || [[Enguarde]]'s attack / super dash
+|-
+| 0xD || a thrown wooden barrel or thrown enemy
+|-
+| 0xE || a thrown steel keg
+|-
+| 0xF || a TNT blast
+|-
+| 0x10 || a thrown DK Barrel
+|-
+| 0x13 / 0x14 / 0x15 || [[Squitter]]'s web / [[Ellie]]'s water squirt / [[Squawks]]' egg
+|-
+| 0x16 || a Kong under the Invincibility Barrel's effect
+|-
+| 0x17 || a thrown partner Kong
+|-
+| 0x1A || a toboggan
+|-
+| 0x1B || a lightning bolt
+|-
+| 0x1C || the partner Kong carried in a team-up
+|-
+| 0x21 || the [[Ripsaw Rage]] blade
+|-
+| 0x22 || the [[Kroc]] crosshair shot
+|-
+| 0x26 || the [[Rocket Rush]] rocket's flames
+|}
+
+A Buzz cannot be stomped or rolled because <code>PlayerKong_ScanSensorHits</code> treats its collision group (0x49, the same branch as [[Koco]], [[Bounty Bass]], [[Lurchin]] and [[Kuff 'n' Klout]]) differently from other enemies. When the Kong touches one, the Kong is hurt (code 2), unless the Kong is invincible (code 0x16) or is [[Enguarde]] in a super dash (code 0x12).
+
+For most of these codes the handler first checks the palette. If it is 167 (red), the Buzz only plays a sound (sound 0x12 for code 0x13, sound 4 for code 0x15, otherwise 0x3E) and is not hurt. Four codes skip that check and defeat even a red Buzz: 0xF, 0x16, 0x21 and 0x22. Code 0x16 is sent by an invincible Kong, 0x21 by the blade in [[Ripsaw Rage]] (<code>Ripsaw_HandleSensor</code>) and 0x22 by the [[Kroc]] crosshair shot. So a red Buzz falls only to TNT, invincibility, the Ripsaw blade or the Kroc crosshair; the [[Rocket Rush]] rocket's flames, DK Barrels, steel kegs, Enguarde and the animal friends' shots all bounce off it.
 
 == Red Buzzes ==
 Each Init routine sets palette 167 (red) when a class-specific placement field is non-zero (+0xA for class 77, +0xC for 82, +0x10 for 78, 79 and 81, +0x14 for 80). Counting those fields, 207 of the 766 Buzzes are red: 156 of class 77, 23 of class 79, 23 of class 81 and 5 of class 78. The levels with the most red Buzzes are [[Low-G Labyrinth]] (28), [[Creepy Caverns]] (25), [[Lightning Lookout]] (17), [[Springin' Spiders]] and [[Squeals on Wheels]] (15 each). A single red Buzz sits at the start of [[Tearaway Toboggan]]. [[Rocket Rush]] has 13 red Buzzes among its 37.
@@ -60,7 +95,6 @@ Bank 124 has the default palette 168 (green) and one alternate, 167 (red), set b
 * Inits: <code>Buzz77_Init</code> <code>0x08076678</code>, <code>Buzz78_Init</code> <code>0x080767F0</code>, <code>Buzz79_Init</code> <code>0x0807685C</code>, <code>Buzz80_Init</code> <code>0x0807679C</code>, <code>Buzz81_Init</code> <code>0x08076754</code>, <code>Buzz82_Init</code> <code>0x080766E8</code>.
 * Shared: <code>Buzz_Update</code> <code>0x080768C0</code>, <code>Buzz_HandleMessage</code> <code>0x080764DC</code>, <code>Buzz_StateFly</code> <code>0x080769B8</code>, <code>Buzz_StateDefeated</code> <code>0x08076ACC</code>, <code>Buzz_Destroy</code> <code>0x080768F8</code> (releases the wing sound).
 * <code>Buzz_AnimateFlight</code> <code>0x08076918</code> and <code>Buzz_StartTurn</code> <code>0x08076990</code> play the turn animation while +0x12C is 1.
-* The comment on <code>Buzz_HandleMessage</code> in the symbol file lists the codes one higher than the jump table itself; the codes above are read from the table.
 
 == See also ==
 * [[Kopter]], another flying enemy built on the same pattern

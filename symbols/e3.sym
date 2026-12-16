@@ -1202,7 +1202,7 @@
 08022538 Bazuka_Init                     ; class 98 [emu]
 08022600 Bazuka_Update                   ; class 98 [emu]
 08022638 Bazuka_Destroy                  ; class 98 [emu]
-0802263C Bazuka_CheckHit                 ; class 98/99: collision message 0xF -> Bazuka_StateDefeated
+0802263C Bazuka_CheckHit                 ; class 98/99: collision message 0xF (TNT blast) -> Bazuka_StateDefeated; nothing else hurts it
 08022660 Bazuka_SpawnMuzzleSmoke         ; effect 0x1F at the barrel mouth
 08022694 BazukaUp_Fire                   ; class 99: fires straight up (dir 2, speed 0x750) from 40 px above; type placement +0xC, 3 = random
 08022754 Bazuka_FireUp                   ; class 98: lob shot (speeds 0x150/0x200), type from placement +0x10
@@ -1241,7 +1241,7 @@
 080235BC Bazza_Init                      ; class 106 [tentative]
 0802360C Bazza_Update                    ; class 106 [tentative]
 08023644 Bazza_Destroy                   ; class 106 [tentative]; empty bx lr stub, not split by generator
-08023648 Bazza_CheckHit                  ; class 106: messages 0xC/0x13/0x17 -> Bazza_StateDefeated
+08023648 Bazza_CheckHit                  ; class 106: messages 0xB/0x12/0x16 (Enguarde attack, Enguarde super dash, invincibility) -> Bazza_StateDefeated
 080236D4 BazzaSpawner_StateFirstDelay    ; class 105: initial delay placement +0x10 -> BazzaSpawner_StateSpawn
 08023714 BazzaSpawner_StateWait          ; class 105: waits placement +0x12 frames -> BazzaSpawner_StateSpawn
 08023754 BazzaSpawner_StateSpawn         ; class 105: sfx 0x45, spawns placement +0x14 fish every +0x16 frames
@@ -2016,7 +2016,7 @@
 0803713C Partner_GetIceSlide             ; partner version of PlayerKong_ApplyIceSlide [tentative]
 080371D8 PlayerKong_GetSlopeSlide        ; on ground: slide speed from the ground angle (+0xEF) [tentative]
 0803723C PlayerKong_CheckTeamUp          ; R new + both Kongs + on ground + stand/walk/run -> team-up states
-080372FC PlayerKong_CheckSwitchKongs     ; Select or L new + both Kongs + stand/walk/run on ground -> switch state (sfx 0xE)
+080372FC PlayerKong_CheckSwitchKongs     ; Select or L new press (0x204) with a partner (gGameState+0x1B), not while it leaps to the lead (+0x1C) or partner data +0x3F6 is set; land: both idle/walk/run on the ground, lead not carrying (+0x70) or riding (+0x350); water: both swimming -> switch states (sfx 0xE)
 08037490 PlayerKong_SyncRiddenAnimal     ; copies the Kong's mover (+0xE0, 0x34 bytes) and position into the ridden animal (data +0x350)
 080374D0 Actor_IsPointInFront            ; (pos, hit record): 1 when the point is on the side the hit actor faces [tentative]
 080374FC PlayerKong_ResolveContacts      ; reacts to PlayerKong_ScanSensorHits results (hurt, barrels, items, animals)
@@ -2026,7 +2026,7 @@
 08038228 PlayerKong_ScanAnimalHits       ; ridden animal's hit list: carryable barrels (group 26) the animal can pick up -> data +0x6C (Ellie on ground, Squawks) [tentative]
 0803830C PlayerKong_ScanTobogganHits     ; hit list while riding the toboggan: items (Player_CollectItem), hit effects [tentative]
 080384E8 PlayerKong_ScanTobogganBoxHits  ; (actor, hit list, flags, box): same for the three extra toboggan boxes (data +0x280); uses Hitbox_IsBottomAbove [tentative]
-080386B0 PlayerKong_ScanSensorHits       ; (actor, hit list +0xC8, flags out): jump table on collision group; contains labels 0803A748/0803A7A4
+080386B0 PlayerKong_ScanSensorHits       ; (actor, hit list +0xC8, flags out): jump table on the target's collision group, then on the Kong's group (+0x9C); sends messages to +0x94: 2 hurt Kong, 3 bounce, 4 barrel/handle, 7 stomp, 8 roll, 0xA rolled into front, 0x11 Ellie stomp, 0x12 super dash, 0x16 invincible, 0x1C carried partner; contains labels 0803A748/0803A7A4
 080386C8 PlayerKong_ScanSensorHits_L82D4 ; local. inside PlayerKong_ScanSensorHits (reached by a long bl used as a jump, or not a function start)
 0803A6CC PlayerKong_ScanSensorHits_LA6CC ; local. inside PlayerKong_ScanSensorHits (jump-table case reached by a long bl used as a jump)
 0803A720 PlayerKong_ScanSensorHits_LA720 ; local. inside PlayerKong_ScanSensorHits (jump-table case reached by a long bl used as a jump)
@@ -2181,7 +2181,7 @@
 080449FC Dixie_StateSquitterFall         ; walked off a ledge on Squitter: jump fields set, then Dixie_StateSquitterJump
 08044A44 Dixie_StateSquitterJump         ; [emu]
 08044C44 Dixie_StateSquitterHardFall     ; Squitter counterpart of Dixie_StateHardFall [tentative]
-08044D44 Dixie_StateSquawks              ; only state seen while held by Squawks; spawns actors [emu]
+08044D44 Dixie_StateSquawks              ; state while riding Squawks: new B with animal type 0x18 (green) and cooldown +0x390 == 0 spits an egg (class 42 on anim frame 5, sfx 0x61, 20-frame cooldown); B + direction flies faster [emu]
 08045178 Dixie_StateSquawksGrabBarrel    ; Squawks + B with a barrel in reach (+0x6C): flies to it (Player_MoveTowardPoint), takes it (data +0x70, DkBarrel_StateHeld); B release -> Dixie_StateSquawks
 0804532C Player_MoveTowardPoint          ; (actor, data, x, y): sets vx/vy of length ~0x200 toward the point (gravity 0) [tentative: return value = arrived]
 08045440 Dixie_SquawksKongAnim           ; Kong anim while held by Squawks: speed 0x20, faster when rising
@@ -2523,8 +2523,8 @@
 0805B1F0 Room_IsMurkyMillStart           ; (pos): room 6 (Murky Mill) and x < 0x100 px [tentative meaning]
 0805B21C Hitbox_SetRotated               ; (box, def id, angle): loads gHitboxDefs[id] and rotates its centre by the angle (Toboggan_Update)
 0805B2E4 Player_UpdateJumpBuffer         ; latches data +0xB4 by a new A press while falling (vy>0, actor +0xEC <= 11), cleared when A is released; states jump on A-new or +0xB4
-0805B33C Player_SquitterShootWeb         ; spawns class 39 at the Kong with sfx 0x11, 20-frame cooldown (+0x370) [tentative]
-0805B374 Player_SquitterWebPlatform      ; spawns class 40 (kept in +0x374); a second press stops it [tentative]
+0805B33C Player_SquitterShootWeb         ; new B on Squitter: spawns class 39 at the Kong with sfx 0x11, 20-frame cooldown (+0x370)
+0805B374 Player_SquitterWebPlatform      ; new R on Squitter: spawns class 40 (kept in +0x374, sfx 0x10); the next R stops it as a platform (30-frame cooldown +0x372); with 3 platforms the one with the least time left expires
 0805B4A4 Player_PlayAnimalCrySfx         ; (animal type 0x16-0x1A): sfx 0x5E Ellie, 0x58 Enguarde, 0x62 Squawks (0x18/0x19), 0xA3 Squitter; hurt/death states [tentative: cry]
 0805B500 Player_SwapLeftRightKeys        ; Left and Right swapped in the player's held/new keys (from Player_ReverseInPoisonWater)
 0805B620 Player_RequestTeamSplit         ; if the partner is carried: gGameState +0x1E = 0, data +0x3D2 = 1 [tentative]
@@ -2941,7 +2941,7 @@
 080668E8 KnikKnak_IsFlipped              ; unreferenced, missed by generator
 08066900 KnikKnak_PlayStepSfx            ; SFX 0x46 / 0x47 on anim frames 1 / 5
 08066954 Knocka_InitCommon               ; classes 161/162: barrel graphic, sensors, Mover, snapped to ground
-08066A3C Knocka_Init                     ; class 161 [emu]
+08066A3C Knocka_Init                     ; class 161 [emu]: collision group 0x5B (Squitter landing on it: US bounce, EU/JP defeat)
 08066A54 Kracka_Init                     ; class 162: TNT-barrel Kremling (only in Stormy Seas) [emulator]; update/destroy shared with 1 other class
 08066A74 Knocka_Update                   ; classes 161 (Knocka), 162 (Kracka)
 08066AB4 Knocka_Destroy                  ; classes 161/162: removes the appended channel
@@ -4583,7 +4583,7 @@
 08090078 WaterSurfaceStub_Update                 ; class 240 (missed by generator: bx lr stub)
 0809007C WaterSurfaceStub_Destroy                ; class 240 (missed by generator: bx lr stub)
 08090080 FunkyGyrocopter_CheckWon        ; returns 0 (unused fifth challenge)
-08090084 FunkyKong_Init                  ; class 237 [anim]: swimming Kong to protect in challenge Protect (Cobra Track 1); placement +8 selects one of nine Kong anim banks 0xAB-0xB3
+08090084 FunkyKong_Init                  ; class 237 [anim]: swimming Kong to protect in challenge Protect (Cobra Track 1); placement +8 picks the bank: 0 Chunky 0xB0, 1 Lanky 0xAC, 2 Tiny 0xAD, 3 Dixie 0xAE, 4 DK 0xAF, 5 Diddy 0xB1, 6 Candy 0xB2, 7 Cranky 0xB3, 10 Funky 0xAB [tentative: Kongs identified from the sprites]
 0809016C FunkyKong_Update                ; class 237: bobbing (SineOffset at +0xD0)
 0809018C FunkyKong_Destroy               ; class 237 (missed by generator: 4-byte bx lr stub)
 08090190 FunkyKong_ClearHit              ; +0x94 = 0
@@ -4717,10 +4717,10 @@
 080933F4 DojoCritter_CheckHit            ; hit code 3 (deflected): sfx 0x26, hit effect, x speed reversed, collision removed
 08093440 DojoCritter_BounceOnFloor       ; on landing (mover contact bit 0): sfx 0x6F, bounces up (random height when +0x11C)
 08093498 DojoCritter_UpdateRollAnim      ; roll animation (script 0x086F2E5C) at a speed from its x speed (+0xC4)
-080934D0 Dojo_SpawnCritter               ; (speed, lane 0-3, from right, ?): spawns class 332 off-screen left/right at the lane height
+080934D0 Dojo_SpawnCritter               ; (speed, lane 0-2, from right, special): spawns class 332 off-screen left (x -40..-20) or right (x 240..260, speed negated) at the lane height (y 0x84/0x70/0x66); special sets +0x11C, palette 0xA2->0xA3, random bounce heights
 08093560 Dojo_CountCritters              ; number of class-332 actors
-08093590 DojoSpawner_Init                ; (spawner, room 0xBF-0xC6 / 0xEF): wave table for the room (3 waves of 0x24 bytes), delay 30, clears counters
-0809363C Dojo_UpdateSpawner              ; random critter spawning
+08093590 DojoSpawner_Init                ; (spawner, room 0xBF-0xC6 / 0xEF): wave table for the room (3 waves of 9 u32: count, speed min/max, delay min/max, chances out of 0x10000 of new speed / lane change / side change / special), first delay 30, clears counters
+0809363C Dojo_UpdateSpawner              ; counts the delay down; spawns the wave's critters using its wave-table chances (new speed, other lane, other side, special); 3 waves
 08093770 DojoSpawner_IsDone              ; +0x21
 08093778 DojoSpawner_GetTotal            ; sum of the critter counts (+0) of all waves
 0809379C Dojo_GetRoomTotal               ; (room): total critters of that room's training (temporary spawner)

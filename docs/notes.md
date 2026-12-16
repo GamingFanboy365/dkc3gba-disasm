@@ -1611,6 +1611,73 @@ group, class and player-data field numbers) are not listed.
 - Only 32 bytes are ever loaded (`ObjPalette_LoadSlot` `0x08008764`). `BgPalette_Load` and the cross-fade code are never called with 9.
 - Rows 1-15 are leftover data (mostly 0x7C00 fill plus part of row 1).
 
+## Actor hit codes (+0x94)
+
+Actors receive a message code at +0x94 and handle it in their *_HandleMessage / *_CheckHit jump tables.
+Senders, from the code (US; EU/JP add a few senders: Squitter landing on a Knocka sends 7 instead of 3).
+Codes 9, 0xC, 0x18 and 0x1D are accepted by some tables but never sent in any version. Buzz, Koco, Bounty Bass,
+Lurchin and Kuff 'n' Klout cannot be stomped or rolled: the player's contact check hurts the Kong instead. A red Buzz
+ignores every defeating code except 0xF, 0x16, 0x21 and 0x22. Bazuka is beaten only by TNT (0xF), Bazza only by
+0xB, 0x12 and 0x16.
+
+| Code | Sender(s) | Meaning in play |
+|---|---|---|
+| 0x01 | Player_CollectItem, Collision_SendCollectWithEffect (0x08061B34), Parry, Player_GrantInvincibility (to its barrel), the Rocket Rush rocket (to fuel and boost barrels), Bleak and his snowballs, Swanky's Dixie | touched / collected |
+| 0x02 | PlayerKong_ScanSensorHits, Partner_HandleContacts | the enemy touched and hurt the Kong. Nibbla's bite runs on it; a Bleak snowball is knocked away on it |
+| 0x03 | PlayerKong_ScanSensorHits, DojoKong_HandleHits | the Kong bounced off without defeating it: Krumple's stun, the Koin shield, a Dojo deflect |
+| 0x04 | Player_HandleBarrelContact, PlayerKong_ScanSensorHits | the Kong entered a barrel or grabbed a handle |
+| 0x05 | PlayerKong_ResolveContacts (0x08037658) | a bonus barrel was entered |
+| 0x06 | PlayerKong_ResolveContacts (0x0803768C) | a warp barrel was entered |
+| 0x07 | PlayerKong_CanStomp path in ScanSensorHits | stomp (jumped on) |
+| 0x08 | ScanSensorHits after Actor_IsPointInFront | roll / cartwheel attack. A Krimp is only rolled from behind (facing check at 0x08039A4A) |
+| 0x09 | none in any version | accepted by many tables (a defeat in most), never sent |
+| 0x0A | ScanSensorHits | the Kong rolled into the enemy's front and was hurt |
+| 0x0B | Enguarde_HandleAttackHits (0x080193F4) | Enguarde's bill attack |
+| 0x0C | none in any version | accepted, never sent |
+| 0x0D | Barrel20_HandleHits (thrown wooden barrel), a thrown Knik-Knak, Belcha's Knik-Knak, a thrown Knocka | hit by a thrown barrel or a thrown enemy |
+| 0x0E | steel barrel, Bazuka's keg, K. Rool's keg, Parry hitting a Booty Bird | hit by a steel keg |
+| 0x0F | TntBarrel_HandleHits, BazukaTnt_CheckHits | TNT blast |
+| 0x10 | DkBarrel_CheckHits | hit by a thrown DK barrel |
+| 0x11 | ScanSensorHits (Kong group 0x24) | stomp while riding Ellie |
+| 0x12 | Enguarde_HandleAttackHits; ScanSensorHits for Kong group 0x26 | Enguarde's super dash |
+| 0x13 | Squitter's web shot | web shot |
+| 0x14 | Ellie's water squirt | water squirt |
+| 0x15 | Squawks' egg | egg |
+| 0x16 | ScanSensorHits while gPlayerData +0x1B8 (invincibility timer) is not 0 | invincible Kong (barrel invincibility) |
+| 0x17 | Partner_HandleContacts | hit by the thrown partner Kong |
+| 0x18 | none in any version | accepted, never sent |
+| 0x19 | barrel shield | barrel shield |
+| 0x1A | PlayerKong_ScanTobogganBoxHits, UnusedToboggan | toboggan |
+| 0x1B | LightningStrike_Update | lightning bolt |
+| 0x1C | ScanSensorHits when gPlayerData +0x74 is the partner | the carried partner during a team-up |
+| 0x1D | none in any version | never sent |
+| 0x1E | Funky's challenge craft | hit by a Funky craft |
+| 0x1F | Nibbla | eaten by Nibbla |
+| 0x20 | MissileShell; BarbosLurchin (Lurchin to shell) | shell hit (Barbos fight) |
+| 0x21 | the Ripsaw blade | sawn by the Ripsaw blade |
+| 0x22 | Kroc's crosshair (class 175) and the player crosshair (class 200) in Barrel Shield Bust-Up 2 / the Kroc fight; also used to collect the Bonus Coin there | crosshair shot |
+| 0x23 | Kroctopus tentacle | tentacle hitting a bomb |
+| 0x24 / 0x25 | Funky's mine towing / shot removal | Funky challenge internals |
+| 0x26 | RocketRushRocket_HandleContacts and the jet hazard check (JetHitHazards); the fuse spark hitting boulders | rocket flames / fuse spark |
+
+## Player controls and speeds (from the code)
+
+* Swap the lead Kong: SELECT or L (PlayerKong_CheckSwitchKongs). Refused with no partner or while the partner leaps
+  back; on land unless both Kongs stand, walk or run on the ground and the lead carries nothing and rides nothing; in
+  water unless both swim.
+* Squawks: B spits an egg (at most every 20 frames); Quawks has none. Squitter: B web shot (20 frames); R sends a
+  platform web, R again stops it (30 frames); with three platforms the oldest-timed one vanishes.
+* Walk top speed: Dixie 1.69 px/frame, Kiddy 1.5; run 2.25 for both. Jump (emulator): about 67 px with A held
+  (49 frames), about 50 px tapped (38 frames); releasing A only switches to stronger gravity.
+* Cranky's Dojo waves (US 0x086F2E70, 3 waves x 9 s32 per course): count, speed min/max, delay min/max (frames), and
+  chances of a new speed, a lane change, a side switch and a special critter. US/EU/JP: 10 critters per wave at
+  1-1.3 px/frame every 60-90 frames; the chances rise from 50% to up to 90%. Three lanes are used. The prototype
+  speeds critters up per wave and course, to about 3.5 px/frame.
+* Class 345 is the boost barrel at the bottom of the Rocket Rush shaft. Touching it starts the rocket's boost: the
+  main jet stays on, Left/Right steer, and the rocket lands itself on the pad at the top. Ignition Barrel [tentative].
+* Funky's "Protect" swimmers (banks 0xAB-0xB3, by appearance): Funky, Lanky, Tiny, Dixie, Donkey Kong, Chunky,
+  Diddy, Candy, Cranky.
+
 ## Quest facts confirmed from the code
 
 * **Secret caves reached from bear huts.**
