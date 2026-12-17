@@ -6171,8 +6171,8 @@ Player_SetScriptedInput:
 _08062ACC:
 	.word gPlayerData
 
-	thumb_func_start Player_SetField3EC
-Player_SetField3EC:
+	thumb_func_start PlayerKongs_SetMoverFlags
+PlayerKongs_SetMoverFlags:
 	push {lr}
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10

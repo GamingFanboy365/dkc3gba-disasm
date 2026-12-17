@@ -3535,9 +3535,8 @@
 080798CC thumb MusicPlayer_UnusedStubB
 080798D0 thumb MusicPlayer_UnusedStubC
 080798D4 thumb MusicPlayer_UnusedStubD
-080798D8 thumb MusicPlayer_UnusedStubF
+080798D8 thumb MusicPlayer_UnusedStubE
 080798DC thumb MusicPlayer_PlayTrack
-080798F8 thumb MusicPlayer_UnusedStubE
 080798FC thumb MusicPlayer_Init
 08079A40 thumb MusicPlayer_Update
 08079AF0 thumb MusicPlayer_Draw

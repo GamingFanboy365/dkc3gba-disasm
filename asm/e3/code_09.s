@@ -29348,7 +29348,7 @@ _0809DE72:
 	str r4, [r0]
 	bl SwankyFileBests_Clear
 	bl DojoFileBests_Clear
-	bl FunkyFileRecords_Clear
+	bl FunkyFileBests_Clear
 	add sp, #4
 	pop {r3}
 	mov r8, r3

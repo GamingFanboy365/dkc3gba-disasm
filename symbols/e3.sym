@@ -6,7 +6,7 @@
 03000010 gRandomState                    ; data. 33-bit LFSR state (low word)
 03000014 gRandomStateHi                  ; data. LFSR bit 32
 03000200 gResCacheEnabled                ; data. u8: resource cache enabled (ResCache_SetEnabled; EnterFrontend sets 1 on entry, 0 on exit)
-030002F8 gLinkEnabled                    ; data. u8, prototype only: when set, IrqVBlank runs Link_VBlankUpdate and the level loop calls Link_ReleaseFrame; cleared when a frontend screen starts [tentative]
+030002F8 gLinkEnabled                    ; data. u8, prototype only: when set, IrqVBlank runs Link_VBlankUpdate (result to gLinkStatus), the level and bonus-room loops call Link_ReleaseFrame (outside the entry/exit transitions) and BonusRoom_Exit uses exit state 6 instead of 3; the only store is the clear in Frontend_EnterScreen and Link_Create is never called, so the link code never runs
 03000300 gFrameCount                     ; data
 03000304 gSoundVBlankDisabled            ; data
 03000308 gVBlankFlag                     ; data
@@ -852,8 +852,8 @@
 08015A94 MulHigh32                       ; arm. unreferenced, missed by generator. (a, b) -> high 32 bits of the 64-bit product; returns with bx lr
 08015AC0 Dma_Stop                        
 08015AF0 HDma_Start                      
-08016004 Link_VBlankUpdate               ; prototype only: link-cable library, per-VBlank step called by IrqVBlank when gLinkEnabled: with IME off collects the 4 players' receive counters, copies received packets, queues the next send packet; then starts timer 3 (reload 0xA4FB, IRQ) and SIO multi-player send (SIOMLT_SEND 0xF001, SIOCNT start); returns the status byte +0xE4
-080163E0 Link_ReleaseFrame               ; prototype only: gLink +0xE5 = 0 (lets Link_VBlankUpdate latch the next exchange); called once per frame by the level loop while linked [tentative]
+08016004 Link_VBlankUpdate               ; prototype only: link-cable library, per-VBlank step called by IrqVBlank when gLinkEnabled: with IME off collects the 4 players' receive counters, copies received packets, queues the next send packet; then, on the parent console only (Link_IsParent), starts timer 3 (reload 0xA4FB, IRQ) and SIO multi-player send (SIOMLT_SEND 0xF001, SIOCNT start); returns the status byte +0xE4
+080163E0 Link_ReleaseFrame               ; prototype only: gLink +0xE5 = 0. While +0xE5 is set, Link_VBlankUpdate copies no new received packets and marks the outgoing one as held (+0x7D bit 3); it sets +0xE5 again after each exchange while +0xE0 (Link_BeginFrame) is set. Called once per frame by the level and bonus-room loops while gLinkEnabled
 08017400 Particles_BuildOam_Thumb        ; Thumb-to-ARM veneer for routine at 0x08015C04
 08017404 Particles_BuildOam_Thumb_L5C04  ; local. arm. ARM half of the bx pc veneer: three zero words (executed as andeq), push, then bx into the Thumb body Particles_BuildOam
 0801741C Particles_BuildOam              ; Thumb body entered from the ARM wrapper at 0x08015C10 (Particles_BuildOam_Thumb): emitter particles -> OAM (attr0 +0x38, attr1 +0x3A, priority +0x3C, size +0x40)
@@ -4481,7 +4481,7 @@
 0808DF10 FunkyChallenge_GetRoom          ; (0-4) -> room 0xB7/0xB9/0xB8/0xEA/0xEB; challenge 4 is the cut "Slalom" (Cobra Track 4)
 0808DF54 FunkyRoom_GetChallenge          ; inverse, includes 0xEB -> 4
 0808DF90 FunkyRecords_Reset              ; prototype: 5 records at gGameState+0x1C8..0x1D8 = -1 and 5 names inside gGameState cleared (retail: 4 records, names at 0x03000600)
-0808DFC8 FunkyFileRecords_Clear          ; prototype only: 5 words at gGameState+0x1DC..0x1EC = -1, called by GameState_InitNewFile [tentative: per-file Funky bests]
+0808DFC8 FunkyFileBests_Clear            ; prototype only: the 5 per-file Funky values gGameState+0x1DC..+0x1EC = -1 (none); called by GameState_InitNewFile next to SwankyFileBests_Clear and DojoFileBests_Clear (the global records +0x1C8 are reset by FunkyRecords_Reset from GlobalState_SetDefaults). Only the unreferenced Funky_*FileBest routines use the block
 0808DFEC FunkyRecord_IsBetter            ; (room, value): prototype returns 1 only when no record is stored yet (value ignored)
 0808E018 FunkyRecord_Set                 ; (room, value, name): stores the record and the 3-letter name ('_' -> ' ')
 0808E09C FunkyRecord_Get                 ; (room) -> gGameState+0x1C8 + 4*challenge
@@ -5791,7 +5791,7 @@
 080DD42C _close_r                        ; prototype only (newlib reent)
 080DD458 __errno                         ; prototype only (newlib): returns the reent pointer (errno is its first field)
 080DD464 _fstat_r                        ; prototype only (newlib reent)
-080DD490 abort                           ; prototype only (ARM libgloss): semihosting stop swi 0xAB with reason 0x20022 [tentative]
+080DD490 abort                           ; prototype only (ARM libgloss): semihosting swi 0xAB, reason 0x18 (ReportException) with stop code 0x20022 (a run-time error stop, not the application-exit code 0x20026 of 0x080DD2BC/0x080DD2DC); called only by _sbrk after it writes "_sbrk: Heap and stack collision"
 080DD4B0 isatty                          ; prototype only (ARM libgloss): returns 1
 080DD4B8 _lseek_r                        ; prototype only (newlib reent)
 080DD4E8 _read_r                         ; prototype only (newlib reent)
@@ -5887,62 +5887,62 @@
 08015AA4 MulHigh32_L5B64                 ; local. Thumb return path of MulHigh32 (add r2, pc, #1; bx r2): four zero halfwords executed as movs r0, r0, then bx lr
 08015AB2 AlignPad_Dma_Stop               ; data. 14 bytes of zero padding (alignment) before Dma_Stop
 08015AE4 AlignPad_HDma_Start             ; data. 12 bytes of zero padding (alignment) before HDma_Start
-08015B38 Link_Start                      ; prototype only, unreferenced link-cable library, missed by generator. Sets gLink magic 0xC0DEF00D, IME off, 4 players, clears the ring buffers, installs its IRQ vectors and programs RCNT/SIOCNT for multi-player mode [tentative]
+08015B38 Link_Start                      ; prototype only, unreferenced link-cable library, missed by generator. With IME off: clears the 16-byte scratch buffer +0xD0, magic 0xC0DEF00D, 4 players, ring pointers; saves the IRQ vector 0x03007FFC (+0xD8) and IE (+0xDC); fills the handler table 0x03001230 (slot 0 = RAM copy of Link_OnSerialIrq, the others from gIrqTable); RCNT = 0, SIOCNT = 0x6003 (multi-player, 115200 bps, IRQ); IRQ vector = RAM copy of Link_IrqDispatch_Arm; IE serial bit; IME on
 08015C40 Link_ClearFrameState            ; prototype only, unreferenced link-cable library, missed by generator. Zeroes gLink +0xE0, +0x50, +0xD4, +0xE5, +0xE4
-08015C64 Link_Create                     ; prototype only, unreferenced link-cable library, missed by generator. Allocates gLink (0x100 bytes, magic 0xC0DEF00D) and its buffers, copies the IRQ code 0x08017090-0x080173F8 to RAM [tentative]
+08015C64 Link_Create                     ; prototype only, unreferenced link-cable library, missed by generator. If gLink is NULL: allocates it (0x100 bytes, magic 0xC0DEF00D) and its buffers (+0x40 per-player slot pointers, +0xD0 scratch, +0x30 send ring 0xA0, +0x34 receive rings 0x2D0), and copies Link_IrqDispatch_Arm (0x08017090-0x080171C7) to RAM (+0xE8) and Link_OnSerialIrq (0x08017220-0x080173F7) to RAM (+0xEC)
 08015D3C Link_Destroy                    ; prototype only, unreferenced link-cable library, missed by generator. Frees the 7 buffers and gLink
 08015DCC Link_SetIrqHandler              ; prototype only, unreferenced link-cable library, missed by generator. (irq, handler) -> old: table 0x03001230 indexed through the byte map 0x080DDC94
 08015DE8 Link_IsCreated                  ; prototype only, unreferenced link-cable library, missed by generator. gLink != NULL
-08015E04 Link_Poll                       ; prototype only, unreferenced link-cable library, missed by generator. Reads SIOCNT (player id to +0xE7, error bit), updates the connection flags +0xF0/+0x50 per player [tentative]
+08015E04 Link_Poll                       ; prototype only, unreferenced link-cable library, missed by generator. Link_TryConnect, then reads SIOCNT: player id (bits 4-5) to +0xE7; before the first transfer the parent (SI bit 0) takes the timer-3 role (+0x68 = 1, Link_UseTimerIrq), a child (id != 0) switches to serial interrupts and clears +0x68. Then refreshes the per-player connected bits +0xF0 (Link_UpdatePlayerConnected; all cleared when status +0x50 bit 4 says no transfer) and returns the number of connected players (0 until the link is up)
 08015F48 Link_SetPlayerCount             ; prototype only, unreferenced link-cable library, missed by generator. (n): +0x2C = n, keeps only the first n connected bits of +0xF0
-08015F74 Link_IsIdle                     ; prototype only, unreferenced link-cable library, missed by generator. (+0xD4 & 0x30) == 0 [tentative]
+08015F74 Link_IsExchangeOk               ; prototype only, unreferenced link-cable library, missed by generator. 1 when (status +0xD4 & 0x30) == 0: at the last VBlank a new transfer had happened (bit 4 clear) and player 1's packet was fresh (bit 5 clear); +0xD4 is +0x50 latched by Link_VBlankUpdate
 08015F98 Link_IsPlayerConnected          ; prototype only, unreferenced link-cable library, missed by generator. (player): +0xF0 bit (0x10 << player)
-08015FBC Link_GetPacketSize              ; prototype only, unreferenced link-cable library, missed by generator. returns 0x10 [tentative]
+08015FBC Link_GetPacketSize              ; prototype only, unreferenced link-cable library, missed by generator. returns 0x10, the payload size Link_SendPacket copies (each ring slot is 0x14 bytes with checksum and flags)
 08015FC0 Link_GetPlayerCount             ; prototype only, unreferenced link-cable library, missed by generator. gLink +0x2C
 08015FCC Link_RestoreIrq                 ; prototype only, unreferenced link-cable library, missed by generator. IME off, restores the IRQ vector 0x03007FFC (+0xD8) and IE (+0xDC), IME on
 08016000 Link_UnusedStub                 ; prototype only, unreferenced link-cable library, missed by generator. bx lr
-08016314 Link_ReceivePacket              ; prototype only, unreferenced link-cable library, missed by generator. (dst, size, player): copies the player's 0x14-byte slot (+0x80) and checks its checksum; a bad packet from a connected player sets error bit 8 in +0x50
+08016314 Link_ReceivePacket              ; prototype only, unreferenced link-cable library, missed by generator. (dst, size, player): copies the player's 0x14-byte slot (+0x80) and checks its checksum; a bad packet from a connected player sets error value 8 (bit 3) in +0x50
 08016380 Link_SendPacket                 ; prototype only, unreferenced link-cable library, missed by generator. (src): copies 16 bytes to +0x6C and stores their Link_Checksum at +0x7C
-080163B0 Link_GetField68                 ; prototype only, unreferenced link-cable library, missed by generator. gLink byte +0x68 [tentative]
+080163B0 Link_IsParent                   ; prototype only, unreferenced link-cable library, missed by generator. gLink byte +0x68: set by Link_TryConnect/Link_Poll when SIOCNT's SI bit reads 0 (this console is the parent), cleared for a child; while set, Link_VBlankUpdate starts each transfer with timer 3 and Link_OnSerialIrq restarts SIO
 080163C0 Link_GetPlayerId                ; prototype only, unreferenced link-cable library, missed by generator. gLink byte +0xE7 (SIOCNT id bits saved by Link_Poll)
 080163D0 Link_GetStatusFlags             ; prototype only, unreferenced link-cable library, missed by generator. gLink +0xD4
 080163F4 Link_BeginFrame                 ; prototype only, unreferenced link-cable library, missed by generator. +0xE0 = 1 (calls Link_ReleaseFrame first if it was 0)
 08016418 Link_EndFrame                   ; prototype only, unreferenced link-cable library, missed by generator. +0xE0 = 0 (calls Link_ReleaseFrame if it was set)
 0801643C Link_InFrame                    ; prototype only, unreferenced link-cable library, missed by generator. gLink +0xE0
-0801644C Link_AllAgree                   ; prototype only, unreferenced link-cable library, missed by generator. (value): sends it, returns 1 if players 0 and 1 both sent the same value [tentative]
-08016490 Link_ExchangeStringA            ; prototype only, unreferenced link-cable library, missed by generator. sends a string (StrLen/StrCpy) and compares the received ones with StrCmp [tentative]
-08016528 Link_ExchangeStringB            ; prototype only, unreferenced link-cable library, missed by generator. variant of Link_ExchangeStringA [tentative]
-080165E4 Link_EnableSerialIrq            ; prototype only, unreferenced link-cable library, missed by generator. IME off, IE serial/timer bits, TM3CNT_H, IME on [tentative]
+0801644C Link_TwoPlayersAgree            ; prototype only, unreferenced link-cable library, missed by generator. (value): sends value (first word of the scratch buffer +0xD0), reads the packets of players 0 and 1 and returns 1 if both carry the same value; players 2 and 3 are not checked
+08016490 Link_ExchangeString             ; prototype only, unreferenced link-cable library, missed by generator. (str): sends the string (copied into the scratch buffer +0xD0), then StrCmp's each of the +0x2C players' received strings with str; returns 1 if every player sent the same string
+08016528 Link_ExchangeStringAndWord      ; prototype only, unreferenced link-cable library, missed by generator. (str, word, out u32[4]): as Link_ExchangeString with word at packet +0xC; if every player sent the same string, out[i] = player i's word and returns 1, else clears out and returns 0
+080165E4 Link_UseTimerIrq                ; prototype only, unreferenced link-cable library, missed by generator. parent mode: IME off, IE serial bit off and timer-3 bit on, IME on, SIOCNT IRQ bit off, TM3CNT_H = 0, IF = 0xC0 (acknowledges timer 3 and serial). Link_Poll does the opposite switch inline for a child
 08016634 Link_UnusedStubB                ; prototype only, unreferenced link-cable library, missed by generator. bx lr
 08016638 Link_VerifyChecksum             ; prototype only, unreferenced link-cable library, missed by generator. (buf, size, sum) -> 1 if Link_Checksum(buf, size) == sum
-08016658 Link_StartTransfer              ; prototype only, unreferenced link-cable library, missed by generator. [tentative]
-080166C0 Link_UpdatePlayerFlags          ; prototype only, unreferenced link-cable library, missed by generator. (player): bit masks from 0x080DDCB4/0x080DDCC4 against +0xF0/+0x50 [tentative]
-08016744 LinkMenu_Init                   ; prototype only, unreferenced link (multi-player) lobby screen, missed by generator: allocates its data (pointer 0x03000208), loads 3 anim banks, creates 9 sprites, a text layer and a text frame [tentative]
-080169A4 LinkMenu_Update                 ; prototype only, unreferenced lobby screen. Runs the 5 lobby steps [tentative]
+08016658 Link_TryConnect                 ; prototype only, unreferenced link-cable library, missed by generator. returns 1 once the link is up (+0xE6). Else, when SIOCNT shows SD = 1 (all consoles ready) and not busy: sets +0xE6, picks the role from the SI bit (parent: +0x68 = 1, Link_UseTimerIrq; child: +0x68 = 0, Link_UnusedStubB), stores the player id (bits 4-5) at +0xE7 and returns 1; otherwise 0
+080166C0 Link_UpdatePlayerConnected      ; prototype only, unreferenced link-cable library, missed by generator. (player 1-3) -> connected: bit 0x10 << player of +0xF0 (table 0x080DDCB4). The player's stale bit in +0x50 (0x20/0x40/0x80, table 0x080DDCC4, set by Link_OnSerialIrq when its packet's toggle bit did not change) clears it; 5 fresh frames in a row (counter +0xF9 + player) set it
+08016744 LinkMenu_Init                   ; prototype only, unreferenced link (multi-player) lobby screen, missed by generator. (min players, max players 2-4, id string, arg): allocates 0xC4 bytes (pointer 0x03000208; +8 min, +4 max, +0 arg, id string at +0x7C); loads banks 0x76 (Game Boy Advance icon), 0x77 (small yellow bolt) and 0x78 (link cable, frames for 2/3/4 consoles); creates 4 console sprites, 4 bolt sprites and the cable sprite; console x by max players (2: 90, 150; 3: 30, 90, 150; 4: 30, 90, 150, 210); text layer and text frame (8, 112)-(232, 152)
+080169A4 LinkMenu_Update                 ; prototype only, unreferenced lobby screen. LinkMenu_ExchangeIdAndKeys, LinkMenu_PollPlayers (until started), LinkMenu_CheckStart, LinkMenu_DrawText, LinkMenu_DrawSprites; returns 0 until started (+0x5E), then the player count +0x5A
 080169F0 LinkMenu_Destroy                ; prototype only, unreferenced lobby screen. Destroys the 8 sprites, unloads the bank, frees the data
-08016A50 LinkMenu_DrawText               ; prototype only, unreferenced lobby screen. TextBox_CreateFromId / Text_CenterInRect by Link_GetPlayerId [tentative]
-08016B30 LinkMenu_HandleInput            ; prototype only, unreferenced lobby screen. Link_Poll, Link_IsPlayerConnected, sfx [tentative]
-08016BF0 LinkMenu_IsSlotSet              ; prototype only, unreferenced lobby screen. (n): bit n of data +0x5C [tentative]
-08016C08 LinkMenu_GetField               ; prototype only, unreferenced lobby screen [tentative]
-08016C2C LinkMenu_DrawSprites            ; prototype only, unreferenced lobby screen. Places, scales and frames the player sprites (sine wave) [tentative]
-08016E98 LinkMenu_UpdatePlayers          ; prototype only, unreferenced lobby screen [tentative]
-08016EEC LinkMenu_Handshake              ; prototype only, unreferenced lobby screen. Waits for the fade, exchanges the 'XXXX' id string (0x080DDCD4) [tentative]
-08016FD0 LinkMenu_CheckId                ; prototype only, unreferenced lobby screen. StrCmp on the received id [tentative]
-08017008 LinkMenu_ExchangeKeys           ; prototype only, unreferenced lobby screen. Sends gKeysHeld and receives the 4 players' keys [tentative]
+08016A50 LinkMenu_DrawText               ; prototype only, unreferenced lobby screen. Creates text box 0x21 in the text frame (except on player 0 when more than one player is present), centres it (Text_CenterInRect) and updates it; every 240 frames (+0x78) it is told to advance and is re-created once it closes
+08016B30 LinkMenu_PollPlayers            ; prototype only, unreferenced lobby screen. Link_Poll; with more than one console connected, takes players 0-3 in order while each is connected and its id string matches (LinkMenu_CheckId): bit mask +0x5C, count +0x5A (a lone player 0 counts as none). Sfx 0xC plus delayed sfx 0x98 when the count rises, sfx 0xC when it falls (+0x58 previous count)
+08016BF0 LinkMenu_IsPlayerPresent        ; prototype only, unreferenced lobby screen. (player): bit player of +0x5C (connected and id matched; LinkMenu_PollPlayers)
+08016C08 LinkMenu_HasMinPlayers          ; prototype only, unreferenced lobby screen. 1 if the present count +0x5A >= the minimum +8 given to LinkMenu_Init
+08016C2C LinkMenu_DrawSprites            ; prototype only, unreferenced lobby screen. While this console is not present: one console and bolt bob at x 120 (sine of gVBlankCount), the rest hidden. Else for players 0-3: console and bolt at the Init positions, growing to scale 0x100 (+0x10 per frame) when present, shrinking and hidden when absent; cable frame by count (2/3/4) at (+0x4C, 32)
+08016E98 LinkMenu_CheckStart             ; prototype only, unreferenced lobby screen. Before the start: when LinkMenu_HasMinPlayers, this console is present and player 0 presses A or START (per-player new keys 0x03000310), Link_SetPlayerCount(+0x5A) and started (+0x5E = 1)
+08016EEC LinkMenu_ExchangeIdAndKeys      ; prototype only, unreferenced lobby screen. Every frame sends {gKeysHeld, id string} from +0xB8 (the id from +0x7C, or the placeholder 'XXXX' at 0x080DDCD4 while the screen fades in or out) and receives max-players 12-byte packets at +0x88; per player new keys to 0x03000310[i], held to 0x030003A0[i]; all players combined new 0x030004B0, held 0x03000770
+08016FD0 LinkMenu_CheckId                ; prototype only, unreferenced lobby screen. (player) -> 1 if the string received from that player (+0x8A + 12 * player, cut at 8 characters) equals this console's id string (+0x7C)
+08017008 LinkMenu_ExchangeKeys           ; prototype only, unreferenced; uses no lobby data. (n players): sends gKeysHeld and receives n players' keys: new presses to 0x03000310[i], held to 0x030003A0[i], combined new/held 0x030004B0/0x03000770 (the key half of LinkMenu_ExchangeIdAndKeys)
 08017084 AlignPad_Particles_BuildOam_Thumb ; data. 12 bytes of zero padding (alignment) before Particles_BuildOam_Thumb
-08017090 Link_IrqDispatch_Arm            ; arm. prototype only, unreferenced link-cable library, missed by generator. Interrupt dispatcher (copied to RAM by Link_Create): reads IE&IF, picks the first pending source in a fixed priority order, acknowledges it and calls its handler from 0x03001230 with IME nesting [tentative]
+08017090 Link_IrqDispatch_Arm            ; arm. prototype only, unreferenced link-cable library, missed by generator. Interrupt dispatcher run from its RAM copy (Link_Create, installed by Link_Start): reads IE&IF, takes the first pending source in a fixed order (timer 3/serial = slot 0, then VBlank, VCount, HBlank, DMA 0-3, keypad, timers 0-3; a game pak interrupt clears SOUNDCNT_X and hangs), acknowledges it, leaves only timer 3/serial/game pak enabled and calls the handler at 0x03001230 + 4 * slot in system mode with IME nesting
 080171C8 Link_Checksum                   ; prototype only, unreferenced link-cable library, missed by generator. (buf, n <= 16) -> 8-bit sum of the bytes, unrolled loop entered by a computed jump
 080171D4 Link_Checksum_L71D4             ; local. Thumb unrolled body of Link_Checksum (add pc target)
 0801721C AlignPad_Particles_BuildOam_ThumbB ; data. 4 bytes of zero padding (alignment) before Particles_BuildOam_Thumb
-08017220 Link_OnSerialIrq                ; prototype only, unreferenced link-cable library, missed by generator. Serial/timer interrupt handler: SIOMULTI0-3 into the receive slots, SIOMLT_SEND 0xF001 handshake, TM3CNT [tentative]
+08017220 Link_OnSerialIrq                ; prototype only, unreferenced link-cable library, missed by generator. Link interrupt handler (slot 0: timer 3 and serial), run from its RAM copy. Stores SIOMULTI0-3 as the next halfword of each player's 10-halfword (0x14-byte) receive slot and sends the next send-packet halfword via SIOMLT_SEND; a 0xF001 word after 9 halfwords starts a new packet (+0x48++, slots advance in their 8-entry rings, stale bits 0x20/0x40/0x80 in +0x50 for players whose toggle bit +0x11 did not change). The parent restarts SIO until 10 halfwords are sent, then stops timer 3; a child sets +0x64
 080173F8 AlignPad_Particles_BuildOam_ThumbC ; data. 8 bytes of zero padding (alignment) before Particles_BuildOam_Thumb
 080174C8 AlignPad_Grid_Create            ; data. 8 bytes of zero padding (alignment) before Grid_Create
 080179F2 AlignPad_Sprite_BuildOamScaled_Arm ; data. 14 bytes of zero padding (alignment) before Sprite_BuildOamScaled_Arm
 08017C5C gObjShapeWidths                 ; data. 12 bytes: OBJ width in pixels per shape/size
 08017C68 gObjShapeHeights                ; data. 12 bytes: OBJ height in pixels per shape/size
 08019608 EnguardeBarrel_StateNone        ; empty initial state set by EnguardeBarrel_Init; missed by generator (bx lr)
-0801E1C0 ReturnBarrel_UnusedStepUp       ; prototype only; unreferenced, missed by generator. ReturnBarrel_UnusedStub(r0, 1) [tentative]
-0801E1CC ReturnBarrel_UnusedStepDown     ; prototype only; unreferenced, missed by generator. ReturnBarrel_UnusedStub(r0, -1) [tentative]
+0801E1C0 ReturnBarrel_UnusedStubPlus1    ; prototype only; unreferenced, missed by generator. ReturnBarrel_UnusedStub(r0, 1); the stub is empty, so what the +1 meant is not known
+0801E1CC ReturnBarrel_UnusedStubMinus1   ; prototype only; unreferenced, missed by generator. ReturnBarrel_UnusedStub(r0, -1); the stub is empty, so what the -1 meant is not known
 0801E1E0 ReturnBarrel_UnusedReturn0      ; unreferenced, missed by generator. returns 0 (between ReturnBarrel_UnusedStub and ReturnBarrel_ReadPlacement) [auto]
 08021B2C DkBarrel_UnusedReturn0          ; unreferenced, missed by generator. returns 0 (between DkBarrel_Break and DkBarrel_StateIdle) [auto]
 08024B80 Arich_Destroy                   ; class Destroy slot: empty bx lr stub; missed by generator
@@ -5971,25 +5971,25 @@
 0805D0A0 KiddyPartner_UnusedStub         ; unreferenced, missed by generator. bx lr stub (between KiddyPartner_MatchAirAnim and KiddyPartner_StateRoll) [auto]
 0805D908 KiddyPartner_StateHiddenInBarrel21 ; action 0x2B; missed by generator
 0805F000 KiddyPartner_StateOffstage      ; twin of DixiePartner_StateOffstage (sets flag 0x40), used by Partner_ReplaySnapshot; missed by generator
-08061F94 Player_IsNotIdle                ; prototype only; unreferenced, missed by generator. !Player_IsIdle() [tentative]
-08062AD0 Player_SetField3EC              ; prototype only; unreferenced, missed by generator. (u16 value): gPlayerData +0x3EC = value, and gPartnerData +0x3EC too when gGameState +0x1B (partner present) is set [tentative]
+08061F94 Player_IsNotIdle                ; prototype only; unreferenced (no call, no pointer in the ROM), missed by generator. Returns !Player_IsIdle()
+08062AD0 PlayerKongs_SetMoverFlags       ; unreferenced, missed by generator; the same routine as US/EU/JP PlayerKongs_SetMoverFlags (not prototype only). (u16 flags): data +0x3EC of the lead, and of the partner when gGameState +0x1B; PlayerKong1_Update stores 0x200FF there and the land/water movers copy it into actor +0xDC after CollisionNode_Register (prototype +0x3EC = retail +0x404)
 08062C7C Player_UnusedStub               ; unreferenced, missed by generator. bx lr stub (between Player_UpdateInvincibility and Player_BlastFromBarrel) [auto]
 08064630 DoorHandle_Destroy              ; class 135 destroy callback (bx lr); missed by generator
 0806919C KongLetters_UnusedReturn0       ; unreferenced, missed by generator. returns 0 (between KongLetters_RestoreSaved and KongLetter_CollectedHook) [auto]
 0806ED4C Ripsaw_Halt                     ; sets the saw to StateHalted; unreferenced, missed by generator (as US 0x08070934)
 080764CC MainMenu_UnusedStub             ; unreferenced, missed by generator. bx lr stub (between MainMenu_UnusedStubD and MainMenu_Init) [auto]
-0807BB6C TeamSelect_Init                 ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. (data, ?): loads anim bank 0x76 and creates one sprite per player [tentative]
-0807BBE8 TeamSelect_StepChoice           ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. (keys, *choice): Left lowers the choice to -1, Right raises it to +1 [tentative]
-0807BC14 TeamSelect_IsBalanced           ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. 1 when the players' choices sum to 0 [tentative]
-0807BC48 TeamSelect_Update               ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. TeamSelect_StepChoice for each player, counts the players who picked a side, sfx [tentative]
-0807BD04 TeamSelect_Draw                 ; prototype only, unreferenced multi-player team-select code (player count gGameState+0x1F0, per-player keys 0x03000310), missed by generator. player i's sprite at x = 120 + 80 * choice, y = 68 + 25 * i [tentative]
+0807BB6C TeamSelect_Init                 ; prototype only, unreferenced multi-player team-select code, missed by generator. (data, mode): loads anim bank 0x76 (the Game Boy Advance icon of the link lobby) and creates one half-size sprite per player (count gGameState+0x1F0); choices data +4.. = 0, data +0 = mode
+0807BBE8 TeamSelect_StepChoice           ; prototype only, unreferenced team-select code, missed by generator. (new keys, *choice): Left lowers the choice to -1 at most, Right raises it to +1 at most
+0807BC14 TeamSelect_IsBalanced           ; prototype only, unreferenced team-select code, missed by generator. (data) -> 1 when the players' choices (-1/0/+1) sum to 0, i.e. with everyone on a side, both sides have the same number of players
+0807BC48 TeamSelect_Update               ; prototype only, unreferenced team-select code, missed by generator. (data) -> 1 when accepted: TeamSelect_StepChoice for each player with its new keys (0x03000310 + 2 * i); A or START from player 0 is accepted (sfx 0x64) only when every player picked a side and, if mode bit 0, TeamSelect_IsBalanced; else sfx 0x89
+0807BD04 TeamSelect_Draw                 ; prototype only, unreferenced team-select code, missed by generator. Player i's icon at x = 120 + 80 * choice (40/120/200), y = 68 + 25 * i
 08084594 MapBoat_DisableWalls            ; unreferenced, missed by generator; MapSurface_Disable on the wall records (US 0x080876E0)
 08085C90 WorldMapPartner_IsOnCableCar    ; unreferenced, missed by generator (as US 0x08088F6C)
 08086090 WorldMapPartner_StateNone       ; empty initial state set by WorldMapPartner_Init; missed by generator
 08088E80 WorldMapKong_StateNone          ; empty initial state (bx lr), literal in WorldMapKong_Init; missed by generator
-0808E050 FunkyRecordB_IsUnset            ; prototype only; unreferenced, missed by generator. (room) -> 1 if gGameState+0x1DC[FunkyRoom_GetChallenge] is -1; a second per-challenge value next to the records at +0x1C8 [tentative]
-0808E07C FunkyRecordB_Set                ; prototype only; unreferenced, missed by generator. (room, value): gGameState+0x1DC[challenge] = value [tentative]
-0808E0B8 FunkyRecordB_Get                ; prototype only; unreferenced, missed by generator. (room) -> gGameState+0x1DC[challenge] [tentative]
+0808E050 Funky_IsFileBestUnset           ; prototype only; unreferenced, missed by generator. (room) -> 1 if the per-file value gGameState+0x1DC[FunkyRoom_GetChallenge(room)] is -1; the same test FunkyRecord_IsBetter makes on the global records
+0808E07C Funky_SetFileBest               ; prototype only; unreferenced, missed by generator. (room, value): gGameState+0x1DC[challenge] = value (no name, unlike FunkyRecord_Set)
+0808E0B8 Funky_GetFileBest               ; prototype only; unreferenced, missed by generator. (room) -> gGameState+0x1DC[challenge]
 080952B0 Room_UnusedReturn236            ; unreferenced, missed by generator. returns 236 (between Room_IsHeroPage and AllTimeGreats_Init) [auto]
 0809D688 Frontend_UnusedStub             ; unreferenced, missed by generator. bx lr stub (between Frontend_GoToScreen and Frontend_PushScreen) [auto]
 080A15A4 Room_IsBeforeFurthestLevel      ; missed by generator; no callers. Same code shape as US 0x080A75DC
@@ -6020,5 +6020,5 @@
 080DD2DC _exit                           ; prototype only (ARM libgloss); unreferenced, missed by generator: same semihosting exit call as _kill [tentative]
 080DD2FC _getpid                         ; prototype only (ARM libgloss); unreferenced, missed by generator: returns 1
 080DD348 _unlink                         ; prototype only (ARM libgloss); unreferenced, missed by generator: returns -1 [tentative]
-080DD350 _raise                          ; prototype only (ARM libgloss); unreferenced, missed by generator: empty [tentative]
+080DD350 _raise                          ; prototype only (ARM libgloss); unreferenced, missed by generator: empty. libgloss's _raise is its only empty syscall stub and is defined just before _gettimeofday, which follows here
 080DD4B4 isatty_UnusedStub               ; unreferenced, missed by generator. bx lr stub (between isatty and _lseek_r) [auto]

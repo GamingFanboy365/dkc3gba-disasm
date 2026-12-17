@@ -28802,8 +28802,8 @@ _0808DFB6:
 _0808DFC4:
 	.word gGameState
 
-	thumb_func_start FunkyFileRecords_Clear
-FunkyFileRecords_Clear:
+	thumb_func_start FunkyFileBests_Clear
+FunkyFileBests_Clear:
 	push {lr}
 	ldr r0, _0808DFE8 @ =gGameState
 	movs r2, #1
@@ -28879,8 +28879,8 @@ FunkyRecord_Set:
 _0808E04C:
 	.word gGameState
 
-	thumb_func_start FunkyRecordB_IsUnset
-FunkyRecordB_IsUnset:
+	thumb_func_start Funky_IsFileBestUnset
+Funky_IsFileBestUnset:
 	push {lr}
 	bl FunkyRoom_GetChallenge
 	ldr r1, _0808E070 @ =gGameState
@@ -28905,8 +28905,8 @@ _0808E076:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FunkyRecordB_Set
-FunkyRecordB_Set:
+	thumb_func_start Funky_SetFileBest
+Funky_SetFileBest:
 	push {r4, lr}
 	adds r4, r1, #0
 	bl FunkyRoom_GetChallenge
@@ -28939,8 +28939,8 @@ FunkyRecord_Get:
 _0808E0B4:
 	.word gGameState
 
-	thumb_func_start FunkyRecordB_Get
-FunkyRecordB_Get:
+	thumb_func_start Funky_GetFileBest
+Funky_GetFileBest:
 	push {lr}
 	bl FunkyRoom_GetChallenge
 	ldr r1, _0808E0D0 @ =gGameState

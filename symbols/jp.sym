@@ -3701,7 +3701,6 @@
 08079888 MainMenu_OnItemEvent            ; (id, event): A on 0 -> screen 6 (save slots), 1 -> screen 4 (Extras); B -> screen 2 (title)
 080798C8 MusicPlayer_UnusedStubA         ; unreferenced (no call, no pointer in the ROM), missed by generator. bx lr stub before MusicPlayer_Init
 080798DC MusicPlayer_PlayTrack           ; EU/JP: (track) -> Snd_RequestSong(table 0x0870CE7C[track]), Snd_SetMusicVolume(Music_GetVolume()); factored out of MusicPlayer_Init/Update
-080798F8 MusicPlayer_UnusedStubE         ; unreferenced (no call, no pointer in the ROM), missed by generator. bx lr stub
 080798FC MusicPlayer_Init                ; frontend screen 18 init
 08079A40 MusicPlayer_Update              ; frontend screen 18 update
 08079AF0 MusicPlayer_Draw                ; frontend screen 18 draw
@@ -5987,13 +5986,13 @@
 080798CC MusicPlayer_UnusedStubB         ; unreferenced (no call, no pointer in the ROM), missed by generator. bx lr stub
 080798D0 MusicPlayer_UnusedStubC         ; unreferenced (no call, no pointer in the ROM), missed by generator. bx lr stub
 080798D4 MusicPlayer_UnusedStubD         ; unreferenced (no call, no pointer in the ROM), missed by generator. bx lr stub
-080798D8 MusicPlayer_UnusedStubF         ; unreferenced, missed by generator. bx lr stub (EU/JP have one more than US) [tentative]
+080798D8 MusicPlayer_UnusedStubE         ; unreferenced (no call, no pointer in the ROM), missed by generator. bx lr stub, the fifth of five (A-E, as in US) before MusicPlayer_PlayTrack; EU/JP have no extra stub: the old StubE label at 0x080798F8 is PlayTrack's literal-pool word 0x086F55F0
 0808A42C WorldMapPartner_StateNone       ; empty initial state set by WorldMapPartner_Init; missed by generator
 0808D55C WorldMapKong_StateNone          ; empty initial state set by WorldMapKong_Init; missed by generator
 08096388 Craft_UnusedSetField84          ; unreferenced, missed by generator. (craft, value): +0x84 = value
 0809AE7C Room_UnusedReturn236            ; unreferenced, missed by generator. returns 236 (between Room_IsHeroPage and AllTimeGreats_SetDefaults) [auto]
 080A477C Frontend_UnusedStub             ; unreferenced, missed by generator. bx lr stub (between Frontend_GoToScreen and Frontend_PushScreen) [auto]
-080A5B38 BoxShape7_PointInRange          ; EU/JP only; unreferenced, missed by generator. (x, y) -> 1 if -40 <= x < room width + 40 and -80 <= y < room height + 80 (gBackground +0xC/+0x10) [tentative name]
+080A5B38 BoxShape7_PointInRange          ; EU/JP only; unreferenced (no call, no pointer in the ROM), missed by generator. (x, y) -> 1 if -40 <= x < room width + 40 and -80 <= y < room height + 80 (gBackground +0xC/+0x10): the BoxShape7 whole-room box widened by 40/80 px, tested for a point; sits between BoxShape7_ActorInRange and BoxShape7_GetBounds
 080AA458 Dojo_UnusedReturn0              ; unreferenced, missed by generator. returns 0 (between Dojo_GetCurrentCourse and Dojo_GetRoomForMapLocation) [auto]
 080AA6CC Swanky_UnusedReturn0            ; unreferenced, missed by generator. returns 0 (between Swanky_GetWorld and Swanky_GetRoomForMapLocation) [auto]
 080AF134 gSndArmCodeSize                 ; data. u32 0x1234: byte size of the ARM sound code that follows (SndArm_StartChannel up to Snd_RequestSong), DMA-copied to IWRAM 0x03002A20 by Snd_Init, which first compares it with 0x1234 and runs an undefined-instruction trap (0xEFFF) on a mismatch

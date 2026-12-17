@@ -12368,7 +12368,7 @@ _08015DFE:
 	thumb_func_start Link_Poll
 Link_Poll:
 	push {r4, r5, lr}
-	bl Link_StartTransfer
+	bl Link_TryConnect
 	ldr r2, _08015E1C @ =gLink
 	ldr r1, [r2]
 	adds r0, r1, #0
@@ -12403,7 +12403,7 @@ _08015E20:
 	bne _08015E58
 	movs r0, #1
 	strb r0, [r2]
-	bl Link_EnableSerialIrq
+	bl Link_UseTimerIrq
 	b _08015EA0
 	.hword 0x0000 @ alignment padding
 _08015E54:
@@ -12520,13 +12520,13 @@ _08015F1E:
 _08015F24:
 	str r0, [r1]
 	movs r0, #1
-	bl Link_UpdatePlayerFlags
+	bl Link_UpdatePlayerConnected
 	adds r4, r0, #1
 	movs r0, #2
-	bl Link_UpdatePlayerFlags
+	bl Link_UpdatePlayerConnected
 	adds r4, r4, r0
 	movs r0, #3
-	bl Link_UpdatePlayerFlags
+	bl Link_UpdatePlayerConnected
 	adds r4, r4, r0
 _08015F3E:
 	adds r0, r4, #0
@@ -12561,8 +12561,8 @@ Link_SetPlayerCount:
 _08015F70:
 	.word gLink
 
-	thumb_func_start Link_IsIdle
-Link_IsIdle:
+	thumb_func_start Link_IsExchangeOk
+Link_IsExchangeOk:
 	push {lr}
 	ldr r0, _08015F8C @ =gLink
 	ldr r0, [r0]
@@ -13161,8 +13161,8 @@ Link_SendPacket:
 _080163AC:
 	.word gLink
 
-	thumb_func_start Link_GetField68
-Link_GetField68:
+	thumb_func_start Link_IsParent
+Link_IsParent:
 	ldr r0, _080163BC @ =gLink
 	ldr r0, [r0]
 	adds r0, #0x68
@@ -13260,8 +13260,8 @@ Link_InFrame:
 _08016448:
 	.word gLink
 
-	thumb_func_start Link_AllAgree
-Link_AllAgree:
+	thumb_func_start Link_TwoPlayersAgree
+Link_TwoPlayersAgree:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _08016484 @ =gLink
@@ -13296,8 +13296,8 @@ _0801648A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Link_ExchangeStringA
-Link_ExchangeStringA:
+	thumb_func_start Link_ExchangeString
+Link_ExchangeString:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -13373,8 +13373,8 @@ _0801651A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Link_ExchangeStringB
-Link_ExchangeStringB:
+	thumb_func_start Link_ExchangeStringAndWord
+Link_ExchangeStringAndWord:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -13469,8 +13469,8 @@ _080165D4:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Link_EnableSerialIrq
-Link_EnableSerialIrq:
+	thumb_func_start Link_UseTimerIrq
+Link_UseTimerIrq:
 	push {r4, lr}
 	ldr r3, _0801661C @ =0x04000208
 	movs r4, #0
@@ -13537,8 +13537,8 @@ _08016650:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Link_StartTransfer
-Link_StartTransfer:
+	thumb_func_start Link_TryConnect
+Link_TryConnect:
 	push {r4, r5, r6, lr}
 	ldr r3, _0801667C @ =gLink
 	ldr r0, [r3]
@@ -13572,7 +13572,7 @@ _08016684:
 	ldr r0, [r3]
 	adds r0, #0x68
 	strb r6, [r0]
-	bl Link_EnableSerialIrq
+	bl Link_UseTimerIrq
 	b _080166A8
 _0801669E:
 	ldr r0, [r3]
@@ -13595,8 +13595,8 @@ _080166B6:
 _080166BC:
 	.word gLink
 
-	thumb_func_start Link_UpdatePlayerFlags
-Link_UpdatePlayerFlags:
+	thumb_func_start Link_UpdatePlayerConnected
+Link_UpdatePlayerConnected:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	movs r7, #0
@@ -13947,7 +13947,7 @@ _080169A0:
 	thumb_func_start LinkMenu_Update
 LinkMenu_Update:
 	push {r4, lr}
-	bl LinkMenu_Handshake
+	bl LinkMenu_ExchangeIdAndKeys
 	ldr r4, _080169DC @ =0x03000208
 	ldr r0, [r4]
 	adds r0, #0x5e
@@ -13955,9 +13955,9 @@ LinkMenu_Update:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _080169BC
-	bl LinkMenu_HandleInput
+	bl LinkMenu_PollPlayers
 _080169BC:
-	bl LinkMenu_UpdatePlayers
+	bl LinkMenu_CheckStart
 	bl LinkMenu_DrawText
 	bl LinkMenu_DrawSprites
 	ldr r1, [r4]
@@ -14141,8 +14141,8 @@ _08016B26:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LinkMenu_HandleInput
-LinkMenu_HandleInput:
+	thumb_func_start LinkMenu_PollPlayers
+LinkMenu_PollPlayers:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	bl Link_Poll
@@ -14243,8 +14243,8 @@ _08016BE6:
 _08016BEC:
 	.word 0x03000208
 
-	thumb_func_start LinkMenu_IsSlotSet
-LinkMenu_IsSlotSet:
+	thumb_func_start LinkMenu_IsPlayerPresent
+LinkMenu_IsPlayerPresent:
 	adds r2, r0, #0
 	ldr r0, _08016C04 @ =0x03000208
 	ldr r0, [r0]
@@ -14258,8 +14258,8 @@ LinkMenu_IsSlotSet:
 _08016C04:
 	.word 0x03000208
 
-	thumb_func_start LinkMenu_GetField
-LinkMenu_GetField:
+	thumb_func_start LinkMenu_HasMinPlayers
+LinkMenu_HasMinPlayers:
 	push {lr}
 	movs r2, #0
 	ldr r0, _08016C28 @ =0x03000208
@@ -14288,7 +14288,7 @@ LinkMenu_DrawSprites:
 	mov r5, r8
 	push {r5, r6, r7}
 	bl Link_GetPlayerId
-	bl LinkMenu_IsSlotSet
+	bl LinkMenu_IsPlayerPresent
 	cmp r0, #0
 	beq _08016C44
 	b _08016D48
@@ -14434,7 +14434,7 @@ _08016D50:
 	ldrsh r7, [r0, r4]
 	bl Link_GetPlayerId
 	mov r0, sl
-	bl LinkMenu_IsSlotSet
+	bl LinkMenu_IsPlayerPresent
 	cmp r0, #0
 	beq _08016DA4
 	ldr r0, [r5]
@@ -14582,8 +14582,8 @@ _08016E88:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LinkMenu_UpdatePlayers
-LinkMenu_UpdatePlayers:
+	thumb_func_start LinkMenu_CheckStart
+LinkMenu_CheckStart:
 	push {r4, lr}
 	ldr r4, _08016EE4 @ =0x03000208
 	ldr r0, [r4]
@@ -14592,11 +14592,11 @@ LinkMenu_UpdatePlayers:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _08016EDC
-	bl LinkMenu_GetField
+	bl LinkMenu_HasMinPlayers
 	cmp r0, #0
 	beq _08016EDC
 	bl Link_GetPlayerId
-	bl LinkMenu_IsSlotSet
+	bl LinkMenu_IsPlayerPresent
 	cmp r0, #0
 	beq _08016EDC
 	ldr r0, _08016EE8 @ =0x03000310
@@ -14624,8 +14624,8 @@ _08016EE4:
 _08016EE8:
 	.word 0x03000310
 
-	thumb_func_start LinkMenu_Handshake
-LinkMenu_Handshake:
+	thumb_func_start LinkMenu_ExchangeIdAndKeys
+LinkMenu_ExchangeIdAndKeys:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -29331,16 +29331,16 @@ ReturnBarrel_BreakStub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start ReturnBarrel_UnusedStepUp
-ReturnBarrel_UnusedStepUp:
+	thumb_func_start ReturnBarrel_UnusedStubPlus1
+ReturnBarrel_UnusedStubPlus1:
 	push {lr}
 	movs r1, #1
 	bl ReturnBarrel_UnusedStub
 	pop {r0}
 	bx r0
 
-	thumb_func_start ReturnBarrel_UnusedStepDown
-ReturnBarrel_UnusedStepDown:
+	thumb_func_start ReturnBarrel_UnusedStubMinus1
+ReturnBarrel_UnusedStubMinus1:
 	push {lr}
 	movs r1, #1
 	rsbs r1, r1, #0

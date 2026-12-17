@@ -44,7 +44,7 @@ The retail serials are AGB-BDQE-USA, AGB-BDQP-EUR and AGB-BDQJ-JPN. An Australia
 |-
 | Frontend screens || 51 || 51 || 51 || 49
 |-
-| Functions in the disassembly || 5683 || 5698 || 5701 || 5710
+| Functions in the disassembly || 5683 || 5697 || 5700 || 5710
 |}
 
 === ROM usage ===

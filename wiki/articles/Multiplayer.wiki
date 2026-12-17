@@ -21,7 +21,7 @@ Everything else, including levels, enemies, minigames and saving, works the same
 
 == Version differences ==
 * {{Version note|EU|a level flag on the map uses a separate palette when Kiddy cleared the level. JP matches EU.}}
-* The prototype (2005-05-06) contains an unused four-player link-cable library, driven from the VBlank interrupt and marked with the value <code>0xC0DEF00D</code>. It also has a link lobby screen and a "team select" routine that balances players into teams. Nothing found sets the library's enable flag, so it is probably unreachable. Retail has no serial code at all. See [[Prototype (2005-05-06)]].
+* The prototype (2005-05-06) contains an unused four-player link-cable library, driven from the VBlank interrupt and marked with the value <code>0xC0DEF00D</code>. It also has a link lobby screen and a "team select" routine where each player picks one of two sides (in one of its modes the sides must be the same size). Nothing sets the library's enable flag, so it never runs. Retail has no serial code at all. See [[Prototype (2005-05-06)]].
 
 == Technical details ==
 * Mode menu: frontend screen 12, <code>PlayerModeMenu_Init</code> <code>0x08077E48</code>, texts 429/430. It sets <code>gGameState+0</code> to 0 (single) or 1 (team) and goes to the name entry.

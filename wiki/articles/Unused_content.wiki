@@ -113,7 +113,7 @@ Smaller leftovers, all versions unless stated [ROM]:
 * The unused libgcc veneers <code>CallViaR7</code> to <code>CallViaLr</code>.
 * '''libgcc fp-bit soft float''': the whole single- and double-precision set is linked in, but game code uses only <code>__adddf3</code>, <code>__floatsidf</code> and <code>__fixdfsi</code> (for the Rocket Rush thrust).
 * Two tiny sound setters (<code>0x080AF2AE</code>/<code>0x080AF2B6</code>) and a tempo getter (<code>0x080AF27C</code>) that nothing references.
-* '''EU/JP only''': <code>LineIntersect</code> (EU <code>0x0803B994</code>, JP <code>0x0803C0E4</code>), <code>BoxShape7_PointInRange</code> (EU <code>0x080A571C</code>, JP <code>0x080A5B38</code>), a half-strength <code>Craft_BumpApart</code> copy (EU <code>0x0809635C</code>, JP <code>0x080967FC</code>), one more Music Player stub, and in JP some libgcc compare functions. EU alone has an unused table-based BG palette cross-fade.
+* '''EU/JP only''': <code>LineIntersect</code> (EU <code>0x0803B994</code>, JP <code>0x0803C0E4</code>), <code>BoxShape7_PointInRange</code> (EU <code>0x080A571C</code>, JP <code>0x080A5B38</code>), a half-strength <code>Craft_BumpApart</code> copy (EU <code>0x0809635C</code>, JP <code>0x080967FC</code>), and in JP some libgcc compare functions. EU alone has an unused table-based BG palette cross-fade.
 
 == Sound ==
 * '''Audio driver error strings''': 33 "AUDIO ERROR, ..." messages (<code>gSndErrorStrings</code>, US <code>0x080AFD0C</code>, EU <code>0x080B0EC4</code>, JP <code>0x080B1344</code>, prototype <code>0x080A9DB8</code>), for example pitch too high or low, MIDI delta time too big, too many notes on a channel, more than 16 tracks in a song and tune number out of range. Retail has no code that prints them; the prototype prints some (see [[Debug features]]) [ROM].
@@ -130,7 +130,7 @@ See [[Debug features]].
 [ROM, see [[Prototype (2005-05-06)]]]
 * A link-cable library for up to four players, an unused link lobby screen and an unused team-select screen; see [[Multiplayer]].
 * The AGBPrint library, newlib with floating-point printf and ARM semihosting syscalls, reached only from the sound error reporter. <code>AGBPrintInit</code> and <code>AGBAssert</code> are never called.
-* A second per-challenge Funky value (<code>FunkyRecordB_*</code>), and unreferenced <code>Player_IsNotIdle</code>, <code>Player_SetField3EC</code> and <code>ReturnBarrel_UnusedStepUp/Down</code>.
+* A per-file Funky value for each challenge (<code>Funky_IsFileBestUnset</code>, <code>Funky_SetFileBest</code>, <code>Funky_GetFileBest</code>), cleared for each new file next to the Swanky and Dojo per-file bests but never read or written; unreferenced <code>Player_IsNotIdle</code>; and two unreferenced wrappers that pass +1 and -1 to an empty ReturnBarrel stub.
 
 == Tools ==
 * <code>tools/render_bg.py us "Bazooka Bear"</code> (or any record 169-182) renders the hut backgrounds with their hidden art.

@@ -1400,7 +1400,7 @@ EU and JP share the same code apart from text handling, which fits JP being buil
 * **Unreferenced code** [ROM]: empty or return-0 stubs in many subsystems (all versions); EU/JP add `LineIntersect`
   and `BoxShape7_PointInRange`, which nothing calls. The prototype has an unreferenced **link-cable library** (about
   5.5 KB, with a link lobby screen that exchanges player IDs) and an unreferenced **team-select screen** where each
-  player moves a sprite left or right until the teams balance, which suggests planned multiplayer.
+  player picks one of two sides (one of its two modes requires equal sides), which suggests planned multiplayer.
 * **SPRITE GRID** (record 0) and **Trev's Test Level** (record 1) [ROM]. Reported behaviour:
   * Both can be reached by forcing a level number into `0x03000050` (32-bit, US) and then picking any stage.
     Use value 0 for SPRITE GRID and 1 for Trev's Test Level.
@@ -1527,8 +1527,8 @@ group, class and player-data field numbers) are not listed.
     with `swi 0xFF` on six checks (bad tune number, more than 16 tracks, frequency too high, RAM code size, bad sfx
     number, start point not found). Retail keeps one `swi 0xFF` in `Snd_Init`.
 * **Link-cable multiplayer library**: retail has no serial code. The prototype has a 4-player library driven from the
-  VBlank interrupt (timer 3 starts transfers, state marked 0xC0DEF00D). Only two entry points are called and nothing
-  found sets its enable flag, so it is probably unreachable [tentative].
+  VBlank interrupt (on the parent console timer 3 starts transfers; state marked 0xC0DEF00D). Only two entry points are
+  called and the enable flag gLinkEnabled is only ever cleared, so the library is unreachable.
 * **Hidden build-date screen**: holding A+SELECT+L at power-on shows the title and "May 6 2005 15:23".
 * **Eight extra actor classes (prototype 237-244)**: the unused critter / patroller / path-critter code that retail
   keeps without class entries. No room places them.

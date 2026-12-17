@@ -2786,7 +2786,7 @@ Frontend / modes
 
 Funky's challenges (mode 6)
 * 5 Funky records (gGameState+0x1C8..0x1D8, names inside gGameState); retail 4 records (+0x1CC) with names at
-  0x03000600. A second 5-word block at gGameState+0x1DC is reset by GameState_InitNewFile (FunkyFileRecords_Clear).
+  0x03000600. A second 5-word block at gGameState+0x1DC is reset by GameState_InitNewFile (FunkyFileBests_Clear).
 * FunkyRecord_IsBetter returns 1 only when no record is stored yet: the name entry appears only the first time a
   challenge is completed.
 * FunkyHovercraft/FunkyGyrocopter/FunkyTurboSki have no state machines: their update callbacks drive directly.
@@ -2845,7 +2845,7 @@ added (bx lr stubs and the MapRockPile/MapSwingHut/MapCannon inits), each marked
 * Unnamed at start: 177. Named: 177 (all). Extra: 16 generator-missed class callbacks + 1 data symbol
   (gAllTimeGreats 0x03001314). Total 194 lines.
 * Prototype-only names (no US counterpart): Karbine_SpawnFireball, WorldMapEvent_EndKRoolEscape,
-  MapKRoolHovercraft_IsPathDone, FunkyFileRecords_Clear [tentative], FunkyTurboSki_CrossedFinishLine,
+  MapKRoolHovercraft_IsPathDone, FunkyFileBests_Clear, FunkyTurboSki_CrossedFinishLine,
   FunkyTurboSki_AddLap, MapTurboSki_GetCraft (counterpart exists in US but is unnamed there).
 * Fake starts: 0. Still unknown: 0.
 * 28 proposed names collide with current (wrong) e3 symbols; apply the Corrections above first.
@@ -2978,9 +2978,10 @@ Swanky_IsNewRecord, Swanky_GetRecord, Bios_Sqrt and __muldf3 would be duplicated
 
 ### Not named (no evidence)
 
-- Small libgloss stubs, never called: 0x080DD2BC and 0x080DD2DC (identical semihosting "application exit" swi,
-  probably _exit and _kill), 0x080DD2FC (returns 1, probably _getpid), 0x080DD348 (returns -1), 0x080DD350 and
-  0x080DD4B4 (empty).
+- Small libgloss stubs, never called, now named (see "Prototype (e3) only" below): _kill/_exit 0x080DD2BC/0x080DD2DC
+  (byte-identical semihosting "application exit" calls, so which is which is [tentative]), _getpid 0x080DD2FC,
+  _unlink 0x080DD348 (returns -1; could equally be _link [tentative]) and _raise 0x080DD350. 0x080DD4B4 (empty,
+  isatty_UnusedStub) is probably libgloss `alarm` [tentative].
 
 ### Counts
 
@@ -2993,8 +2994,8 @@ Swanky_IsNewRecord, Swanky_GetRecord, Bios_Sqrt and __muldf3 would be duplicated
   CallVia veneers, __cmpdf2, __gedf2, __make_dp, __truncdfsf2, 20 single-precision fp-bit routines, __sfmoreglue,
   __sfp, _cleanup, _setlocale_r, setlocale, __s2b, __ulp, __b2d, __ratio, _mprec_log10, strcmp,
   initialise_monitor_handles, _swiopen, _open, _gettimeofday and _times.
-- Still unknown: 0 of the list. The meaning of the three track tables (0x030013E0, 0x030027C0, 0x03001580) is
-  unknown: only the IWRAM sequencer code uses them.
+- Still unknown: 0 of the list. The three track tables (0x030013E0, 0x030027C0, 0x03001580) are the US
+  gSndTrackVibrato, gSndTrackEnvOverride and gSndTrackMono.
 
 ### Findings for the notes
 
@@ -3460,7 +3461,8 @@ The callbacks were renamed in all versions:
 - **`BoxShape7_PointInRange`** (EU `0x080A571C`, JP `0x080A5B38`): unreferenced.
   - Arguments: (x, y). Returns 1 if -40 <= x < room width + 40 and -80 <= y < room height + 80 (gBackground +0xC/+0x10).
   - It is not in US or the prototype.
-- **`MusicPlayer_UnusedStubB/C/D/F`** (EU `0x08079194`-`0x080791A0`): EU/JP have one `bx lr` stub more than US.
+- **`MusicPlayer_UnusedStubA-E`** (EU `0x08079190`-`0x080791A0`): five `bx lr` stubs, as in US; in EU/JP they sit before
+  MusicPlayer_PlayTrack. (An older entry put `MusicPlayer_UnusedStubE` on PlayTrack's literal-pool word; removed.)
 - **JP `TextCache_FreeAll`** `0x08002E64`: the same routine as EU.
 - **JP `TextBox_SkipPage`** really starts at `0x0800E658`.
   - The current symbol at `0x0800E688` is the `bhi` of its loop. The symbol was moved.
@@ -3472,20 +3474,21 @@ The callbacks were renamed in all versions:
 #### Prototype (e3) only: unused content
 
 - **Link-cable library** (`0x08015B38`-`0x080173F7`, about 5.5 KB). Nothing references it, apart from `Link_VBlankUpdate`/`Link_ReleaseFrame`, which were already named.
-  - `Link_Create` allocates gLink with the magic 0xC0DEF00D. It also installs `Link_IrqDispatch_Arm` (an ARM interrupt dispatcher with nesting, which uses the handler table `0x03001230`), `Link_OnSerialIrq` and `Link_Checksum`.
+  - `Link_Create` allocates gLink with the magic 0xC0DEF00D. It also copies `Link_IrqDispatch_Arm` (an ARM interrupt dispatcher with nesting, which uses the handler table `0x03001230`) and `Link_OnSerialIrq` to RAM; `Link_Start` installs them (IRQ vector and handler slot 0).
   - Sending and receiving:
     - `Link_SendPacket` writes 16 bytes plus a checksum.
-    - `Link_ReceivePacket` reads a player's 0x14-byte slot and sets error bit 8 when the checksum is bad.
-    - `Link_AllAgree` and `Link_ExchangeStringA/B` exchange values and ID strings.
-  - Most of the names are [tentative]. Each comment says what was read.
+    - `Link_ReceivePacket` reads a player's 0x14-byte slot and sets error value 8 (bit 3) of +0x50 when the checksum is bad.
+    - `Link_TwoPlayersAgree` and `Link_ExchangeString`/`Link_ExchangeStringAndWord` exchange values and ID strings (TwoPlayersAgree checks only players 0 and 1).
+  - Timer 3 and the SIO send are started only on the parent console (`Link_IsParent`). Nothing ever sets gLinkEnabled, so the library is unreachable.
 - **Unused link lobby screen** (`LinkMenu_*` `0x08016744`-`0x08017087`).
   - It keeps its data at `0x03000208`.
   - It loads 3 banks and creates 9 sprites plus a text frame.
-  - It exchanges an "XXXX" ID string (`0x080DDCD4`) and the players' keys.
+  - It shows one Game Boy Advance icon per player (banks 118-120: icon, bolt, link cable for 2-4 consoles).
+  - Every frame the consoles exchange their keys and an ID string passed in by the caller (`LinkMenu_Init` arg 3); while the screen fades it sends the placeholder "XXXX" (`0x080DDCD4`).
 - **Unused team-select code** (`TeamSelect_*` `0x0807BB6C`-`0x0807BD4F`).
-  - Each player (count at gGameState+0x1F0, keys at `0x03000310`+2*i) moves a sprite left or right to choice -1/0/+1.
+  - Each player (count at gGameState+0x1F0, keys at `0x03000310`+2*i) moves a Game Boy Advance icon left or right to choice -1/0/+1; the first player's A/START is accepted only when every player has picked a side.
   - Sprite i is drawn at x = 120 + 80 * choice, y = 68 + 25 * i.
-  - `TeamSelect_IsBalanced` is true when the choices sum to 0.
+  - `TeamSelect_IsBalanced` is true when the choices sum to 0; only one of the two modes requires it.
 - **Sound driver asserts.**
   - The prototype's ARM sound code has assert traps: the undefined instruction 0xE7FFFFFF after a Snd_Error call. Examples: "adsr_acts table exceeded" in `SndArm_StepEnvelope` `0x080A7AAC`, and "midi delta time too big" in Wait24.
   - Song event 4 (`SndArm_SongEvWait32Error` `0x080A7EF0`) is a "midi delta time of 4 bytes" error, where retail maps event 4 to NoteOn.
@@ -3500,10 +3503,10 @@ The callbacks were renamed in all versions:
   - Others: `Grid_InsertBox`, `MapBoat_DisableWalls`, `Ripsaw_Halt`, `WorldMapPartner_IsOnCableCar`, `Room_IsBeforeFurthestLevel`, `Room_IsPastSavedCheckpoint`.
 - **Prototype-only unreferenced routines:**
   - `Player_IsNotIdle`.
-  - `Player_SetField3EC`: sets the lead's and the partner's +0x3EC.
-  - `ReturnBarrel_UnusedStepUp/Down`.
-  - `FunkyRecordB_IsUnset/Set/Get`: a second per-challenge value at gGameState+0x1DC.
-- **libgloss pieces:** `_kill`, `_exit` (semihosting SWI 0xAB, reason 0x18 / 0x20026), `_getpid` (returns 1), `_unlink` (returns -1, [tentative]) and `_raise` (empty, [tentative]).
+  - `ReturnBarrel_UnusedStubPlus1`/`ReturnBarrel_UnusedStubMinus1`: wrappers passing +1/-1 to an empty ReturnBarrel stub.
+  - `Funky_IsFileBestUnset`/`Funky_SetFileBest`/`Funky_GetFileBest`: a per-file Funky best per challenge at gGameState+0x1DC, cleared with the Swanky and Dojo per-file bests (FunkyFileBests_Clear) but never used.
+- **`PlayerKongs_SetMoverFlags`** is not prototype-only: it is retail's routine, with the field at +0x3EC instead of +0x404.
+- **libgloss pieces:** `_kill`, `_exit` (semihosting SWI 0xAB, reason 0x18 / 0x20026), `_getpid` (returns 1), `_unlink` (returns -1; could be `_link` [tentative]) and `_raise` (empty). `_kill`/`_exit` are byte-identical, so which is which is [tentative]; `abort` is called only by `_sbrk` on a heap/stack collision.
 - **`AGBAssert_Trap`** `0x080D7948`: its "stop" path is a Thumb 0xEFFF trap.
 
 ### tools/gen_asm.py changes (decode only; all four builds still match)
@@ -3532,10 +3535,8 @@ The callbacks were renamed in all versions:
 - **Raw bytes left:** US 0, JP 0, EU 2, e3 2.
   - EU `0x080F2C52` is the last halfword of the code area, 0xF663, after `Lfsr33Step_FromThumb_L2C42`.
   - e3 `0x080A92EE` is a second, unreachable `b` right after the one at `PlaySfx+2`.
-- Many of the e3 link library names are guesses from the registers and fields they touch: `Link_Poll`, `Link_StartTransfer`, `Link_UpdatePlayerFlags`, `Link_ExchangeStringA/B`, and the `LinkMenu_*` step names. Nothing calls them, so they can't be run in the emulator.
-  - The 7 buffers that Link_Create allocates are not mapped field by field.
-  - `Link_IsIdle` and `Link_GetField68` are guesses.
-- `Player_SetField3EC` (e3): the meaning of +0x3EC is unknown.
-- FunkyRecordB (e3 +0x1DC): perhaps a second record per challenge, such as a time next to a score. No caller shows it.
+- The e3 link library is named from the registers and fields it touches (nothing calls it, so it can't be run in the
+  emulator). The 7 buffers that Link_Create allocates are not mapped field by field.
+- e3 libgloss: `_kill`/`_exit` order and `_unlink` (vs `_link`) can't be told from the code.
 - Class 313 as the "glow strip" and classes 365/368 as map cloud and glow are based on their art only.
 - e3 `SndArm_UpdateSong` has no counterpart for the US unreachable continuation `SndArm_UpdateSong_LE37C`. Its handlers jump back through `0x080A80EC`/`0x080A8148`.

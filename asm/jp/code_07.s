@@ -20136,15 +20136,15 @@ MusicPlayer_UnusedStubD:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start MusicPlayer_UnusedStubF
-MusicPlayer_UnusedStubF:
+	thumb_func_start MusicPlayer_UnusedStubE
+MusicPlayer_UnusedStubE:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
 	thumb_func_start MusicPlayer_PlayTrack
 MusicPlayer_PlayTrack:
 	push {lr}
-	.hword 0x4906
+	ldr r1, _080798F8 @ =0x086F55F0
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	movs r1, #0
@@ -20154,8 +20154,7 @@ MusicPlayer_PlayTrack:
 	bl Snd_SetMusicVolume
 	pop {r0}
 	bx r0
-
-MusicPlayer_UnusedStubE:
+_080798F8:
 	.word 0x086F55F0
 
 	thumb_func_start MusicPlayer_Init
