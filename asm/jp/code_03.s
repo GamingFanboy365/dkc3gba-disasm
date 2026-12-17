@@ -969,7 +969,7 @@ _0803071E:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	movs r1, #0x86
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -1008,7 +1008,7 @@ _0803075C:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	movs r2, #0x88
 	lsls r2, r2, #1
 	adds r0, r5, r2
@@ -1048,7 +1048,7 @@ _0803079C:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 _080307D6:
 	movs r0, #0xd8
 	lsls r0, r0, #1
@@ -1122,7 +1122,7 @@ _0803084A:
 	adds r1, #0x2d
 	movs r2, #0x73
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	b _0803088A
 _08030860:
 	movs r3, #0x86
@@ -1133,7 +1133,7 @@ _08030860:
 	adds r1, #0xb4
 	movs r2, #0x46
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	b _0803088A
 _08030876:
 	movs r1, #0x88
@@ -1144,7 +1144,7 @@ _08030876:
 	adds r1, r2, r3
 	movs r2, #0x5a
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 _0803088A:
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -1197,7 +1197,7 @@ _080308DC:
 	movs r1, #0xb4
 	movs r2, #0x46
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	b _0803092A
 _080308F2:
 	movs r0, #2
@@ -1209,7 +1209,7 @@ _080308F2:
 	movs r1, #0x2d
 	movs r2, #0x73
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	b _0803092A
 _0803090C:
 	movs r3, #0x88
@@ -1220,7 +1220,7 @@ _0803090C:
 	adds r0, r4, #0
 	movs r2, #0x5a
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 	b _0803092A
 	.hword 0x0000 @ alignment padding
 _08030924:
@@ -1731,8 +1731,8 @@ _08030D04:
 _08030D08:
 	.word gSineTable
 
-	thumb_func_start Kroctopus_StepSetParts
-Kroctopus_StepSetParts:
+	thumb_func_start Kroctopus_StepSetEyeModes
+Kroctopus_StepSetEyeModes:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x90
@@ -2042,8 +2042,8 @@ _08030F62:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KroctopusTentacle_SetTargetA
-KroctopusTentacle_SetTargetA:
+	thumb_func_start KroctopusTentacle_SetTargetLeft
+KroctopusTentacle_SetTargetLeft:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -2146,8 +2146,8 @@ _0803103C:
 _08031040:
 	.word 0x00000424
 
-	thumb_func_start KroctopusTentacle_SetTargetB
-KroctopusTentacle_SetTargetB:
+	thumb_func_start KroctopusTentacle_SetTargetMiddle
+KroctopusTentacle_SetTargetMiddle:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -2252,8 +2252,8 @@ _08031108:
 _0803110C:
 	.word 0x00000424
 
-	thumb_func_start KroctopusTentacle_SetTargetC
-KroctopusTentacle_SetTargetC:
+	thumb_func_start KroctopusTentacle_SetTargetRight
+KroctopusTentacle_SetTargetRight:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -9132,7 +9132,7 @@ UnusedToboggan_Update:
 	lsls r2, r2, #1
 	adds r1, r4, r2
 	adds r0, r4, #0
-	bl UnusedToboggan_UpdateTimer
+	bl UnusedToboggan_Set150
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r0, r4, #0
@@ -9441,8 +9441,8 @@ _08034754:
 _08034758:
 	.word gPartnerActor
 
-	thumb_func_start UnusedToboggan_UpdateTimer
-UnusedToboggan_UpdateTimer:
+	thumb_func_start UnusedToboggan_Set150
+UnusedToboggan_Set150:
 	push {lr}
 	adds r2, r1, #0
 	ldrb r0, [r2, #0xc]
@@ -14150,7 +14150,7 @@ _08036AD8:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _08036B48
-	bl Player_RequestTeamSplit
+	bl Player_ClearTeamUpFlag
 	ldr r0, _08036B04 @ =gPlayerActor
 	ldr r2, [r0]
 	adds r0, r2, #0
@@ -16311,7 +16311,7 @@ _08037B82:
 	cmp r0, #0
 	bne _08037BBE
 	movs r0, #0
-	bl PlayerKong_ChainResetHook
+	bl LevelHook_PlayerState
 _08037BBE:
 	bl Player_IsStompBouncing
 	cmp r0, #0
@@ -16320,7 +16320,7 @@ _08037BBE:
 	cmp r0, #0
 	bne _08037BD4
 	movs r0, #1
-	bl PlayerKong_ChainResetHook
+	bl LevelHook_PlayerState
 _08037BD4:
 	ldr r4, _08037C18 @ =gPlayerData
 	ldr r1, [r4]
@@ -19318,7 +19318,7 @@ _080394C0:
 	beq _080394E6
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	ldr r1, [r6, #0x10]
 	movs r0, #7
 	str r0, [r1, #0x14]
@@ -20195,7 +20195,7 @@ _08039D78:
 	beq _08039D9E
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r4, r8
 	strb r0, [r4, #1]
@@ -20357,7 +20357,7 @@ _08039EB0:
 _08039EC6:
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
@@ -20437,7 +20437,7 @@ _08039F5E:
 	beq _08039F84
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r4, r8
 	strb r0, [r4, #1]
@@ -20926,7 +20926,7 @@ _0803A44E:
 	beq _0803A474
 	adds r0, r5, #0
 	movs r1, #0
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r1, r8
 	strb r0, [r1, #2]
@@ -21050,7 +21050,7 @@ _0803A598:
 	beq _0803A5BE
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r1, r8
 	strb r0, [r1, #1]
@@ -21106,7 +21106,7 @@ _0803A60C:
 	beq _0803A632
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
@@ -21324,7 +21324,7 @@ _0803A80C:
 	beq _0803A832
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
@@ -21404,7 +21404,7 @@ _0803A8A8:
 _0803A8BA:
 	adds r0, r5, #0
 	movs r1, #0
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #2]
@@ -21415,7 +21415,7 @@ _0803A8BA:
 _0803A8D2:
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r3, r8
 	strb r0, [r3, #1]
@@ -21499,7 +21499,7 @@ _0803A972:
 	beq _0803A9A0
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r4, r8
 	strb r0, [r4, #1]
@@ -22168,7 +22168,7 @@ _0803AE8C:
 _0803AEC4:
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r1, #1
 	mov r3, r8
 	strb r1, [r3, #1]
@@ -31037,7 +31037,7 @@ _0803F0D6:
 	adds r1, r6, #0
 	adds r1, #0x84
 	str r0, [r1]
-	bl Player_RequestTeamSplit
+	bl Player_ClearTeamUpFlag
 _0803F0EC:
 	ldr r0, [r6, #0x70]
 	cmp r0, #0

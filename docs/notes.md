@@ -586,7 +586,7 @@ Decoded for `tools/extract_levels.py` (US addresses).
   | 0x12 | 3 | Funky's challenges. **id 0** = start/safe zone (`FunkyKong_IsInSafeZone` in Cobra Track 1; `FunkyMine_IsInStartZone`; a mine brought back by the thief returns home). **id 1** = disposal zone (`FunkyMine_StateTowed`: go to `Polygon_GetCentroid`, then disarmed). Cobra Track 1/2 |
   | 0x13 | 10 | water pool in Krack Shot Kroc (and its BR2): the crosshair shot splashes (`CrosshairShot_StateFlyIn`) |
   | 0x17 | 37 | world-map sprite layer = zone id (all 3), used while roaming (`WorldMapKong/Partner_UpdateLayer`, `WorldMap_UpdateActorLayer`) |
-  | 0x19 | 6 | world-map trigger (`WorldMap_CheckZone19`). Entering an id-2 zone returns 2 (map Kong: `+0x12A += 0x10`). Leaving an id-1 zone returns 1 (hovercraft/turbo ski: `+0x10C = 0x100`) [tentative: visible effect]. Main map and Kaos Kore |
+  | 0x19 | 6 | world-map trigger (`WorldMap_CheckZone19`). Inside an id-2 zone it returns 2 on every frame (map Kong: `+0x12A += 0x10`). On the frame after leaving an id-1 zone it returns 1 (hovercraft/turbo ski: `+0x10C = 0x100`) [tentative: visible effect]. Main map and Kaos Kore |
 
   * Camera-zone id bits:
     * Camera (`Camera_ClampToZone` `0x08000E68`): `1` top, `2` bottom, `4` left, `8` right edge of the zone.
@@ -1661,8 +1661,8 @@ group, class and player-data field numbers) are not listed.
 | K. Roolenstein (Kastle Kaos) | 8 | barrel (0xD) in any state [emulator] |
 | K. Roolenstein (Knautilus) | 10 | thrown steel barrel (0xE) while he moves back and forth, or the keg the ceiling vent (class 264) drops when hit by a steel barrel (hits 1 and 4-6) [emulator]. The prototype accepts either barrel in any state |
 
-Kaos_CheckHits takes 7 (stomp, sfx 0x3E) and 0xD (barrel). Kaos_IsVulnerable is 0 during HitBounce, JetRise and
-BreakApart. Kastle Kaos ending: the Baron falls out after hit 8 and leaves his coin; once it is collected the capsule
+Kaos_CheckHits takes 7 (stomp, sfx 0x3E) and 0xD (barrel). Kaos_IsVulnerable is 0 during HitBounce, LaunchFace and
+ShutDown. Kastle Kaos ending: the Baron falls out after hit 8 and leaves his coin; once it is collected the capsule
 lands and DK and Diddy jump out (texts 406 DK, 407 Diddy, 408 DK); Cranky (class 286, bank 0xD6, unnamed in the
 text) walks in (409); Dixie sends Kiddy the other way (410, drawn over the lead Kong); Cranky has the last word
 (411); 120 frames later an iris wipe goes to the credits (room 232). EU text ids are 2 higher.

@@ -22350,7 +22350,7 @@ _0802AB0E:
 	adds r0, r5, #0
 	bl Kaos_UpdateGroundFlamePos
 	adds r0, r5, #0
-	bl Kaos_AimHeadAtPlayer
+	bl Kaos_TurnFaceToPlayer
 _0802AB38:
 	ldr r0, _0802AB5C @ =gPlayerActor
 	ldr r0, [r0]
@@ -22368,7 +22368,7 @@ _0802AB38:
 	b _0802AB6E
 	.hword 0x0000 @ alignment padding
 _0802AB58:
-	.word Kaos_OpBreakApart+1
+	.word Kaos_OpShutDown+1
 _0802AB5C:
 	.word gPlayerActor
 _0802AB60:
@@ -22490,7 +22490,7 @@ Kaos_StartScript:
 _0802AC58:
 	.word gActorList
 _0802AC5C:
-	.word Kaos_OpBreakApart+1
+	.word Kaos_OpShutDown+1
 _0802AC60:
 	.word gPlayerActor
 _0802AC64:
@@ -22534,7 +22534,7 @@ _0802AC9E:
 _0802ACA4:
 	.word Kaos_OpHitBounce+1
 _0802ACA8:
-	.word Kaos_OpBreakApart+1
+	.word Kaos_OpShutDown+1
 _0802ACAC:
 	.word Kaos_OpDisarmFlame+1
 
@@ -22562,9 +22562,9 @@ _0802ACCC:
 _0802ACD4:
 	.word Kaos_OpHitBounce+1
 _0802ACD8:
-	.word Kaos_OpJetRise+1
+	.word Kaos_OpLaunchFace+1
 _0802ACDC:
-	.word Kaos_OpBreakApart+1
+	.word Kaos_OpShutDown+1
 
 	thumb_func_start Kaos_IsBeatenInKastle
 Kaos_IsBeatenInKastle:
@@ -22822,8 +22822,8 @@ _0802AEA4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Kaos_AimHeadAtPlayer
-Kaos_AimHeadAtPlayer:
+	thumb_func_start Kaos_TurnFaceToPlayer
+Kaos_TurnFaceToPlayer:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, _0802AEDC @ =gPlayerActor
@@ -23952,8 +23952,8 @@ Kaos_OpRemoveHead:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Kaos_OpJetRise
-Kaos_OpJetRise:
+	thumb_func_start Kaos_OpLaunchFace
+Kaos_OpLaunchFace:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -24358,8 +24358,8 @@ _0802BA18:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Kaos_OpBreakApart
-Kaos_OpBreakApart:
+	thumb_func_start Kaos_OpShutDown
+Kaos_OpShutDown:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -33616,7 +33616,7 @@ _0802FFCE:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	movs r1, #0x86
 	lsls r1, r1, #1
 	adds r0, r5, r1

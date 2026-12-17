@@ -21923,7 +21923,7 @@ _0802A7D2:
 	adds r0, r5, #0
 	bl Kaos_UpdateGroundFlamePos
 	adds r0, r5, #0
-	bl Kaos_AimHeadAtPlayer
+	bl Kaos_TurnFaceToPlayer
 _0802A7FC:
 	ldr r0, _0802A820 @ =gPlayerActor
 	ldr r0, [r0]
@@ -21941,7 +21941,7 @@ _0802A7FC:
 	b _0802A832
 	.hword 0x0000 @ alignment padding
 _0802A81C:
-	.word Kaos_OpBreakApart+1
+	.word Kaos_OpShutDown+1
 _0802A820:
 	.word gPlayerActor
 _0802A824:
@@ -22054,7 +22054,7 @@ Kaos_StartScript:
 _0802A908:
 	.word gActorList
 _0802A90C:
-	.word Kaos_OpBreakApart+1
+	.word Kaos_OpShutDown+1
 _0802A910:
 	.word gPlayerActor
 _0802A914:
@@ -22098,7 +22098,7 @@ _0802A94E:
 _0802A954:
 	.word Kaos_OpHitBounce+1
 _0802A958:
-	.word Kaos_OpBreakApart+1
+	.word Kaos_OpShutDown+1
 _0802A95C:
 	.word Kaos_OpDisarmFlame+1
 
@@ -22126,9 +22126,9 @@ _0802A97C:
 _0802A984:
 	.word Kaos_OpHitBounce+1
 _0802A988:
-	.word Kaos_OpJetRise+1
+	.word Kaos_OpLaunchFace+1
 _0802A98C:
-	.word Kaos_OpBreakApart+1
+	.word Kaos_OpShutDown+1
 
 	thumb_func_start Kaos_IsBeatenInKastle
 Kaos_IsBeatenInKastle:
@@ -22386,8 +22386,8 @@ _0802AB54:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Kaos_AimHeadAtPlayer
-Kaos_AimHeadAtPlayer:
+	thumb_func_start Kaos_TurnFaceToPlayer
+Kaos_TurnFaceToPlayer:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, _0802AB8C @ =gPlayerActor
@@ -23516,8 +23516,8 @@ Kaos_OpRemoveHead:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Kaos_OpJetRise
-Kaos_OpJetRise:
+	thumb_func_start Kaos_OpLaunchFace
+Kaos_OpLaunchFace:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -23922,8 +23922,8 @@ _0802B6C8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Kaos_OpBreakApart
-Kaos_OpBreakApart:
+	thumb_func_start Kaos_OpShutDown
+Kaos_OpShutDown:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -33107,7 +33107,7 @@ _0802FBF4:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	movs r2, #0x86
 	lsls r2, r2, #1
 	adds r0, r5, r2
@@ -33145,7 +33145,7 @@ _0802FC30:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	movs r2, #0x88
 	lsls r2, r2, #1
 	adds r0, r5, r2
@@ -33185,7 +33185,7 @@ _0802FC70:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 _0802FCAA:
 	movs r0, #0xd8
 	lsls r0, r0, #1
@@ -33259,7 +33259,7 @@ _0802FD1E:
 	adds r1, #0x2d
 	movs r2, #0x73
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	b _0802FD5E
 _0802FD34:
 	movs r3, #0x86
@@ -33270,7 +33270,7 @@ _0802FD34:
 	adds r1, #0xb4
 	movs r2, #0x46
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	b _0802FD5E
 _0802FD4A:
 	movs r1, #0x88
@@ -33281,7 +33281,7 @@ _0802FD4A:
 	adds r1, r2, r3
 	movs r2, #0x5a
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 _0802FD5E:
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -33334,7 +33334,7 @@ _0802FDB0:
 	movs r1, #0xb4
 	movs r2, #0x46
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	b _0802FDFE
 _0802FDC6:
 	movs r0, #2
@@ -33346,7 +33346,7 @@ _0802FDC6:
 	movs r1, #0x2d
 	movs r2, #0x73
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	b _0802FDFE
 _0802FDE0:
 	movs r3, #0x88
@@ -33357,7 +33357,7 @@ _0802FDE0:
 	adds r0, r4, #0
 	movs r2, #0x5a
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 	b _0802FDFE
 	.hword 0x0000 @ alignment padding
 _0802FDF8:

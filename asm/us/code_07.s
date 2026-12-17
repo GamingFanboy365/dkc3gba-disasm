@@ -33237,7 +33237,7 @@ RoomFxKnautilus_Frame:
 	ldr r0, _0807FF6C @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl KRoolFx_DrawBg1Wave
+	bl RoomFxKnautilus_DrawBg1
 	pop {r0}
 	bx r0
 _0807FF6C:

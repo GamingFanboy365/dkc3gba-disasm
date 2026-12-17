@@ -26,7 +26,7 @@ _0803000C:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	movs r2, #0x88
 	lsls r2, r2, #1
 	adds r0, r5, r2
@@ -66,7 +66,7 @@ _0803004C:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 _08030086:
 	movs r0, #0xd8
 	lsls r0, r0, #1
@@ -140,7 +140,7 @@ _080300FA:
 	adds r1, #0x2d
 	movs r2, #0x73
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	b _0803013A
 _08030110:
 	movs r3, #0x86
@@ -151,7 +151,7 @@ _08030110:
 	adds r1, #0xb4
 	movs r2, #0x46
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	b _0803013A
 _08030126:
 	movs r1, #0x88
@@ -162,7 +162,7 @@ _08030126:
 	adds r1, r2, r3
 	movs r2, #0x5a
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 _0803013A:
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -215,7 +215,7 @@ _0803018C:
 	movs r1, #0xb4
 	movs r2, #0x46
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	b _080301DA
 _080301A2:
 	movs r0, #2
@@ -227,7 +227,7 @@ _080301A2:
 	movs r1, #0x2d
 	movs r2, #0x73
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	b _080301DA
 _080301BC:
 	movs r3, #0x88
@@ -238,7 +238,7 @@ _080301BC:
 	adds r0, r4, #0
 	movs r2, #0x5a
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 	b _080301DA
 	.hword 0x0000 @ alignment padding
 _080301D4:
@@ -749,8 +749,8 @@ _080305B4:
 _080305B8:
 	.word gSineTable
 
-	thumb_func_start Kroctopus_StepSetParts
-Kroctopus_StepSetParts:
+	thumb_func_start Kroctopus_StepSetEyeModes
+Kroctopus_StepSetEyeModes:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x90
@@ -1060,8 +1060,8 @@ _08030812:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KroctopusTentacle_SetTargetA
-KroctopusTentacle_SetTargetA:
+	thumb_func_start KroctopusTentacle_SetTargetLeft
+KroctopusTentacle_SetTargetLeft:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -1164,8 +1164,8 @@ _080308EC:
 _080308F0:
 	.word 0x00000424
 
-	thumb_func_start KroctopusTentacle_SetTargetB
-KroctopusTentacle_SetTargetB:
+	thumb_func_start KroctopusTentacle_SetTargetMiddle
+KroctopusTentacle_SetTargetMiddle:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -1270,8 +1270,8 @@ _080309B8:
 _080309BC:
 	.word 0x00000424
 
-	thumb_func_start KroctopusTentacle_SetTargetC
-KroctopusTentacle_SetTargetC:
+	thumb_func_start KroctopusTentacle_SetTargetRight
+KroctopusTentacle_SetTargetRight:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -8150,7 +8150,7 @@ UnusedToboggan_Update:
 	lsls r2, r2, #1
 	adds r1, r4, r2
 	adds r0, r4, #0
-	bl UnusedToboggan_UpdateTimer
+	bl UnusedToboggan_Set150
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r0, r4, #0
@@ -8459,8 +8459,8 @@ _08034004:
 _08034008:
 	.word gPartnerActor
 
-	thumb_func_start UnusedToboggan_UpdateTimer
-UnusedToboggan_UpdateTimer:
+	thumb_func_start UnusedToboggan_Set150
+UnusedToboggan_Set150:
 	push {lr}
 	adds r2, r1, #0
 	ldrb r0, [r2, #0xc]
@@ -13168,7 +13168,7 @@ _08036388:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _080363F8
-	bl Player_RequestTeamSplit
+	bl Player_ClearTeamUpFlag
 	ldr r0, _080363B4 @ =gPlayerActor
 	ldr r2, [r0]
 	adds r0, r2, #0
@@ -15329,7 +15329,7 @@ _08037432:
 	cmp r0, #0
 	bne _0803746E
 	movs r0, #0
-	bl PlayerKong_ChainResetHook
+	bl LevelHook_PlayerState
 _0803746E:
 	bl Player_IsStompBouncing
 	cmp r0, #0
@@ -15338,7 +15338,7 @@ _0803746E:
 	cmp r0, #0
 	bne _08037484
 	movs r0, #1
-	bl PlayerKong_ChainResetHook
+	bl LevelHook_PlayerState
 _08037484:
 	ldr r4, _080374C8 @ =gPlayerData
 	ldr r1, [r4]
@@ -18336,7 +18336,7 @@ _08038D70:
 	beq _08038D96
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	ldr r1, [r6, #0x10]
 	movs r0, #7
 	str r0, [r1, #0x14]
@@ -19213,7 +19213,7 @@ _08039628:
 	beq _0803964E
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r4, r8
 	strb r0, [r4, #1]
@@ -19375,7 +19375,7 @@ _08039760:
 _08039776:
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
@@ -19455,7 +19455,7 @@ _0803980E:
 	beq _08039834
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r4, r8
 	strb r0, [r4, #1]
@@ -19944,7 +19944,7 @@ _08039CFE:
 	beq _08039D24
 	adds r0, r5, #0
 	movs r1, #0
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r1, r8
 	strb r0, [r1, #2]
@@ -20068,7 +20068,7 @@ _08039E48:
 	beq _08039E6E
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r1, r8
 	strb r0, [r1, #1]
@@ -20124,7 +20124,7 @@ _08039EBC:
 	beq _08039EE2
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
@@ -20342,7 +20342,7 @@ _0803A0BC:
 	beq _0803A0E2
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #1]
@@ -20422,7 +20422,7 @@ _0803A158:
 _0803A16A:
 	adds r0, r5, #0
 	movs r1, #0
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r2, r8
 	strb r0, [r2, #2]
@@ -20433,7 +20433,7 @@ _0803A16A:
 _0803A182:
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r3, r8
 	strb r0, [r3, #1]
@@ -20517,7 +20517,7 @@ _0803A222:
 	beq _0803A250
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r0, #1
 	mov r4, r8
 	strb r0, [r4, #1]
@@ -21186,7 +21186,7 @@ _0803A73C:
 _0803A774:
 	adds r0, r5, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	movs r1, #1
 	mov r3, r8
 	strb r1, [r3, #1]
@@ -30055,7 +30055,7 @@ _0803E986:
 	adds r1, r6, #0
 	adds r1, #0x84
 	str r0, [r1]
-	bl Player_RequestTeamSplit
+	bl Player_ClearTeamUpFlag
 _0803E99C:
 	ldr r0, [r6, #0x70]
 	cmp r0, #0

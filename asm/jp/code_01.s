@@ -20732,7 +20732,7 @@ _08019F1E:
 	movs r1, #1
 	strb r1, [r0]
 	adds r0, r4, #0
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	adds r0, r6, #0
 	mov r1, r8
 	bl Collision_SpawnHitEffect
@@ -20804,7 +20804,7 @@ _08019FBA:
 	str r0, [r5]
 	adds r0, r4, #0
 	movs r1, #1
-	bl Enemy_DefeatedHook
+	bl LevelHook_EnemyHit
 	adds r0, r6, #0
 	mov r1, r8
 	bl Collision_SpawnHitEffect

@@ -28654,7 +28654,7 @@ RoomFxKnautilus_Frame:
 	ldr r0, _0807DCEC @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl KRoolFx_DrawBg1Wave
+	bl RoomFxKnautilus_DrawBg1
 	pop {r0}
 	bx r0
 _0807DCEC:
@@ -28764,8 +28764,8 @@ _0807DD92:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KRoolFx_DrawBg1Wave
-KRoolFx_DrawBg1Wave:
+	thumb_func_start RoomFxKnautilus_DrawBg1
+RoomFxKnautilus_DrawBg1:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0

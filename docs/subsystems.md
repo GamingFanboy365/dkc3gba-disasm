@@ -803,7 +803,7 @@ message handlers and spawners. 44 classes identified (r2_c132.classes). Many cla
 - Script steps are 16 bytes. Table 0x080E0A18 is for Kastle Kaos, and 0x080E0FB8 for Knautilus (selected when +0x1A8 is set). Dialog ids: 399/401 (Kastle Kaos), 403/405 (Knautilus).
 - gKRoolFx (0x030011C0) points to a 0x50-byte effect state allocated by KRoolFx_Init (0802DB44) for rooms 0x32/0x38. It handles blending and, in room 0x38, a split IRQ. It also arms and shows the wall orbs.
 - 259 handle (bank 289) lowered from the ceiling; hit code 4 drops a class-20 barrel.
-- 260 floating plank platform (bank 290), solid, bobs [layout per room tentative].
+- 260 floating plank platform (bank 290), solid, bobs. Spawned only in Kastle Kaos by KRoolenstein_OpSpawnPlatforms; the layout is that step's argument (0, 1, 2).
 - 261 cannon (bank 260, 5 aim frames), Knautilus only. It fires 262 fireballs (bank 151) and can also spawn 264 droppers and 266 sparks (bank 262) that sweep along the floor.
 - 263 caged electric orbs on the walls (bank 291), armed or disarmed as a group through KRoolFx.
 - 264 drops 265 steel kegs (bank 39 drawn at half scale). 264 itself has no art of its own [kept out of .classes].
@@ -864,7 +864,7 @@ message handlers and spawners. 44 classes identified (r2_c132.classes). Many cla
   - 310/311 green orb with a palette-cycling glow.
 - 312 (KastleKaosSwirl): no placements found. Kept as a descriptive name only. Not in .classes.
 - 313-315 are placed in the Knautilus arena (class 341 in r2_c328) and named structurally: KnautilusArenaBar / KnautilusArenaDeco.
-  What they look like in play is not confirmed. Not in .classes.
+  In play, 313 (KnautilusArenaBar) is the bar of the ceiling light. Not in .classes.
 - 316 RoomFxTrigger: no placements.
   - Its code sets the Stormy Seas room-fx state flag at +0x14C (RoomFxStormySeas_RequestBigWave). [tentative] Not in .classes.
 
@@ -1304,7 +1304,7 @@ nothing. Dixie_StateLevelEnd and others call it. It is probably a search that wa
   them, and I added them as Bleak_OpLoopStart (0x08028DA4), Bleak_OpLoopEnd (0x08028DA8) and
   Bleak_StateIdle (0x08028DAC).
 - Kaos: 12-byte steps (+0x114 step pointer, +0x11C index). In Kastle Kaos (room 0x32) with game flag
-  0x67 set, it goes straight to the break-apart op.
+  0x67 set, it goes straight to the shut-down op (Kaos_OpShutDown: KAOS is hauled out on a chain).
 - KRoolenstein: 16-byte steps (+0x15C step pointer, +0x1B0 index). The alternate anim banks 0xFB/0xFC
   show the tumbling form, and bank 0xFD is the skeleton overlay used when he is electrocuted.
 - Kroctopus: 12-byte steps at 0x080E172C (+0x1A0 record, +0x1A4 index; record +0 = state,
@@ -1654,7 +1654,8 @@ barrels and 0 for these classes.
   - room 38 Barbos's Barrier (RoomFxBarbos);
   - room 31 Bleak's House (BG0 priority split);
   - room 25 Kaos Karnage (WIN0/WIN1 windows draw the head's laser beam);
-  - room 56 Knautilus (BG1 scroll bob; K. Roolenstein reads the bob delta).
+  - room 56 Knautilus: BG1 conveyor floor; the state +0 offset (the RoomFxKnautilus_*Bob routines) is the floor's
+    offset, drawn by RoomFxKnautilus_DrawBg1, and K. Roolenstein reads its delta.
 - Barbos effect: state 0x4C8 bytes, with fields +0x250 mode, +0x254 BG2 y offset (moved by Barbos_OpMoveToY), +0x25C phase, +0x25D ripple sign, +0x260 player line.
 - Floodlit Fish: BG2 holds a 144-px light disc. It is positioned per scanline with BG2HOFS/VOFS. Lines outside the disc point at a blank row.
 
@@ -2469,7 +2470,7 @@ base name with 49/347 and 142; BleakSnowball318_*/319_*, DkBarrel_*, Banana_*, B
 - Sled120_IsKongLanding -> UnusedToboggan_IsKongLanding, 08033B08
 - Sled120_SetMoved -> UnusedToboggan_SetMoved, 08033B2C
 - Sled120_AttachRiders -> UnusedToboggan_AttachRiders, 08033B38
-- Sled120_UpdateTimer -> UnusedToboggan_UpdateTimer, 08033C10
+- Sled120_UpdateTimer -> UnusedToboggan_Set150, 08033C10
 - Sled120_MoveOnTerrain -> UnusedToboggan_MoveOnTerrain, 08033C3C
 - Sled120_IsAirborne -> UnusedToboggan_IsAirborne, 08033CB0
 - Sled120_TurnToward -> UnusedToboggan_TurnToward, 08033CF4
@@ -2646,7 +2647,7 @@ Six of my names depend on these corrections (their comments say so): 0801C11C, 0
 * KRoolFireball: bank 0xA1, it rises with a growing scale and sfx 0x7D, then bounces at half speed on the floor
   (sfx 0x7F). Retail's fireball falls and explodes into an effect.
 * KRoolSpark_StateShock plays no sfx 0xB4. KRoolFx_VBlank has no IrisWipe_IsActive guard. KRoolPlatform and
-  Kaos register no collision node. Kaos_OpBreakApart does not unregister one.
+  Kaos register no collision node. Kaos_OpShutDown does not unregister one.
 * Kroctopus_StateDefeated does not destroy the three tentacles.
 * Barbos_Init does not spawn retail's two companion actors (classes 0x111 and 0x89).
 * **Knocked-away enemies fall more slowly.** The max fall speed passed to Motion_SetAccel is 0x400; retail uses 0x600.

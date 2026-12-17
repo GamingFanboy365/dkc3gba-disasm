@@ -14741,7 +14741,7 @@ _08046D98:
 	adds r1, r5, #0
 	adds r1, #0x80
 	str r0, [r1]
-	bl Player_RequestTeamSplit
+	bl Player_ClearTeamUpFlag
 _08046DAA:
 	ldr r0, [r5, #0x70]
 	cmp r0, #0
@@ -24819,7 +24819,7 @@ _0804B9C2:
 	adds r1, r6, #0
 	adds r1, #0x80
 	str r0, [r1]
-	bl Player_RequestTeamSplit
+	bl Player_ClearTeamUpFlag
 _0804B9D8:
 	ldr r0, [r6, #0x70]
 	cmp r0, #0

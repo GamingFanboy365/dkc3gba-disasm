@@ -892,7 +892,7 @@ _08030688:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	movs r2, #0x86
 	lsls r2, r2, #1
 	adds r0, r5, r2
@@ -930,7 +930,7 @@ _080306C4:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	movs r2, #0x88
 	lsls r2, r2, #1
 	adds r0, r5, r2
@@ -970,7 +970,7 @@ _08030704:
 	asrs r2, r2, #8
 	subs r2, #0x10
 	movs r3, #1
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 _0803073E:
 	movs r0, #0xd8
 	lsls r0, r0, #1
@@ -1044,7 +1044,7 @@ _080307B2:
 	adds r1, #0x2d
 	movs r2, #0x73
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	b _080307F2
 _080307C8:
 	movs r3, #0x86
@@ -1055,7 +1055,7 @@ _080307C8:
 	adds r1, #0xb4
 	movs r2, #0x46
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	b _080307F2
 _080307DE:
 	movs r1, #0x88
@@ -1066,7 +1066,7 @@ _080307DE:
 	adds r1, r2, r3
 	movs r2, #0x5a
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 _080307F2:
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -1119,7 +1119,7 @@ _08030844:
 	movs r1, #0xb4
 	movs r2, #0x46
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetB
+	bl KroctopusTentacle_SetTargetMiddle
 	b _08030892
 _0803085A:
 	movs r0, #2
@@ -1131,7 +1131,7 @@ _0803085A:
 	movs r1, #0x2d
 	movs r2, #0x73
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetA
+	bl KroctopusTentacle_SetTargetLeft
 	b _08030892
 _08030874:
 	movs r3, #0x88
@@ -1142,7 +1142,7 @@ _08030874:
 	adds r0, r4, #0
 	movs r2, #0x5a
 	movs r3, #0
-	bl KroctopusTentacle_SetTargetC
+	bl KroctopusTentacle_SetTargetRight
 	b _08030892
 	.hword 0x0000 @ alignment padding
 _0803088C:
@@ -1630,8 +1630,8 @@ _08030C40:
 _08030C44:
 	.word gSineTable
 
-	thumb_func_start Kroctopus_StepSetParts
-Kroctopus_StepSetParts:
+	thumb_func_start Kroctopus_StepSetEyeModes
+Kroctopus_StepSetEyeModes:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #0x90
@@ -1941,8 +1941,8 @@ _08030E9E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KroctopusTentacle_SetTargetA
-KroctopusTentacle_SetTargetA:
+	thumb_func_start KroctopusTentacle_SetTargetLeft
+KroctopusTentacle_SetTargetLeft:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -2045,8 +2045,8 @@ _08030F78:
 _08030F7C:
 	.word 0x00000424
 
-	thumb_func_start KroctopusTentacle_SetTargetB
-KroctopusTentacle_SetTargetB:
+	thumb_func_start KroctopusTentacle_SetTargetMiddle
+KroctopusTentacle_SetTargetMiddle:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -2151,8 +2151,8 @@ _08031044:
 _08031048:
 	.word 0x00000424
 
-	thumb_func_start KroctopusTentacle_SetTargetC
-KroctopusTentacle_SetTargetC:
+	thumb_func_start KroctopusTentacle_SetTargetRight
+KroctopusTentacle_SetTargetRight:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -8881,7 +8881,7 @@ UnusedToboggan_Update:
 	lsls r2, r2, #1
 	adds r1, r4, r2
 	adds r0, r4, #0
-	bl UnusedToboggan_UpdateTimer
+	bl UnusedToboggan_Set150
 	adds r0, r4, #0
 	bl Actor_CommitState
 	adds r0, r4, #0
@@ -9198,8 +9198,8 @@ _08034554:
 _08034558:
 	.word gPartnerActor
 
-	thumb_func_start UnusedToboggan_UpdateTimer
-UnusedToboggan_UpdateTimer:
+	thumb_func_start UnusedToboggan_Set150
+UnusedToboggan_Set150:
 	push {lr}
 	adds r2, r1, #0
 	ldrb r0, [r2, #0xc]
@@ -29526,7 +29526,7 @@ _0803E4CE:
 	adds r1, r6, #0
 	adds r1, #0x80
 	str r0, [r1]
-	bl Player_RequestTeamSplit
+	bl Player_ClearTeamUpFlag
 _0803E4E4:
 	ldr r0, [r6, #0x70]
 	cmp r0, #0

@@ -9666,7 +9666,7 @@ _0805480C:
 	adds r1, r5, #0
 	adds r1, #0x84
 	str r0, [r1]
-	bl Player_RequestTeamSplit
+	bl Player_ClearTeamUpFlag
 _0805481E:
 	ldr r0, [r5, #0x70]
 	cmp r0, #0
@@ -27655,8 +27655,8 @@ _0805D3A8:
 _0805D3AC:
 	.word gKeysNew
 
-	thumb_func_start Player_RequestTeamSplit
-Player_RequestTeamSplit:
+	thumb_func_start Player_ClearTeamUpFlag
+Player_ClearTeamUpFlag:
 	push {lr}
 	bl Partner_IsCarried
 	cmp r0, #0

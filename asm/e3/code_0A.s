@@ -17565,7 +17565,7 @@ Snd_Init:
 	movs r0, #0x80
 	bl Snd_SetSfxVolume
 	bl Snd_ResetTrackVolumes
-	bl Snd_ClearTrackBytes
+	bl Snd_ClearTrackMonoFlags
 	ldr r1, _080A8FA4 @ =0x080A771C
 	ldr r2, _080A8FA8 @ =0x03002DF0
 	ldr r3, _080A8FAC @ =gSndArmCodeSize
@@ -17726,8 +17726,8 @@ _080A8E46:
 _080A8E8A:
 	bl Snd_ResetMusicChannels
 	bl Snd_ResetTrackPitchBends
-	bl Snd_ClearTrackTable8
-	bl Snd_FillTrackTableNeg1
+	bl Snd_ClearTrackVibrato
+	bl Snd_ResetTrackEnvOverrides
 _080A8E9A:
 	bl SndMix_ClearBuffer
 	ldr r0, _080A9034 @ =gSndMusicPaused
@@ -18603,8 +18603,8 @@ _080A9492:
 	bne _080A9492
 	bx lr
 
-	thumb_func_start Snd_ClearTrackTable8
-Snd_ClearTrackTable8:
+	thumb_func_start Snd_ClearTrackVibrato
+Snd_ClearTrackVibrato:
 	movs r1, #0
 	ldr r0, _080A967C @ =gSndTrackVibrato
 	movs r2, #0x80
@@ -18680,8 +18680,8 @@ _080A94F8:
 _080A951A:
 	bx lr
 
-	thumb_func_start Snd_FillTrackTableNeg1
-Snd_FillTrackTableNeg1:
+	thumb_func_start Snd_ResetTrackEnvOverrides
+Snd_ResetTrackEnvOverrides:
 	ldr r0, _080A9688 @ =0x030027BC
 	movs r1, #0x40
 	movs r2, #0
@@ -18744,8 +18744,8 @@ _080A9572:
 	bne _080A9572
 	bx lr
 
-	thumb_func_start Snd_ClearTrackBytes
-Snd_ClearTrackBytes:
+	thumb_func_start Snd_ClearTrackMonoFlags
+Snd_ClearTrackMonoFlags:
 	ldr r0, _080A96AC @ =gSndTrackMono
 	movs r1, #0x10
 	movs r2, #0

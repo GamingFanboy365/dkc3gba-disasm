@@ -16972,7 +16972,7 @@ _080A8100:
 	ldr r0, _080A8138 @ =gCurrentRoom
 	ldrh r0, [r0]
 	strh r0, [r1]
-	bl Level_EnterRoomHook
+	bl LevelHook_PreStreaming
 	bl Actors_UpdateStreaming
 	ldr r0, _080A813C @ =gBackground
 	ldr r0, [r0]
@@ -17025,7 +17025,7 @@ _080A818C:
 	bl Level_UpdateTransition
 	bl DrawAllActors
 	bl Effects_UpdateAll
-	bl Level_FrameEndHook
+	bl LevelHook_PostEffects
 	bl Bananas_CreateDrawSprite
 	bl HDma_Nullsub
 	bl Sprite_Draw
@@ -28479,13 +28479,13 @@ Room_IsBonusRoom:
 _080AD704:
 	.word gLevelTable
 
-	thumb_func_start Level_EnterRoomHook
-Level_EnterRoomHook:
+	thumb_func_start LevelHook_PreStreaming
+LevelHook_PreStreaming:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start PlayerKong_ChainResetHook
-PlayerKong_ChainResetHook:
+	thumb_func_start LevelHook_PlayerState
+LevelHook_PlayerState:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -28494,13 +28494,13 @@ LevelHook_Unused:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Enemy_DefeatedHook
-Enemy_DefeatedHook:
+	thumb_func_start LevelHook_EnemyHit
+LevelHook_EnemyHit:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Level_FrameEndHook
-Level_FrameEndHook:
+	thumb_func_start LevelHook_PostEffects
+LevelHook_PostEffects:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -32775,7 +32775,7 @@ Snd_Init:
 	bl Snd_SetSfxVolume
 	bl Snd_ResetTrackVolumes
 	bl Snd_ResetTrackPans
-	bl Snd_ClearTrackFlags
+	bl Snd_ClearTrackMonoFlags
 	ldr r1, _080B01A8 @ =0x080AECB8
 	ldr r2, _080B01AC @ =0x03002A20
 	ldr r3, _080B01B0 @ =gSndArmCodeSize
