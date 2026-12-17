@@ -1778,4 +1778,5 @@ the MediaWiki articles (`wiki/`), boss hit counts, the hit-code map, Banana Bird
 * The type-0x19 map trigger's visible effect. (Zone types 0xC / 0xD / 0x18 and wall type 0x11: confirmed unused.)
 * Sound controllers 0x18 / 0x64: confirmed no effect / write-only; intended purpose unknown.
 * The 162-byte block at e3 `0x08FA0000` inside the stale tail.
-* Review the names still marked [tentative] in the symbol files.
+* Tentative names: all US/EU/JP names are verified. Three prototype libgloss stubs stay [tentative] because the
+  code can't decide them: `_kill`/`_exit` are byte-identical, and `_unlink` could equally be `_link`.
