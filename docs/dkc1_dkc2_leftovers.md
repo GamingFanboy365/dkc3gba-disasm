@@ -67,10 +67,10 @@ The eight animals that only the DKC3 prototype has (e3 banks 106-113) are in bot
 | 109 | parrot | 12 | 134: Jungle Hijinxs, Ropey Rampage, Barrel Cannon Canyon, Vulture Culture, Tree Top Town, Orang-Utan Gang, Rope Bridge Rumble | 148: Ghostly Grove, Web Woods, Klobber Karnage |
 | 110 | frog | 16 | 137 (14 of 16): Ropey Rampage, Forest Frenzy | 149: Barrel Bayou, Krockhead Klamber, Kudgel's Kontest, Mudhole Marsh, Cranky's room, Barrel Bayou bonus 1 |
 | 111 | lizard | 13 | 138: Jungle Hijinxs, Orang-Utan Gang | 150: **none** |
-| 112 | snake or low lizard | 13 | 139: Vulture Culture | 151: **none** |
+| 112 | snake | 13 | 139: Vulture Culture | 151: **none** |
 | 113 | spider | 16 | 140: Bouncy Bonanza, Tree Top Town, Orang-Utan Gang | 152: Web Woods |
 
-* So they are the background animals of DKC1, most common in its jungle and cave levels. The lizard and the snake-like one were already unused in
+* So they are the background animals of DKC1, most common in its jungle and cave levels. The lizard and the snake were already unused in
   DKC2, which kept their art and code [tentative: not placed, no spawn found].
 * The two extra frog frames first appear in DKC2, so DKC3 took the set from DKC2, which had it from DKC1 [inference].
 * DKC3's code for them (`UnusedCritter_*`, `UnusedPatroller_*`, `UnusedPathCritter_*`) is in every version. The prototype

@@ -771,7 +771,7 @@ message handlers and spawners. 44 classes identified (r2_c132.classes). Many cla
 
 ### Misc
 - Class 215 is a second Cranky actor: Init uses anim bank 214 (Cranky wearing goggles), while class 214 (NpcCranky) uses bank 215. BossVictory_Update spawns 215 instead of 214 in rooms 0x13, 0x1F and 0x26 (helper 080A87A4); BirdCave_Update also spawns it. It moves freely in X and Y, driven by scripted d-pad bits written into +0x68/+0x6A.
-- Classes 241-243 share one set of callbacks (AmbientFish_*): banks 104/105/106, no hitbox, patrol plus sine bob. They are hidden (flag 0x40) unless they sit at least 0xC00 below the water level. Rooms: Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish.
+- Classes 241-243 share one set of callbacks (AmbientFish_*): banks 104/105/106, no hitbox, one-way movement (motion type 2, no turning point) plus sine bob. They are hidden (flag 0x40) unless they sit at least 0xC00 below the water level. Rooms: Bazza's Blockade, Fish Food Frenzy, Ripcurl Reef, Floodlit Fish.
 - Class 240 has empty callbacks and no anim. No placement uses it [unidentified; named Dummy240_*].
 
 ### Funky challenge actors (Cobra Track rooms 0xB7 Destroy, 0xB8 Protect, 0xB9 Disarm, 0xEA Race)
