@@ -38,7 +38,7 @@ Barrels and helpers:
 * No [[Star Barrel]] is placed.
 
 == Version differences ==
-* '''US, EU and JP''': no placement differences were found.
+* '''US, EU and JP''': no placement differences were found. The fuel gauge is marked ''F'' and ''E'' in US and JP, but ''100'' and ''0'' in EU.
 * '''[[Prototype (2005-05-06)|The prototype (2005-05-06)]]''': the level has 119 bananas, no O [[KONG letters|KONG letter]], no green balloon and only seven fuel barrels.
 * '''Names (EU)''': the European ROM names the level ''Fusée déchaînée'' in French, ''Raketen-Rausch'' in German, ''Alboroto de cohetes'' in Spanish and ''Missili in Picchiata'' in Italian. The EU English name matches the US one.
 

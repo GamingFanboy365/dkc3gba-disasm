@@ -1351,7 +1351,7 @@ Status: **[ROM]** = verified in our dumps, **[reported]** = not yet checked.
 * Sound test, Enchanted Riverbank [reported]: US plays the land and underwater versions at the same time; EU/JP play
   only the underwater one.
 * Pause screen from the world map: US has a red/yellow star background, like the prototype [US confirmed in the
-  emulator]; EU/JP have a blue star [reported]. The option font differs in all three versions [reported].
+  emulator]; EU/JP have a blue star [ROM: room 141]. See "Art comparison" for every picture that differs.
 * Japan [reported]: redesigned title logo; the title text is shifted left/off-centre.
 * Languages [ROM: the EU-only Warning Page records and the localised layer graphics]: EU has English, French, German,
   Spanish and Italian; US English only; JP mostly Japanese.
@@ -1390,7 +1390,27 @@ EU and JP share the same code apart from text handling, which fits JP being buil
 * **Dead code**: EU has an unused palette cross-fade variant; EU and JP have an unused, weaker copy of
   `Craft_BumpApart`.
 
+* **Art comparison** (every archive entry, frame, palette and sample of US/EU/JP) [ROM]. Only these differ:
+  * Sprite banks 13 (Rocket Rush gauge: F/E in US and JP, 100/0 in EU), 30 (PAUSED sign: 1 picture in US, 4 in EU picked
+    by `gLanguage` in `Pause_CreatePausedSprite`, 2 in JP of which only the first is shown) and 364 (JP title logo).
+  * Bank 369 (a wide plank) is in all versions, but only EU's `SaveSlotSelect2_Create*Button` use it.
+  * Rooms 28 (cliff gaps filled in EU/JP), 141 (pause star), 184/185 (buoy flag poles missing in US), 206 (warning page).
+  * Fonts 1 (glyphs 34, 68, 70, 129, 130) and 3 (glyph 50, the star): US differs, EU = JP.
+  * All 1388 samples are identical.
+
 ## Unused and leftover content
+
+* **Background data no level record names** [ROM]. Types 2-4 are loaded only by `Background_*` with ids from the record,
+  so these can never appear. `tools/extract_backgrounds.py` draws them into `backgrounds/unused/`. US numbers:
+  * Cut bonus room: map 29 + object list 17 + actor list 18 (just the class-3 entry point), between BR1 Buzzer Barrage and
+    BR1 Pot Hole Panic (e3: 31/18/19). Drawn with metatiles 1, chars 6.
+  * Metatiles/chars/map 51/55/311 (snowy treeline), 64/69/326 (light on water, stored sideways; not in e3), 73/78/335
+    (slanted snow), 101/104/392 (water patch). Each metatile set needs exactly the tiles its chars entry has.
+  * Map 245 (ledges, tiles of Squirt's Showdown), maps 84 and 86 (blank), actor list 0 (empty), object list 155 (older draft
+    of 154, Cotton-Top Cove, without hop zone 5). The prototype also has map 1 (older Lakeside piles).
+* **Sprite banks with no reference found** [tentative]: 111-113, 186, 192, 197, 241, 301, 307-309, 327, 369 (US/JP), 408, 423.
+  Checked: class table, constant ids including shifts and branches, writes to the channel's bank field, data tables.
+  Prototype-only art: e3 banks 106-113 (animals for the critter classes), 224, 287, 304, 365-369, 411-420.
 
 * **Unused actor classes** [ROM]: class 35 **RotatableBarrel** (turn with Left/Right in 1/8 steps, fire with A, with
   an optional 5-to-1 countdown that fires it automatically), class 312 **KastleKaosSwirl** (a green swirl) and class

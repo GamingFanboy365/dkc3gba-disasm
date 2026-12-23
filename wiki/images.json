@@ -631,6 +631,10 @@
   "path": "backgrounds/rooms/042_Pot_Hole_Panic.png",
   "ver": "us"
  },
+ "Prototype_unused_critters.png": {
+  "path": "sprites/bank_109_UnusedPatroller/anim_00/sheet.png",
+  "ver": "e3"
+ },
  "Quawks.gif": {
   "path": "sprites/bank_016_Squawks/anim_00/anim_pal090.gif",
   "ver": "us"
@@ -642,6 +646,10 @@
  "Re-Koil.gif": {
   "path": "sprites/bank_132_ReKoil/anim_00/anim.gif",
   "ver": "us"
+ },
+ "Regional_PAUSED_EU.png": {
+  "path": "sprites/bank_030_Pause/anim_03/frame_00.png",
+  "ver": "eu"
  },
  "Ripcurl_Reef.png": {
   "path": "backgrounds/rooms/036_Ripcurl_Reef.png",
@@ -831,12 +839,36 @@
   "path": "backgrounds/rooms/000_SPRITE_GRID.png",
   "ver": "us"
  },
+ "Unused_cut_bonus_room.png": {
+  "path": "backgrounds/unused/map_029_after_BR1_Buzzer_Barrage.png",
+  "ver": "us"
+ },
+ "Unused_dixie_head.png": {
+  "path": "sprites/bank_301_unknown/anim_00/sheet.png",
+  "ver": "us"
+ },
  "Unused_hidden_Mekanos_art.png": {
   "path": "backgrounds/rooms/175_Bazooka_Bear_L2.png",
   "ver": "us"
  },
+ "Unused_light_on_water.png": {
+  "path": "backgrounds/unused/map_326_light_on_water.png",
+  "ver": "us"
+ },
+ "Unused_snowfall.png": {
+  "path": "backgrounds/unused/map_335_snowfall.png",
+  "ver": "us"
+ },
+ "Unused_snowy_treeline.png": {
+  "path": "backgrounds/unused/map_311_snowy_treeline.png",
+  "ver": "us"
+ },
  "Unused_tile_animation.gif": {
   "path": "backgrounds/tile_anims/gUnusedTileAnim/all_entries.gif",
+  "ver": "us"
+ },
+ "Unused_water_tile.png": {
+  "path": "backgrounds/unused/map_392_water_2x2.png",
   "ver": "us"
  },
  "Warp_Barrel.gif": {

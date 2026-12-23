@@ -8,6 +8,7 @@ Output (outdir = <root>/<ver>/backgrounds/):
   metatiles/    fours_<id>.png (type 2, assembled 3x3-tile metatiles, 16 per row)
   tile_anims/   <set>/ entry GIFs + frame strips, a room-area GIF; index.json with timing
   mapdata/      type-7 path/node data as JSON, plus overlays on the rooms that load it
+  unused/       maps and tiles that no level record uses
   frontend/     gFrontendScreens table + a copy of each screen's background
   fonts/        glyph sheets (gFontTable) and char-map previews
   swanky_dash/  type-9 256x256 8bpp floor textures and the projected mode-4 floor
@@ -1313,6 +1314,69 @@ def extract_swanky(c, out):
 # ---------------------------------------------------------------------------
 
 
+# ---------------------------------------------------------------------------
+# art no level record uses
+
+# Leftover byte-map sets by number of metatiles: what they show, and a room whose palette suits them
+UNUSED_SETS = {20: ("snowy_treeline", "Bleak's House"), 63: ("light_on_water", "Surf's Up"),
+               61: ("snowfall", "Skidda's Row"), 4: ("water_2x2", "Cobra Track 0")}
+
+
+def extract_unused(d, out):
+    """Type 2/3/4 entries that no record names. Only Background_Init/_LoadLayer* load those types, and only with ids
+    from the level record, so they can never be shown. A byte map is paired with the leftover metatile set it uses
+    completely; maps of normal rooms are drawn with the tiles and palette of the room that uses the map before them."""
+    from decompress import decompress
+    from render_bg import render_layer
+    ar = Archive(d)
+    if not hasattr(ar, "load"):
+        ar.load = lambda t, i: decompress(d, ar.types[t][i])
+    pals = PaletteBank(d, ar)
+    start, end = find_table(d)
+    recs = [start + i * REC_SIZE for i in range((end - start) // REC_SIZE)]
+    names = [cstr(d, u32(d, r + 4) - ROM_BASE) for r in recs]
+    used = {2: set(), 3: set(), 4: set()}
+    mapuser = {}
+    for i, r in enumerate(recs):
+        for k in range(4):
+            f, ch, m = (u16(d, r + 0x4C + k * 0x14 + o) for o in (0, 2, 4))
+            if f == 0xFFFF:
+                continue
+            used[2].add(f), used[4].add(ch), used[3].add(m)
+            mapuser.setdefault(m, (i, f, ch))
+    left = {t: [i for i in range(len(ar.types[t])) if i not in used[t]] for t in used}
+    pal = lambda i: pals.bg_palette(u16(d, recs[i] + 8))
+    sets = {}
+    for f in left[2]:       # a leftover metatile set and the leftover chars with exactly the tiles it needs
+        metas, wide, bytemap = parse_fours(ar.load(2, f))
+        need = 1 + max((e[0] & 0x3FF if wide else e & 0x3FF) for m in metas for e in m)
+        fit = [ch for ch in left[4] if len(ar.load(4, ch)) // 32 == need]
+        if fit and bytemap:
+            sets[len(metas)] = (f, fit[0])
+    index = []
+    os.makedirs(out, exist_ok=True)
+    for m in left[3]:
+        M = ar.load(3, m)
+        w, h = u16(M, 0), u16(M, 2)
+        e = dict(map=m, width=w * 24, height=h * 24, blank=not any(M[4:]))
+        index.append(e)
+        n = 1 + max(M[4:4 + w * h])
+        if len(M) < 4 + 2 * w * h + (w * h < 5) and n in sets and n in UNUSED_SETS:   # byte map using the whole set
+            (f, ch), (what, room) = sets[n], UNUSED_SETS[n]
+            i, note = names.index(room), room + " (chosen by eye)"
+        elif not e["blank"] and m - 1 in mapuser:
+            i, f, ch = mapuser[m - 1]
+            what, note = "after_" + safe_name(names[i]), names[i]
+        else:
+            continue
+        e.update(file="map_%03d_%s.png" % (m, what), metatiles=f, chars=ch, palette_from=note)
+        render_layer(ar, (f, ch, m), pal(i))[0].save(os.path.join(out, e["file"]))
+    wjson(os.path.join(out, "index.json"), dict(
+        description="Background data no level record uses. Nothing else loads these archive types.",
+        unused_metatiles=left[2], unused_maps=left[3], unused_chars_incl_fonts=left[4], images=index))
+    return sum(1 for e in index if "file" in e)
+
+
 def extract(ver, outdir, log=print):
     t0 = time.time()
     if np is None:
@@ -1342,6 +1406,7 @@ def extract(ver, outdir, log=print):
     summary["mapdata_files"] = extract_mapdata(c, os.path.join(outdir, "mapdata"), rooms_dir)
     summary["frontend_files"] = extract_frontend(c, os.path.join(outdir, "frontend"), rooms_dir)
     summary["swanky_files"] = extract_swanky(c, os.path.join(outdir, "swanky_dash"))
+    summary["unused_files"] = extract_unused(c.d, os.path.join(outdir, "unused"))
     used_maps = set(L[3] for i in range(c.nrec) for L in c.layers(i))
     used_fours = set(fusers)
     used_chars = set(users) | set(font_chars)
@@ -1353,7 +1418,7 @@ def extract(ver, outdir, log=print):
         folders=dict(rooms="level/screen records: layers + composites", tilesets="type 4 chars sheets",
                      metatiles="type 2 fours sheets", tile_anims="BG tile animation sets (GIF)",
                      mapdata="type 7 path/node data + overlays", frontend="frontend screens (gFrontendScreens)",
-                     fonts="text fonts (gFontTable)", swanky_dash="Swanky's Dash mode-4 floor (type 9)"),
+                     fonts="text fonts (gFontTable)", unused="maps and tiles no level record uses", swanky_dash="Swanky's Dash mode-4 floor (type 9)"),
         summary=summary))
     summary["files"] = sum(v for k, v in summary.items() if k.endswith("_files"))
     summary["seconds"] = round(time.time() - t0, 1)

@@ -29,7 +29,10 @@ See [[Funky's challenges]].
 * '''Bonus type 5, "LEVEL WARP!"''': <code>BonusIntro_Init</code> has its intro text and background room (168), but no gameplay code handles it and no record uses it [ROM]. See [[Bonus Room]].
 * '''Frontend screen 17''' has room <code>0xFFFF</code> and empty stub callbacks; it crashes when forced [ROM].
 * '''Unused tour sequence''' (<code>0x080A3ED8</code>-<code>0x080A3FB0</code>): walks a list of 24 rooms, all in 169-182 (the Brothers Bear huts; <code>gUnusedTourRooms</code>, US <code>0x080E26D0</code>), then 13 pairs of world-map room and map event (<code>gUnusedTourMapEvents</code>, US <code>0x086F3E44</code>), and switches to game mode 5. Nothing calls it [ROM; tentative].
-* The unreferenced placement lists 0 and 18 (archive type 6) are not used by any record [ROM].
+[[File:Unused_cut_bonus_room.png|thumb|The cut cave bonus room (map 29), drawn with the tiles of Buzzer Barrage's bonus rooms.]]
+* '''A cut bonus room''' [ROM]: map 29, object list 17 and actor list 18 belong together and are named by no level record, in any version (prototype: 31, 18 and 19). In all three archives they sit between the first bonus room of [[Buzzer Barrage]] and the first of [[Pot Hole Panic]]. The room is a small cave of 22 x 14 metatiles (528 x 336 pixels) with a doorway on the left, a ledge in the middle and a pit. Its six collision shapes are finished, but the only actor is the entry point, so it had no prize or challenge yet. Both levels already have two bonus rooms, and which one this was meant for is not known.
+* Two more maps, 84 and 86, are completely blank. They have the size of the two [[Ripcurl Reef]] bonus rooms and were probably their second layers [ROM; tentative].
+* Placement list 0 is empty and unused [ROM].
 
 == Objects ==
 {| class="wikitable"
@@ -63,6 +66,7 @@ Code without any class entry [ROM]:
 * '''Zone types with no data''': 6 (rope drop-off), 8 (Squitter web platform shrink), 9 (an "unused toboggan" zone), <code>0xB</code> (free-camera zone); types <code>0xC</code>, <code>0xD</code> and <code>0x18</code> also have no reader in any version. Wall type <code>0x11</code> has no data and no code [ROM]. See [[Room object lists]].
 * In the wall and map-surface records (group 5), every height and every point height step is 0 in every version, so all surfaces are flat and the sloped-top code is never exercised [ROM].
 * '''Map data''': [[Surf's Up]] carries 48 type-1 path points for the unregistered room effect below, and Cliffside Blast has one stray path point [ROM]. See [[Map data]].
+* '''An older Cotton-Top Cove map''' [ROM]: object list 155 is a draft of the [[Cotton-Top Cove]] map's list (154). It has 27 entries instead of 28, because one hop zone (id 5) is missing, and many outlines are a few pixels off. No record uses it, in any version.
 * Level record fields <code>+0x18</code> and <code>+0x24</code> have no reader in any version; flags <code>0x2000</code> and <code>0x4000</code> are always tested together with the same effect [ROM].
 * '''Swanky's Dash''': retail floor texture 0 is used by no room; it is byte-identical to the prototype's texture 0, which the prototype uses [ROM].
 
@@ -73,6 +77,33 @@ Code without any class entry [ROM]:
 ** Brigadier Bazooka Bear's bunker (record 175): layer 2 is a 192x168 image of Mekanos, an earlier map version with a simpler Cranky's Dojo entrance.
 ** Benny's chairlift (record 173): layer 3 (288 px wide) holds the left half of Razor Ridge, an earlier version with grey paths.
 ** Boomer's bomb shelter (record 172): layer 2 has trees that are almost completely covered.
+* '''Background art no room uses''' [ROM]. Backgrounds are only ever loaded through the [[Level table]], and no record in any version names these pieces (US numbers):
+{| class="wikitable"
+! Picture !! Metatiles / tiles / map !! Notes
+|-
+| [[File:Unused_snowy_treeline.png|240px]]<br/>Snowy hills with trees || 51 / 55 / 311 || A distant background. Its own palette is gone; the one of [[Bleak's House]] suits it
+|-
+| [[File:Unused_light_on_water.png|96px]]<br/>Light on rippling water || 64 / 69 / 326 || Stored turned by 90 degrees. The night palette of [[Surf's Up]] suits it. Not in the prototype
+|-
+| [[File:Unused_snowfall.png|96px]]<br/>Slanted snow or rain || 73 / 78 / 335 || Its tiles are stored right after the snow of [[Skidda's Row]]
+|-
+| [[File:Unused_water_tile.png|48px]]<br/>A small patch of water || 101 / 104 / 392 || Stored after the Cobra Track water
+|-
+| Four small rock ledges || 12 / 16 / 245 || Stored right after [[Squirt's Showdown]], whose tiles it uses
+|}
+[[File:Unused_dixie_head.png|thumb|A talking Dixie head no code uses (bank 301).]]
+* '''Sprites no code uses''' [ROM; tentative: no code, class or placement names them, but an id could still be calculated somewhere]. Banks (US):
+** 301: a big Dixie head in four talking frames. It is not in the prototype.
+** 307 and 308: tiny Dixie and Kiddy tumbling, five frames each.
+** 309: a small cannon on a wooden base.
+** 327: one more world-map waterfall, nine frames.
+** 197: a wall of flames, eight frames.
+** 186: a turning golden sparkle, eight frames.
+** 408: a pile of bananas bursting, fifteen frames.
+** 423: a patch of dirt with a little grass.
+** 192: a heap of white, blank bananas. 241: a thin orange beam.
+** 111, 112 and 113: a white cross, corner marks in white and red, and a big X. They look like editing or test markers.
+** 369: the plank that only the European save screen uses (see [[Regional differences]]).
 * '''Palette entry 9''': only its first 16 colours are ever loaded; rows 1-15 of its 512-byte slot are leftover data [ROM]. See [[Palette format]].
 * Every animation's header byte <code>+1</code> is 1 and never read; animation bank header bytes <code>+3</code>, <code>+6</code> and <code>+7</code> are always <code>0xCD</code>, which looks like uninitialised-memory fill from the asset tool [ROM; tentative]. See [[Animation bank format]].
 * Text control codes <code>0x0F</code>-<code>0x12</code> are icon entries without a sprite; <code>0x0F</code> follows "Kiddy Kong" in the US/EU/prototype text and draws nothing [ROM].
@@ -128,6 +159,10 @@ See [[Debug features]].
 
 == Prototype-only leftovers ==
 [ROM, see [[Prototype (2005-05-06)]]]
+[[File:Prototype_unused_critters.png|thumb|One of the animals that only the prototype has: a parrot (prototype bank 109).]]
+* '''Sprites that retail dropped''' (prototype bank numbers): eight small animals, 106 to 113, among them a purple butterfly, a rat, a blue and green parrot, a frog, a lizard, a snake and a spider. They belong to the unused critter classes above; retail kept the code but not the art. Five aquarium fish (365 to 369), a steel barrel spinning in a splash (287), a Kong in a white and green outfit (224, 21 frames) and several kinds of debris (411 to 420) are not in retail either, and nothing in the prototype seems to use them [tentative].
+* A line-drawn placeholder for the Banana Queen's scene (bank 304): rough yellow outlines around a sun.
+* An older second layer for [[Lakeside Limbo]] (map 1): the wooden piles, with 136 of 3120 cells different from retail. No prototype record uses it.
 * A link-cable library for up to four players, an unused link lobby screen and an unused team-select screen; see [[Multiplayer]].
 * The AGBPrint library, newlib with floating-point printf and ARM semihosting syscalls, reached only from the sound error reporter. <code>AGBPrintInit</code> and <code>AGBAssert</code> are never called.
 * A per-file Funky value for each challenge (<code>Funky_IsFileBestUnset</code>, <code>Funky_SetFileBest</code>, <code>Funky_GetFileBest</code>), cleared for each new file next to the Swanky and Dojo per-file bests but never read or written; unreferenced <code>Player_IsNotIdle</code>; and two unreferenced wrappers that pass +1 and -1 to an empty ReturnBarrel stub.

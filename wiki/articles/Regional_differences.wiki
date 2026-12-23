@@ -68,9 +68,18 @@ Code in EU and JP is identical for everything below, except where stated [ROM].
 * EU/JP have one more empty Music Player stub than US [ROM].
 See [[Unused content]].
 
-== Graphics and presentation (reported) ==
-* Pause screen from the world map: US has a red/yellow star background, like the prototype [US confirmed in the emulator]; EU/JP have a blue star (reported).
-* The option font differs in all three versions (reported).
+== Graphics and presentation ==
+[[File:Regional_PAUSED_EU.png|thumb|The Spanish and Italian PAUSED sign of the European version.]]
+Every sprite bank, background, palette and sound sample of the three versions was compared [ROM]. All 1388 sound samples are identical, and only these pictures differ:
+* '''Title logo''': JP replaces the "Donkey Kong Country 3" logo with ''Super Donkey Kong 3'' (スーパードンキーコング). US and EU share one logo (bank 364).
+* '''Pause screen''' (room 141): US has a yellow and red star, like the prototype; EU and JP have a blue one.
+* '''PAUSED sign''' (bank 30): US has one picture. EU has four, chosen by language: ''Paused'' (English), ''Pause'' (French), ''Pause'' (German) and ''Pausa'' (Spanish and Italian). JP also carries a second picture, ''Pause'', but its code always shows ''Paused''.
+* '''Rocket Rush fuel gauge''' (bank 13): marked ''F'' and ''E'' (full and empty) in US and JP, ''100'' and ''0'' in EU, which avoids the English letters.
+* '''Save slot screen''': EU puts the Erase and Options buttons on a wide broken plank (bank 369). US and JP contain the plank but never use it.
+* '''Warning page''': EU has one per language. The JP page is a picture with kanji and small furigana, while the game's own text is all kana. The US and EU English pages differ only in how the "www." is drawn.
+* '''Fonts''': five characters of font 1 and the star of font 3 were redrawn after US; EU and JP share the new ones. JP adds its two kana fonts. See [[Fonts]].
+* '''[[Barrel Drop Bounce]]''': one stretch of cliff has narrow see-through gaps in US that EU and JP filled in.
+* '''[[Funky's challenges|Cobra Tracks 1 and 2]]''': the poles of some buoy flags are missing in US, so the flags float; EU and JP drew them in.
 
 == US-only level bugs ==
 These are reported; the data of the affected rooms does differ in US [ROM]:
