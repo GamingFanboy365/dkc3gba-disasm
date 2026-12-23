@@ -18,7 +18,7 @@
 == Overview ==
 The level is completely under water (surface at y = -10) and has no flagpole: an invisible trigger at (1858, 1283) sends the Kongs to "Exit Fish Food Frenzy" (record 151), where the [[Koin]] and the flagpole are.
 
-The friendly Nibbla is class 181, and only one exists at a time (<code>Nibbla181_Init</code> <code>0x0806DF8C</code>). It hunts [[Koco]]s and [[Lurchin]]s within 29 px and eats them (it sends them message 0x1F, "eaten"). Its colour shows its mood and is selected from four palettes (<code>Nibbla_SetColour</code>); left hungry, it turns red and bites. A No Nibbla sign (class 184), found only in this level, ends the Nibbla's part near the exit trigger. 24 Kocos and 27 Lurchins are placed as food and obstacles, plus 16 decorative fish.
+The friendly Nibbla is class 181, and only one exists at a time (<code>Nibbla181_Init</code> <code>0x0806DF8C</code>). It hunts [[Koco]]s and [[Lurchin]]s within 29 px and eats them (it sends them message 0x1F, "eaten"). Its colour shows its mood and is selected from four palettes (<code>Nibbla_SetColour</code>); left hungry, it turns red and bites. A No Nibbla sign (class 184), found only in this level, ends the Nibbla's part near the exit trigger. 24 Kocos and 27 Lurchins are placed as food and obstacles, plus 16 decorative [[Background animals|fish]].
 
 == Enemies and objects ==
 * '''Enemies''': 27 [[Lurchin|Lurchins]] (classes 146, 147), 24 [[Koco|Kocos]] (classes 132, 133).

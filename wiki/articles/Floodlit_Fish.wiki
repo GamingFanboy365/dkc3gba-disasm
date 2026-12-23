@@ -19,7 +19,7 @@
 == Light and darkness ==
 Ten Gleamin' Breams are placed (<code>GleaminBream_Init</code> <code>0x080653B0</code>). The darkness is a room effect (<code>RoomFxFloodlitFish_Init</code> <code>0x08084DE0</code>) that draws a disc of light 144 pixels wide on background layer 2 around the lit fish.
 
-Enguarde's animal barrel is near the start, and the return points of both bonus rooms also start the Kongs as Enguarde. Both bonus rooms keep the animal friend. His No Animal sign gives a [[Banana Bunch]]. The cave is full of [[Lurchin]]s (45) and [[Koco]]s (28). One red Koco carries the K [[KONG letters|KONG letter]] and another carries a [[Bear Coin]]. Thirteen harmless ambient fish are also placed.
+Enguarde's animal barrel is near the start, and the return points of both bonus rooms also start the Kongs as Enguarde. Both bonus rooms keep the animal friend. His No Animal sign gives a [[Banana Bunch]]. The cave is full of [[Lurchin]]s (45) and [[Koco]]s (28). One red Koco carries the K [[KONG letters|KONG letter]] and another carries a [[Bear Coin]]. Thirteen harmless [[Background animals|background fish]] are also placed.
 
 == Exit room ==
 There is no [[Koin]] or end flag in the main room. An exit warp (class 48) leads to a separate record, <code>Exit Floodlit Fish</code> (record 152), which holds the Koin with the [[DK Coin]], the end flag, an auto-fire barrel and a [[Steel Barrel]] spawner for the Koin.

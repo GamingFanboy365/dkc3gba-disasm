@@ -19,7 +19,7 @@
 == Currents ==
 Thirteen water-current objects (class 56, <code>0x08076314</code>) are placed. They are found only in this level. Each one pushes the Kongs while they are inside its area. A room effect (<code>RoomFxRipcurlReef_Init</code> <code>0x080826CC</code>) animates the background tiles.
 
-The reef is lined with [[Lurchin]]s: 55 are placed, with 19 [[Koco]]s, four [[Bazza]] spawners and 12 harmless ambient fish. It is also reported to be the last level with Bazza and [[Bounty Bass]].
+The reef is lined with [[Lurchin]]s: 55 are placed, with 19 [[Koco]]s, four [[Bazza]] spawners and 12 harmless [[Background animals|background fish]]. It is also reported to be the last level with Bazza and [[Bounty Bass]].
 
 == Exit room ==
 There is no [[Koin]] or end flag in the main room. An exit warp (class 48) leads to the record <code>Exit Ripcurl Reef</code> (record 228). That room holds the Koin with the [[DK Coin]], the end flag, a Lurchin, a [[Steel Barrel]] spawner and a water-level trigger. It plays ''Cavern Caprice'' (song 20) instead of the level's theme and uses the tile set of [[Pot Hole Panic]].

@@ -75,7 +75,7 @@ The eight animals that only the DKC3 prototype has (e3 banks 106-113) are in bot
 * The two extra frog frames first appear in DKC2, so DKC3 took the set from DKC2, which had it from DKC1 [inference].
 * DKC3's code for them (`UnusedCritter_*`, `UnusedPatroller_*`, `UnusedPathCritter_*`) is in every version. The prototype
   has class entries (237-244) but places none; retail dropped the entries and the art.
-* The two ambient fish next to them (US banks 104/105) are also from DKC1 (128/129) and DKC2 (142/143). DKC3 does use those.
+* The three ambient fish next to them (US banks 104-106) are also from DKC1 (128-130) and DKC2 (142-144). DKC3 does use those.
 
 ## Other unused DKC3 sprites that come from the older games
 
@@ -236,6 +236,7 @@ Ellie have none.
 | 75 | (no user found) | 1 |  | 49 |
 | 104 | AmbientFish | 8 | 128 | 142 |
 | 105 | AmbientFish | 8 | 129 | 143 |
+| 106 | AmbientFish | 8 | 130 | 144 |
 | 107 | UnusedDkCoin | 16 |  | 294 (8 frames) |
 | 110 | SwankyDash | 8 |  | 296 |
 | 111 | (no user found) | 1 | 16 |  |

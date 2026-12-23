@@ -18,7 +18,7 @@
 == Overview ==
 The level has no flagpole of its own. The Kongs start at (55, 1207); at (1711, 1208) an invisible trigger (class 48, <code>ExitRoomWarp</code>) sends them to the room "Exit Bazza's Blockade" (record 150), where the [[Koin]] and the flagpole are. The exit room plays ''Cavern Caprice'' and shares the level's DK Coin bit and level-status slot.
 
-The level is completely under water: its four water-level placements put the surface at y = -10, above the top of the room. The 35 Bazza placements (class 105) are invisible spawners that each keep sending out rows of the barracudas (class 106). 16 small decorative fish (classes 241 and 243) swim in the background and have no hitbox. One red [[Koco]] (class 142) drops a [[Bear Coin]] when beaten. Enguarde's [[Animal Barrel]] is near the start.
+The level is completely under water: its four water-level placements put the surface at y = -10, above the top of the room. The 35 Bazza placements (class 105) are invisible spawners that each keep sending out rows of the barracudas (class 106). 16 small decorative [[Background animals|fish]] (classes 241 and 243) swim in the background and have no hitbox. One red [[Koco]] (class 142) drops a [[Bear Coin]] when beaten. Enguarde's [[Animal Barrel]] is near the start.
 
 == Enemies and objects ==
 * '''Enemies''': 35 [[Bazza]] spawners (class 105), 12 [[Koco|Kocos]] (classes 133, 134, 142).

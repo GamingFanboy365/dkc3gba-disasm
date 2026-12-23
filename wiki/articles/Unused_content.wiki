@@ -57,7 +57,7 @@ See [[Funky's challenges]].
 [[File:Unused_KastleKaosSwirl.png|thumb|The never-placed Kastle Kaos swirl (class 312, bank 259).]]
 Code without any class entry [ROM]:
 * '''Glimmer''' (<code>UnusedGlimmer_*</code>, Init <code>0x08018E0C</code>, Update <code>0x08018E90</code>), the angler fish who lights up Glimmer's Galleon in the GBA version of ''Donkey Kong Country 2''. He would swim behind the lead Kong with a beam of light. His code and beam tables are complete, but he has no class entry and nothing creates him [ROM].
-* Three unused '''critter groups''' at <code>0x08022680</code>-<code>0x08022E70</code>: <code>UnusedCritter</code> (five inits, walk states A-E), <code>UnusedPatroller</code> and <code>UnusedPathCritter</code> (a path follower with random pauses). The prototype still has class entries for them (prototype classes 237-244), but no room places them. They are the background animals of the first two games.
+* Three unused '''critter groups''' at <code>0x08022680</code>-<code>0x08022E70</code>: <code>UnusedCritter</code> (five inits, walk states A-E), <code>UnusedPatroller</code> and <code>UnusedPathCritter</code> (a path follower with random pauses). The prototype still has class entries for them (prototype classes 237-244), but no room places them. They are the [[Background animals|background animals]] of the first two games.
 * <code>UnusedHiddenActor</code> (<code>0x08022F90</code>) and an unused copy of the Bazaar/Bazooka NPC callbacks (<code>NpcBazooka_*</code>, <code>0x0809B93C</code>).
 * An unreferenced class-17 roll state (<code>0x0801F544</code>) and the only setter of <code>Barrel20_StateRoll</code> (<code>0x08020F04</code>), also unreferenced.
 

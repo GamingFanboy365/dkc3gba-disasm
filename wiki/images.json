@@ -843,7 +843,10 @@
   "path": "backgrounds/unused/map_029_after_BR1_Buzzer_Barrage.png",
   "ver": "us"
  },
- "Unused_kopter_fall.png": {"path": "sprites/bank_126_Kopter/anim_03/sheet.png", "ver": "us"},
+ "Unused_kopter_fall.png": {
+  "path": "sprites/bank_126_Kopter/anim_03/sheet.png",
+  "ver": "us"
+ },
  "Unused_dixie_head.png": {
   "path": "sprites/bank_301_unknown/anim_00/sheet.png",
   "ver": "us"
@@ -882,6 +885,14 @@
  },
  "Wrinkly_Kong_hut.png": {
   "path": "backgrounds/rooms/190_Wrinkly_Kong.png",
+  "ver": "us"
+ },
+ "Background_fish_orange.gif": {
+  "path": "sprites/bank_104_AmbientFish/anim_00/anim.gif",
+  "ver": "us"
+ },
+ "Background_fish_blue.gif": {
+  "path": "sprites/bank_105_AmbientFish/anim_00/anim.gif",
   "ver": "us"
  }
 }

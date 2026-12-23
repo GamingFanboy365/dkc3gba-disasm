@@ -1,0 +1,57 @@
+[[File:Background_fish_orange.gif|thumb|The orange background fish (bank 104).]]
+'''Background animals''' are small, harmless creatures that only decorate a level. The finished game shows three kinds of fish. It also holds the code for eight land animals that it never shows, left over from the first two games of the GBA series.
+
+== Fish ==
+[[File:Background_fish_blue.gif|thumb|The blue background fish (bank 105).]]
+{| class="wikitable"
+! Fish !! Class !! Bank !! Where !! Total
+|-
+| Orange || 241 || 104 || [[Bazza's Blockade]] (7), [[Fish Food Frenzy]] (3) || 10
+|-
+| Blue || 242 || 105 || [[Ripcurl Reef]] (4), [[Fish Food Frenzy]] (1) || 5
+|-
+| Tiny || 243 || 106 || [[Floodlit Fish]] (13), [[Fish Food Frenzy]] (12), [[Bazza's Blockade]] (9), [[Ripcurl Reef]] (8) || 42
+|}
+They swim back and forth and bob up and down. They have no hitbox, so the Kongs swim straight through them. They are drawn only while they are at least 12 pixels below the surface [ROM]. The numbers are the same in every version, the prototype included.
+
+They are not [[Koco]]s, which are enemies, nor the [[Gleamin' Bream]] that lights up Floodlit Fish.
+
+== Unused land animals ==
+[[File:Prototype_unused_critters.png|thumb|The parrot (prototype bank 109).]]
+The art of these eight is only in the [[Prototype (2005-05-06)|prototype]], where they also have actor classes, but no room places them. The final game dropped the art and the classes and kept the code, which nothing calls [ROM].
+{| class="wikitable"
+! Animal !! Prototype class !! Prototype bank !! What its code does
+|-
+| Lizard || 237 || 111 || Walks back and forth and turns around
+|-
+| Spider || 238 || 113 || Walks back and forth
+|-
+| Snake or low lizard || 239 || 112 || Crawls back and forth and turns around
+|-
+| Frog || 240 || 110 || Hops along and sits down at random
+|-
+| Rat || 241 || 108 || Runs back and forth, and at random stops and sits up on its hind legs
+|-
+| Parrot || 242 || 109 || Flies a set course
+|-
+| Bat || 243 || 106 || Flies a set course
+|-
+| Butterfly || 244 || 107 || Flutters along a path and rests for one to three seconds at certain points. At the end of the path it drifts off to the upper left
+|}
+In the GBA version of ''Donkey Kong Country 2'' the frog and the rat make sounds. In the final version of this game the rat's code still works out how loud its squeak should be, but the step that plays it is gone [ROM].
+
+== Where they come from ==
+* All eight land animals and all three fish are in the GBA versions of both ''Donkey Kong Country'' and ''Donkey Kong Country 2'', with the same drawings [ROM].
+* The first game uses all eight animals, mostly in its jungles and caves. Examples are the butterfly in Jungle Hijinxs, the bats in Reptile Rumble and the rats in Oil Drum Alley. The fish are in four underwater levels, such as Coral Capers.
+* The second game shows six of them, for example the rats in Pirate Panic and the frogs in Mudhole Marsh. The lizard and the snake-like animal were already unused there. The fish are in Lockjaw's Locker, Glimmer's Galleon and a bonus room of Lava Lagoon.
+
+== Technical details ==
+* Fish: <code>AmbientFish_Init</code> <code>0x08022EE8</code>, <code>AmbientFish_Update</code> <code>0x08022F04</code>, <code>AmbientFish_StateSwim</code> <code>0x08022F38</code>. The prototype's classes are 234 to 236, banks 103 to 105.
+* Land animals: <code>UnusedCritter_*</code> (lizard, spider, snake, frog, rat), <code>UnusedPatroller_*</code> (parrot, bat) and <code>UnusedPathCritter_*</code> (butterfly), <code>0x08022680</code>-<code>0x08022E70</code>.
+* The addresses are those of the US version.
+
+== See also ==
+* [[Unused content]]
+* [[Prototype (2005-05-06)]]
+
+[[Category:Unused content]]
