@@ -1289,6 +1289,9 @@ did not split the inits, so I named only the states it did split, as UnusedCritt
 UnusedPatroller_* / UnusedPathCritter_* [tentative]. These names describe what each state does, not
 which enemy it was.
 
+The art they were meant for is only in the prototype (e3 banks 106-113) and comes from DKC1/DKC2, where the same eight animals
+exist; see [`dkc1_dkc2_leftovers.md`](dkc1_dkc2_leftovers.md).
+
 ### ActorList_FindNone / ActorList_UnhideFound
 The search loop always ends with NULL. The caller then clears flag 0x40 on a NULL result, so it does
 nothing. Dixie_StateLevelEnd and others call it. It is probably a search that was left stubbed out.

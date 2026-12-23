@@ -843,6 +843,7 @@
   "path": "backgrounds/unused/map_029_after_BR1_Buzzer_Barrage.png",
   "ver": "us"
  },
+ "Unused_kopter_fall.png": {"path": "sprites/bank_126_Kopter/anim_03/sheet.png", "ver": "us"},
  "Unused_dixie_head.png": {
   "path": "sprites/bank_301_unknown/anim_00/sheet.png",
   "ver": "us"

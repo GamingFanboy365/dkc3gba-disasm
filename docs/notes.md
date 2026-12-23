@@ -1408,9 +1408,40 @@ EU and JP share the same code apart from text handling, which fits JP being buil
     (slanted snow), 101/104/392 (water patch). Each metatile set needs exactly the tiles its chars entry has.
   * Map 245 (ledges, tiles of Squirt's Showdown), maps 84 and 86 (blank), actor list 0 (empty), object list 155 (older draft
     of 154, Cotton-Top Cove, without hop zone 5). The prototype also has map 1 (older Lakeside piles).
+  * Dating the Cotton-Top draft: it is byte-identical in all four versions (e3 list 156), and the prototype already has the
+    newer list next to it (e3 155), so the draft is older than 6 May 2005. 14 of its 27 entries equal the final's, the rest
+    differ by a few pixels. No DKC1/DKC2 list matches it. Every other map has one copy, so it looks like a saved older
+    version that was packed by accident [inference].
 * **Sprite banks with no reference found** [tentative]: 111-113, 186, 192, 197, 241, 301, 307-309, 327, 369 (US/JP), 408, 423.
   Checked: class table, constant ids including shifts and branches, writes to the channel's bank field, data tables.
   Prototype-only art: e3 banks 106-113 (animals for the critter classes), 224, 287, 304, 365-369, 411-420.
+  * From the older GBA games, pixel for pixel [ROM]: e3 106-113 (DKC1 and DKC2), US 111, 112 and 408 (DKC1), 186 and 301
+    (DKC2). Full comparison: [`dkc1_dkc2_leftovers.md`](dkc1_dkc2_leftovers.md).
+  * e3 365-369 are five still pictures of fish, each with its own palette (e3 320-324). They sit between the title logo (364)
+    and the animated red `FrontendFish` (370) and `IntroSeaweed` (371), and are not in DKC1/DKC2: most likely early stills for
+    the underwater menu background, replaced by the red fish [inference]. Retail dropped the art but kept the five palettes
+    (332-336 in US, EU and JP) [ROM].
+  * e3 224 (21 frames) is Cranky in a white outfit, punching and kicking. It sits between his other banks (223, 225), so
+    perhaps an early idea for Cranky's Dojo [tentative].
+* **Unused animations inside used banks** [ROM scan; tentative]. US numbers, bank:animation. No animation script or direct
+  write of the number was found for the actors that use the bank, and the actors' scripts and writes give the same result in
+  EU, JP and the prototype:
+  * Kopter 126:0 (6 frames), 126:2 (3), 126:3 (5): Kopter with the blades folded up, and falling. Only the spin (1) plays.
+    The falling frames suggest that Kopter could once be beaten [inference].
+  * Knik-Knak 137:3 (3), Squawks 16:3 (2, facing the screen), Dixie 0:34 (4), Funky 351:1 (4, holding out a tool),
+    Banana Bird 394:3 (3), Dojo Kong 378:7-10 (4 each, small spinning "NG" discs), Swanky 219:3 (3, sparkle).
+  * Cranky 214:1 (6), 214:3 (1) and 215:3 (14, raising his cane; from DKC2 bank 226). 215:0 is played only by
+    `NpcCranky_StatePlayAnim`, whose starter `NpcCranky_StartAnim` nothing calls.
+  * 34 animation scripts have no pointer to them. About 30 are "hold frame 3" stubs for carrying barrels
+    (US `0x086EC73C`-`0x086ECA8C`); others are `0x086EC5BC`, `0x086ECAB4`, `0x086EDADC` and `0x086F2DDC`.
+* **Unused sound effects** [ROM scan]. Every call of the sfx functions was followed to its id; ids kept in tables (cave crystals
+  0xB7-0xBA) and engine sounds were read by hand. No player was found for:
+  * US, EU and JP: 0x06, 0x07, 0x4F, 0x84, 0x98 (all from DKC2; 0x06 also in DKC1), 0xBB (0.5 s, right after the four crystal
+    notes) and 0xC2 (1.2 s).
+  * Prototype: 0x06, 0x84, 0xB2, 0xB3, 0xBB, 0xBC, 0xBF, 0xC0, 0xC1. There 0x07 plays in `MapVolcano_StateRise` and 0x4F in
+    `Dixie_StateTeamUp`/`Kiddy_StateTeamUp`; 0x98 is called only by the unused link menu.
+  * 0x3D is called only by the unused toboggan.
+  * Limit: 18 ARM and library functions could not be followed.
 
 * **Unused actor classes** [ROM]: class 35 **RotatableBarrel** (turn with Left/Right in 1/8 steps, fire with A, with
   an optional 5-to-1 countdown that fires it automatically), class 312 **KastleKaosSwirl** (a green swirl) and class

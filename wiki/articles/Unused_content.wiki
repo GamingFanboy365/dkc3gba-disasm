@@ -66,7 +66,7 @@ Code without any class entry [ROM]:
 * '''Zone types with no data''': 6 (rope drop-off), 8 (Squitter web platform shrink), 9 (an "unused toboggan" zone), <code>0xB</code> (free-camera zone); types <code>0xC</code>, <code>0xD</code> and <code>0x18</code> also have no reader in any version. Wall type <code>0x11</code> has no data and no code [ROM]. See [[Room object lists]].
 * In the wall and map-surface records (group 5), every height and every point height step is 0 in every version, so all surfaces are flat and the sloped-top code is never exercised [ROM].
 * '''Map data''': [[Surf's Up]] carries 48 type-1 path points for the unregistered room effect below, and Cliffside Blast has one stray path point [ROM]. See [[Map data]].
-* '''An older Cotton-Top Cove map''' [ROM]: object list 155 is a draft of the [[Cotton-Top Cove]] map's list (154). It has 27 entries instead of 28, because one hop zone (id 5) is missing, and many outlines are a few pixels off. No record uses it, in any version.
+* '''An older Cotton-Top Cove map''' [ROM]: object list 155 is a draft of the [[Cotton-Top Cove]] map's list (154). It has 27 entries instead of 28, because one hop zone (id 5) is missing, and many outlines are a few pixels off. No record uses it, in any version. The prototype of May 2005 already has both lists, so the draft is older than that. It looks like a saved older copy that was packed by accident [inference].
 * Level record fields <code>+0x18</code> and <code>+0x24</code> have no reader in any version; flags <code>0x2000</code> and <code>0x4000</code> are always tested together with the same effect [ROM].
 * '''Swanky's Dash''': retail floor texture 0 is used by no room; it is byte-identical to the prototype's texture 0, which the prototype uses [ROM].
 
@@ -93,7 +93,7 @@ Code without any class entry [ROM]:
 |}
 [[File:Unused_dixie_head.png|thumb|A talking Dixie head no code uses (bank 301).]]
 * '''Sprites no code uses''' [ROM; tentative: no code, class or placement names them, but an id could still be calculated somewhere]. Banks (US):
-** 301: a big Dixie head in four talking frames. It is not in the prototype.
+** 301: a big Dixie head in four talking frames. It comes from the GBA version of ''Donkey Kong Country 2'' and is not in the prototype.
 ** 307 and 308: tiny Dixie and Kiddy tumbling, five frames each.
 ** 309: a small cannon on a wooden base.
 ** 327: one more world-map waterfall, nine frames.
@@ -108,6 +108,22 @@ Code without any class entry [ROM]:
 * Every animation's header byte <code>+1</code> is 1 and never read; animation bank header bytes <code>+3</code>, <code>+6</code> and <code>+7</code> are always <code>0xCD</code>, which looks like uninitialised-memory fill from the asset tool [ROM; tentative]. See [[Animation bank format]].
 * Text control codes <code>0x0F</code>-<code>0x12</code> are icon entries without a sprite; <code>0x0F</code> follows "Kiddy Kong" in the US/EU/prototype text and draws nothing [ROM].
 [[File:Unused_hidden_Mekanos_art.png|thumb|Layer 2 of Bazooka Bear's bunker: an earlier Mekanos map image.]]
+
+== Unused animations ==
+[[File:Unused_kopter_fall.png|thumb|Kopter falling, an animation no code plays (bank 126, animation 3).]]
+These belong to sprites the game does use, but no code was found that plays them, in any version [ROM; tentative]:
+* '''[[Kopter]]''': three animations with its blades folded up, one of them falling. Kopter cannot be beaten in the game, so it may once have been possible [inference].
+* '''Cranky''': raising his cane (14 frames, taken from the GBA version of ''Donkey Kong Country 2''), and two short ones of him bent over.
+* '''Funky''': holding out a tool, four frames.
+* '''Squawks''': two frames facing the screen.
+* '''Cranky's Dojo''': four sets of small spinning discs marked "NG".
+* Short ones for Dixie (4 frames), Knik-Knak (3), the Banana Bird (3) and a sparkle stored with Swanky (3).
+
+== Leftovers from the earlier games ==
+The game was built on the GBA versions of ''Donkey Kong Country'' and ''Donkey Kong Country 2'', and some of their data is still in it without being used [ROM]:
+* '''Sprites''': a white plus sign, corner cursors and a burst from the first game (banks 111, 112 and 408); a sparkle and the talking Dixie head from the second (186 and 301). The prototype also has the eight animals listed under [[#Prototype-only leftovers|Prototype-only leftovers]].
+* '''Sound effects''': the first 170 effects all come from the second game. Five of them are never played; see [[#Sound|Sound]].
+* '''Game code''': the prototype uses A5NE, the code of the American ''Donkey Kong Country''.
 
 == Unreferenced code ==
 {| class="wikitable"
@@ -151,6 +167,7 @@ Smaller leftovers, all versions unless stated [ROM]:
 * Song events 4 and 9 occur in no song; controller <code>0x18</code> is used (song 2, tracks 1 and 8) but has no effect; controller <code>0x64</code> is written to a table nothing reads [ROM]. See [[Sound driver]].
 * Songs 7, 15, 16 and 26 are used by no level record; their names show that code starts them [ROM].
 * The prototype's song 13 (12 tracks) was cut [ROM].
+* '''Unused sound effects''': no code was found that plays effects <code>0x06</code>, <code>0x07</code>, <code>0x4F</code>, <code>0x84</code>, <code>0x98</code>, <code>0xBB</code> and <code>0xC2</code> in retail [ROM]. The first five are left over from ''Donkey Kong Country 2''. The prototype still plays <code>0x07</code> for the rising volcano on the world map and <code>0x4F</code> when the Kongs team up.
 
 == Debugging leftovers ==
 * The internal room names (US from <code>0x080E2734</code>, EU <code>0x080E38FC</code>, JP <code>0x080E3D78</code>) are never displayed [ROM].
@@ -160,7 +177,7 @@ See [[Debug features]].
 == Prototype-only leftovers ==
 [ROM, see [[Prototype (2005-05-06)]]]
 [[File:Prototype_unused_critters.png|thumb|One of the animals that only the prototype has: a parrot (prototype bank 109).]]
-* '''Sprites that retail dropped''' (prototype bank numbers): eight small animals, 106 to 113, among them a purple butterfly, a rat, a blue and green parrot, a frog, a lizard, a snake and a spider. They belong to the unused critter classes above; retail kept the code but not the art. Five aquarium fish (365 to 369), a steel barrel spinning in a splash (287), a Kong in a white and green outfit (224, 21 frames) and several kinds of debris (411 to 420) are not in retail either, and nothing in the prototype seems to use them [tentative].
+* '''Sprites that retail dropped''' (prototype bank numbers): eight small animals, 106 to 113, among them a purple butterfly, a rat, a blue and green parrot, a frog, a lizard, a snake and a spider. They belong to the unused critter classes above; retail kept the code but not the art. All eight are leftovers: the same drawings are in the GBA versions of ''Donkey Kong Country'' and ''Donkey Kong Country 2'' [ROM]. Five still pictures of fish (365 to 369, probably early art for the underwater menu background; retail still has their palettes), a steel barrel spinning in a splash (287), Cranky in a white outfit punching and kicking (224, 21 frames, perhaps an early idea for [[Cranky's Dojo]]) and several kinds of debris (411 to 420) are not in retail either, and nothing in the prototype seems to use them [tentative].
 * A line-drawn placeholder for the Banana Queen's scene (bank 304): rough yellow outlines around a sun.
 * An older second layer for [[Lakeside Limbo]] (map 1): the wooden piles, with 136 of 3120 cells different from retail. No prototype record uses it.
 * A link-cable library for up to four players, an unused link lobby screen and an unused team-select screen; see [[Multiplayer]].

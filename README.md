@@ -123,6 +123,8 @@ The output is ROM-derived, so `extracted/` is ignored by git; never commit it.
   prototype differences and music track names (each item marked as verified in the ROMs or reported)
 * [`docs/game_facts.md`](docs/game_facts.md): game facts (characters, worlds, items, changes from the SNES version),
   collected as source material for the planned wiki articles
+* [`docs/dkc1_dkc2_leftovers.md`](docs/dkc1_dkc2_leftovers.md): sprites, sounds and backgrounds shared with or left over from
+  the DKC1 and DKC2 GBA games, and how their archive formats differ
 * [`docs/learn/`](docs/learn/README.md): learn Japanese, French, German, Spanish or Italian from the game's own script
 * `docs/levels_{us,eu,jp,e3}.txt`: level table dumps (with decoded fields)
 * `docs/songs_{us,eu,jp,e3}.txt`: music song header lists
