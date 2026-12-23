@@ -1622,7 +1622,8 @@ group, class and player-data field numbers) are not listed.
     bank lacks it, so there Kiddy appears at the end. JP writes 0xFE0F; the `ldrb` reads the low byte, so it works too.
   - 0x10-0x12 occur in no Latin bank. JP's 0xFE10 / 0xFE11 / 0xFE12 (number, player name, second number) are replaced
     by StrReplace before drawing [tentative: the 0x10-0x12 entries are placeholders for them].
-  - The French bank has 0x09 twice, which would draw a Right-arrow icon inside a sentence (a likely text bug).
+  - The French bank has 0x09 twice, which would draw a Right-arrow icon (a likely text bug): after the question in
+    string 218 and after a rank name in string 424.
   - No text bank uses the button icons otherwise.
   - Icon graphics are identical in all versions.
 

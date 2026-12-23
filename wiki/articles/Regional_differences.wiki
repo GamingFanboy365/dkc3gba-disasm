@@ -20,7 +20,7 @@
 ** Music Player: song 10 is "Banana Queen" in US and "Jungle Ambience" in EU English and in JP (whose Music Player list is in English). The EU French, German, Spanish and Italian names still mean "Banana Queen" (e.g. "Reine des bananes").
 ** Cranky on finding Krematoa: "I bet you cheeky monkeys used the Nintendo Power guide!" (US) against "...used the Nintendo Official Magazine UK!" (EU).
 ** "RATING: " against "RATING : " on the All-Time Greats screen.
-* The French bank uses control code <code>0x09</code> twice, which would draw a Right-arrow icon inside a sentence (a likely text bug) [ROM].
+* The French bank uses control code <code>0x09</code> twice, which would draw a Right-arrow icon (a likely text bug): after the question in string 218 and after a rank name in string 424 [ROM].
 * '''Inline text icons''': 13 entries in US/EU, 17 in JP (JP adds codes <code>0xFE0F</code>-<code>0xFE12</code>, which can never match because the lookup compares one byte) [ROM].
 * '''Credits''' [ROM, text bank]: EU names the original DKC3 team in full and adds Mark Wilson and a "EUROPEAN LOCALIZATION" block (German, French, Spanish and Italian translators). Its music credit reads "MUSIC SCORE & SE" where US has "& SOUND". See [[Credits]].
 * Japan (reported): a redesigned title logo, and the title text is shifted left, off centre.
