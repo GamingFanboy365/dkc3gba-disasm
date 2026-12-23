@@ -3762,11 +3762,11 @@
 0807DCDC thumb RoomFxKnautilus_Frame
 0807DCF0 thumb RoomFxKnautilus_SetOffset
 0807DD00 thumb RoomFxKnautilus_GetOffset
-0807DD10 thumb RoomFxKnautilus_SetBob
-0807DD24 thumb RoomFxKnautilus_GetBobSpeed
+0807DD10 thumb RoomFxKnautilus_SetConveyor
+0807DD24 thumb RoomFxKnautilus_GetConveyorSpeed
 0807DD34 thumb RoomFxKnautilus_GetDelta
 0807DD48 thumb RoomFxKnautilus_SetupHdma
-0807DD68 thumb RoomFxKnautilus_StepBob
+0807DD68 thumb RoomFxKnautilus_StepConveyor
 0807DD98 thumb RoomFxKnautilus_DrawBg1
 0807DE4C thumb RoomFxRipcurlReef_DrawBg3
 0807DF94 thumb RoomFxMurkyMill_SetWobble
@@ -4258,7 +4258,7 @@
 08089C28 thumb WorldMap_IsAtVehicleDock
 08089C58 thumb MapVehicle_Dock
 08089CA4 thumb WorldMap_UpdateActorLayer
-08089CFC thumb WorldMap_CheckZone19
+08089CFC thumb WorldMap_CheckRocksAndFalls
 08089D50 thumb MapVolcano_Init
 08089D8C thumb MapVolcano_Update
 08089D98 thumb MapVolcano_Destroy

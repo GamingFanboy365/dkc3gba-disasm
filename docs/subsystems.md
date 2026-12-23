@@ -1654,7 +1654,7 @@ barrels and 0 for these classes.
   - room 38 Barbos's Barrier (RoomFxBarbos);
   - room 31 Bleak's House (BG0 priority split);
   - room 25 Kaos Karnage (WIN0/WIN1 windows draw the head's laser beam);
-  - room 56 Knautilus: BG1 conveyor floor; the state +0 offset (the RoomFxKnautilus_*Bob routines) is the floor's
+  - room 56 Knautilus: BG1 conveyor floor; the state +0 offset (the RoomFxKnautilus_*Conveyor routines) is the floor's
     offset, drawn by RoomFxKnautilus_DrawBg1, and K. Roolenstein reads its delta.
 - Barbos effect: state 0x4C8 bytes, with fields +0x250 mode, +0x254 BG2 y offset (moved by Barbos_OpMoveToY), +0x25C phase, +0x25D ripple sign, +0x260 player line.
 - Floodlit Fish: BG2 holds a 144-px light disc. It is positioned per scanline with BG2HOFS/VOFS. Lines outside the disc point at a blank row.
@@ -1740,8 +1740,8 @@ marked [tentative].
   - Type 3: Solid_CollideTopBox.
   - Type 4: Solid_CollideBoxNoCeiling [tentative].
 - Zones_*: zone type 5 is a hang grip and type 6 is a climb grip, both on a 24-px grid phase. Zone
-  types used on the world map are 0xE (hop), 0x17 (actor layer) and 0x19 (WorldMap_CheckZone19,
-  [tentative]).
+  types used on the world map are 0xE (hop), 0x17 (actor layer) and 0x19 (rocks and waterfalls,
+  WorldMap_CheckRocksAndFalls).
 
 ### World map
 - Map state (gWorldMap 0x03001214) fields:

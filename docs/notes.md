@@ -586,7 +586,7 @@ Decoded for `tools/extract_levels.py` (US addresses).
   | 0x12 | 3 | Funky's challenges. **id 0** = start/safe zone (`FunkyKong_IsInSafeZone` in Cobra Track 1; `FunkyMine_IsInStartZone`; a mine brought back by the thief returns home). **id 1** = disposal zone (`FunkyMine_StateTowed`: go to `Polygon_GetCentroid`, then disarmed). Cobra Track 1/2 |
   | 0x13 | 10 | water pool in Krack Shot Kroc (and its BR2): the crosshair shot splashes (`CrosshairShot_StateFlyIn`) |
   | 0x17 | 37 | world-map sprite layer = zone id (all 3), used while roaming (`WorldMapKong/Partner_UpdateLayer`, `WorldMap_UpdateActorLayer`) |
-  | 0x19 | 6 | world-map trigger (`WorldMap_CheckZone19`). Inside an id-2 zone it returns 2 on every frame (map Kong: `+0x12A += 0x10`). On the frame after leaving an id-1 zone it returns 1 (hovercraft/turbo ski: `+0x10C = 0x100`) [tentative: visible effect]. Main map and Kaos Kore |
+  | 0x19 | 6 | **rocks and waterfalls on the world map** (`WorldMap_CheckRocksAndFalls`). Id 1 = the three rows of rocks on the main map: on the frame after leaving one, the hovercraft and turbo ski get vertical speed `0x100` (`+0x10C`), so they hop off the rocks. Id 2 = waterfalls (two on the main map, one in Kaos Kore; each lies on a class-349 `MapWaterfall`): the turbo ski's y speed (`+0x108`) grows by 0x12 per frame, and once it points down the ski is put 12 px past the foot with its height set so that it falls there. A map Kong's y speed (`+0x12A`) grows by 0x10 |
 
   * Camera-zone id bits:
     * Camera (`Camera_ClampToZone` `0x08000E68`): `1` top, `2` bottom, `4` left, `8` right edge of the zone.
@@ -1775,8 +1775,11 @@ the MediaWiki articles (`wiki/`), boss hit counts, the hit-code map, Banana Bird
 
 * Level record `+0x18` / `+0x24` and class 3 placement `+0x14`: confirmed unread in every version; their meaning
   cannot be found from the code. Flags 0x2000 / 0x4000: identical rope-phase effect; why two exist is unknown.
-* The type-0x19 map trigger's visible effect. (Zone types 0xC / 0xD / 0x18 and wall type 0x11: confirmed unused.)
+* Zone types 0xC / 0xD / 0x18 and wall type 0x11: confirmed unused.
 * Sound controllers 0x18 / 0x64: confirmed no effect / write-only; intended purpose unknown.
-* The 162-byte block at e3 `0x08FA0000` inside the stale tail.
+* The origin of the 162-byte block at e3 `0x08FA0000` inside the stale tail. It is 81 halfwords, five rows of 16 and a
+  0: row 1 is 1, 1, eight zeros, 1, 2, 5, 0xA, 0x14, 0x28; rows 2-5 are 0xEEEE >> 15 ... 0xEEEE >> 0 (1, 3, 7, 0xE, ...),
+  but row 2 starts with 0x7777. No pointer and no other copy in any version, so it was probably written over the ROM
+  image from outside, like EU's AGBPrint log [tentative].
 * Tentative names: all US/EU/JP names are verified. Three prototype libgloss stubs stay [tentative] because the
   code can't decide them: `_kill`/`_exit` are byte-identical, and `_unlink` could equally be `_link`.

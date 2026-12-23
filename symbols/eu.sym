@@ -3936,16 +3936,16 @@
 08080928 RoomFxKaos_EnableWindows        ; WIN0/WIN1 setup, both windows on, HDMA channels enabled (KaosHead_StateLaser)
 08080998 RoomFxKaos_DisableWindows       ; windows and HDMA off
 080809CC RoomFxKaos_UpdateWindows        ; draws the head laser: window spans per line from class 251 down the screen, colour ramp lines
-08080B2C RoomFxKnautilus_Init            ; Knautilus (K. Roolenstein fight): BG1 scroll HDMA, offset 0, no bob
-08080B60 RoomFxKnautilus_Frame           ; frame hook: RoomFxKnautilus_DrawBg1 (per-line BG1 scroll with the bob)
+08080B2C RoomFxKnautilus_Init            ; Knautilus (K. Roolenstein fight): BG1 scroll HDMA, conveyor offset 0, stopped
+08080B60 RoomFxKnautilus_Frame           ; frame hook: steps the conveyor, RoomFxKnautilus_DrawBg1 (per-line BG1 scroll)
 08080B74 RoomFxKnautilus_SetOffset       ; state +0 = value
 08080B84 RoomFxKnautilus_GetOffset       ; unreferenced, missed by generator
-08080B94 RoomFxKnautilus_SetBob          ; (speed, frames): +8 speed, +0xC frames until it reverses
-08080BA8 RoomFxKnautilus_GetBobSpeed     ; state +8
+08080B94 RoomFxKnautilus_SetConveyor     ; (speed, frames): conveyor floor speed (+8) and frames until it reverses (+0xC)
+08080BA8 RoomFxKnautilus_GetConveyorSpeed; state +8
 08080BB8 RoomFxKnautilus_GetDelta        ; offset change since last frame (used by KRoolenstein_Update)
 08080BCC RoomFxKnautilus_SetupHdma       ; HDMA on BG1HOFS
-08080BEC RoomFxKnautilus_StepBob         ; offset += speed; when the frame count runs out the speed reverses for 60 frames
-08080C1C RoomFxKnautilus_DrawBg1         ; Knautilus frame hook (RoomFxKnautilus_Frame): BG1 per-line HOFS/VOFS table by HDMA: above line 0x88 - BG y the camera scroll with a +/-4 px sine sway; below it the perspective floor, x offset by the conveyor offset (RoomFxKnautilus_StepBob) and widening each line [emu]
+08080BEC RoomFxKnautilus_StepConveyor    ; floor offset += speed; when the frame count runs out the speed reverses for 60 frames
+08080C1C RoomFxKnautilus_DrawBg1         ; Knautilus frame hook (RoomFxKnautilus_Frame): BG1 per-line HOFS/VOFS table by HDMA: above line 0x88 - BG y the camera scroll with a +/-4 px sine sway; below it the perspective floor, x offset by the conveyor offset (RoomFxKnautilus_StepConveyor) and widening each line [emu]
 08080CD0 RoomFxRipcurlReef_DrawBg3       ; (push x, push y): writes the HDMA channel-1 buffer (BG3 offsets) in 16-line bands with per-band sine wobble (tables 0x080E1F08/0x080E1F28) and drifts the base by the current
 08080E18 RoomFxMurkyMill_SetWobble       ; (state, amp x, amp y, speed): +4/+8 amplitudes, +0 phase step, phase +0xC -= 0x4000
 08080E34 RoomFxMurkyMill_DrawShape       ; (state, screen x, screen y): BG2HOFS/VOFS table for a 0xC6-line shape at the anchor with sin/cos wobble; lines outside are hidden (RoomFxMurkyMill_HideBg2 rows)
@@ -4467,7 +4467,7 @@
 0808DF1C WorldMap_IsAtVehicleDock        ; main map and current node == gGameState+0xD0
 0808DF4C MapVehicle_Dock                 ; (node): current vehicle -> ReturnToDock (4: Park); gGameState+0xD0 = node
 0808DF98 WorldMap_UpdateActorLayer       ; (actor): every channel's layer from 0x03000320, or zone type 0x17 +0x1A (vehicles 1-3)
-0808DFF0 WorldMap_CheckZone19            ; (&prev zone, x, y): zone type 0x19 at the point stored in *prev; 2 every frame inside id 2, 1 on the frame after leaving id 1, else 0 (map Kong +0x12A, MapHovercraft/MapTurboSki +0x10C)
+0808DFF0 WorldMap_CheckRocksAndFalls     ; (&prev zone, x, y): zone type 0x19 at the point, stored in *prev; 2 every frame inside id 2 (a waterfall), 1 on the frame after leaving id 1 (a row of rocks), else 0. Rocks: hovercraft and turbo ski get vertical speed 0x100 (hop). Waterfall: the turbo ski's y speed grows by 0x12 per frame, and once it points down the ski falls off to the foot; a map Kong's y speed grows by 0x10
 0808E044 MapVolcano_Init                 ; class 354: volcano that rises on the main world map (bank 0x154); already risen if flag 0x65 [anim]
 0808E080 MapVolcano_Update               ; class 354
 0808E08C MapVolcano_Destroy              ; class 354; bx lr stub, missed by generator

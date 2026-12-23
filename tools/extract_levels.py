@@ -133,8 +133,8 @@ ZONE_TYPES = {
     0x17: "world-map sprite layer: actors inside take the zone id as their layer (WorldMapKong/Partner_UpdateLayer, "
           "WorldMap_UpdateActorLayer)",
     0x18: "no reader found [no data]",
-    0x19: "world-map trigger: WorldMap_CheckZone19 reports entering an id-2 zone (map Kong +0x12A += 0x10) or "
-          "leaving an id-1 zone (hovercraft/turbo ski +0x10C = 0x100) [tentative: effect]",
+    0x19: "world-map rocks and waterfalls (WorldMap_CheckRocksAndFalls): id 1 = row of rocks (the hovercraft and turbo "
+          "ski hop when they leave it), id 2 = waterfall (pushes the turbo ski back down until it falls to the foot)",
 }
 CAMERA_ZONE_BITS = {0x01: "camera top >= zone top", 0x02: "camera bottom <= zone bottom",
                     0x04: "camera left >= zone left", 0x08: "camera right <= zone right",

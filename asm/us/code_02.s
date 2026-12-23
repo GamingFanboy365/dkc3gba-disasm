@@ -27933,12 +27933,12 @@ KRoolenstein_OpSetRoomFx:
 	beq _0802D5FC
 	movs r0, #0x80
 	movs r1, #0x1e
-	bl RoomFxKnautilus_SetBob
+	bl RoomFxKnautilus_SetConveyor
 	b _0802D604
 _0802D5FC:
 	movs r0, #0
 	movs r1, #0
-	bl RoomFxKnautilus_SetBob
+	bl RoomFxKnautilus_SetConveyor
 _0802D604:
 	movs r1, #0xd8
 	lsls r1, r1, #1

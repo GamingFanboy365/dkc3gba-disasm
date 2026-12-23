@@ -28641,7 +28641,7 @@ RoomFxKnautilus_Init:
 	movs r0, #0
 	strh r0, [r4, #0x10]
 	movs r1, #0
-	bl RoomFxKnautilus_SetBob
+	bl RoomFxKnautilus_SetConveyor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -28682,8 +28682,8 @@ RoomFxKnautilus_GetOffset:
 _0807DD0C:
 	.word gRoomFxState
 
-	thumb_func_start RoomFxKnautilus_SetBob
-RoomFxKnautilus_SetBob:
+	thumb_func_start RoomFxKnautilus_SetConveyor
+RoomFxKnautilus_SetConveyor:
 	ldr r2, _0807DD20 @ =gRoomFxState
 	ldr r2, [r2]
 	ldr r2, [r2]
@@ -28695,8 +28695,8 @@ RoomFxKnautilus_SetBob:
 _0807DD20:
 	.word gRoomFxState
 
-	thumb_func_start RoomFxKnautilus_GetBobSpeed
-RoomFxKnautilus_GetBobSpeed:
+	thumb_func_start RoomFxKnautilus_GetConveyorSpeed
+RoomFxKnautilus_GetConveyorSpeed:
 	ldr r0, _0807DD30 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -28737,8 +28737,8 @@ RoomFxKnautilus_SetupHdma:
 _0807DD64:
 	.word 0x04000014
 
-	thumb_func_start RoomFxKnautilus_StepBob
-RoomFxKnautilus_StepBob:
+	thumb_func_start RoomFxKnautilus_StepConveyor
+RoomFxKnautilus_StepConveyor:
 	push {lr}
 	adds r1, r0, #0
 	ldr r2, [r1, #8]
@@ -28751,10 +28751,10 @@ RoomFxKnautilus_StepBob:
 	ldr r0, [r1, #0xc]
 	cmp r0, #0
 	bne _0807DD8E
-	bl RoomFxKnautilus_GetBobSpeed
+	bl RoomFxKnautilus_GetConveyorSpeed
 	rsbs r0, r0, #0
 	movs r1, #0x3c
-	bl RoomFxKnautilus_SetBob
+	bl RoomFxKnautilus_SetConveyor
 	b _0807DD92
 _0807DD8E:
 	subs r0, #1
@@ -28785,7 +28785,7 @@ RoomFxKnautilus_DrawBg1:
 	lsls r0, r0, #0x10
 	asrs r6, r0, #0x16
 	adds r0, r5, #0
-	bl RoomFxKnautilus_StepBob
+	bl RoomFxKnautilus_StepConveyor
 	movs r2, #0
 	ldr r3, _0807DE48 @ =gBackground
 	ldr r0, [r3]

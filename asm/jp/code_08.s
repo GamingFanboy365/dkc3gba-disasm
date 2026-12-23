@@ -2177,7 +2177,7 @@ RoomFxKnautilus_Init:
 	movs r0, #0
 	strh r0, [r4, #0x10]
 	movs r1, #0
-	bl RoomFxKnautilus_SetBob
+	bl RoomFxKnautilus_SetConveyor
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -2218,8 +2218,8 @@ RoomFxKnautilus_GetOffset:
 _08081034:
 	.word gRoomFxState
 
-	thumb_func_start RoomFxKnautilus_SetBob
-RoomFxKnautilus_SetBob:
+	thumb_func_start RoomFxKnautilus_SetConveyor
+RoomFxKnautilus_SetConveyor:
 	ldr r2, _08081048 @ =gRoomFxState
 	ldr r2, [r2]
 	ldr r2, [r2]
@@ -2231,8 +2231,8 @@ RoomFxKnautilus_SetBob:
 _08081048:
 	.word gRoomFxState
 
-	thumb_func_start RoomFxKnautilus_GetBobSpeed
-RoomFxKnautilus_GetBobSpeed:
+	thumb_func_start RoomFxKnautilus_GetConveyorSpeed
+RoomFxKnautilus_GetConveyorSpeed:
 	ldr r0, _08081058 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -2273,8 +2273,8 @@ RoomFxKnautilus_SetupHdma:
 _0808108C:
 	.word 0x04000014
 
-	thumb_func_start RoomFxKnautilus_StepBob
-RoomFxKnautilus_StepBob:
+	thumb_func_start RoomFxKnautilus_StepConveyor
+RoomFxKnautilus_StepConveyor:
 	push {lr}
 	adds r1, r0, #0
 	ldr r2, [r1, #8]
@@ -2287,10 +2287,10 @@ RoomFxKnautilus_StepBob:
 	ldr r0, [r1, #0xc]
 	cmp r0, #0
 	bne _080810B6
-	bl RoomFxKnautilus_GetBobSpeed
+	bl RoomFxKnautilus_GetConveyorSpeed
 	rsbs r0, r0, #0
 	movs r1, #0x3c
-	bl RoomFxKnautilus_SetBob
+	bl RoomFxKnautilus_SetConveyor
 	b _080810BA
 _080810B6:
 	subs r0, #1
@@ -2321,7 +2321,7 @@ RoomFxKnautilus_DrawBg1:
 	lsls r0, r0, #0x10
 	asrs r6, r0, #0x16
 	adds r0, r5, #0
-	bl RoomFxKnautilus_StepBob
+	bl RoomFxKnautilus_StepConveyor
 	movs r2, #0
 	ldr r3, _08081170 @ =gBackground
 	ldr r0, [r3]
@@ -23604,7 +23604,7 @@ MapHovercraft_Update:
 	adds r0, r4, r5
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl WorldMap_CheckZone19
+	bl WorldMap_CheckRocksAndFalls
 	cmp r0, #1
 	bne _0808B36A
 	movs r0, #0x86
@@ -24626,7 +24626,7 @@ MapTurboSki_Update:
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	adds r0, r5, #0
-	bl WorldMap_CheckZone19
+	bl WorldMap_CheckRocksAndFalls
 	cmp r0, #1
 	beq _0808BB22
 	cmp r0, #1
@@ -27213,7 +27213,7 @@ WorldMapKong_Update:
 	adds r0, #0xfc
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl WorldMap_CheckZone19
+	bl WorldMap_CheckRocksAndFalls
 	cmp r0, #1
 	bls _0808CF66
 	cmp r0, #2
@@ -30087,8 +30087,8 @@ _0808E48C:
 _0808E490:
 	.word gSpriteDefaultOrder
 
-	thumb_func_start WorldMap_CheckZone19
-WorldMap_CheckZone19:
+	thumb_func_start WorldMap_CheckRocksAndFalls
+WorldMap_CheckRocksAndFalls:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0

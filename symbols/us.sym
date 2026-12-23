@@ -4956,14 +4956,14 @@
 0807FD24 RoomFxKaos_EnableWindows        ; WIN0/WIN1 setup, both windows on, HDMA channels enabled (KaosHead_StateLaser)
 0807FD94 RoomFxKaos_DisableWindows       ; windows and HDMA off
 0807FDC8 RoomFxKaos_UpdateWindows        ; draws the head laser: window spans per line from class 251 down the screen, colour ramp lines
-0807FF28 RoomFxKnautilus_Init            ; Knautilus (K. Roolenstein fight): BG1 scroll HDMA, offset 0, no bob
-0807FF5C RoomFxKnautilus_Frame           ; frame hook: RoomFxKnautilus_DrawBg1 (per-line BG1 scroll with the bob)
+0807FF28 RoomFxKnautilus_Init            ; Knautilus (K. Roolenstein fight): BG1 scroll HDMA, conveyor offset 0, stopped
+0807FF5C RoomFxKnautilus_Frame           ; frame hook: steps the conveyor, RoomFxKnautilus_DrawBg1 (per-line BG1 scroll)
 0807FF70 RoomFxKnautilus_SetOffset       ; state +0 = value
-0807FF90 RoomFxKnautilus_SetBob          ; (speed, frames): +8 speed, +0xC frames until it reverses
-0807FFA4 RoomFxKnautilus_GetBobSpeed     ; state +8
+0807FF90 RoomFxKnautilus_SetConveyor     ; (speed, frames): conveyor floor speed (+8) and frames until it reverses (+0xC)
+0807FFA4 RoomFxKnautilus_GetConveyorSpeed; state +8
 0807FFB4 RoomFxKnautilus_GetDelta        ; offset change since last frame (used by KRoolenstein_Update)
 0807FFC8 RoomFxKnautilus_SetupHdma       ; HDMA on BG1HOFS
-0807FFE8 RoomFxKnautilus_StepBob         ; offset += speed; when the frame count runs out the speed reverses for 60 frames
+0807FFE8 RoomFxKnautilus_StepConveyor    ; floor offset += speed; when the frame count runs out the speed reverses for 60 frames
 030011D8 gRoomFxState                    ; data. pointer to a 12-byte holder (RoomFxState_Alloc); its +0 is the current room effect's state block
 030011DC gDepthGradientOn                ; data. u8: DepthGradient_Update draws the gradient when set
 086EF33C gCheatCodes                     ; data. 7 cheat codes, 12-byte records {char code[8], u16 gGameState+4 bit}
@@ -4988,7 +4988,7 @@
 0300120C gRoomFxUnused                   ; data. pointer: state of an unreferenced room effect (code 0x08086C70-0x080870F8; RoomFxUnused_DrawBubbles)
 03001210 gWorldMapEvent                  ; data. pointer: world-map scripted event state (WorldMapEvent_Init; events 1-8: log, cable car, fuse, Knautilus, uncover, K. Rool escape, cannon, bird flight)
 03001214 gWorldMap                       ; data. pointer: world-map state: +0 state, +8 camera actor, +0xC, +0x10 name panel state, +0xA8 node state array, +0xAC node count
-08080018 RoomFxKnautilus_DrawBg1         ; Knautilus frame hook (RoomFxKnautilus_Frame): BG1 per-line HOFS/VOFS table by HDMA: above line 0x88 - BG y the camera scroll with a +/-4 px sine sway; below it the perspective floor, x offset by the conveyor offset (RoomFxKnautilus_StepBob) and widening each line [emu]
+08080018 RoomFxKnautilus_DrawBg1         ; Knautilus frame hook (RoomFxKnautilus_Frame): BG1 per-line HOFS/VOFS table by HDMA: above line 0x88 - BG y the camera scroll with a +/-4 px sine sway; below it the perspective floor, x offset by the conveyor offset (RoomFxKnautilus_StepConveyor) and widening each line [emu]
 080800CC RoomFxRipcurlReef_DrawBg3       ; (push x, push y): writes the HDMA channel-1 buffer (BG3 offsets) in 16-line bands with per-band sine wobble (tables 0x080E1F08/0x080E1F28) and drifts the base by the current
 08080214 RoomFxMurkyMill_SetWobble       ; (state, amp x, amp y, speed): +4/+8 amplitudes, +0 phase step, phase +0xC -= 0x4000
 08080230 RoomFxMurkyMill_DrawShape       ; (state, screen x, screen y): BG2HOFS/VOFS table for a 0xC6-line shape at the anchor with sin/cos wobble; lines outside are hidden (RoomFxMurkyMill_HideBg2 rows)
@@ -5278,7 +5278,7 @@
 0808D2F8 WorldMap_IsAtVehicleDock        ; main map and current node == gGameState+0xD0
 0808D328 MapVehicle_Dock                 ; (node): current vehicle -> ReturnToDock (4: Park); gGameState+0xD0 = node
 0808D374 WorldMap_UpdateActorLayer       ; (actor): every channel's layer from 0x03000320, or zone type 0x17 +0x1A (vehicles 1-3)
-0808D3CC WorldMap_CheckZone19            ; (&prev zone, x, y): zone type 0x19 at the point stored in *prev; 2 every frame inside id 2, 1 on the frame after leaving id 1, else 0 (map Kong +0x12A, MapHovercraft/MapTurboSki +0x10C)
+0808D3CC WorldMap_CheckRocksAndFalls     ; (&prev zone, x, y): zone type 0x19 at the point, stored in *prev; 2 every frame inside id 2 (a waterfall), 1 on the frame after leaving id 1 (a row of rocks), else 0. Rocks: hovercraft and turbo ski get vertical speed 0x100 (hop). Waterfall: the turbo ski's y speed grows by 0x12 per frame, and once it points down the ski falls off to the foot; a map Kong's y speed grows by 0x10
 0808DA78 WorldMap_ClearState             ; 0x03001214 = NULL (GameMode_ResetGlobals)
 0808DE40 WorldMap_RecordLevelResult      ; (room, result): results 1-2 -> Room_SetLevelStatus(room, gGameState+0x90); gGameState+0x90 = 1
 0808DF24 WorldMap_SetCameraActors        ; map state +8 (camera actor) / +0xC

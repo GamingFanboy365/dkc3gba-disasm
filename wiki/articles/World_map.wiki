@@ -120,7 +120,7 @@ Some story moments play as scenes on the map. They are queued as an event when t
 * Map Kong: class 57. <code>WorldMapKong_StateAtNode</code> <code>0x0808C5E0</code> handles the d-pad on world maps, <code>WorldMapKong_StateRoamMove</code> <code>0x0808C968</code> free roaming. The partner (class 58) follows.
 * Saved positions: <code>WorldMap_SavePositions</code> <code>0x0808F5AC</code>.
 * Map data type 0 holds the path graph, type 5 actor paths and spots, and type 2 the race checkpoint lines (see [[Map data]]).
-* Zones: <code>0xE</code> hop, <code>0x17</code> sprite layer, <code>0x19</code> trigger.
+* Zones: <code>0xE</code> hop, <code>0x17</code> sprite layer, <code>0x19</code> rocks (id 1) and waterfalls (id 2).
 * Walls: <code>0x10</code> shores (always on), <code>0x14</code> boat, <code>0x15</code> hovercraft, <code>0x16</code> on foot, <code>0x1A</code> after the volcano rises, <code>0x1B</code> covers.
 * Events: <code>WorldMapEvent_Init</code> <code>0x08087ED8</code>.
 * Secrets:

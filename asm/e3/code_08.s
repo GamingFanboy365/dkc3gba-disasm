@@ -14282,7 +14282,7 @@ MapHovercraft_Update:
 	adds r0, r4, r1
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl WorldMap_CheckZone19
+	bl WorldMap_CheckRocksAndFalls
 	cmp r0, #1
 	bne _08086DD2
 	movs r0, #0x86
@@ -15269,7 +15269,7 @@ MapTurboSki_Update:
 	adds r0, r4, r1
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl WorldMap_CheckZone19
+	bl WorldMap_CheckRocksAndFalls
 	cmp r0, #1
 	beq _08087546
 	cmp r0, #1
@@ -20495,8 +20495,8 @@ _08089CF4:
 _08089CF8:
 	.word gSpriteDefaultOrder
 
-	thumb_func_start WorldMap_CheckZone19
-WorldMap_CheckZone19:
+	thumb_func_start WorldMap_CheckRocksAndFalls
+WorldMap_CheckRocksAndFalls:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
