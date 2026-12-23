@@ -3746,9 +3746,9 @@
 08018698 EllieCrate_GetAnimalClass       ; (placement +8: 0-4) -> class 22 Ellie, 23 Enguarde, 24 Squawks, 25 Squawks (purple), 26 Squitter
 080186D8 EllieCrate_HandleMessage        ; message 1 or 0xC-0x10 (+0x98): breaks (sfx 0x14, placement done), spawns the animal (EllieCrate_GetAnimalClass) facing like the placement
 080187E8 ParryCrate_HandleMessage        ; message 1 (+0x94): spawns Parry (class 27) 10 px up into gPlayerData +0x3A8, break effects, destroy
-080190A4 UnusedFollower_StateFollow      ; dead code: state of the unreferenced class code 0x08018E0C/0x08018E90 (singleton gPlayerData +0x39C, anims 0x086EC410/418 next to Parry's): flies 45 px behind / 6 px above the lead Kong
-080191C4 UnusedFollower_PlayScript       ; dead code: AnimChannel_SetScript(actor channel, *script) != 0
-080191DC UnusedFollower_MoveToward       ; dead code: (actor, data, x, y): x/y velocity = distance px * 32 toward the point, |v| min 0x14, max 0x400 (x) / 0x580 (y)
+080190A4 UnusedGlimmer_StateFollow       ; dead code: state of the unreferenced class code 0x08018E0C/0x08018E90 (singleton gPlayerData +0x39C, anims 0x086EC410/418 next to Parry's): swims 45 px behind / 6 px above the lead Kong
+080191C4 UnusedGlimmer_PlayScript        ; dead code: AnimChannel_SetScript(actor channel, *script) != 0
+080191DC UnusedGlimmer_MoveToward        ; dead code: (actor, data, x, y): x/y velocity = distance px * 32 toward the point, |v| min 0x14, max 0x400 (x) / 0x580 (y)
 080199E0 Enguarde_SwimAwayStub           ; empty bx lr called each frame of Enguarde_StateSwimAway
 08019C20 Ellie_PreStateStub              ; empty bx lr called by Ellie_Update before the state routine
 0801A1FC Squitter_PreStateStub           ; empty bx lr called by Squitter_Update before the state routine
@@ -5763,10 +5763,10 @@
 0801645C gObjShapeWidths                 ; data. 12 bytes: OBJ width in pixels per shape/size
 08016468 gObjShapeHeights                ; data. 12 bytes: OBJ height in pixels per shape/size
 08016480 Oam_AddEntry_Arm                ; arm. unreferenced except by Sprite_BuildOamScaled_Arm. (attr0 | attr1 << 16, attr2): stores one entry at the OAM pointer 0x030002FC and advances it by 8
-08018E0C UnusedFollower_Init             ; unreferenced, missed by generator. Init of an unused follower (no class table entry in any version): singleton at gPlayerData +0x39C, data AllocA 0x68 -> UnusedFollower_StateFollow
-08018E90 UnusedFollower_Update           ; unreferenced, missed by generator. Runs the state, then UnusedFollower_CalcScreenLines, +0x6C++
-08018EC0 UnusedFollower_CalcScreenLines  ; unreferenced, missed by generator. (actor, data): screen point 16 px ahead and 10 px above (+0x30/+0x34, mirrored by +0x48) and where two lines from it, slopes by anim frame (jump table on frame for one script), meet the screen edges (+0x38/+0x3C, +0x40/+0x44); +0x4C = 1 outside level end and room entry; nothing reads these fields
-08019098 UnusedFollower_Destroy          ; unreferenced, missed by generator. Frees data +0x68
+08018E0C UnusedGlimmer_Init              ; unreferenced, missed by generator. Init of an unused follower, the DKC2 GBA angler fish Glimmer (no class table entry in any version): singleton at gPlayerData +0x39C, data AllocA 0x68 -> UnusedGlimmer_StateFollow
+08018E90 UnusedGlimmer_Update            ; unreferenced, missed by generator. Runs the state, then UnusedGlimmer_CalcScreenLines, +0x6C++
+08018EC0 UnusedGlimmer_CalcScreenLines   ; unreferenced, missed by generator. (actor, data): screen point 16 px ahead and 10 px above (+0x30/+0x34, mirrored by +0x48) and where two lines from it, slopes by anim frame (jump table on frame for one script), meet the screen edges (+0x38/+0x3C, +0x40/+0x44); +0x4C = 1 outside level end and room entry; nothing reads these fields; same as DKC2 Glimmer
+08019098 UnusedGlimmer_Destroy           ; unreferenced, missed by generator. Frees data +0x68
 0801C7AC Barrel_SpawnBreakDebris         ; unreferenced, missed by generator. (x, y): sfx 0x14 at positional volume and Barrel_SpawnDebris 10 px higher (Barrel_SpawnBreakEffects without the smoke)
 0801F544 SteelBarrel_StateRoll           ; unreferenced, missed by generator. Class 17 version of Barrel20_StateRoll that reverses (flips facing) on a wall instead of breaking
 08020EE0 Barrel_SetStateThrown           ; unreferenced, missed by generator. Sets the thrown state

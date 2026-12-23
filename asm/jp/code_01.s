@@ -19752,8 +19752,8 @@ _0801975A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start UnusedFollower_Init
-UnusedFollower_Init:
+	thumb_func_start UnusedGlimmer_Init
+UnusedGlimmer_Init:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r7, _08019784 @ =gPlayerData
@@ -19818,10 +19818,10 @@ _080197D4:
 _080197DC:
 	.word 0x0000FFD8
 _080197E0:
-	.word UnusedFollower_StateFollow+1
+	.word UnusedGlimmer_StateFollow+1
 
-	thumb_func_start UnusedFollower_Update
-UnusedFollower_Update:
+	thumb_func_start UnusedGlimmer_Update
+UnusedGlimmer_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x68]
@@ -19837,7 +19837,7 @@ UnusedFollower_Update:
 	bl CallViaR2
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl UnusedFollower_CalcScreenLines
+	bl UnusedGlimmer_CalcScreenLines
 	ldr r0, [r4, #0x6c]
 	adds r0, #1
 	str r0, [r4, #0x6c]
@@ -19845,8 +19845,8 @@ UnusedFollower_Update:
 	pop {r0}
 	bx r0
 
-	thumb_func_start UnusedFollower_CalcScreenLines
-UnusedFollower_CalcScreenLines:
+	thumb_func_start UnusedGlimmer_CalcScreenLines
+UnusedGlimmer_CalcScreenLines:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20089,16 +20089,16 @@ _080199DA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start UnusedFollower_Destroy
-UnusedFollower_Destroy:
+	thumb_func_start UnusedGlimmer_Destroy
+UnusedGlimmer_Destroy:
 	push {lr}
 	ldr r0, [r0, #0x68]
 	bl Free
 	pop {r0}
 	bx r0
 
-	thumb_func_start UnusedFollower_StateFollow
-UnusedFollower_StateFollow:
+	thumb_func_start UnusedGlimmer_StateFollow
+UnusedGlimmer_StateFollow:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -20153,7 +20153,7 @@ _08019A4E:
 	adds r3, r3, r0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl UnusedFollower_MoveToward
+	bl UnusedGlimmer_MoveToward
 	ldr r0, [r5]
 	ldr r3, _08019A9C @ =0x086F27C8
 	cmp r0, r3
@@ -20194,7 +20194,7 @@ _08019AA4:
 	lsls r2, r2, #1
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl UnusedFollower_PlayScript
+	bl UnusedGlimmer_PlayScript
 	cmp r0, #0
 	beq _08019AD2
 	str r6, [r5]
@@ -20248,8 +20248,8 @@ _08019B10:
 _08019B14:
 	.word 0x086F27C8
 
-	thumb_func_start UnusedFollower_PlayScript
-UnusedFollower_PlayScript:
+	thumb_func_start UnusedGlimmer_PlayScript
+UnusedGlimmer_PlayScript:
 	push {lr}
 	ldr r0, [r0, #0x1c]
 	ldr r1, [r1]
@@ -20264,8 +20264,8 @@ _08019B2C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start UnusedFollower_MoveToward
-UnusedFollower_MoveToward:
+	thumb_func_start UnusedGlimmer_MoveToward
+UnusedGlimmer_MoveToward:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0

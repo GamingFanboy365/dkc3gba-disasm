@@ -627,11 +627,10 @@ Most of it is a **player helper library**. It is called mainly from the Kong cod
 - Class 35: has no placements in the parsed rooms, so it cannot be spawned by the harness. What is known:
   - It is an occupiable barrel with letter and digit overlays (`RotatableBarrel_DrawLetterOverlay`/`_DrawDigitOverlay`).
   - Its collision group is 32, and its placement fields are read in `_ReadPlacement`.
-  - It may be placed only in unparsed rooms (e.g. the test level). Its identity is still unknown, so it is
-    named generically.
+  - It is DKC2's Rotatable Barrel, left over: DKC2 GBA places 46 of them. See `dkc1_dkc2_leftovers.md`.
 - Possible dead code:
   - 0x08018E0C/0x08018E90/0x08018EC0 look like an unreferenced Init/Update pair. They use anims 0x086EC410 and
-    0x086EC418 and a player data +0x39C singleton. Left unnamed.
+    0x086EC418 and a player data +0x39C singleton. This is DKC2's Glimmer (`UnusedGlimmer_*`).
   - 0x080350B4 is also unreferenced and left unnamed.
 - Entries marked "missed by generator" are tiny Destroy/Update stubs with no thumb_func_start of their own.
 
@@ -1164,7 +1163,7 @@ The proposed symbols are in `r3_a.sym`: 235 listed functions, 11 functions misse
 #### Animal crates
 - `EllieCrate_GetAnimalClass` maps placement +8 values 0-4 to classes 22-26: Ellie, Enguarde, Squawks, Squawks (purple) and Squitter.
 - `ParryCrate_HandleMessage` spawns class 27 (Parry) and stores it in gPlayerData +0x3A8.
-- 0x08018E0C (Init) and 0x08018E90 (Update) have no references. They implement a flying follower that keeps a singleton in gPlayerData +0x39C, and its animations sit next to Parry's. Its three helpers are named `UnusedFollower_*` and marked dead code.
+- 0x08018E0C (Init) and 0x08018E90 (Update) have no references. They are Glimmer, DKC2's angler fish: a swimming follower with a light beam that keeps a singleton in gPlayerData +0x39C (`UnusedGlimmer_*`, dead code). See `dkc1_dkc2_leftovers.md`.
 
 #### Carryable barrels
 Classes 20, 17 (SteelBarrel) and 15 (TntBarrel) share one layout:
@@ -1220,7 +1219,7 @@ Boss state order: Attack, then EyesCycle, then Vulnerable. From Vulnerable it go
 - It uses the same sled bank 342 (0x156) as the Toboggan and attaches the lead Kong through gPlayerData +0xBC. It has ride, zone-ride, hop and jump states.
 - It has no placements. Its Init destroys the new actor when another class-120 actor already exists.
 - 0x08033904, missed by the generator and unreferenced, is a second init. It counts class-55 actors and starts `UnusedToboggan_StateWaitRiderInZone`.
-- It is probably an older toboggan implementation. That is not certain enough to rename the class, so it is not in a `.classes` file.
+- It is built on DKC2's skull cart (`SkullCart_*`): the jump check is the same, landing and snapping to the ground nearly so. See `dkc1_dkc2_leftovers.md`.
 
 #### NpcCranky (class 214)
 - `NpcCranky_SetKeys` lets a cutscene drive the actor with scripted d-pad bits at +0x68/+0x6A.

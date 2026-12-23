@@ -38,11 +38,11 @@ See [[Funky's challenges]].
 {| class="wikitable"
 ! Class (US) !! Name !! What it is !! Status
 |-
-| 35 || <code>RotatableBarrel</code> || A barrel cannon turned with Left/Right in 1/8-turn steps and fired with A, with an optional countdown (placement <code>+0x18</code>, digits 5 to 1) that fires it automatically. See [[Rotatable Barrel]] || Never placed or spawned in any version [ROM]
+| 35 || <code>RotatableBarrel</code> || A barrel cannon turned with Left/Right in 1/8-turn steps and fired with A, with an optional countdown (placement <code>+0x18</code>, digits 5 to 1) that fires it automatically. See [[Rotatable Barrel]] || Never placed or spawned in any version; left over from the GBA version of ''Donkey Kong Country 2'', which has 46 of them [ROM]
 |-
 | 70 || <code>UnusedDkCoin</code> || DK Coin art (bank 107) with three empty callbacks || A dummy class [ROM]
 |-
-| 120 || <code>UnusedToboggan</code> || A second, complete toboggan with the same sled art (bank 342) and its own ride, zone-ride, hop, jump and fall states; an unreferenced second init at <code>0x08033904</code> || Not placed; nothing spawns it [ROM]
+| 120 || <code>UnusedToboggan</code> || A second, complete toboggan with the same sled art (bank 342) and its own ride, zone-ride, hop, jump and fall states; an unreferenced second init at <code>0x08033904</code>. It is built on the skull cart of the GBA version of ''Donkey Kong Country 2'' [inference] || Not placed; nothing spawns it [ROM]
 |-
 | 240 || <code>WaterSurfaceStub</code> || No art; only hides itself || Retail never places it; the prototype places it where retail puts the Poisonous Pipeline water surface [ROM]
 |-
@@ -56,8 +56,8 @@ See [[Funky's challenges]].
 |}
 [[File:Unused_KastleKaosSwirl.png|thumb|The never-placed Kastle Kaos swirl (class 312, bank 259).]]
 Code without any class entry [ROM]:
-* An unused '''flying follower''' (<code>UnusedFollower_*</code>, Init <code>0x08018E0C</code>, Update <code>0x08018E90</code>) that keeps a singleton in player data <code>+0x39C</code>; its animations sit next to Parry's.
-* Three unused '''critter groups''' at <code>0x08022680</code>-<code>0x08022E70</code>: <code>UnusedCritter</code> (five inits, walk states A-E), <code>UnusedPatroller</code> and <code>UnusedPathCritter</code> (a path follower with random pauses). The prototype still has class entries for them (prototype classes 237-244), but no room places them.
+* '''Glimmer''' (<code>UnusedGlimmer_*</code>, Init <code>0x08018E0C</code>, Update <code>0x08018E90</code>), the angler fish who lights up Glimmer's Galleon in the GBA version of ''Donkey Kong Country 2''. He would swim behind the lead Kong with a beam of light. His code and beam tables are complete, but he has no class entry and nothing creates him [ROM].
+* Three unused '''critter groups''' at <code>0x08022680</code>-<code>0x08022E70</code>: <code>UnusedCritter</code> (five inits, walk states A-E), <code>UnusedPatroller</code> and <code>UnusedPathCritter</code> (a path follower with random pauses). The prototype still has class entries for them (prototype classes 237-244), but no room places them. They are the background animals of the first two games.
 * <code>UnusedHiddenActor</code> (<code>0x08022F90</code>) and an unused copy of the Bazaar/Bazooka NPC callbacks (<code>NpcBazooka_*</code>, <code>0x0809B93C</code>).
 * An unreferenced class-17 roll state (<code>0x0801F544</code>) and the only setter of <code>Barrel20_StateRoll</code> (<code>0x08020F04</code>), also unreferenced.
 
@@ -123,6 +123,8 @@ These belong to sprites the game does use, but no code was found that plays them
 The game was built on the GBA versions of ''Donkey Kong Country'' and ''Donkey Kong Country 2'', and some of their data is still in it without being used [ROM]:
 * '''Sprites''': a burst from the first game (bank 408); a sparkle and the talking Dixie head from the second (186 and 301); and a white plus sign, corner cursors and a large X (111 to 113), which are together only in the Japanese version of the second game. The prototype also has the eight animals listed under [[#Prototype-only leftovers|Prototype-only leftovers]].
 * '''Sound effects''': the first 170 effects all come from the second game. Five of them are never played; see [[#Sound|Sound]].
+* '''Code''': [[#Objects|Glimmer, the Rotatable Barrel, the skull cart]] and the background animals. The animals appear in the first game's jungle and cave levels; the second game still shows six of the eight, but no longer the lizard and the snake.
+* '''Test rooms''': the first game already has a <code>SPRITE GRID</code> and a <code>Trevors Test Map</code>.
 * '''Game code''': the prototype uses A5NE, the code of the American ''Donkey Kong Country''.
 
 == Unreferenced code ==

@@ -958,13 +958,13 @@
 08018DEC Parry_StateFollow               ; default state: flies above the lead Kong (Parry_FollowX/Y), turn anim when facing differs
 08018F3C Parry_FollowX                   ; x velocity eases toward the lead Kong's x (lagging), faster when moving the other way
 08018FC0 Parry_FollowY                   ; keeps y 80 px above the lead Kong, max 0x60 per frame
-08019010 UnusedFollower_Init             ; unreferenced, missed by generator. Init of an unused follower (no class table entry in any version): singleton at gPlayerData +0x39C, data AllocA 0x68 -> UnusedFollower_StateFollow
-08019094 UnusedFollower_Update           ; unreferenced, missed by generator. Runs the state, then UnusedFollower_CalcScreenLines, +0x6C++
-080190C4 UnusedFollower_CalcScreenLines  ; unreferenced, missed by generator. (actor, data): screen point 16 px ahead and 10 px above (+0x30/+0x34, mirrored by +0x48) and where two lines from it, slopes by anim frame (jump table on frame for one script), meet the screen edges (+0x38/+0x3C, +0x40/+0x44); +0x4C = 1 outside level end and room entry; nothing reads these fields
-0801929C UnusedFollower_Destroy          ; unreferenced, missed by generator. Frees data +0x68
-080192A8 UnusedFollower_StateFollow      ; dead code: state of the unreferenced class code 0x08018E0C/0x08018E90 (singleton gPlayerData +0x39C, anims 0x086EC410/418 next to Parry's): flies 45 px behind / 6 px above the lead Kong
-080193C8 UnusedFollower_PlayScript       ; dead code: AnimChannel_SetScript(actor channel, *script) != 0
-080193E0 UnusedFollower_MoveToward       ; dead code: (actor, data, x, y): x/y velocity = distance px * 32 toward the point, |v| min 0x14, max 0x400 (x) / 0x580 (y)
+08019010 UnusedGlimmer_Init              ; unreferenced, missed by generator. Init of an unused follower, the DKC2 GBA angler fish Glimmer (no class table entry in any version): singleton at gPlayerData +0x39C, data AllocA 0x68 -> UnusedGlimmer_StateFollow
+08019094 UnusedGlimmer_Update            ; unreferenced, missed by generator. Runs the state, then UnusedGlimmer_CalcScreenLines, +0x6C++
+080190C4 UnusedGlimmer_CalcScreenLines   ; unreferenced, missed by generator. (actor, data): screen point 16 px ahead and 10 px above (+0x30/+0x34, mirrored by +0x48) and where two lines from it, slopes by anim frame (jump table on frame for one script), meet the screen edges (+0x38/+0x3C, +0x40/+0x44); +0x4C = 1 outside level end and room entry; nothing reads these fields; same as DKC2 Glimmer
+0801929C UnusedGlimmer_Destroy           ; unreferenced, missed by generator. Frees data +0x68
+080192A8 UnusedGlimmer_StateFollow       ; dead code: state of the unreferenced class code 0x08018E0C/0x08018E90 (singleton gPlayerData +0x39C, anims 0x086EC410/418 next to Parry's): swims 45 px behind / 6 px above the lead Kong
+080193C8 UnusedGlimmer_PlayScript        ; dead code: AnimChannel_SetScript(actor channel, *script) != 0
+080193E0 UnusedGlimmer_MoveToward        ; dead code: (actor, data, x, y): x/y velocity = distance px * 32 toward the point, |v| min 0x14, max 0x400 (x) / 0x580 (y)
 080194B8 Enguarde_Init                   ; class 23 [emu round 1; anim bank 15 = swordfish]: state Enguarde_StateIdle, mover, node, sensor
 08019564 Enguarde_Update                 ; class 23: registers group 35 node + sensor, Enguarde_HandleAttackHits, state, free movement when not ridden, Mover_Move
 080195EC Enguarde_Destroy                ; class 23

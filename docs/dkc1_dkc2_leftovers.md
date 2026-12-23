@@ -26,26 +26,56 @@ as whole entries.
 The DKC3 prototype has game code `A5NE`, which is DKC1 USA's code. Retail DKC3 has its own, `BDQE` [ROM]. The prototype's
 header was presumably carried over from DKC1 [inference].
 
+## Unused code that was live in the older games
+
+DKC3 still has code for several objects that it never creates. Every unused DKC3 (US) function was compared with the named
+functions of our `dkcgba-disasm` and `dkc2gba-disasm` projects, by instruction structure with registers and addresses
+masked. 1.00 = same structure.
+
+| DKC3 | What it is | Where it was used |
+|---|---|---|
+| `UnusedGlimmer_*` (`0x08018E0C`-`0x080191DC`) | **Glimmer**, the angler fish that lights the way | DKC2: Glimmer's Galleon and its bonus room 2 |
+| `RotatableBarrel_*` (class 35) | the Rotatable Barrel | DKC2: 46 placed in five levels, 24 of them in Klobber Karnage |
+| `UnusedToboggan_*` (class 120) | the **skull cart**, reworked for the sled | DKC2: Target Terror, Rickety Race, Haunted Hall and their bonus rooms |
+| `UnusedCritter_*`, `UnusedPatroller_*`, `UnusedPathCritter_*` | small background animals | DKC1 and DKC2, see below |
+| `UnusedOptionMenu_*`, `UnusedSaveMessage_*` | an options menu and save messages | DKC2's `OptionMenu_*` and `SaveMessage_*` |
+
+* **Glimmer** [ROM]: follows 45 px behind and 6 px above the lead Kong, allows one of himself, and works out the two edges of
+  a light beam from a point 16 px ahead. The 48 bytes of beam tables (DKC3 `0x086EC21C`, DKC2 `0x087F9ED0`) are identical.
+  Follow state 0.72, beam 0.84, steering 0.88. It was named `UnusedFollower` here before.
+* DKC2's Glimmer was itself built on **DKC1's Squawks**, who carries the lantern in Torchlight Trouble. The steering routine is
+  1.00 between DKC1 and DKC3, but DKC1's beam tables and follow state differ, so DKC3's copy is Glimmer [ROM].
+* **Rotatable Barrel** [ROM]: placement reader 0.95, path steps 1.00, idle state 0.87. The class works in DKC3, no level uses it.
+* **Skull cart** [inference]: jump check 1.00, landing 0.86, snapping to the track 0.86, falling 0.73. The riding states
+  differ much more (0.38 to 0.56), because they were rewritten for slopes and sled zones.
+* **No counterpart** in either game: `RoomFxUnused` (the wave that chases a toboggan), `UnusedTour_*` and
+  `KastleKaosSwirl`. Those are DKC3's own [tentative].
+
+How much code is shared: of 3,478 DKC3 functions with 20 or more instructions, 253 have the same structure as one in the older
+games (247 in DKC2, 87 in DKC1, 81 in both), and 460 are at least 0.85 alike. Different compiler settings or small edits lower the
+score, so the real share is higher.
+
 ## The unused critters are DKC1's
 
 The eight animals that only the DKC3 prototype has (e3 banks 106-113) are in both older games, pixel for pixel [ROM]:
 
-| DKC3 prototype | Frames | DKC1 US bank | DKC2 US bank |
-|---|---|---|---|
-| 106 | 12 | 131 | 145 |
-| 107 | 6 | 132 | 146 |
-| 108 | 23 | 133 | 147 |
-| 109 | 12 | 134 | 148 |
-| 110 (frog) | 16 | 137 (14 of 16) | 149 |
-| 111 | 13 | 138 | 150 |
-| 112 | 13 | 139 | 151 |
-| 113 | 16 | 140 | 152 |
+| DKC3 prototype | Animal | Frames | DKC1 US bank, rooms that place it | DKC2 US bank, rooms that place it |
+|---|---|---|---|---|
+| 106 | bat | 12 | 131: Reptile Rumble, Bouncy Bonanza, Stop & Go Station, Torchlight Trouble, Elevator Antics, Blackout Basement, Manic Mincers, Misty Mine, Loopy Lights | 145: Castle Crush, Chain Link Chamber, Toxic Tower |
+| 107 | butterfly | 6 | 132: Jungle Hijinxs, Ropey Rampage, Barrel Cannon Canyon, Orang-Utan Gang, DK's Treehouse | 146: Web Woods |
+| 108 | rat | 23 | 133: Stop & Go Station, Slipslide Ride, Oil Drum Alley, Elevator Antics | 147: Pirate Panic |
+| 109 | parrot | 12 | 134: Jungle Hijinxs, Ropey Rampage, Barrel Cannon Canyon, Vulture Culture, Tree Top Town, Orang-Utan Gang, Rope Bridge Rumble | 148: Ghostly Grove, Web Woods, Klobber Karnage |
+| 110 | frog | 16 | 137 (14 of 16): Ropey Rampage, Forest Frenzy | 149: Barrel Bayou, Krockhead Klamber, Kudgel's Kontest, Mudhole Marsh, Cranky's room, Barrel Bayou bonus 1 |
+| 111 | lizard | 13 | 138: Jungle Hijinxs, Orang-Utan Gang | 150: **none** |
+| 112 | snake or low lizard | 13 | 139: Vulture Culture | 151: **none** |
+| 113 | spider | 16 | 140: Bouncy Bonanza, Tree Top Town, Orang-Utan Gang | 152: Web Woods |
 
+* So they are the background animals of DKC1, most common in its jungle and cave levels. The lizard and the snake-like one were already unused in
+  DKC2, which kept their art and code [tentative: not placed, no spawn found].
 * The two extra frog frames first appear in DKC2, so DKC3 took the set from DKC2, which had it from DKC1 [inference].
 * DKC3's code for them (`UnusedCritter_*`, `UnusedPatroller_*`, `UnusedPathCritter_*`) is in every version. The prototype
   has class entries (237-244) but places none; retail dropped the entries and the art.
 * The two ambient fish next to them (US banks 104/105) are also from DKC1 (128/129) and DKC2 (142/143). DKC3 does use those.
-* Not checked: which of the critters DKC1 and DKC2 themselves show, and where.
 
 ## Other unused DKC3 sprites that come from the older games
 
@@ -65,7 +95,9 @@ Dixie and Kiddy), 309 (cannon), 327 (waterfall), 369 (plank; EU uses it), 423. T
 224, 287, 304, 365-369 (the five fish) and 411-420.
 
 111-113 sit side by side in DKC3 just as 280-282 do in DKC2 Japan, and the X is in no other version of either game. DKC3's data
-was therefore probably continued from a state close to DKC2 Japan [inference]. The fonts point the same way (below).
+was therefore probably continued from a state close to DKC2 Japan [inference]. The fonts point the same way (below), and so does
+the text code, which is that of DKC2 Europe and Japan. The US version of DKC2 came out last (November 2004) but is the older
+build inside.
 
 DKC3 Japan's second PAUSED sign, which it never shows, reads PAUSE. The same drawing is in DKC1 (bank 77, all regions) and in
 DKC2 Europe (bank 26, French and German) [ROM].
@@ -87,6 +119,8 @@ DKC2 Europe (bank 26, French and German) [ROM].
 * Fonts (type 4) [ROM]: DKC3's entries 0 and 3 (all versions) and 2 (US and prototype) equal DKC2 **Europe's and Japan's**,
   not DKC2 US's. DKC3 Japan's Japanese font, entries 5 and 6, equals DKC2 Japan's 4 and 5.
 * No object list or actor list is shared, in any region. The older Cotton-Top Cove draft (object list 155) is therefore DKC3's own.
+* Test rooms: DKC1 has `SPRITE GRID` (room 140) and `Trevors Test Map` (141, a small jungle level that still runs when
+  forced), the forerunner by name of DKC3's `Trev's Test Level`. It also has a `James Test Map` (139).
 * `SPRITE GRID` and `Press START to continue.` are already in DKC1, `SPRITE GRID` and `Game Over Page` in DKC2. `NOT USED` is
   in DKC2 and the DKC3 prototype.
 
@@ -134,7 +168,8 @@ DKC2 Japan holds two level maps that no level record uses and that are not in th
 | Object list (type 5) | 164, partly the same as Pirate Panic's | 165, partly the same as Mainbrace Mayhem's |
 | Actor list (type 6) | 166 (18 entries) | 167 (5 entries) |
 
-* Which actor list goes with which map is assumed from the order [tentative].
+* Which actor list goes with which map is assumed from the order; the contents fit [tentative]. The deck level has a Kong cannon with
+  its ball and nine barrels lined up under the ship, out of reach. The rigging level has two hooks and a DK Barrel.
 * Both have odd loose pieces, such as a block of planks hanging in the air, so they look like test or unfinished versions
   [inference]. Pirate Panic and Mainbrace Mayhem themselves are identical in all three regions.
 * The three icons at sprite banks 280-282 are also only in DKC2 Japan. Whether they belong to these levels is unknown.

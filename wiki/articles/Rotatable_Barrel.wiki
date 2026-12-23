@@ -1,7 +1,7 @@
 {{Infobox item
 |name=Rotatable Barrel
 |image=Rotatable_Barrel.gif
-|type=Barrel cannon (unused)
+|type=Barrel cannon (unused, from ''Donkey Kong Country 2'')
 |effect=The player turns it with Left and Right and fires with A, or it fires itself when a countdown ends
 |total=0 (never placed)
 |class=35
@@ -16,7 +16,7 @@ The '''Rotatable Barrel''' is a barrel cannon that is fully coded in the game bu
 * After a shot it puffs smoke like the other cannons (<code>Barrel_SpawnBlastSmoke</code>).
 
 == Why it is unused ==
-The class has collision group 32 and a complete set of callbacks, but no type-6 room list places it, not even the unreferenced lists, and no routine spawns it. The disassembly names it after its behaviour; its intended in-game name is not known.
+The class has collision group 32 and a complete set of callbacks, but no type-6 room list places it, not even the unreferenced lists, and no routine spawns it. It is left over from the GBA version of ''Donkey Kong Country 2'', which places 46 of them in five levels, 24 in Klobber Karnage alone. Most of the code is nearly unchanged [ROM].
 
 == Technical details ==
 * <code>RotatableBarrel_Init</code> <code>0x0801B428</code>, <code>RotatableBarrel_Update</code> <code>0x0801B498</code>, <code>RotatableBarrel_Destroy</code> <code>0x0801B4F8</code>, <code>RotatableBarrel_HandleMessage</code> <code>0x0801B5B0</code>.
