@@ -1415,8 +1415,8 @@ EU and JP share the same code apart from text handling, which fits JP being buil
 * **Sprite banks with no reference found** [tentative]: 111-113, 186, 192, 197, 241, 301, 307-309, 327, 369 (US/JP), 408, 423.
   Checked: class table, constant ids including shifts and branches, writes to the channel's bank field, data tables.
   Prototype-only art: e3 banks 106-113 (animals for the critter classes), 224, 287, 304, 365-369, 411-420.
-  * From the older GBA games, pixel for pixel [ROM]: e3 106-113 (DKC1 and DKC2), US 111, 112 and 408 (DKC1), 186 and 301
-    (DKC2). Full comparison: [`dkc1_dkc2_leftovers.md`](dkc1_dkc2_leftovers.md).
+  * From the older GBA games, pixel for pixel [ROM]: e3 106-113 (DKC1 and DKC2), US 111 and 112 (DKC1 and DKC2 Japan), 113
+    (DKC2 Japan), 408 (DKC1), 186 and 301 (DKC2). Full comparison: [`dkc1_dkc2_leftovers.md`](dkc1_dkc2_leftovers.md).
   * e3 365-369 are five still pictures of fish, each with its own palette (e3 320-324). They sit between the title logo (364)
     and the animated red `FrontendFish` (370) and `IntroSeaweed` (371), and are not in DKC1/DKC2: most likely early stills for
     the underwater menu background, replaced by the red fish [inference]. Retail dropped the art but kept the five palettes

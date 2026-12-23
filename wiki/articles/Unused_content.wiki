@@ -66,7 +66,7 @@ Code without any class entry [ROM]:
 * '''Zone types with no data''': 6 (rope drop-off), 8 (Squitter web platform shrink), 9 (an "unused toboggan" zone), <code>0xB</code> (free-camera zone); types <code>0xC</code>, <code>0xD</code> and <code>0x18</code> also have no reader in any version. Wall type <code>0x11</code> has no data and no code [ROM]. See [[Room object lists]].
 * In the wall and map-surface records (group 5), every height and every point height step is 0 in every version, so all surfaces are flat and the sloped-top code is never exercised [ROM].
 * '''Map data''': [[Surf's Up]] carries 48 type-1 path points for the unregistered room effect below, and Cliffside Blast has one stray path point [ROM]. See [[Map data]].
-* '''An older Cotton-Top Cove map''' [ROM]: object list 155 is a draft of the [[Cotton-Top Cove]] map's list (154). It has 27 entries instead of 28, because one hop zone (id 5) is missing, and many outlines are a few pixels off. No record uses it, in any version. The prototype of May 2005 already has both lists, so the draft is older than that. It looks like a saved older copy that was packed by accident [inference].
+* '''An older Cotton-Top Cove map''' [ROM]: object list 155 is a draft of the [[Cotton-Top Cove]] map's list (154). It has 27 entries instead of 28, because one hop zone (id 5, at the small cave in the cliff) is missing, and many outlines are a few pixels off. No record uses it, in any version. The prototype of May 2005 already has both lists, so the draft is older than that. It looks like a saved older copy that was packed by accident [inference].
 * Level record fields <code>+0x18</code> and <code>+0x24</code> have no reader in any version; flags <code>0x2000</code> and <code>0x4000</code> are always tested together with the same effect [ROM].
 * '''Swanky's Dash''': retail floor texture 0 is used by no room; it is byte-identical to the prototype's texture 0, which the prototype uses [ROM].
 
@@ -121,7 +121,7 @@ These belong to sprites the game does use, but no code was found that plays them
 
 == Leftovers from the earlier games ==
 The game was built on the GBA versions of ''Donkey Kong Country'' and ''Donkey Kong Country 2'', and some of their data is still in it without being used [ROM]:
-* '''Sprites''': a white plus sign, corner cursors and a burst from the first game (banks 111, 112 and 408); a sparkle and the talking Dixie head from the second (186 and 301). The prototype also has the eight animals listed under [[#Prototype-only leftovers|Prototype-only leftovers]].
+* '''Sprites''': a burst from the first game (bank 408); a sparkle and the talking Dixie head from the second (186 and 301); and a white plus sign, corner cursors and a large X (111 to 113), which are together only in the Japanese version of the second game. The prototype also has the eight animals listed under [[#Prototype-only leftovers|Prototype-only leftovers]].
 * '''Sound effects''': the first 170 effects all come from the second game. Five of them are never played; see [[#Sound|Sound]].
 * '''Game code''': the prototype uses A5NE, the code of the American ''Donkey Kong Country''.
 
