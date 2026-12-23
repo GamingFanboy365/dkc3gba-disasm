@@ -15,10 +15,13 @@ build/%.gba: asm/%/rom.s asm/%/*.s asm/macros.inc
 	$(OBJCOPY) -O binary build/$*.elf $@
 
 # Regenerate asm/ from the baseroms + symbols/ (after adding symbols or improving tools/gen_asm.py)
-regen:
-	for v in $(VERSIONS); do python3 tools/gen_asm.py $$v || exit 1; done
+# `make -j4 regen` does the versions side by side.
+regen: $(VERSIONS:%=regen-%)
+
+$(VERSIONS:%=regen-%): regen-%:
+	python3 tools/gen_asm.py $*
 
 clean:
 	rm -rf build
 
-.PHONY: all regen clean
+.PHONY: all regen $(VERSIONS:%=regen-%) clean
