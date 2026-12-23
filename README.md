@@ -77,6 +77,7 @@ Regenerate with `python3 tools/symbols.py progress`. Data formats are tracked in
 | `tools/songs.py <ver>` | List the music song headers |
 | `tools/decompress.py <ver> --test` / `<ver> <type> <index> -o f` | Resource archive reader; every compression method (LZ77, RLE, static + adaptive Huffman) |
 | `tools/text.py <ver> [bank]` | Dump all game text: every language bank including Japanese (16-bit kana encoding), and the credits |
+| `tools/learn.py reader <lang\|all>` / `find` / `show` / `words` / `check` | Side-by-side script readers for the [language courses](docs/learn/README.md); checks their quotes against the ROM |
 | `tools/anims.py <ver> list\|show <bank>\|render <bank> [-o dir]` | Animation banks (archive type 1): list, dump frames/pieces, render assembled metasprite frames to PNG sheets in each bank's own palette |
 | `tools/render_bg.py <ver> <record\|name\|--all> [-o dir]` | Render level/screen backgrounds (each layer + composite) to PNG (needs Pillow) |
 | `tools/symbols.py port us <ver>` / `progress` | Port symbols between versions; print the progress table |
@@ -122,6 +123,7 @@ The output is ROM-derived, so `extracted/` is ignored by git; never commit it.
   prototype differences and music track names (each item marked as verified in the ROMs or reported)
 * [`docs/game_facts.md`](docs/game_facts.md): game facts (characters, worlds, items, changes from the SNES version),
   collected as source material for the planned wiki articles
+* [`docs/learn/`](docs/learn/README.md): learn Japanese, French, German, Spanish or Italian from the game's own script
 * `docs/levels_{us,eu,jp,e3}.txt`: level table dumps (with decoded fields)
 * `docs/songs_{us,eu,jp,e3}.txt`: music song header lists
 * `docs/resources_{us,eu,jp,e3}.txt`: resource archive summary and decompression test results
